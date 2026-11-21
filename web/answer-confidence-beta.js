@@ -104,8 +104,26 @@ async function persistPending() {
   }
 }
 
+// Standard questions: confidence travels inside the answer request (study-api /sessions/:id/answer)
+// and medical.js reports the outcome here. The separate POST below remains only as the fallback for
+// answers that do not use that request (image-detection questions).
+let sentWithAnswer = null;
+window.addEventListener('mlos:answer-confidence', event => {
+  pending = null;
+  sentWithAnswer = event.detail || { saved: false };
+});
+
+function showAnswerConfidenceOutcome() {
+  if (!sentWithAnswer || !root?.querySelector('.answer-feedback')) return;
+  const outcome = sentWithAnswer;
+  sentWithAnswer = null;
+  if (outcome.saved) showSavedStatus('Pre-answer confidence saved as experimental self-report evidence.');
+  else showSavedStatus('Answer saved. Confidence signal was not saved; your score and study schedule are unchanged.');
+}
+
 function observeSurface() {
   ensurePrompt();
+  showAnswerConfidenceOutcome();
   persistPending();
 }
 

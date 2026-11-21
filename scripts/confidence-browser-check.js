@@ -68,6 +68,11 @@ async function fixture(viewport, options = {}) {
       if (state.answerFailure) return reply({ error: 'answer_unavailable' }, 503);
       state.receipt = { selectedOptionId: body.optionId, answerOptionId: 'a', explanation: 'Nonclinical interface fixture.',
         sources: [], event: { eventId: `synthetic-attempt-${state.position}`, correct: body.optionId === 'a' } };
+      if (body.confidence) {
+        state.confidenceWrites.push({ sessionId, confidence: body.confidence });
+        return reply({ ...state.receipt, answerConfidence: state.confidenceFailure
+          ? { saved: false, code: 'answer_confidence_write_failed' } : { saved: true, code: null } });
+      }
       return reply(state.receipt);
     }
     if (path.endsWith(`/study-api/sessions/${sessionId}/next`)) {
@@ -111,7 +116,8 @@ try {
     assert.match(await page.locator('[data-confidence-status]').textContent(), /confidence saved/i);
     assert.deepEqual(state.confidenceWrites, [{ sessionId, confidence: 'certain' }]);
     assert.equal(state.writes.length, 1);
-    assert.deepEqual(Object.keys(state.writes[0].body).sort(), ['optionId', 'position', 'requestId']);
+    assert.deepEqual(Object.keys(state.writes[0].body).sort(), ['confidence', 'optionId', 'position', 'requestId'],
+      'confidence travels inside the single answer request');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, name + ' overflow');
     if (process.env.SCREENSHOT_DIR) {
       await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo(0, 0); });
@@ -154,11 +160,12 @@ try {
       await disabled.page.getByRole('button', { name: 'Check answer' }).click();
       await disabled.page.getByRole('heading', { name: 'Correct.', exact: true }).waitFor();
       assert.deepEqual(disabled.state.confidenceWrites, [], 'disabled/unavailable experiment cannot block or write');
+      assert.deepEqual(Object.keys(disabled.state.writes[0].body).sort(), ['optionId', 'position', 'requestId']);
       await disabled.context.close();
     }
   }
   assert.deepEqual(errors, []);
-  console.log('Built static bundle: confidence preservation, pre-answer ordering, retry, fail-soft delivery, beta gating and no replay passed on phone/tablet/desktop. Synthetic fixtures only.');
+  console.log('Built static bundle: confidence sent with the answer, confidence preservation, pre-answer ordering, retry, fail-soft delivery, beta gating and no replay passed on phone/tablet/desktop. Synthetic fixtures only.');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));

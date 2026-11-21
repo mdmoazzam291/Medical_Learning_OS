@@ -5,6 +5,24 @@ const confidenceValues = new Set(["guess", "unsure", "fairly_sure", "certain"]);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 type Fail = (status: number, code: string) => never;
 
+export const isConfidenceValue = (value: unknown) => typeof value === "string" && confidenceValues.has(value);
+
+// Records confidence for the answer just accepted in the same /sessions/:id/answer request.
+// Never throws: a confidence failure must not turn a saved answer into an error.
+export async function recordConfidenceWithAnswer(admin: any, learnerId: string, sessionId: string, confidence: string) {
+  try {
+    const { data: allowed, error: featureError } = await admin.rpc("learner_feature_allowed_v1", { p_user: learnerId, p_feature: "answer_confidence_capture" });
+    if (featureError) return { saved: false, code: "feature_entitlement_unavailable" };
+    if (allowed !== true) return { saved: false, code: "feature_not_enabled" };
+    const { data, error } = await admin.rpc("study_record_answer_confidence_v1", { p_learner: learnerId, p_session: sessionId, p_confidence: confidence });
+    if (error) return { saved: false, code: "answer_confidence_write_failed" };
+    if (data?.error) return { saved: false, code: String(data.error) };
+    return { saved: true, code: null };
+  } catch {
+    return { saved: false, code: "answer_confidence_write_failed" };
+  }
+}
+
 export const isAnswerConfidencePath = (path: string) => path === "/answer-confidence" || path.startsWith("/answer-confidence/");
 
 export async function handleAnswerConfidence({ req, url, path, admin, learnerId, fail, respond, jsonBody }: {

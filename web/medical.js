@@ -503,6 +503,8 @@ async function answerCurrent() {
   const optionId = state.selectedOptionId;
   if (!session || !optionId || state.busy) return;
   const requestId = 'medical:' + session.sessionId + ':' + session.position;
+  // Experimental confidence (beta prompt from answer-confidence-beta.js), sent with the answer itself.
+  const confidence = document.querySelector('#medical-answer-form input[name="answer-confidence"]:checked')?.value || undefined;
   state.busy = true;
   render();
   try {
@@ -525,8 +527,12 @@ async function answerCurrent() {
       receipt = await cloud.answer(session.sessionId, {
         requestId,
         position: session.position,
-        optionId
+        optionId,
+        confidence
       });
+      if (receipt?.answerConfidence) {
+        window.dispatchEvent(new CustomEvent('mlos:answer-confidence', { detail: receipt.answerConfidence }));
+      }
     }
     state = { ...state, busy: false, receipt, memoryJudgment: null, error: null };
     await refreshProgressAfterWrite('Answer saved.');
