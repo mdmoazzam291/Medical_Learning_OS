@@ -25,8 +25,8 @@ try {
     await page.route('https://iyapppmeieqhflnzslao.supabase.co/**', async route => {
       const request = route.request();
       const pathname = new URL(request.url()).pathname;
-      const path = pathname.split('/functions/v1/study-api')[1];
-      const experimentPath = pathname.split('/functions/v1/learner-experiment-api')[1];
+      const experimentPath = pathname.split('/functions/v1/study-api/answer-confidence')[1];
+      const path = experimentPath !== undefined ? undefined : pathname.split('/functions/v1/study-api')[1];
       const method = request.method();
       const fulfill = (body, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
       // Header role discovery is a separate read and must not pollute study-session evidence.

@@ -30,7 +30,7 @@ test('enrolled admins need aal2; unenrolled admins pass unless strict mode is on
 });
 
 test('every admin-gated edge function enforces the assurance rule after the admin check', async () => {
-  for (const path of ['owner-api/index.ts', 'nmc-admin-preview/index.ts', 'review-api/index.ts', 'content-library-api/_shared/handler.js']) {
+  for (const path of ['owner-api/index.ts', 'review-api/index.ts', 'content-library-api/_shared/handler.js']) {
     const source = await readFile(new URL('../supabase/functions/' + path, import.meta.url), 'utf8');
     assert.match(source, /adminAssuranceForToken\(/, path);
     assert.ok(source.indexOf('adminAssuranceForToken(') > source.indexOf('content_admin_required'), path + ' checks MFA after admin status');

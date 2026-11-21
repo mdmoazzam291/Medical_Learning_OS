@@ -50,11 +50,11 @@ async function fixture(viewport, options = {}) {
     const path = new URL(request.url()).pathname;
     const reply = (body, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
     if (path.endsWith('/review-api/me')) return reply({ isAdmin: false, reviewKinds: [] });
-    if (path.endsWith('/learner-experiment-api/status')) return reply({
+    if (path.endsWith('/study-api/answer-confidence/status')) return reply({
       contractId: 'answer-confidence-feature-status-v1', featureKey: 'answer_confidence_capture',
       enabled: state.enabled !== false, authority: 'server_entitlement'
     }, state.statusFailure ? 503 : 200);
-    if (path.endsWith('/learner-experiment-api/confidence')) {
+    if (path.endsWith('/study-api/answer-confidence')) {
       state.confidenceWrites.push(request.postDataJSON());
       return reply(state.confidenceFailure ? { error: 'confidence_unavailable' } : {
         contractId: 'answer-confidence-receipt-v1', type: 'confidence.recorded', confidence: request.postDataJSON().confidence

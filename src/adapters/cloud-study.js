@@ -179,7 +179,7 @@ export function createCloudStudy({ projectUrl, publishableKey, auth, fetchFn = f
       return request('/memory-judgments', { method: 'POST', body: { attemptId, rating } });
     },
     answerConfidence(sessionId, confidence) {
-      return requestFunction('learner-experiment-api', '/confidence', {
+      return request('/answer-confidence', {
         method: 'POST',
         body: { sessionId, confidence }
       });
@@ -187,7 +187,7 @@ export function createCloudStudy({ projectUrl, publishableKey, auth, fetchFn = f
     async exportData() {
       const [core, experimental] = await Promise.all([
         request('/export'),
-        requestFunction('learner-experiment-api', '/export')
+        request('/answer-confidence/export')
       ]);
       return {
         ...core,

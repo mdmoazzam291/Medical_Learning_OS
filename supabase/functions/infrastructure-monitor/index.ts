@@ -1,4 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { shouldAttemptDelivery } from "../../../src/domain/alert-delivery-backoff.js";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
@@ -317,6 +318,19 @@ Deno.serve(async (req: Request) => {
 
   const deliveries = [];
   for (const intent of deliveryIntents) {
+    // Space out retries of a failing alert (15 min doubling to a 24 h ceiling) instead of every run.
+    const { data: lastFailure, count: failedAttempts, error: historyError } = await admin
+      .from("owner_infrastructure_notification_delivery_events")
+      .select("recorded_at", { count: "exact" })
+      .eq("idempotency_key", intent.idempotencyKey)
+      .eq("outcome", "failed")
+      .order("recorded_at", { ascending: false })
+      .limit(1);
+    // If the history read fails, fall through and attempt delivery (fail open for alerts).
+    if (!historyError && !shouldAttemptDelivery({ failedAttempts: failedAttempts ?? 0, lastFailedAt: lastFailure?.[0]?.recorded_at ?? null })) {
+      deliveries.push({ idempotencyKey: intent.idempotencyKey, skipped: "retry_backoff", failedAttempts });
+      continue;
+    }
     try {
       const providerMessageId = await sendAlertNotification(admin, intent);
       const { data, error } = await admin.rpc("owner_monitor_record_notification_delivery_v1", {

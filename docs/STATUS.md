@@ -10,6 +10,9 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-11-22 — Simplification pass (ADR-156), branch only
+- Edge functions 8 → 6: answer confidence moved into study-api, NMC admin preview into owner-api. Owner alert retries backed off (alert email has never been delivered: Resend not configured). `study_learning_event_stream_v1` retirement migration added. Full suite 1,806 pass. Not deployed; see ADR-156 for deploy order.
+
 ### 2026-11-21 — Phone navigation Version 4 (ADR-155), branch `feat/phone-nav-v4`
 - Owner chose Version 4 of the navigation design canvas (05:50 IST). Web pages only; no database or edge-function change.
 - New: `src/domain/phone-navigation.js` (menu model, your-pages, concept shortcuts, search suggestions, resume record), `web/phone-navigation.js` (DOM), `web/study-resume.js` (Study page writes the device-local resume record), styles in `web/navigation.css`.

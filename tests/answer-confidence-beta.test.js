@@ -13,7 +13,7 @@ const readOptional = async path => {
   catch { return ''; }
 };
 const [confidenceApi, cloudStudy, confidenceUi, medicalHtml, publicSurface] = await Promise.all([
-  readOptional('../supabase/functions/learner-experiment-api/index.ts'),
+  readOptional('../supabase/functions/study-api/_shared/answer-confidence.ts'),
   readFile(new URL('../src/adapters/cloud-study.js', import.meta.url), 'utf8'),
   readOptional('../web/answer-confidence-beta.js'),
   readFile(new URL('../web/medical.html', import.meta.url), 'utf8'),
@@ -39,7 +39,9 @@ test('confidence is separate immutable self-report evidence bound to the accepte
   assert.match(migration, /attempt_id uuid not null unique|unique\s*\(attempt_id\)/i);
 });
 
-test('confidence writes are server gated and cannot grant themselves beta access', () => {
+test('confidence writes are server gated and cannot grant themselves beta access', async () => {
+  const studyApi = await readFile(new URL('../supabase/functions/study-api/index.ts', import.meta.url), 'utf8');
+  assert.ok(studyApi.indexOf('handleAnswerConfidence({') > studyApi.indexOf('checkRuntimeAccess(admin, token, learnerId)'), 'confidence routes run only after the sign-in and runtime-access gate');
   assert.match(confidenceApi, /learner_feature_allowed_v1/);
   assert.match(confidenceApi, /answer_confidence_capture/);
   assert.match(confidenceApi, /feature_not_enabled/);
@@ -54,7 +56,7 @@ test('browser asks for confidence before answer and persists only after answer f
   for (const code of ['guess', 'unsure', 'fairly_sure', 'certain']) assert.match(confidenceUi, new RegExp(code));
   assert.match(confidenceUi, /medical-answer-form/);
   assert.match(confidenceUi, /answer-feedback/);
-  assert.match(confidenceUi, /learner-experiment-api/);
+  assert.match(confidenceUi, /study-api\/answer-confidence/);
   assert.match(medicalHtml, /answer-confidence-beta\.js/);
   assert.match(publicSurface, /web\/answer-confidence-beta\.js/);
 });
@@ -63,11 +65,10 @@ test('confidence evidence ships with privacy erasure and composed learner export
   assert.match(migration, /learner-privacy-scope-v9/);
   assert.match(migration, /study_answer_confidence_events/);
   assert.match(migration, /privacy_erase_learner_data/);
-  assert.match(confidenceApi, /path === "\/export"/);
+  assert.match(confidenceApi, /sub === "\/export"/);
   assert.match(confidenceApi, /study_answer_confidence_events/);
   assert.match(cloudStudy, /answerConfidence/);
-  assert.match(cloudStudy, /learner-experiment-api/);
-  assert.match(cloudStudy, /requestFunction\('learner-experiment-api', '\/export'\)/);
+  assert.match(cloudStudy, /request\('\/answer-confidence\/export'\)/);
 });
 
 test('confidence is observational only and does not mutate scoring or recommendation state', () => {

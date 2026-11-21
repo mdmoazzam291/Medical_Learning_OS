@@ -326,17 +326,6 @@
     "sentry",
     "supabase"
   ],
-  "supabase/functions/learner-experiment-api/_shared/runtime-access.ts": [
-    "supabase"
-  ],
-  "supabase/functions/learner-experiment-api/index.ts": [
-    "render",
-    "supabase"
-  ],
-  "supabase/functions/nmc-admin-preview/index.ts": [
-    "render",
-    "supabase"
-  ],
   "supabase/functions/owner-api/_shared/concept-acceptance.js": [
     "supabase"
   ],
@@ -381,6 +370,9 @@
   ],
   "supabase/functions/review-api/index.ts": [
     "render",
+    "supabase"
+  ],
+  "supabase/functions/study-api/_shared/answer-confidence.ts": [
     "supabase"
   ],
   "supabase/functions/study-api/_shared/attempt-review.js": [
@@ -754,6 +746,9 @@
   "supabase/migrations/20261120160000_dataset_concept_matches.sql": [
     "supabase"
   ],
+  "supabase/migrations/20261122010000_retire_learning_event_stream_v1.sql": [
+    "supabase"
+  ],
   "supabase/verification/connected-learning-pilot.sql": [
     "supabase"
   ],
@@ -901,6 +896,9 @@
     "render"
   ],
   "scripts/concept-identity-edits-db-check.js": [
+    "supabase"
+  ],
+  "supabase/functions/owner-api/_shared/nmc-preview.ts": [
     "supabase"
   ],
   "supabase/functions/owner-api/_shared/foundation-edits.js": [

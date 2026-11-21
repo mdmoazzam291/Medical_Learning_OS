@@ -4,6 +4,7 @@ import { acceptConceptDraft } from './_shared/concept-acceptance.js';
 import { conceptDraftRequest } from './_shared/concept-drafts.js';
 import { syllabusBaselineDraftRequest } from './_shared/syllabus-baseline-drafts.js';
 import { readSyllabusReviewPreflight } from './_shared/syllabus-review-preflight.js';
+import { handleNmcPreview, isNmcPreviewPath } from "./_shared/nmc-preview.ts";
 import { readContentCoverage } from './_shared/content-coverage.js';
 import preparationCurriculum from '../../../data/preparation-curriculum.js';
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -217,6 +218,12 @@ Deno.serve(async (req: Request) => {
 
     const url = new URL(req.url);
     const path = routePath(url);
+
+    if (isNmcPreviewPath(path)) {
+      return await handleNmcPreview({ req, url, path, admin, userId: authData.user.id, fail,
+        respond: (status, payload) => response(req, status, payload), jsonBody,
+        isApiError: (e) => e instanceof ApiError });
+    }
 
     if (req.method === "GET" && path === "/audit-events") {
       for (const key of url.searchParams.keys()) if (key !== "limit") fail(400, "query_not_supported");

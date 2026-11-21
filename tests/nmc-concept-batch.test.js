@@ -6,7 +6,7 @@ import {validateBatch,batchSummary,parseAcceptRequest,batchAcceptInput,newConcep
 import {batchReviewMarkup} from '../web/nmc-concept-batch-review.js';
 const raw=readFileSync(new URL('../docs/evidence/2026-11-16-nmc-physiology-concept-batch-v3.json',import.meta.url));
 const batch=JSON.parse(raw);
-const fn=readFileSync(new URL('../supabase/functions/nmc-admin-preview/index.ts',import.meta.url),'utf8');
+const fn=readFileSync(new URL('../supabase/functions/owner-api/_shared/nmc-preview.ts',import.meta.url),'utf8');
 const meta=JSON.parse(readFileSync(new URL('../data/nmc-competency-source-metadata.json',import.meta.url),'utf8')).rows;
 test('Physiology batch covers every Physiology source row with unique keys and labels',()=>{
  validateBatch(batch);

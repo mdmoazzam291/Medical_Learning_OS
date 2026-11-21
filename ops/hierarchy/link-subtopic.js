@@ -5,7 +5,7 @@
 //   node ops/hierarchy/link-subtopic.js --parent <id> --new "Erb's palsy" [--subjects anatomy,orthopaedics]
 //   node ops/hierarchy/link-subtopic.js --unlink <childId>
 //   node ops/hierarchy/link-subtopic.js --check                             # validate only (used by tests)
-// After a change: node ops/nmc/build-admin-learner-preview.js, then repin and redeploy nmc-admin-preview.
+// After a change: node ops/nmc/build-admin-learner-preview.js, then repin and redeploy owner-api (owner-api/_shared/nmc-preview.ts).
 import {readFileSync,writeFileSync} from 'node:fs';
 import {validateHierarchy,addLink,removeLink,subtopicId,nodeKind} from '../../src/domain/concept-hierarchy.js';
 const path=new URL('../../data/concept-hierarchy.json',import.meta.url);

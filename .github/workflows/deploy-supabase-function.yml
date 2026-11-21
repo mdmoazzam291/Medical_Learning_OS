@@ -14,9 +14,7 @@ on:
           - review-api
           - owner-api
           - content-library-api
-          - learner-experiment-api
           - retention-probe-api
-          - nmc-admin-preview
           - infrastructure-monitor
       confirm:
         description: Type the function name again to confirm

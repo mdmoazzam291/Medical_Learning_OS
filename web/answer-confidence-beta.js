@@ -20,7 +20,7 @@ let draft = null;
 async function request(path, { method = 'GET', body, retry = true } = {}) {
   const session = await auth.getSession();
   if (!session?.accessToken) throw Object.assign(new Error('not_authenticated'), { status: 401 });
-  const response = await fetch(`${cloudConfig.projectUrl}/functions/v1/learner-experiment-api${path}`, {
+  const response = await fetch(`${cloudConfig.projectUrl}/functions/v1/study-api/answer-confidence${path}`, {
     method,
     headers: {
       apikey: cloudConfig.publishableKey,
@@ -85,7 +85,7 @@ async function persistPending() {
   const active = pending;
   active.sending = true;
   try {
-    await request('/confidence', {
+    await request('', {
       method: 'POST',
       body: { sessionId: active.sessionId, confidence: active.confidence }
     });

@@ -6,7 +6,7 @@ import {validatePreviewData,parsePreviewFilters,previewPage,NMC_SUBJECT_ORDER} f
 import {learnerPreviewMarkup,conceptLayerMarkup,validPreviewResult} from '../web/nmc-admin-learner-preview.js';
 const raw=readFileSync(new URL('../data/nmc-admin-learner-preview.json',import.meta.url));
 const data=JSON.parse(raw);
-const fn=readFileSync(new URL('../supabase/functions/nmc-admin-preview/index.ts',import.meta.url),'utf8');
+const fn=readFileSync(new URL('../supabase/functions/owner-api/_shared/nmc-preview.ts',import.meta.url),'utf8');
 const pack=JSON.parse(readFileSync(new URL('../data/nmc-learning-foundation-drafts.json',import.meta.url),'utf8'));
 test('preview data is admin-only, valid and lists every registry objective',()=>{
  validatePreviewData(data);
@@ -15,11 +15,13 @@ test('preview data is admin-only, valid and lists every registry objective',()=>
  const byId=new Map(pack.objectives.map(r=>[r.objective.objectiveVersionId,r]));
  for(const i of data.items){const r=byId.get(i.objectiveVersionId);assert.equal(i.objective,r.wording);assert.equal(i.task,r.objective.task);assert.equal(i.assessability,r.assessability);assert.equal(i.reviewState,r.reviewState);assert.equal(i.prerequisiteCodes.length>0,r.objective.prerequisites.length>0);assert.ok(i.topicLabel);}
 });
-test('edge function pins the exact data checksum and requires Admin',()=>{
+test('owner-api NMC preview pins the exact data checksum and requires Admin',()=>{
  const sha=fn.match(/DATA_SHA256 = "([0-9a-f]{64})"/)[1];
  assert.equal(createHash('sha256').update(raw).digest('hex'),sha);
  assert.match(fn,/raw\.githubusercontent\.com\/mdmoazzam291\/Medical_Learning_OS\/[0-9a-f]{40}\/data\/nmc-admin-learner-preview\.json/);
- assert.match(fn,/content_admin_status_v1/);assert.match(fn,/content_admin_required/);
+ const owner=readFileSync(new URL('../supabase/functions/owner-api/index.ts',import.meta.url),'utf8');
+ assert.match(owner,/content_admin_status_v1/);assert.match(owner,/content_admin_required/);
+ assert.ok(owner.indexOf('handleNmcPreview({')>owner.indexOf('adminAssuranceForToken('),'NMC preview routes run only after the admin and two-factor gate');
  assert.doesNotMatch(fn,/\.insert\(|\.update\(|\.delete\(|\.upsert\(/);
 });
 test('filters and grouping',()=>{
