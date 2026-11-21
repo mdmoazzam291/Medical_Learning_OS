@@ -86,3 +86,7 @@ Recovery note: the original 18-table ACL gap included four tables whose explicit
 ## Protected medical relationship registry — applied 2026-10-23
 
 `20261023091436_medical_relationship_registry.sql` adds immutable governed relationship versions/lifecycle receipts, service-only Admin RPCs and a trusted extension to the existing Library snapshot. See `docs/MEDICAL_RELATIONSHIP_REGISTRY.md` for current source/reviewer rights, privacy/export and fail-closed rollback. No clinical rows, grants or attestations are seeded. The owner approved the production release. Provider-ledger version20261023095946 records the exact committed SQL under medical_relationship_registry; its single SQL body SHA25669493ff4704ca3488b87c6a4ae8f09eb7f0ccb9ed2ccae87269a3fb7491ae74b matches this file exactly. See docs/releases/2026-10-23-relationship-registry-release.md. Disposable tests remain distinct from live metadata/permission verification. The Supabase CLI was unavailable in this workspace, so this forward filename uses the observed UTC creation timestamp.
+
+## Event stream v1 retirement — 2026-11-22
+
+`20261122010000_retire_learning_event_stream_v1.sql` was applied through the provider as ledger `20261121205051 retire_learning_event_stream_v1` (single `drop function if exists`, identical body). See ADR-156.
