@@ -197,8 +197,10 @@ export function createCloudStudy({ projectUrl, publishableKey, auth, fetchFn = f
     start({ limit = 15, filter = 'all' } = {}) { return request('/sessions', { method: 'POST', body: { limit, filter } }); },
     session(id) { return request(`/sessions/${encodeURIComponent(id)}`); },
     sessionSummary(id) { return request(`/sessions/${encodeURIComponent(id)}/summary`); },
-    answer(id, { requestId, position, optionId }) {
-      return request(`/sessions/${encodeURIComponent(id)}/answer`, { method: 'POST', body: { requestId, position, optionId } });
+    answer(id, { requestId, position, optionId, confidence }) {
+      const body = { requestId, position, optionId };
+      if (confidence) body.confidence = confidence;
+      return request(`/sessions/${encodeURIComponent(id)}/answer`, { method: 'POST', body });
     },
     visualDetection(id, {
       requestId,

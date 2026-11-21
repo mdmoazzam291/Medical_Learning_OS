@@ -29,3 +29,6 @@
 .library-page .canonical-note-reader{max-width:76ch;margin:14px 0}
 .library-page .canonical-note-outline{margin:14px 0 20px}
 @media(max-width:650px){.canonical-note-reader .canonical-note-outline{padding:12px 14px}.canonical-note-outline ol{grid-template-columns:1fr}.canonical-note-content{line-height:1.7}.canonical-note-content .canonical-note-heading{scroll-margin-top:72px}}
+.note-summary-card .note-summary-sections{margin:4px 0 12px;padding-left:18px}
+.note-summary-card .note-summary-sections li{margin:2px 0}
+.note-summary-card .note-summary-open{display:inline-flex;align-items:center;min-height:44px;font-weight:700}

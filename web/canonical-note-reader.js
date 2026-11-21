@@ -79,3 +79,13 @@ export function renderNoteOutline(sections){
     visible.map(({id,label,level})=>'<li'+(level>2?' class="canonical-outline-child"':'')+
     '><a href="#'+escapeNoteText(id)+'" data-section-title="'+escapeNoteText(id)+'">'+escapeNoteText(label)+'</a></li>').join('')+'</ol></nav>';
 }
+
+// Library shows a note as a card; NeuralVault is the one place a reviewed note is read in full
+// (alongside the learner's private notes and corrections). Section titles only, no bodies.
+export function noteSummaryCard(n,{href,extraAttributes=''}={}){
+  const {sections}=renderCanonicalNote(n.bodyMarkdown||'',{idPrefix:'summary-'+n.noteVersionId});
+  const titles=(sections||[]).filter(s=>s.level<=2).slice(0,8);
+  return '<article class="panel note-summary-card" tabindex="-1" data-note-card="'+escapeNoteText(n.noteVersionId)+'"'+extraAttributes+'><h3>'+escapeNoteText(n.title)+'</h3>'+
+    (titles.length?'<p class="muted">Sections</p><ul class="note-summary-sections">'+titles.map(t=>'<li>'+escapeNoteText(t.label)+'</li>').join('')+'</ul>':'')+
+    '<a class="note-summary-open" href="'+escapeNoteText(href)+'">Read in NeuralVault</a></article>';
+}

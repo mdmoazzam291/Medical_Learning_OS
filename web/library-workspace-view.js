@@ -2,12 +2,14 @@ import { preparationLibrary } from '../src/domain/preparation-pathways.js';
 import { SUBJECT_INDEX, REFERENCES, MEDIA_TYPES } from '../src/domain/app-navigation.js';
 import { prerequisiteLinks, savedViewUrl } from '../src/domain/library-workspaces.js';
 import { escapeText as e } from './navigation-view.js';
-import { renderCanonicalNote, renderNoteOutline } from './canonical-note-reader.js';
+import { renderCanonicalNote, renderNoteOutline, noteSummaryCard } from './canonical-note-reader.js';
 const noteBody = n => {const r=renderCanonicalNote(n.bodyMarkdown,{idPrefix:'workspace-note-'+n.noteVersionId});return '<div class="canonical-note-reader">'+renderNoteOutline(r.sections)+r.html+'</div>';};
 const link = (view, extra = '') => '/web/library.html?view=' + view + extra;
 const noteLink = id => '/web/vault.html?concept=' + encodeURIComponent(id);
 const empty = message => '<div class="workspace-empty"><p>' + message + '</p></div>';
-const note = n => '<article class="panel"><h3>' + e(n.title) + '</h3><small>Published source note · ' + e(n.noteVersionId) + '</small><div class="library-note-body">' + noteBody(n) + '</div><a href="' + noteLink(n.conceptId) + '">Open concept and private notes</a></article>';
+const noteFull = n => '<article class="panel"><h3>' + e(n.title) + '</h3><small>Published source note · ' + e(n.noteVersionId) + '</small><div class="library-note-body">' + noteBody(n) + '</div><a href="' + noteLink(n.conceptId) + '">Open concept and private notes</a></article>';
+// Reading views link to NeuralVault, the single full-note reader; compare and skills keep the body because the activity needs it.
+const note = n => noteSummaryCard(n, { href: noteLink(n.conceptId) });
 function subjects(data, options) {
   const selected = SUBJECT_INDEX.find(x => x.id === options.filters?.subject);
   return '<div class="subject-grid">' + SUBJECT_INDEX.map(s => '<button type="button" data-subject="' + s.id + '" aria-pressed="' + (s.id === selected?.id) + '"><strong>' + e(s.label) + '</strong><small>' + data.questions.filter(q => q.classification.subjects.includes(s.id)).length + ' published questions</small></button>').join('') + '</div>' + (selected ? '<section class="panel"><h2>' + e(selected.label) + '</h2><p>' + e(selected.detail) + '</p><div class="workspace-chips"><button data-module="" aria-pressed="' + !options.module + '">All subject content</button>' + selected.modules.map(m => '<button data-module="' + m.id + '" aria-pressed="' + (options.module === m.id) + '">' + e(m.label) + '</button>').join('') + '</div><p class="muted">Module coverage uses explicit published tags. An empty module does not mean a complete curriculum is available.</p><h3>Related references</h3><div class="workspace-chips">' + selected.tools.map(label => {
@@ -21,7 +23,7 @@ function compare(data, options) {
   return '<p>Compare exact published notes and shared classification. Missing information stays missing.</p><div class="workspace-comparison-select">' + [0, 1, 2].map(choices).join('') + '</div><div class="workspace-comparison">' + selected.filter(Boolean).map(id => {
     const c = data.concepts.find(x => x.conceptId === id);
     if (!c) return '';
-    return '<section class="panel"><h2>' + e(c.label) + '</h2><dl>' + Object.entries(c.classification).map(([k, v]) => '<dt>' + e(k) + '</dt><dd>' + e(v.join(', ') || 'Not tagged') + '</dd>').join('') + '</dl>' + (data.notes.filter(n => n.conceptId === id).map(note).join('') || '<p>No published note for this concept.</p>') + '</section>';
+    return '<section class="panel"><h2>' + e(c.label) + '</h2><dl>' + Object.entries(c.classification).map(([k, v]) => '<dt>' + e(k) + '</dt><dd>' + e(v.join(', ') || 'Not tagged') + '</dd>').join('') + '</dl>' + (data.notes.filter(n => n.conceptId === id).map(noteFull).join('') || '<p>No published note for this concept.</p>') + '</section>';
   }).join('') + '</div>';
 }
 function foundation(data) {
@@ -54,6 +56,6 @@ export function workspaceMarkup(view, data, options = {}) {
   if (view === 'recall') return recall(data, options);
   if (view === 'savedviews') return saved(options.library || data, options);
   if (view === 'cases') return '<p>Published clinical vignettes retain their original facts. Open a case question below for server-scored practice. Progressive findings appear only when reviewed sequential-case content is supplied.</p>';
-  if (view === 'skills') return '<p>Use the reviewed skill or viva note as a self-review checklist. Keep your observations in private notes; this does not certify a clinical skill.</p>' + (data.notes.map(note).join('') || empty('No published skills or viva reference notes match this selection.'));
+  if (view === 'skills') return '<p>Use the reviewed skill or viva note as a self-review checklist. Keep your observations in private notes; this does not certify a clinical skill.</p>' + (data.notes.map(noteFull).join('') || empty('No published skills or viva reference notes match this selection.'));
   return '';
 }

@@ -20,7 +20,7 @@ import { buildServerScoredVisualDetectionEvent } from "./_shared/visual-detectio
 import { buildSessionSummary } from "./_shared/session-summary.js";
 import { readLearnerNavigation } from "./_shared/learner-navigation.js";
 import { readLearnerAttemptReview } from "./_shared/attempt-review.js";
-import { handleAnswerConfidence, isAnswerConfidencePath } from "./_shared/answer-confidence.ts";
+import { handleAnswerConfidence, isAnswerConfidencePath, isConfidenceValue, recordConfidenceWithAnswer } from "./_shared/answer-confidence.ts";
 import { quotaBucketForRoute } from "../../../src/domain/access-protection.js";
 import { embedWatermark, watermarkCode } from "../../../src/domain/content-watermark.js";
 
@@ -2956,7 +2956,10 @@ Deno.serve(async (req: Request) => {
         return response(req, 200, await sessionState(sessionId));
       }
 
-      exactFields(input, ["requestId", "position", "optionId"]);
+      // Optional experimental confidence (beta). Validated up front; recorded after the attempt is saved.
+      exactFields(input, ["requestId", "position", "optionId"], ["confidence"]);
+      const hasConfidence = "confidence" in input;
+      if (hasConfidence && !isConfidenceValue(input.confidence)) fail(400, "answer_confidence_invalid");
       const requestId = identifier(input.requestId);
       const optionId = identifier(input.optionId);
       const position = integer(input.position, 0, 49);
@@ -3075,6 +3078,11 @@ Deno.serve(async (req: Request) => {
         });
       }
 
+      if (hasConfidence) {
+        // Observational only: recorded after the attempt, scoring and revision; never changes them.
+        const answerConfidence = await recordConfidenceWithAnswer(admin, learnerId, sessionId, String(input.confidence));
+        return response(req, 200, { ...storedReceipt, answerConfidence });
+      }
       return response(req, 200, storedReceipt);
     }
 

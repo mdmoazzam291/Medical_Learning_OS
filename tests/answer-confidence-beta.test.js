@@ -80,3 +80,16 @@ test('confidence is observational only and does not mutate scoring or recommenda
   assert.match(migration, /'scoringAuthority',false/);
   assert.match(migration, /'recommendationAuthority',false/);
 });
+
+test('confidence can travel inside the answer request without changing the attempt', async () => {
+  const studyApi = await readFile(new URL('../supabase/functions/study-api/index.ts', import.meta.url), 'utf8');
+  const medical = await readFile(new URL('../web/medical.js', import.meta.url), 'utf8');
+  assert.match(studyApi, /exactFields\(input, \["requestId", "position", "optionId"\], \["confidence"\]\)/);
+  assert.match(studyApi, /answer_confidence_invalid/);
+  assert.ok(studyApi.indexOf('recordConfidenceWithAnswer(admin') > studyApi.indexOf('"study_record_attempt"'),
+    'confidence is recorded only after the attempt is saved');
+  assert.match(confidenceApi, /learner_feature_allowed_v1[\s\S]*recordConfidenceWithAnswer|recordConfidenceWithAnswer[\s\S]*learner_feature_allowed_v1/);
+  assert.match(cloudStudy, /if \(confidence\) body\.confidence = confidence/);
+  assert.match(medical, /name="answer-confidence"\]:checked/);
+  assert.match(confidenceUi, /mlos:answer-confidence/);
+});

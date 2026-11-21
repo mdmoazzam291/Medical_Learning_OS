@@ -10,6 +10,9 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-11-22 — Confidence with the answer; NeuralVault single reader (ADR-157)
+- Branch `feat/confidence-in-answer-and-vault-reader`. Tests 1,809 pass; check passes; confidence, library, content-workspace, references, vault, navigation, study-entry and correction browser checks pass locally (Chromium). Needs study-api deploy + web build.
+
 ### 2026-11-22 — Simplification pass (ADR-156), deployed
 - Merged as #528 (`4764678`). Deployed from main by the deploy workflow on owner go-ahead (2026-11-22 01:51 IST): study-api v58, owner-api v31, infrastructure-monitor v8; web rebuilt by Workers Builds. New routes answer 401 unauthenticated.
 - Alert backoff verified: the 20:45 UTC monitor run completed (snapshots updated) and recorded no failed delivery events (previously 3 per run). Alert email still needs `RESEND_API_KEY` and `MLOS_ALERT_FROM`.

@@ -42,3 +42,24 @@ test('content remains explicit and readable without invented facts or metadata',
  assert.equal(escapeNoteText('<p>"'), '&lt;p&gt;&quot;');
  assert.equal(renderNoteOutline([]),'');
 });
+
+test('library note summary card links to NeuralVault and never renders the note body', async () => {
+  const { noteSummaryCard } = await import('../web/canonical-note-reader.js');
+  const html = noteSummaryCard({ noteVersionId: 'n1@1', title: 'Shock <b>', bodyMarkdown: '## Definition\nSecret body text\n## Causes\nMore body' }, { href: '/web/vault.html?concept=c1' });
+  assert.match(html, /Read in NeuralVault/);
+  assert.match(html, /href="\/web\/vault\.html\?concept=c1"/);
+  assert.match(html, /<li>Definition<\/li><li>Causes<\/li>/);
+  assert.doesNotMatch(html, /Secret body text|More body/);
+  assert.doesNotMatch(html, /<b>/);
+  assert.match(html, /data-note-card="n1@1"/);
+});
+
+test('library reading views use summary cards; compare and skills keep the full note', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const lib = await readFile(new URL('../web/library.js', import.meta.url), 'utf8');
+  const ws = await readFile(new URL('../web/library-workspace-view.js', import.meta.url), 'utf8');
+  assert.match(lib, /noteSummaryCard\(n,/);
+  assert.doesNotMatch(lib, /renderCanonicalNote/);
+  assert.match(ws, /const note = n => noteSummaryCard/);
+  assert.equal((ws.match(/map\(noteFull\)/g) || []).length, 2);
+});
