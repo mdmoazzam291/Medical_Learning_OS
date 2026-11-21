@@ -20,6 +20,7 @@ import { buildServerScoredVisualDetectionEvent } from "./_shared/visual-detectio
 import { buildSessionSummary } from "./_shared/session-summary.js";
 import { readLearnerNavigation } from "./_shared/learner-navigation.js";
 import { readLearnerAttemptReview } from "./_shared/attempt-review.js";
+import { handleAnswerConfidence, isAnswerConfidencePath } from "./_shared/answer-confidence.ts";
 import { quotaBucketForRoute } from "../../../src/domain/access-protection.js";
 import { embedWatermark, watermarkCode } from "../../../src/domain/content-watermark.js";
 
@@ -1077,6 +1078,11 @@ Deno.serve(async (req: Request) => {
 
     const url = new URL(req.url);
     const path = routePath(url);
+
+    if (isAnswerConfidencePath(path)) {
+      return await handleAnswerConfidence({ req, url, path, admin, learnerId, fail,
+        respond: (status, payload) => response(req, status, payload), jsonBody });
+    }
 
     if (req.method === "GET" && path === "/features") {
       if (url.search) fail(400, "query_not_supported");

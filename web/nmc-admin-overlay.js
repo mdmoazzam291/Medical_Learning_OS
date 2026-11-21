@@ -1,6 +1,6 @@
 // Admin-only NMC foundation panel for learner pages (Library, NMC topics, Vault).
 // Shown only after the server confirms the signed-in user is an Admin; data comes from the
-// Admin-gated nmc-admin-preview function, which refuses everyone else. Nothing is published to learners.
+// Admin-gated owner-api NMC preview routes, which refuses everyone else. Nothing is published to learners.
 // Data loads only when the Admin opens the panel.
 import {mountLearnerPreview} from './nmc-admin-learner-preview.js';
 import {resolveAdminAccess} from './navigation-access.js';

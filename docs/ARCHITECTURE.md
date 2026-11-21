@@ -134,7 +134,7 @@ Database work remains forward-only from the existing timestamped Supabase migrat
 
 The Learning Event Ledger in the architecture diagram is a **logical replay boundary**, not a requirement that every event live in one database table.
 
-`study_learning_event_stream_v1` is the first canonical adapter over existing learner-history stores. Digital Twin projections should eventually consume this contract, or a later explicitly versioned successor, instead of independently querying ad hoc tables.
+`study_learning_event_stream_v1` was the first canonical adapter over existing learner-history stores. It was retired on 2026-11-22 (`20261122010000_retire_learning_event_stream_v1.sql`); `study_learning_event_stream_v2` is the current contract and keeps every v1 family. Digital Twin projections should eventually consume this contract, or a later explicitly versioned successor, instead of independently querying ad hoc tables.
 
 This boundary preserves three distinctions:
 1. observed learner evidence;
