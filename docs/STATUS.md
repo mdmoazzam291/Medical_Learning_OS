@@ -10,6 +10,11 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-11-22 — Navigation fixes after deep recheck
+- Study › Study Now now opens the Study Now card (`/web/medical.html`) instead of jumping past it to the question browser; same for the header search action "Start Study Now".
+- Library › My Notes renamed NeuralVault (the single full-note reader, ADR-157); Concept Notes described as "Browse notes"; phone concept shortcut "Read note" opens NeuralVault directly (replaces separate Notes and My notes, 6 → 5 shortcuts).
+- Tests 1,809 pass; navigation, public navigation, UX journey, study entry, vault and content-workspace browser checks pass locally.
+
 ### 2026-11-22 — Confidence with the answer; NeuralVault single reader (ADR-157)
 - Branch `feat/confidence-in-answer-and-vault-reader`. Tests 1,809 pass; check passes; confidence, library, content-workspace, references, vault, navigation, study-entry and correction browser checks pass locally (Chromium). Needs study-api deploy + web build.
 

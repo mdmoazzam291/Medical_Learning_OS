@@ -15,7 +15,7 @@ const GROUPS = Object.freeze({
 const DESCRIPTIONS = Object.freeze({
   'home:today': 'Your next step', 'home:resume': 'Pick up the last session', 'home:progress': 'Trends over weeks', 'home:recent': 'What you did lately', 'home:material': 'What is new to study',
   'study:practice': 'Best next set for you', 'study:mistakes': 'Questions you got wrong', 'study:revision': 'Spaced reviews', 'study:build': 'Build a question set', 'study:recall': 'Active recall', 'study:cases': 'Case-based reasoning', 'study:images': 'Spot the diagnosis', 'study:skills': 'Oral and practical prep', 'study:subjects': 'Study by subject',
-  'library:overview': 'Find any concept', 'library:subjects': 'NMC subjects and topics', 'library:notes': 'Read and annotate', 'library:questions': 'Question bank', 'library:graph': 'How concepts connect', 'library:atlas': 'Anatomy and images', 'library:media': 'Videos and figures', 'library:references': 'Normal values and scores', 'library:compare': 'Side by side', 'library:foundation': 'What to learn first', 'library:mynotes': 'Your annotations', 'library:savedviews': 'Saved filters',
+  'library:overview': 'Find any concept', 'library:subjects': 'NMC subjects and topics', 'library:notes': 'Browse notes', 'library:questions': 'Question bank', 'library:graph': 'How concepts connect', 'library:atlas': 'Anatomy and images', 'library:media': 'Videos and figures', 'library:references': 'Normal values and scores', 'library:compare': 'Side by side', 'library:foundation': 'What to learn first', 'library:mynotes': 'Read notes with your own notes', 'library:savedviews': 'Saved filters',
   'exams:simulator': 'Full-length mocks', 'exams:dna': 'Past-year patterns', 'exams:past': 'Your attempts', 'exams:autopsy': 'Analyse a grand test', 'exams:rules': 'Dates and pattern'
 });
 
@@ -58,12 +58,12 @@ export function conceptShortcuts(conceptId, current = {}) {
   if (!conceptId) return [];
   const c = encodeURIComponent(conceptId);
   const links = [
-    ['Notes', 'library', 'notes', '/web/library.html?view=notes&concept=' + c],
+    // NeuralVault is the single full-note reader (ADR-157), so "Read note" opens it directly.
+    ['Read note', 'library', 'mynotes', '/web/vault.html?concept=' + c],
     ['Questions', 'library', 'questions', '/web/library.html?view=questions&concept=' + c],
     ['Flashcards', 'study', 'recall', '/web/library.html?view=recall&master=study&concept=' + c],
     ['Graph', 'library', 'graph', '/web/library.html?view=graph&concept=' + c],
-    ['Compare', 'library', 'compare', '/web/library.html?view=compare&concept=' + c],
-    ['My notes', 'library', 'mynotes', '/web/vault.html?concept=' + c]
+    ['Compare', 'library', 'compare', '/web/library.html?view=compare&concept=' + c]
   ];
   return links.map(([label, master, section, href]) => ({ label, href, current: current.master === master && current.section === section }));
 }
@@ -91,7 +91,7 @@ export function areaMenuModel(area, { isAdmin = false, current = {}, visits = {}
 
 // Header search suggestions: things to do and pages to go to, matched by words.
 const ACTIONS = Object.freeze([
-  { label: 'Start Study Now', detail: 'Best next set for you', href: '/web/medical.html#question-browser', words: 'start study now practice questions next' },
+  { label: 'Start Study Now', detail: 'Best next set for you', href: '/web/medical.html', words: 'start study now practice questions next' },
   { label: 'Start mistake review', detail: 'Questions you got wrong', href: '/web/workspace.html?master=study&section=mistakes', words: 'start mistake mistakes wrong review' },
   { label: 'Start revision', detail: 'Spaced reviews', href: '/web/workspace.html?master=study&section=revision', words: 'start revision revise spaced review due' },
   { label: 'Start a timed test', detail: 'Exam simulator', href: '/web/exam.html', words: 'start timed test mock exam simulator grand' },
