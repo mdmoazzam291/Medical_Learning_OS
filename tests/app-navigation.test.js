@@ -141,3 +141,15 @@ test('Glass survives reload and palette and appearance edits without losing pins
   assert.equal(changePreference(sage, { type: 'theme' }).surfaceStyle, 'glass');
   assert.equal(changePreference(glass, { type: 'surfaceStyle', value: 'invalid' }).surfaceStyle, 'standard');
 });
+
+test('merged tools keep old links working and highlight their new parent', async () => {
+  const { routeIdentity, navigationFor } = await import('../src/domain/app-navigation.js');
+  assert.deepEqual(routeIdentity('/web/library.html', '?view=atlas'), { master: 'library', section: 'media' });
+  assert.deepEqual(routeIdentity('/web/workspace.html', '?master=exams&section=autopsy'), { master: 'exams', section: 'past' });
+  const lib = navigationFor('library');
+  assert.ok(!lib.some(r => r.id === 'atlas'));
+  assert.equal(lib.find(r => r.id === 'graph').children.length, 0, 'Graph stays one tap; Prerequisite Paths stays its own entry');
+  assert.equal(lib.find(r => r.id === 'media').children[0].id, 'atlas');
+  assert.ok(!navigationFor('exams').some(r => r.id === 'autopsy'));
+  assert.ok(!navigationFor('home').some(r => r.id === 'material'));
+});

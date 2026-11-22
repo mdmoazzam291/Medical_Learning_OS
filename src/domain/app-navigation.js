@@ -20,9 +20,9 @@ const libraryRows = [
   item('subjects', 'Subjects & Topics', 'subjects', library('subjects'), [item('index', 'Subject Index', 'subjects', library('subjects'), SUBJECT_INDEX.map(s => item(s.id, s.label, 'book', library('subjects', '&subject=' + s.id), s.modules.map(m => item(m.id, m.label, 'book', library('subjects', '&subject=' + s.id + '&module=' + m.id))))))]),
   item('notes', 'Concept Notes', 'book', library('notes')),
   item('questions', 'Questions', 'questions', library('questions')),
+  // Merged 2026-11-22: Atlas sits under Media Library (anatomy media with system/organ filters).
   item('graph', 'Knowledge Graph', 'graph', library('graph')),
-  item('atlas', 'Atlas', 'atlas', library('atlas'), [item('systems', 'Systems & organs', 'atlas', library('atlas'))]),
-  item('media', 'Media Library', 'image', library('media'), MEDIA_TYPES.map(m => item(m.id, m.label, 'image', library('media', '&category=' + m.id)))),
+  item('media', 'Media Library', 'image', library('media'), [item('atlas', 'Anatomy atlas (systems & organs)', 'atlas', library('atlas')), ...MEDIA_TYPES.map(m => item(m.id, m.label, 'image', library('media', '&category=' + m.id)))]),
   item('references', 'Reference Tools', 'reference', library('references'), [item('index', 'Reference Index', 'reference', library('references'), REFERENCES.map(r => item(r.id, r.label, 'reference', library('references', '&reference=' + r.id))))]),
   item('compare', 'Compare Concepts', 'compare', library('compare')),
   item('foundation', 'Prerequisite Paths', 'path', library('foundation')),
@@ -38,7 +38,7 @@ export const MASTERS = Object.freeze([
   { id: 'admin', label: 'Master Admin', icon: 'settings', href: '/web/admin.html', adminOnly: true }
 ]);
 const SECTIONS = {
-  home: [item('today', 'Today', 'home', '/'), item('resume', 'Resume', 'play', '/web/medical.html'), item('progress', 'Progress', 'graph', workspace('home', 'progress')), item('recent', 'Recent Activity', 'clock', workspace('home', 'recent')), item('material', 'Published Material', 'book', library('notes'))],
+  home: [item('today', 'Today', 'home', '/'), item('resume', 'Resume', 'play', '/web/medical.html'), item('progress', 'Progress', 'graph', workspace('home', 'progress')), item('recent', 'Recent Activity', 'clock', workspace('home', 'recent'))],
   study: [
     item('practice', 'Study Now', 'play', '/web/medical.html'),
     item('subjects', 'Subjects & Topics', 'subjects', library('subjects', '&master=study'), SUBJECT_INDEX.map(s => item(s.id, s.label, 'book', library('subjects', '&master=study&subject=' + s.id), s.modules.map(m => item(m.id, m.label, 'book', library('subjects', '&master=study&subject=' + s.id + '&module=' + m.id)))))),
@@ -48,7 +48,7 @@ const SECTIONS = {
     ...[['recall', 'Recall & Flashcards', 'book'], ['cases', 'Clinical Cases', 'cases'], ['images', 'Image Drills', 'image'], ['skills', 'Skills & Viva', 'skills']].map(([id, label, icon]) => item(id, label, icon, library(id, '&master=study')))
   ],
   library: libraryRows,
-  exams: [item('simulator', 'Simulator', 'exam', '/web/exam.html'), item('dna', 'Exam DNA / PYQs', 'graph', workspace('exams', 'dna')), item('past', 'Past Runs', 'clock', workspace('exams', 'past')), item('autopsy', 'GT Autopsy', 'repair', workspace('exams', 'autopsy')), item('rules', 'Exam Plan & Rules', 'settings', workspace('exams', 'rules'))],
+  exams: [item('simulator', 'Simulator', 'exam', '/web/exam.html'), item('dna', 'Exam DNA / PYQs', 'graph', workspace('exams', 'dna')), item('past', 'Past Runs', 'clock', workspace('exams', 'past')), item('rules', 'Exam Plan & Rules', 'settings', workspace('exams', 'rules'))],
   account: [item('overview', 'Overview', 'user', '/web/account.html'), item('preferences', 'Preferences', 'settings', workspace('account', 'preferences')), item('security', 'Sign-in & Security', 'settings', '/web/account.html#security'), item('data', 'My Data', 'reference', workspace('account', 'data')), item('research', 'Research Participation', 'cases', '/web/account.html#research')],
   admin: [
     item('overview', 'Overview', 'home', '/web/admin.html', [
@@ -148,8 +148,8 @@ export function navigationHrefMatches(href, currentHref) {
 export function routeIdentity(pathname, search = '', hash = '') {
   pathname = canonicalPagePath(pathname);
   const p = new URLSearchParams(search);
-  if (pathname.endsWith('/workspace.html')) { const master = MASTERS.some(x => x.id === p.get('master')) ? p.get('master') : 'home'; const section = (SECTIONS[master] || []).some(x => x.id === p.get('section')) ? p.get('section') : SECTIONS[master][0].id; return { master, section }; }
-  if (pathname.endsWith('/library.html')) { if (p.get('build') === '1') return { master: 'study', section: 'build' }; const view = p.get('view') || 'overview'; if (p.get('master') === 'study' && view === 'subjects') return { master: 'study', section: 'subjects' }; return ['recall', 'cases', 'images', 'skills'].includes(view) ? { master: 'study', section: view } : { master: 'library', section: libraryRows.some(x => x.id === view) ? view : 'overview' }; }
+  if (pathname.endsWith('/workspace.html')) { const master = MASTERS.some(x => x.id === p.get('master')) ? p.get('master') : 'home'; const asked = master === 'exams' && p.get('section') === 'autopsy' ? 'past' : p.get('section'); const section = (SECTIONS[master] || []).some(x => x.id === asked) ? asked : SECTIONS[master][0].id; return { master, section }; }
+  if (pathname.endsWith('/library.html')) { if (p.get('build') === '1') return { master: 'study', section: 'build' }; const view = p.get('view') || 'overview'; if (p.get('master') === 'study' && view === 'subjects') return { master: 'study', section: 'subjects' }; if (['recall', 'cases', 'images', 'skills'].includes(view)) return { master: 'study', section: view }; const merged = { atlas: 'media' }; return { master: 'library', section: merged[view] || (libraryRows.some(x => x.id === view) ? view : 'overview') }; }
   if (pathname.endsWith('/vault.html')) return { master: 'library', section: 'mynotes' };
   if (pathname.endsWith('/nmc-catalogue.html')) return { master: 'library', section: 'subjects' };
   if (pathname.endsWith('/medical.html')) return { master: 'study', section: 'practice' };
