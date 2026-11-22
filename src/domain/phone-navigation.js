@@ -6,16 +6,16 @@ import { navigationFor, MASTERS } from './app-navigation.js';
 export const PHONE_AREAS = Object.freeze(['home', 'study', 'library', 'exams']);
 
 const GROUPS = Object.freeze({
-  home: [['', ['today', 'resume', 'progress', 'recent', 'material']]],
+  home: [['', ['today', 'resume', 'progress', 'recent']]],
   study: [['Start', ['practice', 'mistakes', 'revision']], ['Practise', ['build', 'recall', 'cases', 'images', 'skills']], ['Browse', ['subjects']]],
-  library: [['Browse', ['overview', 'subjects', 'notes', 'questions']], ['Visual', ['graph', 'atlas', 'media']], ['Tools', ['references', 'compare', 'foundation']], ['Yours', ['mynotes', 'savedviews']]],
-  exams: [['', ['simulator', 'dna', 'past', 'autopsy', 'rules']]]
+  library: [['Browse', ['overview', 'subjects', 'notes', 'questions']], ['Visual', ['graph', 'media']], ['Tools', ['references', 'compare', 'foundation']], ['Yours', ['mynotes', 'savedviews']]],
+  exams: [['', ['simulator', 'dna', 'past', 'rules']]]
 });
 
 const DESCRIPTIONS = Object.freeze({
   'home:today': 'Your next step', 'home:resume': 'Pick up the last session', 'home:progress': 'Trends over weeks', 'home:recent': 'What you did lately', 'home:material': 'What is new to study',
   'study:practice': 'Best next set for you', 'study:mistakes': 'Questions you got wrong', 'study:revision': 'Spaced reviews', 'study:build': 'Build a question set', 'study:recall': 'Active recall', 'study:cases': 'Case-based reasoning', 'study:images': 'Spot the diagnosis', 'study:skills': 'Oral and practical prep', 'study:subjects': 'Study by subject',
-  'library:overview': 'Find any concept', 'library:subjects': 'NMC subjects and topics', 'library:notes': 'Browse notes', 'library:questions': 'Question bank', 'library:graph': 'How concepts connect', 'library:atlas': 'Anatomy and images', 'library:media': 'Videos and figures', 'library:references': 'Normal values and scores', 'library:compare': 'Side by side', 'library:foundation': 'What to learn first', 'library:mynotes': 'Read notes with your own notes', 'library:savedviews': 'Saved filters',
+  'library:overview': 'Find any concept', 'library:subjects': 'NMC subjects and topics', 'library:notes': 'Browse notes', 'library:questions': 'Question bank', 'library:graph': 'How concepts connect', 'library:atlas': 'Anatomy and images', 'library:media': 'Anatomy atlas, videos and figures', 'library:references': 'Normal values and scores', 'library:compare': 'Side by side', 'library:foundation': 'What to learn first', 'library:mynotes': 'Read notes with your own notes', 'library:savedviews': 'Saved filters',
   'exams:simulator': 'Full-length mocks', 'exams:dna': 'Past-year patterns', 'exams:past': 'Your attempts', 'exams:autopsy': 'Analyse a grand test', 'exams:rules': 'Dates and pattern'
 });
 

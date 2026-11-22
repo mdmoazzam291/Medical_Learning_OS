@@ -5,10 +5,12 @@ import { escapeText as e } from '/web/navigation-view.js';
 import { createSupabaseAuth } from '/src/adapters/supabase-auth.js';
 import { createCloudStudy } from '/src/adapters/cloud-study.js';
 import { cloudConfig } from '/web/cloud-config.js';
-const identity = routeIdentity(location.pathname, location.search), root = document.querySelector('#workspace-app');
+const routed = routeIdentity(location.pathname, location.search);
+// Old GT Autopsy links (section=autopsy) highlight Past Runs but still show only completed runs.
+const identity = routed.master === 'exams' && new URLSearchParams(location.search).get('section') === 'autopsy' ? { ...routed, section: 'autopsy' } : routed, root = document.querySelector('#workspace-app');
 const auth = createSupabaseAuth(cloudConfig), cloud = createCloudStudy({ ...cloudConfig, auth }), prefs = preferenceStore();
 let data = null, loading = false, user = null;
-document.querySelector('#workspace-title').textContent = navigationFor(identity.master).find(s => s.id === identity.section)?.label || 'Your workspace';
+document.querySelector('#workspace-title').textContent = navigationFor(identity.master).find(s => s.id === identity.section)?.label || (identity.section === 'autopsy' ? 'GT Autopsy' : 'Your workspace');
 function render() { root.innerHTML = identity.section === 'preferences' ? preferencesContent(prefs.read(), prefs.persistence) : workspaceContent(identity.section, data || {}); }
 function activityOffset() {
   const value = new URLSearchParams(location.search).get('offset') || '0';

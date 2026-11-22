@@ -10,6 +10,13 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-11-22 — Navigation merges (owner "Go", 12:17 IST)
+- Exams › GT Autopsy merged into Past Runs: completed runs open their GT Autopsy; old `section=autopsy` links still show completed runs only.
+- Home › Published Material removed (identical to Library › Concept Notes).
+- Library › Atlas moved under Media Library as "Anatomy atlas"; `view=atlas` still works and highlights Media Library.
+- Not merged: Prerequisite Paths into Knowledge Graph — nesting would make Graph a folder (one extra tap) and the graph's learning view is concept-centred, not the whole-library list.
+- Tests 1,810 pass; navigation, UX journey, content workspace, library, exam and public navigation browser checks pass locally.
+
 ### 2026-11-22 — Navigation fixes after deep recheck
 - Study › Study Now now opens the Study Now card (`/web/medical.html`) instead of jumping past it to the question browser; same for the header search action "Start Study Now".
 - Library › My Notes renamed NeuralVault (the single full-note reader, ADR-157); Concept Notes described as "Browse notes"; phone concept shortcut "Read note" opens NeuralVault directly (replaces separate Notes and My notes, 6 → 5 shortcuts).
