@@ -26,7 +26,7 @@ const libraryRows = [
   item('references', 'Reference Tools', 'reference', library('references'), [item('index', 'Reference Index', 'reference', library('references'), REFERENCES.map(r => item(r.id, r.label, 'reference', library('references', '&reference=' + r.id))))]),
   item('compare', 'Compare Concepts', 'compare', library('compare')),
   item('foundation', 'Prerequisite Paths', 'path', library('foundation')),
-  item('mynotes', 'My Notes', 'edit', '/web/vault.html'),
+  item('mynotes', 'NeuralVault', 'edit', '/web/vault.html'),
   item('savedviews', 'Saved Views', 'pin', library('savedviews'))
 ];
 export const MASTERS = Object.freeze([
@@ -40,7 +40,7 @@ export const MASTERS = Object.freeze([
 const SECTIONS = {
   home: [item('today', 'Today', 'home', '/'), item('resume', 'Resume', 'play', '/web/medical.html'), item('progress', 'Progress', 'graph', workspace('home', 'progress')), item('recent', 'Recent Activity', 'clock', workspace('home', 'recent')), item('material', 'Published Material', 'book', library('notes'))],
   study: [
-    item('practice', 'Study Now', 'play', '/web/medical.html#question-browser'),
+    item('practice', 'Study Now', 'play', '/web/medical.html'),
     item('subjects', 'Subjects & Topics', 'subjects', library('subjects', '&master=study'), SUBJECT_INDEX.map(s => item(s.id, s.label, 'book', library('subjects', '&master=study&subject=' + s.id), s.modules.map(m => item(m.id, m.label, 'book', library('subjects', '&master=study&subject=' + s.id + '&module=' + m.id)))))),
     item('build', 'Questions', 'questions', '/web/library.html?view=questions&master=study&build=1'),
     item('mistakes', 'Mistake Review', 'repair', workspace('study', 'mistakes')),

@@ -34,11 +34,13 @@ test('current page, pins and pinned rows from other areas are marked', () => {
 
 test('concept shortcuts keep the same canonical concept across views and are escaped', () => {
   const links = conceptShortcuts('a b&c', { master: 'library', section: 'questions' });
-  assert.equal(links.length, 6);
+  assert.equal(links.length, 5);
+  assert.equal(links[0].label, 'Read note');
+  assert.match(links[0].href, /^\/web\/vault\.html\?concept=/);
   assert.ok(links.every(l => l.href.includes('concept=a%20b%26c')));
   assert.deepEqual(links.filter(l => l.current).map(l => l.label), ['Questions']);
   assert.deepEqual(conceptShortcuts(''), []);
-  assert.equal(areaMenuModel('study', { conceptId: 'x', conceptLabel: 'X' }).concept.links.length, 6);
+  assert.equal(areaMenuModel('study', { conceptId: 'x', conceptLabel: 'X' }).concept.links.length, 5);
   assert.equal(areaMenuModel('study').concept, null);
 });
 

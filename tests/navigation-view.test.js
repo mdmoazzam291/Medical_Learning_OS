@@ -134,7 +134,7 @@ test('standalone Study Practice remains selected on its landing page despite its
     phone: true, master: 'study', section: 'practice', prefs: { expanded: false },
     currentHref: '/web/medical.html'
   });
-  assert.match(collapsed, /href="\/web\/medical.html#question-browser" aria-label="Study Now"[^>]*aria-current="page"/);
+  assert.match(collapsed, /href="\/web\/medical.html" aria-label="Study Now"[^>]*aria-current="page"/);
 });
 
 
