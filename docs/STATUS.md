@@ -10,6 +10,12 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-11-22 — Alert delivery log retention (ADR-158, owner "Yes" 21:36 IST)
+- Migration `20261122160000_alert_delivery_log_retention.sql`: failed alert-delivery rows older than 30 days are pruned daily by a service-role function on pg_cron; updates and ad-hoc deletes stay blocked; `sent` rows are permanent.
+- Expected effect on apply: removes 2,888 of 11,279 rows (all failed); the log then stays at about 30 days.
+- Tests 1,813 pass (3 new in `tests/alert-delivery-log-retention.test.js`); `npm run check` passes after recording the migration in the coupling baseline.
+- Not yet: rolled-back production trial (the Supabase confirmation prompt went unanswered), CI, merge, apply.
+
 ### 2026-11-22 — Navigation merges (owner "Go", 12:17 IST)
 - Exams › GT Autopsy merged into Past Runs: completed runs open their GT Autopsy; old `section=autopsy` links still show completed runs only.
 - Home › Published Material removed (identical to Library › Concept Notes).

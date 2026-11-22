@@ -1,6 +1,6 @@
 # AI handoff — current state
 
-Checked: 2026-11-21T20:55Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
+Checked: 2026-11-22T16:20Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
 ## Owner standing instructions
 - Complete the NMC foundation and necessary follow-up tasks; no private-bank question import yet.
@@ -16,6 +16,11 @@ Checked: 2026-11-21T20:55Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Source exceptions: printed codes are stored unchanged; resolutions live in `data/nmc-reference-overlay.json` (7 search aliases, 2 heading groups, 2 official replacements, 1 deletion). `validateFoundationDrafts(pack, catalogue, overlay)` requires the overlay and checks every exception binding against its overlay row. PS 2.1*: alias PS2.1 accepted for search only; the asterisk's meaning is unresolved.
 - Concepts: 1,543 accepted private identities (learner catalogue has 1 concept). Subject-only revisions via `concept_subject_revision_batch_v1`; current identity = view `content_concept_current_identities`. 328 concepts revised (462 subjects added) on 2026-11-17.
 - Production: owner-api v28 (2026-11-19, from `ebae810`) serves registry @28; edit routes `/concept-identity-edits`, `/foundation-objective-edits`); nmc-admin-preview v32 (@28 Admin learner preview, subject + concept browsing, from `4e6a8eb`). Migrations `concept_identity_name_index` and `admin_identity_and_objective_edits` applied 2026-11-17; name index backfilled (2,447 names, 1,543 identities); conflict check 6 ms (was ~320 ms).
+
+## Active task — alert delivery log retention (2026-11-22, Claude)
+- Branch `feat/alert-log-retention` from `main` `dbd49fc`; ADR-158; see STATUS 2026-11-22. Owner approved the repository change (21:36 IST).
+- Verified locally: npm test 1,813/1,813, npm run check. Not yet: rolled-back production trial (Supabase asked for confirmation; no answer before timeout, so nothing ran), CI, merge, apply.
+- Exact next action: owner confirms the rolled-back trial → run it (expect pruned 2,888, ad-hoc delete and update blocked) → CI green → owner go-ahead → squash-merge → apply via Supabase MCP `apply_migration` → confirm the cron job and row count.
 
 ## Completed — simplification pass (2026-11-22, Claude)
 - PR #528 squash-merged as `4764678` on owner go-ahead (01:51 IST); ADR-156. Deployed: study-api v58, owner-api v31, infrastructure-monitor v8; web via Workers Builds; migration applied (ledger `20261121205051`). Backoff verified on the 20:45Z monitor run.

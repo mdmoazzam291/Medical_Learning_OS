@@ -749,6 +749,9 @@
   "supabase/migrations/20261122010000_retire_learning_event_stream_v1.sql": [
     "supabase"
   ],
+  "supabase/migrations/20261122160000_alert_delivery_log_retention.sql": [
+    "supabase"
+  ],
   "supabase/verification/connected-learning-pilot.sql": [
     "supabase"
   ],
