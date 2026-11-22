@@ -1,6 +1,6 @@
 # AI handoff — current state
 
-Checked: 2026-11-21T20:55Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
+Checked: 2026-11-22T09:45Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
 ## Owner standing instructions
 - Complete the NMC foundation and necessary follow-up tasks; no private-bank question import yet.
@@ -16,6 +16,11 @@ Checked: 2026-11-21T20:55Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Source exceptions: printed codes are stored unchanged; resolutions live in `data/nmc-reference-overlay.json` (7 search aliases, 2 heading groups, 2 official replacements, 1 deletion). `validateFoundationDrafts(pack, catalogue, overlay)` requires the overlay and checks every exception binding against its overlay row. PS 2.1*: alias PS2.1 accepted for search only; the asterisk's meaning is unresolved.
 - Concepts: 1,543 accepted private identities (learner catalogue has 1 concept). Subject-only revisions via `concept_subject_revision_batch_v1`; current identity = view `content_concept_current_identities`. 328 concepts revised (462 subjects added) on 2026-11-17.
 - Production: owner-api v28 (2026-11-19, from `ebae810`) serves registry @28; edit routes `/concept-identity-edits`, `/foundation-objective-edits`); nmc-admin-preview v32 (@28 Admin learner preview, subject + concept browsing, from `4e6a8eb`). Migrations `concept_identity_name_index` and `admin_identity_and_objective_edits` applied 2026-11-17; name index backfilled (2,447 names, 1,543 identities); conflict check 6 ms (was ~320 ms).
+
+## Completed — master project registry (2026-11-22, Claude)
+- `docs/MLOS_MASTER_PROJECT_REGISTRY.md` is the single registry (Execution / Architecture / Vision). Update §1 counts after each release; boundary changes in §2 need an ADR.
+- Also live today: ADR-157 (#530, study-api deployed), navigation fixes #531 and merges #532 (web only). Alert email: `medretica.com` verified in Resend, secrets set by owner, test email delivered; monitor's own send not yet observed (no open alerts).
+- The six retired edge functions return 410; deleting them from the dashboard is optional.
 
 ## Completed — simplification pass (2026-11-22, Claude)
 - PR #528 squash-merged as `4764678` on owner go-ahead (01:51 IST); ADR-156. Deployed: study-api v58, owner-api v31, infrastructure-monitor v8; web via Workers Builds; migration applied (ledger `20261121205051`). Backoff verified on the 20:45Z monitor run.

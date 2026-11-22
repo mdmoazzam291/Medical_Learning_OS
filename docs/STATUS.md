@@ -10,6 +10,9 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-11-22 — Master project registry (owner "Yes", 15:09 IST)
+- Added `docs/MLOS_MASTER_PROJECT_REGISTRY.md`: Execution (live counts), Architecture (15 canonical systems with owns / depends / must-not) and Vision (all 55 proposed entries + 10 additions with verdicts) registries, reconciled against ADRs and production. Docs only.
+
 ### 2026-11-22 — Navigation merges (owner "Go", 12:17 IST)
 - Exams › GT Autopsy merged into Past Runs: completed runs open their GT Autopsy; old `section=autopsy` links still show completed runs only.
 - Home › Published Material removed (identical to Library › Concept Notes).
