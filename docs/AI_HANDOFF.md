@@ -1,6 +1,6 @@
 # AI handoff — current state
 
-Checked: 2026-11-22T16:20Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
+Checked: 2026-11-22T16:25Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
 ## Owner standing instructions
 - Complete the NMC foundation and necessary follow-up tasks; no private-bank question import yet.
@@ -20,7 +20,8 @@ Checked: 2026-11-22T16:20Z. Full history up to this date: [archive/AI_HANDOFF-th
 ## Active task — alert delivery log retention (2026-11-22, Claude)
 - Branch `feat/alert-log-retention` from `main` `dbd49fc`; ADR-158; see STATUS 2026-11-22. Owner approved the repository change (21:36 IST).
 - Verified locally: npm test 1,813/1,813, npm run check. Not yet: rolled-back production trial (Supabase asked for confirmation; no answer before timeout, so nothing ran), CI, merge, apply.
-- Exact next action: owner confirms the rolled-back trial → run it (expect pruned 2,888, ad-hoc delete and update blocked) → CI green → owner go-ahead → squash-merge → apply via Supabase MCP `apply_migration` → confirm the cron job and row count.
+- **On hold by owner (2026-11-22 21:52 IST): "Hold it".** Do not run the trial, merge or apply until the owner lifts the hold.
+- Next action once released: owner confirms the rolled-back trial → run it (expect pruned 2,888, ad-hoc delete and update blocked) → CI green → owner go-ahead → squash-merge → apply via Supabase MCP `apply_migration` → confirm the cron job and row count.
 
 ## Completed — simplification pass (2026-11-22, Claude)
 - PR #528 squash-merged as `4764678` on owner go-ahead (01:51 IST); ADR-156. Deployed: study-api v58, owner-api v31, infrastructure-monitor v8; web via Workers Builds; migration applied (ledger `20261121205051`). Backoff verified on the 20:45Z monitor run.
