@@ -1,6 +1,6 @@
 # AI handoff — current state
 
-Checked: 2026-11-21T20:55Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
+Checked: 2026-11-23T23:10Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
 ## Owner standing instructions
 - Complete the NMC foundation and necessary follow-up tasks; no private-bank question import yet.
@@ -102,7 +102,7 @@ Checked: 2026-11-21T20:55Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Live-site access: allowed domains now include medretica.com, *.medretica.com, *.medicalos.workers.dev and the Supabase host. Never type learner passwords into production; audit signed-in screens via real data fed to a local copy, or via the owner's signed-in Chrome.
 
 ## Active task — NMC prerequisite phase-order review (2026-11-24, Claude)
-- Branch `feat/nmc-prerequisite-phase-review` from `main` `dbd49fc`; see STATUS 2026-11-24. Data-only: 5 links reversed, 41 kept with recorded reasons; owner-api preview pinned to `364139d`.
+- Branch `feat/nmc-prerequisite-phase-review` from `main` `dbd49fc`; see STATUS 2026-11-24. Data-only: 5 links reversed, 41 kept with recorded reasons, 6 foundation links added (1,606); owner-api preview pinned to `a984c35`. No PR yet: the GitHub connector returns 403 for create/merge and direct pushes to `main` are blocked, so the owner opens the PR.
 - Exact next action: CI green → owner merges → owner-api redeploy with the ADR-140 workflow (can share one deploy with PR #535). Rebase on `main` after #535 merges (both add STATUS/handoff entries).
 
 ## Known gaps
