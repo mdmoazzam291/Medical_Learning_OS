@@ -1,6 +1,6 @@
 # AI handoff — current state
 
-Checked: 2026-11-23T21:10Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
+Checked: 2026-11-23T22:20Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
 ## Owner standing instructions
 - Complete the NMC foundation and necessary follow-up tasks; no private-bank question import yet.
@@ -11,8 +11,9 @@ Checked: 2026-11-23T21:10Z. Full history up to this date: [archive/AI_HANDOFF-th
 
 ## Active task — concept classification tags (2026-11-24, Claude)
 - Branch `feat/concept-classification-revisions` from `main` `dbd49fc`; ADR-158. Migration `20261124020000_concept_classification_revisions.sql` (new table/view/RPC only), owner-api returns `classificationRevisions`, PGlite check added to CI.
-- Verified locally: npm test 1,811/1,811, npm run check, new db-check. Not yet: CI, merge, migration apply, tag load, owner-api deploy.
-- Owner go-ahead 2026-11-24 02:28 IST ("if safe and it will not affect the new modifications, do it"). Exact next action: CI green → squash-merge → apply migration → load `ops/nmc/classification/2026-11-24-system-organ-theme-tags.json` through `concept_classification_revision_v1` (actor = owner Admin) → verify counts → owner-api redeploy via ADR-140 workflow (ask owner).
+- PR #535 head `70c948b`: all four checks green (check, browser, webkit, Workers Builds). The merge tool returned 403, so the owner taps Squash and merge.
+- Production 2026-11-24 ~03:45 IST: migration applied (ledger `concept_classification_revisions`). 1,167 concepts tagged at revision 1 by the owner Admin (`9bf8f11a…`); the payload digest `54e4c021…` was checked before the write and matches the stored view. Untouched: 1,543 acceptances, 206 objective revisions, 2,447 identity names. Skipped 1 of 1,168: `C-101d60e9…` Brown-Sequard syndrome (learner catalogue concept, not an accepted private identity). Request IDs = md5('nmc-tags-2026-11-24:'||conceptId) so replays are idempotent.
+- Exact next action: owner merges #535 → ask owner before redeploying owner-api with the ADR-140 workflow (until then the Admin view does not show the tags; production owner-api v31 ignores the new table).
 - Done today in production: 206 objective wording revisions (revision 1, verified); MedMCQA staging and matches deleted (matches backed up in the claude.ai Project). PR #511/#512 MedMCQA work is now moot for import.
 
 ## NMC foundation — state
