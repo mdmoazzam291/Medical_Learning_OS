@@ -1,0 +1,7812 @@
+{
+ "schemaVersion": 1,
+ "status": "ai-proposed; not written to database; owner approval required before deploy",
+ "scope": "organ tags for all body systems (round 1: cardiovascular, nervous, GI; round 2: respiratory, haematological, immune, musculoskeletal, reproductive, endocrine, special senses, renal) plus a system for 11 unclassified spinal-cord concepts; existing tags kept, these are added; round 3: themes for system-wide 'general' concepts, a new integumentary (skin) system, head-neck region",
+ "proposedBy": "Claude",
+ "date": "2026-11-24",
+ "concepts": {
+  "C-76c5bfa3-dd7d-4d84-a358-6798ac3229b3": {
+   "label": "Vascular access",
+   "addOrgans": [
+    "veins"
+   ]
+  },
+  "C-53fa36cb-621f-4a48-8ab1-a99a34915587": {
+   "label": "Blood vessels",
+   "addOrgans": [
+    "arteries",
+    "veins"
+   ]
+  },
+  "C-b1e12658-81bc-41aa-b35c-56bf21c45f4b": {
+   "label": "Systemic and pulmonary circulation",
+   "addOrgans": [
+    "heart",
+    "arteries",
+    "veins"
+   ]
+  },
+  "C-483bf9ce-46f3-471f-8425-e51fcd21ef95": {
+   "label": "Portal circulation",
+   "addOrgans": [
+    "veins",
+    "liver"
+   ]
+  },
+  "C-26544036-1a44-48e0-8596-bae7b29e7fc3": {
+   "label": "Vascular anastomoses",
+   "addOrgans": [
+    "arteries"
+   ]
+  },
+  "C-4a3f5f10-3207-43f8-a4e9-5890a148aff8": {
+   "label": "Calf muscle pump",
+   "addOrgans": [
+    "veins"
+   ]
+  },
+  "C-e00716b0-86e8-400f-88ca-909de854625f": {
+   "label": "Varicose veins",
+   "addOrgans": [
+    "veins"
+   ]
+  },
+  "C-f01f28ba-14f3-4c4a-b4c6-1f1c7efc612a": {
+   "label": "Deep vein thrombosis",
+   "addOrgans": [
+    "veins"
+   ]
+  },
+  "C-63ed7978-7558-43e2-ad7c-c6de64135755": {
+   "label": "Heart",
+   "addOrgans": [
+    "heart"
+   ]
+  },
+  "C-cf863984-06c6-4dde-be84-02d8d42d2a99": {
+   "label": "Coronary circulation",
+   "addOrgans": [
+    "heart",
+    "arteries"
+   ]
+  },
+  "C-a2adf544-5ee4-4719-a0ee-f8ab62dc4f46": {
+   "label": "Ischaemic heart disease",
+   "addOrgans": [
+    "heart"
+   ]
+  },
+  "C-89898250-7d12-4e32-b496-9acf5ccf86d1": {
+   "label": "Cardiac conduction system",
+   "addOrgans": [
+    "heart"
+   ]
+  },
+  "C-86b1aa3c-261a-4a05-9153-644529716cbc": {
+   "label": "Great veins of the thorax",
+   "addOrgans": [
+    "veins"
+   ]
+  },
+  "C-f7fbca3b-c09e-4eef-b4fb-dd22f41d1f1d": {
+   "label": "Thoracic aorta",
+   "addOrgans": [
+    "arteries"
+   ]
+  },
+  "C-aa86c456-dc25-4816-b038-29f8f0d73067": {
+   "label": "Development of the heart",
+   "addOrgans": [
+    "heart"
+   ]
+  },
+  "C-49310e63-15a2-406b-8dff-1a85a57a4b2d": {
+   "label": "Fetal circulation",
+   "addOrgans": [
+    "heart",
+    "arteries",
+    "veins"
+   ]
+  },
+  "C-4aa85260-a6e1-40a7-baa6-9c9a9cc1e6f0": {
+   "label": "Subclavian artery",
+   "addOrgans": [
+    "arteries"
+   ]
+  },
+  "C-9d9102d2-d980-4d78-aed8-f6a7486a627e": {
+   "label": "Veins of the neck",
+   "addOrgans": [
+    "veins"
+   ]
+  },
+  "C-0d6c705b-a700-42ea-8d9a-3b536d1c77ff": {
+   "label": "Abdominal aorta and its branches",
+   "addOrgans": [
+    "arteries"
+   ]
+  },
+  "C-cc5da026-3fbf-4c3f-8c6e-2e0ee366cf05": {
+   "label": "Internal iliac artery",
+   "addOrgans": [
+    "arteries"
+   ]
+  },
+  "C-7279234f-5a32-4caf-add2-63b9f369b542": {
+   "label": "Cerebral arterial supply",
+   "addOrgans": [
+    "arteries",
+    "brain"
+   ]
+  },
+  "C-d696cd33-d839-45e9-98f0-a497d4bd134e": {
+   "label": "Blood vessel histology",
+   "addOrgans": [
+    "arteries",
+    "veins"
+   ]
+  },
+  "C-6078a16c-e191-4b0b-bc71-cb40cf9ffc5d": {
+   "label": "Heart failure",
+   "addOrgans": [
+    "heart"
+   ]
+  },
+  "C-fffbcdbb-0734-4cc8-a5b5-c58ee538982f": {
+   "label": "Cardiac arrhythmias",
+   "addOrgans": [
+    "heart"
+   ]
+  },
+  "C-7d7ee881-1f50-43e8-8bed-00d02d7e41a7": {
+   "label": "Arterial pulse",
+   "addOrgans": [
+    "arteries"
+   ]
+  },
+  "C-0ffb3fde-5c55-4370-a77e-41af5bb020f1": {
+   "label": "Blood pressure",
+   "addOrgans": [
+    "arteries"
+   ]
+  },
+  "C-67dec6e0-bfc3-459e-87cc-9f276d878e30": {
+   "label": "Jugular venous pressure",
+   "addOrgans": [
+    "veins",
+    "heart"
+   ]
+  },
+  "C-b212077b-ee32-4512-96c3-041ad2c0ebdf": {
+   "label": "Heart murmurs",
+   "addOrgans": [
+    "heart"
+   ]
+  },
+  "C-1b2ff089-7fa4-40ea-a594-d9730383b2d0": {
+   "label": "Cardiac investigations",
+   "addOrgans": [
+    "heart"
+   ]
+  },
+  "C-c0ffa978-1ab2-4ef0-82e7-97ce978f79a9": {
+   "label": "Electrocardiogram",
+   "addOrgans": [
+    "heart"
+   ]
+  },
+  "C-1f5000e4-df91-45e6-884f-a30a628f4f14": {
+   "label": "Infective endocarditis",
+   "addOrgans": [
+    "heart"
+   ]
+  },
+  "C-0e6e7454-ae68-4099-93a9-4aa91bf68104": {
+   "label": "Drugs used in heart failure",
+   "addOrgans": [
+    "heart"
+   ]
+  },
+  "C-3b04059f-a944-440c-8a10-8a4f0f534325": {
+   "label": "Cardiac surgery",
+   "addOrgans": [
+    "heart"
+   ]
+  },
+  "C-b74384a2-9237-49c2-ac61-3be155aacb1d": {
+   "label": "Congenital heart disease",
+   "addOrgans": [
+    "heart"
+   ]
+  },
+  "C-43e98e73-2dc0-45d0-b324-e3be766d00f4": {
+   "label": "Atherosclerosis",
+   "addOrgans": [
+    "arteries"
+   ]
+  },
+  "C-6989415c-edfe-472f-8fee-045935b6b0d4": {
+   "label": "Cardiac biomarkers",
+   "addOrgans": [
+    "heart"
+   ]
+  },
+  "C-e25470c0-0a39-4a70-b0c8-6897c45944f3": {
+   "label": "Cardiovascular examination",
+   "addOrgans": [
+    "heart",
+    "arteries"
+   ]
+  },
+  "C-27875d3d-90c3-4409-91d2-f5aaffdd8fac": {
+   "label": "Coronary revascularisation",
+   "addOrgans": [
+    "heart",
+    "arteries"
+   ]
+  },
+  "C-e7bd95a1-44cd-4da2-8949-e6628d17ca9d": {
+   "label": "Cardiac rehabilitation",
+   "addOrgans": [
+    "heart"
+   ]
+  },
+  "C-0ed5d8da-f611-416e-a6a6-e6528924da3b": {
+   "label": "Hypertension",
+   "addOrgans": [
+    "arteries"
+   ]
+  },
+  "C-97c0fd5a-a81b-4822-bcb3-9dbd29cd5be6": {
+   "label": "Hypertensive emergencies",
+   "addOrgans": [
+    "arteries"
+   ]
+  },
+  "C-1b5f6ccc-7ea4-4dd3-861c-0d796818395a": {
+   "label": "Vascular disease in older adults",
+   "addOrgans": [
+    "arteries",
+    "veins"
+   ]
+  },
+  "C-804459af-a405-45e6-ab32-c4af65eda2d4": {
+   "label": "Rheumatic fever",
+   "addOrgans": [
+    "heart"
+   ]
+  },
+  "C-a1339c04-f0c3-4d80-8f0e-c972433773c1": {
+   "label": "Heart disease in pregnancy",
+   "addOrgans": [
+    "heart"
+   ]
+  },
+  "C-aaed5c72-7d80-4af4-9c98-7af1442f9cc2": {
+   "label": "Congestion",
+   "addOrgans": [
+    "veins"
+   ]
+  },
+  "C-4468ae1c-c203-4120-a221-4f1c26b1d1c4": {
+   "label": "Thrombosis",
+   "addOrgans": [
+    "arteries",
+    "veins"
+   ]
+  },
+  "C-8d9c97af-800d-41dd-b03c-981376c7f843": {
+   "label": "Ischaemia",
+   "addOrgans": [
+    "arteries"
+   ]
+  },
+  "C-7548bf71-830d-4b81-93ef-64923a4a69a7": {
+   "label": "Embolism",
+   "addOrgans": [
+    "arteries",
+    "veins"
+   ]
+  },
+  "C-0f44af7e-c463-4ede-955b-848e906eeb15": {
+   "label": "Aneurysms",
+   "addOrgans": [
+    "arteries"
+   ]
+  },
+  "C-c0945f63-a3ff-4214-ab28-749dfdb6d8df": {
+   "label": "Kawasaki disease",
+   "addOrgans": [
+    "arteries",
+    "heart"
+   ]
+  },
+  "C-cb5344da-922d-4aa9-b09c-53826d1e46f0": {
+   "label": "Paediatric hypertension",
+   "addOrgans": [
+    "arteries"
+   ]
+  },
+  "C-442eba27-65c5-421c-8eea-41c12b2fc784": {
+   "label": "Cardiopulmonary arrest",
+   "addOrgans": [
+    "heart"
+   ]
+  },
+  "C-997fff67-cd5a-4b12-b556-47bbee800990": {
+   "label": "Antianginal drugs",
+   "addOrgans": [
+    "heart"
+   ]
+  },
+  "C-df4346b5-9f46-4543-b6ca-07f2499050c0": {
+   "label": "Antiarrhythmic drugs",
+   "addOrgans": [
+    "heart"
+   ]
+  },
+  "C-3a1a6f31-a2ad-40ae-be8e-6f55b86b1eba": {
+   "label": "Cardiac muscle properties",
+   "addOrgans": [
+    "heart"
+   ]
+  },
+  "C-fc93dae3-42da-4f07-8724-2452e48571e5": {
+   "label": "Cardiac cycle",
+   "addOrgans": [
+    "heart"
+   ]
+  },
+  "C-1a7961d9-b80b-49b0-b722-b994800d357c": {
+   "label": "Haemodynamics",
+   "addOrgans": [
+    "arteries",
+    "veins"
+   ]
+  },
+  "C-169d1592-9eb3-472b-a5aa-014705ffff77": {
+   "label": "Heart rate",
+   "addOrgans": [
+    "heart"
+   ]
+  },
+  "C-457f7157-a44b-4e0a-a20f-5f6fd960f77f": {
+   "label": "Cardiac output",
+   "addOrgans": [
+    "heart"
+   ]
+  },
+  "C-c4d1babc-2f27-4302-8989-f854d730c92a": {
+   "label": "Regional circulations",
+   "addOrgans": [
+    "arteries"
+   ]
+  },
+  "C-a36053ab-123f-4607-b2ac-732f191adbec": {
+   "label": "Peripheral arterial disease",
+   "addOrgans": [
+    "arteries"
+   ]
+  },
+  "C-1c397fde-6c3f-4449-815a-90499237234b": {
+   "label": "Peripheral vascular examination",
+   "addOrgans": [
+    "arteries",
+    "veins"
+   ]
+  },
+  "C-ea0abc66-63f1-499d-a611-900b7866e80b": {
+   "label": "Vasospastic disorders",
+   "addOrgans": [
+    "arteries"
+   ]
+  },
+  "C-e409cecb-01d2-4873-a2de-bba4d6e520b1": {
+   "label": "Lower limb venous system",
+   "addOrgans": [
+    "veins"
+   ]
+  },
+  "C-363e5b94-17a7-4bd3-b1e1-523d3bbf25b0": {
+   "label": "General anaesthetics",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-325ccfa8-97bc-4139-b9dc-6c25703fca32": {
+   "label": "Regional anaesthesia",
+   "addOrgans": [
+    "peripheral-nerves",
+    "spinal-cord"
+   ]
+  },
+  "C-03be60df-afc8-448c-8e93-1ebf721556c1": {
+   "label": "Unconscious patient",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-6e0685c8-4a8f-49af-bcc3-df9ff047db64": {
+   "label": "Spinal nerves",
+   "addOrgans": [
+    "peripheral-nerves"
+   ]
+  },
+  "C-4005c656-235a-40c2-8ab2-8428f15992b3": {
+   "label": "Ganglia",
+   "addOrgans": [
+    "autonomic-nerves",
+    "peripheral-nerves"
+   ]
+  },
+  "C-fd98490f-7f44-4daf-abfb-3b3caa66da0a": {
+   "label": "Brachial plexus",
+   "addOrgans": [
+    "peripheral-nerves"
+   ]
+  },
+  "C-1d5d355a-37c6-4e30-91e2-bc318881dc78": {
+   "label": "Brachial plexus injuries",
+   "addOrgans": [
+    "peripheral-nerves"
+   ]
+  },
+  "C-41341914-b17e-44cd-a7be-71a1c0e5451c": {
+   "label": "Axillary nerve injury",
+   "addOrgans": [
+    "peripheral-nerves"
+   ]
+  },
+  "C-8356e8b3-5554-4f45-bf18-d6ebce7e0b01": {
+   "label": "Radial nerve injury",
+   "addOrgans": [
+    "peripheral-nerves"
+   ]
+  },
+  "C-86f59c61-3a77-4dd6-a8a4-1b89d22b3351": {
+   "label": "Carpal tunnel syndrome",
+   "addOrgans": [
+    "peripheral-nerves"
+   ]
+  },
+  "C-00be1afd-c0b0-40ed-9a5d-9bd8dea7b90e": {
+   "label": "Claw hand",
+   "addOrgans": [
+    "peripheral-nerves"
+   ]
+  },
+  "C-f150532f-4fe5-4b88-9864-7cf5f06a47c1": {
+   "label": "Common peroneal nerve injury",
+   "addOrgans": [
+    "peripheral-nerves"
+   ]
+  },
+  "C-661889ad-6788-4c8c-9bbe-4d24b9ed0f26": {
+   "label": "Thoracic autonomic nerves",
+   "addOrgans": [
+    "autonomic-nerves"
+   ]
+  },
+  "C-2cc760d7-447a-407d-92c6-d23f779c7865": {
+   "label": "Phrenic nerve",
+   "addOrgans": [
+    "peripheral-nerves"
+   ]
+  },
+  "C-05b8a337-f785-4656-b6bd-c362dbf358f6": {
+   "label": "Facial nerve",
+   "addOrgans": [
+    "cranial-nerves"
+   ]
+  },
+  "C-30981cd8-4705-4921-976d-bffcb5df6900": {
+   "label": "Frey syndrome",
+   "addOrgans": [
+    "cranial-nerves",
+    "salivary-gland"
+   ]
+  },
+  "C-f0218df1-d3ae-4ae4-afd1-2c2cd3a6224b": {
+   "label": "Facial nerve palsy",
+   "addOrgans": [
+    "cranial-nerves"
+   ]
+  },
+  "C-05744e09-53c6-42a2-a728-5e43fc7ca985": {
+   "label": "Dural venous sinuses",
+   "addOrgans": [
+    "meninges",
+    "veins"
+   ]
+  },
+  "C-7166f6ae-45b3-4646-9a7d-ec7136b01b0b": {
+   "label": "Horner syndrome",
+   "addOrgans": [
+    "autonomic-nerves"
+   ]
+  },
+  "C-bb180673-05ce-4327-8315-60d6966ead28": {
+   "label": "Ocular motor nerve palsies",
+   "addOrgans": [
+    "cranial-nerves"
+   ]
+  },
+  "C-6b78ca8c-d26a-4865-8546-03dc8fbcd87e": {
+   "label": "Cervical sympathetic chain",
+   "addOrgans": [
+    "autonomic-nerves"
+   ]
+  },
+  "C-4fa9f926-e9b0-4504-9c1f-47f232ac9b2d": {
+   "label": "Lower cranial nerves",
+   "addOrgans": [
+    "cranial-nerves"
+   ]
+  },
+  "C-cbb76060-cd2d-48d1-bb40-7601ee4b9915": {
+   "label": "Recurrent laryngeal nerve palsy",
+   "addOrgans": [
+    "cranial-nerves",
+    "larynx"
+   ]
+  },
+  "C-c0cf0e8a-9fd8-4690-9705-75ac2ec77ab9": {
+   "label": "Hypoglossal nerve palsy",
+   "addOrgans": [
+    "cranial-nerves"
+   ]
+  },
+  "C-93e27c6b-ea9f-437a-98d2-45e33e8d1987": {
+   "label": "Vertebral canal",
+   "addOrgans": [
+    "spinal-cord",
+    "spine"
+   ]
+  },
+  "C-18bcb508-468e-4b52-8a32-b9b25f2b2abc": {
+   "label": "Cerebral angiography",
+   "addOrgans": [
+    "brain",
+    "arteries"
+   ]
+  },
+  "C-bd41aa3b-3475-4e28-b6cd-38506f7026ec": {
+   "label": "Lumbar plexus",
+   "addOrgans": [
+    "peripheral-nerves"
+   ]
+  },
+  "C-5029724f-d6fd-4fec-93dc-ac0f3be5d239": {
+   "label": "Abdominal autonomic plexuses",
+   "addOrgans": [
+    "autonomic-nerves"
+   ]
+  },
+  "C-4c76d8e3-7be9-4e1c-906e-3bb3dfa0ad03": {
+   "label": "Sacral plexus",
+   "addOrgans": [
+    "peripheral-nerves"
+   ]
+  },
+  "C-161aab86-3cc7-43f8-9fbc-d9c7c8ec12fe": {
+   "label": "Lumbar puncture",
+   "addOrgans": [
+    "spinal-cord",
+    "meninges"
+   ]
+  },
+  "C-ff34797c-d343-4823-a640-78edffa8455d": {
+   "label": "Meninges",
+   "addOrgans": [
+    "meninges"
+   ]
+  },
+  "C-8127ea27-445e-40bc-98d0-09b86310d74b": {
+   "label": "Cerebrospinal fluid",
+   "addOrgans": [
+    "meninges",
+    "brain"
+   ]
+  },
+  "C-a1149a30-bc7a-4af9-b36c-f860d376a161": {
+   "label": "Medulla oblongata",
+   "addOrgans": [
+    "brainstem"
+   ]
+  },
+  "C-8f3c74a6-7500-4071-8635-e3c03ee52ac1": {
+   "label": "Brainstem lesion syndromes",
+   "addOrgans": [
+    "brainstem"
+   ]
+  },
+  "C-bf9fbf2a-f0a4-4e4b-8afd-e55d1aa23a8c": {
+   "label": "Pons",
+   "addOrgans": [
+    "brainstem"
+   ]
+  },
+  "C-f03b0ec8-e968-41a1-9ce1-8e784f3bd7b4": {
+   "label": "Cerebellum",
+   "addOrgans": [
+    "cerebellum"
+   ]
+  },
+  "C-2151e655-798f-44fe-bf9a-8de414217da7": {
+   "label": "Midbrain",
+   "addOrgans": [
+    "brainstem"
+   ]
+  },
+  "C-1e2ea95f-804f-49b6-80e0-dd6b96fcd594": {
+   "label": "Cranial nerve nuclei",
+   "addOrgans": [
+    "brainstem",
+    "cranial-nerves"
+   ]
+  },
+  "C-8d21954d-6d08-4cdc-8cad-472b2e0726a3": {
+   "label": "Cerebral cortex",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-565c35b2-f19b-46f8-8b6e-413f6299b5df": {
+   "label": "Cerebral white matter",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-90d792a8-2138-4675-bae6-bc08b6fb7d30": {
+   "label": "Hypothalamus and limbic system",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-e13191ba-ef00-4bb8-b47b-c1c3124a6a27": {
+   "label": "Basal ganglia",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-1a9cc0ed-5435-4de0-bebf-65eb9bbcbc81": {
+   "label": "Diencephalon",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-1b3b5ebe-8c3b-419c-8bd2-7083ee76d2a9": {
+   "label": "Hydrocephalus",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-69ced3dc-d1a8-49ca-8b64-eeeb897a070b": {
+   "label": "Special sensory pathways",
+   "addOrgans": [
+    "brain",
+    "cranial-nerves"
+   ]
+  },
+  "C-49d20b94-2331-44e6-bdc4-d83fb46a2fc2": {
+   "label": "Development of the nervous system",
+   "addOrgans": [
+    "brain",
+    "spinal-cord"
+   ]
+  },
+  "C-70c1e663-2ac4-4bb1-8372-d1978c4bd542": {
+   "label": "Neural tube defects",
+   "addOrgans": [
+    "spinal-cord",
+    "brain"
+   ]
+  },
+  "C-44d5a8cf-6409-4261-870d-e90cd685ad7d": {
+   "label": "Neurulation",
+   "addOrgans": [
+    "brain",
+    "spinal-cord"
+   ]
+  },
+  "C-2c3ce0a2-1f22-4494-842a-86781bc44f56": {
+   "label": "Brain death",
+   "addOrgans": [
+    "brain",
+    "brainstem"
+   ],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-e5d282b2-3af3-4f6f-abdb-9cc523a71729": {
+   "label": "Headache",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-d30c0b31-242f-4221-89c8-50bfa358eaef": {
+   "label": "Migraine",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-781c301e-9438-42ff-9206-cd669624be8b": {
+   "label": "Antimigraine drugs",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-d76a7ddf-2be1-4ab2-a618-90a5d39a8305": {
+   "label": "Meningitis",
+   "addOrgans": [
+    "meninges"
+   ]
+  },
+  "C-39ce0a12-8c55-4ebf-9b85-e0c372e81c1c": {
+   "label": "Stroke",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-88e3251e-1383-4271-acf2-78afd13f47d9": {
+   "label": "Speech",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-8dc7199c-ddf7-410e-9334-3b50b6775ed2": {
+   "label": "Movement disorders",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-79f2cfe4-f1e2-4f7e-b122-b300a6fb1266": {
+   "label": "Antiparkinsonian drugs",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-ee0ea208-aa94-443b-926d-ec2beadd6197": {
+   "label": "Epilepsy",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-b67d7951-c6aa-4807-84a8-b760d6bc42a6": {
+   "label": "Antiseizure medicines",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-8489203c-98b8-4874-b9c3-e6adb886d122": {
+   "label": "Status epilepticus",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-6c15b72e-9078-4a50-8103-8cd7da321578": {
+   "label": "Delirium",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-7932594e-e1b7-42ab-afb0-2c62a1f7b990": {
+   "label": "Dementia",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-d51c9e5d-56b0-4a1a-ac51-455fca47bceb": {
+   "label": "Encephalitis",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-435e32ca-e801-4ceb-9741-d6e3ee85ceda": {
+   "label": "Rabies",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-bbd9ca4b-bd56-44ee-b7b0-44b592d6432d": {
+   "label": "Cysticercosis",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-a7d985a9-f7ad-4247-86d8-267e1fed9e23": {
+   "label": "Cavernous sinus thrombosis",
+   "addOrgans": [
+    "meninges",
+    "veins"
+   ]
+  },
+  "C-4c4dd879-d463-4a2d-92ec-4ec8e8d81864": {
+   "label": "Cerebral palsy",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-378f2d4b-13eb-4334-a983-f46baf5cfe40": {
+   "label": "Peripheral nerve injury",
+   "addOrgans": [
+    "peripheral-nerves"
+   ]
+  },
+  "C-8a0b9a31-a7da-4fa0-84ef-fbe58706b622": {
+   "label": "Birth asphyxia",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-397d9308-f607-492e-ab82-e70112aba6f4": {
+   "label": "Neonatal seizures",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-01e7f7e4-3459-488f-bd6b-23a5c604e2b6": {
+   "label": "Infantile hemiplegia",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-c9521a53-ddac-4da0-8441-9f6f16485e59": {
+   "label": "Febrile seizures",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-9f377fb9-6722-4fbd-a2fe-0952bbe02e97": {
+   "label": "Adrenergic drugs",
+   "addOrgans": [
+    "autonomic-nerves"
+   ]
+  },
+  "C-a29d3636-7d8e-432d-bfcd-d0ff097513b6": {
+   "label": "Cholinergic drugs",
+   "addOrgans": [
+    "autonomic-nerves"
+   ]
+  },
+  "C-79f23c83-7a13-4fb6-bca4-3bf235d45e8b": {
+   "label": "Local anaesthetics",
+   "addOrgans": [
+    "peripheral-nerves"
+   ]
+  },
+  "C-0020b6ef-64e7-4472-8b4b-093ff43f4680": {
+   "label": "Nerve fibre properties",
+   "addOrgans": [
+    "peripheral-nerves"
+   ]
+  },
+  "C-c2c4195a-db70-491d-a04f-96ec1ce12dce": {
+   "label": "Central nervous system",
+   "addOrgans": [
+    "brain",
+    "spinal-cord"
+   ]
+  },
+  "C-e1472f82-88f8-4666-ad20-0bdfdf9877d3": {
+   "label": "Peripheral nervous system",
+   "addOrgans": [
+    "peripheral-nerves",
+    "cranial-nerves",
+    "autonomic-nerves"
+   ]
+  },
+  "C-5ea54622-1a66-48b8-b2c9-116b3f68ec08": {
+   "label": "Muscle tone and posture",
+   "addOrgans": [
+    "spinal-cord",
+    "cerebellum"
+   ]
+  },
+  "C-25ea8448-3810-491e-a64f-4c2abef56c55": {
+   "label": "Electroencephalogram",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-84ccc19e-294c-42a4-a488-1538d721e95c": {
+   "label": "Reticular activating system",
+   "addOrgans": [
+    "brainstem"
+   ]
+  },
+  "C-8e1d588b-27b8-4b2c-9117-b1c338298a39": {
+   "label": "Sleep",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-05cc6894-df16-4d96-8aad-ce59fa918a20": {
+   "label": "Reflexes",
+   "addOrgans": [
+    "spinal-cord"
+   ]
+  },
+  "C-6fed1710-5c0e-47ab-b713-b395720b1236": {
+   "label": "Sensory receptors",
+   "addOrgans": [
+    "peripheral-nerves"
+   ]
+  },
+  "C-f1518627-ff04-4e62-8c35-a6cb50b83e92": {
+   "label": "Somatic sensation",
+   "addOrgans": [
+    "spinal-cord",
+    "brain"
+   ]
+  },
+  "C-d0eba639-0935-4a0b-941b-0a4bf7f19632": {
+   "label": "Upper and lower motor neuron lesions",
+   "addOrgans": [
+    "spinal-cord",
+    "brain",
+    "peripheral-nerves"
+   ]
+  },
+  "C-159ef665-2d67-46c5-bb83-e852f785b5aa": {
+   "label": "Learning and memory",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-ef20ec27-679c-4c95-8586-af5166176eb8": {
+   "label": "Cranial nerve examination",
+   "addOrgans": [
+    "cranial-nerves"
+   ]
+  },
+  "C-cab87017-0c65-440e-9a55-4bbbef9d7fb2": {
+   "label": "Glasgow Coma Scale",
+   "addOrgans": [
+    "brain"
+   ]
+  },
+  "C-e62bf46a-72e7-476e-b4a3-f371e81f5663": {
+   "label": "Hernia",
+   "addOrgans": [
+    "abdominal-wall"
+   ]
+  },
+  "C-6329e2bb-7e91-4fb7-b224-b5aeaec9275f": {
+   "label": "Oesophagus",
+   "addOrgans": [
+    "oesophagus"
+   ]
+  },
+  "C-d3814be3-1da6-4a96-b4a9-e93a574a485e": {
+   "label": "Barium swallow",
+   "addOrgans": [
+    "oesophagus",
+    "pharynx"
+   ]
+  },
+  "C-3c3453b9-c802-4ced-bcd0-7fcd9d8ad451": {
+   "label": "Submandibular region",
+   "addOrgans": [
+    "salivary-gland"
+   ]
+  },
+  "C-3a3875fe-415a-413f-a007-db97e8423af1": {
+   "label": "Oral cavity",
+   "addOrgans": [
+    "oral-cavity"
+   ]
+  },
+  "C-ca62283b-d1dd-4c44-b6d1-0feba41b2fa1": {
+   "label": "Pharynx",
+   "addOrgans": [
+    "pharynx"
+   ]
+  },
+  "C-1242d279-fd2e-413e-a777-57faf09da25c": {
+   "label": "Tongue",
+   "addOrgans": [
+    "tongue"
+   ]
+  },
+  "C-b51540b1-9683-4b85-a9b9-6857cab89d69": {
+   "label": "Surface anatomy of the abdomen",
+   "addOrgans": [
+    "abdominal-wall"
+   ]
+  },
+  "C-c41470e5-7e85-4c91-baa3-cc33761d4e96": {
+   "label": "Anterior abdominal wall",
+   "addOrgans": [
+    "abdominal-wall"
+   ]
+  },
+  "C-1fa66cf4-ff7d-4dc8-9a59-0bae49617f81": {
+   "label": "Inguinal canal",
+   "addOrgans": [
+    "abdominal-wall"
+   ]
+  },
+  "C-75ba25e0-4e7a-419f-9588-1fdb7c7b0043": {
+   "label": "Abdominal incisions",
+   "addOrgans": [
+    "abdominal-wall"
+   ]
+  },
+  "C-66424e48-1a18-419d-9cb9-d9ca896d0d06": {
+   "label": "Peritoneum",
+   "addOrgans": [
+    "peritoneum"
+   ]
+  },
+  "C-e6af1f55-f7e1-4af8-a15c-0a4cbb85f8e4": {
+   "label": "Peritonitis",
+   "addOrgans": [
+    "peritoneum"
+   ]
+  },
+  "C-c2832f1a-179d-4018-bef0-85afa8363b8d": {
+   "label": "Gallbladder",
+   "addOrgans": [
+    "gallbladder"
+   ]
+  },
+  "C-3de47c39-440b-41a5-bc4d-f683e52e9f7b": {
+   "label": "Portal venous system",
+   "addOrgans": [
+    "liver",
+    "veins"
+   ]
+  },
+  "C-cf526b28-cbf5-4b3b-afab-86e08df9a1fa": {
+   "label": "Portal hypertension",
+   "addOrgans": [
+    "liver"
+   ]
+  },
+  "C-e17e4512-3603-4b50-b753-e575ae0afa93": {
+   "label": "Ischioanal fossa",
+   "addOrgans": [
+    "rectum-anus"
+   ]
+  },
+  "C-1b74bd9d-968e-4cd9-88b5-b65b5f31aceb": {
+   "label": "Development of the body wall and diaphragm",
+   "addOrgans": [
+    "abdominal-wall"
+   ]
+  },
+  "C-57fae53e-b4ae-47c2-8084-c056bc5db0c8": {
+   "label": "Development of the gut",
+   "addOrgans": [
+    "stomach",
+    "small-intestine",
+    "colon"
+   ]
+  },
+  "C-449f505c-2dc5-4801-ae07-72baebbb8077": {
+   "label": "Digestion and absorption",
+   "addOrgans": [
+    "small-intestine"
+   ]
+  },
+  "C-0983ef6c-f771-4d85-a1ba-611229c4fb27": {
+   "label": "Gallstones",
+   "addOrgans": [
+    "gallbladder"
+   ]
+  },
+  "C-20fd4723-19f0-480c-a675-6370bab9ecd2": {
+   "label": "Jaundice",
+   "addOrgans": [
+    "liver"
+   ]
+  },
+  "C-dc3a65b9-2f5f-4092-8e31-d3027a9ef2d1": {
+   "label": "Liver function tests",
+   "addOrgans": [
+    "liver"
+   ]
+  },
+  "C-99cf5538-5d14-4a36-8e8e-08667fa7ca31": {
+   "label": "Salivary gland disorders",
+   "addOrgans": [
+    "salivary-gland"
+   ]
+  },
+  "C-d59938d3-6315-4e2b-8f02-4467fc0125a9": {
+   "label": "Dysphagia",
+   "addOrgans": [
+    "oesophagus",
+    "pharynx"
+   ]
+  },
+  "C-c22016b3-792f-4d4e-b172-14ccb933f140": {
+   "label": "Oesophageal disorders",
+   "addOrgans": [
+    "oesophagus"
+   ]
+  },
+  "C-e981e4a8-f583-4fc1-a808-f525b254df3f": {
+   "label": "Corrosive poisoning",
+   "addOrgans": [
+    "oesophagus",
+    "stomach"
+   ],
+   "addThemes": [
+    "Toxicology"
+   ]
+  },
+  "C-f2a087e7-ebe4-4452-86fa-16980d64e9c6": {
+   "label": "Bilirubin metabolism",
+   "addOrgans": [
+    "liver"
+   ]
+  },
+  "C-9c9de011-3521-424b-9bcf-822de0afabca": {
+   "label": "Viral hepatitis",
+   "addOrgans": [
+    "liver"
+   ]
+  },
+  "C-67aab62b-586a-465d-a79f-9cdd8e23e136": {
+   "label": "Alcohol-related liver disease",
+   "addOrgans": [
+    "liver"
+   ]
+  },
+  "C-d62a498f-4352-4463-87dd-ff0384745136": {
+   "label": "Cirrhosis",
+   "addOrgans": [
+    "liver"
+   ]
+  },
+  "C-2af88479-506f-4699-8308-15e50f7fe9f0": {
+   "label": "Drug-induced liver injury",
+   "addOrgans": [
+    "liver"
+   ]
+  },
+  "C-a42d78fc-61cb-45bc-b51a-31b3fdc7da40": {
+   "label": "Hepatobiliary imaging",
+   "addOrgans": [
+    "liver",
+    "gallbladder"
+   ]
+  },
+  "C-7603137c-3eed-43ac-b4ea-10c6c8840a1b": {
+   "label": "Ascitic fluid analysis",
+   "addOrgans": [
+    "peritoneum"
+   ]
+  },
+  "C-a30d36a9-5747-4faa-b7ce-fbd82efc6b79": {
+   "label": "Liver transplantation",
+   "addOrgans": [
+    "liver"
+   ]
+  },
+  "C-e735a8bd-0002-4258-b4aa-aacebef784e0": {
+   "label": "Diarrhoea",
+   "addOrgans": [
+    "small-intestine",
+    "colon"
+   ]
+  },
+  "C-0e9f1b43-7745-4947-ab25-7a7669bc5853": {
+   "label": "Upper gastrointestinal endoscopy",
+   "addOrgans": [
+    "oesophagus",
+    "stomach"
+   ]
+  },
+  "C-83735e09-6c87-48a8-b12b-8dac3b111b3c": {
+   "label": "Vasoactive drugs in variceal bleeding",
+   "addOrgans": [
+    "oesophagus",
+    "liver"
+   ]
+  },
+  "C-00117568-8807-4a1e-a557-c21e1cbd26f6": {
+   "label": "Antiulcer drugs",
+   "addOrgans": [
+    "stomach"
+   ]
+  },
+  "C-be01055a-b65d-47d1-a332-224289d4d165": {
+   "label": "Digital rectal examination",
+   "addOrgans": [
+    "rectum-anus"
+   ]
+  },
+  "C-1abeccd0-3a1a-4bac-9f63-20378c92cea8": {
+   "label": "Dysentery",
+   "addOrgans": [
+    "colon"
+   ]
+  },
+  "C-d336f144-533b-42e0-b774-1eca34b08427": {
+   "label": "Inflammatory bowel disease",
+   "addOrgans": [
+    "colon",
+    "small-intestine"
+   ]
+  },
+  "C-694d9491-1f79-472b-89a7-1d3b75f0af44": {
+   "label": "Visceral abscesses",
+   "addOrgans": [
+    "liver"
+   ]
+  },
+  "C-6c240ee1-1316-4f68-a4ce-d11e0f061f88": {
+   "label": "Helicobacter pylori infection",
+   "addOrgans": [
+    "stomach"
+   ]
+  },
+  "C-1a08f716-bf2d-48db-999f-34880ad7c945": {
+   "label": "Enteric fever",
+   "addOrgans": [
+    "small-intestine"
+   ]
+  },
+  "C-7c263735-46c3-4459-9eaf-6ac116616b51": {
+   "label": "Amoebiasis",
+   "addOrgans": [
+    "colon",
+    "liver"
+   ]
+  },
+  "C-921778b5-e1de-4439-9c14-1d3166587fb9": {
+   "label": "Hookworm infection",
+   "addOrgans": [
+    "small-intestine"
+   ]
+  },
+  "C-e7ce9590-52ba-4c1a-ac50-b9ee9bc3121d": {
+   "label": "Liver disease in pregnancy",
+   "addOrgans": [
+    "liver"
+   ]
+  },
+  "C-63a4b041-8208-4455-9245-1e97572e0da5": {
+   "label": "Peptic ulcer disease",
+   "addOrgans": [
+    "stomach",
+    "small-intestine"
+   ]
+  },
+  "C-3c0dc59a-c2de-4ce2-bde2-5550508bb952": {
+   "label": "Intestinal tuberculosis",
+   "addOrgans": [
+    "small-intestine"
+   ]
+  },
+  "C-749e5c60-ad07-4688-82a0-0f1e17fc9f68": {
+   "label": "Appendicitis",
+   "addOrgans": [
+    "appendix"
+   ]
+  },
+  "C-4177d66a-abe2-438e-8141-51893c164d49": {
+   "label": "Malabsorption syndrome",
+   "addOrgans": [
+    "small-intestine"
+   ]
+  },
+  "C-7fdca741-fd73-4517-922f-6d03de4c7423": {
+   "label": "Hepatic failure",
+   "addOrgans": [
+    "liver"
+   ]
+  },
+  "C-df4ffc84-48d8-4992-9ed3-3302bf9c78c3": {
+   "label": "Neonatal hyperbilirubinaemia",
+   "addOrgans": [
+    "liver"
+   ]
+  },
+  "C-afa76f1a-6edc-4b94-8750-5563e5e7f0d9": {
+   "label": "Constipation",
+   "addOrgans": [
+    "colon"
+   ]
+  },
+  "C-fa66af34-0735-4f3a-9e64-45a2461c02f2": {
+   "label": "Acute gastroenteritis",
+   "addOrgans": [
+    "small-intestine",
+    "colon"
+   ]
+  },
+  "C-083af422-221e-4a87-9b83-ec57273632bf": {
+   "label": "Nasogastric tube insertion",
+   "addOrgans": [
+    "stomach"
+   ]
+  },
+  "C-7f3efd1d-ed5d-47a2-841e-6eaba54bd1a9": {
+   "label": "Acute hepatitis",
+   "addOrgans": [
+    "liver"
+   ]
+  },
+  "C-d774d9b8-d05b-45e3-9dce-8348a170a9ce": {
+   "label": "Chronic liver disease",
+   "addOrgans": [
+    "liver"
+   ]
+  },
+  "C-a4da733e-ec4d-40f4-95b2-7b4c26f9d5b3": {
+   "label": "Parasitic infections in children",
+   "addOrgans": [
+    "small-intestine"
+   ]
+  },
+  "C-28392268-3ff1-4e50-acd7-110e910790af": {
+   "label": "Antidiarrhoeal drugs",
+   "addOrgans": [
+    "small-intestine",
+    "colon"
+   ]
+  },
+  "C-87838960-7444-430a-95d3-cc3452b3f898": {
+   "label": "Laxatives",
+   "addOrgans": [
+    "colon"
+   ]
+  },
+  "C-532872d7-6d65-46c3-9164-554e8510f517": {
+   "label": "Drugs for inflammatory bowel disease",
+   "addOrgans": [
+    "colon",
+    "small-intestine"
+   ]
+  },
+  "C-57e03b5c-ef35-427f-9b88-e53d89bbf648": {
+   "label": "Anthelmintics",
+   "addOrgans": [
+    "small-intestine"
+   ]
+  },
+  "C-b4a16bb8-8891-40ee-8c72-0b9031631fbc": {
+   "label": "Gastrointestinal hormones",
+   "addOrgans": [
+    "stomach",
+    "small-intestine"
+   ]
+  },
+  "C-d1e33bd9-b3cb-4ee2-a156-68ddc4da7aa7": {
+   "label": "Intestinal secretion",
+   "addOrgans": [
+    "small-intestine"
+   ]
+  },
+  "C-70218f60-ad88-4c49-bcbf-615213aefb85": {
+   "label": "Adynamic ileus",
+   "addOrgans": [
+    "small-intestine"
+   ]
+  },
+  "C-6a665032-76c9-4b06-a1a8-4757dc0e4150": {
+   "label": "Liver",
+   "addOrgans": [
+    "liver"
+   ]
+  },
+  "C-4d756b70-db7d-4ed1-ac5e-4d84a2c807f8": {
+   "label": "Cleft lip and palate",
+   "addOrgans": [
+    "oral-cavity"
+   ]
+  },
+  "C-cf7076c6-fda2-4846-a24f-8ca1e57df87d": {
+   "label": "Retroperitoneal and mesenteric lesions",
+   "addOrgans": [
+    "peritoneum"
+   ]
+  },
+  "C-59002f81-ead4-4c67-be85-bb2309ed0a75": {
+   "label": "Small and large intestine",
+   "addOrgans": [
+    "small-intestine",
+    "colon"
+   ]
+  },
+  "C-06badb58-3b46-4aff-afb7-ecc20bb1b19d": {
+   "label": "Surgical bowel disorders",
+   "addOrgans": [
+    "small-intestine",
+    "colon"
+   ]
+  },
+  "C-373285e3-270e-4044-9d4a-6072fdf80df0": {
+   "label": "Rectum and anal canal",
+   "addOrgans": [
+    "rectum-anus"
+   ]
+  },
+  "C-6e6260e5-147e-4959-b78c-06316d5c2df5": {
+   "label": "Anorectal disorders",
+   "addOrgans": [
+    "rectum-anus"
+   ]
+  },
+  "C-40254681-d70d-4a9e-8187-c244f0bddb24": {
+   "label": "Airway anatomy",
+   "addOrgans": [
+    "larynx",
+    "trachea",
+    "pharynx"
+   ]
+  },
+  "C-c87c25b9-8c2f-4870-9fbc-6095b024201e": {
+   "label": "Mechanical ventilation",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-07c074b3-34d3-4e07-84b1-49fb2ff7775f": {
+   "label": "Oxygen therapy",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-631d3d1e-fb07-4737-882b-eb04c235c283": {
+   "label": "Airway management",
+   "addOrgans": [
+    "larynx",
+    "trachea"
+   ]
+  },
+  "C-a0cc437d-5da7-4ba1-92fa-49f988f98f37": {
+   "label": "Thoracic wall",
+   "addOrgans": [
+    "chest"
+   ]
+  },
+  "C-622a38c1-e454-404e-af4d-7ee9762004dd": {
+   "label": "Mechanics of breathing",
+   "addOrgans": [
+    "lung",
+    "diaphragm"
+   ]
+  },
+  "C-d773b497-4ec6-486a-954e-39f0c2213271": {
+   "label": "Pleura",
+   "addOrgans": [
+    "pleura"
+   ]
+  },
+  "C-f187b3f8-53c5-4589-84d8-2f10b7294b1a": {
+   "label": "Lungs",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-b3a1056a-3edf-4c2d-8db5-b400eacad609": {
+   "label": "Respiratory system histology",
+   "addOrgans": [
+    "lung",
+    "trachea"
+   ]
+  },
+  "C-b738d281-903a-4af4-ad77-35d7af94e6df": {
+   "label": "Development of the respiratory system",
+   "addOrgans": [
+    "lung",
+    "trachea"
+   ]
+  },
+  "C-84182a33-36d3-433f-b9c7-eb63b3133e8e": {
+   "label": "Chest radiograph",
+   "addOrgans": [
+    "lung",
+    "chest"
+   ]
+  },
+  "C-cf9b701a-cd24-4580-aab9-81eaa92f7813": {
+   "label": "Surface anatomy of the thorax",
+   "addOrgans": [
+    "chest"
+   ]
+  },
+  "C-792322ae-a3e7-4426-9694-ef4044920620": {
+   "label": "Nasal cavity",
+   "addOrgans": [
+    "nose"
+   ]
+  },
+  "C-be58d61b-bc05-447e-9d9d-aeaf430f4a6d": {
+   "label": "Paranasal sinuses",
+   "addOrgans": [
+    "paranasal-sinuses"
+   ]
+  },
+  "C-4d256d05-6009-4931-987d-07482915fe2c": {
+   "label": "Sinusitis",
+   "addOrgans": [
+    "paranasal-sinuses"
+   ]
+  },
+  "C-a156d20c-e199-4714-a7d6-6255851564b6": {
+   "label": "Diaphragm",
+   "addOrgans": [
+    "diaphragm"
+   ]
+  },
+  "C-9a9ed63b-22c0-40fb-a77f-7c2a85b87172": {
+   "label": "Blood gas analysis",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-2efc0373-98e1-4d24-b602-717b54eaf515": {
+   "label": "ENT emergencies",
+   "addOrgans": [
+    "nose",
+    "larynx",
+    "ear"
+   ]
+  },
+  "C-b9de459a-5d94-46e4-9f74-c57efa21eade": {
+   "label": "Allergic rhinitis",
+   "addOrgans": [
+    "nose"
+   ]
+  },
+  "C-8a93cbc9-8ab0-424d-8926-c76a33f71e22": {
+   "label": "Obstructive sleep apnoea",
+   "addOrgans": [
+    "pharynx"
+   ]
+  },
+  "C-025b5e00-ccc6-4e43-b3d4-a426bc6bca69": {
+   "label": "Sinonasal and nasopharyngeal tumours",
+   "addOrgans": [
+    "nose",
+    "paranasal-sinuses",
+    "nasopharynx"
+   ]
+  },
+  "C-77774270-ca74-417b-b81a-ca25d12db6f5": {
+   "label": "Deep neck space infections",
+   "addOrgans": [
+    "pharynx"
+   ]
+  },
+  "C-afb4340d-9555-4752-b924-f892883bb912": {
+   "label": "Adenoidectomy",
+   "addOrgans": [
+    "nasopharynx"
+   ]
+  },
+  "C-81fa9f57-f7ca-43a1-a5b2-f9390c213fc1": {
+   "label": "Hoarseness",
+   "addOrgans": [
+    "larynx"
+   ]
+  },
+  "C-fddfc29b-c5d0-43ee-8e00-a10d056f1d60": {
+   "label": "Stridor",
+   "addOrgans": [
+    "larynx",
+    "trachea"
+   ]
+  },
+  "C-8f559e73-cf2d-453c-bf28-1553c0c03a3c": {
+   "label": "Asphyxia",
+   "addOrgans": [
+    "larynx",
+    "trachea"
+   ]
+  },
+  "C-ad493a49-9f74-41cd-9bae-7bd46af6c275": {
+   "label": "Hanging",
+   "addOrgans": [
+    "larynx",
+    "trachea"
+   ]
+  },
+  "C-2091d32f-2f7a-4753-8e69-cdcde5ccab32": {
+   "label": "Strangulation",
+   "addOrgans": [
+    "larynx",
+    "trachea"
+   ]
+  },
+  "C-9d4750a6-e312-473a-a5fd-455b5f67c8ac": {
+   "label": "Suffocation",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-ebf836f2-9336-47b4-869f-40ea6b0bdbaa": {
+   "label": "Drowning",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-71d18036-6aea-4279-a8d6-9079a41e0dd6": {
+   "label": "Toxic gas inhalation",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-54d21267-13f4-47bb-9aa0-4038a4f292cc": {
+   "label": "Carbon monoxide poisoning",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-610bc030-3ae1-4bb2-9ad6-2980b096993d": {
+   "label": "Pneumonia",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-6b179a5e-56c9-4a16-9a54-f75ea46a47e0": {
+   "label": "Pleural aspiration",
+   "addOrgans": [
+    "pleura"
+   ]
+  },
+  "C-af4cf87c-3d76-4f50-b900-67a26c0266ef": {
+   "label": "Respiratory examination",
+   "addOrgans": [
+    "lung",
+    "chest"
+   ]
+  },
+  "C-e10f4fda-02a2-41af-8ea8-19033d6654bc": {
+   "label": "Pleural fluid analysis",
+   "addOrgans": [
+    "pleura"
+   ]
+  },
+  "C-df3b64fe-954e-438e-ad98-7904e96433d7": {
+   "label": "Chronic obstructive pulmonary disease",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-319bf53f-d078-4dc2-99ea-88eee2274e47": {
+   "label": "Respiratory viral infections",
+   "addOrgans": [
+    "nose",
+    "lung"
+   ]
+  },
+  "C-91f9f345-6cab-4f74-ae4b-3d20c03095f4": {
+   "label": "Aspergillosis",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-a3b77de9-1005-465d-98ac-0b47d0fc7b45": {
+   "label": "Pulmonary tuberculosis",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-5b1314a3-8a4e-4891-9cca-c09018963bb5": {
+   "label": "Drug-resistant tuberculosis",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-e8c03208-4e55-4653-9cbc-e95ef07ebd79": {
+   "label": "Obstructive airway disease",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-3609b2f3-7bec-48e7-8aad-a8a923fe35ae": {
+   "label": "Asthma",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-6566e396-f80f-4db9-b07e-4e9d0f602047": {
+   "label": "Pulmonary function tests",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-52282d04-3943-4795-b971-06541f4f8fea": {
+   "label": "Peak expiratory flow measurement",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-8ce2dc1d-fe58-4fd5-baa8-c6ab09e4c0cb": {
+   "label": "Drugs for asthma and COPD",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-be004069-4feb-4a3c-b87d-7d59e4193ae0": {
+   "label": "Inhaler technique",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-f7fc2ce5-5e1f-4690-8baf-fb2c8b6fb30e": {
+   "label": "Occupational lung disease prevention",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-f7b33a40-242e-4222-9044-ef1ce4514014": {
+   "label": "Upper respiratory tract infections",
+   "addOrgans": [
+    "nose",
+    "pharynx",
+    "larynx"
+   ]
+  },
+  "C-e90d0635-c3f9-4dff-b187-d582e03afc2a": {
+   "label": "Lower respiratory tract infections",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-f9020a47-80f0-47d0-807c-5c19f7b274c9": {
+   "label": "COVID-19",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-6ecca386-f9b5-47d4-9411-6a4944ffdaa9": {
+   "label": "Lung carcinoma",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-02a78a4d-09c2-4660-a67c-39182cd47ab4": {
+   "label": "Hydrocarbon poisoning",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-938ad5db-20b2-4e32-9694-4d33cbfc3b9e": {
+   "label": "Neonatal respiratory distress",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-b9469d15-e5c7-4d32-8a14-84c65c82e2d6": {
+   "label": "Oxygen toxicity",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-b9885247-344f-4edc-88f4-8bc6236692ad": {
+   "label": "Respiratory distress in children",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-7babeef7-2657-4f54-8169-e9d4366c31eb": {
+   "label": "Epiglottitis",
+   "addOrgans": [
+    "larynx"
+   ]
+  },
+  "C-61e37073-b7c8-4b3a-8ce8-2d3f11457105": {
+   "label": "Croup",
+   "addOrgans": [
+    "larynx",
+    "trachea"
+   ]
+  },
+  "C-f188aa95-f5dc-420f-9702-2fa6e3a7e7ef": {
+   "label": "Foreign body aspiration",
+   "addOrgans": [
+    "larynx",
+    "trachea",
+    "lung"
+   ]
+  },
+  "C-ee106d43-3811-49c8-93d9-4f90764f80f9": {
+   "label": "Lower respiratory tract infections in children",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-46443586-7f44-4bbf-801e-5a61dc459d7a": {
+   "label": "Nebulisation",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-24c8a1fd-f627-4ba2-ae78-f7771fdb8f97": {
+   "label": "Childhood tuberculosis",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-fdb57c8b-32b4-48d1-b208-8458dab4881d": {
+   "label": "Antitussives",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-36967369-44ee-4847-a9ad-54e42615161d": {
+   "label": "Respiratory system",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-e8fc50ee-ac3a-41d0-b47e-98b76289d60d": {
+   "label": "Pulmonary compliance and gas exchange",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-2d6dbc72-6158-415b-8587-1313de6e841f": {
+   "label": "Transport of respiratory gases",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-4b98f715-4056-4195-a4f9-a8c2c9341b7b": {
+   "label": "Regulation of respiration",
+   "addOrgans": [
+    "lung",
+    "brainstem"
+   ]
+  },
+  "C-a10786ca-0ee7-46c0-b8cb-4197353c70fe": {
+   "label": "Artificial respiration",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-dcb8ba9a-aac2-417f-a4a4-e0239c15b057": {
+   "label": "Peak expiratory flow rate",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-feed7858-a94a-459f-9ba4-386f99db6802": {
+   "label": "Hypoxia",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-62be3e4a-84c1-4b05-a716-e686e8fd7530": {
+   "label": "Cyanosis",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-66a170f5-d97d-4a57-8cae-b8812d4734e0": {
+   "label": "Periodic breathing",
+   "addOrgans": [
+    "lung",
+    "brainstem"
+   ]
+  },
+  "C-38db4a97-67c0-49b8-b5a1-820218d56a13": {
+   "label": "Dyspnoea",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-16930f4a-c12b-40b6-8d70-1d47cbe2d166": {
+   "label": "High altitude",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-23fcf125-e193-4f83-a1ad-b8edf5cb7d19": {
+   "label": "Diving",
+   "addOrgans": [
+    "lung"
+   ]
+  },
+  "C-6690b9af-22a7-4957-a103-db51e6748ee9": {
+   "label": "ICU chest radiographs",
+   "addOrgans": [
+    "lung",
+    "chest"
+   ]
+  },
+  "C-ff4904a7-fac7-4b6f-af69-ce9fe3b73637": {
+   "label": "ENT imaging",
+   "addOrgans": [
+    "nose",
+    "paranasal-sinuses",
+    "ear",
+    "larynx"
+   ]
+  },
+  "C-82939e95-7c9f-4668-8f79-d55a253cd9cd": {
+   "label": "Blood products",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-7d1938fd-1098-42fb-9df0-febc699c41e7": {
+   "label": "Plasma proteins",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-0af2d9fe-5f54-41dc-85fa-b118855a034f": {
+   "label": "Haem metabolism",
+   "addOrgans": [
+    "blood",
+    "bone-marrow"
+   ]
+  },
+  "C-e69fda87-9758-41eb-8b06-ecd5767fef9e": {
+   "label": "Porphyrias",
+   "addOrgans": [
+    "blood",
+    "liver"
+   ]
+  },
+  "C-45e8e6a5-1c59-4062-a2f9-c2bd293b273c": {
+   "label": "Haemoglobin",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-5ff4ca9e-3b48-4561-82ea-03190a410ab8": {
+   "label": "Haemoglobinopathies",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-ccc56e83-719b-41db-8752-a697db197db9": {
+   "label": "Iron metabolism",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-c9c35a54-59e2-43be-9f9d-edbdfa2c00cf": {
+   "label": "Blood groups",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-23325ea5-3420-4a6d-a4fe-51d382310430": {
+   "label": "Bone marrow examination",
+   "addOrgans": [
+    "bone-marrow"
+   ]
+  },
+  "C-f9d4f7fe-fe76-41cd-843f-4c9b9efd6bcb": {
+   "label": "Anaemia",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-9903031a-6460-4557-9453-17e7751ca6d0": {
+   "label": "Haematinics",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-10026240-f836-4ea1-aa9c-8c105461dc5d": {
+   "label": "Blood transfusion",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-e19204e5-1971-4b5c-9ea3-682f09f9fd6c": {
+   "label": "Complete blood count",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-60f64ced-60a6-4029-9a3f-1b0fb38dbe28": {
+   "label": "Anaemia in pregnancy",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-a5b9f2bb-46b3-409a-9e48-17853365c1d7": {
+   "label": "Rh isoimmunisation",
+   "addOrgans": [
+    "blood",
+    "placenta"
+   ]
+  },
+  "C-492420e5-53bc-42ab-859f-2cf3ad020663": {
+   "label": "Haemostasis",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-20b45dcd-131d-4f98-8e8c-1c90b4737622": {
+   "label": "Haematopoiesis",
+   "addOrgans": [
+    "bone-marrow"
+   ]
+  },
+  "C-41671cd6-5248-4696-8302-f0962a2a216c": {
+   "label": "Blood specimen collection",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-58bc42da-5335-48be-bb64-345e6706b7d5": {
+   "label": "Leucocyte counts",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-9bff84ee-8e2f-49ca-959e-3588e2911758": {
+   "label": "Red cell count",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-87971129-9398-4d82-bc97-18782af8b182": {
+   "label": "Microcytic anaemia",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-3c9a286a-e3c6-49ae-830a-28aae7a6fe3d": {
+   "label": "Vitamin B12 deficiency",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-61803e8b-3ed1-4577-934d-a662481abb19": {
+   "label": "Aplastic anaemia",
+   "addOrgans": [
+    "bone-marrow"
+   ]
+  },
+  "C-771fc8b0-c9d2-4f39-a752-d3db1890ac0e": {
+   "label": "Leukaemias",
+   "addOrgans": [
+    "bone-marrow",
+    "blood"
+   ]
+  },
+  "C-26a9c011-7145-48db-8e9b-6796b02a293e": {
+   "label": "Megaloblastic anaemia",
+   "addOrgans": [
+    "blood",
+    "bone-marrow"
+   ]
+  },
+  "C-37323faf-f87d-493e-9bf7-29bb20e371d4": {
+   "label": "Haemolytic anaemia",
+   "addOrgans": [
+    "blood",
+    "spleen"
+   ]
+  },
+  "C-4fd0e908-9570-47a2-ae69-42f7da6aeab6": {
+   "label": "Sickle cell disease",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-8a55037e-fc4f-41db-8687-3eac945f3fd2": {
+   "label": "Thalassaemia",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-3818150e-5594-485a-ba0f-52791e04c5b1": {
+   "label": "Leucocytosis",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-dbf17f65-6684-4c17-a3fe-3a9000feff0b": {
+   "label": "Leucopenia",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-d939f733-cac5-46a8-acac-f4eb8f63a146": {
+   "label": "Bleeding disorders",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-e2a2f2a9-3c19-416c-91fa-006652db36eb": {
+   "label": "Disseminated intravascular coagulation",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-86f53a81-cacc-4079-b6ff-45024b6572c1": {
+   "label": "Vitamin K deficiency",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-5858970e-8f4c-49c5-b2fb-11ff63101317": {
+   "label": "Multiple myeloma",
+   "addOrgans": [
+    "bone-marrow",
+    "bone"
+   ]
+  },
+  "C-376e69ee-572c-4b54-bc2b-f73817be1b2b": {
+   "label": "Transfusion-transmitted infections",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-c5d7778f-318c-435c-92e9-1de9f2db455d": {
+   "label": "Transfusion reactions",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-e9f1f4cd-63fe-4234-8d45-09edd066392e": {
+   "label": "Compatibility testing",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-a9f5bd01-7d36-4841-9560-a25f24d88c38": {
+   "label": "Thrombotic microangiopathies",
+   "addOrgans": [
+    "blood",
+    "kidney"
+   ]
+  },
+  "C-d74b3119-eea6-4e87-9b98-0b1be519d4ef": {
+   "label": "Anaemia in children",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-cf50b0f4-8f11-443c-9063-2a68cee76a3a": {
+   "label": "Iron deficiency anaemia",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-be64c410-a805-43c2-b1cb-ad6fa28661a1": {
+   "label": "Folate deficiency",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-48f08949-45bc-48ac-99e4-7bde90ef3731": {
+   "label": "Peripheral blood smear",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-3957c781-24ba-47bd-85ec-37437f2663cf": {
+   "label": "Haemoglobin electrophoresis",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-23f57add-a49a-4200-9f79-494a669c96e5": {
+   "label": "Splenectomy",
+   "addOrgans": [
+    "spleen"
+   ]
+  },
+  "C-531f85ce-a287-436a-9b7d-08d2103e285e": {
+   "label": "Immune thrombocytopenia",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-43146256-39e4-435d-b08d-c21ee83ace18": {
+   "label": "Haemophilia",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-c68b6fe1-0d9b-4c4b-8e69-4564a55362e3": {
+   "label": "Acute lymphoblastic leukaemia",
+   "addOrgans": [
+    "bone-marrow",
+    "blood"
+   ]
+  },
+  "C-c8764b69-171a-442d-a2a5-e99a9c78d898": {
+   "label": "Childhood lymphoma",
+   "addOrgans": [
+    "lymph-nodes"
+   ]
+  },
+  "C-69e0866e-37f9-4114-bce9-7c044daaff1e": {
+   "label": "Anticoagulants",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-eee145b1-0b18-4481-8df5-ce3e245b2465": {
+   "label": "Fibrinolytics",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-0c3953c0-b611-4ea0-a99b-f23f3da66c08": {
+   "label": "Blood composition",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-03c4b5a6-3872-480a-9898-3eec8ee7f13d": {
+   "label": "Erythropoiesis",
+   "addOrgans": [
+    "bone-marrow"
+   ]
+  },
+  "C-6225ec2a-2f90-4722-a619-a38d7475f84c": {
+   "label": "Polycythaemia",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-dbf359bc-d940-4b4f-8cfc-947dcea131c2": {
+   "label": "Leucocytes",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-bc3f0fef-fb14-4b5e-b3f2-206d655df3c7": {
+   "label": "Red cell indices",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-16f20594-c425-40c5-9129-092cc2c23445": {
+   "label": "Bleeding and clotting times",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-4b450137-f4bc-44f4-af80-392fcdea9022": {
+   "label": "Erythrocyte sedimentation rate",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-1c059786-8584-47d9-a0b3-e4a0f7b96ed0": {
+   "label": "Haematocrit",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-d5a065b6-03b4-463e-8e23-41ad35fb5d33": {
+   "label": "Osmotic fragility test",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-8c142f01-76b6-4d04-9817-45d08402148f": {
+   "label": "Platelet count",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-95efe1b5-2b8c-4be2-90f5-db97d3d407b8": {
+   "label": "Reticulocyte count",
+   "addOrgans": [
+    "blood",
+    "bone-marrow"
+   ]
+  },
+  "C-c1ec079a-b2b3-43f7-be0b-751dc99ecff5": {
+   "label": "Platelets",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-bf9ec559-4815-49d2-9267-345c88d0e828": {
+   "label": "Antiplatelet drugs",
+   "addOrgans": [
+    "blood"
+   ]
+  },
+  "C-eb68b0c6-88ff-4df8-9d4e-c8f96b44ea4a": {
+   "label": "Malaria",
+   "addOrgans": [
+    "blood",
+    "liver"
+   ]
+  },
+  "C-f6228a56-6335-4d0d-93ac-e6f9c6b0e49d": {
+   "label": "Visceral leishmaniasis",
+   "addOrgans": [
+    "spleen",
+    "liver",
+    "bone-marrow"
+   ]
+  },
+  "C-b26a8d75-e8aa-4e4e-a459-361e8cbdf914": {
+   "label": "Lymphatic system",
+   "addOrgans": [
+    "lymph-nodes",
+    "lymphatics"
+   ]
+  },
+  "C-5d0d416e-3b30-441c-9290-d4ffb1e65ea1": {
+   "label": "Lymphadenopathy",
+   "addOrgans": [
+    "lymph-nodes"
+   ]
+  },
+  "C-427d3298-61fc-4471-b6a7-112d3aad6d04": {
+   "label": "Thoracic duct",
+   "addOrgans": [
+    "lymphatics"
+   ]
+  },
+  "C-24ef0435-97d5-4b1e-8c49-10b548d3a958": {
+   "label": "Head and neck lymphatics",
+   "addOrgans": [
+    "lymph-nodes",
+    "lymphatics"
+   ]
+  },
+  "C-28e7878c-baa3-4c06-8456-fadfc961c628": {
+   "label": "Palatine tonsil and soft palate",
+   "addOrgans": [
+    "tonsil"
+   ]
+  },
+  "C-d280c033-b01b-45b2-a9d0-5eaf156ee59e": {
+   "label": "Tonsillitis",
+   "addOrgans": [
+    "tonsil"
+   ]
+  },
+  "C-56f5978c-9fa2-4c27-b534-eb287608b903": {
+   "label": "Lymphoid organs",
+   "addOrgans": [
+    "lymph-nodes",
+    "spleen",
+    "thymus"
+   ]
+  },
+  "C-ac2adcac-4b0f-4a98-8a25-f80f0086542c": {
+   "label": "Lymphatic filariasis",
+   "addOrgans": [
+    "lymphatics"
+   ]
+  },
+  "C-4e7057d4-521b-42b3-abf8-a0afa84ab75f": {
+   "label": "Tuberculous lymphadenitis",
+   "addOrgans": [
+    "lymph-nodes"
+   ]
+  },
+  "C-889146b1-253c-4f55-bab9-e533214615fe": {
+   "label": "Hodgkin lymphoma",
+   "addOrgans": [
+    "lymph-nodes"
+   ]
+  },
+  "C-4ea0b975-83e9-4495-b9c6-6a9429e7abf9": {
+   "label": "Non-Hodgkin lymphoma",
+   "addOrgans": [
+    "lymph-nodes"
+   ]
+  },
+  "C-5d75462b-933f-4ade-8982-5804f31c0ce8": {
+   "label": "Lymphoedema",
+   "addOrgans": [
+    "lymphatics"
+   ]
+  },
+  "C-3f1c18af-8496-4543-852d-7d3612bb594c": {
+   "label": "Lymphangitis",
+   "addOrgans": [
+    "lymphatics"
+   ]
+  },
+  "C-b5a85456-1031-44de-bf40-aee67a6ab39b": {
+   "label": "Lymphatic system examination",
+   "addOrgans": [
+    "lymph-nodes",
+    "lymphatics"
+   ]
+  },
+  "C-42f11a96-d74a-4b8a-bf8e-f556b6a13ca5": {
+   "label": "Organ transplantation",
+   "addOrgans": [
+    "kidney",
+    "liver",
+    "heart"
+   ]
+  },
+  "C-e0f1e127-87dc-41c9-aa90-9de3d29a9535": {
+   "label": "Systemic lupus erythematosus",
+   "addOrgans": [
+    "skin",
+    "joint",
+    "kidney"
+   ]
+  },
+  "C-87193dfe-37b8-44fb-bc8f-ade92e95074d": {
+   "label": "Connective tissue disorders",
+   "addOrgans": [
+    "skin",
+    "joint"
+   ]
+  },
+  "C-58b4e4b8-fee2-444d-aa7a-59dc7194d4f3": {
+   "label": "IgA vasculitis",
+   "addOrgans": [
+    "skin",
+    "kidney",
+    "arteries"
+   ]
+  },
+  "C-8bdfb90f-9769-46b6-977c-ebe4c1c9c7d6": {
+   "label": "Cartilage",
+   "addOrgans": [
+    "joint"
+   ]
+  },
+  "C-52a80f77-4a2b-43bd-a2c9-09965cd8680a": {
+   "label": "Fascia",
+   "addOrgans": [
+    "muscle"
+   ]
+  },
+  "C-1a2e0f17-7dcc-4648-a416-7fad651b8d5b": {
+   "label": "Axilla",
+   "addOrgans": [
+    "upper-limb"
+   ]
+  },
+  "C-3a2dfed2-b6a9-4be8-bdf7-3d8891666732": {
+   "label": "Pectoral region",
+   "addOrgans": [
+    "upper-limb"
+   ]
+  },
+  "C-0e8fcde6-bd3a-431e-a6f5-2fa127952f7f": {
+   "label": "Shoulder region",
+   "addOrgans": [
+    "upper-limb",
+    "joint"
+   ]
+  },
+  "C-e4eac6ae-ee1a-49ca-92dc-2c50e5c53c9a": {
+   "label": "Back and scapular region",
+   "addOrgans": [
+    "upper-limb",
+    "back"
+   ]
+  },
+  "C-71b1890b-f8d2-43ff-9f9b-7e556ea35755": {
+   "label": "Arm",
+   "addOrgans": [
+    "upper-limb"
+   ]
+  },
+  "C-0aa1feae-c8f0-4cc0-887a-3aba4e8c5f96": {
+   "label": "Cubital fossa",
+   "addOrgans": [
+    "upper-limb"
+   ]
+  },
+  "C-eaf7d547-7df4-4f3a-a29f-6e7b7d814241": {
+   "label": "Forearm",
+   "addOrgans": [
+    "upper-limb"
+   ]
+  },
+  "C-4d0176d0-03c3-4d75-8b33-fa0bf452f9a1": {
+   "label": "Hand",
+   "addOrgans": [
+    "upper-limb"
+   ]
+  },
+  "C-93c592ad-d102-41c6-9269-f055684ace55": {
+   "label": "Flexor retinaculum",
+   "addOrgans": [
+    "upper-limb"
+   ]
+  },
+  "C-03a2de0f-c5fb-4965-855e-95b1e21f39ca": {
+   "label": "Upper limb regional anatomy",
+   "addOrgans": [
+    "upper-limb"
+   ]
+  },
+  "C-91ea9aa6-9039-45cb-889f-39788c5e57c4": {
+   "label": "Upper limb radiographic anatomy",
+   "addOrgans": [
+    "upper-limb",
+    "bone"
+   ]
+  },
+  "C-c2afb7c0-5ce4-49c3-ab7d-a4e1352a749a": {
+   "label": "Surface anatomy of the upper limb",
+   "addOrgans": [
+    "upper-limb"
+   ]
+  },
+  "C-f9efec46-fd6b-479b-9af0-0909b7731c20": {
+   "label": "Development of the limbs",
+   "addOrgans": [
+    "upper-limb",
+    "lower-limb"
+   ]
+  },
+  "C-a8a07738-520c-4823-b4ed-084e93049e37": {
+   "label": "Thigh",
+   "addOrgans": [
+    "lower-limb"
+   ]
+  },
+  "C-3e6e2030-04fc-49ea-bf7e-f3c3ade7d413": {
+   "label": "Femoral triangle",
+   "addOrgans": [
+    "lower-limb"
+   ]
+  },
+  "C-6e724bbc-c6ef-47c4-8d76-b936831d406d": {
+   "label": "Psoas abscess",
+   "addOrgans": [
+    "muscle"
+   ]
+  },
+  "C-28620105-4bc3-4304-b3ab-3926bf22c37b": {
+   "label": "Gluteal region",
+   "addOrgans": [
+    "lower-limb"
+   ]
+  },
+  "C-90da809c-63ec-4a6e-9bf7-35dc6f2c98d3": {
+   "label": "Trendelenburg sign",
+   "addOrgans": [
+    "lower-limb",
+    "muscle"
+   ]
+  },
+  "C-20fa0423-f1d0-4db0-a7d3-08476d310200": {
+   "label": "Popliteal fossa",
+   "addOrgans": [
+    "lower-limb"
+   ]
+  },
+  "C-9583a4d9-e46d-4ddf-b6b3-1daa832f0268": {
+   "label": "Femoral neck fracture",
+   "addOrgans": [
+    "bone",
+    "lower-limb"
+   ]
+  },
+  "C-880a6014-4afb-495a-84c9-5e83fd098057": {
+   "label": "Joint dislocations",
+   "addOrgans": [
+    "joint"
+   ]
+  },
+  "C-92e9ed52-181a-4534-9ff5-5d0068deead0": {
+   "label": "Leg",
+   "addOrgans": [
+    "lower-limb"
+   ]
+  },
+  "C-2afab331-e3bf-4f53-b479-762e8dfedec5": {
+   "label": "Knee injuries",
+   "addOrgans": [
+    "joint",
+    "lower-limb"
+   ]
+  },
+  "C-ea76fcfe-9f1b-4789-950c-573fe5b5daaa": {
+   "label": "Osteoarthritis",
+   "addOrgans": [
+    "joint"
+   ]
+  },
+  "C-4dea4495-0bac-43e5-bcc0-23e657e4cbcd": {
+   "label": "Calcaneal tendon rupture",
+   "addOrgans": [
+    "muscle",
+    "lower-limb"
+   ]
+  },
+  "C-bb1dbe7f-bfe8-4dd9-b786-39d623c80556": {
+   "label": "Arches of the foot",
+   "addOrgans": [
+    "lower-limb",
+    "bone"
+   ]
+  },
+  "C-d402514d-bdeb-49be-bdb8-6ced2c389f10": {
+   "label": "Musculoskeletal deformities",
+   "addOrgans": [
+    "bone",
+    "joint"
+   ]
+  },
+  "C-ff2c1a0b-c0a2-433a-893a-5d665f94bbbb": {
+   "label": "Plantar fasciitis and metatarsalgia",
+   "addOrgans": [
+    "lower-limb"
+   ]
+  },
+  "C-63e2f711-f9b9-4bc5-b639-32577751f189": {
+   "label": "Lower limb regional anatomy",
+   "addOrgans": [
+    "lower-limb"
+   ]
+  },
+  "C-77012640-8b83-4e98-af0a-67184cb525bf": {
+   "label": "Lower limb radiographic anatomy",
+   "addOrgans": [
+    "lower-limb",
+    "bone"
+   ]
+  },
+  "C-de68e181-7f31-4bc7-add0-c1d7a4ff7f46": {
+   "label": "Surface anatomy of the lower limb",
+   "addOrgans": [
+    "lower-limb"
+   ]
+  },
+  "C-b57c545a-4b8a-4725-9ac1-cb3167cf2835": {
+   "label": "Posterior triangle of the neck",
+   "addOrgans": [
+    "neck"
+   ]
+  },
+  "C-e304894b-4447-4d6e-b7da-fa6607304353": {
+   "label": "Sternocleidomastoid",
+   "addOrgans": [
+    "neck",
+    "muscle"
+   ]
+  },
+  "C-aefdfd51-3ce2-43cb-8052-9c3071ac1b17": {
+   "label": "Torticollis",
+   "addOrgans": [
+    "neck",
+    "muscle"
+   ]
+  },
+  "C-c259b045-9351-4fa9-9499-e1d921b00dad": {
+   "label": "Anterior triangle of the neck",
+   "addOrgans": [
+    "neck"
+   ]
+  },
+  "C-f5bb3689-9606-498d-a9bd-b93418799aef": {
+   "label": "Temporal and infratemporal fossae",
+   "addOrgans": [
+    "neck"
+   ]
+  },
+  "C-a2b4090a-ed54-4197-8e09-b9792d6f8557": {
+   "label": "Muscles of mastication",
+   "addOrgans": [
+    "muscle"
+   ]
+  },
+  "C-a48814e7-4e11-456c-be1e-19d1790f8fc0": {
+   "label": "Deep cervical fascia",
+   "addOrgans": [
+    "neck"
+   ]
+  },
+  "C-b40c8079-2817-438a-951e-c30a9f8763a2": {
+   "label": "Cervical rib",
+   "addOrgans": [
+    "neck",
+    "bone"
+   ]
+  },
+  "C-d8c84a05-208e-4295-92bf-d61aa12a9dff": {
+   "label": "Back of the neck",
+   "addOrgans": [
+    "neck",
+    "back"
+   ]
+  },
+  "C-4a342b2c-816d-4b51-b7ba-e33e9dd0dbea": {
+   "label": "Muscles of the back",
+   "addOrgans": [
+    "back",
+    "muscle"
+   ]
+  },
+  "C-eafdfb7d-ab89-4d41-8588-78f634359d79": {
+   "label": "Pelvic floor",
+   "addOrgans": [
+    "pelvis",
+    "muscle"
+   ]
+  },
+  "C-d0074433-b4f4-4dbc-b506-2d111513620d": {
+   "label": "Muscle tissue histology",
+   "addOrgans": [
+    "muscle"
+   ]
+  },
+  "C-f21e8341-1fef-4ddf-a244-797c326f0f17": {
+   "label": "Bone and cartilage histology",
+   "addOrgans": [
+    "bone",
+    "joint"
+   ]
+  },
+  "C-c6b3ff27-58d5-43cc-aecc-a3e4768cf7f5": {
+   "label": "Calcium metabolism",
+   "addOrgans": [
+    "bone"
+   ]
+  },
+  "C-1b4ae16c-2d58-4580-a42f-bc8b58a1382c": {
+   "label": "Joint pain",
+   "addOrgans": [
+    "joint"
+   ]
+  },
+  "C-433afda4-08ac-4eb3-9595-d6357ba2ba0a": {
+   "label": "Arthrocentesis",
+   "addOrgans": [
+    "joint"
+   ]
+  },
+  "C-df26f5a5-748a-4519-9c9e-8f114ea58011": {
+   "label": "Antirheumatic drugs",
+   "addOrgans": [
+    "joint"
+   ]
+  },
+  "C-3765b7a0-acee-4132-bd5e-9c421e1172f3": {
+   "label": "Gout",
+   "addOrgans": [
+    "joint"
+   ]
+  },
+  "C-1cbf336a-01f3-472d-a9b8-54c3b18f9bf9": {
+   "label": "Degenerative joint disease in older adults",
+   "addOrgans": [
+    "joint"
+   ]
+  },
+  "C-a3496933-6297-4a61-aa3f-702d93cf6f88": {
+   "label": "Fragility fractures",
+   "addOrgans": [
+    "bone"
+   ]
+  },
+  "C-c19708a9-9e9d-46c6-b034-fd836a03fb8e": {
+   "label": "Osteoporosis",
+   "addOrgans": [
+    "bone"
+   ]
+  },
+  "C-d5c68e78-a0d8-41cb-a3e1-862f0f186feb": {
+   "label": "Septic arthritis",
+   "addOrgans": [
+    "joint"
+   ]
+  },
+  "C-281b5474-4826-4fbc-9f9c-78c4f4a0eb73": {
+   "label": "Osteomyelitis",
+   "addOrgans": [
+    "bone"
+   ]
+  },
+  "C-9e836600-05a3-4b68-934d-98e74f7952f7": {
+   "label": "Soft tissue injuries",
+   "addOrgans": [
+    "muscle"
+   ]
+  },
+  "C-414a2d1f-adbe-4540-b761-22d560408034": {
+   "label": "Intertrochanteric fracture",
+   "addOrgans": [
+    "bone",
+    "lower-limb"
+   ]
+  },
+  "C-ddae26a4-ac4e-4b40-a5fd-80fe35f59efa": {
+   "label": "Bone tumours",
+   "addOrgans": [
+    "bone"
+   ]
+  },
+  "C-47b9d310-9b50-41e1-ab41-be38c372826e": {
+   "label": "Paget disease of bone",
+   "addOrgans": [
+    "bone"
+   ]
+  },
+  "C-17856fda-d455-4286-bfa6-72621fd2b845": {
+   "label": "Post-polio residual paralysis",
+   "addOrgans": [
+    "muscle"
+   ]
+  },
+  "C-57ad77ec-1f03-4f0a-b685-cb2dd5f14b8d": {
+   "label": "Casting and splinting",
+   "addOrgans": [
+    "bone"
+   ]
+  },
+  "C-5bc44284-6703-42d4-9045-6b0d250157bc": {
+   "label": "Amputation",
+   "addOrgans": [
+    "upper-limb",
+    "lower-limb"
+   ]
+  },
+  "C-12e519a0-3460-467d-8dae-d09902adffd6": {
+   "label": "Soft tissue tumours",
+   "addOrgans": [
+    "muscle"
+   ]
+  },
+  "C-0ce30872-a3c1-416f-82b4-e5621b33c97d": {
+   "label": "Paediatric rheumatological disorders",
+   "addOrgans": [
+    "joint"
+   ]
+  },
+  "C-d2178077-33b4-40a4-937e-db946b607247": {
+   "label": "Juvenile idiopathic arthritis",
+   "addOrgans": [
+    "joint"
+   ]
+  },
+  "C-fbc4714c-cdb8-46da-b9b4-7725a3641be1": {
+   "label": "Duchenne muscular dystrophy",
+   "addOrgans": [
+    "muscle"
+   ]
+  },
+  "C-34a9dc15-a0b4-455e-a98a-c2278aa0bbaa": {
+   "label": "Skeletal muscle relaxants",
+   "addOrgans": [
+    "muscle"
+   ]
+  },
+  "C-bed3d7ef-ad8a-41af-b3bb-5e27cc016d70": {
+   "label": "Antigout drugs",
+   "addOrgans": [
+    "joint"
+   ]
+  },
+  "C-0a2f305b-8abe-42e8-b8dc-a233dacee257": {
+   "label": "Antiosteoporotic drugs",
+   "addOrgans": [
+    "bone"
+   ]
+  },
+  "C-7b7954c5-9aa2-4611-a9b0-0d89c2299b84": {
+   "label": "Neuromuscular transmission",
+   "addOrgans": [
+    "muscle"
+   ]
+  },
+  "C-6ca33c69-e47b-492d-abfa-c7ec2d5c8def": {
+   "label": "Myasthenia gravis",
+   "addOrgans": [
+    "muscle"
+   ]
+  },
+  "C-870bb91c-4e42-4fda-b1a9-a2eb3bc1fac6": {
+   "label": "Lambert-Eaton myasthenic syndrome",
+   "addOrgans": [
+    "muscle"
+   ]
+  },
+  "C-96a01ab3-f32f-45a1-adbe-13619c36b701": {
+   "label": "Muscle fibre types",
+   "addOrgans": [
+    "muscle"
+   ]
+  },
+  "C-a9de6123-0e32-4c0f-a7e9-7cfa960fe990": {
+   "label": "Myopathies",
+   "addOrgans": [
+    "muscle"
+   ]
+  },
+  "C-a15ca955-588d-48d8-9ec3-4fbe88108708": {
+   "label": "Ergography",
+   "addOrgans": [
+    "muscle"
+   ]
+  },
+  "C-f47ee786-8c96-4097-8614-9e5343b6d907": {
+   "label": "Amphibian nerve-muscle experiments",
+   "addOrgans": [
+    "muscle"
+   ]
+  },
+  "C-4e3724ca-8c00-422e-80bc-85dc0d72fb4a": {
+   "label": "Skeletal muscle contraction",
+   "addOrgans": [
+    "muscle"
+   ]
+  },
+  "C-14ba308b-8288-430d-940b-1a2bedd07907": {
+   "label": "Smooth muscle contraction",
+   "addOrgans": [
+    "muscle"
+   ]
+  },
+  "C-bc75b7ff-d346-434b-b6d1-fbdd3642bbde": {
+   "label": "Muscle work and metabolism",
+   "addOrgans": [
+    "muscle"
+   ]
+  },
+  "C-c0a77490-b0e0-4c93-b1d5-22b424e8d0eb": {
+   "label": "Breast",
+   "addOrgans": [
+    "breast"
+   ]
+  },
+  "C-831df9dd-9aec-456c-8b6b-b14466db6654": {
+   "label": "Penis",
+   "addOrgans": [
+    "penis"
+   ]
+  },
+  "C-2e96f256-4cf7-4279-8d14-242404004c26": {
+   "label": "Varicocele",
+   "addOrgans": [
+    "testis"
+   ]
+  },
+  "C-c55fea74-b72a-48bf-a5dc-481de72fced7": {
+   "label": "Phimosis and paraphimosis",
+   "addOrgans": [
+    "penis"
+   ]
+  },
+  "C-25979f9e-dcb5-4c07-a918-58cbd9184761": {
+   "label": "Pelvic viscera",
+   "addOrgans": [
+    "pelvis"
+   ]
+  },
+  "C-9e700d08-7a69-4274-bd26-58864d34e8dd": {
+   "label": "Prostate",
+   "addOrgans": [
+    "prostate"
+   ]
+  },
+  "C-9a470e28-e6ae-4a04-8a15-d34b79bbea3f": {
+   "label": "Pelvic examination landmarks",
+   "addOrgans": [
+    "pelvis"
+   ]
+  },
+  "C-6be5ec5b-94d8-42b5-8989-e35a898c2860": {
+   "label": "Perineum",
+   "addOrgans": [
+    "pelvis"
+   ]
+  },
+  "C-d4c93a4c-74da-452d-8e2e-6513141d9efa": {
+   "label": "Perineal injuries and infections",
+   "addOrgans": [
+    "pelvis"
+   ]
+  },
+  "C-00deb4ab-6c75-45d4-ba09-4196de9072aa": {
+   "label": "Development of the reproductive system",
+   "addOrgans": [
+    "ovary",
+    "testis",
+    "uterus"
+   ]
+  },
+  "C-ce20e759-cb42-4a66-b69d-011be60032ad": {
+   "label": "Menstrual cycle",
+   "addOrgans": [
+    "uterus",
+    "ovary"
+   ]
+  },
+  "C-4cf208e3-a75b-497c-a3b5-f1ad7db46583": {
+   "label": "Gametogenesis",
+   "addOrgans": [
+    "ovary",
+    "testis"
+   ]
+  },
+  "C-d8e102a9-9d3b-41a6-adea-72106e89f16e": {
+   "label": "Fertilisation",
+   "addOrgans": [
+    "fallopian-tube"
+   ]
+  },
+  "C-c9154160-3a41-4767-928b-eddc29a19061": {
+   "label": "Contraception",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-9538144a-fd36-4247-97c8-b1c7faa16833": {
+   "label": "Assisted reproductive technology",
+   "addOrgans": [
+    "ovary",
+    "uterus"
+   ]
+  },
+  "C-deb0f70c-5975-4f16-b481-ec248142fa03": {
+   "label": "Early embryonic development",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-f15a4c44-bfa1-43fa-9859-483181c09d6e": {
+   "label": "Implantation",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-c2f0e55b-f895-4aef-a9d8-66b45321514a": {
+   "label": "Early pregnancy",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-ea4b14e0-05de-4e68-8523-978d8ed2c2f9": {
+   "label": "Fetal membranes",
+   "addOrgans": [
+    "placenta"
+   ]
+  },
+  "C-77157f5b-58ae-4089-8b3b-27dec97adc23": {
+   "label": "Umbilical cord",
+   "addOrgans": [
+    "placenta"
+   ]
+  },
+  "C-2fcaaea4-5909-48b7-8c9a-ab152b6449bf": {
+   "label": "Placenta and fetal development",
+   "addOrgans": [
+    "placenta"
+   ]
+  },
+  "C-f2d82a38-55a8-4cf2-affc-4234b05208dc": {
+   "label": "Multiple pregnancy",
+   "addOrgans": [
+    "uterus",
+    "placenta"
+   ]
+  },
+  "C-75ee394a-5ebb-44a4-a617-bd734aa482d4": {
+   "label": "Fetal age estimation",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-7882e2fc-242b-4e96-84a2-3c604018bb23": {
+   "label": "Prenatal screening",
+   "addOrgans": [
+    "placenta"
+   ]
+  },
+  "C-7456b630-a13c-4a56-9fe5-7b1c8b4b4363": {
+   "label": "Amniocentesis",
+   "addOrgans": [
+    "placenta"
+   ]
+  },
+  "C-382fb46e-54d5-4c3e-8b6f-b6eca6fdd1cc": {
+   "label": "Chorionic villus sampling",
+   "addOrgans": [
+    "placenta"
+   ]
+  },
+  "C-b543f92a-6e6b-4ec8-b337-7bd8212c10e6": {
+   "label": "Reproductive hormone tests",
+   "addOrgans": [
+    "ovary",
+    "testis"
+   ]
+  },
+  "C-44b483d9-c7f0-42c0-9482-ebca0067ca7c": {
+   "label": "Sexually transmitted infections",
+   "addOrgans": [
+    "vagina-vulva",
+    "penis"
+   ]
+  },
+  "C-6844e9bb-2fe2-4105-ba76-d52157abc7b7": {
+   "label": "Syphilis",
+   "addOrgans": [
+    "vagina-vulva",
+    "penis"
+   ]
+  },
+  "C-fab005ef-0010-4d4c-83fe-e44f5781754b": {
+   "label": "Genital ulcer disease",
+   "addOrgans": [
+    "vagina-vulva",
+    "penis"
+   ]
+  },
+  "C-fade20c5-b671-4cca-87f9-8d2425152d0c": {
+   "label": "Vaginal discharge",
+   "addOrgans": [
+    "vagina-vulva",
+    "cervix"
+   ]
+  },
+  "C-3d784695-c4bf-43bd-be5d-9afeb338d9eb": {
+   "label": "Lymphogranuloma venereum and donovanosis",
+   "addOrgans": [
+    "vagina-vulva",
+    "penis"
+   ]
+  },
+  "C-74e6fa67-aef5-44aa-8030-0d36cc0c9e13": {
+   "label": "Urethritis",
+   "addOrgans": [
+    "urethra"
+   ]
+  },
+  "C-ceeb896c-d533-4ce6-97aa-f0e7379dfcd7": {
+   "label": "Sexual offences",
+   "addOrgans": [
+    "vagina-vulva"
+   ]
+  },
+  "C-fbef631d-0740-462a-ba6a-709384cce923": {
+   "label": "Sexual assault examination",
+   "addOrgans": [
+    "vagina-vulva"
+   ]
+  },
+  "C-a723112f-132c-4cd6-b5e0-fb24de1bf903": {
+   "label": "Sexual dysfunction",
+   "addOrgans": [
+    "penis"
+   ]
+  },
+  "C-4ad0a6f8-98ab-4d55-b414-c09b76252dfa": {
+   "label": "Infertility",
+   "addOrgans": [
+    "ovary",
+    "testis",
+    "fallopian-tube"
+   ]
+  },
+  "C-a354e0e4-9638-44d8-876b-87ba9ecacf14": {
+   "label": "Pregnancy",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-dc2f2f8b-9c9e-42f0-9d00-cd447b32912a": {
+   "label": "Artificial insemination",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-f4609e70-6e01-4ec3-b88b-a0c6b67e484d": {
+   "label": "In vitro fertilization",
+   "addOrgans": [
+    "ovary",
+    "uterus"
+   ]
+  },
+  "C-6633209a-7dc0-493a-86b2-1207ae99bb45": {
+   "label": "Abortion",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-ab9b4c32-1369-4516-862e-759920fd7f84": {
+   "label": "Reproductive tract infections",
+   "addOrgans": [
+    "uterus",
+    "fallopian-tube",
+    "cervix"
+   ]
+  },
+  "C-62caaf83-c236-49f1-80f7-269540cea850": {
+   "label": "Caesarean section",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-5d8ce34a-437e-4345-a660-e57d966a7802": {
+   "label": "Female reproductive system",
+   "addOrgans": [
+    "uterus",
+    "ovary",
+    "fallopian-tube",
+    "cervix",
+    "vagina-vulva"
+   ]
+  },
+  "C-2181c7aa-a5a4-461f-b2a6-fdb5209c3916": {
+   "label": "High-risk pregnancy",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-adb690b3-ae44-4712-a6e8-e993424f1a19": {
+   "label": "Diagnosis of pregnancy",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-59b3bb9e-f052-4b46-95e7-da13bbd43477": {
+   "label": "Antenatal care",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-986baddd-e0fb-4a00-9788-7574ece2bba3": {
+   "label": "Intrauterine fetal death",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-54bcfb84-07b8-436f-a223-4a541a3bb24f": {
+   "label": "Recurrent pregnancy loss",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-12d317b3-a4db-4fe6-a94c-7ec4631fcb0c": {
+   "label": "Pregnancy after caesarean section",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-eca502ec-bedc-401f-a58e-331cf7beb395": {
+   "label": "Obstetric examination",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-e9ec57ec-b9aa-4b42-ac2d-7e2900ed31db": {
+   "label": "Pelvic assessment",
+   "addOrgans": [
+    "pelvis"
+   ]
+  },
+  "C-db80599c-eebb-40b3-82e5-80a4ccf746e1": {
+   "label": "Antepartum haemorrhage",
+   "addOrgans": [
+    "placenta",
+    "uterus"
+   ]
+  },
+  "C-d2ebc996-04b4-4ae5-833b-a7cf7302d358": {
+   "label": "Hypertensive disorders of pregnancy",
+   "addOrgans": [
+    "placenta"
+   ]
+  },
+  "C-5b6c3164-3368-4737-8205-16983e1d6897": {
+   "label": "Ectopic pregnancy",
+   "addOrgans": [
+    "fallopian-tube"
+   ]
+  },
+  "C-5fb9d279-c8b6-4531-8b00-24601537dba4": {
+   "label": "Pregnancy of unknown location",
+   "addOrgans": [
+    "uterus",
+    "fallopian-tube"
+   ]
+  },
+  "C-2f39b9a5-3ef7-4c66-9e26-26a866326a0b": {
+   "label": "Hyperemesis gravidarum",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-1c424d0b-7632-4d6d-a448-4895e4bb291e": {
+   "label": "Maternal pelvis and fetal skull",
+   "addOrgans": [
+    "pelvis"
+   ]
+  },
+  "C-0b5d49c4-c1e9-4f7f-b63d-1f7ed36e963c": {
+   "label": "Mechanism of labour",
+   "addOrgans": [
+    "uterus",
+    "pelvis"
+   ]
+  },
+  "C-7ccfe6eb-eae4-482c-8467-f90739a9ea02": {
+   "label": "Fetal growth restriction",
+   "addOrgans": [
+    "placenta"
+   ]
+  },
+  "C-537c829a-d84a-41b9-b20a-47f3c42c1332": {
+   "label": "Normal labour",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-98c194e3-82d7-42ef-93d4-6b112eb45183": {
+   "label": "Preterm labour",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-21db6247-4ce3-47a0-968a-5498cb298599": {
+   "label": "Post-term pregnancy",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-b12fa7b8-93d4-4442-a1d7-0d439401b403": {
+   "label": "Prelabour rupture of membranes",
+   "addOrgans": [
+    "placenta"
+   ]
+  },
+  "C-0d71cf2d-0fd4-45aa-88c0-3db4aafb306e": {
+   "label": "Induction of labour",
+   "addOrgans": [
+    "uterus",
+    "cervix"
+   ]
+  },
+  "C-5c1fbc95-5437-4b44-b093-7f955613be9e": {
+   "label": "Abnormal labour",
+   "addOrgans": [
+    "uterus",
+    "pelvis"
+   ]
+  },
+  "C-8a01ca93-6fcd-4cf0-8275-6542ea794adf": {
+   "label": "Malpresentation",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-0ed4438e-c1ef-4c3d-bef8-fbf0fda5485b": {
+   "label": "Operative obstetrics",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-fdc3f21f-1658-4ff6-ba58-5742f8ca0304": {
+   "label": "Episiotomy",
+   "addOrgans": [
+    "vagina-vulva"
+   ]
+  },
+  "C-bfb70d8f-3420-4c3a-b700-459e6d6ffb5d": {
+   "label": "Postpartum haemorrhage",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-5ba6cd00-be2b-44f7-97b6-b125a6297e26": {
+   "label": "Uterine inversion",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-84ffe2e8-0437-4264-9a5b-a048070bc0f3": {
+   "label": "Lactation",
+   "addOrgans": [
+    "breast"
+   ]
+  },
+  "C-22c2ed22-5f23-4381-af06-04b7da588091": {
+   "label": "Breast disorders during lactation",
+   "addOrgans": [
+    "breast"
+   ]
+  },
+  "C-a60366ac-b27a-41c2-830a-8bad7102a2ed": {
+   "label": "Puerperium",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-4a40b014-51e4-49e2-b5d7-d12f1f2cded9": {
+   "label": "Female sterilisation",
+   "addOrgans": [
+    "fallopian-tube"
+   ]
+  },
+  "C-73519f68-c3e5-4f6d-a85d-0beab7db0fb0": {
+   "label": "Intrauterine contraceptive device",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-ade6010f-83b5-48f2-99e2-4cb1ad31603c": {
+   "label": "Abnormal uterine bleeding",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-57abfde3-0b0f-4b9f-bf19-de7b4b2ae62d": {
+   "label": "Amenorrhoea",
+   "addOrgans": [
+    "uterus",
+    "ovary"
+   ]
+  },
+  "C-8ac890bd-4f28-484d-9e5c-5d4eea870b47": {
+   "label": "Pelvic organ injuries",
+   "addOrgans": [
+    "uterus",
+    "urinary-bladder"
+   ]
+  },
+  "C-4c538552-f911-4249-8d9a-dc9ba28a76f2": {
+   "label": "Genital tract fistula",
+   "addOrgans": [
+    "vagina-vulva",
+    "urinary-bladder"
+   ]
+  },
+  "C-b91a4584-0883-4205-beb4-5f0e25a3d12b": {
+   "label": "Genital tuberculosis",
+   "addOrgans": [
+    "fallopian-tube",
+    "uterus"
+   ]
+  },
+  "C-f4197226-ea44-4b37-ab18-a6b64b9ea52d": {
+   "label": "Pelvic inflammatory disease",
+   "addOrgans": [
+    "fallopian-tube",
+    "uterus"
+   ]
+  },
+  "C-a4db6f98-3964-42dd-b807-284a58abdc8e": {
+   "label": "Ovulation induction",
+   "addOrgans": [
+    "ovary"
+   ]
+  },
+  "C-26a1135f-6398-4a62-8d1c-0e159c8f40db": {
+   "label": "Leiomyoma",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-c5af2342-f45c-4764-abc5-6f0447008bdc": {
+   "label": "Pelvic organ prolapse",
+   "addOrgans": [
+    "uterus",
+    "vagina-vulva"
+   ]
+  },
+  "C-c12dbb34-f5f4-44c0-a5c6-b808151f5b21": {
+   "label": "Menopause",
+   "addOrgans": [
+    "ovary"
+   ]
+  },
+  "C-bdda3977-1c3d-40d5-9d81-573aae48a428": {
+   "label": "Postmenopausal bleeding",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-01236beb-90e3-4eaf-94bf-bb8f9619ad67": {
+   "label": "Cervical cancer screening",
+   "addOrgans": [
+    "cervix"
+   ]
+  },
+  "C-e66b9721-0dd1-45c7-b80b-bd6e2be988cf": {
+   "label": "Cervical cancer",
+   "addOrgans": [
+    "cervix"
+   ]
+  },
+  "C-edfdfde2-0e99-46fe-9148-f07402ccb6b0": {
+   "label": "Endometrial carcinoma",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-de92ea28-cd9b-4d83-8f57-7d6d07727aac": {
+   "label": "Ovarian tumours",
+   "addOrgans": [
+    "ovary"
+   ]
+  },
+  "C-57699b57-3d51-4387-804f-8e67fd55d467": {
+   "label": "Gestational trophoblastic disease",
+   "addOrgans": [
+    "placenta",
+    "uterus"
+   ]
+  },
+  "C-cf8a6389-ac3e-480f-9781-aff248b6ac34": {
+   "label": "Endometriosis",
+   "addOrgans": [
+    "uterus",
+    "ovary"
+   ]
+  },
+  "C-bc89bbf2-88f1-40a0-82a4-f3d963c0beda": {
+   "label": "Gynaecological history and examination",
+   "addOrgans": [
+    "uterus",
+    "ovary",
+    "cervix"
+   ]
+  },
+  "C-9f2a65b6-162e-4f49-b5df-282114c2a8ce": {
+   "label": "Minor gynaecological procedures",
+   "addOrgans": [
+    "cervix",
+    "uterus"
+   ]
+  },
+  "C-a66f162a-6098-4bce-8964-abb328dd83b0": {
+   "label": "Gynaecological surgery",
+   "addOrgans": [
+    "uterus",
+    "ovary"
+   ]
+  },
+  "C-55f34751-c21e-4b1e-8abc-67b229c39eb4": {
+   "label": "Obstetric emergencies",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-5dfe0feb-f4a1-4c1b-839e-ef2fe5158e02": {
+   "label": "Pap smear",
+   "addOrgans": [
+    "cervix"
+   ]
+  },
+  "C-b2c24b50-46c7-4cc0-8a80-e2cad87972d8": {
+   "label": "Artificial rupture of membranes",
+   "addOrgans": [
+    "placenta"
+   ]
+  },
+  "C-a0238b23-43eb-4e2a-acb4-3cf9a23983d0": {
+   "label": "Gestational age calculation",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-c003ee8d-5293-4c91-8bb6-4f2785b07f36": {
+   "label": "Semen analysis",
+   "addOrgans": [
+    "testis"
+   ]
+  },
+  "C-5c0b29fc-c025-4b70-8f4e-e704fb4f3cb8": {
+   "label": "Testicular tumours",
+   "addOrgans": [
+    "testis"
+   ]
+  },
+  "C-771f5c27-8a38-4412-9b4c-d6f2f927a966": {
+   "label": "Penile carcinoma",
+   "addOrgans": [
+    "penis"
+   ]
+  },
+  "C-33fdc035-3fe5-4bfa-ac5e-a16232b0a05d": {
+   "label": "Benign prostatic hyperplasia",
+   "addOrgans": [
+    "prostate"
+   ]
+  },
+  "C-0ef05790-7561-42b1-ae9e-b3e8c687996c": {
+   "label": "Prostate cancer",
+   "addOrgans": [
+    "prostate"
+   ]
+  },
+  "C-8718226b-b54e-47d9-ac1f-d0affa041b78": {
+   "label": "Prostatitis",
+   "addOrgans": [
+    "prostate"
+   ]
+  },
+  "C-69d02c77-82f2-448c-9a4e-ba6344e28a42": {
+   "label": "Benign breast disease",
+   "addOrgans": [
+    "breast"
+   ]
+  },
+  "C-35f01536-a3a1-4948-9077-5835c4bbd68b": {
+   "label": "Breast cancer",
+   "addOrgans": [
+    "breast"
+   ]
+  },
+  "C-83906d5b-cc4e-4431-806e-3f408d0dcf96": {
+   "label": "Androgens",
+   "addOrgans": [
+    "testis"
+   ]
+  },
+  "C-7241a2ee-a110-4ff3-9b0e-29f768bcd6f0": {
+   "label": "Drugs for erectile dysfunction",
+   "addOrgans": [
+    "penis"
+   ]
+  },
+  "C-b3059aef-bb4d-4d60-83d4-f876f7627fb9": {
+   "label": "Female sex hormones",
+   "addOrgans": [
+    "ovary",
+    "uterus"
+   ]
+  },
+  "C-8ffd9f0a-0a49-467a-b7c9-5313fd730931": {
+   "label": "Tocolytics",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-1e7f5438-1294-4fb8-a786-c67797e5bd07": {
+   "label": "Uterotonics",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-56142e34-45c0-45cb-863b-5239c034e9ef": {
+   "label": "Drugs for infertility",
+   "addOrgans": [
+    "ovary"
+   ]
+  },
+  "C-6109c4a2-a541-4d94-bb1a-9fac4d2d8a57": {
+   "label": "Effects of gonadectomy",
+   "addOrgans": [
+    "ovary",
+    "testis"
+   ]
+  },
+  "C-76e8205c-e111-46e6-bcd6-ada225b9873f": {
+   "label": "Sex determination and differentiation",
+   "addOrgans": [
+    "ovary",
+    "testis"
+   ]
+  },
+  "C-b3855e8f-7d02-45e9-9205-07a36ad2ba54": {
+   "label": "Male reproductive system",
+   "addOrgans": [
+    "testis",
+    "prostate",
+    "penis"
+   ]
+  },
+  "C-f324da9d-45fc-42f2-b54a-e2843363e211": {
+   "label": "Parturition",
+   "addOrgans": [
+    "uterus"
+   ]
+  },
+  "C-c015e520-7a50-41a7-bc3c-44149aec1d0b": {
+   "label": "Pregnancy tests",
+   "addOrgans": [
+    "placenta"
+   ]
+  },
+  "C-0c0cd235-5830-448b-b177-9d8e73ef5add": {
+   "label": "Obstetric and gynaecological imaging",
+   "addOrgans": [
+    "uterus",
+    "ovary"
+   ]
+  },
+  "C-aab0f877-59bc-4753-a8df-a0457d082ab4": {
+   "label": "Pituitary gland",
+   "addOrgans": [
+    "pituitary"
+   ]
+  },
+  "C-9f13c669-ef1b-4950-b382-34719d38383f": {
+   "label": "Parathyroid glands",
+   "addOrgans": [
+    "parathyroid"
+   ]
+  },
+  "C-c38e21df-0b56-408b-9824-7079a7949a9f": {
+   "label": "Thyroid gland",
+   "addOrgans": [
+    "thyroid"
+   ]
+  },
+  "C-3ec81eff-d64a-4682-a816-351afa99165d": {
+   "label": "Diabetes mellitus",
+   "addOrgans": [
+    "pancreas"
+   ]
+  },
+  "C-7ce2f2c2-f895-4182-bf0b-e8ddd9ac1e6e": {
+   "label": "Glycaemic tests",
+   "addOrgans": [
+    "pancreas"
+   ]
+  },
+  "C-a902737b-701c-4d23-927f-93112522c494": {
+   "label": "Thyroid function tests",
+   "addOrgans": [
+    "thyroid"
+   ]
+  },
+  "C-3eab92b2-84cd-4d25-bfab-9f23a344b58f": {
+   "label": "Glycated haemoglobin",
+   "addOrgans": [
+    "pancreas"
+   ]
+  },
+  "C-35d283d6-d522-4d58-8f3e-62c93676c42d": {
+   "label": "Oral glucose tolerance test",
+   "addOrgans": [
+    "pancreas"
+   ]
+  },
+  "C-1e41dd80-9c5f-4a21-ab33-de06f6bfdcc3": {
+   "label": "Type 1 diabetes mellitus",
+   "addOrgans": [
+    "pancreas"
+   ]
+  },
+  "C-e3cc839d-3593-48f5-8b4c-e132c3d54518": {
+   "label": "Type 2 diabetes mellitus",
+   "addOrgans": [
+    "pancreas"
+   ]
+  },
+  "C-b859d7e0-26c8-4749-98c5-f71150630284": {
+   "label": "Capillary blood glucose monitoring",
+   "addOrgans": [
+    "pancreas"
+   ]
+  },
+  "C-d3a58ec9-6e85-4a3a-9333-30c09cd6a2f9": {
+   "label": "Hypoglycaemia",
+   "addOrgans": [
+    "pancreas"
+   ]
+  },
+  "C-c61061f8-0086-40ad-91c1-55c360d64de8": {
+   "label": "Diabetic emergencies",
+   "addOrgans": [
+    "pancreas"
+   ]
+  },
+  "C-9f4831ef-b337-41c7-b36b-94904f3e8507": {
+   "label": "Antidiabetic drugs",
+   "addOrgans": [
+    "pancreas"
+   ]
+  },
+  "C-d97f896c-f21b-4823-ba62-8cf0cc6a2f88": {
+   "label": "Diabetic complications",
+   "addOrgans": [
+    "pancreas"
+   ]
+  },
+  "C-356764df-4117-4caa-91b5-8fc1326f2a5d": {
+   "label": "Insulin administration",
+   "addOrgans": [
+    "pancreas"
+   ]
+  },
+  "C-4aa71889-5f56-4cc6-a71e-87e36e517ded": {
+   "label": "Diabetic ketoacidosis",
+   "addOrgans": [
+    "pancreas"
+   ]
+  },
+  "C-bfe650cd-53c5-414d-9a81-746b8aefaf87": {
+   "label": "Hyperosmolar hyperglycaemic state",
+   "addOrgans": [
+    "pancreas"
+   ]
+  },
+  "C-9784e465-87b3-4ecb-82f7-b317ca4461b3": {
+   "label": "Thyroid disorders",
+   "addOrgans": [
+    "thyroid"
+   ]
+  },
+  "C-b0ab0af7-eadb-4fc9-a343-589725a71423": {
+   "label": "Radioactive iodine uptake",
+   "addOrgans": [
+    "thyroid"
+   ]
+  },
+  "C-8736617a-09b7-40a0-b98e-58cf2db36829": {
+   "label": "Antithyroid drugs",
+   "addOrgans": [
+    "thyroid"
+   ]
+  },
+  "C-66e37b7d-9f84-425c-81ae-bea625066ad1": {
+   "label": "Thyroid hormone replacement",
+   "addOrgans": [
+    "thyroid"
+   ]
+  },
+  "C-84146fd0-ba01-4b49-85c9-5fa1074c28f3": {
+   "label": "Thyrotoxicosis",
+   "addOrgans": [
+    "thyroid"
+   ]
+  },
+  "C-5519f54b-6417-4b8c-b148-88d67c1c5bea": {
+   "label": "Hypercalcaemia",
+   "addOrgans": [
+    "parathyroid"
+   ]
+  },
+  "C-a9eb50ff-7d9d-49d9-8e92-3da460090513": {
+   "label": "Hyperparathyroidism",
+   "addOrgans": [
+    "parathyroid"
+   ]
+  },
+  "C-2dac49aa-8431-4bc8-b4bf-1ca66c5cf67c": {
+   "label": "Diabetes in pregnancy",
+   "addOrgans": [
+    "pancreas",
+    "placenta"
+   ]
+  },
+  "C-180e5940-3d9d-4b19-a737-6ad67e4b1344": {
+   "label": "Puberty",
+   "addOrgans": [
+    "pituitary",
+    "ovary",
+    "testis"
+   ]
+  },
+  "C-b35f746a-93a1-4964-bf05-2dc25667c9c3": {
+   "label": "Disorders of puberty",
+   "addOrgans": [
+    "pituitary",
+    "ovary",
+    "testis"
+   ]
+  },
+  "C-6e590d86-b57e-4f9c-9a25-f04299f78925": {
+   "label": "Polycystic ovary syndrome",
+   "addOrgans": [
+    "ovary"
+   ]
+  },
+  "C-50fb9630-22e1-43d4-9513-01dea0ca381e": {
+   "label": "Hyperandrogenism",
+   "addOrgans": [
+    "ovary",
+    "adrenal"
+   ]
+  },
+  "C-056f2314-90cc-4172-b4fa-ac177f4722e1": {
+   "label": "Goitre",
+   "addOrgans": [
+    "thyroid"
+   ]
+  },
+  "C-f45674f5-0546-4f85-9cec-de79f3ddadd6": {
+   "label": "Hypothyroidism",
+   "addOrgans": [
+    "thyroid"
+   ]
+  },
+  "C-b2ad8873-b3f0-4cb2-ad2f-d9ee1dd855b7": {
+   "label": "Thyroid neoplasms",
+   "addOrgans": [
+    "thyroid"
+   ]
+  },
+  "C-e1cb7a8d-57b9-47eb-aa45-6edd74aa1c25": {
+   "label": "Adrenal tumours",
+   "addOrgans": [
+    "adrenal"
+   ]
+  },
+  "C-051af25a-42c4-4f9b-9bcb-ebb4a43a3c0c": {
+   "label": "Short stature",
+   "addOrgans": [
+    "pituitary"
+   ]
+  },
+  "C-cf6739be-1b08-4664-a0e2-99b40d5e8c03": {
+   "label": "Vitamin D disorders",
+   "addOrgans": [
+    "parathyroid"
+   ]
+  },
+  "C-cf41d55d-3ef8-40cd-9f34-94021930d198": {
+   "label": "Neonatal hypoglycaemia",
+   "addOrgans": [
+    "pancreas"
+   ]
+  },
+  "C-1e337e9e-b5ff-4fe0-9d9f-87a3ca2ab62b": {
+   "label": "Neonatal hypocalcaemia",
+   "addOrgans": [
+    "parathyroid"
+   ]
+  },
+  "C-bc65579e-a951-4c48-bcc0-cbe6cbb901ae": {
+   "label": "Turner syndrome",
+   "addOrgans": [
+    "ovary"
+   ]
+  },
+  "C-7ccc41ef-40fe-4dca-87b6-196d1006b7d0": {
+   "label": "Klinefelter syndrome",
+   "addOrgans": [
+    "testis"
+   ]
+  },
+  "C-781b655e-108c-4971-bb18-6430a2134259": {
+   "label": "Disorders of sex development",
+   "addOrgans": [
+    "ovary",
+    "testis"
+   ]
+  },
+  "C-96d8671a-b2ff-4938-b026-c25fd90ad045": {
+   "label": "Pituitary hormone drugs",
+   "addOrgans": [
+    "pituitary"
+   ]
+  },
+  "C-1bc73f65-023a-474d-b44b-5e4a2c732bbc": {
+   "label": "Corticosteroids",
+   "addOrgans": [
+    "adrenal"
+   ]
+  },
+  "C-292c0d76-eab3-4101-9b09-aacf9070290c": {
+   "label": "Adrenal gland",
+   "addOrgans": [
+    "adrenal"
+   ]
+  },
+  "C-c46f0873-5939-4a43-9f96-25066e60e6e7": {
+   "label": "Calcium-regulating hormones",
+   "addOrgans": [
+    "parathyroid",
+    "thyroid"
+   ]
+  },
+  "C-73c74a9d-378d-439a-b55a-c5684aad5761": {
+   "label": "Hypoparathyroidism",
+   "addOrgans": [
+    "parathyroid"
+   ]
+  },
+  "C-20d93ec9-615b-4c88-8e91-7f824bc8ecbf": {
+   "label": "External ear disorders",
+   "addOrgans": [
+    "ear"
+   ]
+  },
+  "C-27ebe127-1aa4-4513-be55-50277fbc6c14": {
+   "label": "Acute suppurative otitis media",
+   "addOrgans": [
+    "ear"
+   ]
+  },
+  "C-e98ea73a-122d-4834-99c7-136b8440a1b5": {
+   "label": "Myringotomy",
+   "addOrgans": [
+    "ear"
+   ]
+  },
+  "C-c7b5c09f-1c2f-487f-b9c9-81fc54048b53": {
+   "label": "Cataract",
+   "addOrgans": [
+    "lens"
+   ]
+  },
+  "C-f97c8419-1017-4459-a2c1-67eae7d11a48": {
+   "label": "Retinal vascular occlusion",
+   "addOrgans": [
+    "retina"
+   ]
+  },
+  "C-8e667359-e821-4f83-b86e-bacc07e4b084": {
+   "label": "Aqueous humour circulation",
+   "addOrgans": [
+    "anterior-chamber"
+   ]
+  },
+  "C-ee33f220-23a6-4972-89c7-698bf92cad30": {
+   "label": "Hearing tests",
+   "addOrgans": [
+    "ear"
+   ]
+  },
+  "C-175a7472-2ceb-474d-87e3-57c7f59d7d81": {
+   "label": "ENT investigations",
+   "addOrgans": [
+    "ear",
+    "nose",
+    "larynx"
+   ]
+  },
+  "C-e5741770-1c4e-4ea3-9bc2-7f051f3c3ebe": {
+   "label": "Ear, nose and throat",
+   "addOrgans": [
+    "ear",
+    "nose",
+    "pharynx"
+   ]
+  },
+  "C-e99c6e5c-40ce-42cf-9e47-1087c7475a46": {
+   "label": "ENT history taking",
+   "addOrgans": [
+    "ear",
+    "nose",
+    "pharynx"
+   ]
+  },
+  "C-5ca18823-333c-4675-8a90-0aa4df1915d7": {
+   "label": "ENT examination",
+   "addOrgans": [
+    "ear",
+    "nose",
+    "pharynx"
+   ]
+  },
+  "C-8e4e5af2-baee-4f38-b8b4-40a15a0b510f": {
+   "label": "Topical ENT medicines",
+   "addOrgans": [
+    "ear",
+    "nose"
+   ]
+  },
+  "C-aec2f495-99a8-4ae0-bc5c-6840d441c59a": {
+   "label": "Deafness",
+   "addOrgans": [
+    "ear"
+   ]
+  },
+  "C-189dbaad-fa43-48bf-80f3-8f6738f4f49c": {
+   "label": "Optics of the eye",
+   "addOrgans": [
+    "eye",
+    "lens",
+    "cornea"
+   ]
+  },
+  "C-7808faaf-0983-4818-8541-2aadeb68067e": {
+   "label": "Refractive errors",
+   "addOrgans": [
+    "eye"
+   ]
+  },
+  "C-0d593716-93c0-49b7-940e-8488b841d3cb": {
+   "label": "Ocular drugs",
+   "addOrgans": [
+    "eye"
+   ]
+  },
+  "C-ec957217-56cb-4b0b-8a05-d70de3ca0f95": {
+   "label": "Neurogenic bladder",
+   "addOrgans": [
+    "urinary-bladder"
+   ]
+  },
+  "C-a5968db5-b68e-420e-97ae-0af25d2261cd": {
+   "label": "Urogenital system histology",
+   "addOrgans": [
+    "kidney",
+    "urinary-bladder"
+   ]
+  },
+  "C-dd44e32d-495d-4393-aec5-ba9d9a75f0f0": {
+   "label": "Development of the urinary system",
+   "addOrgans": [
+    "kidney",
+    "urinary-bladder"
+   ]
+  },
+  "C-077e9a68-45db-4e70-a30c-7eae5136ebca": {
+   "label": "Renal function tests",
+   "addOrgans": [
+    "kidney"
+   ]
+  },
+  "C-63575197-eae1-440f-8641-8072a9193423": {
+   "label": "Urinalysis",
+   "addOrgans": [
+    "kidney"
+   ]
+  },
+  "C-910dad41-a204-4bf3-a8a3-7b9d7a6db693": {
+   "label": "Blood urea",
+   "addOrgans": [
+    "kidney"
+   ]
+  },
+  "C-58920ee2-35c2-4e13-aa9c-fbc7fe401270": {
+   "label": "Serum creatinine",
+   "addOrgans": [
+    "kidney"
+   ]
+  },
+  "C-0463c9cd-47e7-40f5-9e9b-4289d71f83a2": {
+   "label": "Chronic kidney disease",
+   "addOrgans": [
+    "kidney"
+   ]
+  },
+  "C-aa764f32-7cdb-43db-937a-afc973bef7b5": {
+   "label": "Acute kidney injury",
+   "addOrgans": [
+    "kidney"
+   ]
+  },
+  "C-3bc32ba4-cb3f-45bd-98b9-8d99b9b7ba7d": {
+   "label": "Hyperkalaemia",
+   "addOrgans": [
+    "kidney"
+   ]
+  },
+  "C-2285772b-855a-448b-abbb-11122f2158a6": {
+   "label": "Uraemia",
+   "addOrgans": [
+    "kidney"
+   ]
+  },
+  "C-b5f3f095-0a3a-40be-adf9-0499d91221ad": {
+   "label": "Proteinuria",
+   "addOrgans": [
+    "kidney"
+   ]
+  },
+  "C-c4485002-96cb-4b84-ba24-e954f8773335": {
+   "label": "Renal replacement therapy",
+   "addOrgans": [
+    "kidney"
+   ]
+  },
+  "C-4ea2bdcb-27f5-4fbd-a9fd-6d3c9b48b35e": {
+   "label": "Urinary tract infection",
+   "addOrgans": [
+    "urinary-bladder",
+    "kidney"
+   ]
+  },
+  "C-e7e1ecbe-1db3-43e1-b3fd-e2481fb7973c": {
+   "label": "Urinary tract infection in pregnancy",
+   "addOrgans": [
+    "urinary-bladder",
+    "kidney"
+   ]
+  },
+  "C-4fabbb9f-a122-4325-a1ba-3f223001e05d": {
+   "label": "Urinary catheterisation",
+   "addOrgans": [
+    "urinary-bladder",
+    "urethra"
+   ]
+  },
+  "C-d37242ef-2027-4d25-887e-86e2d875ab99": {
+   "label": "Kidney",
+   "addOrgans": [
+    "kidney"
+   ]
+  },
+  "C-9850c4d1-fd03-499a-962f-f752122218f5": {
+   "label": "Glomerulonephritis",
+   "addOrgans": [
+    "kidney"
+   ]
+  },
+  "C-959f320b-c435-4062-83e3-ce819420bb2b": {
+   "label": "Hydronephrosis",
+   "addOrgans": [
+    "kidney",
+    "ureter"
+   ]
+  },
+  "C-04790641-1de4-484e-8545-58a3b6c1e935": {
+   "label": "Urolithiasis",
+   "addOrgans": [
+    "kidney",
+    "ureter",
+    "urinary-bladder"
+   ]
+  },
+  "C-6b7a631e-2c14-4a67-8416-de0340110b8f": {
+   "label": "Renal tumours",
+   "addOrgans": [
+    "kidney"
+   ]
+  },
+  "C-25fbab0b-e72e-4ea9-8797-4cda4a9a8dc9": {
+   "label": "Urothelial carcinoma",
+   "addOrgans": [
+    "urinary-bladder",
+    "ureter"
+   ]
+  },
+  "C-e8b26a90-d006-479b-b690-63cbe2f63a59": {
+   "label": "Enuresis",
+   "addOrgans": [
+    "urinary-bladder"
+   ]
+  },
+  "C-e8459978-fcc6-4d40-a2a2-ec84ca74eadd": {
+   "label": "Haematuria",
+   "addOrgans": [
+    "kidney",
+    "urinary-bladder"
+   ]
+  },
+  "C-c7a6fee6-5530-4ad9-a788-393bf63ce884": {
+   "label": "Wilms tumour",
+   "addOrgans": [
+    "kidney"
+   ]
+  },
+  "C-44125ec9-d2eb-465b-b08b-b35f146b61b7": {
+   "label": "KUB radiograph",
+   "addOrgans": [
+    "kidney",
+    "ureter",
+    "urinary-bladder"
+   ]
+  },
+  "C-1d5f7785-ac05-49b9-a2cf-ed5513db25bf": {
+   "label": "Diuretics",
+   "addOrgans": [
+    "kidney"
+   ]
+  },
+  "C-2ee83d3f-981d-42f3-a3f9-59187e9c0041": {
+   "label": "Urine formation",
+   "addOrgans": [
+    "kidney"
+   ]
+  },
+  "C-9918b646-21a3-466d-a289-5d28564adf54": {
+   "label": "Urine concentration and dilution",
+   "addOrgans": [
+    "kidney"
+   ]
+  },
+  "C-59d3b8ab-2a28-40b2-b49b-83288bd1bb1f": {
+   "label": "Renal regulation of fluid, electrolytes and acid-base",
+   "addOrgans": [
+    "kidney"
+   ]
+  },
+  "C-2f4c8024-9b5a-48ea-8048-f786e8617a12": {
+   "label": "Congenital urinary tract anomalies",
+   "addOrgans": [
+    "kidney",
+    "ureter",
+    "urinary-bladder"
+   ]
+  },
+  "C-bc15fbe7-176f-4a72-901e-13d09232483e": {
+   "label": "Urethral stricture",
+   "addOrgans": [
+    "urethra"
+   ]
+  },
+  "C-c5a0323d-f6e6-4c6d-bdc9-f627b3daa224": {
+   "label": "Urinary retention",
+   "addOrgans": [
+    "urinary-bladder",
+    "urethra"
+   ]
+  },
+  "C-f6438899-f640-4897-969b-f093ff5846a5": {
+   "label": "Acid-base disorders",
+   "addOrgans": [
+    "kidney",
+    "lung"
+   ]
+  },
+  "C-20722c22-625a-4437-8ed7-f6360aa1210a": {
+   "label": "Water and electrolyte balance",
+   "addOrgans": [
+    "kidney"
+   ]
+  },
+  "C-ef0401f3-04a7-4bea-992b-dbb8c6caed2e": {
+   "label": "Hyponatraemia",
+   "addOrgans": [
+    "kidney"
+   ]
+  },
+  "C-9966c484-fc7d-4a32-a1bf-df6e115061d2": {
+   "label": "Hypokalaemia",
+   "addOrgans": [
+    "kidney"
+   ]
+  },
+  "C-8585b710-fb44-4dcc-818d-e4c8f4c39d35": {
+   "label": "Sodium and potassium disorders",
+   "addOrgans": [
+    "kidney"
+   ]
+  },
+  "C-08a4114f-30af-45d9-a329-a0b0c82ea87f": {
+   "label": "Spinal cord external anatomy",
+   "addOrgans": [
+    "spinal-cord"
+   ],
+   "addSystems": [
+    "nervous"
+   ]
+  },
+  "C-01e6f2e6-b01e-418d-9e72-93bdb1989770": {
+   "label": "Spinal cord extent and termination",
+   "addOrgans": [
+    "spinal-cord"
+   ],
+   "addSystems": [
+    "nervous"
+   ]
+  },
+  "C-1f869f0c-e20d-43b1-94cf-c21dab94e88c": {
+   "label": "Spinal cord sectional anatomy",
+   "addOrgans": [
+    "spinal-cord"
+   ],
+   "addSystems": [
+    "nervous"
+   ]
+  },
+  "C-09b479ba-d318-4c69-8d1b-062fc187e503": {
+   "label": "Motor neuron disease",
+   "addOrgans": [
+    "spinal-cord",
+    "brain"
+   ],
+   "addSystems": [
+    "nervous"
+   ]
+  },
+  "C-101d60e987915f6fa8175c469a265f79": {
+   "label": "Brown-Sequard syndrome",
+   "addOrgans": [
+    "spinal-cord"
+   ],
+   "addSystems": [
+    "nervous"
+   ]
+  },
+  "C-1b73cb40-2310-41e9-a2f8-61387d0a323f": {
+   "label": "Poliomyelitis",
+   "addOrgans": [
+    "spinal-cord"
+   ],
+   "addSystems": [
+    "nervous"
+   ]
+  },
+  "C-4facafc6-c8ef-4a4d-bf03-5d1d6af53375": {
+   "label": "Paraplegia",
+   "addOrgans": [
+    "spinal-cord"
+   ],
+   "addSystems": [
+    "nervous"
+   ]
+  },
+  "C-bb568e1b-2969-4c29-92f2-1b409eeb7847": {
+   "label": "Hereditary sensory neuropathy",
+   "addOrgans": [
+    "peripheral-nerves"
+   ],
+   "addSystems": [
+    "nervous"
+   ]
+  },
+  "C-c3983ac7-58aa-4ec4-bbc6-3faacfa679d3": {
+   "label": "Transverse myelitis",
+   "addOrgans": [
+    "spinal-cord"
+   ],
+   "addSystems": [
+    "nervous"
+   ]
+  },
+  "C-cd73c008-c42d-4822-849a-60d222e2433e": {
+   "label": "Syringomyelia",
+   "addOrgans": [
+    "spinal-cord"
+   ],
+   "addSystems": [
+    "nervous"
+   ]
+  },
+  "C-f476b8cc-e04c-425d-88b3-7657e9a22c39": {
+   "label": "Subacute combined degeneration",
+   "addOrgans": [
+    "spinal-cord"
+   ],
+   "addSystems": [
+    "nervous"
+   ]
+  },
+  "C-21adf388-e68a-4aaa-acb1-e8c1ae8c03fe": {
+   "label": "Chromosomes",
+   "addOrgans": [],
+   "addThemes": [
+    "Genetics & molecular biology"
+   ]
+  },
+  "C-0e6f39bf-a375-4247-be59-e882f8233bba": {
+   "label": "Karyotyping",
+   "addOrgans": [],
+   "addThemes": [
+    "Genetics & molecular biology"
+   ]
+  },
+  "C-5a24ef5f-cc6d-4bf8-a9aa-f7a3d23d8342": {
+   "label": "X chromosome inactivation",
+   "addOrgans": [],
+   "addThemes": [
+    "Genetics & molecular biology"
+   ]
+  },
+  "C-48580e5f-d83b-4d62-ba41-bfc4e5ff6182": {
+   "label": "Modes of inheritance",
+   "addOrgans": [],
+   "addThemes": [
+    "Genetics & molecular biology"
+   ]
+  },
+  "C-db99519b-127d-427b-ad5f-4922aead6df9": {
+   "label": "Multifactorial inheritance",
+   "addOrgans": [],
+   "addThemes": [
+    "Genetics & molecular biology"
+   ]
+  },
+  "C-1a9b61ac-2a3f-484d-a23e-dec937c26a3a": {
+   "label": "Single-gene disorders",
+   "addOrgans": [],
+   "addThemes": [
+    "Genetics & molecular biology"
+   ]
+  },
+  "C-6ba7e30c-15a5-48af-82ca-31454ac83794": {
+   "label": "Chromosomal disorders",
+   "addOrgans": [],
+   "addThemes": [
+    "Genetics & molecular biology"
+   ]
+  },
+  "C-a88318b8-a30a-4068-9283-95970ca338bf": {
+   "label": "Mosaicism and chimerism",
+   "addOrgans": [],
+   "addThemes": [
+    "Genetics & molecular biology"
+   ]
+  },
+  "C-0b1d8144-4a7a-4845-88e0-2ada8c6c53f9": {
+   "label": "Genetic variation",
+   "addOrgans": [],
+   "addThemes": [
+    "Genetics & molecular biology"
+   ]
+  },
+  "C-bb73c434-967b-42f2-98d8-aa779fb3e3e4": {
+   "label": "Genetic testing and counselling",
+   "addOrgans": [],
+   "addThemes": [
+    "Genetics & molecular biology"
+   ]
+  },
+  "C-53be03df-148b-4626-accb-9fd60b65027b": {
+   "label": "Gene mutations",
+   "addOrgans": [],
+   "addThemes": [
+    "Genetics & molecular biology"
+   ]
+  },
+  "C-3909704f-0309-4e36-b49c-b2d91710c7e5": {
+   "label": "DNA repair",
+   "addOrgans": [],
+   "addThemes": [
+    "Genetics & molecular biology"
+   ]
+  },
+  "C-12f308cf-ae32-4904-a9cf-2c3dd8e53178": {
+   "label": "Nucleic acids",
+   "addOrgans": [],
+   "addThemes": [
+    "Genetics & molecular biology"
+   ]
+  },
+  "C-04af74ac-029f-4e02-8001-3d9a5b2b4a6b": {
+   "label": "DNA replication",
+   "addOrgans": [],
+   "addThemes": [
+    "Genetics & molecular biology"
+   ]
+  },
+  "C-68e89d78-e1f9-47ef-9694-8d80f533dbc2": {
+   "label": "Gene transcription",
+   "addOrgans": [],
+   "addThemes": [
+    "Genetics & molecular biology"
+   ]
+  },
+  "C-f8cb4da8-45cf-467d-b7b8-e93ceefeb8af": {
+   "label": "Protein synthesis",
+   "addOrgans": [],
+   "addThemes": [
+    "Genetics & molecular biology"
+   ]
+  },
+  "C-16ecb194-b62f-4b96-b8f5-7a539325dcc1": {
+   "label": "Regulation of gene expression",
+   "addOrgans": [],
+   "addThemes": [
+    "Genetics & molecular biology"
+   ]
+  },
+  "C-c9784d64-6fbf-4727-9ad3-540cc21bce0b": {
+   "label": "Fluorescence in situ hybridisation",
+   "addOrgans": [],
+   "addThemes": [
+    "Genetics & molecular biology"
+   ]
+  },
+  "C-594764e0-fcfb-4dda-b604-8809b6d96833": {
+   "label": "CRISPR gene editing",
+   "addOrgans": [],
+   "addThemes": [
+    "Genetics & molecular biology"
+   ]
+  },
+  "C-c96995ff-a113-4d60-ae5c-e7b137770eac": {
+   "label": "Polymerase chain reaction",
+   "addOrgans": [],
+   "addThemes": [
+    "Genetics & molecular biology"
+   ]
+  },
+  "C-eab517b9-115f-493c-9187-d40e871c8c88": {
+   "label": "Recombinant DNA technology",
+   "addOrgans": [],
+   "addThemes": [
+    "Genetics & molecular biology"
+   ]
+  },
+  "C-e9386bfb-424c-4119-b4cc-a1bc40e4d830": {
+   "label": "DNA microarray",
+   "addOrgans": [],
+   "addThemes": [
+    "Genetics & molecular biology"
+   ]
+  },
+  "C-ca2a24c4-9004-411b-9008-17dffd85707a": {
+   "label": "Down syndrome",
+   "addOrgans": [],
+   "addThemes": [
+    "Genetics & molecular biology"
+   ]
+  },
+  "C-c0622535-dcb3-47e6-aa30-08af8fe6cc2b": {
+   "label": "Pharmacogenomics",
+   "addOrgans": [],
+   "addThemes": [
+    "Genetics & molecular biology"
+   ]
+  },
+  "C-780ef061-375d-4ae4-950d-2a9f3e8e594b": {
+   "label": "Human development",
+   "addOrgans": [],
+   "addThemes": [
+    "Embryology & development"
+   ]
+  },
+  "C-a9e1b286-7522-4fb7-87c3-3bb7efb021ec": {
+   "label": "Teratogenesis",
+   "addOrgans": [],
+   "addThemes": [
+    "Embryology & development"
+   ]
+  },
+  "C-411faf96-f5db-4b60-b7a4-7b4b534802fc": {
+   "label": "Gastrulation",
+   "addOrgans": [],
+   "addThemes": [
+    "Embryology & development"
+   ]
+  },
+  "C-1b1ba6fa-6e69-4ddb-8dc8-bb65dd8275e1": {
+   "label": "Notochord",
+   "addOrgans": [],
+   "addThemes": [
+    "Embryology & development"
+   ]
+  },
+  "C-96234eb9-5540-4b33-9cd1-971a148bfb0c": {
+   "label": "Somites and intraembryonic coelom",
+   "addOrgans": [],
+   "addThemes": [
+    "Embryology & development"
+   ]
+  },
+  "C-ac1d3493-f636-4fd3-bff1-da0cd49f1503": {
+   "label": "Development of the head and neck",
+   "addOrgans": [
+    "head-neck"
+   ],
+   "addThemes": [
+    "Embryology & development"
+   ]
+  },
+  "C-e42c7e4c-8efd-4ad3-866e-02fe04cf783e": {
+   "label": "Enzymes",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-20ea021e-eb76-4588-9628-b67afc8af74c": {
+   "label": "Enzyme kinetics",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-4f87cd46-0406-40c1-ba46-c1df32d829d9": {
+   "label": "Enzyme inhibition",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-f4c282dc-0610-42ab-85de-5c587d3cef91": {
+   "label": "Carbohydrates",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-d21ea49e-9254-42dd-9913-9a18e1960b4e": {
+   "label": "Glycolysis",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-3b9f08e3-68f7-4b43-a44d-ad6556fcd5f7": {
+   "label": "Gluconeogenesis",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-43c1f45d-afc4-41df-bd01-f6bf7240109a": {
+   "label": "Tricarboxylic acid cycle",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-24259d33-e9ba-467b-a81d-60a744b384f5": {
+   "label": "Glycogen metabolism",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-a526509e-f447-478a-932c-d9aaad0f52a8": {
+   "label": "Pentose phosphate pathway",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-e7d6c4e6-f407-423b-b96b-16b3112936e5": {
+   "label": "Galactose metabolism",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-2d6d91e1-191d-43a9-895a-1f1ca4bd9882": {
+   "label": "Fructose metabolism",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-30466541-f69c-461c-a570-6a63ca7df334": {
+   "label": "Uronic acid pathway",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-e00874ff-b14a-44a0-88ee-a995e1ffdde3": {
+   "label": "Polyol pathway",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-9735c557-c0e8-4578-875c-f76570728927": {
+   "label": "Fed-fast cycle",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-35a73690-53b0-4d3d-86f9-41e586070eb8": {
+   "label": "Lipids",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-16aaa6e4-6403-4061-98f0-79122599af60": {
+   "label": "Fatty acid oxidation",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-0b6ee5d6-f59f-48f8-a360-6136be98bcb4": {
+   "label": "Ketone bodies",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-36dcbf56-6a0b-4022-9323-2328ccda466f": {
+   "label": "Triglyceride metabolism",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-64846678-af73-4840-9803-98f42c607844": {
+   "label": "Cholesterol metabolism",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-2a574cd4-cdc1-43bb-ae6d-481f62b21850": {
+   "label": "Eicosanoids",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-22ec0a50-8b39-4735-8a05-ad9c5cc7adbf": {
+   "label": "Amino acids",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-164ce1db-de7e-4248-b2bb-40e1f97d1829": {
+   "label": "Proteins",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-7d10a5b6-1192-4564-b922-44a367b5001f": {
+   "label": "Ammonia metabolism",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-4d04bcf9-456a-4ca7-9834-c8b3765677bf": {
+   "label": "Inborn errors of amino acid metabolism",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-7f683ea7-7fa1-4840-b09e-5af76b1206d1": {
+   "label": "Amino acid derivatives",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-f7e90c8b-3cbc-41dd-aa3c-fcb4bf2ecbe7": {
+   "label": "Oxidative phosphorylation",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-9604b6f8-671c-4ad3-9929-a3b52db14705": {
+   "label": "Copper metabolism",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-a3e51d73-dcb4-4020-bd8e-e4d6c422d068": {
+   "label": "Trace elements",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-22457423-7498-4bf8-a6de-3bb29f5bcc2d": {
+   "label": "Purine metabolism",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-0febcd78-05d3-4bab-aa1d-cc34b4102e1a": {
+   "label": "Hyperuricaemia",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-9840d126-a15d-4ade-87e2-32a4b24eea0f": {
+   "label": "Xenobiotic metabolism",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-71efef05-0253-4e18-8253-74caf4e8da1b": {
+   "label": "Antioxidants",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-2b6bee1e-212a-41f1-920e-ecf99016ec5e": {
+   "label": "Oxidative stress",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-73157719-0c8d-44c3-b819-357c1d294850": {
+   "label": "Alcohol metabolism",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-39653d76-8630-4d6b-8abf-acb9412bf823": {
+   "label": "Lysosomal storage disorders",
+   "addOrgans": [],
+   "addThemes": [
+    "Biochemistry & metabolism"
+   ]
+  },
+  "C-3b1bb622-41f0-4cef-83f3-6020dff8c1ce": {
+   "label": "Vitamins",
+   "addOrgans": [],
+   "addThemes": [
+    "Nutrition"
+   ]
+  },
+  "C-ff23a7a1-056b-4bae-a15e-13ad0edf7867": {
+   "label": "Nutrients",
+   "addOrgans": [],
+   "addThemes": [
+    "Nutrition"
+   ]
+  },
+  "C-57cd5641-239a-4526-91a8-e92d09dc5d1f": {
+   "label": "Protein-energy malnutrition",
+   "addOrgans": [],
+   "addThemes": [
+    "Nutrition"
+   ]
+  },
+  "C-8a5e96a6-b364-4e88-8266-a0516d3f3d16": {
+   "label": "Dietary counselling",
+   "addOrgans": [],
+   "addThemes": [
+    "Nutrition"
+   ]
+  },
+  "C-dc9c4da8-e738-49fa-8d84-f3da5bee75ea": {
+   "label": "Metabolic syndrome",
+   "addOrgans": [],
+   "addThemes": [
+    "Nutrition"
+   ]
+  },
+  "C-355640fb-3d02-4096-8cb8-ab22cd1a17ad": {
+   "label": "Food composition",
+   "addOrgans": [],
+   "addThemes": [
+    "Nutrition"
+   ]
+  },
+  "C-5c467b05-253b-42cb-893f-0b4008b5bed9": {
+   "label": "Glycaemic index",
+   "addOrgans": [],
+   "addThemes": [
+    "Nutrition"
+   ]
+  },
+  "C-119e6563-e123-4370-8dac-c0e4acdfac97": {
+   "label": "Nutritional assessment",
+   "addOrgans": [],
+   "addThemes": [
+    "Nutrition"
+   ]
+  },
+  "C-44b4af02-89ad-42b1-800c-c04f2cc4cd95": {
+   "label": "Micronutrient deficiencies",
+   "addOrgans": [],
+   "addThemes": [
+    "Nutrition"
+   ]
+  },
+  "C-f067ed06-f2da-4e44-8146-44ac4630c436": {
+   "label": "Nutrition surveillance",
+   "addOrgans": [],
+   "addThemes": [
+    "Nutrition"
+   ]
+  },
+  "C-144a5c41-0c71-44e3-9af2-1d225ebd6601": {
+   "label": "National nutrition programmes",
+   "addOrgans": [],
+   "addThemes": [
+    "Nutrition"
+   ]
+  },
+  "C-eaaccbf4-73fc-47ba-adaa-eb1c55d501e4": {
+   "label": "Food adulteration",
+   "addOrgans": [],
+   "addThemes": [
+    "Nutrition"
+   ]
+  },
+  "C-f67ddb56-c646-4cbf-97d0-dc45811c701a": {
+   "label": "Food fortification",
+   "addOrgans": [],
+   "addThemes": [
+    "Nutrition"
+   ]
+  },
+  "C-27d3cdf1-7320-4917-be28-062368db2296": {
+   "label": "Food labelling",
+   "addOrgans": [],
+   "addThemes": [
+    "Nutrition"
+   ]
+  },
+  "C-9f37cabc-193a-4bc7-ac2a-660848d63634": {
+   "label": "Nutritional support",
+   "addOrgans": [],
+   "addThemes": [
+    "Nutrition"
+   ]
+  },
+  "C-1a55e556-8b26-45a3-8cd3-9dd28e27846c": {
+   "label": "Malnutrition in older adults",
+   "addOrgans": [],
+   "addThemes": [
+    "Nutrition",
+    "Geriatrics"
+   ]
+  },
+  "C-76ac99ee-4fc6-49a1-afdf-873b2b13f43c": {
+   "label": "Vitamin A deficiency",
+   "addOrgans": [],
+   "addThemes": [
+    "Nutrition"
+   ]
+  },
+  "C-e2dc4c05-6bf0-449b-b0ff-460eb3a9d672": {
+   "label": "Severe acute malnutrition",
+   "addOrgans": [],
+   "addThemes": [
+    "Nutrition"
+   ]
+  },
+  "C-c1679740-e632-443f-8037-09bf6f66b54c": {
+   "label": "Adolescent nutrition",
+   "addOrgans": [],
+   "addThemes": [
+    "Nutrition"
+   ]
+  },
+  "C-f2deb7c5-29e2-4cd2-bdf9-5b75e648e2e5": {
+   "label": "Vitamin E deficiency",
+   "addOrgans": [],
+   "addThemes": [
+    "Nutrition"
+   ]
+  },
+  "C-61bce4aa-dc64-4cf6-b74b-cf7c2add2548": {
+   "label": "Vitamin B complex deficiencies",
+   "addOrgans": [],
+   "addThemes": [
+    "Nutrition"
+   ]
+  },
+  "C-303f7a79-0e07-4372-bef9-530a4986d0fc": {
+   "label": "Vitamin C deficiency",
+   "addOrgans": [],
+   "addThemes": [
+    "Nutrition"
+   ]
+  },
+  "C-86f2d60e-b1e6-4d8a-bc89-ffca88c507c6": {
+   "label": "Malnutrition in surgical patients",
+   "addOrgans": [],
+   "addThemes": [
+    "Nutrition"
+   ]
+  },
+  "C-8dc394ea-91d2-46aa-b730-d1db37a243c8": {
+   "label": "Starvation",
+   "addOrgans": [],
+   "addThemes": [
+    "Nutrition"
+   ]
+  },
+  "C-81007249-b31f-4026-ab54-16aa51bbfb75": {
+   "label": "Diagnostic enzymes",
+   "addOrgans": [],
+   "addThemes": [
+    "Laboratory medicine"
+   ]
+  },
+  "C-c647ee65-6415-4edb-bb57-d4e9073007e5": {
+   "label": "Tumour markers",
+   "addOrgans": [],
+   "addThemes": [
+    "Laboratory medicine"
+   ]
+  },
+  "C-b723b7da-4dd5-45c6-ba5c-7adb6ff5b9fd": {
+   "label": "Artificial intelligence in laboratory medicine",
+   "addOrgans": [],
+   "addThemes": [
+    "Laboratory medicine"
+   ]
+  },
+  "C-8ad79e01-2f25-41c2-aebe-65781995bfe0": {
+   "label": "Laboratory equipment and biosafety",
+   "addOrgans": [],
+   "addThemes": [
+    "Laboratory medicine"
+   ]
+  },
+  "C-cc38e5c1-e648-4d79-8648-786dd8a08404": {
+   "label": "Laboratory analytical techniques",
+   "addOrgans": [],
+   "addThemes": [
+    "Laboratory medicine"
+   ]
+  },
+  "C-7dcad40d-6be8-4702-a9eb-632ab93e725b": {
+   "label": "Colorimetry and spectrophotometry",
+   "addOrgans": [],
+   "addThemes": [
+    "Laboratory medicine"
+   ]
+  },
+  "C-4329e03e-c226-4124-9925-aea992b90ac2": {
+   "label": "Serum uric acid",
+   "addOrgans": [],
+   "addThemes": [
+    "Laboratory medicine"
+   ]
+  },
+  "C-7f2bca1e-aca7-43f7-ab96-383c6d37d20b": {
+   "label": "Laboratory test interpretation",
+   "addOrgans": [],
+   "addThemes": [
+    "Laboratory medicine"
+   ]
+  },
+  "C-eabcff1a-3294-45c7-98c2-7740c634e8b5": {
+   "label": "Laboratory errors",
+   "addOrgans": [],
+   "addThemes": [
+    "Laboratory medicine"
+   ]
+  },
+  "C-9b8e01ee-24a0-4a6a-88fb-10f89f8b776b": {
+   "label": "Laboratory quality control",
+   "addOrgans": [],
+   "addThemes": [
+    "Laboratory medicine"
+   ]
+  },
+  "C-b4e7fdb8-a2b4-407a-87d6-85c7ca76eef4": {
+   "label": "Body fluid analysis",
+   "addOrgans": [],
+   "addThemes": [
+    "Laboratory medicine"
+   ]
+  },
+  "C-46a9f6f3-395c-4ece-a328-0b4bb428f2be": {
+   "label": "Laboratory diagnosis of cancer",
+   "addOrgans": [],
+   "addThemes": [
+    "Laboratory medicine"
+   ]
+  },
+  "C-2cd2d342-db3d-424f-81b5-9156471f519f": {
+   "label": "Diagnostic cytology",
+   "addOrgans": [],
+   "addThemes": [
+    "Laboratory medicine"
+   ]
+  },
+  "C-7c965fab-6521-4b1c-a4db-ba0fbd26ed44": {
+   "label": "Diagnostic test counselling",
+   "addOrgans": [],
+   "addThemes": [
+    "Laboratory medicine"
+   ]
+  },
+  "C-df2f89c7-f2bc-4732-94f5-ee6ed0b36e17": {
+   "label": "Cell membrane",
+   "addOrgans": [],
+   "addThemes": [
+    "Cell & general physiology"
+   ]
+  },
+  "C-2ac9ab3d-64e8-4e0f-ae4d-f8a58ba6331b": {
+   "label": "Cell",
+   "addOrgans": [],
+   "addThemes": [
+    "Cell & general physiology"
+   ]
+  },
+  "C-7e3a3190-62d1-4fd0-9f9a-36131279e854": {
+   "label": "Homeostasis",
+   "addOrgans": [],
+   "addThemes": [
+    "Cell & general physiology"
+   ]
+  },
+  "C-fa53e5ce-d8a9-4a55-84f4-05ad0e83af7f": {
+   "label": "Membrane transport",
+   "addOrgans": [],
+   "addThemes": [
+    "Cell & general physiology"
+   ]
+  },
+  "C-ca64414c-c0a3-40be-9aa0-846a1bff08f0": {
+   "label": "Body fluid compartments",
+   "addOrgans": [],
+   "addThemes": [
+    "Cell & general physiology"
+   ]
+  },
+  "C-d1641fbd-5e04-4dd1-8a89-6c36b330df89": {
+   "label": "Acid-base buffer systems",
+   "addOrgans": [],
+   "addThemes": [
+    "Cell & general physiology"
+   ]
+  },
+  "C-5563d4f1-94e1-4c3d-b152-27611448ddd3": {
+   "label": "Membrane potentials",
+   "addOrgans": [],
+   "addThemes": [
+    "Cell & general physiology"
+   ]
+  },
+  "C-f822df0f-9571-4904-aa38-e5c690b180a2": {
+   "label": "Thermoregulation",
+   "addOrgans": [],
+   "addThemes": [
+    "Cell & general physiology"
+   ]
+  },
+  "C-8fcef932-cd03-4039-8885-dc6a6e08d5ce": {
+   "label": "Adaptation to heat and cold",
+   "addOrgans": [],
+   "addThemes": [
+    "Cell & general physiology"
+   ]
+  },
+  "C-84e60d4c-86e7-4ee2-bb8c-8f47ab43b0f7": {
+   "label": "Exercise",
+   "addOrgans": [],
+   "addThemes": [
+    "Cell & general physiology"
+   ]
+  },
+  "C-dcab3cb9-eb7f-43ef-9ffd-6ce361165562": {
+   "label": "Sedentary lifestyle",
+   "addOrgans": [],
+   "addThemes": [
+    "Cell & general physiology"
+   ]
+  },
+  "C-30f32a74-090c-4486-badf-1d2630c2d7b4": {
+   "label": "Yoga and meditation",
+   "addOrgans": [],
+   "addThemes": [
+    "Cell & general physiology"
+   ]
+  },
+  "C-4d0068fb-ea30-4f07-847c-78b7f10f7fb3": {
+   "label": "Epithelium",
+   "addOrgans": [],
+   "addThemes": [
+    "Cell & general physiology"
+   ]
+  },
+  "C-d93487cf-0e11-4b8e-9b7f-e690da10e7f0": {
+   "label": "Connective tissue",
+   "addOrgans": [],
+   "addThemes": [
+    "Cell & general physiology"
+   ]
+  },
+  "C-d1961ba1-9a33-4d31-bc90-f5d3ec447ef2": {
+   "label": "Exocrine glands",
+   "addOrgans": [],
+   "addThemes": [
+    "Cell & general physiology"
+   ]
+  },
+  "C-f964e45f-426d-4b20-bd9d-6d595136addd": {
+   "label": "Extracellular matrix",
+   "addOrgans": [],
+   "addThemes": [
+    "Cell & general physiology"
+   ]
+  },
+  "C-091b8a4d-d8bb-4154-b4b3-14510c9d2c22": {
+   "label": "Protein targeting",
+   "addOrgans": [],
+   "addThemes": [
+    "Cell & general physiology"
+   ]
+  },
+  "C-4b72fc95-9e9b-43b0-941e-e4071d44aa68": {
+   "label": "Pathology",
+   "addOrgans": [],
+   "addThemes": [
+    "General pathology"
+   ]
+  },
+  "C-2526989b-350b-4122-949b-1ef52659a5c4": {
+   "label": "Cell cycle",
+   "addOrgans": [],
+   "addThemes": [
+    "General pathology"
+   ]
+  },
+  "C-5a44595a-91dd-4f89-8c66-f793abd20d8c": {
+   "label": "Cell injury",
+   "addOrgans": [],
+   "addThemes": [
+    "General pathology"
+   ]
+  },
+  "C-67f744dc-262e-468d-8f67-4b62e631ee3b": {
+   "label": "Intracellular accumulations",
+   "addOrgans": [],
+   "addThemes": [
+    "General pathology"
+   ]
+  },
+  "C-71864bae-cdf8-4db9-98c3-41d39f118fe4": {
+   "label": "Necrosis",
+   "addOrgans": [],
+   "addThemes": [
+    "General pathology"
+   ]
+  },
+  "C-d481b63b-7010-4f22-bbad-58b10f6b5611": {
+   "label": "Apoptosis",
+   "addOrgans": [],
+   "addThemes": [
+    "General pathology"
+   ]
+  },
+  "C-d25eb043-2da2-446c-a64f-5939a21bfe02": {
+   "label": "Pathological calcification",
+   "addOrgans": [],
+   "addThemes": [
+    "General pathology"
+   ]
+  },
+  "C-4883bd77-21ad-47be-a3db-55d5e7d8bcf9": {
+   "label": "Cellular adaptations",
+   "addOrgans": [],
+   "addThemes": [
+    "General pathology"
+   ]
+  },
+  "C-e088e8a3-6399-4769-b46b-772c9f02164d": {
+   "label": "Dysplasia",
+   "addOrgans": [],
+   "addThemes": [
+    "General pathology"
+   ]
+  },
+  "C-3e8a2486-7993-46f8-8454-a4659156f0d5": {
+   "label": "Cellular ageing",
+   "addOrgans": [],
+   "addThemes": [
+    "General pathology"
+   ]
+  },
+  "C-075d073b-8417-446e-af88-001e69a29178": {
+   "label": "Wound healing",
+   "addOrgans": [],
+   "addThemes": [
+    "General pathology"
+   ]
+  },
+  "C-24fdad08-2b66-4cf3-82b9-1e87530cc057": {
+   "label": "Neoplasia",
+   "addOrgans": [],
+   "addThemes": [
+    "General pathology"
+   ]
+  },
+  "C-e26bd6aa-887c-4c99-a77d-9e21a5c9a367": {
+   "label": "Metastasis",
+   "addOrgans": [],
+   "addThemes": [
+    "General pathology"
+   ]
+  },
+  "C-3a785599-aaa4-4e59-bb4c-b4caa3ff14c2": {
+   "label": "Paraneoplastic syndromes",
+   "addOrgans": [],
+   "addThemes": [
+    "General pathology"
+   ]
+  },
+  "C-aa6f9f14-a19a-47d8-b9a5-5ee7b8045425": {
+   "label": "Amyloidosis",
+   "addOrgans": [],
+   "addThemes": [
+    "General pathology"
+   ]
+  },
+  "C-23645374-d7f3-4dcf-8d9c-f8f83a2719f1": {
+   "label": "Environmental pathology",
+   "addOrgans": [],
+   "addThemes": [
+    "General pathology"
+   ]
+  },
+  "C-ff7469b8-0b81-40a1-b46b-2b2b07a2c433": {
+   "label": "Oncogenes and tumour suppressor genes",
+   "addOrgans": [],
+   "addThemes": [
+    "General pathology"
+   ]
+  },
+  "C-367dcd38-7f3a-4d77-b555-aa7e732f8c48": {
+   "label": "Cancer",
+   "addOrgans": [],
+   "addThemes": [
+    "Oncology"
+   ]
+  },
+  "C-d712a2e2-e4f7-48fa-a0e5-4a78ed6b772d": {
+   "label": "Carcinogenesis",
+   "addOrgans": [],
+   "addThemes": [
+    "Oncology"
+   ]
+  },
+  "C-d4954b09-3e73-49e0-94ed-3a101e8f0e3f": {
+   "label": "Cancer treatment",
+   "addOrgans": [],
+   "addThemes": [
+    "Oncology"
+   ]
+  },
+  "C-7fb577db-e2ee-4c57-9676-5fd791b607db": {
+   "label": "Cancer screening",
+   "addOrgans": [],
+   "addThemes": [
+    "Oncology"
+   ]
+  },
+  "C-4a23a410-7b47-42c0-b37f-4cd6885e15a2": {
+   "label": "Anticancer drugs",
+   "addOrgans": [],
+   "addThemes": [
+    "Oncology"
+   ]
+  },
+  "C-2bf29e9f-9c38-43ca-91dc-5ee7258172e2": {
+   "label": "Surgical oncology",
+   "addOrgans": [],
+   "addThemes": [
+    "Oncology"
+   ]
+  },
+  "C-13c4bb18-d7c9-4cde-96b8-4c1122578357": {
+   "label": "Head and neck cancer",
+   "addOrgans": [
+    "head-neck"
+   ],
+   "addThemes": [
+    "Oncology"
+   ]
+  },
+  "C-142a72cf-9a20-4a65-a0fd-cecfc1cb3692": {
+   "label": "Childhood tumours",
+   "addOrgans": [],
+   "addThemes": [
+    "Oncology"
+   ]
+  },
+  "C-20a375cb-4950-46ac-8efd-7956554b6312": {
+   "label": "Biostatistics",
+   "addOrgans": [],
+   "addThemes": [
+    "Epidemiology & biostatistics"
+   ]
+  },
+  "C-b31b6030-aee1-4012-a979-e2c8a516490c": {
+   "label": "Research methodology",
+   "addOrgans": [],
+   "addThemes": [
+    "Epidemiology & biostatistics"
+   ]
+  },
+  "C-d829c736-55a1-42cb-b2d9-484fb49c91dd": {
+   "label": "Tests of significance",
+   "addOrgans": [],
+   "addThemes": [
+    "Epidemiology & biostatistics"
+   ]
+  },
+  "C-85d28928-27cf-463e-acc1-302327fc96cc": {
+   "label": "Sampling methods",
+   "addOrgans": [],
+   "addThemes": [
+    "Epidemiology & biostatistics"
+   ]
+  },
+  "C-72bd3b9d-57ae-4ea7-a116-ce37afce4b67": {
+   "label": "Critical appraisal",
+   "addOrgans": [],
+   "addThemes": [
+    "Epidemiology & biostatistics"
+   ]
+  },
+  "C-5cfbccab-07ce-4f50-aa71-227be1c05113": {
+   "label": "Epidemiology",
+   "addOrgans": [],
+   "addThemes": [
+    "Epidemiology & biostatistics"
+   ]
+  },
+  "C-8ab03201-2b33-4b0d-b1f1-523320cacc02": {
+   "label": "Sources of epidemiological data",
+   "addOrgans": [],
+   "addThemes": [
+    "Epidemiology & biostatistics"
+   ]
+  },
+  "C-2d5b4b53-d06e-4e59-978d-96e13e04dd79": {
+   "label": "Measures of morbidity and mortality",
+   "addOrgans": [],
+   "addThemes": [
+    "Epidemiology & biostatistics"
+   ]
+  },
+  "C-c34fd895-dd08-4a64-9bba-6cfa70f16cea": {
+   "label": "Epidemiological study designs",
+   "addOrgans": [],
+   "addThemes": [
+    "Epidemiology & biostatistics"
+   ]
+  },
+  "C-12faa4d0-d453-4401-be67-fa5b77b94a7a": {
+   "label": "Screening for disease",
+   "addOrgans": [],
+   "addThemes": [
+    "Epidemiology & biostatistics"
+   ]
+  },
+  "C-4a019dd1-b4bc-4088-ab57-9126308b40d6": {
+   "label": "Outbreak investigation",
+   "addOrgans": [],
+   "addThemes": [
+    "Epidemiology & biostatistics"
+   ]
+  },
+  "C-672d30ab-d0e4-438d-a0ed-293b0ade7416": {
+   "label": "Association and causation",
+   "addOrgans": [],
+   "addThemes": [
+    "Epidemiology & biostatistics"
+   ]
+  },
+  "C-8ffc7431-d905-4d03-a514-7c633d573f9b": {
+   "label": "Vital statistics",
+   "addOrgans": [],
+   "addThemes": [
+    "Epidemiology & biostatistics"
+   ]
+  },
+  "C-e83cf434-a5e8-49fd-af45-b5e5dc833f0c": {
+   "label": "Sex ratio",
+   "addOrgans": [],
+   "addThemes": [
+    "Epidemiology & biostatistics"
+   ]
+  },
+  "C-6eba8c03-38d6-4aec-a398-02b3c9e52c06": {
+   "label": "Public health",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-3d1fe18d-9fec-49af-bfe2-729ff59e51da": {
+   "label": "Concept of health",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-2a989063-6376-4d86-8dea-198301686c36": {
+   "label": "Disease causation",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-7c0aba97-8df1-4f8a-98d9-bd0dc6ccdcc1": {
+   "label": "Natural history of disease",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-7af3910f-7112-41d9-aa93-96e2d61870a8": {
+   "label": "Levels of prevention",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-520a2f7a-54ae-4579-99c9-a2e261d152e7": {
+   "label": "Health promotion",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-39fa9d8b-cfe2-4def-8133-6735f11cab8d": {
+   "label": "Health indicators",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-59b32009-a0f3-4ec8-83e2-92c68cca1a0d": {
+   "label": "Demography",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-67a371e6-8a95-4971-b623-7fc6940019d6": {
+   "label": "Health communication",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-73492e3b-5066-4caa-ac9d-a2631e28c69d": {
+   "label": "Health-care seeking behaviour",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-b7ed754f-295a-4624-90da-bf47293b9f1e": {
+   "label": "Social determinants of health",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-fd4a1588-0b33-4138-8cb1-c66d1a871f27": {
+   "label": "Social security",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-915d1ae7-f863-4538-a0a1-d5c2c507dfdc": {
+   "label": "Vector-borne diseases",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-01d09be7-fece-401c-a52e-c977334ef696": {
+   "label": "Health education",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-42eb0a8c-a231-4491-82d3-a23bdf9f1df7": {
+   "label": "Health programme evaluation",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-554f45b8-d6c4-4ec2-abbf-eebf87dc23b9": {
+   "label": "Communicable disease control",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-2a4263eb-b8b8-4cc5-990c-958935eb45ad": {
+   "label": "Non-communicable diseases",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-506649ad-fb9c-4f16-ae7c-cab5dccb2cb5": {
+   "label": "National programmes for infectious diseases",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-3440fc32-d6eb-4159-865d-3b2d8745bdc4": {
+   "label": "Health planning",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-9d15babd-550b-41b0-b87a-78f205a1fed2": {
+   "label": "Training of health workers",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-8cbdcf6d-168c-4fd3-9637-2aee1cab360a": {
+   "label": "Health information systems",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-55bb4a86-ce1f-4f57-ab1c-fce7dc8ad325": {
+   "label": "Population stabilisation",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-c77f4839-5fd3-4eec-818e-2ee44aa04583": {
+   "label": "High-risk approach",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-862d2236-8977-4f58-abb6-f83b4e9eed35": {
+   "label": "Child survival",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-c5b985f7-188c-4601-a318-1002362506e1": {
+   "label": "Integrated Management of Neonatal and Childhood Illness",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-8f2b319c-ddf8-4c95-b5f9-7db1ec98eb2e": {
+   "label": "Adolescent health",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-54fdfe75-96ec-4abc-921d-5f5ff9e0bef4": {
+   "label": "Gender and health",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-673d01f4-97c1-46d6-8967-05981a1a131e": {
+   "label": "National Population Policy",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-54c44fd0-1d3e-4dd2-8fb0-f67521a2754e": {
+   "label": "Mass disaster management",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-e5550b06-ddcc-45fb-baa8-595a42d6bebf": {
+   "label": "Employees State Insurance",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-321e7605-0f09-463e-841f-bf586c39cc89": {
+   "label": "Health economics",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-a26ee7cb-f56f-41de-94a6-d3c820e0072d": {
+   "label": "National Mental Health Programme",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-e6a61257-6db4-48d5-bb74-42b5d2ec41e1": {
+   "label": "Health management techniques",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-d0c7c53e-7889-4dd3-8212-9a99ba7bd24f": {
+   "label": "Primary health care",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-5bfd0024-8eae-4b0e-89d4-72e7311d0d12": {
+   "label": "Community diagnosis",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-54b5005b-a152-496b-a905-6c02871bfe24": {
+   "label": "Health care delivery system in India",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-0bdc8b54-1c0b-44eb-8347-534fdef5809d": {
+   "label": "International health",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-9a47a64e-e1ca-4567-80f4-d7a33de9bb3c": {
+   "label": "Public health law",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-de9b0895-63f2-4961-be9e-1bf323d2ad68": {
+   "label": "Sustainable Development Goals",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-2db4ff51-0f93-44b8-8807-dc781ee6bda0": {
+   "label": "International health agencies",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-11d939a5-7670-47bb-82df-fff773503064": {
+   "label": "Essential medicines",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-6fbf78d6-b1b7-4283-b749-5b946540bdb6": {
+   "label": "National Programme for Prevention and Control of Deafness",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-7fc73443-3ce0-481c-84b1-c57ee7cadf83": {
+   "label": "Health care planning",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-d28ab250-b549-405b-b937-d5da06b18501": {
+   "label": "Baby-Friendly Hospital Initiative",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-e33fc745-dda4-4472-8f65-fe6ddf6432ca": {
+   "label": "Kangaroo mother care",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-e7da0216-a3b7-46f4-8c64-7e56e3e97afc": {
+   "label": "Clinico-social assessment",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-7a5edcb0-56ee-42d6-9abc-4352bb588225": {
+   "label": "Family health assessment",
+   "addOrgans": [],
+   "addThemes": [
+    "Public health & national programmes"
+   ]
+  },
+  "C-11d2440b-4c27-4bf5-afae-14251c122440": {
+   "label": "Environmental health",
+   "addOrgans": [],
+   "addThemes": [
+    "Environmental & occupational health"
+   ]
+  },
+  "C-1e665276-5fe1-4d24-9084-30be47e1aaa1": {
+   "label": "Water purification",
+   "addOrgans": [],
+   "addThemes": [
+    "Environmental & occupational health"
+   ]
+  },
+  "C-e949b305-7e97-4233-84d0-00916ece64ab": {
+   "label": "Excreta and refuse disposal",
+   "addOrgans": [],
+   "addThemes": [
+    "Environmental & occupational health"
+   ]
+  },
+  "C-48132997-51cc-437d-9237-f6b8c9550bef": {
+   "label": "Housing standards",
+   "addOrgans": [],
+   "addThemes": [
+    "Environmental & occupational health"
+   ]
+  },
+  "C-d2c8ebd8-6676-47ec-8719-1b6ec7d372e2": {
+   "label": "Medical entomology",
+   "addOrgans": [],
+   "addThemes": [
+    "Environmental & occupational health"
+   ]
+  },
+  "C-6aabd3c3-f4f2-48bb-ba10-c9d228fdcab5": {
+   "label": "Insecticides and rodenticides",
+   "addOrgans": [],
+   "addThemes": [
+    "Environmental & occupational health"
+   ]
+  },
+  "C-18dea9ea-d377-47e6-90f5-8132e83b2b21": {
+   "label": "Occupational diseases",
+   "addOrgans": [],
+   "addThemes": [
+    "Environmental & occupational health"
+   ]
+  },
+  "C-c3f2a1c9-7d03-44ce-8764-e204e4ef9743": {
+   "label": "Occupational health services",
+   "addOrgans": [],
+   "addThemes": [
+    "Environmental & occupational health"
+   ]
+  },
+  "C-617b1dac-a189-40d2-accd-6f168922d685": {
+   "label": "Occupational hazards",
+   "addOrgans": [],
+   "addThemes": [
+    "Environmental & occupational health"
+   ]
+  },
+  "C-6e3340f7-a5fe-4c4a-bb3b-73d14cf1ffff": {
+   "label": "Ergonomics",
+   "addOrgans": [],
+   "addThemes": [
+    "Environmental & occupational health"
+   ]
+  },
+  "C-2d69877f-a9c5-4d1b-9702-cc0eb7c8eded": {
+   "label": "Occupational health of healthcare workers",
+   "addOrgans": [],
+   "addThemes": [
+    "Environmental & occupational health"
+   ]
+  },
+  "C-2396a7f1-b588-46ef-bc75-dd354b8af35e": {
+   "label": "Biomedical waste management",
+   "addOrgans": [],
+   "addThemes": [
+    "Environmental & occupational health"
+   ]
+  },
+  "C-31c2e0a9-1d78-4d6d-a7a3-d8eb5db029e9": {
+   "label": "Occupational toxicology",
+   "addOrgans": [],
+   "addThemes": [
+    "Environmental & occupational health"
+   ]
+  },
+  "C-60525ccd-c657-4e19-bdd1-6b852a860524": {
+   "label": "Transmission of infection",
+   "addOrgans": [],
+   "addThemes": [
+    "Environmental & occupational health"
+   ]
+  },
+  "C-ffb1478d-d2b7-485b-ac8d-29a1b534b763": {
+   "label": "Geriatric assessment",
+   "addOrgans": [],
+   "addThemes": [
+    "Geriatrics"
+   ]
+  },
+  "C-309d9274-150b-415f-ae67-4427dccf2f0a": {
+   "label": "Geriatric health services",
+   "addOrgans": [],
+   "addThemes": [
+    "Geriatrics"
+   ]
+  },
+  "C-1436cbf3-a628-4342-af1f-312794343209": {
+   "label": "Health problems of the elderly",
+   "addOrgans": [],
+   "addThemes": [
+    "Geriatrics"
+   ]
+  },
+  "C-673428d6-70b8-45ae-81ca-87e962ccdaa7": {
+   "label": "National Programme for Health Care of the Elderly",
+   "addOrgans": [],
+   "addThemes": [
+    "Geriatrics"
+   ]
+  },
+  "C-f3892c15-1ce1-452f-8e2e-b14e4c48dbae": {
+   "label": "Ageing",
+   "addOrgans": [],
+   "addThemes": [
+    "Geriatrics"
+   ]
+  },
+  "C-539c3df3-3732-4220-8663-ee8d0e1dc8a7": {
+   "label": "Perioperative care of older adults",
+   "addOrgans": [],
+   "addThemes": [
+    "Geriatrics"
+   ]
+  },
+  "C-e4c4e5a1-77ea-4028-b96d-c125ea18b8b3": {
+   "label": "Falls in older adults",
+   "addOrgans": [],
+   "addThemes": [
+    "Geriatrics"
+   ]
+  },
+  "C-44c415b8-4738-4f5c-8a12-fa838051fe56": {
+   "label": "Visual impairment in older adults",
+   "addOrgans": [],
+   "addThemes": [
+    "Geriatrics"
+   ]
+  },
+  "C-33728a6c-5a00-4158-ae2e-7d369a50c72b": {
+   "label": "Hearing loss in older adults",
+   "addOrgans": [],
+   "addThemes": [
+    "Geriatrics"
+   ]
+  },
+  "C-0366d3ec-d01a-4ff8-98b2-2f1ecf8de638": {
+   "label": "Social determinants of health in older adults",
+   "addOrgans": [],
+   "addThemes": [
+    "Geriatrics"
+   ]
+  },
+  "C-c0774de5-4fd5-4270-9a95-e5853930d39a": {
+   "label": "Long-term care services",
+   "addOrgans": [],
+   "addThemes": [
+    "Geriatrics"
+   ]
+  },
+  "C-bfc2d0aa-1931-437c-bc97-e515bce5a1f1": {
+   "label": "Ethics of care for older adults",
+   "addOrgans": [],
+   "addThemes": [
+    "Geriatrics"
+   ]
+  },
+  "C-6faf1482-ae26-418e-a1d1-3b06ee0e0e07": {
+   "label": "Forensic medicine",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-427b6b96-7b70-4924-bb15-82f17fd4897c": {
+   "label": "Indian medico-legal system",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-4f49c687-6a69-4da0-a539-233f43b11aea": {
+   "label": "Courts of law",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-a5b3b40e-a67d-4937-8e0e-8f4b153b1b3b": {
+   "label": "Medical testimony",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-6a7db250-9ced-4c7e-a08c-d88d3eb98b0c": {
+   "label": "Dying declaration",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-1686faf0-7d9d-4637-96af-4dfd2ff3628a": {
+   "label": "Medical records",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-d32e8948-d0d1-4315-b006-c0a061254992": {
+   "label": "Medical certification of cause of death",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-c7827cf6-601c-4e4d-a5a4-944b89c80cc5": {
+   "label": "Personal identification",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-027cb2bd-512e-4a0c-b1a6-394d5f6b365e": {
+   "label": "Exhumation",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-737c0549-55fa-4864-a30a-15da1eddb2eb": {
+   "label": "Crime scene investigation",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-089db057-2099-44d5-a2ac-a26a9d69595b": {
+   "label": "Medico-legal communication",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-a6b37139-cc51-41b9-8164-96487b782d3a": {
+   "label": "Forensic odontology",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-1deffc0c-8e8c-4f1a-99e9-0a2f2ee304d0": {
+   "label": "Age estimation",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-75bdefc6-3be3-4b81-9b73-5ad485978104": {
+   "label": "Injury report",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-fc91708f-edd8-43b6-81b1-8b719ce39a03": {
+   "label": "Infanticide",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-0ec4c85a-833b-4ebb-ad56-7038b95ea5b5": {
+   "label": "Signs of live birth",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-2ce706c9-a502-478f-83b5-6dcba8de74ac": {
+   "label": "DNA profiling",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-363f63c7-deb0-4a60-827f-5c375ee60c9a": {
+   "label": "Malingering",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-adef04f9-51a5-468e-88f4-539dd3666a71": {
+   "label": "Medico-legal exhibits",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-6d264493-5c02-40bd-9285-918a62752835": {
+   "label": "Digital evidence",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-5b118da0-56ee-46df-93e2-6449341450ba": {
+   "label": "Medico-legal report",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-9313bbf8-1787-454a-8e57-0cf4113102cd": {
+   "label": "Forensic investigative technologies",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-8c5c1001-cc15-4403-b23e-a8324b63739f": {
+   "label": "NDPS Act",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-77ce827f-6209-4a85-b353-6847ae46cfc3": {
+   "label": "Custodial death",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-0601180d-c252-4190-a5c7-fc09620d47eb": {
+   "label": "Child abuse",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-ae074b4a-81e4-4ef4-a9fb-a9727b1a87a8": {
+   "label": "Domestic violence",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-c00ca04d-b191-46f8-ba60-76e5bf0fde0d": {
+   "label": "Torture",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: medicolegal system & evidence"
+   ]
+  },
+  "C-ec058919-5fea-4c88-8974-c3f4059d1257": {
+   "label": "Mortuary and embalming",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-e39b0038-0498-4221-a80f-29b813772d12": {
+   "label": "Late post-mortem changes",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-ad2c312e-a5f2-426b-9d9e-0f27fa423be4": {
+   "label": "Time since death",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-4fa32843-2a98-4b5c-9c6d-dec9d36c19bc": {
+   "label": "Autopsy",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-6eba5830-947c-44e3-b65b-fc80fc3ef56f": {
+   "label": "Death",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-cd19e19e-1bb5-4a34-a362-3ee005197890": {
+   "label": "Organ donation",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-88a342a5-66f0-4e0c-ab21-f845f738629b": {
+   "label": "Sudden natural death",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-f38c94ad-46ab-439d-a78d-083d2afc2bad": {
+   "label": "Manner of death",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-388594ff-a643-4bcd-ad57-d7c484240430": {
+   "label": "Modes of death",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-9e66e9cc-6cc7-4ccf-9eb2-21a8c58699d0": {
+   "label": "Apparent death",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-f0d0877c-5091-40e0-9bfa-dfb68b9b5ff4": {
+   "label": "Early post-mortem changes",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-3d1fdbd5-c82c-4f15-bc6d-a20b3b3fe372": {
+   "label": "Heat stroke",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-6e472b7d-2ced-4ec5-ad21-14a78c4ff95b": {
+   "label": "Cold injury",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-2886927c-6368-4a62-bee4-4fcdbc78e96b": {
+   "label": "Electrical injuries",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-c6124cc5-939e-4ec1-a086-07a009bf821b": {
+   "label": "Burns",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-d8931ee2-9a15-4193-935c-e422ca3e473c": {
+   "label": "Perioperative deaths",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-3753cbbb-4d97-43ff-bd88-a556e02ce37a": {
+   "label": "Mechanical injuries",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-d9b584bd-a025-48cd-903c-ed723c260345": {
+   "label": "Hurt",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-c33cd1f3-d5d5-4ea7-a56d-0030cc088810": {
+   "label": "Age of injuries",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-c5d1e30d-c132-4bce-ae01-bd8ee71b0959": {
+   "label": "Weapons",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-48f2df26-7d81-4912-9f30-506332716d53": {
+   "label": "Firearms",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-565294d9-41a5-4bc5-9bc9-2f80062520a8": {
+   "label": "Firearm injuries",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-428b7857-b499-492c-b58c-245b05446e03": {
+   "label": "Blast injuries",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-5e0332cf-7b9c-4d67-9517-3e950878659b": {
+   "label": "Regional injuries",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-77d538f1-c30c-4cc7-83e6-f9034e8421fb": {
+   "label": "Transport injuries",
+   "addOrgans": [],
+   "addThemes": [
+    "Forensic: death & injuries"
+   ]
+  },
+  "C-70ee57fa-cdb1-4801-9193-25776eb71a34": {
+   "label": "Toxicology",
+   "addOrgans": [],
+   "addThemes": [
+    "Toxicology"
+   ]
+  },
+  "C-64d4948e-35f0-451f-bbd4-8d18bbac4383": {
+   "label": "Poisoning",
+   "addOrgans": [],
+   "addThemes": [
+    "Toxicology"
+   ]
+  },
+  "C-39f28b6e-b8b2-42f7-bddc-2465a2c391d2": {
+   "label": "Toxicological screening",
+   "addOrgans": [],
+   "addThemes": [
+    "Toxicology"
+   ]
+  },
+  "C-9fcbc411-c305-4eb7-8605-0f23ec3f9b38": {
+   "label": "Analytical toxicology",
+   "addOrgans": [],
+   "addThemes": [
+    "Toxicology"
+   ]
+  },
+  "C-216ac910-0805-4b0d-9225-103786970489": {
+   "label": "Non-metallic inorganic poisoning",
+   "addOrgans": [],
+   "addThemes": [
+    "Toxicology"
+   ]
+  },
+  "C-8187563c-be23-4561-92c2-9dea40572607": {
+   "label": "Heavy metal poisoning",
+   "addOrgans": [],
+   "addThemes": [
+    "Toxicology"
+   ]
+  },
+  "C-4aa529b9-53e9-4dc2-9a58-651c3ed22aaf": {
+   "label": "Alcohol intoxication",
+   "addOrgans": [],
+   "addThemes": [
+    "Toxicology"
+   ]
+  },
+  "C-f939afc2-5d09-43ea-8b50-2489c159b284": {
+   "label": "Methanol poisoning",
+   "addOrgans": [],
+   "addThemes": [
+    "Toxicology"
+   ]
+  },
+  "C-8dc435de-9076-43a4-8088-a99ade47edea": {
+   "label": "Pesticide poisoning",
+   "addOrgans": [],
+   "addThemes": [
+    "Toxicology"
+   ]
+  },
+  "C-64e51ea3-c0cc-4569-81e3-a560cb6316e3": {
+   "label": "Cyanide poisoning",
+   "addOrgans": [],
+   "addThemes": [
+    "Toxicology"
+   ]
+  },
+  "C-88759b1f-7794-4c15-9f74-f93edb81f081": {
+   "label": "Drug poisoning",
+   "addOrgans": [],
+   "addThemes": [
+    "Toxicology"
+   ]
+  },
+  "C-f42d7efc-54dd-4dee-b592-c0746d7af247": {
+   "label": "Snakebite",
+   "addOrgans": [],
+   "addThemes": [
+    "Toxicology"
+   ]
+  },
+  "C-2cfaedc1-57da-433e-b8f2-5933441f58c3": {
+   "label": "Scorpion sting",
+   "addOrgans": [],
+   "addThemes": [
+    "Toxicology"
+   ]
+  },
+  "C-9ea6d9f5-6081-4273-a172-401044548b73": {
+   "label": "Envenomation",
+   "addOrgans": [],
+   "addThemes": [
+    "Toxicology"
+   ]
+  },
+  "C-fb4fdb84-4663-4244-96da-2570cf2c6595": {
+   "label": "Plant poisoning",
+   "addOrgans": [],
+   "addThemes": [
+    "Toxicology"
+   ]
+  },
+  "C-326aa73a-ebb4-4be2-877f-a78be8715daa": {
+   "label": "Informed consent",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-a1ce9675-ceb0-4db9-b1d8-fc454ea604fa": {
+   "label": "Respectful handling of human remains",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-ea5c037c-f133-4ada-ae08-db878106c61c": {
+   "label": "Doctor-patient relationship",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-f0dac750-64ff-4f93-9acc-19231bb22d29": {
+   "label": "Medical ethics",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-bb5f3d1a-c36e-4422-9155-9e124841b55a": {
+   "label": "End-of-life decisions",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-5b56177b-a601-4e90-ab6b-488b116956cd": {
+   "label": "Stem cells",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-c086b4d7-284f-428e-8e23-c54003ba77d5": {
+   "label": "Medical regulation",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-4a75d8f7-6820-4399-a9c4-f4f76a231ee0": {
+   "label": "Professional conduct",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-8027b4f4-c56b-4742-af1b-87f3a13b63e9": {
+   "label": "Consumer protection in healthcare",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-2872b696-5fd0-4b6e-b05a-229d99d5a543": {
+   "label": "Conflict resolution",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-3787f6cd-5226-40cb-b0d1-4b1136e86d09": {
+   "label": "Bioethics",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-c4e18b92-e173-4b1e-bb80-b5e33ac65df1": {
+   "label": "Medical negligence",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-641d0da2-96e6-46a4-a64d-74698ca83bdf": {
+   "label": "Patient confidentiality",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-e927fbdc-f25b-441d-b397-1eeeff3712ed": {
+   "label": "Professional indemnity",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-620f87e8-a72b-40d8-aff1-647295a564ce": {
+   "label": "Medical oaths",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-69a0ed0a-242e-46c1-b2fc-cc3f35f1f894": {
+   "label": "Research ethics",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-47b9e46b-7eae-421c-b5d6-5037aaa41947": {
+   "label": "Ethics committees",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-2c1be0a7-9cb0-41d9-a067-151f4135a497": {
+   "label": "End-of-life ethics",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-a9134135-44bd-4783-9fe9-a7119627069b": {
+   "label": "Self-directed learning",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-66198612-2c00-4b4b-9020-429570efb0d9": {
+   "label": "Shared decision-making",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-29e868e2-f5ab-4f41-be7a-aecd38e1e399": {
+   "label": "Advance directives",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-68c31855-6c80-4ace-9043-066657b4f28a": {
+   "label": "Patient safety",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-c8c2d3e6-d532-4f05-91b0-0d75851773f7": {
+   "label": "Prognosis counselling",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-d85274d0-8ab7-4617-8cca-ead96930db4d": {
+   "label": "Empathetic communication with children",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-43a3023b-4f6b-4737-8cd4-504e8f2b7f32": {
+   "label": "Breaking bad news",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-0c5e8aa5-4be8-419b-8681-99111acccdf7": {
+   "label": "Trauma-informed care",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-c562900c-b40a-4f9d-9ce8-909790dcc4fb": {
+   "label": "Sexual orientation and gender identity",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-81c35214-b86e-40b9-8813-96a391013ed7": {
+   "label": "Legal and ethical aspects of prescribing",
+   "addOrgans": [],
+   "addThemes": [
+    "Ethics, professionalism & communication"
+   ]
+  },
+  "C-b11b1f64-ad11-4fa2-b6cd-d2c02ccb3d41": {
+   "label": "Pharmacology",
+   "addOrgans": [],
+   "addThemes": [
+    "Pharmacology principles"
+   ]
+  },
+  "C-4c09a114-de2b-4217-bc45-ea3ff9be6a40": {
+   "label": "Rational use of medicines",
+   "addOrgans": [],
+   "addThemes": [
+    "Pharmacology principles"
+   ]
+  },
+  "C-9e1e8e03-22e8-4b96-b5a7-7b3452adc1d2": {
+   "label": "Drug nomenclature",
+   "addOrgans": [],
+   "addThemes": [
+    "Pharmacology principles"
+   ]
+  },
+  "C-92357751-54b3-4861-ab4f-158e953417d3": {
+   "label": "Drug formulations",
+   "addOrgans": [],
+   "addThemes": [
+    "Pharmacology principles"
+   ]
+  },
+  "C-c054491e-626a-4c25-9b82-0345c5f89cf3": {
+   "label": "Routes of drug administration",
+   "addOrgans": [],
+   "addThemes": [
+    "Pharmacology principles"
+   ]
+  },
+  "C-5001a553-0e21-4cc9-9041-7c595e5fcb06": {
+   "label": "Pharmacokinetics",
+   "addOrgans": [],
+   "addThemes": [
+    "Pharmacology principles"
+   ]
+  },
+  "C-54340ace-104e-49c5-874b-5a00c1502754": {
+   "label": "Pharmacodynamics",
+   "addOrgans": [],
+   "addThemes": [
+    "Pharmacology principles"
+   ]
+  },
+  "C-7a863f48-1343-4bae-aeba-db737a190eba": {
+   "label": "Adverse drug reactions",
+   "addOrgans": [],
+   "addThemes": [
+    "Pharmacology principles"
+   ]
+  },
+  "C-14d00822-087d-4293-a850-8b7637b1074d": {
+   "label": "Drug combinations",
+   "addOrgans": [],
+   "addThemes": [
+    "Pharmacology principles"
+   ]
+  },
+  "C-42536d31-90a5-4e46-82c7-f7cad7cb4986": {
+   "label": "Prescribing in special populations",
+   "addOrgans": [],
+   "addThemes": [
+    "Pharmacology principles"
+   ]
+  },
+  "C-13add377-3a47-4eb2-946d-3a98313c1a30": {
+   "label": "Pharmacovigilance",
+   "addOrgans": [],
+   "addThemes": [
+    "Pharmacology principles"
+   ]
+  },
+  "C-5588b060-3f00-4892-b811-238ed5fa4277": {
+   "label": "Drug interactions",
+   "addOrgans": [],
+   "addThemes": [
+    "Pharmacology principles"
+   ]
+  },
+  "C-ec8d1234-57c0-485e-ba05-86ea444e6fdb": {
+   "label": "Drug information",
+   "addOrgans": [],
+   "addThemes": [
+    "Pharmacology principles"
+   ]
+  },
+  "C-024623ef-2dbb-46b5-a82a-d924e7c718e4": {
+   "label": "Drug promotion",
+   "addOrgans": [],
+   "addThemes": [
+    "Pharmacology principles"
+   ]
+  },
+  "C-1e4e3726-74b9-4733-9f93-94c304cf1178": {
+   "label": "Personal drug selection",
+   "addOrgans": [],
+   "addThemes": [
+    "Pharmacology principles"
+   ]
+  },
+  "C-e3b8dc75-9dc1-494c-a48e-e972f7be94d6": {
+   "label": "Chelating agents",
+   "addOrgans": [],
+   "addThemes": [
+    "Pharmacology principles"
+   ]
+  },
+  "C-89350c20-c984-4fa0-887f-e006dd6a56d3": {
+   "label": "Therapeutic drug monitoring",
+   "addOrgans": [],
+   "addThemes": [
+    "Pharmacology principles"
+   ]
+  },
+  "C-02bd6be1-48f6-4506-b70c-56d37e9faa20": {
+   "label": "Drug regulation",
+   "addOrgans": [],
+   "addThemes": [
+    "Pharmacology principles"
+   ]
+  },
+  "C-5b8646bf-005d-492b-b1c6-df7cda53d902": {
+   "label": "Drug development",
+   "addOrgans": [],
+   "addThemes": [
+    "Pharmacology principles"
+   ]
+  },
+  "C-a33ec63c-ca04-489d-9ca3-120af7fb87e0": {
+   "label": "Prescription writing",
+   "addOrgans": [],
+   "addThemes": [
+    "Pharmacology principles"
+   ]
+  },
+  "C-6b705f1f-ce54-4728-b299-ce9fbc77cb2f": {
+   "label": "Pharmacoeconomics",
+   "addOrgans": [],
+   "addThemes": [
+    "Pharmacology principles"
+   ]
+  },
+  "C-cf67b985-45f8-4eb5-b27e-94c44d64f8a7": {
+   "label": "Medication counselling",
+   "addOrgans": [],
+   "addThemes": [
+    "Pharmacology principles"
+   ]
+  },
+  "C-2afb702a-4fcf-4be3-9b7f-1806b4b94049": {
+   "label": "Medication adherence",
+   "addOrgans": [],
+   "addThemes": [
+    "Pharmacology principles"
+   ]
+  },
+  "C-1a29930f-1fb8-4fdd-a9a9-cb8ec446cc1c": {
+   "label": "Counterfeit medicines",
+   "addOrgans": [],
+   "addThemes": [
+    "Pharmacology principles"
+   ]
+  },
+  "C-ffb2c2c6-ad9c-4361-8b73-f4aed539d128": {
+   "label": "Antibacterial drugs",
+   "addOrgans": [],
+   "addThemes": [
+    "Antimicrobials & resistance"
+   ]
+  },
+  "C-f7b02278-84e4-41d4-bc3a-81a92b30e634": {
+   "label": "Antimicrobial chemotherapy",
+   "addOrgans": [],
+   "addThemes": [
+    "Antimicrobials & resistance"
+   ]
+  },
+  "C-0cc140b4-445c-4f0a-9ca2-7bd2d91a04c2": {
+   "label": "Antiviral drugs",
+   "addOrgans": [],
+   "addThemes": [
+    "Antimicrobials & resistance"
+   ]
+  },
+  "C-cf8e461c-9fa5-4129-9063-3c1a9a046bc7": {
+   "label": "Antileprosy drugs",
+   "addOrgans": [],
+   "addThemes": [
+    "Antimicrobials & resistance"
+   ]
+  },
+  "C-3328d582-de7d-4fd1-9dfa-d1c7c5c5fd16": {
+   "label": "Antifilarial drugs",
+   "addOrgans": [],
+   "addThemes": [
+    "Antimicrobials & resistance"
+   ]
+  },
+  "C-3da53b5d-b78a-4a76-89bf-bbce562a6602": {
+   "label": "Antifungal drugs",
+   "addOrgans": [],
+   "addThemes": [
+    "Antimicrobials & resistance"
+   ]
+  },
+  "C-9e9630b9-83e1-4e4a-a9b7-39724d447a25": {
+   "label": "Antimicrobial resistance",
+   "addOrgans": [],
+   "addThemes": [
+    "Antimicrobials & resistance"
+   ]
+  },
+  "C-1620e021-5df7-4bb0-9995-32fceebd8054": {
+   "label": "Antimicrobial susceptibility testing",
+   "addOrgans": [],
+   "addThemes": [
+    "Antimicrobials & resistance"
+   ]
+  },
+  "C-6ba1b7a7-db11-4966-9a12-d26810aed6a2": {
+   "label": "Antimicrobial stewardship",
+   "addOrgans": [],
+   "addThemes": [
+    "Antimicrobials & resistance"
+   ]
+  },
+  "C-51f5a812-5079-4ee8-a202-5253e5ffcda0": {
+   "label": "Microbiology",
+   "addOrgans": [],
+   "addThemes": [
+    "Microbiology & infection control"
+   ]
+  },
+  "C-7eb05f6c-d868-4204-8f1b-1230b7b7fd86": {
+   "label": "Microorganisms",
+   "addOrgans": [],
+   "addThemes": [
+    "Microbiology & infection control"
+   ]
+  },
+  "C-112efd5d-e0fe-4419-a453-b58e6a732977": {
+   "label": "Laboratory diagnosis of infection",
+   "addOrgans": [],
+   "addThemes": [
+    "Microbiology & infection control"
+   ]
+  },
+  "C-30203f0e-f266-48f8-8bc3-cee5814a4b1b": {
+   "label": "Microbiological specimen collection",
+   "addOrgans": [],
+   "addThemes": [
+    "Microbiology & infection control"
+   ]
+  },
+  "C-913bbb8a-299f-4e1c-af4e-963cfb63c95f": {
+   "label": "Ziehl-Neelsen staining",
+   "addOrgans": [],
+   "addThemes": [
+    "Microbiology & infection control"
+   ]
+  },
+  "C-622d7c7a-02d1-4c1a-ae13-08f0da754019": {
+   "label": "Gram staining",
+   "addOrgans": [],
+   "addThemes": [
+    "Microbiology & infection control"
+   ]
+  },
+  "C-04b4d135-508d-4b4f-b4ea-41a779faed0a": {
+   "label": "Sterilisation",
+   "addOrgans": [],
+   "addThemes": [
+    "Microbiology & infection control"
+   ]
+  },
+  "C-27e75789-c530-4be9-a10a-2d4076e274bc": {
+   "label": "Disinfection",
+   "addOrgans": [],
+   "addThemes": [
+    "Microbiology & infection control"
+   ]
+  },
+  "C-12d55849-db85-4217-8a6a-94b8ed93e4ac": {
+   "label": "Anaerobic infections",
+   "addOrgans": [],
+   "addThemes": [
+    "Microbiology & infection control"
+   ]
+  },
+  "C-daaca46b-f9c5-4b66-83ec-8f0e9c3b5871": {
+   "label": "Infectious rashes",
+   "addOrgans": [],
+   "addThemes": [
+    "Microbiology & infection control"
+   ]
+  },
+  "C-4b1b951d-5e5e-4a4b-8030-73bfaa70d384": {
+   "label": "Oncogenic infections",
+   "addOrgans": [],
+   "addThemes": [
+    "Microbiology & infection control"
+   ]
+  },
+  "C-4f4b66c9-303f-4bed-9144-d175ea338adb": {
+   "label": "Healthcare-associated infections",
+   "addOrgans": [],
+   "addThemes": [
+    "Microbiology & infection control"
+   ]
+  },
+  "C-5896c596-f5b9-4a2a-97e8-bd87f10b9783": {
+   "label": "Personal protective equipment",
+   "addOrgans": [],
+   "addThemes": [
+    "Microbiology & infection control"
+   ]
+  },
+  "C-baa5bc2c-7da4-40b2-a467-fdce95892577": {
+   "label": "Hand hygiene",
+   "addOrgans": [],
+   "addThemes": [
+    "Microbiology & infection control"
+   ]
+  },
+  "C-234b7c14-c2ba-494b-ac70-9cfc1a58c3d6": {
+   "label": "Environmental microbiological surveillance",
+   "addOrgans": [],
+   "addThemes": [
+    "Microbiology & infection control"
+   ]
+  },
+  "C-4f422ccd-251c-4324-a275-1f71e0c86d87": {
+   "label": "Emerging infectious diseases",
+   "addOrgans": [],
+   "addThemes": [
+    "Microbiology & infection control"
+   ]
+  },
+  "C-8b0209fa-abb5-41e4-87be-e65f85f7c1d9": {
+   "label": "Fever",
+   "addOrgans": [],
+   "addThemes": [
+    "Microbiology & infection control"
+   ]
+  },
+  "C-e2c86e59-d626-4d30-818d-86cacb6b2546": {
+   "label": "Pyrexia of unknown origin",
+   "addOrgans": [],
+   "addThemes": [
+    "Microbiology & infection control"
+   ]
+  },
+  "C-4625e250-cc18-4ff8-bb6a-6b2881b9f072": {
+   "label": "Surgical infections",
+   "addOrgans": [],
+   "addThemes": [
+    "Microbiology & infection control"
+   ]
+  },
+  "C-79d0924a-e2a2-43d8-92a9-9a1e538dcc8f": {
+   "label": "Anaesthesiology",
+   "addOrgans": [],
+   "addThemes": [
+    "Anaesthesia, perioperative & critical care"
+   ]
+  },
+  "C-93fec1d5-8dfc-45f0-84e3-6736aebc104c": {
+   "label": "Preoperative assessment",
+   "addOrgans": [],
+   "addThemes": [
+    "Anaesthesia, perioperative & critical care"
+   ]
+  },
+  "C-42d10d08-8461-450a-9b9d-965190bd6dd4": {
+   "label": "Premedication",
+   "addOrgans": [],
+   "addThemes": [
+    "Anaesthesia, perioperative & critical care"
+   ]
+  },
+  "C-8c98d763-c79b-4ff8-9fab-69c58da26b0b": {
+   "label": "General anaesthesia",
+   "addOrgans": [],
+   "addThemes": [
+    "Anaesthesia, perioperative & critical care"
+   ]
+  },
+  "C-6d963a2b-8384-453a-861b-0db02699b55d": {
+   "label": "Intraoperative monitoring",
+   "addOrgans": [],
+   "addThemes": [
+    "Anaesthesia, perioperative & critical care"
+   ]
+  },
+  "C-a969c049-35be-45c1-8a11-f0bddb4ca34f": {
+   "label": "Day-care anaesthesia",
+   "addOrgans": [],
+   "addThemes": [
+    "Anaesthesia, perioperative & critical care"
+   ]
+  },
+  "C-351939b2-0638-43ce-8248-88ddf256d909": {
+   "label": "Anaesthesia outside the operating room",
+   "addOrgans": [],
+   "addThemes": [
+    "Anaesthesia, perioperative & critical care"
+   ]
+  },
+  "C-bf874b1d-773e-4c39-a91f-d3d83df1832f": {
+   "label": "Post-anaesthesia care",
+   "addOrgans": [],
+   "addThemes": [
+    "Anaesthesia, perioperative & critical care"
+   ]
+  },
+  "C-22752560-66f7-401f-ae33-1ed3521a4007": {
+   "label": "Intensive care unit",
+   "addOrgans": [],
+   "addThemes": [
+    "Anaesthesia, perioperative & critical care"
+   ]
+  },
+  "C-fa06de4b-5fee-4154-b1b4-adc1d98dd9c5": {
+   "label": "Patient safety in anaesthesia",
+   "addOrgans": [],
+   "addThemes": [
+    "Anaesthesia, perioperative & critical care"
+   ]
+  },
+  "C-d2cea6d4-2adc-4577-afaf-e42d8f270f6c": {
+   "label": "Perioperative fluid therapy",
+   "addOrgans": [],
+   "addThemes": [
+    "Anaesthesia, perioperative & critical care"
+   ]
+  },
+  "C-36599f5a-30b5-4167-b9b3-c144b3f79f50": {
+   "label": "Palliative care",
+   "addOrgans": [],
+   "addThemes": [
+    "Anaesthesia, perioperative & critical care"
+   ]
+  },
+  "C-6ade2fe7-6c70-497c-84f8-3c60150937af": {
+   "label": "Critical care patient transport",
+   "addOrgans": [],
+   "addThemes": [
+    "Anaesthesia, perioperative & critical care"
+   ]
+  },
+  "C-c4c088bd-97d4-4068-b5fa-6cc5726e3ae0": {
+   "label": "Metabolic response to injury",
+   "addOrgans": [],
+   "addThemes": [
+    "Anaesthesia, perioperative & critical care"
+   ]
+  },
+  "C-97b94cce-538b-4f6a-a573-7cc945f91c80": {
+   "label": "Perioperative care",
+   "addOrgans": [],
+   "addThemes": [
+    "Anaesthesia, perioperative & critical care"
+   ]
+  },
+  "C-ca997162-454f-4c30-963e-c387d7e72b44": {
+   "label": "Day-care surgery",
+   "addOrgans": [],
+   "addThemes": [
+    "Anaesthesia, perioperative & critical care"
+   ]
+  },
+  "C-57532cfb-9933-48ba-a6d0-3c1b3e3cd6e6": {
+   "label": "Surgical safety checklist",
+   "addOrgans": [],
+   "addThemes": [
+    "Anaesthesia, perioperative & critical care"
+   ]
+  },
+  "C-270aacdc-f290-4fee-8067-ee9e2255dc3e": {
+   "label": "Aseptic technique",
+   "addOrgans": [],
+   "addThemes": [
+    "Anaesthesia, perioperative & critical care"
+   ]
+  },
+  "C-8549225d-6c88-4c10-ac6c-f28713795fde": {
+   "label": "Minimally invasive surgery",
+   "addOrgans": [],
+   "addThemes": [
+    "Surgery basics & trauma"
+   ]
+  },
+  "C-540e45f6-2929-440e-9134-2bb0c399e61b": {
+   "label": "Trauma systems",
+   "addOrgans": [],
+   "addThemes": [
+    "Surgery basics & trauma"
+   ]
+  },
+  "C-de0a9e2e-724c-4853-a3fd-50f56665fa9a": {
+   "label": "Polytrauma resuscitation",
+   "addOrgans": [],
+   "addThemes": [
+    "Surgery basics & trauma"
+   ]
+  },
+  "C-ae462a0e-e3a5-4d12-beda-04d898c3a6cb": {
+   "label": "Wound care",
+   "addOrgans": [],
+   "addThemes": [
+    "Surgery basics & trauma"
+   ]
+  },
+  "C-adfa2c26-f38f-4c49-b80e-2325cfb0874e": {
+   "label": "Clinical audit",
+   "addOrgans": [],
+   "addThemes": [
+    "Surgery basics & trauma"
+   ]
+  },
+  "C-e0f3d6aa-cd79-4f0d-8e5c-4f572d564b0a": {
+   "label": "Investigations in surgical patients",
+   "addOrgans": [],
+   "addThemes": [
+    "Surgery basics & trauma"
+   ]
+  },
+  "C-5b470e71-c229-4af7-8339-63ee71aef0f2": {
+   "label": "Minor surgical procedures",
+   "addOrgans": [],
+   "addThemes": [
+    "Surgery basics & trauma"
+   ]
+  },
+  "C-34bbf479-06bb-4bfe-8230-26db78699784": {
+   "label": "Surgical incisions and instruments",
+   "addOrgans": [],
+   "addThemes": [
+    "Surgery basics & trauma"
+   ]
+  },
+  "C-40c7ce61-9244-47cf-b37a-e4ef0e2260c4": {
+   "label": "Sutures and knots",
+   "addOrgans": [],
+   "addThemes": [
+    "Surgery basics & trauma"
+   ]
+  },
+  "C-badc2634-664d-41b5-833c-c9147008a0d9": {
+   "label": "Prehospital trauma care",
+   "addOrgans": [],
+   "addThemes": [
+    "Surgery basics & trauma"
+   ]
+  },
+  "C-2c9b6aa2-d1ba-42d1-90a5-e539f91dddaa": {
+   "label": "Examination of a swelling",
+   "addOrgans": [],
+   "addThemes": [
+    "Surgery basics & trauma"
+   ]
+  },
+  "C-771312be-a616-47a7-a581-82a79ddcc9bd": {
+   "label": "Sectional anatomy",
+   "addOrgans": [],
+   "addThemes": [
+    "Imaging & radiology"
+   ]
+  },
+  "C-ce8f4cd2-1b82-404f-a455-0cc7ca53a853": {
+   "label": "Imaging modalities",
+   "addOrgans": [],
+   "addThemes": [
+    "Imaging & radiology"
+   ]
+  },
+  "C-7d8b5e8d-f62b-4279-a4bd-55355f5b60a8": {
+   "label": "Radiograph interpretation",
+   "addOrgans": [],
+   "addThemes": [
+    "Imaging & radiology"
+   ]
+  },
+  "C-f3204ace-ef68-4106-9f9b-c555ec96c6fb": {
+   "label": "Imaging safety",
+   "addOrgans": [],
+   "addThemes": [
+    "Imaging & radiology"
+   ]
+  },
+  "C-61a308fe-c25d-4618-80fa-a307361ac20e": {
+   "label": "Imaging selection",
+   "addOrgans": [],
+   "addThemes": [
+    "Imaging & radiology"
+   ]
+  },
+  "C-0a89ba89-8676-4976-b7cc-90588a915e38": {
+   "label": "Radiation biology",
+   "addOrgans": [],
+   "addThemes": [
+    "Imaging & radiology"
+   ]
+  },
+  "C-2cbaf2e4-a9f6-44f7-9b9e-03879aef096b": {
+   "label": "Radiation protection",
+   "addOrgans": [],
+   "addThemes": [
+    "Imaging & radiology"
+   ]
+  },
+  "C-262c75a5-2d5d-43f5-8b7d-86f1b670b626": {
+   "label": "Radiological-pathological correlation",
+   "addOrgans": [],
+   "addThemes": [
+    "Imaging & radiology"
+   ]
+  },
+  "C-c78195ef-7f86-4c8a-a579-1421de821763": {
+   "label": "Patient preparation for imaging",
+   "addOrgans": [],
+   "addThemes": [
+    "Imaging & radiology"
+   ]
+  },
+  "C-8407fce4-70c0-4a7e-9d6f-6d2e79498510": {
+   "label": "Imaging in medical emergencies",
+   "addOrgans": [],
+   "addThemes": [
+    "Imaging & radiology"
+   ]
+  },
+  "C-62c5f824-8046-44a7-b510-cb8a423a6e5e": {
+   "label": "Imaging in surgical conditions",
+   "addOrgans": [],
+   "addThemes": [
+    "Imaging & radiology"
+   ]
+  },
+  "C-83cd21dd-f233-4f53-98dd-5bb73cde84e0": {
+   "label": "Paediatric imaging",
+   "addOrgans": [],
+   "addThemes": [
+    "Imaging & radiology"
+   ]
+  },
+  "C-b3a99fb1-b613-4aa7-ac11-29397d50dcf1": {
+   "label": "Head and neck radiographic anatomy",
+   "addOrgans": [
+    "head-neck"
+   ],
+   "addThemes": [
+    "Imaging & radiology"
+   ]
+  },
+  "C-63860775-db4c-4785-96e9-fa1e3a91e4da": {
+   "label": "Newborn assessment",
+   "addOrgans": [],
+   "addThemes": [
+    "Neonatal care, growth & development"
+   ]
+  },
+  "C-79c17799-c571-4967-9df5-bf10744093cd": {
+   "label": "Growth and development",
+   "addOrgans": [],
+   "addThemes": [
+    "Neonatal care, growth & development"
+   ]
+  },
+  "C-7edcaa85-e0f9-4370-8d3b-a50ada347e6e": {
+   "label": "Growth monitoring",
+   "addOrgans": [],
+   "addThemes": [
+    "Neonatal care, growth & development"
+   ]
+  },
+  "C-a7a300f0-80f6-429b-b741-adce60640533": {
+   "label": "Growth faltering",
+   "addOrgans": [],
+   "addThemes": [
+    "Neonatal care, growth & development"
+   ]
+  },
+  "C-70dcb2f7-ff6c-47b0-aa31-2e14970d5342": {
+   "label": "Neonatal surgical conditions",
+   "addOrgans": [],
+   "addThemes": [
+    "Neonatal care, growth & development"
+   ]
+  },
+  "C-5f03b8f3-d18f-4edb-a2db-8e89f5c07fa3": {
+   "label": "Birth injuries",
+   "addOrgans": [],
+   "addThemes": [
+    "Neonatal care, growth & development"
+   ]
+  },
+  "C-15547761-07b4-45a5-8c1c-0ffad386bfec": {
+   "label": "Low birth weight",
+   "addOrgans": [],
+   "addThemes": [
+    "Neonatal care, growth & development"
+   ]
+  },
+  "C-da1befd5-c384-40a1-be6b-f9c6e42f1e23": {
+   "label": "Neonatal hypothermia",
+   "addOrgans": [],
+   "addThemes": [
+    "Neonatal care, growth & development"
+   ]
+  },
+  "C-3dc175e5-6551-4046-8c84-e925c3f26bd1": {
+   "label": "Hypothermia in children",
+   "addOrgans": [],
+   "addThemes": [
+    "Neonatal care, growth & development"
+   ]
+  },
+  "C-fa3a75f9-5867-4184-9529-d816f4d38bb4": {
+   "label": "Infancy",
+   "addOrgans": [],
+   "addThemes": [
+    "Neonatal care, growth & development"
+   ]
+  },
+  "C-942cf2f3-98d2-4f3a-871a-b4ceee4a7be6": {
+   "label": "Intramuscular injection",
+   "addOrgans": [],
+   "addThemes": [
+    "Clinical skills"
+   ]
+  },
+  "C-e94d9e67-590a-4407-a66b-ce6277c2aaf5": {
+   "label": "Lifestyle counselling",
+   "addOrgans": [],
+   "addThemes": [
+    "Clinical skills"
+   ]
+  },
+  "C-e8f4b9a7-7a43-49c5-bab5-3f4eba0bfc90": {
+   "label": "General physical examination",
+   "addOrgans": [],
+   "addThemes": [
+    "Clinical skills"
+   ]
+  },
+  "C-ba1578a2-bba1-49dd-8102-d1920ee5ca74": {
+   "label": "Anatomical terminology",
+   "addOrgans": [],
+   "addThemes": [
+    "Anatomy foundations"
+   ]
+  },
+  "C-f4319878-4779-4d1d-8a5c-32b3e21b7bb3": {
+   "label": "Head and neck histology",
+   "addOrgans": [
+    "head-neck"
+   ],
+   "addThemes": [
+    "Anatomy foundations"
+   ]
+  },
+  "C-69fbaf2b-8f8b-44c7-8adc-2707a599ad59": {
+   "label": "Surface anatomy of the head and neck",
+   "addOrgans": [
+    "head-neck"
+   ],
+   "addThemes": [
+    "Anatomy foundations"
+   ]
+  },
+  "C-ca21cc38-85f4-4be9-92b5-1eff78ac6d02": {
+   "label": "Skin",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-d7d9ffed-4ed0-4e03-8e1a-82a472889957": {
+   "label": "Skin histology",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-f663f964-1690-40c8-b7f6-fbbbe1dbf8a2": {
+   "label": "Vitiligo",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-6cb3f44e-c0da-4140-8bcc-a094964e6d57": {
+   "label": "Psoriasis",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-9196231c-2ded-46d0-af1a-6ffa04230551": {
+   "label": "Lichen planus",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-285adda8-a4d8-44a7-ba85-4bceb704af04": {
+   "label": "Acne vulgaris",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-950d7593-ddad-464b-8595-9f08f36cbaa9": {
+   "label": "Pediculosis",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-eca130b5-2bf8-4f85-8511-8d7fa509c8a8": {
+   "label": "Scabies",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-56d99fc4-1ff5-4e65-bafa-af8af0e88c56": {
+   "label": "KOH mount",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-5a91a491-726e-4311-96d3-23519ae3e3cc": {
+   "label": "Dermatophytosis",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-831103ff-229a-4ae6-9a09-c0ed7502cc91": {
+   "label": "Viral skin infections",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-17d27af4-2399-46f3-965d-0ca66d41ded9": {
+   "label": "Viral warts",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-0b6cecc4-1f60-4c04-b9aa-6e12761d5e1d": {
+   "label": "Molluscum contagiosum",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-2de1b44e-ee2b-4ef4-a97d-5b4232a00d3b": {
+   "label": "Leprosy",
+   "addOrgans": [
+    "skin",
+    "peripheral-nerves"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-045f1b24-9f83-477b-923f-a0a4003097b8": {
+   "label": "Slit-skin smear",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-ab23d2f0-ec6a-4270-98d9-c499597cabbc": {
+   "label": "Lepra reactions",
+   "addOrgans": [
+    "skin",
+    "peripheral-nerves"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-b655e407-3bc0-405e-9de2-0618fe19b422": {
+   "label": "Eczema",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-5b1f0245-44c3-4244-b90f-3a27629ca0b4": {
+   "label": "Erythroderma",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-bc7b56d9-c7e9-41db-91c0-c309c21c8962": {
+   "label": "Cutaneous drug reactions",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-da0fb8c1-a0cf-4adf-9dee-3a0d34c6d16e": {
+   "label": "Autoimmune blistering diseases",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-d67cf453-933e-405e-9c52-db9928fd5b2a": {
+   "label": "Urticaria",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-de95bb93-6d60-4811-b9ae-0d43e65a6423": {
+   "label": "Dermographism",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-bbcd6379-fa2f-40c3-89b9-7954d7fff370": {
+   "label": "Skin and soft tissue infections",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-68eb5aa1-15c4-4572-8cb4-49d4e09176a8": {
+   "label": "Cutaneous squamous cell carcinoma",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-9815a56b-753b-4549-9dd6-9e647c7e2a83": {
+   "label": "Basal cell carcinoma",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-964469fa-f469-4f00-ba7b-38073718a582": {
+   "label": "Melanoma",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-89287843-4842-49b8-8520-13bd18b82de6": {
+   "label": "Melanocytic naevi",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-e8b687c7-0fa7-4f31-a432-ecd0fb84f180": {
+   "label": "Skin tumours",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-c627db47-450f-48bd-b284-913e05da6363": {
+   "label": "Cutaneous tuberculosis",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-5363915e-8afb-4c2e-a13b-ba89430d27a0": {
+   "label": "Dermatological drugs",
+   "addOrgans": [
+    "skin"
+   ],
+   "addSystems": [
+    "integumentary"
+   ]
+  },
+  "C-55b42186-f152-436c-8301-f902c8609af8": {
+   "label": "Scalp",
+   "addOrgans": [
+    "head-neck"
+   ]
+  },
+  "C-7937132a-fa3d-4bf7-905f-2e7a0bbd96b2": {
+   "label": "Face",
+   "addOrgans": [
+    "head-neck"
+   ]
+  },
+  "C-019c6bf8-1740-44f3-ad17-d1eb281dde0d": {
+   "label": "Medical disorders in pregnancy",
+   "addOrgans": [
+    "uterus"
+   ],
+   "addSystems": [
+    "reproductive"
+   ]
+  }
+ }
+}

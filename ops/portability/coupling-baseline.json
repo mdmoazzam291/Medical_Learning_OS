@@ -921,5 +921,11 @@
   ],
   "web/nmc-admin-overlay-boot.js": [
     "supabase"
+  ],
+  "scripts/concept-classification-revision-db-check.js": [
+    "supabase"
+  ],
+  "supabase/migrations/20261124020000_concept_classification_revisions.sql": [
+    "supabase"
   ]
 }

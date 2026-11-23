@@ -1,6 +1,6 @@
 # AI handoff — current state
 
-Checked: 2026-11-21T20:55Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
+Checked: 2026-11-23T21:10Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
 ## Owner standing instructions
 - Complete the NMC foundation and necessary follow-up tasks; no private-bank question import yet.
@@ -8,6 +8,12 @@ Checked: 2026-11-21T20:55Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Learner publication only on explicit owner instruction.
 - Deploy via the Supabase MCP tools or, for edge functions, the manual workflow `deploy-supabase-function.yml` (ADR-140, owner 2026-11-19); do not work around environment permission checks.
 - Merge only after Workers Builds, check, browser and webkit all pass.
+
+## Active task — concept classification tags (2026-11-24, Claude)
+- Branch `feat/concept-classification-revisions` from `main` `dbd49fc`; ADR-158. Migration `20261124020000_concept_classification_revisions.sql` (new table/view/RPC only), owner-api returns `classificationRevisions`, PGlite check added to CI.
+- Verified locally: npm test 1,811/1,811, npm run check, new db-check. Not yet: CI, merge, migration apply, tag load, owner-api deploy.
+- Owner go-ahead 2026-11-24 02:28 IST ("if safe and it will not affect the new modifications, do it"). Exact next action: CI green → squash-merge → apply migration → load `ops/nmc/classification/2026-11-24-system-organ-theme-tags.json` through `concept_classification_revision_v1` (actor = owner Admin) → verify counts → owner-api redeploy via ADR-140 workflow (ask owner).
+- Done today in production: 206 objective wording revisions (revision 1, verified); MedMCQA staging and matches deleted (matches backed up in the claude.ai Project). PR #511/#512 MedMCQA work is now moot for import.
 
 ## NMC foundation — state
 - **Status: complete for the subject-competency scope (ADR-138, owner 2026-11-18).** Non-subject parts (AETCOM, Foundation Course, ECE, pandemic modules, electives/FAP/logbook) are kept separate in `data/nmc-non-subject-curriculum-deferred.json`; add only on owner decision.

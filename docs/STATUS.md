@@ -10,6 +10,12 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-11-24 — NMC foundation: objective rewrites applied, tag path, MedMCQA removed (Claude)
+- Owner "Delete medmcqa from database" (02:16 IST): `dataset_question_staging` (25,183) and `dataset_question_concept_matches` (304) emptied in production in one transaction; matches backed up first to the claude.ai Project (`medmcqa-concept-matches-backup-20261124.json`). Source remains in the owner's GitHub fork.
+- Owner "Apply all proposals" (02:20 IST): 206 objective rewrites applied through `foundation_objective_revision_v1` as revision 1 (actor = owner Admin account); all 206 stored wordings verified byte-identical to the approved text (fingerprint `063dca73…`). Rewrites name the items listed in each official NMC row; chosen from the automated objective check (341 high-priority rows → 344 objectives reviewed, 138 kept). AI editorial review, not faculty or clinical review. Admin view only.
+- ADR-158: classification revision path for system/organ/theme tags (this branch). Tests 1,811 pass; check passes; new PGlite check `concept-classification-revision-db-check.js` passes.
+- Review map: `database-map.html` in the claude.ai Project (subject-wise and integrated views, objective check, existing-vs-new).
+
 ### 2026-11-22 — Navigation merges (owner "Go", 12:17 IST)
 - Exams › GT Autopsy merged into Past Runs: completed runs open their GT Autopsy; old `section=autopsy` links still show completed runs only.
 - Home › Published Material removed (identical to Library › Concept Notes).
