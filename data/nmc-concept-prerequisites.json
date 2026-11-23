@@ -1171,14 +1171,6 @@
    "reason": "Aplastic anaemia is marrow failure"
   },
   {
-   "prerequisiteConceptId": "C-5a44595a-91dd-4f89-8c66-f793abd20d8c",
-   "conceptId": "C-d481b63b-7010-4f22-bbad-58b10f6b5611",
-   "prerequisiteLabel": "Cell injury",
-   "label": "Apoptosis",
-   "strength": "essential",
-   "reason": "Apoptosis is a form of cell death"
-  },
-  {
    "prerequisiteConceptId": "C-6eba5830-947c-44e3-b65b-fc80fc3ef56f",
    "conceptId": "C-9e66e9cc-6cc7-4ccf-9eb2-21a8c58699d0",
    "prerequisiteLabel": "Death",
@@ -2203,22 +2195,6 @@
    "reason": "Pulse assessment is part of the cardiovascular examination"
   },
   {
-   "prerequisiteConceptId": "C-b212077b-ee32-4512-96c3-041ad2c0ebdf",
-   "conceptId": "C-e25470c0-0a39-4a70-b0c8-6897c45944f3",
-   "prerequisiteLabel": "Heart murmurs",
-   "label": "Cardiovascular examination",
-   "strength": "essential",
-   "reason": "Murmur interpretation is part of the cardiovascular examination"
-  },
-  {
-   "prerequisiteConceptId": "C-67dec6e0-bfc3-459e-87cc-9f276d878e30",
-   "conceptId": "C-e25470c0-0a39-4a70-b0c8-6897c45944f3",
-   "prerequisiteLabel": "Jugular venous pressure",
-   "label": "Cardiovascular examination",
-   "strength": "essential",
-   "reason": "JVP assessment is part of the cardiovascular examination"
-  },
-  {
    "prerequisiteConceptId": "C-24fdad08-2b66-4cf3-82b9-1e87530cc057",
    "conceptId": "C-64fae1af-f399-406b-8e51-162c039d02eb",
    "prerequisiteLabel": "Neoplasia",
@@ -2273,6 +2249,14 @@
    "label": "Cavernous sinus thrombosis",
    "strength": "helpful",
    "reason": "Orbital infection can spread to the sinus"
+  },
+  {
+   "prerequisiteConceptId": "C-d481b63b-7010-4f22-bbad-58b10f6b5611",
+   "conceptId": "C-5a44595a-91dd-4f89-8c66-f793abd20d8c",
+   "prerequisiteLabel": "Apoptosis",
+   "label": "Cell injury",
+   "strength": "essential",
+   "reason": "Apoptosis is one of the outcomes of cell injury"
   },
   {
    "prerequisiteConceptId": "C-2ac9ab3d-64e8-4e0f-ae4d-f8a58ba6331b",
@@ -5547,6 +5531,14 @@
    "reason": "Murmur timing follows the cardiac cycle"
   },
   {
+   "prerequisiteConceptId": "C-e25470c0-0a39-4a70-b0c8-6897c45944f3",
+   "conceptId": "C-b212077b-ee32-4512-96c3-041ad2c0ebdf",
+   "prerequisiteLabel": "Cardiovascular examination",
+   "label": "Heart murmurs",
+   "strength": "essential",
+   "reason": "Murmurs are found and interpreted during the cardiovascular examination"
+  },
+  {
    "prerequisiteConceptId": "C-7d3f8df6-c118-45d3-8bc3-9b71a057d9ec",
    "conceptId": "C-169d1592-9eb3-472b-a5aa-014705ffff77",
    "prerequisiteLabel": "Cardiovascular regulation",
@@ -6691,6 +6683,14 @@
    "reason": "JVP waves follow right heart cycle events"
   },
   {
+   "prerequisiteConceptId": "C-e25470c0-0a39-4a70-b0c8-6897c45944f3",
+   "conceptId": "C-67dec6e0-bfc3-459e-87cc-9f276d878e30",
+   "prerequisiteLabel": "Cardiovascular examination",
+   "label": "Jugular venous pressure",
+   "strength": "essential",
+   "reason": "JVP is assessed as part of the cardiovascular examination"
+  },
+  {
    "prerequisiteConceptId": "C-0ce30872-a3c1-416f-82b4-e5621b33c97d",
    "conceptId": "C-d2178077-33b4-40a4-937e-db946b607247",
    "prerequisiteLabel": "Paediatric rheumatological disorders",
@@ -6985,14 +6985,6 @@
    "label": "Leprosy",
    "strength": "essential",
    "reason": "Leprosy spectrum depends on cell-mediated immunity"
-  },
-  {
-   "prerequisiteConceptId": "C-045f1b24-9f83-477b-923f-a0a4003097b8",
-   "conceptId": "C-2de1b44e-ee2b-4ef4-a97d-5b4232a00d3b",
-   "prerequisiteLabel": "Slit-skin smear",
-   "label": "Leprosy",
-   "strength": "essential",
-   "reason": "Slit-skin smear confirms leprosy"
   },
   {
    "prerequisiteConceptId": "C-dbf359bc-d940-4b4f-8cfc-947dcea131c2",
@@ -7443,12 +7435,12 @@
    "reason": "Mastoidectomy removes cholesteatoma"
   },
   {
-   "prerequisiteConceptId": "C-6b5f1f85-b35e-4aa0-bfee-d6d166b66d2c",
-   "conceptId": "C-285143d2-6b3a-490b-91c3-2da164eccf6f",
-   "prerequisiteLabel": "Maternal mortality",
-   "label": "Maternal and child health",
+   "prerequisiteConceptId": "C-285143d2-6b3a-490b-91c3-2da164eccf6f",
+   "conceptId": "C-6b5f1f85-b35e-4aa0-bfee-d6d166b66d2c",
+   "prerequisiteLabel": "Maternal and child health",
+   "label": "Maternal mortality",
    "strength": "helpful",
-   "reason": "Maternal mortality measures maternal health"
+   "reason": "Maternal mortality is a key indicator of maternal and child health"
   },
   {
    "prerequisiteConceptId": "C-8ffc7431-d905-4d03-a514-7c633d573f9b",
@@ -11177,6 +11169,14 @@
    "label": "Sleep",
    "strength": "essential",
    "reason": "Sleep follows reticular activating system activity"
+  },
+  {
+   "prerequisiteConceptId": "C-2de1b44e-ee2b-4ef4-a97d-5b4232a00d3b",
+   "conceptId": "C-045f1b24-9f83-477b-923f-a0a4003097b8",
+   "prerequisiteLabel": "Leprosy",
+   "label": "Slit-skin smear",
+   "strength": "essential",
+   "reason": "Slit-skin smear is the test used to confirm leprosy"
   },
   {
    "prerequisiteConceptId": "C-df3b64fe-954e-438e-ad98-7904e96433d7",
