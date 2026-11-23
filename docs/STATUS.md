@@ -15,6 +15,7 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Owner "Apply all proposals" (02:20 IST): 206 objective rewrites applied through `foundation_objective_revision_v1` as revision 1 (actor = owner Admin account); all 206 stored wordings verified byte-identical to the approved text (fingerprint `063dca73…`). Rewrites name the items listed in each official NMC row; chosen from the automated objective check (341 high-priority rows → 344 objectives reviewed, 138 kept). AI editorial review, not faculty or clinical review. Admin view only.
 - ADR-158: classification revision path for system/organ/theme tags (this branch). Tests 1,811 pass; check passes; new PGlite check `concept-classification-revision-db-check.js` passes.
 - Review map: `database-map.html` in the claude.ai Project (subject-wise and integrated views, objective check, existing-vs-new).
+- Production follow-up: migration applied and 1,167 concept system/organ/theme tags loaded (revision 1; digest verified; identities, objective revisions and name index unchanged). Brown-Sequard syndrome skipped (not an accepted private identity). owner-api redeploy pending owner go-ahead.
 
 ### 2026-11-22 — Navigation merges (owner "Go", 12:17 IST)
 - Exams › GT Autopsy merged into Past Runs: completed runs open their GT Autopsy; old `section=autopsy` links still show completed runs only.
