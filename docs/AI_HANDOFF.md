@@ -10,7 +10,7 @@ Checked: 2026-11-23T22:20Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Merge only after Workers Builds, check, browser and webkit all pass.
 
 ## Active task — concept classification tags (2026-11-24, Claude)
-- Branch `feat/concept-classification-revisions` from `main` `dbd49fc`; ADR-158. Migration `20261124020000_concept_classification_revisions.sql` (new table/view/RPC only), owner-api returns `classificationRevisions`, PGlite check added to CI.
+- Branch `feat/concept-classification-revisions` from `main` `dbd49fc`; ADR-159. Migration `20261124020000_concept_classification_revisions.sql` (new table/view/RPC only), owner-api returns `classificationRevisions`, PGlite check added to CI.
 - PR #535 head `70c948b`: all four checks green (check, browser, webkit, Workers Builds). The merge tool returned 403, so the owner taps Squash and merge.
 - Production 2026-11-24 ~03:45 IST: migration applied (ledger `concept_classification_revisions`). 1,167 concepts tagged at revision 1 by the owner Admin (`9bf8f11a…`); the payload digest `54e4c021…` was checked before the write and matches the stored view. Untouched: 1,543 acceptances, 206 objective revisions, 2,447 identity names. Skipped 1 of 1,168: `C-101d60e9…` Brown-Sequard syndrome (learner catalogue concept, not an accepted private identity). Request IDs = md5('nmc-tags-2026-11-24:'||conceptId) so replays are idempotent.
 - Exact next action: owner merges #535 → ask owner before redeploying owner-api with the ADR-140 workflow (until then the Admin view does not show the tags; production owner-api v31 ignores the new table).

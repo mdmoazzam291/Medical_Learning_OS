@@ -59,7 +59,7 @@ export async function readFoundationDrafts({admin,actor,method,params}){
   const edited=new Map(edits.data.map(r=>[r.objective_version_id,r]));
   page.objectives=page.objectives.map(o=>{const r=edited.get(o.objective.objectiveVersionId);
    return r?{...o,registryWording:o.wording,wording:r.wording,wordingRevision:r.revision,wordingEditedAt:r.edited_at}:{...o,wordingRevision:0};});
-  // Body-system/organ/theme tags (ADR-158): latest classification revision per concept, separate from identities.
+  // Body-system/organ/theme tags (ADR-159): latest classification revision per concept, separate from identities.
   stage='classification-revisions';
   const tags=await admin.from('content_concept_current_classifications').select('concept_id,revision,systems,organs,themes,edited_at').range(0,9999);
   if(tags.error||!Array.isArray(tags.data))throw new Error();

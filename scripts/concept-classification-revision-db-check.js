@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';import {readFile,readdir} from 'node:fs/promises';
-// ADR-158: body-system/organ/theme tags are append-only revisions kept apart from identity revisions,
+// ADR-159: body-system/organ/theme tags are append-only revisions kept apart from identity revisions,
 // so accepted documents, identity digests, the name index and objective wording revisions never change.
 const {PGlite}=await import(process.env.PGLITE_MODULE_URL||'@electric-sql/pglite');const db=new PGlite();
 const actor='11111111-1111-4111-8111-111111111111',other='22222222-2222-4222-8222-222222222222';

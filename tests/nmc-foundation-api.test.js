@@ -116,7 +116,7 @@ test('foundation edits validate strictly, check the registry base and map databa
  await assert.rejects(editObjectiveWording({admin,actor:'a',method:'POST',params,input:{...obj,wording:'short'}}),{status:400});
 });
 
-test('classification revisions (ADR-158) are returned beside the page without touching identities',async()=>{const admin=fake();const from=admin.from;
+test('classification revisions (ADR-159) are returned beside the page without touching identities',async()=>{const admin=fake();const from=admin.from;
  admin.from=name=>name!=='content_concept_current_classifications'?from(name):{select(columns){assert.equal(columns,'concept_id,revision,systems,organs,themes,edited_at');
   return {range:async()=>({data:[{concept_id:'C-0123456789abcdef0123456789abcdef',revision:1,systems:['cardiovascular'],organs:['heart'],themes:[],edited_at:'2026-11-24T00:00:00Z'}],error:null})};}};
  const p=await readFoundationDrafts({admin,actor:'actor',method:'GET',params:new URLSearchParams('search=AN57.5')});
