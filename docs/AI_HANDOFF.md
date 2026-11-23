@@ -101,6 +101,10 @@ Checked: 2026-11-21T20:55Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Branch `fix/learner-ux-honesty`: honest empty states, plain learner copy, compact phone Library header; catalogue source rights corrected in production (migration applied). See STATUS 2026-11-19.
 - Live-site access: allowed domains now include medretica.com, *.medretica.com, *.medicalos.workers.dev and the Supabase host. Never type learner passwords into production; audit signed-in screens via real data fed to a local copy, or via the owner's signed-in Chrome.
 
+## Active task — NMC prerequisite phase-order review (2026-11-24, Claude)
+- Branch `feat/nmc-prerequisite-phase-review` from `main` `dbd49fc`; see STATUS 2026-11-24. Data-only: 5 links reversed, 41 kept with recorded reasons; owner-api preview pinned to `364139d`.
+- Exact next action: CI green → owner merges → owner-api redeploy with the ADR-140 workflow (can share one deploy with PR #535). Rebase on `main` after #535 merges (both add STATUS/handoff entries).
+
 ## Known gaps
 - Confusion pairs: 170 (`data/nmc-concept-confusions.json`), AI-drafted.
 - Cross-concept prerequisites: complete for all 19 subjects (1,600 links, 1,269 concepts; `data/nmc-concept-prerequisites.json`), one at a time via `ops/nmc/build-concept-prerequisites.js`. Not yet used by the app.
