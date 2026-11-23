@@ -9,54 +9,283 @@
   "earlier-teaching-not-linked": "correct: the prerequisite is taught in an earlier phase (usually Anatomy, Physiology or Biochemistry) but this concept is not yet bound to that subject's competencies",
   "timetable": "correct: both concepts are clinical and the order inside Phase III is a timetable choice",
   "aetcom": "correct: taught from Phase 1 in AETCOM, which is outside the subject-competency scope (ADR-138)",
-  "concept-ambiguous": "link kept; the dependent concept label covers two different meanings across subjects and may need splitting"
+  "concept-ambiguous": "link kept; the dependent concept label covers two different meanings across subjects and may need splitting",
+  "add": "new link giving a later-phase prerequisite its earlier-phase foundation"
  },
  "decisions": [
-  {"prerequisite": "Gestational age calculation", "concept": "Abortion", "decision": "timetable"},
-  {"prerequisite": "Cellular ageing", "concept": "Ageing", "decision": "spiral"},
-  {"prerequisite": "Migraine", "concept": "Antimigraine drugs", "decision": "spiral"},
-  {"prerequisite": "Osteoporosis", "concept": "Antiosteoporotic drugs", "decision": "spiral"},
-  {"prerequisite": "Epilepsy", "concept": "Antiseizure medicines", "decision": "spiral"},
-  {"prerequisite": "Cell injury", "concept": "Apoptosis", "decision": "reverse", "newReason": "Apoptosis is one of the outcomes of cell injury"},
-  {"prerequisite": "Compatibility testing", "concept": "Blood transfusion", "decision": "spiral"},
-  {"prerequisite": "Human milk", "concept": "Breastfeeding", "decision": "timetable"},
-  {"prerequisite": "Metabolic response to injury", "concept": "Burns", "decision": "timetable"},
-  {"prerequisite": "Heart murmurs", "concept": "Cardiovascular examination", "decision": "reverse", "newReason": "Murmurs are found and interpreted during the cardiovascular examination"},
-  {"prerequisite": "Jugular venous pressure", "concept": "Cardiovascular examination", "decision": "reverse", "newReason": "JVP is assessed as part of the cardiovascular examination"},
-  {"prerequisite": "Lens", "concept": "Cataract", "decision": "earlier-teaching-not-linked"},
-  {"prerequisite": "Heavy metal poisoning", "concept": "Chelating agents", "decision": "spiral"},
-  {"prerequisite": "Autoimmunity", "concept": "Connective tissue disorders", "decision": "concept-ambiguous", "note": "Biochemistry uses the label for inherited collagen disorders; Medicine for autoimmune connective tissue disease"},
-  {"prerequisite": "Lower limb venous system", "concept": "Deep vein thrombosis", "decision": "earlier-teaching-not-linked"},
-  {"prerequisite": "Thrombosis", "concept": "Deep vein thrombosis", "decision": "spiral"},
-  {"prerequisite": "Diabetic complications", "concept": "Diabetic retinopathy", "decision": "timetable"},
-  {"prerequisite": "Haematopoiesis", "concept": "Erythropoiesis", "decision": "earlier-teaching-not-linked"},
-  {"prerequisite": "Host response to infection", "concept": "Fever", "decision": "spiral"},
-  {"prerequisite": "Stomach", "concept": "Gastric carcinoma", "decision": "earlier-teaching-not-linked"},
-  {"prerequisite": "Growth and development", "concept": "Growth monitoring", "decision": "earlier-teaching-not-linked"},
-  {"prerequisite": "Cell-mediated immunity", "concept": "HIV infection", "decision": "spiral"},
-  {"prerequisite": "Immunodeficiency", "concept": "HIV infection", "decision": "spiral"},
-  {"prerequisite": "Immune system", "concept": "Immunity", "decision": "earlier-teaching-not-linked"},
-  {"prerequisite": "Growth and development", "concept": "Infancy", "decision": "earlier-teaching-not-linked"},
-  {"prerequisite": "Heart murmurs", "concept": "Infective endocarditis", "decision": "timetable"},
-  {"prerequisite": "Atherosclerosis", "concept": "Ischaemic heart disease", "decision": "spiral"},
-  {"prerequisite": "Bilirubin metabolism", "concept": "Jaundice", "decision": "earlier-teaching-not-linked"},
-  {"prerequisite": "Slit-skin smear", "concept": "Leprosy", "decision": "reverse", "newReason": "Slit-skin smear is the test used to confirm leprosy"},
-  {"prerequisite": "Haematopoiesis", "concept": "Leucocytes", "decision": "earlier-teaching-not-linked"},
-  {"prerequisite": "Inflammation", "concept": "Lymphadenopathy", "decision": "spiral"},
-  {"prerequisite": "Maternal mortality", "concept": "Maternal and child health", "decision": "reverse", "newReason": "Maternal mortality is a key indicator of maternal and child health"},
-  {"prerequisite": "Otitis media with effusion", "concept": "Myringotomy", "decision": "spiral"},
-  {"prerequisite": "Medical ethics", "concept": "Patient confidentiality", "decision": "aetcom"},
-  {"prerequisite": "Inflammation", "concept": "Peritonitis", "decision": "spiral"},
-  {"prerequisite": "Haematopoiesis", "concept": "Platelets", "decision": "earlier-teaching-not-linked"},
-  {"prerequisite": "Cirrhosis", "concept": "Portal hypertension", "decision": "spiral"},
-  {"prerequisite": "Nutritional assessment", "concept": "Protein-energy malnutrition", "decision": "spiral"},
-  {"prerequisite": "Humerus fractures", "concept": "Radial nerve injury", "decision": "spiral"},
-  {"prerequisite": "Acute kidney injury", "concept": "Renal replacement therapy", "decision": "spiral"},
-  {"prerequisite": "Chronic kidney disease", "concept": "Renal replacement therapy", "decision": "spiral"},
-  {"prerequisite": "Hypertension", "concept": "Retinal vascular occlusion", "decision": "spiral"},
-  {"prerequisite": "Envenomation", "concept": "Scorpion sting", "decision": "timetable"},
-  {"prerequisite": "Spleen", "concept": "Splenomegaly", "decision": "earlier-teaching-not-linked"},
-  {"prerequisite": "Neoplasia", "concept": "Tumour markers", "decision": "spiral"},
-  {"prerequisite": "Lower limb venous system", "concept": "Varicose veins", "decision": "earlier-teaching-not-linked"}
+  {
+   "prerequisite": "Gestational age calculation",
+   "concept": "Abortion",
+   "decision": "timetable"
+  },
+  {
+   "prerequisite": "Cellular ageing",
+   "concept": "Ageing",
+   "decision": "spiral"
+  },
+  {
+   "prerequisite": "Migraine",
+   "concept": "Antimigraine drugs",
+   "decision": "spiral"
+  },
+  {
+   "prerequisite": "Osteoporosis",
+   "concept": "Antiosteoporotic drugs",
+   "decision": "spiral"
+  },
+  {
+   "prerequisite": "Epilepsy",
+   "concept": "Antiseizure medicines",
+   "decision": "spiral"
+  },
+  {
+   "prerequisite": "Cell injury",
+   "concept": "Apoptosis",
+   "decision": "reverse",
+   "newReason": "Apoptosis is one of the outcomes of cell injury"
+  },
+  {
+   "prerequisite": "Compatibility testing",
+   "concept": "Blood transfusion",
+   "decision": "spiral"
+  },
+  {
+   "prerequisite": "Human milk",
+   "concept": "Breastfeeding",
+   "decision": "timetable"
+  },
+  {
+   "prerequisite": "Metabolic response to injury",
+   "concept": "Burns",
+   "decision": "timetable"
+  },
+  {
+   "prerequisite": "Heart murmurs",
+   "concept": "Cardiovascular examination",
+   "decision": "reverse",
+   "newReason": "Murmurs are found and interpreted during the cardiovascular examination"
+  },
+  {
+   "prerequisite": "Jugular venous pressure",
+   "concept": "Cardiovascular examination",
+   "decision": "reverse",
+   "newReason": "JVP is assessed as part of the cardiovascular examination"
+  },
+  {
+   "prerequisite": "Lens",
+   "concept": "Cataract",
+   "decision": "earlier-teaching-not-linked"
+  },
+  {
+   "prerequisite": "Heavy metal poisoning",
+   "concept": "Chelating agents",
+   "decision": "spiral"
+  },
+  {
+   "prerequisite": "Autoimmunity",
+   "concept": "Connective tissue disorders",
+   "decision": "concept-ambiguous",
+   "note": "Biochemistry uses the label for inherited collagen disorders; Medicine for autoimmune connective tissue disease"
+  },
+  {
+   "prerequisite": "Lower limb venous system",
+   "concept": "Deep vein thrombosis",
+   "decision": "earlier-teaching-not-linked"
+  },
+  {
+   "prerequisite": "Thrombosis",
+   "concept": "Deep vein thrombosis",
+   "decision": "spiral"
+  },
+  {
+   "prerequisite": "Diabetic complications",
+   "concept": "Diabetic retinopathy",
+   "decision": "timetable"
+  },
+  {
+   "prerequisite": "Haematopoiesis",
+   "concept": "Erythropoiesis",
+   "decision": "earlier-teaching-not-linked"
+  },
+  {
+   "prerequisite": "Host response to infection",
+   "concept": "Fever",
+   "decision": "spiral"
+  },
+  {
+   "prerequisite": "Stomach",
+   "concept": "Gastric carcinoma",
+   "decision": "earlier-teaching-not-linked"
+  },
+  {
+   "prerequisite": "Growth and development",
+   "concept": "Growth monitoring",
+   "decision": "earlier-teaching-not-linked"
+  },
+  {
+   "prerequisite": "Cell-mediated immunity",
+   "concept": "HIV infection",
+   "decision": "spiral"
+  },
+  {
+   "prerequisite": "Immunodeficiency",
+   "concept": "HIV infection",
+   "decision": "spiral"
+  },
+  {
+   "prerequisite": "Immune system",
+   "concept": "Immunity",
+   "decision": "earlier-teaching-not-linked"
+  },
+  {
+   "prerequisite": "Growth and development",
+   "concept": "Infancy",
+   "decision": "earlier-teaching-not-linked"
+  },
+  {
+   "prerequisite": "Heart murmurs",
+   "concept": "Infective endocarditis",
+   "decision": "timetable"
+  },
+  {
+   "prerequisite": "Atherosclerosis",
+   "concept": "Ischaemic heart disease",
+   "decision": "spiral"
+  },
+  {
+   "prerequisite": "Bilirubin metabolism",
+   "concept": "Jaundice",
+   "decision": "earlier-teaching-not-linked"
+  },
+  {
+   "prerequisite": "Slit-skin smear",
+   "concept": "Leprosy",
+   "decision": "reverse",
+   "newReason": "Slit-skin smear is the test used to confirm leprosy"
+  },
+  {
+   "prerequisite": "Haematopoiesis",
+   "concept": "Leucocytes",
+   "decision": "earlier-teaching-not-linked"
+  },
+  {
+   "prerequisite": "Inflammation",
+   "concept": "Lymphadenopathy",
+   "decision": "spiral"
+  },
+  {
+   "prerequisite": "Maternal mortality",
+   "concept": "Maternal and child health",
+   "decision": "reverse",
+   "newReason": "Maternal mortality is a key indicator of maternal and child health"
+  },
+  {
+   "prerequisite": "Otitis media with effusion",
+   "concept": "Myringotomy",
+   "decision": "spiral"
+  },
+  {
+   "prerequisite": "Medical ethics",
+   "concept": "Patient confidentiality",
+   "decision": "aetcom"
+  },
+  {
+   "prerequisite": "Inflammation",
+   "concept": "Peritonitis",
+   "decision": "spiral"
+  },
+  {
+   "prerequisite": "Haematopoiesis",
+   "concept": "Platelets",
+   "decision": "earlier-teaching-not-linked"
+  },
+  {
+   "prerequisite": "Cirrhosis",
+   "concept": "Portal hypertension",
+   "decision": "spiral"
+  },
+  {
+   "prerequisite": "Nutritional assessment",
+   "concept": "Protein-energy malnutrition",
+   "decision": "spiral"
+  },
+  {
+   "prerequisite": "Humerus fractures",
+   "concept": "Radial nerve injury",
+   "decision": "spiral"
+  },
+  {
+   "prerequisite": "Acute kidney injury",
+   "concept": "Renal replacement therapy",
+   "decision": "spiral"
+  },
+  {
+   "prerequisite": "Chronic kidney disease",
+   "concept": "Renal replacement therapy",
+   "decision": "spiral"
+  },
+  {
+   "prerequisite": "Hypertension",
+   "concept": "Retinal vascular occlusion",
+   "decision": "spiral"
+  },
+  {
+   "prerequisite": "Envenomation",
+   "concept": "Scorpion sting",
+   "decision": "timetable"
+  },
+  {
+   "prerequisite": "Spleen",
+   "concept": "Splenomegaly",
+   "decision": "earlier-teaching-not-linked"
+  },
+  {
+   "prerequisite": "Neoplasia",
+   "concept": "Tumour markers",
+   "decision": "spiral"
+  },
+  {
+   "prerequisite": "Lower limb venous system",
+   "concept": "Varicose veins",
+   "decision": "earlier-teaching-not-linked"
+  }
+ ],
+ "additions": [
+  {
+   "prerequisite": "Eyeball",
+   "concept": "Lens",
+   "strength": "essential",
+   "reason": "The lens is a structure of the eyeball studied in Anatomy"
+  },
+  {
+   "prerequisite": "Optics of the eye",
+   "concept": "Lens",
+   "strength": "helpful",
+   "reason": "Lens refraction and accommodation are taught in Physiology"
+  },
+  {
+   "prerequisite": "Abdominal viscera",
+   "concept": "Stomach",
+   "strength": "essential",
+   "reason": "Stomach anatomy is taught with the abdominal viscera"
+  },
+  {
+   "prerequisite": "Abdominal viscera",
+   "concept": "Spleen",
+   "strength": "essential",
+   "reason": "Spleen anatomy is taught with the abdominal viscera"
+  },
+  {
+   "prerequisite": "Lymphoid organs",
+   "concept": "Spleen",
+   "strength": "helpful",
+   "reason": "Splenic microanatomy is taught with the lymphoid organs"
+  },
+  {
+   "prerequisite": "Lower limb regional anatomy",
+   "concept": "Lower limb venous system",
+   "strength": "essential",
+   "reason": "Superficial and deep leg veins are taught in lower limb regional anatomy"
+  }
  ]
 }

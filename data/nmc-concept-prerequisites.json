@@ -6963,6 +6963,22 @@
    "reason": "Leiomyosarcoma is the malignant counterpart"
   },
   {
+   "prerequisiteConceptId": "C-b1077a77-da34-4363-ae66-cbf49392e0a6",
+   "conceptId": "C-ea4e7f8f-a533-4344-b275-3d1781472f84",
+   "prerequisiteLabel": "Eyeball",
+   "label": "Lens",
+   "strength": "essential",
+   "reason": "The lens is a structure of the eyeball studied in Anatomy"
+  },
+  {
+   "prerequisiteConceptId": "C-189dbaad-fa43-48bf-80f3-8f6738f4f49c",
+   "conceptId": "C-ea4e7f8f-a533-4344-b275-3d1781472f84",
+   "prerequisiteLabel": "Optics of the eye",
+   "label": "Lens",
+   "strength": "helpful",
+   "reason": "Lens refraction and accommodation are taught in Physiology"
+  },
+  {
    "prerequisiteConceptId": "C-c7c918ab-cefe-435f-8e16-0a0b1dbb5fdc",
    "conceptId": "C-ab23d2f0-ec6a-4270-98d9-c499597cabbc",
    "prerequisiteLabel": "Hypersensitivity reactions",
@@ -7185,6 +7201,14 @@
    "label": "Lower limb radiographic anatomy",
    "strength": "essential",
    "reason": "Radiographs show regional anatomy"
+  },
+  {
+   "prerequisiteConceptId": "C-63e2f711-f9b9-4bc5-b639-32577751f189",
+   "conceptId": "C-e409cecb-01d2-4873-a2de-bba4d6e520b1",
+   "prerequisiteLabel": "Lower limb regional anatomy",
+   "label": "Lower limb venous system",
+   "strength": "essential",
+   "reason": "Superficial and deep leg veins are taught in lower limb regional anatomy"
   },
   {
    "prerequisiteConceptId": "C-f7b33a40-242e-4222-9044-ef1ce4514014",
@@ -11331,6 +11355,22 @@
    "reason": "Spinal nerves are part of nervous system organisation"
   },
   {
+   "prerequisiteConceptId": "C-bdaf7db6-8353-4b08-bf63-13b7f07d1723",
+   "conceptId": "C-b113f830-6d22-4711-aeea-ca4373927455",
+   "prerequisiteLabel": "Abdominal viscera",
+   "label": "Spleen",
+   "strength": "essential",
+   "reason": "Spleen anatomy is taught with the abdominal viscera"
+  },
+  {
+   "prerequisiteConceptId": "C-56f5978c-9fa2-4c27-b534-eb287608b903",
+   "conceptId": "C-b113f830-6d22-4711-aeea-ca4373927455",
+   "prerequisiteLabel": "Lymphoid organs",
+   "label": "Spleen",
+   "strength": "helpful",
+   "reason": "Splenic microanatomy is taught with the lymphoid organs"
+  },
+  {
    "prerequisiteConceptId": "C-b113f830-6d22-4711-aeea-ca4373927455",
    "conceptId": "C-23f57add-a49a-4200-9f79-494a669c96e5",
    "prerequisiteLabel": "Spleen",
@@ -11369,6 +11409,14 @@
    "label": "Sterilisation",
    "strength": "essential",
    "reason": "Sterilisation kills all microorganisms"
+  },
+  {
+   "prerequisiteConceptId": "C-bdaf7db6-8353-4b08-bf63-13b7f07d1723",
+   "conceptId": "C-6f05287b-2c42-48fc-904a-a424746f1fd0",
+   "prerequisiteLabel": "Abdominal viscera",
+   "label": "Stomach",
+   "strength": "essential",
+   "reason": "Stomach anatomy is taught with the abdominal viscera"
   },
   {
    "prerequisiteConceptId": "C-7eb05f6c-d868-4204-8f1b-1230b7b7fd86",
