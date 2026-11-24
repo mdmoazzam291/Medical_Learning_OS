@@ -25,13 +25,13 @@ const items=reg.objectives.map(row=>{
   reviewState:row.reviewState,reviewFindings:row.reviewFindings,prerequisiteCodes:[...new Set(o.prerequisites.map(q=>codeOf.get(q)))].sort(),objective:row.wording};
 }).sort((a,b)=>a.subjectId.localeCompare(b.subjectId)||a.pdfPage-b.pdfPage||a.code.localeCompare(b.code)||a.objectiveVersionId.localeCompare(b.objectiveVersionId));
 const concepts={};const at=id=>concepts[id]||(concepts[id]={});
-for(const l of prq.links)(at(l.conceptId).after||(at(l.conceptId).after=[])).push({label:l.prerequisiteLabel,strength:l.strength,reason:l.reason});
+for(const l of prq.links)(at(l.conceptId).after||(at(l.conceptId).after=[])).push({conceptId:l.prerequisiteConceptId,label:l.prerequisiteLabel,strength:l.strength,reason:l.reason});
 for(const q of conf.pairs){for(const [x,y] of [[q.conceptIdA,q.labelB],[q.conceptIdB,q.labelA]])(at(x).confusedWith||(at(x).confusedWith=[])).push({label:y,discriminator:q.discriminator});}
 for(const m of mis.misconceptions)(at(m.conceptId).misconceptions||(at(m.conceptId).misconceptions=[])).push({misconception:m.misconception,correction:m.correction,kind:m.kind,guidelineSensitive:m.guidelineSensitive});
 for(const p of pres.presentations)for(const l of p.links)(at(l.conceptId).presentations||(at(l.conceptId).presentations=[])).push({label:p.label,role:l.role});
 // Learning path (2026-11-24): what each concept leads to, and its step in the study order (longest prerequisite chain).
 const lbl=new Map(prq.links.flatMap(l=>[[l.conceptId,l.label],[l.prerequisiteConceptId,l.prerequisiteLabel]]));
-for(const l of prq.links)(at(l.prerequisiteConceptId).leadsTo||(at(l.prerequisiteConceptId).leadsTo=[])).push({label:l.label,strength:l.strength});
+for(const l of prq.links)(at(l.prerequisiteConceptId).leadsTo||(at(l.prerequisiteConceptId).leadsTo=[])).push({conceptId:l.conceptId,label:l.label,strength:l.strength});
 {const ins=new Map();for(const l of prq.links)(ins.get(l.conceptId)||ins.set(l.conceptId,[]).get(l.conceptId)).push(l.prerequisiteConceptId);
  const memo=new Map(),step=(id,seen=new Set())=>{if(memo.has(id))return memo.get(id);if(seen.has(id))return 0;seen.add(id);const p=ins.get(id)||[];const v=p.length?1+Math.max(...p.map(x=>step(x,seen))):0;memo.set(id,v);return v};
  for(const id of new Set(prq.links.flatMap(l=>[l.conceptId,l.prerequisiteConceptId])))at(id).step=step(id)+1;}

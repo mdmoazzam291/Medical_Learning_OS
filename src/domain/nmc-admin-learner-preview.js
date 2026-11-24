@@ -33,7 +33,11 @@ export function parsePreviewFilters(params){
 }
 const objectiveView=i=>({objectiveRevisionId:i.objectiveRevisionId,code:i.code,conceptLabel:i.conceptLabel||null,pdfPage:i.pdfPage,mode:i.mode,task:i.task||null,assessability:i.assessability||null,
  reviewState:i.reviewState||null,reviewFindings:i.reviewFindings||[],prerequisiteCodes:i.prerequisiteCodes||[],objective:i.objective});
-const layerView=(data,id,label)=>{const l=data.concepts?.[id]||{};return {conceptId:id,label:label||'',after:l.after||[],confusedWith:l.confusedWith||[],misconceptions:l.misconceptions||[],presentations:l.presentations||[],leadsTo:l.leadsTo||[],step:Number.isInteger(l.step)?l.step:null,tags:l.tags&&typeof l.tags==='object'?{systems:l.tags.systems||[],organs:l.tags.organs||[],themes:l.tags.themes||[]}:null};};
+// Whole learning path: every earlier concept this one depends on (transitively), in study-step order, ending with the concept itself.
+const learningPath=(data,id,label)=>{const seen=new Map(),todo=[id];while(todo.length&&seen.size<60){const c=todo.shift();for(const a of data.concepts?.[c]?.after||[])if(a.conceptId&&a.conceptId!==id&&!seen.has(a.conceptId)){seen.set(a.conceptId,a.label);todo.push(a.conceptId);}}
+ const st=c=>Number.isInteger(data.concepts?.[c]?.step)?data.concepts[c].step:0;
+ if(!seen.size)return [];return [...[...seen].map(([c,l])=>({conceptId:c,label:l,step:st(c)})).sort((a,b)=>a.step-b.step||a.label.localeCompare(b.label)),{conceptId:id,label:label||'',step:st(id),current:true}];};
+const layerView=(data,id,label)=>{const l=data.concepts?.[id]||{};return {path:learningPath(data,id,label),conceptId:id,label:label||'',after:l.after||[],confusedWith:l.confusedWith||[],misconceptions:l.misconceptions||[],presentations:l.presentations||[],leadsTo:l.leadsTo||[],step:Number.isInteger(l.step)?l.step:null,tags:l.tags&&typeof l.tags==='object'?{systems:l.tags.systems||[],organs:l.tags.organs||[],themes:l.tags.themes||[]}:null};};
 const head=data=>({contractId:PREVIEW_CONTRACT,audience:'admin-only',learnerActivation:false,status:data.status,sourceUrl:data.sourceUrl,subjects:data.subjects,total:data.items.length});
 // Concept-wise browsing: one canonical concept across only the subjects that actually link to it (no empty subject sections).
 function conceptPage(data,{subject,search,concept}){

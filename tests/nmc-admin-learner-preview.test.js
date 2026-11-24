@@ -137,3 +137,12 @@ test('concept layer shows study step, tags and leads-to, all escaped',()=>{
  const bare=conceptLayerMarkup({label:'X',after:[],confusedWith:[],misconceptions:[],presentations:[],leadsTo:[],step:null,tags:null});
  assert.doesNotMatch(bare,/Study step|nmc-tag|Leads to/);
 });
+
+test('concept layer shows the full learning path in study order and escapes labels',()=>{
+ const html=conceptLayerMarkup({label:'C',after:[],confusedWith:[],misconceptions:[],presentations:[],leadsTo:[],path:[{conceptId:'C-a',label:'<i>A',step:1},{conceptId:'C-b',label:'B',step:2},{conceptId:'C-c',label:'C',step:3,current:true}]});
+ assert.match(html,/Full learning path \(3 steps\)/);
+ assert.ok(html.indexOf('&lt;i&gt;A')<html.indexOf('>B<'));
+ assert.match(html,/aria-current="step"><span class="nmc-step">3<\/span> <strong>C<\/strong>/);
+ assert.doesNotMatch(html,/<i>A/);
+ assert.doesNotMatch(conceptLayerMarkup({label:'X',after:[],confusedWith:[],misconceptions:[],presentations:[],path:[]}),/learning path/);
+});
