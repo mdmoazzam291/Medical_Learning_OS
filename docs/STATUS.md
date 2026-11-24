@@ -10,6 +10,11 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-11-25 — Anaesthesiology enrichment; repository is now private
+- Anaesthesiology linkage: 26 prerequisite links added between existing concepts (`ops/nmc/reviews/2026-11-25-anaesthesiology-links.json`), so every one of its 26 concepts now links inside the subject (gaps 13 → 0). 18 misconceptions (`ops/nmc/misconceptions/anaesthesiology.json`; total 471) and 14 recall prompts (`ops/nmc/recall-prompts/anaesthesiology.json`; total 160) cover exam points the AS rows do not name: malignant hyperthermia, ASA class, fasting, difficult airway, capnography, LA toxicity, PDPH, suxamethonium hyperkalaemia, fluids. Concept splits (regional, general anaesthetics, airway) still need owner go-ahead. Preview pinned at `9d2aabb`.
+- **Found:** the GitHub repository is now private (API reports visibility private). owner-api fetches the registry and preview from raw.githubusercontent.com without credentials, so in production those fetches now get 404 and the Admin NMC preview and foundation registry fail closed. Not fixed (no-live rule). Options: make the repo public again, give owner-api a read-only token, or bundle the data into the function at deploy time. The served-bytes check for this pin could not run for the same reason.
+- Tests 1,816/1,816; check passes. Not live.
+
 ### 2026-11-25 — Prerequisite strength review
 - Audit: 861 of 1,054 concepts with essential prerequisites have exactly one, none has more than 4, median essential ancestors is 1 (max 23, Coronary revascularisation), so essential is not too strict overall.
 - 17 links downgraded essential → helpful (`ops/nmc/reviews/2026-11-25-prerequisite-strength.json`; 'downgrade' decision added to `ops/nmc/apply-prerequisite-review.js`): one cause among several (e.g. alcohol and viral hepatitis → cirrhosis, gallstones → pancreatitis, embolism → ischaemia) or context only. Essential 1,262 → 1,245. Preview repinned at `5393c55`.
