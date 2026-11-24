@@ -59,6 +59,22 @@
    "reason": "Radiographs show abdominal viscera"
   },
   {
+   "prerequisiteConceptId": "C-0d6c705b-a700-42ea-8d9a-3b536d1c77ff",
+   "conceptId": "C-bdaf7db6-8353-4b08-bf63-13b7f07d1723",
+   "prerequisiteLabel": "Abdominal aorta and its branches",
+   "label": "Abdominal viscera",
+   "strength": "helpful",
+   "reason": "Visceral blood supply"
+  },
+  {
+   "prerequisiteConceptId": "C-5029724f-d6fd-4fec-93dc-ac0f3be5d239",
+   "conceptId": "C-bdaf7db6-8353-4b08-bf63-13b7f07d1723",
+   "prerequisiteLabel": "Abdominal autonomic plexuses",
+   "label": "Abdominal viscera",
+   "strength": "helpful",
+   "reason": "Visceral innervation explains referred pain"
+  },
+  {
    "prerequisiteConceptId": "C-66424e48-1a18-419d-9cb9-d9ca896d0d06",
    "conceptId": "C-bdaf7db6-8353-4b08-bf63-13b7f07d1723",
    "prerequisiteLabel": "Peritoneum",
@@ -233,6 +249,14 @@
    "label": "Acute suppurative otitis media",
    "strength": "essential",
    "reason": "Otitis media follows middle ear anatomy"
+  },
+  {
+   "prerequisiteConceptId": "C-8e4e5af2-baee-4f38-b8b4-40a15a0b510f",
+   "conceptId": "C-27ebe127-1aa4-4513-be55-50277fbc6c14",
+   "prerequisiteLabel": "Topical ENT medicines",
+   "label": "Acute suppurative otitis media",
+   "strength": "helpful",
+   "reason": "Topical drops in otitis externa"
   },
   {
    "prerequisiteConceptId": "C-8d9c97af-800d-41dd-b03c-981376c7f843",
@@ -507,6 +531,14 @@
    "reason": "Allergic rhinitis is a type I reaction"
   },
   {
+   "prerequisiteConceptId": "C-f112c4be-1f4a-4b36-96b7-be745f893ed2",
+   "conceptId": "C-b9de459a-5d94-46e4-9f74-c57efa21eade",
+   "prerequisiteLabel": "Vasomotor rhinitis",
+   "label": "Allergic rhinitis",
+   "strength": "helpful",
+   "reason": "Distinguish non-allergic from allergic rhinitis"
+  },
+  {
    "prerequisiteConceptId": "C-19ef01e7-291d-4b65-b08e-a50dbe778648",
    "conceptId": "C-37ece2da-9af1-47ba-959c-586c657d804e",
    "prerequisiteLabel": "Strabismus",
@@ -601,6 +633,14 @@
    "label": "Anaemia",
    "strength": "essential",
    "reason": "Production failure vs loss or destruction classifies anaemia"
+  },
+  {
+   "prerequisiteConceptId": "C-c04c826b-6135-4514-b0fe-efc5cda6d980",
+   "conceptId": "C-f9d4f7fe-fe76-41cd-843f-4c9b9efd6bcb",
+   "prerequisiteLabel": "Haematology referral",
+   "label": "Anaemia",
+   "strength": "helpful",
+   "reason": "When to refer anaemia"
   },
   {
    "prerequisiteConceptId": "C-45e8e6a5-1c59-4062-a2f9-c2bd293b273c",
@@ -1435,6 +1475,14 @@
    "reason": "Autoimmunity is a failure of immune tolerance"
   },
   {
+   "prerequisiteConceptId": "C-77ce827f-6209-4a85-b353-6847ae46cfc3",
+   "conceptId": "C-4fa32843-2a98-4b5c-9c6d-dec9d36c19bc",
+   "prerequisiteLabel": "Custodial death",
+   "label": "Autopsy",
+   "strength": "helpful",
+   "reason": "Custodial deaths need autopsy under NHRC rules"
+  },
+  {
    "prerequisiteConceptId": "C-6eba5830-947c-44e3-b65b-fc80fc3ef56f",
    "conceptId": "C-4fa32843-2a98-4b5c-9c6d-dec9d36c19bc",
    "prerequisiteLabel": "Death",
@@ -1443,12 +1491,60 @@
    "reason": "Autopsy establishes cause of death"
   },
   {
+   "prerequisiteConceptId": "C-6faf1482-ae26-418e-a1d1-3b06ee0e0e07",
+   "conceptId": "C-4fa32843-2a98-4b5c-9c6d-dec9d36c19bc",
+   "prerequisiteLabel": "Forensic medicine",
+   "label": "Autopsy",
+   "strength": "essential",
+   "reason": "Forensic medicine frames autopsy"
+  },
+  {
    "prerequisiteConceptId": "C-427b6b96-7b70-4924-bb15-82f17fd4897c",
    "conceptId": "C-4fa32843-2a98-4b5c-9c6d-dec9d36c19bc",
    "prerequisiteLabel": "Indian medico-legal system",
    "label": "Autopsy",
    "strength": "helpful",
    "reason": "Medico-legal autopsy follows the legal system"
+  },
+  {
+   "prerequisiteConceptId": "C-ec058919-5fea-4c88-8974-c3f4059d1257",
+   "conceptId": "C-4fa32843-2a98-4b5c-9c6d-dec9d36c19bc",
+   "prerequisiteLabel": "Mortuary and embalming",
+   "label": "Autopsy",
+   "strength": "helpful",
+   "reason": "Autopsy is done in the mortuary"
+  },
+  {
+   "prerequisiteConceptId": "C-d8931ee2-9a15-4193-935c-e422ca3e473c",
+   "conceptId": "C-4fa32843-2a98-4b5c-9c6d-dec9d36c19bc",
+   "prerequisiteLabel": "Perioperative deaths",
+   "label": "Autopsy",
+   "strength": "helpful",
+   "reason": "Anaesthetic and operative deaths need special autopsy"
+  },
+  {
+   "prerequisiteConceptId": "C-88a342a5-66f0-4e0c-ab21-f845f738629b",
+   "conceptId": "C-4fa32843-2a98-4b5c-9c6d-dec9d36c19bc",
+   "prerequisiteLabel": "Sudden natural death",
+   "label": "Autopsy",
+   "strength": "helpful",
+   "reason": "Sudden deaths need autopsy"
+  },
+  {
+   "prerequisiteConceptId": "C-52a80f77-4a2b-43bd-a2c9-09965cd8680a",
+   "conceptId": "C-1a2e0f17-7dcc-4648-a416-7fad651b8d5b",
+   "prerequisiteLabel": "Fascia",
+   "label": "Axilla",
+   "strength": "helpful",
+   "reason": "Axillary boundaries and sheath are fascial"
+  },
+  {
+   "prerequisiteConceptId": "C-3a2dfed2-b6a9-4be8-bdf7-3d8891666732",
+   "conceptId": "C-1a2e0f17-7dcc-4648-a416-7fad651b8d5b",
+   "prerequisiteLabel": "Pectoral region",
+   "label": "Axilla",
+   "strength": "essential",
+   "reason": "The axilla is bounded by pectoral muscles"
   },
   {
    "prerequisiteConceptId": "C-0e8fcde6-bd3a-431e-a6f5-2fa127952f7f",
@@ -1465,6 +1561,14 @@
    "label": "Baby-Friendly Hospital Initiative",
    "strength": "essential",
    "reason": "The initiative promotes breastfeeding practices"
+  },
+  {
+   "prerequisiteConceptId": "C-1a2e0f17-7dcc-4648-a416-7fad651b8d5b",
+   "conceptId": "C-e4eac6ae-ee1a-49ca-92dc-2c50e5c53c9a",
+   "prerequisiteLabel": "Axilla",
+   "label": "Back and scapular region",
+   "strength": "helpful",
+   "reason": "Scapular muscles and vessels continue from the axilla"
   },
   {
    "prerequisiteConceptId": "C-6329e2bb-7e91-4fb7-b224-b5aeaec9275f",
@@ -1609,6 +1713,14 @@
    "label": "Birth asphyxia",
    "strength": "essential",
    "reason": "Birth asphyxia is perinatal hypoxia"
+  },
+  {
+   "prerequisiteConceptId": "C-537c829a-d84a-41b9-b20a-47f3c42c1332",
+   "conceptId": "C-5f03b8f3-d18f-4edb-a2db-8e89f5c07fa3",
+   "prerequisiteLabel": "Normal labour",
+   "label": "Birth injuries",
+   "strength": "helpful",
+   "reason": "Birth trauma during delivery"
   },
   {
    "prerequisiteConceptId": "C-492420e5-53bc-42ab-859f-2cf3ad020663",
@@ -1947,6 +2059,14 @@
    "reason": "Deficiency features follow calcium and magnesium handling"
   },
   {
+   "prerequisiteConceptId": "C-9f13c669-ef1b-4950-b382-34719d38383f",
+   "conceptId": "C-c6b3ff27-58d5-43cc-aecc-a3e4768cf7f5",
+   "prerequisiteLabel": "Parathyroid glands",
+   "label": "Calcium metabolism",
+   "strength": "essential",
+   "reason": "PTH regulates calcium"
+  },
+  {
    "prerequisiteConceptId": "C-e78f94d6-348b-4b80-b423-0d2e53fb9917",
    "conceptId": "C-c46f0873-5939-4a43-9f96-25066e60e6e7",
    "prerequisiteLabel": "Endocrine system",
@@ -2195,6 +2315,14 @@
    "reason": "Pulse assessment is part of the cardiovascular examination"
   },
   {
+   "prerequisiteConceptId": "C-e8f4b9a7-7a43-49c5-bab5-3f4eba0bfc90",
+   "conceptId": "C-e25470c0-0a39-4a70-b0c8-6897c45944f3",
+   "prerequisiteLabel": "General physical examination",
+   "label": "Cardiovascular examination",
+   "strength": "essential",
+   "reason": "GPE precedes systemic examination"
+  },
+  {
    "prerequisiteConceptId": "C-24fdad08-2b66-4cf3-82b9-1e87530cc057",
    "conceptId": "C-64fae1af-f399-406b-8e51-162c039d02eb",
    "prerequisiteLabel": "Neoplasia",
@@ -2265,6 +2393,14 @@
    "label": "Cell injury",
    "strength": "essential",
    "reason": "Cell injury disrupts normal cell function"
+  },
+  {
+   "prerequisiteConceptId": "C-4b72fc95-9e9b-43b0-941e-e4071d44aa68",
+   "conceptId": "C-5a44595a-91dd-4f89-8c66-f793abd20d8c",
+   "prerequisiteLabel": "Pathology",
+   "label": "Cell injury",
+   "strength": "helpful",
+   "reason": "Pathology begins with cell injury"
   },
   {
    "prerequisiteConceptId": "C-11745acf-4db4-4c0d-b998-59a94bbedd13",
@@ -2755,6 +2891,14 @@
    "reason": "The blood count measures blood components"
   },
   {
+   "prerequisiteConceptId": "C-f0dac750-64ff-4f93-9acc-19231bb22d29",
+   "conceptId": "C-2872b696-5fd0-4b6e-b05a-229d99d5a543",
+   "prerequisiteLabel": "Medical ethics",
+   "label": "Conflict resolution",
+   "strength": "helpful",
+   "reason": "Ethics guides conflict resolution"
+  },
+  {
    "prerequisiteConceptId": "C-8e667359-e821-4f83-b86e-bacc07e4b084",
    "conceptId": "C-baba574d-7ab8-4291-8a6b-b6dfa00d604d",
    "prerequisiteLabel": "Aqueous humour circulation",
@@ -2825,6 +2969,14 @@
    "label": "Consumer protection in healthcare",
    "strength": "essential",
    "reason": "Consumer law addresses negligence"
+  },
+  {
+   "prerequisiteConceptId": "C-e8a0a3da-bf71-491e-a805-64131993a573",
+   "conceptId": "C-c9154160-3a41-4767-928b-eddc29a19061",
+   "prerequisiteLabel": "Family welfare programme",
+   "label": "Contraception",
+   "strength": "essential",
+   "reason": "Contraception is the core of family welfare"
   },
   {
    "prerequisiteConceptId": "C-ce20e759-cb42-4a66-b69d-011be60032ad",
@@ -2915,12 +3067,52 @@
    "reason": "COVID-19 spreads by respiratory transmission"
   },
   {
+   "prerequisiteConceptId": "C-1e2ea95f-804f-49b6-80e0-dd6b96fcd594",
+   "conceptId": "C-ef20ec27-679c-4c95-8586-af5166176eb8",
+   "prerequisiteLabel": "Cranial nerve nuclei",
+   "label": "Cranial nerve examination",
+   "strength": "essential",
+   "reason": "Cranial nerve anatomy"
+  },
+  {
+   "prerequisiteConceptId": "C-2151e655-798f-44fe-bf9a-8de414217da7",
+   "conceptId": "C-ef20ec27-679c-4c95-8586-af5166176eb8",
+   "prerequisiteLabel": "Midbrain",
+   "label": "Cranial nerve examination",
+   "strength": "helpful",
+   "reason": "Nuclei III and IV lie in the midbrain"
+  },
+  {
+   "prerequisiteConceptId": "C-bf9fbf2a-f0a4-4e4b-8afd-e55d1aa23a8c",
+   "conceptId": "C-ef20ec27-679c-4c95-8586-af5166176eb8",
+   "prerequisiteLabel": "Pons",
+   "label": "Cranial nerve examination",
+   "strength": "helpful",
+   "reason": "Cranial nerve nuclei V–VIII lie in the pons"
+  },
+  {
    "prerequisiteConceptId": "C-a1149a30-bc7a-4af9-b36c-f860d376a161",
    "conceptId": "C-1e2ea95f-804f-49b6-80e0-dd6b96fcd594",
    "prerequisiteLabel": "Medulla oblongata",
    "label": "Cranial nerve nuclei",
    "strength": "helpful",
    "reason": "Nuclei are arranged in the brainstem"
+  },
+  {
+   "prerequisiteConceptId": "C-d8c84a05-208e-4295-92bf-d61aa12a9dff",
+   "conceptId": "C-a571d011-96d0-461f-9c48-7f85a2c53126",
+   "prerequisiteLabel": "Back of the neck",
+   "label": "Craniovertebral joints",
+   "strength": "helpful",
+   "reason": "Suboccipital region overlies these joints"
+  },
+  {
+   "prerequisiteConceptId": "C-b6f090c6-5138-4ae4-8c4c-f1057dda15aa",
+   "conceptId": "C-a571d011-96d0-461f-9c48-7f85a2c53126",
+   "prerequisiteLabel": "Cervical vertebrae",
+   "label": "Craniovertebral joints",
+   "strength": "essential",
+   "reason": "Atlas and axis form the craniovertebral joints"
   },
   {
    "prerequisiteConceptId": "C-ba2f6710-93b6-47a1-8db1-9b121e3d64c4",
@@ -2977,6 +3169,14 @@
    "label": "Cushing syndrome",
    "strength": "essential",
    "reason": "Cushing syndrome is cortisol excess"
+  },
+  {
+   "prerequisiteConceptId": "C-c00ca04d-b191-46f8-ba60-76e5bf0fde0d",
+   "conceptId": "C-77ce827f-6209-4a85-b353-6847ae46cfc3",
+   "prerequisiteLabel": "Torture",
+   "label": "Custodial death",
+   "strength": "helpful",
+   "reason": "Torture can cause custodial death"
   },
   {
    "prerequisiteConceptId": "C-7a863f48-1343-4bae-aeba-db737a190eba",
@@ -3435,6 +3635,14 @@
    "reason": "Osmotic vs secretory diarrhoea follows absorption physiology"
   },
   {
+   "prerequisiteConceptId": "C-ba058629-eb17-4bb8-b0bc-c9af865c8a40",
+   "conceptId": "C-e735a8bd-0002-4258-b4aa-aacebef784e0",
+   "prerequisiteLabel": "Gastrointestinal history taking",
+   "label": "Diarrhoea",
+   "strength": "helpful",
+   "reason": "History in diarrhoea"
+  },
+  {
    "prerequisiteConceptId": "C-d1e33bd9-b3cb-4ee2-a156-68ddc4da7aa7",
    "conceptId": "C-e735a8bd-0002-4258-b4aa-aacebef784e0",
    "prerequisiteLabel": "Intestinal secretion",
@@ -3473,6 +3681,14 @@
    "label": "Digestion and absorption",
    "strength": "essential",
    "reason": "Pancreatic enzymes drive digestion"
+  },
+  {
+   "prerequisiteConceptId": "C-50f633e4-1e47-4188-a634-d6770543bb52",
+   "conceptId": "C-0e7bbc4e-ca6e-4959-a160-ca857bf7b6b0",
+   "prerequisiteLabel": "Digestive system histology",
+   "label": "Digestive system",
+   "strength": "helpful",
+   "reason": "GI wall layers"
   },
   {
    "prerequisiteConceptId": "C-9e700d08-7a69-4274-bd26-58864d34e8dd",
@@ -4067,12 +4283,44 @@
    "reason": "Endometriosis tissue responds to the cycle"
   },
   {
+   "prerequisiteConceptId": "C-5ca18823-333c-4675-8a90-0aa4df1915d7",
+   "conceptId": "C-2efc0373-98e1-4d24-b602-717b54eaf515",
+   "prerequisiteLabel": "ENT examination",
+   "label": "ENT emergencies",
+   "strength": "helpful",
+   "reason": "Recognition of ENT emergencies"
+  },
+  {
+   "prerequisiteConceptId": "C-3c0c9596-3f12-409d-a536-f4acee42e8f3",
+   "conceptId": "C-5ca18823-333c-4675-8a90-0aa4df1915d7",
+   "prerequisiteLabel": "Ear",
+   "label": "ENT examination",
+   "strength": "essential",
+   "reason": "Ear anatomy underlies otoscopy"
+  },
+  {
+   "prerequisiteConceptId": "C-e99c6e5c-40ce-42cf-9e47-1087c7475a46",
+   "conceptId": "C-5ca18823-333c-4675-8a90-0aa4df1915d7",
+   "prerequisiteLabel": "ENT history taking",
+   "label": "ENT examination",
+   "strength": "essential",
+   "reason": "History guides examination"
+  },
+  {
    "prerequisiteConceptId": "C-be58d61b-bc05-447e-9d9d-aeaf430f4a6d",
    "conceptId": "C-ff4904a7-fac7-4b6f-af69-ce9fe3b73637",
    "prerequisiteLabel": "Paranasal sinuses",
    "label": "ENT imaging",
    "strength": "helpful",
    "reason": "ENT imaging focuses on sinuses and temporal bone"
+  },
+  {
+   "prerequisiteConceptId": "C-5ca18823-333c-4675-8a90-0aa4df1915d7",
+   "conceptId": "C-175a7472-2ceb-474d-87e3-57c7f59d7d81",
+   "prerequisiteLabel": "ENT examination",
+   "label": "ENT investigations",
+   "strength": "essential",
+   "reason": "Examination guides investigations"
   },
   {
    "prerequisiteConceptId": "C-096cb473-0344-4683-a418-f217f3a01cb3",
@@ -4371,6 +4619,14 @@
    "reason": "Lid disorders relate to orbital anatomy"
   },
   {
+   "prerequisiteConceptId": "C-7937132a-fa3d-4bf7-905f-2e7a0bbd96b2",
+   "conceptId": "C-f0218df1-d3ae-4ae4-afd1-2c2cd3a6224b",
+   "prerequisiteLabel": "Face",
+   "label": "Facial nerve palsy",
+   "strength": "helpful",
+   "reason": "Facial muscles are supplied by the facial nerve"
+  },
+  {
    "prerequisiteConceptId": "C-05b8a337-f785-4656-b6bd-c362dbf358f6",
    "conceptId": "C-f0218df1-d3ae-4ae4-afd1-2c2cd3a6224b",
    "prerequisiteLabel": "Facial nerve",
@@ -4419,6 +4675,14 @@
    "reason": "Fatty liver is triglyceride accumulation"
   },
   {
+   "prerequisiteConceptId": "C-7fd8dd2d-b96b-4d09-a763-cb0ebb90122d",
+   "conceptId": "C-c9521a53-ddac-4da0-8441-9f6f16485e59",
+   "prerequisiteLabel": "Breath-holding spells",
+   "label": "Febrile seizures",
+   "strength": "helpful",
+   "reason": "Differentiate from seizures"
+  },
+  {
    "prerequisiteConceptId": "C-ee0ea208-aa94-443b-926d-ec2beadd6197",
    "conceptId": "C-c9521a53-ddac-4da0-8441-9f6f16485e59",
    "prerequisiteLabel": "Epilepsy",
@@ -4457,6 +4721,14 @@
    "label": "Feeding problems in children",
    "strength": "helpful",
    "reason": "Feeding problems relate to developmental stage"
+  },
+  {
+   "prerequisiteConceptId": "C-083af422-221e-4a87-9b83-ec57273632bf",
+   "conceptId": "C-2199d79c-5b39-4784-b66b-a02243505ef4",
+   "prerequisiteLabel": "Nasogastric tube insertion",
+   "label": "Feeding problems in children",
+   "strength": "helpful",
+   "reason": "NG tube for feeding"
   },
   {
    "prerequisiteConceptId": "C-aab0f877-59bc-4753-a8df-a0457d082ab4",
@@ -4683,6 +4955,14 @@
    "reason": "Aspirated bodies lodge by bronchial anatomy"
   },
   {
+   "prerequisiteConceptId": "C-6d264493-5c02-40bd-9285-918a62752835",
+   "conceptId": "C-9313bbf8-1787-454a-8e57-0cf4113102cd",
+   "prerequisiteLabel": "Digital evidence",
+   "label": "Forensic investigative technologies",
+   "strength": "helpful",
+   "reason": "Digital forensics"
+  },
+  {
    "prerequisiteConceptId": "C-f21e8341-1fef-4ddf-a244-797c326f0f17",
    "conceptId": "C-7a9306f4-e84b-4cb8-a46e-513538cc3643",
    "prerequisiteLabel": "Bone and cartilage histology",
@@ -4843,6 +5123,14 @@
    "reason": "Variceal bleeding comes from portal hypertension"
   },
   {
+   "prerequisiteConceptId": "C-d85274d0-8ab7-4617-8cca-ead96930db4d",
+   "conceptId": "C-ba058629-eb17-4bb8-b0bc-c9af865c8a40",
+   "prerequisiteLabel": "Empathetic communication with children",
+   "label": "Gastrointestinal history taking",
+   "strength": "helpful",
+   "reason": "Communication in paediatric history"
+  },
+  {
    "prerequisiteConceptId": "C-0e7bbc4e-ca6e-4959-a160-ca857bf7b6b0",
    "conceptId": "C-b4a16bb8-8891-40ee-8c72-0b9031631fbc",
    "prerequisiteLabel": "Digestive system",
@@ -4873,6 +5161,14 @@
    "label": "Gene mutations",
    "strength": "essential",
    "reason": "Mutations are replication or repair errors"
+  },
+  {
+   "prerequisiteConceptId": "C-0b1d8144-4a7a-4845-88e0-2ada8c6c53f9",
+   "conceptId": "C-53be03df-148b-4626-accb-9fd60b65027b",
+   "prerequisiteLabel": "Genetic variation",
+   "label": "Gene mutations",
+   "strength": "helpful",
+   "reason": "Variation arises from mutation and recombination"
   },
   {
    "prerequisiteConceptId": "C-04af74ac-029f-4e02-8001-3d9a5b2b4a6b",
@@ -4977,6 +5273,14 @@
    "label": "Geriatric health services",
    "strength": "essential",
    "reason": "Services target elderly health problems"
+  },
+  {
+   "prerequisiteConceptId": "C-c0774de5-4fd5-4270-9a95-e5853930d39a",
+   "conceptId": "C-309d9274-150b-415f-ae67-4427dccf2f0a",
+   "prerequisiteLabel": "Long-term care services",
+   "label": "Geriatric health services",
+   "strength": "helpful",
+   "reason": "Long-term care in geriatrics"
   },
   {
    "prerequisiteConceptId": "C-2fcaaea4-5909-48b7-8c9a-ab152b6449bf",
@@ -5155,6 +5459,14 @@
    "reason": "Monitoring tracks growth"
   },
   {
+   "prerequisiteConceptId": "C-b4a16bb8-8891-40ee-8c72-0b9031631fbc",
+   "conceptId": "C-4332e039-bb4c-45e1-a9b5-401cfa79ef60",
+   "prerequisiteLabel": "Gastrointestinal hormones",
+   "label": "Gut-brain axis",
+   "strength": "helpful",
+   "reason": "Gut hormones signal the brain"
+  },
+  {
    "prerequisiteConceptId": "C-9a470e28-e6ae-4a04-8a15-d34b79bbea3f",
    "conceptId": "C-bc89bbf2-88f1-40a0-82a4-f3d963c0beda",
    "prerequisiteLabel": "Pelvic examination landmarks",
@@ -5275,6 +5587,14 @@
    "reason": "Haemophilia is X-linked"
   },
   {
+   "prerequisiteConceptId": "C-492420e5-53bc-42ab-859f-2cf3ad020663",
+   "conceptId": "C-82c5b134-be22-485b-ab5b-e8dc76c6f40d",
+   "prerequisiteLabel": "Haemostasis",
+   "label": "Haemorrhage",
+   "strength": "essential",
+   "reason": "Haemostasis failure causes haemorrhage"
+  },
+  {
    "prerequisiteConceptId": "C-c1ec079a-b2b3-43f7-be0b-751dc99ecff5",
    "conceptId": "C-492420e5-53bc-42ab-859f-2cf3ad020663",
    "prerequisiteLabel": "Platelets",
@@ -5315,6 +5635,14 @@
    "reason": "Behaviour follows neoplasia principles"
   },
   {
+   "prerequisiteConceptId": "C-771312be-a616-47a7-a581-82a79ddcc9bd",
+   "conceptId": "C-b3a99fb1-b613-4aa7-ac11-29397d50dcf1",
+   "prerequisiteLabel": "Sectional anatomy",
+   "label": "Head and neck radiographic anatomy",
+   "strength": "helpful",
+   "reason": "Sectional anatomy underlies CT and MRI reading"
+  },
+  {
    "prerequisiteConceptId": "C-69fbaf2b-8f8b-44c7-8adc-2707a599ad59",
    "conceptId": "C-7b2b2165-444d-4854-8cba-250951be4696",
    "prerequisiteLabel": "Surface anatomy of the head and neck",
@@ -5331,12 +5659,28 @@
    "reason": "Head injury severity is graded by GCS"
   },
   {
+   "prerequisiteConceptId": "C-b3a99fb1-b613-4aa7-ac11-29397d50dcf1",
+   "conceptId": "C-e2164a0f-f3dc-4f29-82a0-a8e442fb24c0",
+   "prerequisiteLabel": "Head and neck radiographic anatomy",
+   "label": "Head injury",
+   "strength": "helpful",
+   "reason": "Skull radiograph anatomy is needed to read skull fractures"
+  },
+  {
    "prerequisiteConceptId": "C-ff34797c-d343-4823-a640-78edffa8455d",
    "conceptId": "C-e2164a0f-f3dc-4f29-82a0-a8e442fb24c0",
    "prerequisiteLabel": "Meninges",
    "label": "Head injury",
    "strength": "essential",
    "reason": "Meningeal layers explain extradural and subdural haematomas"
+  },
+  {
+   "prerequisiteConceptId": "C-55b42186-f152-436c-8301-f902c8609af8",
+   "conceptId": "C-e2164a0f-f3dc-4f29-82a0-a8e442fb24c0",
+   "prerequisiteLabel": "Scalp",
+   "label": "Head injury",
+   "strength": "helpful",
+   "reason": "Scalp layers explain scalp wounds and haematomas"
   },
   {
    "prerequisiteConceptId": "C-51937992-ab9a-40d8-b02b-627d8549a752",
@@ -5585,6 +5929,14 @@
    "label": "Hepatic failure",
    "strength": "essential",
    "reason": "Hepatic failure is loss of liver function"
+  },
+  {
+   "prerequisiteConceptId": "C-6a665032-76c9-4b06-a1a8-4757dc0e4150",
+   "conceptId": "C-a42d78fc-61cb-45bc-b51a-31b3fdc7da40",
+   "prerequisiteLabel": "Liver",
+   "label": "Hepatobiliary imaging",
+   "strength": "helpful",
+   "reason": "Hepatobiliary imaging anatomy"
   },
   {
    "prerequisiteConceptId": "C-d62a498f-4352-4463-87dd-ff0384745136",
@@ -5963,6 +6315,14 @@
    "reason": "Hyperuricaemia is excess purine breakdown"
   },
   {
+   "prerequisiteConceptId": "C-7e981623-edd5-4e99-a9db-1f9ac85c52ad",
+   "conceptId": "C-1fa80a85-641c-463a-9b12-6df0914caf11",
+   "prerequisiteLabel": "Ocular trauma",
+   "label": "Hyphema",
+   "strength": "essential",
+   "reason": "Hyphema follows blunt trauma"
+  },
+  {
    "prerequisiteConceptId": "C-4fa9f926-e9b0-4504-9c1f-47f232ac9b2d",
    "conceptId": "C-c0cf0e8a-9fd8-4690-9705-75ac2ec77ab9",
    "prerequisiteLabel": "Lower cranial nerves",
@@ -6033,6 +6393,22 @@
    "label": "Hypopharyngeal cancer",
    "strength": "essential",
    "reason": "Hypopharyngeal cancer arises in the pharynx"
+  },
+  {
+   "prerequisiteConceptId": "C-28462a96-ae0c-4f3a-9bb6-dd7172490ce9",
+   "conceptId": "C-21cdd062-531c-4656-86a8-344f37529866",
+   "prerequisiteLabel": "Uveitis",
+   "label": "Hypopyon",
+   "strength": "helpful",
+   "reason": "Hypopyon in anterior uveitis"
+  },
+  {
+   "prerequisiteConceptId": "C-1a9cc0ed-5435-4de0-bebf-65eb9bbcbc81",
+   "conceptId": "C-90d792a8-2138-4675-bae6-bc08b6fb7d30",
+   "prerequisiteLabel": "Diencephalon",
+   "label": "Hypothalamus and limbic system",
+   "strength": "essential",
+   "reason": "The hypothalamus is part of the diencephalon"
   },
   {
    "prerequisiteConceptId": "C-f822df0f-9571-4904-aa38-e5c690b180a2",
@@ -6691,6 +7067,14 @@
    "reason": "JVP is assessed as part of the cardiovascular examination"
   },
   {
+   "prerequisiteConceptId": "C-9d9102d2-d980-4d78-aed8-f6a7486a627e",
+   "conceptId": "C-67dec6e0-bfc3-459e-87cc-9f276d878e30",
+   "prerequisiteLabel": "Veins of the neck",
+   "label": "Jugular venous pressure",
+   "strength": "essential",
+   "reason": "JVP is read from the internal jugular vein"
+  },
+  {
    "prerequisiteConceptId": "C-0ce30872-a3c1-416f-82b4-e5621b33c97d",
    "conceptId": "C-d2178077-33b4-40a4-937e-db946b607247",
    "prerequisiteLabel": "Paediatric rheumatological disorders",
@@ -7203,6 +7587,14 @@
    "reason": "Radiographs show regional anatomy"
   },
   {
+   "prerequisiteConceptId": "C-20fa0423-f1d0-4db0-a7d3-08476d310200",
+   "conceptId": "C-63e2f711-f9b9-4bc5-b639-32577751f189",
+   "prerequisiteLabel": "Popliteal fossa",
+   "label": "Lower limb regional anatomy",
+   "strength": "helpful",
+   "reason": "Popliteal fossa is part of lower limb regional anatomy"
+  },
+  {
    "prerequisiteConceptId": "C-63e2f711-f9b9-4bc5-b639-32577751f189",
    "conceptId": "C-e409cecb-01d2-4873-a2de-bba4d6e520b1",
    "prerequisiteLabel": "Lower limb regional anatomy",
@@ -7249,6 +7641,14 @@
    "label": "Lumbar puncture",
    "strength": "helpful",
    "reason": "Lumbar puncture samples CSF"
+  },
+  {
+   "prerequisiteConceptId": "C-93e27c6b-ea9f-437a-98d2-45e33e8d1987",
+   "conceptId": "C-161aab86-3cc7-43f8-9fbc-d9c7c8ec12fe",
+   "prerequisiteLabel": "Vertebral canal",
+   "label": "Lumbar puncture",
+   "strength": "essential",
+   "reason": "Lumbar puncture enters the vertebral canal"
   },
   {
    "prerequisiteConceptId": "C-a0e8d5ad-070d-47cb-af9e-ce57edd776d7",
@@ -7491,6 +7891,14 @@
    "reason": "Morbidity and mortality measures are epidemiological tools"
   },
   {
+   "prerequisiteConceptId": "C-428b7857-b499-492c-b58c-245b05446e03",
+   "conceptId": "C-3753cbbb-4d97-43ff-bd88-a556e02ce37a",
+   "prerequisiteLabel": "Blast injuries",
+   "label": "Mechanical injuries",
+   "strength": "helpful",
+   "reason": "Blast injury includes mechanical trauma"
+  },
+  {
    "prerequisiteConceptId": "C-622a38c1-e454-404e-af4d-7ee9762004dd",
    "conceptId": "C-c87c25b9-8c2f-4870-9fbc-6095b024201e",
    "prerequisiteLabel": "Mechanics of breathing",
@@ -7505,6 +7913,14 @@
    "label": "Mechanical ventilation",
    "strength": "essential",
    "reason": "Settings target gas exchange"
+  },
+  {
+   "prerequisiteConceptId": "C-a156d20c-e199-4714-a7d6-6255851564b6",
+   "conceptId": "C-622a38c1-e454-404e-af4d-7ee9762004dd",
+   "prerequisiteLabel": "Diaphragm",
+   "label": "Mechanics of breathing",
+   "strength": "essential",
+   "reason": "The diaphragm is the main inspiratory muscle"
   },
   {
    "prerequisiteConceptId": "C-36967369-44ee-4847-a9ad-54e42615161d",
@@ -7547,6 +7963,22 @@
    "reason": "Certificates record the manner of death"
   },
   {
+   "prerequisiteConceptId": "C-a354e0e4-9638-44d8-876b-87ba9ecacf14",
+   "conceptId": "C-019c6bf8-1740-44f3-ad17-d1eb281dde0d",
+   "prerequisiteLabel": "Pregnancy",
+   "label": "Medical disorders in pregnancy",
+   "strength": "essential",
+   "reason": "Physiological changes of pregnancy first"
+  },
+  {
+   "prerequisiteConceptId": "C-c086b4d7-284f-428e-8e23-c54003ba77d5",
+   "conceptId": "C-f0dac750-64ff-4f93-9acc-19231bb22d29",
+   "prerequisiteLabel": "Medical regulation",
+   "label": "Medical ethics",
+   "strength": "helpful",
+   "reason": "Regulation enforces ethics"
+  },
+  {
    "prerequisiteConceptId": "C-4f49c687-6a69-4da0-a539-233f43b11aea",
    "conceptId": "C-a5b3b40e-a67d-4937-8e0e-8f4b153b1b3b",
    "prerequisiteLabel": "Courts of law",
@@ -7569,6 +8001,14 @@
    "label": "Medication counselling",
    "strength": "helpful",
    "reason": "Counselling explains the prescription"
+  },
+  {
+   "prerequisiteConceptId": "C-1686faf0-7d9d-4637-96af-4dfd2ff3628a",
+   "conceptId": "C-089db057-2099-44d5-a2ac-a26a9d69595b",
+   "prerequisiteLabel": "Medical records",
+   "label": "Medico-legal communication",
+   "strength": "helpful",
+   "reason": "Records support medico-legal reports"
   },
   {
    "prerequisiteConceptId": "C-737c0549-55fa-4864-a30a-15da1eddb2eb",
@@ -7747,6 +8187,14 @@
    "reason": "Methanol causes high anion gap metabolic acidosis"
   },
   {
+   "prerequisiteConceptId": "C-8ad79e01-2f25-41c2-aebe-65781995bfe0",
+   "conceptId": "C-30203f0e-f266-48f8-8bc3-cee5814a4b1b",
+   "prerequisiteLabel": "Laboratory equipment and biosafety",
+   "label": "Microbiological specimen collection",
+   "strength": "helpful",
+   "reason": "Safe handling of specimens"
+  },
+  {
    "prerequisiteConceptId": "C-7eb05f6c-d868-4204-8f1b-1230b7b7fd86",
    "conceptId": "C-51f5a812-5079-4ee8-a202-5253e5ffcda0",
    "prerequisiteLabel": "Microorganisms",
@@ -7793,6 +8241,14 @@
    "label": "Migraine",
    "strength": "essential",
    "reason": "Migraine is a primary headache"
+  },
+  {
+   "prerequisiteConceptId": "C-5b470e71-c229-4af7-8339-63ee71aef0f2",
+   "conceptId": "C-8549225d-6c88-4c10-ac6c-f28713795fde",
+   "prerequisiteLabel": "Minor surgical procedures",
+   "label": "Minimally invasive surgery",
+   "strength": "helpful",
+   "reason": "Basic operative skills come before minimally invasive surgery"
   },
   {
    "prerequisiteConceptId": "C-9a470e28-e6ae-4a04-8a15-d34b79bbea3f",
@@ -7969,6 +8425,14 @@
    "label": "Muscles of mastication",
    "strength": "essential",
    "reason": "Mastication muscles lie in these fossae"
+  },
+  {
+   "prerequisiteConceptId": "C-915f9e2e-1856-4b37-a7a8-863bf8f97786",
+   "conceptId": "C-4a342b2c-816d-4b51-b7ba-e33e9dd0dbea",
+   "prerequisiteLabel": "Skeletal muscle",
+   "label": "Muscles of the back",
+   "strength": "helpful",
+   "reason": "Back muscles are skeletal muscles"
   },
   {
    "prerequisiteConceptId": "C-8d3bc755-5dd8-4c49-98ec-81044cb4273c",
@@ -8195,12 +8659,28 @@
    "reason": "Asphyxia is the main reason for resuscitation"
   },
   {
+   "prerequisiteConceptId": "C-6d3ecb42-a348-4858-a703-6c80f7828a2c",
+   "conceptId": "C-47b2af3c-1aab-4ad9-a4c4-71612f5c34a9",
+   "prerequisiteLabel": "Intraosseous access",
+   "label": "Neonatal resuscitation",
+   "strength": "helpful",
+   "reason": "Vascular access options in resuscitation"
+  },
+  {
    "prerequisiteConceptId": "C-63860775-db4c-4785-96e9-fa1e3a91e4da",
    "conceptId": "C-47b2af3c-1aab-4ad9-a4c4-71612f5c34a9",
    "prerequisiteLabel": "Newborn assessment",
    "label": "Neonatal resuscitation",
    "strength": "helpful",
    "reason": "Assessment identifies babies needing resuscitation"
+  },
+  {
+   "prerequisiteConceptId": "C-4247af61-7883-4c01-b225-cab834d63415",
+   "conceptId": "C-47b2af3c-1aab-4ad9-a4c4-71612f5c34a9",
+   "prerequisiteLabel": "Paediatric vital signs",
+   "label": "Neonatal resuscitation",
+   "strength": "essential",
+   "reason": "Age-specific normals"
   },
   {
    "prerequisiteConceptId": "C-1e337e9e-b5ff-4fe0-9d9f-87a3ca2ab62b",
@@ -8297,6 +8777,14 @@
    "label": "Neurogenic bladder",
    "strength": "essential",
    "reason": "Bladder control follows micturition reflex pathways"
+  },
+  {
+   "prerequisiteConceptId": "C-17785168-8736-405d-b35f-622ab672919f",
+   "conceptId": "C-685cc2ff-1e46-413b-a344-7e3b80e30305",
+   "prerequisiteLabel": "Neuron",
+   "label": "Neuroglia",
+   "strength": "helpful",
+   "reason": "Glia support neurons"
   },
   {
    "prerequisiteConceptId": "C-05cc6894-df16-4d96-8aad-ce59fa918a20",
@@ -8403,12 +8891,28 @@
    "reason": "Labour follows parturition physiology"
   },
   {
+   "prerequisiteConceptId": "C-b8544d1a-dbec-43d0-ac75-1a2fa592a3ff",
+   "conceptId": "C-537c829a-d84a-41b9-b20a-47f3c42c1332",
+   "prerequisiteLabel": "Respectful maternity care",
+   "label": "Normal labour",
+   "strength": "helpful",
+   "reason": "Respectful care during labour"
+  },
+  {
    "prerequisiteConceptId": "C-411faf96-f5db-4b60-b7a4-7b4b534802fc",
    "conceptId": "C-1b1ba6fa-6e69-4ddb-8dc8-bb65dd8275e1",
    "prerequisiteLabel": "Gastrulation",
    "label": "Notochord",
    "strength": "essential",
    "reason": "The notochord forms during gastrulation"
+  },
+  {
+   "prerequisiteConceptId": "C-3f06359c-d6a0-46bd-8dec-48782c0ac567",
+   "conceptId": "C-ff23a7a1-056b-4bae-a15e-13ad0edf7867",
+   "prerequisiteLabel": "Dietary fibre",
+   "label": "Nutrients",
+   "strength": "helpful",
+   "reason": "Fibre is a dietary component"
   },
   {
    "prerequisiteConceptId": "C-3b1bb622-41f0-4cef-83f3-6020dff8c1ce",
@@ -8425,6 +8929,22 @@
    "label": "Nutrition surveillance",
    "strength": "essential",
    "reason": "Surveillance tracks nutrient status"
+  },
+  {
+   "prerequisiteConceptId": "C-eaaccbf4-73fc-47ba-adaa-eb1c55d501e4",
+   "conceptId": "C-119e6563-e123-4370-8dac-c0e4acdfac97",
+   "prerequisiteLabel": "Food adulteration",
+   "label": "Nutritional assessment",
+   "strength": "helpful",
+   "reason": "Adulteration affects nutrition and safety"
+  },
+  {
+   "prerequisiteConceptId": "C-27d3cdf1-7320-4917-be28-062368db2296",
+   "conceptId": "C-119e6563-e123-4370-8dac-c0e4acdfac97",
+   "prerequisiteLabel": "Food labelling",
+   "label": "Nutritional assessment",
+   "strength": "helpful",
+   "reason": "Labels inform diet choices"
   },
   {
    "prerequisiteConceptId": "C-ff23a7a1-056b-4bae-a15e-13ad0edf7867",
@@ -8603,6 +9123,14 @@
    "reason": "Ocular drugs act on eye structures"
   },
   {
+   "prerequisiteConceptId": "C-1fac435c-1aff-4ac4-9562-d3ec7012a4a7",
+   "conceptId": "C-0bfae371-4f0c-42e9-9d6b-cc1ffb12ccfb",
+   "prerequisiteLabel": "Cornea",
+   "label": "Ocular foreign body",
+   "strength": "helpful",
+   "reason": "Corneal foreign bodies"
+  },
+  {
    "prerequisiteConceptId": "C-915d89cf-e95c-4b93-97ef-2a988e557eac",
    "conceptId": "C-bb180673-05ce-4327-8315-60d6966ead28",
    "prerequisiteLabel": "Orbit",
@@ -8755,6 +9283,14 @@
    "reason": "Oral cancer is a neoplasm"
   },
   {
+   "prerequisiteConceptId": "C-3a3875fe-415a-413f-a007-db97e8423af1",
+   "conceptId": "C-69af2de3-db6d-4900-9bd5-74021cda66af",
+   "prerequisiteLabel": "Oral cavity",
+   "label": "Oral cancer",
+   "strength": "helpful",
+   "reason": "Oral cancer arises in the oral cavity"
+  },
+  {
    "prerequisiteConceptId": "C-7ce2f2c2-f895-4182-bf0b-e8ddd9ac1e6e",
    "conceptId": "C-35d283d6-d522-4d58-8f3e-62c93676c42d",
    "prerequisiteLabel": "Glycaemic tests",
@@ -8817,6 +9353,14 @@
    "label": "Organ transplantation",
    "strength": "essential",
    "reason": "Graft survival depends on preventing rejection"
+  },
+  {
+   "prerequisiteConceptId": "C-bc3f0fef-fb14-4b5e-b3f2-206d655df3c7",
+   "conceptId": "C-d5a065b6-03b4-463e-8e23-41ad35fb5d33",
+   "prerequisiteLabel": "Red cell indices",
+   "label": "Osmotic fragility test",
+   "strength": "essential",
+   "reason": "Red cell membrane and shape"
   },
   {
    "prerequisiteConceptId": "C-817b17da-2d9a-49c4-b977-bedd3b58be0b",
@@ -9355,6 +9899,14 @@
    "reason": "Pelvic viscera lie within the bony pelvis"
   },
   {
+   "prerequisiteConceptId": "C-cc5da026-3fbf-4c3f-8c6e-2e0ee366cf05",
+   "conceptId": "C-25979f9e-dcb5-4c07-a918-58cbd9184761",
+   "prerequisiteLabel": "Internal iliac artery",
+   "label": "Pelvic viscera",
+   "strength": "essential",
+   "reason": "Supplies the pelvic viscera"
+  },
+  {
    "prerequisiteConceptId": "C-831df9dd-9aec-456c-8b6b-b14466db6654",
    "conceptId": "C-771f5c27-8a38-4412-9b4c-d6f2f927a966",
    "prerequisiteLabel": "Penis",
@@ -9377,6 +9929,14 @@
    "label": "Peptic ulcer disease",
    "strength": "essential",
    "reason": "Ulcers follow imbalance of acid and defence"
+  },
+  {
+   "prerequisiteConceptId": "C-0e9f1b43-7745-4947-ab25-7a7669bc5853",
+   "conceptId": "C-63a4b041-8208-4455-9245-1e97572e0da5",
+   "prerequisiteLabel": "Upper gastrointestinal endoscopy",
+   "label": "Peptic ulcer disease",
+   "strength": "helpful",
+   "reason": "Endoscopy diagnoses peptic ulcer"
   },
   {
    "prerequisiteConceptId": "C-a0e8d5ad-070d-47cb-af9e-ce57edd776d7",
@@ -9441,6 +10001,14 @@
    "label": "Perioperative care",
    "strength": "essential",
    "reason": "Perioperative care starts from pre-operative assessment"
+  },
+  {
+   "prerequisiteConceptId": "C-57532cfb-9933-48ba-a6d0-3c1b3e3cd6e6",
+   "conceptId": "C-97b94cce-538b-4f6a-a573-7cc945f91c80",
+   "prerequisiteLabel": "Surgical safety checklist",
+   "label": "Perioperative care",
+   "strength": "helpful",
+   "reason": "Checklist in perioperative safety"
   },
   {
    "prerequisiteConceptId": "C-ffb1478d-d2b7-485b-ac8d-29a1b534b763",
@@ -9595,6 +10163,14 @@
    "reason": "Pharmacodynamics is a branch of pharmacology"
   },
   {
+   "prerequisiteConceptId": "C-b11b1f64-ad11-4fa2-b6cd-d2c02ccb3d41",
+   "conceptId": "C-6b705f1f-ce54-4728-b299-ce9fbc77cb2f",
+   "prerequisiteLabel": "Pharmacology",
+   "label": "Pharmacoeconomics",
+   "strength": "helpful",
+   "reason": "Cost-effectiveness of drugs"
+  },
+  {
    "prerequisiteConceptId": "C-53be03df-148b-4626-accb-9fd60b65027b",
    "conceptId": "C-c0622535-dcb3-47e6-aa30-08af8fe6cc2b",
    "prerequisiteLabel": "Gene mutations",
@@ -9609,6 +10185,14 @@
    "label": "Pharmacokinetics",
    "strength": "helpful",
    "reason": "Pharmacokinetics is a branch of pharmacology"
+  },
+  {
+   "prerequisiteConceptId": "C-9e1e8e03-22e8-4b96-b5a7-7b3452adc1d2",
+   "conceptId": "C-b11b1f64-ad11-4fa2-b6cd-d2c02ccb3d41",
+   "prerequisiteLabel": "Drug nomenclature",
+   "label": "Pharmacology",
+   "strength": "helpful",
+   "reason": "Drug names"
   },
   {
    "prerequisiteConceptId": "C-7a863f48-1343-4bae-aeba-db737a190eba",
@@ -9649,6 +10233,14 @@
    "label": "Pica",
    "strength": "helpful",
    "reason": "Pica is linked to iron deficiency"
+  },
+  {
+   "prerequisiteConceptId": "C-e78f94d6-348b-4b80-b423-0d2e53fb9917",
+   "conceptId": "C-5f59ac46-1765-4c6c-88f6-0e9a1d796a6f",
+   "prerequisiteLabel": "Endocrine system",
+   "label": "Pineal gland",
+   "strength": "helpful",
+   "reason": "Melatonin as a hormone"
   },
   {
    "prerequisiteConceptId": "C-e78f94d6-348b-4b80-b423-0d2e53fb9917",
@@ -9715,6 +10307,14 @@
    "reason": "Platelets arise from megakaryocytes"
   },
   {
+   "prerequisiteConceptId": "C-d773b497-4ec6-486a-954e-39f0c2213271",
+   "conceptId": "C-6b179a5e-56c9-4a16-9a54-f75ea46a47e0",
+   "prerequisiteLabel": "Pleura",
+   "label": "Pleural aspiration",
+   "strength": "essential",
+   "reason": "Aspiration diagnoses and treats effusion"
+  },
+  {
    "prerequisiteConceptId": "C-9031664e-3387-4b66-bbff-77de566ac960",
    "conceptId": "C-e10f4fda-02a2-41af-8ea8-19033d6654bc",
    "prerequisiteLabel": "Oedema",
@@ -9745,6 +10345,14 @@
    "label": "Pneumonia",
    "strength": "essential",
    "reason": "Pneumonia is a lower respiratory tract infection"
+  },
+  {
+   "prerequisiteConceptId": "C-02a78a4d-09c2-4660-a67c-39182cd47ab4",
+   "conceptId": "C-64d4948e-35f0-451f-bbd4-8d18bbac4383",
+   "prerequisiteLabel": "Hydrocarbon poisoning",
+   "label": "Poisoning",
+   "strength": "helpful",
+   "reason": "Common childhood poisoning"
   },
   {
    "prerequisiteConceptId": "C-5001a553-0e21-4cc9-9041-7c595e5fcb06",
@@ -9969,6 +10577,14 @@
    "label": "Prehospital trauma care",
    "strength": "essential",
    "reason": "Trauma care starts with basic life support"
+  },
+  {
+   "prerequisiteConceptId": "C-54c44fd0-1d3e-4dd2-8fb0-f67521a2754e",
+   "conceptId": "C-badc2634-664d-41b5-833c-c9147008a0d9",
+   "prerequisiteLabel": "Mass disaster management",
+   "label": "Prehospital trauma care",
+   "strength": "essential",
+   "reason": "Triage is central to disaster management"
   },
   {
    "prerequisiteConceptId": "C-ea4b14e0-05de-4e68-8523-978d8ed2c2f9",
@@ -10201,6 +10817,14 @@
    "label": "Psoriasis",
    "strength": "essential",
    "reason": "Psoriasis is epidermal hyperproliferation"
+  },
+  {
+   "prerequisiteConceptId": "C-c188ee66-655d-486d-a536-92cd5194e323",
+   "conceptId": "C-259d9dda-65c1-48d0-a334-6096880396d7",
+   "prerequisiteLabel": "Conjunctivitis",
+   "label": "Pterygium",
+   "strength": "helpful",
+   "reason": "Both are conjunctival disorders seen in the red/irritable eye"
   },
   {
    "prerequisiteConceptId": "C-7166f6ae-45b3-4646-9a7d-ec7136b01b0b",
@@ -10683,6 +11307,14 @@
    "reason": "Reticulocytes reflect erythropoiesis"
   },
   {
+   "prerequisiteConceptId": "C-b1077a77-da34-4363-ae66-cbf49392e0a6",
+   "conceptId": "C-79dacefc-7a83-43af-bd77-f6ba20623116",
+   "prerequisiteLabel": "Eyeball",
+   "label": "Retinal disorders",
+   "strength": "helpful",
+   "reason": "Retinal anatomy"
+  },
+  {
    "prerequisiteConceptId": "C-0ed5d8da-f611-416e-a6a6-e6528924da3b",
    "conceptId": "C-f97c8419-1017-4459-a2c1-67eae7d11a48",
    "prerequisiteLabel": "Hypertension",
@@ -10747,6 +11379,14 @@
    "reason": "RA is autoimmune"
   },
   {
+   "prerequisiteConceptId": "C-1b4ae16c-2d58-4580-a42f-bc8b58a1382c",
+   "conceptId": "C-24c185be-b0f4-4db0-81ab-ce1b72004da9",
+   "prerequisiteLabel": "Joint pain",
+   "label": "Rheumatoid arthritis",
+   "strength": "helpful",
+   "reason": "Joint pain approach leads to arthritis diagnosis"
+  },
+  {
    "prerequisiteConceptId": "C-c7c918ab-cefe-435f-8e16-0a0b1dbb5fdc",
    "conceptId": "C-29ecc503-e617-49fd-8062-269cfeb4897b",
    "prerequisiteLabel": "Hypersensitivity reactions",
@@ -10803,12 +11443,28 @@
    "reason": "The facial nerve runs through the parotid"
   },
   {
+   "prerequisiteConceptId": "C-f4319878-4779-4d1d-8a5c-32b3e21b7bb3",
+   "conceptId": "C-99cf5538-5d14-4a36-8e8e-08667fa7ca31",
+   "prerequisiteLabel": "Head and neck histology",
+   "label": "Salivary gland disorders",
+   "strength": "helpful",
+   "reason": "Salivary gland histology"
+  },
+  {
    "prerequisiteConceptId": "C-fd405947-a01b-47fd-99c1-3f9fbf87359c",
    "conceptId": "C-99cf5538-5d14-4a36-8e8e-08667fa7ca31",
    "prerequisiteLabel": "Parotid gland",
    "label": "Salivary gland disorders",
    "strength": "essential",
    "reason": "Parotid disease relates to gland anatomy"
+  },
+  {
+   "prerequisiteConceptId": "C-3c3453b9-c802-4ced-bcd0-7fcd9d8ad451",
+   "conceptId": "C-99cf5538-5d14-4a36-8e8e-08667fa7ca31",
+   "prerequisiteLabel": "Submandibular region",
+   "label": "Salivary gland disorders",
+   "strength": "helpful",
+   "reason": "Submandibular gland lies in this region"
   },
   {
    "prerequisiteConceptId": "C-0e7bbc4e-ca6e-4959-a160-ca857bf7b6b0",
@@ -11043,6 +11699,14 @@
    "reason": "Sexual function relates to reproductive physiology"
   },
   {
+   "prerequisiteConceptId": "C-fc26b364-5b4c-48fb-a185-9f7658309bfc",
+   "conceptId": "C-ceeb896c-d533-4ce6-97aa-f0e7379dfcd7",
+   "prerequisiteLabel": "Paraphilic disorders",
+   "label": "Sexual offences",
+   "strength": "helpful",
+   "reason": "Paraphilias in sexual offence cases"
+  },
+  {
    "prerequisiteConceptId": "C-60525ccd-c657-4e19-bdd1-6b852a860524",
    "conceptId": "C-44b483d9-c7f0-42c0-9482-ebca0067ca7c",
    "prerequisiteLabel": "Transmission of infection",
@@ -11137,6 +11801,14 @@
    "label": "Sinusitis",
    "strength": "essential",
    "reason": "Sinusitis follows sinus drainage"
+  },
+  {
+   "prerequisiteConceptId": "C-d0074433-b4f4-4dbc-b506-2d111513620d",
+   "conceptId": "C-915f9e2e-1856-4b37-a7a8-863bf8f97786",
+   "prerequisiteLabel": "Muscle tissue histology",
+   "label": "Skeletal muscle",
+   "strength": "essential",
+   "reason": "Skeletal muscle structure builds on muscle tissue histology"
   },
   {
    "prerequisiteConceptId": "C-7b7954c5-9aa2-4611-a9b0-0d89c2299b84",
@@ -11241,6 +11913,22 @@
    "label": "Snakebite",
    "strength": "essential",
    "reason": "Neurotoxic venom blocks neuromuscular transmission"
+  },
+  {
+   "prerequisiteConceptId": "C-54fdfe75-96ec-4abc-921d-5f5ff9e0bef4",
+   "conceptId": "C-b7ed754f-295a-4624-90da-bf47293b9f1e",
+   "prerequisiteLabel": "Gender and health",
+   "label": "Social determinants of health",
+   "strength": "essential",
+   "reason": "Gender is a social determinant of health"
+  },
+  {
+   "prerequisiteConceptId": "C-b7ed754f-295a-4624-90da-bf47293b9f1e",
+   "conceptId": "C-0366d3ec-d01a-4ff8-98b2-2f1ecf8de638",
+   "prerequisiteLabel": "Social determinants of health",
+   "label": "Social determinants of health in older adults",
+   "strength": "essential",
+   "reason": "Applied to older adults"
   },
   {
    "prerequisiteConceptId": "C-59d3b8ab-2a28-40b2-b49b-83288bd1bb1f",
@@ -11467,6 +12155,14 @@
    "reason": "Arterial territories explain stroke syndromes"
   },
   {
+   "prerequisiteConceptId": "C-565c35b2-f19b-46f8-8b6e-413f6299b5df",
+   "conceptId": "C-39ce0a12-8c55-4ebf-9b85-e0c372e81c1c",
+   "prerequisiteLabel": "Cerebral white matter",
+   "label": "Stroke",
+   "strength": "helpful",
+   "reason": "Internal capsule lesions explain stroke patterns"
+  },
+  {
    "prerequisiteConceptId": "C-4468ae1c-c203-4120-a221-4f1c26b1d1c4",
    "conceptId": "C-39ce0a12-8c55-4ebf-9b85-e0c372e81c1c",
    "prerequisiteLabel": "Thrombosis",
@@ -11601,6 +12297,22 @@
    "label": "Surgical oncology",
    "strength": "essential",
    "reason": "Surgical oncology applies neoplasia principles"
+  },
+  {
+   "prerequisiteConceptId": "C-dc2f2f8b-9c9e-42f0-9d00-cd447b32912a",
+   "conceptId": "C-a038e087-fef0-486e-9f90-de9ce4b4fd7f",
+   "prerequisiteLabel": "Artificial insemination",
+   "label": "Surrogacy",
+   "strength": "helpful",
+   "reason": "Assisted reproduction underlies surrogacy"
+  },
+  {
+   "prerequisiteConceptId": "C-9748c8ea-9e5e-41ce-a1c0-e859086a95d0",
+   "conceptId": "C-a038e087-fef0-486e-9f90-de9ce4b4fd7f",
+   "prerequisiteLabel": "Legitimacy",
+   "label": "Surrogacy",
+   "strength": "helpful",
+   "reason": "Legitimacy issues in surrogacy"
   },
   {
    "prerequisiteConceptId": "C-075d073b-8417-446e-af88-001e69a29178",
@@ -11795,6 +12507,14 @@
    "reason": "TMAs are microvascular thrombosis"
   },
   {
+   "prerequisiteConceptId": "C-11745acf-4db4-4c0d-b998-59a94bbedd13",
+   "conceptId": "C-9ea94fd9-184b-47a2-bd3b-81648fe507f9",
+   "prerequisiteLabel": "Immune system",
+   "label": "Thymus",
+   "strength": "essential",
+   "reason": "T cells mature in the thymus"
+  },
+  {
    "prerequisiteConceptId": "C-c38e21df-0b56-408b-9824-7079a7949a9f",
    "conceptId": "C-9784e465-87b3-4ecb-82f7-b317ca4461b3",
    "prerequisiteLabel": "Thyroid gland",
@@ -11825,6 +12545,22 @@
    "label": "Thyroid function tests",
    "strength": "essential",
    "reason": "TSH and T3/T4 reflect the thyroid axis"
+  },
+  {
+   "prerequisiteConceptId": "C-c259b045-9351-4fa9-9499-e1d921b00dad",
+   "conceptId": "C-c38e21df-0b56-408b-9824-7079a7949a9f",
+   "prerequisiteLabel": "Anterior triangle of the neck",
+   "label": "Thyroid gland",
+   "strength": "helpful",
+   "reason": "The thyroid lies in the anterior neck"
+  },
+  {
+   "prerequisiteConceptId": "C-2c9b6aa2-d1ba-42d1-90a5-e539f91dddaa",
+   "conceptId": "C-c38e21df-0b56-408b-9824-7079a7949a9f",
+   "prerequisiteLabel": "Examination of a swelling",
+   "label": "Thyroid gland",
+   "strength": "helpful",
+   "reason": "General swelling examination applied to thyroid swellings"
   },
   {
    "prerequisiteConceptId": "C-aab0f877-59bc-4753-a8df-a0457d082ab4",
@@ -11953,6 +12689,14 @@
    "label": "Toxicological screening",
    "strength": "essential",
    "reason": "Screening applies toxicology"
+  },
+  {
+   "prerequisiteConceptId": "C-be112308-de8c-4904-bf10-e620e2e73e12",
+   "conceptId": "C-ff8e4132-7a62-4817-9127-f0278c825a73",
+   "prerequisiteLabel": "ENT surgical instruments",
+   "label": "Tracheostomy",
+   "strength": "helpful",
+   "reason": "Tracheostomy instruments"
   },
   {
    "prerequisiteConceptId": "C-03ec3ae9-0c63-47cf-8e80-b60b68647dc7",
@@ -12227,6 +12971,14 @@
    "reason": "Radiographs show regional anatomy"
   },
   {
+   "prerequisiteConceptId": "C-0aa1feae-c8f0-4cc0-887a-3aba4e8c5f96",
+   "conceptId": "C-03a2de0f-c5fb-4965-855e-95b1e21f39ca",
+   "prerequisiteLabel": "Cubital fossa",
+   "label": "Upper limb regional anatomy",
+   "strength": "helpful",
+   "reason": "Cubital fossa is part of upper limb regional anatomy"
+  },
+  {
    "prerequisiteConceptId": "C-60525ccd-c657-4e19-bdd1-6b852a860524",
    "conceptId": "C-f7b33a40-242e-4222-9044-ef1ce4514014",
    "prerequisiteLabel": "Transmission of infection",
@@ -12337,6 +13089,14 @@
    "label": "Urolithiasis",
    "strength": "essential",
    "reason": "Calcium handling explains most stones"
+  },
+  {
+   "prerequisiteConceptId": "C-44125ec9-d2eb-465b-b08b-b35f146b61b7",
+   "conceptId": "C-04790641-1de4-484e-8545-58a3b6c1e935",
+   "prerequisiteLabel": "KUB radiograph",
+   "label": "Urolithiasis",
+   "strength": "helpful",
+   "reason": "KUB detects stones"
   },
   {
    "prerequisiteConceptId": "C-22457423-7498-4bf8-a6de-3bb29f5bcc2d",
