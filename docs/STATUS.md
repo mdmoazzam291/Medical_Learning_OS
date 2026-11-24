@@ -10,6 +10,12 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-11-25 — Clinical presentations extended; connective tissue split proposed
+- 10 presentations added (66 → 76; 825 links, 538 concepts): constipation, heartburn and indigestion, high or low blood sugar, numbness and tingling, facial weakness, mouth lesions, urinary retention or incontinence, pelvic pain, tiredness, burns. Preview repinned at `27524dd`.
+- 'Connective tissue disorders' split prepared, not applied: `ops/nmc/reviews/2026-11-25-connective-tissue-split.json` (Heritable connective tissue disorders ← BC6.2; Systemic autoimmune rheumatic diseases ← GM7.7, GM7.17). Needs owner go-ahead because it changes production concept identities.
+- Prerequisite strength: every link is already weighted (1,262 essential, 439 helpful); an audit of whether 74% essential is too strict is open.
+- Tests 1,815/1,815; check passes. Not live.
+
 ### 2026-11-25 — Confusion pairs extended (AI draft)
 - 40 pairs added to `ops/nmc/confusions/pairs.json` (170 → 210; 362 concepts): e.g. iron deficiency vs thalassaemia trait, IBD vs intestinal TB, appendicitis vs ectopic pregnancy, UMN vs LMN facial palsy, basal vs squamous cell carcinoma, snakebite vs scorpion sting, kala-azar vs malaria. 25 proposed pairs already existed and were deduplicated by the builder. Preview repinned at `dbc3abb`.
 - Tests 1,815/1,815; check passes. Not live.
