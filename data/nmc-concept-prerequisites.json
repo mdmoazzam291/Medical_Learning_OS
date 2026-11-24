@@ -239,7 +239,7 @@
    "conceptId": "C-52a899d3-e73b-4ea8-8d1f-b717923a344a",
    "prerequisiteLabel": "Testis and epididymis",
    "label": "Acute scrotum",
-   "strength": "essential",
+   "strength": "helpful",
    "reason": "Torsion and epididymitis relate to testicular anatomy"
   },
   {
@@ -295,7 +295,7 @@
    "conceptId": "C-61fd7412-45bb-4ee4-a2ae-e697ee1be125",
    "prerequisiteLabel": "Palatine tonsil and soft palate",
    "label": "Adenotonsillar disease",
-   "strength": "essential",
+   "strength": "helpful",
    "reason": "Adenotonsillar disease relates to Waldeyer's ring"
   },
   {
@@ -1479,7 +1479,7 @@
    "conceptId": "C-4fa32843-2a98-4b5c-9c6d-dec9d36c19bc",
    "prerequisiteLabel": "Forensic medicine",
    "label": "Autopsy",
-   "strength": "essential",
+   "strength": "helpful",
    "reason": "Forensic medicine frames autopsy"
   },
   {
@@ -1727,7 +1727,7 @@
    "conceptId": "C-09591aa4-ac7f-4d55-ba3d-b00d76e5517c",
    "prerequisiteLabel": "Cataract",
    "label": "Blindness",
-   "strength": "essential",
+   "strength": "helpful",
    "reason": "Cataract is the commonest cause of blindness"
   },
   {
@@ -2695,7 +2695,7 @@
    "conceptId": "C-d62a498f-4352-4463-87dd-ff0384745136",
    "prerequisiteLabel": "Alcohol-related liver disease",
    "label": "Cirrhosis",
-   "strength": "essential",
+   "strength": "helpful",
    "reason": "Alcohol-related disease is a major cause of cirrhosis"
   },
   {
@@ -2703,7 +2703,7 @@
    "conceptId": "C-d62a498f-4352-4463-87dd-ff0384745136",
    "prerequisiteLabel": "Viral hepatitis",
    "label": "Cirrhosis",
-   "strength": "essential",
+   "strength": "helpful",
    "reason": "Chronic viral hepatitis is a major cause of cirrhosis"
   },
   {
@@ -4039,7 +4039,7 @@
    "conceptId": "C-38db4a97-67c0-49b8-b5a1-820218d56a13",
    "prerequisiteLabel": "Regulation of respiration",
    "label": "Dyspnoea",
-   "strength": "essential",
+   "strength": "helpful",
    "reason": "Dyspnoea relates to respiratory drive"
   },
   {
@@ -5095,7 +5095,7 @@
    "conceptId": "C-8dbaba9c-a8ee-41a8-a38c-850886708ca1",
    "prerequisiteLabel": "Peptic ulcer disease",
    "label": "Gastrointestinal bleeding",
-   "strength": "essential",
+   "strength": "helpful",
    "reason": "Peptic ulcer is a major cause of GI bleeding"
   },
   {
@@ -6975,7 +6975,7 @@
    "conceptId": "C-8d9c97af-800d-41dd-b03c-981376c7f843",
    "prerequisiteLabel": "Embolism",
    "label": "Ischaemia",
-   "strength": "essential",
+   "strength": "helpful",
    "reason": "Emboli cause ischaemia"
   },
   {
@@ -7591,7 +7591,7 @@
    "conceptId": "C-15547761-07b4-45a5-8c1c-0ffad386bfec",
    "prerequisiteLabel": "Fetal growth restriction",
    "label": "Low birth weight",
-   "strength": "essential",
+   "strength": "helpful",
    "reason": "Growth restriction is a major cause of low birth weight"
   },
   {
@@ -7599,7 +7599,7 @@
    "conceptId": "C-15547761-07b4-45a5-8c1c-0ffad386bfec",
    "prerequisiteLabel": "Preterm labour",
    "label": "Low birth weight",
-   "strength": "essential",
+   "strength": "helpful",
    "reason": "Preterm birth is a major cause of low birth weight"
   },
   {
@@ -8015,7 +8015,7 @@
    "conceptId": "C-2afb702a-4fcf-4be3-9b7f-1806b4b94049",
    "prerequisiteLabel": "Medication counselling",
    "label": "Medication adherence",
-   "strength": "essential",
+   "strength": "helpful",
    "reason": "Counselling supports adherence"
   },
   {
@@ -9727,7 +9727,7 @@
    "conceptId": "C-7fea1949-fab7-4691-b979-613af3f720a6",
    "prerequisiteLabel": "Gallstones",
    "label": "Pancreatitis",
-   "strength": "essential",
+   "strength": "helpful",
    "reason": "Gallstones are a leading cause of pancreatitis"
   },
   {
@@ -12135,7 +12135,7 @@
    "conceptId": "C-9fc6dab6-a807-4638-a0b5-5299935ad63a",
    "prerequisiteLabel": "Anxiety disorders",
    "label": "Stress-related disorders",
-   "strength": "essential",
+   "strength": "helpful",
    "reason": "Stress-related disorders build on anxiety"
   },
   {
@@ -12247,7 +12247,7 @@
    "conceptId": "C-2b4af640-c64d-4ea2-ad16-9a512561a22b",
    "prerequisiteLabel": "Peptic ulcer disease",
    "label": "Surgical disorders of the stomach",
-   "strength": "essential",
+   "strength": "helpful",
    "reason": "Peptic ulcer causes many surgical stomach disorders"
   },
   {
@@ -12919,7 +12919,7 @@
    "conceptId": "C-e3cc839d-3593-48f5-8b4c-e132c3d54518",
    "prerequisiteLabel": "Metabolic syndrome",
    "label": "Type 2 diabetes mellitus",
-   "strength": "essential",
+   "strength": "helpful",
    "reason": "Insulin resistance links metabolic syndrome and type 2"
   },
   {
@@ -13039,7 +13039,7 @@
    "conceptId": "C-c5a0323d-f6e6-4c6d-bdc9-f627b3daa224",
    "prerequisiteLabel": "Benign prostatic hyperplasia",
    "label": "Urinary retention",
-   "strength": "essential",
+   "strength": "helpful",
    "reason": "BPH is the commonest cause of retention"
   },
   {

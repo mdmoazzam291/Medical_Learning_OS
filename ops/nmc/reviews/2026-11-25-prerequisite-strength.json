@@ -1,0 +1,30 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-prerequisite-strength-2026-11-25",
+ "status": "AI-drafted review; not faculty reviewed",
+ "method": "Essential means a hard block for Study Now: the concept cannot be understood without it. Checked (1) concepts with 3+ essential prerequisites, (2) the longest essential-only ancestor chains, (3) essential links whose reason names only one cause among several, (4) essential links whose reason says only 'relates to', 'frames' or 'supports'. Anatomy-before-regional-disorder links were kept essential.",
+ "summary": "Structure is not too strict: 861 of 1,054 concepts with essential prerequisites have exactly one, none has more than 4, median essential ancestors is 1. 17 links downgraded where the prerequisite is one cause among several or only context.",
+ "categories": {
+  "downgrade": "essential to helpful: one cause among several, or context rather than a requirement"
+ },
+ "decisions": [
+  {"prerequisite":"Alcohol-related liver disease","concept":"Cirrhosis","decision":"downgrade","note":"One of several causes; cirrhosis is learnable first"},
+  {"prerequisite":"Viral hepatitis","concept":"Cirrhosis","decision":"downgrade","note":"One of several causes"},
+  {"prerequisite":"Cataract","concept":"Blindness","decision":"downgrade","note":"Leading cause, but blindness as a public-health concept does not require it"},
+  {"prerequisite":"Peptic ulcer disease","concept":"Gastrointestinal bleeding","decision":"downgrade","note":"One of several causes"},
+  {"prerequisite":"Fetal growth restriction","concept":"Low birth weight","decision":"downgrade","note":"One of two main causes"},
+  {"prerequisite":"Preterm labour","concept":"Low birth weight","decision":"downgrade","note":"One of two main causes"},
+  {"prerequisite":"Gallstones","concept":"Pancreatitis","decision":"downgrade","note":"One leading cause among several (alcohol, drugs, hypertriglyceridaemia)"},
+  {"prerequisite":"Peptic ulcer disease","concept":"Surgical disorders of the stomach","decision":"downgrade","note":"Context for some disorders only"},
+  {"prerequisite":"Benign prostatic hyperplasia","concept":"Urinary retention","decision":"downgrade","note":"Commonest cause, not required to understand retention"},
+  {"prerequisite":"Embolism","concept":"Ischaemia","decision":"downgrade","note":"One cause of ischaemia; also removes a long chain under ACS"},
+  {"prerequisite":"Forensic medicine","concept":"Autopsy","decision":"downgrade","note":"Context only"},
+  {"prerequisite":"Medication counselling","concept":"Medication adherence","decision":"downgrade","note":"Supports adherence; not required to understand it"},
+  {"prerequisite":"Anxiety disorders","concept":"Stress-related disorders","decision":"downgrade","note":"Related group, not a requirement"},
+  {"prerequisite":"Metabolic syndrome","concept":"Type 2 diabetes mellitus","decision":"downgrade","note":"Type 2 diabetes is usually learned first"},
+  {"prerequisite":"Regulation of respiration","concept":"Dyspnoea","decision":"downgrade","note":"Mechanistic context; the symptom approach does not require it"},
+  {"prerequisite":"Testis and epididymis","concept":"Acute scrotum","decision":"downgrade","note":"Useful anatomy, but the emergency approach is learnable without it"},
+  {"prerequisite":"Palatine tonsil and soft palate","concept":"Adenotonsillar disease","decision":"downgrade","note":"Relates only; adenoids are not palatine tonsils"}
+ ],
+ "additions": []
+}
