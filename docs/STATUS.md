@@ -10,6 +10,11 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-11-25 — Prerequisite strength review
+- Audit: 861 of 1,054 concepts with essential prerequisites have exactly one, none has more than 4, median essential ancestors is 1 (max 23, Coronary revascularisation), so essential is not too strict overall.
+- 17 links downgraded essential → helpful (`ops/nmc/reviews/2026-11-25-prerequisite-strength.json`; 'downgrade' decision added to `ops/nmc/apply-prerequisite-review.js`): one cause among several (e.g. alcohol and viral hepatitis → cirrhosis, gallstones → pancreatitis, embolism → ischaemia) or context only. Essential 1,262 → 1,245. Preview repinned at `5393c55`.
+- Tests 1,816/1,816; check passes. Not live.
+
 ### 2026-11-25 — Guideline flags on objectives (rule draft)
 - New layer `data/nmc-objective-guideline-flags.json` (contract nmc-objective-guideline-flags-v1, status rule-draft): 175 objectives whose answers depend on changing documents — national programme or guidance 55, law or regulation 52, dose or regimen 34, staging 22, criteria or cut-off 19. Keyword rules in `ops/nmc/build-objective-guideline-flags.js` (staging excluded for anatomy/physiology/biochemistry; Hilton's law excluded). Admin objective lines show 'Check against current guidance' with the reasons. Preview repinned at `1823be7`.
 - Keyword rules miss objectives that need current guidance without naming it, and flag on wording only. Tests 1,816/1,816; check passes. Not live.
