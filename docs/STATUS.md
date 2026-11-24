@@ -10,6 +10,10 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-11-25 — Admin topic pages: concepts in study order
+- Each topic's concepts are sorted by study step (unstepped last), and a 'Study order' line lists them as clickable steps (e.g. Physiology › Haematology: 1 Blood composition → 1 Blood groups → 2 Haematocrit …). Objectives stay in NMC order. Web + domain only; preview data unchanged, no repin.
+- Tests 1,813/1,813; check passes. Not live (no-live rule).
+
 ### 2026-11-24 (later) — Admin concept panel: full learning path
 - Collapsible 'Full learning path': every earlier concept (transitively) in study-step order, each clickable; the concept itself is highlighted. 1,326 concepts have a path (median 3, longest 33). Preview data now carries conceptId on Builds on / Leads to; repinned at `5f4306a`.
 - Tests 1,812/1,812; check passes. Not live: owner-api redeploy waits for the owner (no-live rule).

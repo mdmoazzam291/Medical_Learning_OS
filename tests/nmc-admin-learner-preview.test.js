@@ -146,3 +146,13 @@ test('concept layer shows the full learning path in study order and escapes labe
  assert.doesNotMatch(html,/<i>A/);
  assert.doesNotMatch(conceptLayerMarkup({label:'X',after:[],confusedWith:[],misconceptions:[],presentations:[],path:[]}),/learning path/);
 });
+
+test('topic concepts are listed in study-step order with unstepped concepts last',async()=>{
+ const data=JSON.parse((await import('node:fs')).readFileSync(new URL('../data/nmc-admin-learner-preview.json',import.meta.url)));
+ const r=previewPage(data,parsePreviewFilters({subject:'physiology'}));
+ let checked=0;
+ for(const t of r.topics){const s=t.concepts.map(c=>c.step??1e9);for(let i=1;i<s.length;i++)assert.ok(s[i-1]<=s[i]);if(s.length>1)checked++;}
+ assert.ok(checked>5);
+ const html=learnerPreviewMarkup(r,{});
+ assert.match(html,/class="nmc-study-order"/);
+});

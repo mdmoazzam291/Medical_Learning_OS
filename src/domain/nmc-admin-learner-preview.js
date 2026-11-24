@@ -100,5 +100,7 @@ export function previewPage(data,{subject='',search='',view='subject',concept=''
   t.objectives.push({...objectiveView(i),conceptId:i.conceptId||null});
   if(i.conceptId&&!t.integration.some(c=>c.conceptId===i.conceptId)){const connected=connectedFor(i.conceptId,i.subjectId);if(connected.length)t.integration.push({conceptId:i.conceptId,label:i.conceptLabel||'',connected});}
  }
+ // Concepts in a topic read in study order: lower study step first, unstepped last, then by label.
+ for(const t of topics)t.concepts.sort((a,b)=>(a.step??1e9)-(b.step??1e9)||a.label.localeCompare(b.label));
  return {...head(data),view:'subject',matched:items.length,topics};
 }
