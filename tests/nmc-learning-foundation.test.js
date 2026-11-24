@@ -187,7 +187,7 @@ test('clinical presentations: known concepts, unique IDs, each has causes, AI-dr
  const doc=JSON.parse(readFileSync(new URL('../data/nmc-clinical-presentations.json',import.meta.url)));
  const ids=[...new Set(pack.objectives.map(r=>r.objective.conceptId))];
  validateClinicalPresentations(doc,ids);
- assert.equal(doc.presentations.length,66);
+ assert.equal(doc.presentations.length,76);
  assert.equal(doc.clinicalApproval,false);assert.equal(doc.learnerActivation,false);
  const jaundice=doc.presentations.find(p=>p.presentationId==='jaundice');
  const hep=jaundice.links.find(l=>l.label==='Viral hepatitis');

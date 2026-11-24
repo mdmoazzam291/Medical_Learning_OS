@@ -4195,6 +4195,396 @@
      "role": "approach"
     }
    ]
+  },
+  {
+   "presentationId": "constipation",
+   "label": "Constipation",
+   "links": [
+    {
+     "conceptId": "C-afa76f1a-6edc-4b94-8750-5563e5e7f0d9",
+     "label": "Constipation",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f45674f5-0546-4f85-9cec-de79f3ddadd6",
+     "label": "Hypothyroidism",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-8eb3ea18-003a-4759-a2b8-1ce487911f5c",
+     "label": "Colorectal carcinoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e62bf46a-72e7-476e-b4a3-f371e81f5663",
+     "label": "Hernia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-9966c484-fc7d-4a32-a1bf-df6e115061d2",
+     "label": "Hypokalaemia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-6adbce4f-1611-4095-ac1c-36857807178c",
+     "label": "Opioid analgesics",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f56328e5-1f4d-4fe8-a4ab-8b12da5c0586",
+     "label": "Abdominal examination",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-3f06359c-d6a0-46bd-8dec-48782c0ac567",
+     "label": "Dietary fibre",
+     "role": "approach"
+    }
+   ]
+  },
+  {
+   "presentationId": "heartburn-dyspepsia",
+   "label": "Heartburn and indigestion",
+   "links": [
+    {
+     "conceptId": "C-ae7c6b07-0af8-4f50-a722-2e23859ecc1b",
+     "label": "Gastro-oesophageal reflux disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-63a4b041-8208-4455-9245-1e97572e0da5",
+     "label": "Peptic ulcer disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a2c5f67e-9ece-4727-8cb4-22290d987c79",
+     "label": "Gastric carcinoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f8435738-4b3c-4563-b93b-f45a72a85ea3",
+     "label": "Cholecystitis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a2adf544-5ee4-4719-a0ee-f8ab62dc4f46",
+     "label": "Ischaemic heart disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f56328e5-1f4d-4fe8-a4ab-8b12da5c0586",
+     "label": "Abdominal examination",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-00117568-8807-4a1e-a557-c21e1cbd26f6",
+     "label": "Antiulcer drugs",
+     "role": "approach"
+    }
+   ]
+  },
+  {
+   "presentationId": "abnormal-blood-glucose",
+   "label": "High or low blood sugar",
+   "links": [
+    {
+     "conceptId": "C-1e41dd80-9c5f-4a21-ab33-de06f6bfdcc3",
+     "label": "Type 1 diabetes mellitus",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e3cc839d-3593-48f5-8b4c-e132c3d54518",
+     "label": "Type 2 diabetes mellitus",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-2dac49aa-8431-4bc8-b4bf-1ca66c5cf67c",
+     "label": "Diabetes in pregnancy",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-d3a58ec9-6e85-4a3a-9333-30c09cd6a2f9",
+     "label": "Hypoglycaemia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-cf41d55d-3ef8-40cd-9f34-94021930d198",
+     "label": "Neonatal hypoglycaemia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-4aa71889-5f56-4cc6-a71e-87e36e517ded",
+     "label": "Diabetic ketoacidosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-720774b8-d18d-429a-891e-028c93fff261",
+     "label": "Cushing syndrome",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-7ce2f2c2-f895-4182-bf0b-e8ddd9ac1e6e",
+     "label": "Glycaemic tests",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-35d283d6-d522-4d58-8f3e-62c93676c42d",
+     "label": "Oral glucose tolerance test",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-9f4831ef-b337-41c7-b36b-94904f3e8507",
+     "label": "Antidiabetic drugs",
+     "role": "approach"
+    }
+   ]
+  },
+  {
+   "presentationId": "numbness-tingling",
+   "label": "Numbness and tingling",
+   "links": [
+    {
+     "conceptId": "C-d97f896c-f21b-4823-ba62-8cf0cc6a2f88",
+     "label": "Diabetic complications",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-3c9a286a-e3c6-49ae-830a-28aae7a6fe3d",
+     "label": "Vitamin B12 deficiency",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-2de1b44e-ee2b-4ef4-a97d-5b4232a00d3b",
+     "label": "Leprosy",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-86f59c61-3a77-4dd6-a8a4-1b89d22b3351",
+     "label": "Carpal tunnel syndrome",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-bb568e1b-2969-4c29-92f2-1b409eeb7847",
+     "label": "Hereditary sensory neuropathy",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-39ce0a12-8c55-4ebf-9b85-e0c372e81c1c",
+     "label": "Stroke",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f1518627-ff04-4e62-8c35-a6cb50b83e92",
+     "label": "Somatic sensation",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-9d978c84-6555-496d-943f-16e358baa9fb",
+     "label": "Spinal cord pathways",
+     "role": "approach"
+    }
+   ]
+  },
+  {
+   "presentationId": "facial-weakness",
+   "label": "Facial weakness",
+   "links": [
+    {
+     "conceptId": "C-f0218df1-d3ae-4ae4-afd1-2c2cd3a6224b",
+     "label": "Facial nerve palsy",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-39ce0a12-8c55-4ebf-9b85-e0c372e81c1c",
+     "label": "Stroke",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c1b60707-887d-496b-9342-66741142d4a9",
+     "label": "Chronic otitis media",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-05b8a337-f785-4656-b6bd-c362dbf358f6",
+     "label": "Facial nerve",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-d0eba639-0935-4a0b-941b-0a4bf7f19632",
+     "label": "Upper and lower motor neuron lesions",
+     "role": "approach"
+    }
+   ]
+  },
+  {
+   "presentationId": "mouth-lesions",
+   "label": "Mouth ulcers and oral lesions",
+   "links": [
+    {
+     "conceptId": "C-69af2de3-db6d-4900-9bd5-74021cda66af",
+     "label": "Oral cancer",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-61bce4aa-dc64-4cf6-b74b-cf7c2add2548",
+     "label": "Vitamin B complex deficiencies",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-fa4ae732-e4f8-4e0b-892c-84c50fbd3fea",
+     "label": "Herpes simplex infection",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-01ff39f1-c7c1-4cb5-a545-c09d4f4678ef",
+     "label": "Candidiasis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e0f1e127-87dc-41c9-aa90-9de3d29a9535",
+     "label": "Systemic lupus erythematosus",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-3a3875fe-415a-413f-a007-db97e8423af1",
+     "label": "Oral cavity",
+     "role": "approach"
+    }
+   ]
+  },
+  {
+   "presentationId": "urinary-retention-incontinence",
+   "label": "Urinary retention or incontinence",
+   "links": [
+    {
+     "conceptId": "C-c5a0323d-f6e6-4c6d-bdc9-f627b3daa224",
+     "label": "Urinary retention",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-33fdc035-3fe5-4bfa-ac5e-a16232b0a05d",
+     "label": "Benign prostatic hyperplasia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ec957217-56cb-4b0b-8a05-d70de3ca0f95",
+     "label": "Neurogenic bladder",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-0ef05790-7561-42b1-ae9e-b3e8c687996c",
+     "label": "Prostate cancer",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-9d978c84-6555-496d-943f-16e358baa9fb",
+     "label": "Spinal cord pathways",
+     "role": "approach"
+    }
+   ]
+  },
+  {
+   "presentationId": "pelvic-pain",
+   "label": "Painful periods and pelvic pain",
+   "links": [
+    {
+     "conceptId": "C-cf8a6389-ac3e-480f-9781-aff248b6ac34",
+     "label": "Endometriosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f4197226-ea44-4b37-ab18-a6b64b9ea52d",
+     "label": "Pelvic inflammatory disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-26a1135f-6398-4a62-8d1c-0e159c8f40db",
+     "label": "Leiomyoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-5b6c3164-3368-4737-8205-16983e1d6897",
+     "label": "Ectopic pregnancy",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-de92ea28-cd9b-4d83-8f57-7d6d07727aac",
+     "label": "Ovarian tumours",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-749e5c60-ad07-4688-82a0-0f1e17fc9f68",
+     "label": "Appendicitis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ce20e759-cb42-4a66-b69d-011be60032ad",
+     "label": "Menstrual cycle",
+     "role": "approach"
+    }
+   ]
+  },
+  {
+   "presentationId": "tiredness",
+   "label": "Tiredness and fatigue",
+   "links": [
+    {
+     "conceptId": "C-f9d4f7fe-fe76-41cd-843f-4c9b9efd6bcb",
+     "label": "Anaemia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f45674f5-0546-4f85-9cec-de79f3ddadd6",
+     "label": "Hypothyroidism",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-7eac8e66-d06a-4371-bc58-a7c761430d9d",
+     "label": "Depression",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-3ec81eff-d64a-4682-a816-351afa99165d",
+     "label": "Diabetes mellitus",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-0463c9cd-47e7-40f5-9e9b-4289d71f83a2",
+     "label": "Chronic kidney disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a3b77de9-1005-465d-98ac-0b47d0fc7b45",
+     "label": "Pulmonary tuberculosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e8f4b9a7-7a43-49c5-bab5-3f4eba0bfc90",
+     "label": "General physical examination",
+     "role": "approach"
+    }
+   ]
+  },
+  {
+   "presentationId": "burns",
+   "label": "Burns",
+   "links": [
+    {
+     "conceptId": "C-c6124cc5-939e-4ec1-a086-07a009bf821b",
+     "label": "Burns",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ae462a0e-e3a5-4d12-beda-04d898c3a6cb",
+     "label": "Wound care",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-ca64414c-c0a3-40be-9aa0-846a1bff08f0",
+     "label": "Body fluid compartments",
+     "role": "approach"
+    }
+   ]
   }
  ]
 }
