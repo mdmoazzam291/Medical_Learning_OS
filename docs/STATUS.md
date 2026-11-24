@@ -19,6 +19,7 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - 24 Nov afternoon: 95 AI-drafted prerequisite links put 95 isolated concepts on learning paths (1,606 → 1,701; `ops/nmc/reviews/2026-11-24-prerequisite-off-path.json`); no cycles. Preview pin moved to `2a5dfb3cf0852890ffe5e04144bb6454a7375ddf`.
 - Then: second phase-order review reversed 10 of the new links (skill-before-disease); 20 more misconceptions for concepts that became key foundations (350 → 370). Preview pin `ee9da0f`.
 - Evening (owner: 'Complete this'): registry @29 replaces the 16 legacy 'applied' depths with printed NMC levels (15 knows-how, 1 shows-how; `ops/nmc/depth-relabels-2026-11-24.json`); owner-api pins registry and preview at `03a8504`. The 2 broad concepts (Obesity 23 rows, HIV infection 16) were reviewed and kept (`ops/nmc/reviews/2026-11-24-broad-concepts.json`): each is one NMC topic, mastery is per objective, and splitting would change concept and objective IDs.
+- Milestone 3 (Admin first): the Admin concept panel now shows study step, system/organ/theme tags and 'Leads to' (preview data: leadsTo 688, step 1,532, tags 1,167 from `data/nmc-concept-tags.json`). Preview pin `4b5fff5`. Owner 21:04 IST: nothing goes live until the owner says so.
 - PR #535's decision renumbered ADR-158 → ADR-159 because PR #534 already uses ADR-158. Direct pushes to `main` are blocked for the agent; the owner merges both PRs.
 
 ### 2026-11-22 — Navigation merges (owner "Go", 12:17 IST)

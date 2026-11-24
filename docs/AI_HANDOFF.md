@@ -3,6 +3,7 @@
 Checked: 2026-11-24T15:05Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
 ## Owner standing instructions
+- **Nothing goes live until the owner says so** (2026-11-24 21:04 IST): no merges, deploys, migrations or production data writes; keep work on branches and keep the claude.ai Project map files updated.
 - Complete the NMC foundation and necessary follow-up tasks; no private-bank question import yet.
 - Faculty/clinical review is skipped by owner instruction (2026-11-17 19:29 IST). All objectives are AI-authored drafts; never describe them as clinically or faculty reviewed.
 - Learner publication only on explicit owner instruction.
@@ -102,7 +103,7 @@ Checked: 2026-11-24T15:05Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Live-site access: allowed domains now include medretica.com, *.medretica.com, *.medicalos.workers.dev and the Supabase host. Never type learner passwords into production; audit signed-in screens via real data fed to a local copy, or via the owner's signed-in Chrome.
 
 ## Active task — NMC prerequisite phase-order review (2026-11-24, Claude)
-- Branch `feat/nmc-prerequisite-phase-review` from `main` `dbd49fc`; see STATUS 2026-11-24. Data-only: 5 links reversed, 41 kept with recorded reasons, 6 foundation links added (1,606); owner-api pins registry @29 and the preview at `03a8504` (370 misconceptions, 1,701 prerequisite links, 16 depths relabelled; 2 broad concepts kept). No PR yet: the GitHub connector returns 403 for create/merge and direct pushes to `main` are blocked, so the owner opens the PR.
+- Branch `feat/nmc-prerequisite-phase-review` from `main` `dbd49fc`; see STATUS 2026-11-24. Data-only: 5 links reversed, 41 kept with recorded reasons, 6 foundation links added (1,606); owner-api pins registry @29 and the preview at `03a8504` (370 misconceptions, 1,701 prerequisite links, 16 depths relabelled; 2 broad concepts kept); preview now at `4b5fff5` with study step, tags and 'Leads to' in the Admin concept panel (milestone 3). No PR yet: the GitHub connector returns 403 for create/merge and direct pushes to `main` are blocked, so the owner opens the PR.
 - Exact next action: CI green → owner merges → owner-api redeploy with the ADR-140 workflow (can share one deploy with PR #535). Rebase on `main` after #535 merges (both add STATUS/handoff entries).
 
 ## Known gaps
