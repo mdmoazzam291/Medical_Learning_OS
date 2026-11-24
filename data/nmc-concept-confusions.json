@@ -48,6 +48,13 @@
    "discriminator": "Adrenergic drugs act on sympathetic receptors; cholinergic on parasympathetic"
   },
   {
+   "conceptIdA": "C-631d3d1e-fb07-4737-882b-eb04c235c283",
+   "conceptIdB": "C-89e2b851-2061-4559-96d7-1d70abea88d0",
+   "labelA": "Airway management",
+   "labelB": "Advanced airway management",
+   "discriminator": "Basic: head tilt, chin lift, jaw thrust, OPA/NPA and bag-mask. Advanced: endotracheal tube or LMA; only a cuffed tracheal tube is a definitive airway"
+  },
+  {
    "conceptIdA": "C-4aa529b9-53e9-4dc2-9a58-651c3ed22aaf",
    "conceptIdB": "C-6adbce4f-1611-4095-ac1c-36857807178c",
    "labelA": "Alcohol intoxication",
@@ -503,6 +510,13 @@
    "discriminator": "Enteric fever: relative bradycardia, rose spots; rickettsial fever: eschar and rash"
   },
   {
+   "conceptIdA": "C-1776ef32-e59f-41a2-b934-9617be598aa6",
+   "conceptIdB": "C-8c86288f-c0ac-4189-9e4f-5bda3d6cde5f",
+   "labelA": "Epidural anaesthesia",
+   "labelB": "Spinal anaesthesia",
+   "discriminator": "Spinal: subarachnoid, below L1–L2, small dose, rapid dense block, CSF seen. Epidural: epidural space, any level, larger volume, slower onset, loss of resistance, catheter for top-ups"
+  },
+  {
    "conceptIdA": "C-c9521a53-ddac-4da0-8441-9f6f16485e59",
    "conceptIdB": "C-ee0ea208-aa94-443b-926d-ec2beadd6197",
    "labelA": "Febrile seizures",
@@ -781,6 +795,13 @@
    "labelA": "Intestinal tuberculosis",
    "labelB": "Inflammatory bowel disease",
    "discriminator": "Both cause ileocaecal ulcers. TB: transverse ulcers, caseating granulomas, necrotic nodes, chest TB. Crohn: longitudinal ulcers, skip lesions, fistulae, non-caseating granulomas"
+  },
+  {
+   "conceptIdA": "C-a232bb28-5a0b-4606-88da-f1cb7be84cf9",
+   "conceptIdB": "C-f8699868-4806-474b-ad18-6357b8eeaa4f",
+   "labelA": "Intravenous anaesthetic agents",
+   "labelB": "Inhalational anaesthetic agents",
+   "discriminator": "IV agents give rapid induction and are dosed by mg/kg; inhalational agents are dosed by MAC, with depth controlled by inspired concentration and speed by blood-gas solubility"
   },
   {
    "conceptIdA": "C-a2adf544-5ee4-4719-a0ee-f8ab62dc4f46",
@@ -1124,6 +1145,13 @@
    "labelA": "Peripheral arterial disease",
    "labelB": "Vasospastic disorders",
    "discriminator": "PAD is fixed atherosclerotic narrowing; vasospastic disorders are reversible spasm"
+  },
+  {
+   "conceptIdA": "C-09002e9d-741c-470a-a1c6-7d14fee8944e",
+   "conceptIdB": "C-1776ef32-e59f-41a2-b934-9617be598aa6",
+   "labelA": "Peripheral nerve blocks",
+   "labelB": "Epidural anaesthesia",
+   "discriminator": "A peripheral block numbs one limb or nerve territory with little haemodynamic effect; an epidural blocks bilateral segments with sympathetic block and hypotension"
   },
   {
    "conceptIdA": "C-5001a553-0e21-4cc9-9041-7c595e5fcb06",

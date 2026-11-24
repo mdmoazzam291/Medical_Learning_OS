@@ -33,6 +33,15 @@
    "guidelineSensitive": false
   },
   {
+   "promptId": "rp:5ed8b7132ef8b008",
+   "conceptId": "C-89e2b851-2061-4559-96d7-1d70abea88d0",
+   "label": "Advanced airway management",
+   "question": "List the indications for endotracheal intubation.",
+   "keyPoints": "Airway protection (GCS 8 or less, aspiration risk), failure of oxygenation or ventilation, need for prolonged ventilation, anticipated airway compromise (burns, trauma) and general anaesthesia needing a secure airway.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
    "promptId": "rp:dac379f2febb0e5a",
    "conceptId": "C-15805602-d17d-4221-a430-90f6903af241",
    "label": "Advanced life support",
@@ -483,6 +492,15 @@
    "guidelineSensitive": false
   },
   {
+   "promptId": "rp:fb5c8835770dc978",
+   "conceptId": "C-1776ef32-e59f-41a2-b934-9617be598aa6",
+   "label": "Epidural anaesthesia",
+   "question": "How is the epidural space identified, and why use a catheter?",
+   "keyPoints": "By loss of resistance to saline or air as the needle passes the ligamentum flavum. A catheter allows repeated or continuous dosing for long surgery, labour and postoperative analgesia.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
    "promptId": "rp:9d7b2dd18b5a2714",
    "conceptId": "C-4d0068fb-ea30-4f07-847c-78b7f10f7fb3",
    "label": "Epithelium",
@@ -834,6 +852,15 @@
    "guidelineSensitive": false
   },
   {
+   "promptId": "rp:0b698f3eeacc293c",
+   "conceptId": "C-f8699868-4806-474b-ad18-6357b8eeaa4f",
+   "label": "Inhalational anaesthetic agents",
+   "question": "Define MAC and name the factors that reduce it.",
+   "keyPoints": "MAC is the alveolar concentration preventing movement to skin incision in 50% of patients. Reduced by older age, hypothermia, pregnancy, opioids, sedatives and acute alcohol intake; increased in infants and chronic alcohol use.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
    "promptId": "rp:5cc1e80904c6d742",
    "conceptId": "C-22752560-66f7-401f-ae33-1ed3521a4007",
    "label": "Intensive care unit",
@@ -857,6 +884,15 @@
    "label": "Intraoperative monitoring",
    "question": "Name the minimum standard monitoring during anaesthesia.",
    "keyPoints": "Continuous presence of the anaesthetist, pulse oximetry, ECG, non-invasive blood pressure, capnography, inspired oxygen concentration, and temperature and neuromuscular monitoring when indicated.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:333be782b0df9df1",
+   "conceptId": "C-a232bb28-5a0b-4606-88da-f1cb7be84cf9",
+   "label": "Intravenous anaesthetic agents",
+   "question": "Match the IV induction agents to their key feature.",
+   "keyPoints": "Propofol: smooth, rapid recovery, hypotension, antiemetic. Thiopentone: rapid, porphyria contraindicated. Ketamine: dissociative, analgesic, maintains blood pressure, bronchodilator. Etomidate: cardiovascular stability, adrenal suppression. Midazolam: sedation, amnesia.",
    "kind": "recall",
    "guidelineSensitive": false
   },
@@ -1203,6 +1239,15 @@
    "guidelineSensitive": false
   },
   {
+   "promptId": "rp:cfae3d142db98ff6",
+   "conceptId": "C-09002e9d-741c-470a-a1c6-7d14fee8944e",
+   "label": "Peripheral nerve blocks",
+   "question": "Name the approaches to the brachial plexus and the area each covers best.",
+   "keyPoints": "Interscalene (shoulder), supraclavicular (arm, risk of pneumothorax), infraclavicular (arm and elbow), axillary (forearm and hand).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
    "promptId": "rp:8e93cb14a9ea16d2",
    "conceptId": "C-66424e48-1a18-419d-9cb9-d9ca896d0d06",
    "label": "Peritoneum",
@@ -1433,6 +1478,15 @@
    "label": "Somatic sensation",
    "question": "List the modalities of somatic sensation and their pathways.",
    "keyPoints": "Fine touch, vibration and proprioception by dorsal columns; pain, temperature and crude touch by the spinothalamic tracts; unconscious proprioception by spinocerebellar tracts.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:48896a81d7a449f9",
+   "conceptId": "C-8c86288f-c0ac-4189-9e4f-5bda3d6cde5f",
+   "label": "Spinal anaesthesia",
+   "question": "List the absolute contraindications to spinal anaesthesia.",
+   "keyPoints": "Patient refusal, infection at the injection site, raised intracranial pressure, uncorrected coagulopathy or full anticoagulation, and severe uncorrected hypovolaemia.",
    "kind": "recall",
    "guidelineSensitive": false
   },

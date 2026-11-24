@@ -123,6 +123,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:35d932e056513d08",
+   "conceptId": "C-89e2b851-2061-4559-96d7-1d70abea88d0",
+   "label": "Advanced airway management",
+   "misconception": "A laryngeal mask airway protects against aspiration as well as an endotracheal tube.",
+   "correction": "An LMA sits above the glottis and does not reliably prevent aspiration; a cuffed endotracheal tube is the definitive airway when aspiration risk is high.",
+   "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:883e96f03ea6b85e",
    "conceptId": "C-15805602-d17d-4221-a430-90f6903af241",
    "label": "Advanced life support",
@@ -1509,6 +1518,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:2a18e7f0705e75b5",
+   "conceptId": "C-1776ef32-e59f-41a2-b934-9617be598aa6",
+   "label": "Epidural anaesthesia",
+   "misconception": "An epidural test dose is unnecessary when the catheter is placed carefully.",
+   "correction": "A test dose (often with adrenaline) helps detect intravascular or intrathecal placement, which would cause toxicity or a high spinal; aspirate and dose incrementally.",
+   "kind": "missed-red-flag",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:0b5e3f7af0547860",
    "conceptId": "C-7babeef7-2657-4f54-8169-e9d4366c31eb",
    "label": "Epiglottitis",
@@ -2319,6 +2337,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:4db71cbb2edb20f1",
+   "conceptId": "C-f8699868-4806-474b-ad18-6357b8eeaa4f",
+   "label": "Inhalational anaesthetic agents",
+   "misconception": "An agent that is more soluble in blood gives faster induction.",
+   "correction": "Low blood-gas solubility (desflurane, sevoflurane, nitrous oxide) gives faster induction and recovery; highly soluble agents equilibrate slowly.",
+   "kind": "reversed",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:8f70ddcd37f879b8",
    "conceptId": "C-22752560-66f7-401f-ae33-1ed3521a4007",
    "label": "Intensive care unit",
@@ -2361,6 +2388,15 @@
    "misconception": "An IUCD works mainly by causing abortion.",
    "correction": "Copper IUCDs act mainly by preventing fertilisation through spermicidal effects.",
    "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:ae6e50c06818fafd",
+   "conceptId": "C-a232bb28-5a0b-4606-88da-f1cb7be84cf9",
+   "label": "Intravenous anaesthetic agents",
+   "misconception": "Etomidate is the safest induction agent for every critically ill patient.",
+   "correction": "Etomidate keeps blood pressure stable but suppresses adrenal steroid synthesis; ketamine is an alternative in shock, and choice depends on the patient.",
+   "kind": "overgeneralisation",
    "guidelineSensitive": false
   },
   {
@@ -3183,6 +3219,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:88e6d99c660af8bc",
+   "conceptId": "C-09002e9d-741c-470a-a1c6-7d14fee8944e",
+   "label": "Peripheral nerve blocks",
+   "misconception": "A peripheral nerve block cannot cause systemic toxicity because the drug stays local.",
+   "correction": "Large volumes near vessels can be absorbed or injected intravascularly; dose limits, aspiration, incremental injection and ultrasound guidance reduce the risk.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:011949f66f4f1081",
    "conceptId": "C-378f2d4b-13eb-4334-a983-f46baf5cfe40",
    "label": "Peripheral nerve injury",
@@ -3864,6 +3909,15 @@
    "misconception": "Loss of joint-position sense with a positive Romberg test points to a cerebellar lesion.",
    "correction": "Romberg positivity means sensory (dorsal column or peripheral) ataxia; cerebellar ataxia is present with eyes open too.",
    "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:e5de347bd9f1a229",
+   "conceptId": "C-8c86288f-c0ac-4189-9e4f-5bda3d6cde5f",
+   "label": "Spinal anaesthesia",
+   "misconception": "Hypotension after a spinal block is caused by the local anaesthetic acting on the heart.",
+   "correction": "It is caused by sympathetic block producing vasodilatation and reduced venous return; treat with fluids, vasopressors and left uterine displacement in pregnancy.",
+   "kind": "mechanism",
    "guidelineSensitive": false
   },
   {

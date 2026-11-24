@@ -371,6 +371,38 @@
    "reason": "Advance directives are an end-of-life ethics tool"
   },
   {
+   "prerequisiteConceptId": "C-40254681-d70d-4a9e-8187-c244f0bddb24",
+   "conceptId": "C-89e2b851-2061-4559-96d7-1d70abea88d0",
+   "prerequisiteLabel": "Airway anatomy",
+   "label": "Advanced airway management",
+   "strength": "essential",
+   "reason": "Laryngoscopy and LMA placement depend on airway anatomy (AS4.2)"
+  },
+  {
+   "prerequisiteConceptId": "C-631d3d1e-fb07-4737-882b-eb04c235c283",
+   "conceptId": "C-89e2b851-2061-4559-96d7-1d70abea88d0",
+   "prerequisiteLabel": "Airway management",
+   "label": "Advanced airway management",
+   "strength": "essential",
+   "reason": "Basic airway opening and BVM come before intubation and LMA (AS11.3–11.5)"
+  },
+  {
+   "prerequisiteConceptId": "C-34a9dc15-a0b4-455e-a98a-c2278aa0bbaa",
+   "conceptId": "C-89e2b851-2061-4559-96d7-1d70abea88d0",
+   "prerequisiteLabel": "Skeletal muscle relaxants",
+   "label": "Advanced airway management",
+   "strength": "helpful",
+   "reason": "Intubation is usually facilitated by neuromuscular blockade"
+  },
+  {
+   "prerequisiteConceptId": "C-89e2b851-2061-4559-96d7-1d70abea88d0",
+   "conceptId": "C-15805602-d17d-4221-a430-90f6903af241",
+   "prerequisiteLabel": "Advanced airway management",
+   "label": "Advanced life support",
+   "strength": "helpful",
+   "reason": "Advanced airway is part of ALS"
+  },
+  {
    "prerequisiteConceptId": "C-5e4feff5-7ba5-4dd9-89eb-0f1f8c48c5a8",
    "conceptId": "C-15805602-d17d-4221-a430-90f6903af241",
    "prerequisiteLabel": "Basic life support",
@@ -4435,6 +4467,38 @@
    "reason": "Study designs apply epidemiological principles"
   },
   {
+   "prerequisiteConceptId": "C-79f23c83-7a13-4fb6-bca4-3bf235d45e8b",
+   "conceptId": "C-1776ef32-e59f-41a2-b934-9617be598aa6",
+   "prerequisiteLabel": "Local anaesthetics",
+   "label": "Epidural anaesthesia",
+   "strength": "essential",
+   "reason": "Drug choice, volume and toxicity limits determine the block"
+  },
+  {
+   "prerequisiteConceptId": "C-325ccfa8-97bc-4139-b9dc-6c25703fca32",
+   "conceptId": "C-1776ef32-e59f-41a2-b934-9617be598aa6",
+   "prerequisiteLabel": "Regional anaesthesia",
+   "label": "Epidural anaesthesia",
+   "strength": "essential",
+   "reason": "Principles of regional anaesthesia come before the specific neuraxial technique (AS5.1)"
+  },
+  {
+   "prerequisiteConceptId": "C-8c86288f-c0ac-4189-9e4f-5bda3d6cde5f",
+   "conceptId": "C-1776ef32-e59f-41a2-b934-9617be598aa6",
+   "prerequisiteLabel": "Spinal anaesthesia",
+   "label": "Epidural anaesthesia",
+   "strength": "helpful",
+   "reason": "Combined spinal-epidural and caudal blocks build on the spinal technique"
+  },
+  {
+   "prerequisiteConceptId": "C-93e27c6b-ea9f-437a-98d2-45e33e8d1987",
+   "conceptId": "C-1776ef32-e59f-41a2-b934-9617be598aa6",
+   "prerequisiteLabel": "Vertebral canal",
+   "label": "Epidural anaesthesia",
+   "strength": "essential",
+   "reason": "Epidural space anatomy defines the technique (AS5.2)"
+  },
+  {
    "prerequisiteConceptId": "C-235bc332-ab2a-463a-955a-ce8a5c7e071e",
    "conceptId": "C-7babeef7-2657-4f54-8169-e9d4366c31eb",
    "prerequisiteLabel": "Larynx",
@@ -5233,6 +5297,22 @@
    "label": "General anaesthesia",
    "strength": "essential",
    "reason": "General anaesthesia uses anaesthetic drugs"
+  },
+  {
+   "prerequisiteConceptId": "C-f8699868-4806-474b-ad18-6357b8eeaa4f",
+   "conceptId": "C-8c98d763-c79b-4ff8-9fab-69c58da26b0b",
+   "prerequisiteLabel": "Inhalational anaesthetic agents",
+   "label": "General anaesthesia",
+   "strength": "essential",
+   "reason": "Maintenance commonly uses inhalational agents (AS4.3)"
+  },
+  {
+   "prerequisiteConceptId": "C-a232bb28-5a0b-4606-88da-f1cb7be84cf9",
+   "conceptId": "C-8c98d763-c79b-4ff8-9fab-69c58da26b0b",
+   "prerequisiteLabel": "Intravenous anaesthetic agents",
+   "label": "General anaesthesia",
+   "strength": "essential",
+   "reason": "Induction uses IV agents (AS4.3)"
   },
   {
    "prerequisiteConceptId": "C-42d10d08-8461-450a-9b9d-965190bd6dd4",
@@ -6851,6 +6931,14 @@
    "reason": "The canal passes through the abdominal wall"
   },
   {
+   "prerequisiteConceptId": "C-363e5b94-17a7-4bd3-b1e1-523d3bbf25b0",
+   "conceptId": "C-f8699868-4806-474b-ad18-6357b8eeaa4f",
+   "prerequisiteLabel": "General anaesthetics",
+   "label": "Inhalational anaesthetic agents",
+   "strength": "essential",
+   "reason": "Classification of general anaesthetics frames the inhalational agents (AS4.1, PH3.1)"
+  },
+  {
    "prerequisiteConceptId": "C-8ce2dc1d-fe58-4fd5-baa8-c6ab09e4c0cb",
    "conceptId": "C-be004069-4feb-4a3c-b87d-7d59e4193ae0",
    "prerequisiteLabel": "Drugs for asthma and COPD",
@@ -7017,6 +7105,14 @@
    "label": "Intrauterine fetal death",
    "strength": "helpful",
    "reason": "Placental failure is a cause of fetal death"
+  },
+  {
+   "prerequisiteConceptId": "C-363e5b94-17a7-4bd3-b1e1-523d3bbf25b0",
+   "conceptId": "C-a232bb28-5a0b-4606-88da-f1cb7be84cf9",
+   "prerequisiteLabel": "General anaesthetics",
+   "label": "Intravenous anaesthetic agents",
+   "strength": "essential",
+   "reason": "Classification of general anaesthetics frames the IV agents (AS4.1, PH3.1)"
   },
   {
    "prerequisiteConceptId": "C-ccc56e83-719b-41db-8752-a697db197db9",
@@ -8001,6 +8097,14 @@
    "label": "Mechanical ventilation",
    "strength": "helpful",
    "reason": "Ventilation changes PaCO2 and respiratory acid-base state"
+  },
+  {
+   "prerequisiteConceptId": "C-89e2b851-2061-4559-96d7-1d70abea88d0",
+   "conceptId": "C-c87c25b9-8c2f-4870-9fbc-6095b024201e",
+   "prerequisiteLabel": "Advanced airway management",
+   "label": "Mechanical ventilation",
+   "strength": "essential",
+   "reason": "Invasive ventilation needs a secured airway (AS11.6)"
   },
   {
    "prerequisiteConceptId": "C-9a9ed63b-22c0-40fb-a77f-7c2a85b87172",
@@ -10195,6 +10299,30 @@
    "reason": "Smear interpretation uses normal blood components"
   },
   {
+   "prerequisiteConceptId": "C-fd98490f-7f44-4daf-abfb-3b3caa66da0a",
+   "conceptId": "C-09002e9d-741c-470a-a1c6-7d14fee8944e",
+   "prerequisiteLabel": "Brachial plexus",
+   "label": "Peripheral nerve blocks",
+   "strength": "essential",
+   "reason": "Brachial plexus blocks need its correlative anatomy (AS5.2, AS5.6)"
+  },
+  {
+   "prerequisiteConceptId": "C-79f23c83-7a13-4fb6-bca4-3bf235d45e8b",
+   "conceptId": "C-09002e9d-741c-470a-a1c6-7d14fee8944e",
+   "prerequisiteLabel": "Local anaesthetics",
+   "label": "Peripheral nerve blocks",
+   "strength": "essential",
+   "reason": "Maximum safe doses and toxicity apply to every block"
+  },
+  {
+   "prerequisiteConceptId": "C-325ccfa8-97bc-4139-b9dc-6c25703fca32",
+   "conceptId": "C-09002e9d-741c-470a-a1c6-7d14fee8944e",
+   "prerequisiteLabel": "Regional anaesthesia",
+   "label": "Peripheral nerve blocks",
+   "strength": "essential",
+   "reason": "Principles of regional anaesthesia come before specific blocks (AS5.1, AS5.3)"
+  },
+  {
    "prerequisiteConceptId": "C-e1472f82-88f8-4666-ad20-0bdfdf9877d3",
    "conceptId": "C-378f2d4b-13eb-4334-a983-f46baf5cfe40",
    "prerequisiteLabel": "Peripheral nervous system",
@@ -12193,6 +12321,38 @@
    "label": "Speech",
    "strength": "essential",
    "reason": "Speech disorders localise to cortical areas"
+  },
+  {
+   "prerequisiteConceptId": "C-79f23c83-7a13-4fb6-bca4-3bf235d45e8b",
+   "conceptId": "C-8c86288f-c0ac-4189-9e4f-5bda3d6cde5f",
+   "prerequisiteLabel": "Local anaesthetics",
+   "label": "Spinal anaesthesia",
+   "strength": "essential",
+   "reason": "Drug, dose and baricity determine the block"
+  },
+  {
+   "prerequisiteConceptId": "C-325ccfa8-97bc-4139-b9dc-6c25703fca32",
+   "conceptId": "C-8c86288f-c0ac-4189-9e4f-5bda3d6cde5f",
+   "prerequisiteLabel": "Regional anaesthesia",
+   "label": "Spinal anaesthesia",
+   "strength": "essential",
+   "reason": "Principles of regional anaesthesia come before the specific neuraxial technique (AS5.1)"
+  },
+  {
+   "prerequisiteConceptId": "C-01e6f2e6-b01e-418d-9e72-93bdb1989770",
+   "conceptId": "C-8c86288f-c0ac-4189-9e4f-5bda3d6cde5f",
+   "prerequisiteLabel": "Spinal cord extent and termination",
+   "label": "Spinal anaesthesia",
+   "strength": "essential",
+   "reason": "The cord ends at L1–L2, so spinals are given below it"
+  },
+  {
+   "prerequisiteConceptId": "C-93e27c6b-ea9f-437a-98d2-45e33e8d1987",
+   "conceptId": "C-8c86288f-c0ac-4189-9e4f-5bda3d6cde5f",
+   "prerequisiteLabel": "Vertebral canal",
+   "label": "Spinal anaesthesia",
+   "strength": "essential",
+   "reason": "Subarachnoid space anatomy defines the injection site (AS5.2)"
   },
   {
    "prerequisiteConceptId": "C-08a4114f-30af-45d9-a329-a0b0c82ea87f",

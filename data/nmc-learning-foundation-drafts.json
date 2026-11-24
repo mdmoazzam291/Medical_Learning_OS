@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "draftVersion": "mbbs-foundation:original-objectives@29",
+ "draftVersion": "mbbs-foundation:original-objectives@30",
  "authoredCatalogVersion": 448,
  "sourceEdition": "nmc-cbme-2024-09-12",
  "sourceSha256": "aa601690b9e92b74f7412973a70969539e93210b41829018f052059bbf5ae23c",
@@ -2877,7 +2877,7 @@
    "wording": "Explain the physiological rationale for oxygen therapy.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "dbf5bedaf07f3bb18cd7c0a020b77175dec03057f005db2ae3251f391fd382db",
+   "canonicalIdentitySha256": "5891a92d1b19e5aa7684dc8a1ffaa5cad42babe09e245c46e86fb25e391df6ed",
    "assessability": "in-app",
    "taskFacets": [
     "mechanism",
@@ -5048,7 +5048,7 @@
    "wording": "Demonstrate recognition, activation of help, CPR and AED use in simulation against the approved course checklist.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "f653c4b60fcc6929ddd816ea61f82b3860b8c67dc785cd1960662f229db7863d",
+   "canonicalIdentitySha256": "931bc3bc90217cda26dfc08ff1b454212cbbc90c8e1d2a7e9160989cb89e7668",
    "assessability": "in-app-partial",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -33246,7 +33246,7 @@
    "wording": "Explain indications and demonstrate age-appropriate basic life support in adult, child and neonatal simulations.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "f653c4b60fcc6929ddd816ea61f82b3860b8c67dc785cd1960662f229db7863d",
+   "canonicalIdentitySha256": "931bc3bc90217cda26dfc08ff1b454212cbbc90c8e1d2a7e9160989cb89e7668",
    "assessability": "in-app-partial",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -33269,7 +33269,7 @@
    "wording": "Demonstrate adult and paediatric advanced life support in simulation using approved algorithms and team roles.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "ca8e3b673fbe354192f80677cda1d541213b010e36b55971e90c7b57d3f45e82",
+   "canonicalIdentitySha256": "1f0c3ec71ae89c4e540908636598495af023b95847722f87ba676298ec16c2ce",
    "assessability": "in-app-partial",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -33294,7 +33294,7 @@
    "wording": "Outline risk assessment, optimization and communication before surgery.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "16b757cb0e119916686be48f8c6c10b32d6fa3008e5a1e3e6930c93c54d3cd95",
+   "canonicalIdentitySha256": "cfe818bff7442b41a93f04aac627b32cbf354900fbb49ee2516e8568ad02dfaf",
    "assessability": "in-app",
    "taskFacets": [
     "ethics-communication-safety"
@@ -33321,7 +33321,7 @@
    "wording": "Elicit, present and document relevant medical, medication and anaesthetic history in simulation.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "16b757cb0e119916686be48f8c6c10b32d6fa3008e5a1e3e6930c93c54d3cd95",
+   "canonicalIdentitySha256": "cfe818bff7442b41a93f04aac627b32cbf354900fbb49ee2516e8568ad02dfaf",
    "assessability": "in-app-partial",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -33346,7 +33346,7 @@
    "wording": "Perform and document a focused examination including airway and cardiopulmonary assessment.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "16b757cb0e119916686be48f8c6c10b32d6fa3008e5a1e3e6930c93c54d3cd95",
+   "canonicalIdentitySha256": "cfe818bff7442b41a93f04aac627b32cbf354900fbb49ee2516e8568ad02dfaf",
    "assessability": "in-app-partial",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -33371,7 +33371,7 @@
    "wording": "Select and interpret tests based on patient factors and the proposed operation.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "16b757cb0e119916686be48f8c6c10b32d6fa3008e5a1e3e6930c93c54d3cd95",
+   "canonicalIdentitySha256": "cfe818bff7442b41a93f04aac627b32cbf354900fbb49ee2516e8568ad02dfaf",
    "assessability": "in-app-partial",
    "taskFacets": [
     "interpretation",
@@ -33399,7 +33399,7 @@
    "wording": "Integrate assessment findings and justify proceeding, optimizing or escalating a simulated case.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "16b757cb0e119916686be48f8c6c10b32d6fa3008e5a1e3e6930c93c54d3cd95",
+   "canonicalIdentitySha256": "cfe818bff7442b41a93f04aac627b32cbf354900fbb49ee2516e8568ad02dfaf",
    "assessability": "in-app-partial",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -33500,7 +33500,7 @@
    "wording": "Observe or review a demonstration and describe preparation, induction and maintenance checkpoints.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "0936d719ad6cd67624913871c0ba2cad0692c79b9ea07895b2e3e7a05b3a3f54",
+   "canonicalIdentitySha256": "f6aa1863462e185e92e94ccf5a7564919432dcb5a1391990589545dac9ea35e5",
    "assessability": "in-app-partial",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -33523,7 +33523,7 @@
    "wording": "Observe a perioperative demonstration and explain measures used to maintain ventilation, circulation and temperature.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "0936d719ad6cd67624913871c0ba2cad0692c79b9ea07895b2e3e7a05b3a3f54",
+   "canonicalIdentitySha256": "f6aa1863462e185e92e94ccf5a7564919432dcb5a1391990589545dac9ea35e5",
    "assessability": "in-app-partial",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -33546,7 +33546,7 @@
    "wording": "Observe monitor setup and explain the purpose and interpretation of representative readings.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "08b41bac2bc14b5ae1b7db28f4519c6df5cec9c37d6e216094ad345a0a67fdfa",
+   "canonicalIdentitySha256": "b8c72b28da4f611c1d758a88191b401702f976c938adadf506dfd6f65674a654",
    "assessability": "in-app",
    "taskFacets": [
     "interpretation"
@@ -33756,7 +33756,7 @@
    "wording": "Outline recovery assessment and resuscitation priorities in a simulated deterioration.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "b7aa203c27c66c1f3cf2a4605c95e5552b8cfdde0d842d41e9580f9754ba6bb2",
+   "canonicalIdentitySha256": "2dbfd313d40ba856a4b92f5013c6bffe377ad497880a723a9ac3ea9e60dcdd95",
    "assessability": "in-app",
    "taskFacets": [
     "emergency-priority"
@@ -33781,7 +33781,7 @@
    "wording": "Identify observed crash cart contents and explain the use of key recovery equipment.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "b7aa203c27c66c1f3cf2a4605c95e5552b8cfdde0d842d41e9580f9754ba6bb2",
+   "canonicalIdentitySha256": "2dbfd313d40ba856a4b92f5013c6bffe377ad497880a723a9ac3ea9e60dcdd95",
    "assessability": "in-app",
    "taskFacets": [
     "recall"
@@ -33808,7 +33808,7 @@
    "wording": "Recognize representative postoperative complications and justify initial assessment and escalation.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "b7aa203c27c66c1f3cf2a4605c95e5552b8cfdde0d842d41e9580f9754ba6bb2",
+   "canonicalIdentitySha256": "2dbfd313d40ba856a4b92f5013c6bffe377ad497880a723a9ac3ea9e60dcdd95",
    "assessability": "in-app",
    "taskFacets": [
     "complication"
@@ -33911,7 +33911,7 @@
    "wording": "Describe an observed or simulated structured assessment and stabilization of an unconscious patient.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "ac716da98ae9e2becbfc30d625faeb0013cf93818a1b54cede9a7eb11293864d",
+   "canonicalIdentitySha256": "f4e3e9693172b6d7029371bcc47807b982aeed44a64b633383c6efbc26261761",
    "assessability": "in-app",
    "taskFacets": [
     "recall"
@@ -33936,7 +33936,7 @@
    "wording": "Observe setup and explain circuit checks, initial settings and alarm verification.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "3982f144896c687b5d4465ed9a12ed5a554f670970421fadfa516f60419035d9",
+   "canonicalIdentitySha256": "92cb1b9e09538413d8b8a4be09156fa48b9d72956f96bf165debbad44b069deb",
    "assessability": "in-app-partial",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -33959,7 +33959,7 @@
    "wording": "Explain major settings and demonstrate how changes affect ventilation and oxygenation in simulation.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "3982f144896c687b5d4465ed9a12ed5a554f670970421fadfa516f60419035d9",
+   "canonicalIdentitySha256": "92cb1b9e09538413d8b8a4be09156fa48b9d72956f96bf165debbad44b069deb",
    "assessability": "in-app-partial",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -34063,7 +34063,7 @@
    "wording": "Explain how assessment, goals and treatment burden inform multimodal pain care.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "75687e31dd87b8702051bd63a575ff27f892d1a2340abfe6c40c0b7394042340",
+   "canonicalIdentitySha256": "87c0c1e7ccc9d47ec970b58b6ebc01df5aa0ed3fc8eab5edfa3e605b47e96ea2",
    "assessability": "in-app",
    "taskFacets": [
     "treatment-selection"
@@ -34090,7 +34090,7 @@
    "wording": "Use a simulated case to discuss symptom relief, reassessment and patient preferences near the end of life.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "75687e31dd87b8702051bd63a575ff27f892d1a2340abfe6c40c0b7394042340",
+   "canonicalIdentitySha256": "87c0c1e7ccc9d47ec970b58b6ebc01df5aa0ed3fc8eab5edfa3e605b47e96ea2",
    "assessability": "in-app",
    "taskFacets": [
     "treatment-selection"
@@ -34115,7 +34115,7 @@
    "wording": "Demonstrate peripheral cannulation and safe disposal in simulation.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "af3de631d9eb49951a1f96abb8598e86357aa16168269c381588c0b429218acd",
+   "canonicalIdentitySha256": "c3c6277e26b83571790d33a543e70fc63147227b94029c69e4b1a52a3134e71c",
    "assessability": "in-app-partial",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -34138,7 +34138,7 @@
    "wording": "Demonstrate preparation and central venous access on a task trainer with supervision.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "af3de631d9eb49951a1f96abb8598e86357aa16168269c381588c0b429218acd",
+   "canonicalIdentitySha256": "c3c6277e26b83571790d33a543e70fc63147227b94029c69e4b1a52a3134e71c",
    "assessability": "in-app-partial",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -34161,7 +34161,7 @@
    "wording": "Explain how clinical findings and procedure context guide fluid selection and reassessment.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "ce0181e8e0058a9ad3aeb0cee80e57d591ce84a3a550dbe4cf4da175d1de2cef",
+   "canonicalIdentitySha256": "425a3b6e3f1cd1d1b3454bdf460b20792724b00f57e1debc14062a655c4fad03",
    "assessability": "in-app",
    "taskFacets": [
     "treatment-selection"
@@ -34321,7 +34321,7 @@
    "wording": "Select and demonstrate setup of nasal cannula, simple mask, Venturi mask, non-rebreather, bag-mask and high-flow nasal oxygen in simulation.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "dbf5bedaf07f3bb18cd7c0a020b77175dec03057f005db2ae3251f391fd382db",
+   "canonicalIdentitySha256": "5891a92d1b19e5aa7684dc8a1ffaa5cad42babe09e245c46e86fb25e391df6ed",
    "assessability": "in-app-partial",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -34346,7 +34346,7 @@
    "wording": "Demonstrate adjustment of flow and inspired oxygen and explain monitoring and safety checks.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "dbf5bedaf07f3bb18cd7c0a020b77175dec03057f005db2ae3251f391fd382db",
+   "canonicalIdentitySha256": "5891a92d1b19e5aa7684dc8a1ffaa5cad42babe09e245c46e86fb25e391df6ed",
    "assessability": "in-app-partial",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -34369,7 +34369,7 @@
    "wording": "Demonstrate head tilt, chin lift and jaw thrust on a simulator and explain selection.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "71ec0c46d840d349b800bbfeabca527afd0f201c6bdaccd006efdd8838a31cc1",
+   "canonicalIdentitySha256": "af285db5ef1adeafbffe2ea4a1054751047dc6a97dc92204abd467565323a013",
    "assessability": "in-app-partial",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -34392,7 +34392,7 @@
    "wording": "Demonstrate selection, sizing and insertion of oropharyngeal and nasopharyngeal airways on a simulator.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "71ec0c46d840d349b800bbfeabca527afd0f201c6bdaccd006efdd8838a31cc1",
+   "canonicalIdentitySha256": "af285db5ef1adeafbffe2ea4a1054751047dc6a97dc92204abd467565323a013",
    "assessability": "in-app-partial",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -34415,7 +34415,7 @@
    "wording": "Explain indications and demonstrate an advanced airway sequence on a simulator, including confirmation and reassessment.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "71ec0c46d840d349b800bbfeabca527afd0f201c6bdaccd006efdd8838a31cc1",
+   "canonicalIdentitySha256": "af285db5ef1adeafbffe2ea4a1054751047dc6a97dc92204abd467565323a013",
    "assessability": "in-app-partial",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -35785,7 +35785,7 @@
    "wording": "Assess patient and procedural risks and explain optimization and escalation criteria.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "16b757cb0e119916686be48f8c6c10b32d6fa3008e5a1e3e6930c93c54d3cd95",
+   "canonicalIdentitySha256": "cfe818bff7442b41a93f04aac627b32cbf354900fbb49ee2516e8568ad02dfaf",
    "assessability": "in-app",
    "taskFacets": [
     "investigation-selection"
@@ -35838,7 +35838,7 @@
    "wording": "Demonstrate basic airway maintenance and reassessment on a mannequin.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "71ec0c46d840d349b800bbfeabca527afd0f201c6bdaccd006efdd8838a31cc1",
+   "canonicalIdentitySha256": "af285db5ef1adeafbffe2ea4a1054751047dc6a97dc92204abd467565323a013",
    "assessability": "in-app-partial",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -35964,7 +35964,7 @@
    "wording": "Estimate requirements and losses and justify replacement and reassessment in sample cases.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "ce0181e8e0058a9ad3aeb0cee80e57d591ce84a3a550dbe4cf4da175d1de2cef",
+   "canonicalIdentitySha256": "425a3b6e3f1cd1d1b3454bdf460b20792724b00f57e1debc14062a655c4fad03",
    "assessability": "in-app",
    "taskFacets": [
     "treatment-selection"
@@ -36301,7 +36301,7 @@
    "wording": "Demonstrate BLS and coordinated transport of an injured person in simulation.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "f653c4b60fcc6929ddd816ea61f82b3860b8c67dc785cd1960662f229db7863d",
+   "canonicalIdentitySha256": "931bc3bc90217cda26dfc08ff1b454212cbbc90c8e1d2a7e9160989cb89e7668",
    "assessability": "in-app-partial",
    "taskFacets": [
     "mechanism"
@@ -44206,7 +44206,7 @@
    "wording": "Demonstrate paediatric peripheral cannulation and safety checks on a model.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "af3de631d9eb49951a1f96abb8598e86357aa16168269c381588c0b429218acd",
+   "canonicalIdentitySha256": "c3c6277e26b83571790d33a543e70fc63147227b94029c69e4b1a52a3134e71c",
    "assessability": "in-app-partial",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -44229,7 +44229,7 @@
    "wording": "Demonstrate cannulation, safety checks and documentation on a model.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "af3de631d9eb49951a1f96abb8598e86357aa16168269c381588c0b429218acd",
+   "canonicalIdentitySha256": "c3c6277e26b83571790d33a543e70fc63147227b94029c69e4b1a52a3134e71c",
    "assessability": "offline-only",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -44252,7 +44252,7 @@
    "wording": "Secure peripheral IV access and demonstrate safety checks in simulation.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "af3de631d9eb49951a1f96abb8598e86357aa16168269c381588c0b429218acd",
+   "canonicalIdentitySha256": "c3c6277e26b83571790d33a543e70fc63147227b94029c69e4b1a52a3134e71c",
    "assessability": "offline-only",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -46847,7 +46847,7 @@
    "wording": "Describe the aetiopathogenesis of coma in children, prioritise stabilisation and use focused findings to organise the differential, investigation and management.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "ac716da98ae9e2becbfc30d625faeb0013cf93818a1b54cede9a7eb11293864d",
+   "canonicalIdentitySha256": "f4e3e9693172b6d7029371bcc47807b982aeed44a64b633383c6efbc26261761",
    "assessability": "in-app",
    "taskFacets": [
     "differential",
@@ -46876,7 +46876,7 @@
    "wording": "Assess consciousness and provide emergency care for convulsions or coma, including positioning with and without suspected trauma, in simulation.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "ac716da98ae9e2becbfc30d625faeb0013cf93818a1b54cede9a7eb11293864d",
+   "canonicalIdentitySha256": "f4e3e9693172b6d7029371bcc47807b982aeed44a64b633383c6efbc26261761",
    "assessability": "offline-only",
    "taskFacets": [
     "emergency-priority"
@@ -46903,7 +46903,7 @@
    "wording": "Compare paediatric oxygen delivery modes and explain selection and monitoring.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "dbf5bedaf07f3bb18cd7c0a020b77175dec03057f005db2ae3251f391fd382db",
+   "canonicalIdentitySha256": "5891a92d1b19e5aa7684dc8a1ffaa5cad42babe09e245c46e86fb25e391df6ed",
    "assessability": "in-app",
    "taskFacets": [
     "treatment-selection"
@@ -46930,7 +46930,7 @@
    "wording": "Observe representative delivery methods and describe setup and safety checks.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "dbf5bedaf07f3bb18cd7c0a020b77175dec03057f005db2ae3251f391fd382db",
+   "canonicalIdentitySha256": "5891a92d1b19e5aa7684dc8a1ffaa5cad42babe09e245c46e86fb25e391df6ed",
    "assessability": "in-app-partial",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -46955,7 +46955,7 @@
    "wording": "Assess airway and breathing and administer oxygen using correct technique and flow for a simulated child.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "dbf5bedaf07f3bb18cd7c0a020b77175dec03057f005db2ae3251f391fd382db",
+   "canonicalIdentitySha256": "5891a92d1b19e5aa7684dc8a1ffaa5cad42babe09e245c46e86fb25e391df6ed",
    "assessability": "offline-only",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -46978,7 +46978,7 @@
    "wording": "Assess airway and breathing and demonstrate age-appropriate airway positioning for an infant and child.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "71ec0c46d840d349b800bbfeabca527afd0f201c6bdaccd006efdd8838a31cc1",
+   "canonicalIdentitySha256": "af285db5ef1adeafbffe2ea4a1054751047dc6a97dc92204abd467565323a013",
    "assessability": "offline-only",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -47001,7 +47001,7 @@
    "wording": "Assess airway and breathing and perform bag-mask ventilation with mask seal and reassessment on a simulator.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "71ec0c46d840d349b800bbfeabca527afd0f201c6bdaccd006efdd8838a31cc1",
+   "canonicalIdentitySha256": "af285db5ef1adeafbffe2ea4a1054751047dc6a97dc92204abd467565323a013",
    "assessability": "offline-only",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -47105,7 +47105,7 @@
    "wording": "Demonstrate paediatric BLS on a mannequin using the approved checklist.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "f653c4b60fcc6929ddd816ea61f82b3860b8c67dc785cd1960662f229db7863d",
+   "canonicalIdentitySha256": "931bc3bc90217cda26dfc08ff1b454212cbbc90c8e1d2a7e9160989cb89e7668",
    "assessability": "offline-only",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -60719,7 +60719,7 @@
    "wording": "Observe and take an assigned role in a supervised ACLS exercise.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "ca8e3b673fbe354192f80677cda1d541213b010e36b55971e90c7b57d3f45e82",
+   "canonicalIdentitySha256": "1f0c3ec71ae89c4e540908636598495af023b95847722f87ba676298ec16c2ce",
    "assessability": "in-app-partial",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -60744,7 +60744,7 @@
    "wording": "Demonstrate adult BLS on a mannequin.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "f653c4b60fcc6929ddd816ea61f82b3860b8c67dc785cd1960662f229db7863d",
+   "canonicalIdentitySha256": "931bc3bc90217cda26dfc08ff1b454212cbbc90c8e1d2a7e9160989cb89e7668",
    "assessability": "offline-only",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -61318,7 +61318,7 @@
    "wording": "Explain supportive care, oxygen monitoring and indications for ventilatory escalation.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "dbf5bedaf07f3bb18cd7c0a020b77175dec03057f005db2ae3251f391fd382db",
+   "canonicalIdentitySha256": "5891a92d1b19e5aa7684dc8a1ffaa5cad42babe09e245c46e86fb25e391df6ed",
    "assessability": "in-app",
    "taskFacets": [
     "treatment-selection"
@@ -65107,7 +65107,7 @@
    "wording": "Explain indications and demonstrate insertion and documentation in simulation.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "af3de631d9eb49951a1f96abb8598e86357aa16168269c381588c0b429218acd",
+   "canonicalIdentitySha256": "c3c6277e26b83571790d33a543e70fc63147227b94029c69e4b1a52a3134e71c",
    "assessability": "offline-only",
    "taskFacets": [],
    "reviewState": "auto-checked",
@@ -66545,7 +66545,7 @@
    "wording": "Identify common physical and psychosocial concerns and explain person-centred care priorities.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "75687e31dd87b8702051bd63a575ff27f892d1a2340abfe6c40c0b7394042340",
+   "canonicalIdentitySha256": "87c0c1e7ccc9d47ec970b58b6ebc01df5aa0ed3fc8eab5edfa3e605b47e96ea2",
    "assessability": "in-app",
    "taskFacets": [
     "recall"
@@ -66572,7 +66572,7 @@
    "wording": "Distinguish treatment goals and explain when palliative care can accompany disease-directed therapy.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "75687e31dd87b8702051bd63a575ff27f892d1a2340abfe6c40c0b7394042340",
+   "canonicalIdentitySha256": "87c0c1e7ccc9d47ec970b58b6ebc01df5aa0ed3fc8eab5edfa3e605b47e96ea2",
    "assessability": "in-app",
    "taskFacets": [
     "differential",
@@ -66600,7 +66600,7 @@
    "wording": "Compare pharmacological and nonpharmacological approaches to common symptoms and distress.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "75687e31dd87b8702051bd63a575ff27f892d1a2340abfe6c40c0b7394042340",
+   "canonicalIdentitySha256": "87c0c1e7ccc9d47ec970b58b6ebc01df5aa0ed3fc8eab5edfa3e605b47e96ea2",
    "assessability": "in-app",
    "taskFacets": [
     "treatment-selection"
@@ -73068,7 +73068,7 @@
    "wording": "Discuss the principles and use of oxygen therapy in hospital and at home.",
    "authorship": "ai_generated_original",
    "status": "draft",
-   "canonicalIdentitySha256": "dbf5bedaf07f3bb18cd7c0a020b77175dec03057f005db2ae3251f391fd382db",
+   "canonicalIdentitySha256": "5891a92d1b19e5aa7684dc8a1ffaa5cad42babe09e245c46e86fb25e391df6ed",
    "assessability": "in-app",
    "taskFacets": [
     "treatment-selection"
@@ -74643,6 +74643,341 @@
    "taskFacets": [
     "differential",
     "mechanism"
+   ],
+   "reviewState": "auto-checked",
+   "reviewFindings": []
+  },
+  {
+   "objective": {
+    "objectiveId": "lo:0cb2bc5c5ca4aacd:mechanism:27091888",
+    "objectiveVersionId": "lo:0cb2bc5c5ca4aacd:mechanism:27091888@1",
+    "conceptId": "C-8c86288f-c0ac-4189-9e4f-5bda3d6cde5f",
+    "task": "drug-safety",
+    "depth": "knows-how",
+    "context": {
+     "jurisdiction": "not-specified",
+     "population": "not-specified",
+     "setting": "medical-education"
+    },
+    "prerequisites": [
+     "lo:0cb2bc5c5ca4aacd:mechanism:cc8bab42@1"
+    ]
+   },
+   "wording": "Explain the indications, contraindications and principles of spinal (subarachnoid) anaesthesia and how the level of block is achieved.",
+   "authorship": "ai_generated_original",
+   "status": "draft",
+   "canonicalIdentitySha256": "407cbe1946bfaa25ae2ccf8bbd9e39fe46f54298e66f833942faa711919ca9e1",
+   "assessability": "in-app",
+   "taskFacets": [
+    "drug-safety"
+   ],
+   "reviewState": "auto-checked",
+   "reviewFindings": []
+  },
+  {
+   "objective": {
+    "objectiveId": "lo:0cb2bc5c5ca4aacd:mechanism:cc8bab42",
+    "objectiveVersionId": "lo:0cb2bc5c5ca4aacd:mechanism:cc8bab42@1",
+    "conceptId": "C-8c86288f-c0ac-4189-9e4f-5bda3d6cde5f",
+    "task": "mechanism",
+    "depth": "knows-how",
+    "context": {
+     "jurisdiction": "not-specified",
+     "population": "not-specified",
+     "setting": "medical-education"
+    },
+    "prerequisites": []
+   },
+   "wording": "Relate the anatomy of the vertebral canal, subarachnoid space and spinal cord termination to the site and safety of spinal anaesthesia.",
+   "authorship": "ai_generated_original",
+   "status": "draft",
+   "canonicalIdentitySha256": "407cbe1946bfaa25ae2ccf8bbd9e39fe46f54298e66f833942faa711919ca9e1",
+   "assessability": "in-app",
+   "taskFacets": [
+    "mechanism"
+   ],
+   "reviewState": "auto-checked",
+   "reviewFindings": []
+  },
+  {
+   "objective": {
+    "objectiveId": "lo:421a8f338dafd98b:mechanism:b7809b77",
+    "objectiveVersionId": "lo:421a8f338dafd98b:mechanism:b7809b77@1",
+    "conceptId": "C-1776ef32-e59f-41a2-b934-9617be598aa6",
+    "task": "mechanism",
+    "depth": "knows-how",
+    "context": {
+     "jurisdiction": "not-specified",
+     "population": "not-specified",
+     "setting": "medical-education"
+    },
+    "prerequisites": []
+   },
+   "wording": "Explain the indications and principles of epidural and combined spinal-epidural anaesthesia and analgesia, including labour analgesia.",
+   "authorship": "ai_generated_original",
+   "status": "draft",
+   "canonicalIdentitySha256": "e139a459d5cff244466af2608dfa7ceea6b0bc29bbdb6e5bd39bde7d1eff398d",
+   "assessability": "in-app",
+   "taskFacets": [
+    "mechanism"
+   ],
+   "reviewState": "auto-checked",
+   "reviewFindings": []
+  },
+  {
+   "objective": {
+    "objectiveId": "lo:421a8f338dafd98b:mechanism:0f18dee4",
+    "objectiveVersionId": "lo:421a8f338dafd98b:mechanism:0f18dee4@1",
+    "conceptId": "C-1776ef32-e59f-41a2-b934-9617be598aa6",
+    "task": "mechanism",
+    "depth": "knows-how",
+    "context": {
+     "jurisdiction": "not-specified",
+     "population": "not-specified",
+     "setting": "medical-education"
+    },
+    "prerequisites": []
+   },
+   "wording": "Relate the anatomy of the epidural space to the loss-of-resistance technique and the spread of epidural drugs.",
+   "authorship": "ai_generated_original",
+   "status": "draft",
+   "canonicalIdentitySha256": "e139a459d5cff244466af2608dfa7ceea6b0bc29bbdb6e5bd39bde7d1eff398d",
+   "assessability": "in-app",
+   "taskFacets": [
+    "mechanism"
+   ],
+   "reviewState": "auto-checked",
+   "reviewFindings": []
+  },
+  {
+   "objective": {
+    "objectiveId": "lo:421a8f338dafd98b:mechanism:21f5be6f",
+    "objectiveVersionId": "lo:421a8f338dafd98b:mechanism:21f5be6f@1",
+    "conceptId": "C-1776ef32-e59f-41a2-b934-9617be598aa6",
+    "task": "recall",
+    "depth": "knows-how",
+    "context": {
+     "jurisdiction": "not-specified",
+     "population": "not-specified",
+     "setting": "medical-education"
+    },
+    "prerequisites": []
+   },
+   "wording": "Describe the principles and steps of caudal epidural block in adults and children.",
+   "authorship": "ai_generated_original",
+   "status": "draft",
+   "canonicalIdentitySha256": "e139a459d5cff244466af2608dfa7ceea6b0bc29bbdb6e5bd39bde7d1eff398d",
+   "assessability": "in-app",
+   "taskFacets": [
+    "recall"
+   ],
+   "reviewState": "auto-checked",
+   "reviewFindings": []
+  },
+  {
+   "objective": {
+    "objectiveId": "lo:0b7e882ae6183e53:mechanism:ab40c7f9",
+    "objectiveVersionId": "lo:0b7e882ae6183e53:mechanism:ab40c7f9@1",
+    "conceptId": "C-09002e9d-741c-470a-a1c6-7d14fee8944e",
+    "task": "recall",
+    "depth": "knows-how",
+    "context": {
+     "jurisdiction": "not-specified",
+     "population": "not-specified",
+     "setting": "medical-education"
+    },
+    "prerequisites": []
+   },
+   "wording": "Describe the principles and steps of peripheral nerve blocks, including the role of ultrasound or nerve stimulator guidance.",
+   "authorship": "ai_generated_original",
+   "status": "draft",
+   "canonicalIdentitySha256": "6e7d61105a0b4dfee90d70a8b25b3a04835733fac5c1bede4c0b571565e2c29e",
+   "assessability": "in-app",
+   "taskFacets": [
+    "recall"
+   ],
+   "reviewState": "auto-checked",
+   "reviewFindings": []
+  },
+  {
+   "objective": {
+    "objectiveId": "lo:0b7e882ae6183e53:mechanism:4bcb4c8f",
+    "objectiveVersionId": "lo:0b7e882ae6183e53:mechanism:4bcb4c8f@1",
+    "conceptId": "C-09002e9d-741c-470a-a1c6-7d14fee8944e",
+    "task": "complication",
+    "depth": "knows-how",
+    "context": {
+     "jurisdiction": "not-specified",
+     "population": "not-specified",
+     "setting": "medical-education"
+    },
+    "prerequisites": [
+     "lo:0b7e882ae6183e53:mechanism:ab40c7f9@1"
+    ]
+   },
+   "wording": "Describe common blocks used in surgery, including brachial plexus blocks, their landmarks, indications and complications.",
+   "authorship": "ai_generated_original",
+   "status": "draft",
+   "canonicalIdentitySha256": "6e7d61105a0b4dfee90d70a8b25b3a04835733fac5c1bede4c0b571565e2c29e",
+   "assessability": "in-app",
+   "taskFacets": [
+    "complication"
+   ],
+   "reviewState": "auto-checked",
+   "reviewFindings": []
+  },
+  {
+   "objective": {
+    "objectiveId": "lo:40b694c7baf881ce:mechanism:3c9f1cea",
+    "objectiveVersionId": "lo:40b694c7baf881ce:mechanism:3c9f1cea@1",
+    "conceptId": "C-79f23c83-7a13-4fb6-bca4-3bf235d45e8b",
+    "task": "drug-safety",
+    "depth": "knows-how",
+    "context": {
+     "jurisdiction": "not-specified",
+     "population": "not-specified",
+     "setting": "medical-education"
+    },
+    "prerequisites": [
+     "lo:81736bff120f5930:procedural-skill:22387739@1"
+    ]
+   },
+   "wording": "Describe the local anaesthetic drugs and adjuvants used in regional anaesthesia, their maximum safe doses and the recognition of systemic toxicity.",
+   "authorship": "ai_generated_original",
+   "status": "draft",
+   "canonicalIdentitySha256": "4eb96e1e4e433f3d166a58d6584b27703055cc23ac193fcdc8426a5c520e583e",
+   "assessability": "in-app",
+   "taskFacets": [
+    "drug-safety"
+   ],
+   "reviewState": "auto-checked",
+   "reviewFindings": []
+  },
+  {
+   "objective": {
+    "objectiveId": "lo:725a026604b6943c:mechanism:58e18b1c",
+    "objectiveVersionId": "lo:725a026604b6943c:mechanism:58e18b1c@1",
+    "conceptId": "C-a232bb28-5a0b-4606-88da-f1cb7be84cf9",
+    "task": "recall",
+    "depth": "knows-how",
+    "context": {
+     "jurisdiction": "not-specified",
+     "population": "not-specified",
+     "setting": "medical-education"
+    },
+    "prerequisites": []
+   },
+   "wording": "Describe the pharmacology of intravenous induction agents (propofol, thiopentone, ketamine, etomidate, midazolam) and how their effects guide the choice of agent.",
+   "authorship": "ai_generated_original",
+   "status": "draft",
+   "canonicalIdentitySha256": "6afe8b8821f5ccec8b8717baa8dc5b31cc9e34f744f0cf29243d3f58f64835a6",
+   "assessability": "in-app",
+   "taskFacets": [
+    "recall"
+   ],
+   "reviewState": "auto-checked",
+   "reviewFindings": []
+  },
+  {
+   "objective": {
+    "objectiveId": "lo:725a026604b6943c:mechanism:636e33a7",
+    "objectiveVersionId": "lo:725a026604b6943c:mechanism:636e33a7@1",
+    "conceptId": "C-a232bb28-5a0b-4606-88da-f1cb7be84cf9",
+    "task": "drug-safety",
+    "depth": "knows-how",
+    "context": {
+     "jurisdiction": "not-specified",
+     "population": "not-specified",
+     "setting": "medical-education"
+    },
+    "prerequisites": [
+     "lo:725a026604b6943c:mechanism:58e18b1c@1"
+    ]
+   },
+   "wording": "Describe the types, pharmacokinetics, actions, uses and adverse effects of intravenous anaesthetic agents.",
+   "authorship": "ai_generated_original",
+   "status": "draft",
+   "canonicalIdentitySha256": "6afe8b8821f5ccec8b8717baa8dc5b31cc9e34f744f0cf29243d3f58f64835a6",
+   "assessability": "in-app",
+   "taskFacets": [
+    "drug-safety"
+   ],
+   "reviewState": "auto-checked",
+   "reviewFindings": []
+  },
+  {
+   "objective": {
+    "objectiveId": "lo:080d1d0e8a63b35f:mechanism:0e46a4ca",
+    "objectiveVersionId": "lo:080d1d0e8a63b35f:mechanism:0e46a4ca@1",
+    "conceptId": "C-f8699868-4806-474b-ad18-6357b8eeaa4f",
+    "task": "recall",
+    "depth": "knows-how",
+    "context": {
+     "jurisdiction": "not-specified",
+     "population": "not-specified",
+     "setting": "medical-education"
+    },
+    "prerequisites": []
+   },
+   "wording": "Describe the pharmacology of inhalational agents (sevoflurane, isoflurane, desflurane, nitrous oxide), including MAC and blood-gas solubility.",
+   "authorship": "ai_generated_original",
+   "status": "draft",
+   "canonicalIdentitySha256": "4a2cce3c5a79b8fb8d93801f5f4cf2aa571695bbc84ac746212e6f40d0b30972",
+   "assessability": "in-app",
+   "taskFacets": [
+    "recall"
+   ],
+   "reviewState": "auto-checked",
+   "reviewFindings": []
+  },
+  {
+   "objective": {
+    "objectiveId": "lo:080d1d0e8a63b35f:mechanism:90a0bc87",
+    "objectiveVersionId": "lo:080d1d0e8a63b35f:mechanism:90a0bc87@1",
+    "conceptId": "C-f8699868-4806-474b-ad18-6357b8eeaa4f",
+    "task": "drug-safety",
+    "depth": "knows-how",
+    "context": {
+     "jurisdiction": "not-specified",
+     "population": "not-specified",
+     "setting": "medical-education"
+    },
+    "prerequisites": [
+     "lo:080d1d0e8a63b35f:mechanism:0e46a4ca@1"
+    ]
+   },
+   "wording": "Describe the types, pharmacokinetics, actions, uses and adverse effects of inhalational anaesthetic agents.",
+   "authorship": "ai_generated_original",
+   "status": "draft",
+   "canonicalIdentitySha256": "4a2cce3c5a79b8fb8d93801f5f4cf2aa571695bbc84ac746212e6f40d0b30972",
+   "assessability": "in-app",
+   "taskFacets": [
+    "drug-safety"
+   ],
+   "reviewState": "auto-checked",
+   "reviewFindings": []
+  },
+  {
+   "objective": {
+    "objectiveId": "lo:2443007cbed1b958:procedural-skill:1573a3a5",
+    "objectiveVersionId": "lo:2443007cbed1b958:procedural-skill:1573a3a5@1",
+    "conceptId": "C-89e2b851-2061-4559-96d7-1d70abea88d0",
+    "task": "procedural-skill",
+    "depth": "shows-how",
+    "context": {
+     "jurisdiction": "not-specified",
+     "population": "not-specified",
+     "setting": "medical-education"
+    },
+    "prerequisites": []
+   },
+   "wording": "Explain the indications for advanced airway management and describe the steps of bag-valve-mask ventilation, endotracheal intubation and laryngeal mask airway insertion in a simulated setting.",
+   "authorship": "ai_generated_original",
+   "status": "draft",
+   "canonicalIdentitySha256": "40fba6fc3bfff611f297cedb101cce42f6d76de4f591539141a0580c6549fbb9",
+   "assessability": "in-app-partial",
+   "taskFacets": [
+    "treatment-selection"
    ],
    "reviewState": "auto-checked",
    "reviewFindings": []
@@ -117618,6 +117953,201 @@
    "rowBBox": null,
    "sourceBodySha256": "5be0ad97cf9bcaf6034077849cab6b4c2260b6e483421805252eb0aac708641c",
    "namedConcept": "Effects of gonadectomy"
+  },
+  {
+   "referenceId": "nmc-2024-ref:a4d8618d895e5f35d29a97a839343d1a70596bec797943f87af90c9fa57b50c3",
+   "objectiveVersionId": "lo:0cb2bc5c5ca4aacd:mechanism:27091888@1",
+   "status": "proposed",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 453,
+   "rowBBox": [
+    46.7,
+    519.9,
+    98.1,
+    550.62
+   ],
+   "sourceBodySha256": "04ce74c33ffa07eeeb8ce8e11c56f604b5b62c177486f60ba0c7166b5d54b167",
+   "namedConcept": "Spinal anaesthesia"
+  },
+  {
+   "referenceId": "nmc-2024-ref:eec651f08e65633e4f8d9be511e0fe7e365ccad07e8392a1d85c2db496069ca3",
+   "objectiveVersionId": "lo:0cb2bc5c5ca4aacd:mechanism:cc8bab42@1",
+   "status": "proposed",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 454,
+   "rowBBox": [
+    46.7,
+    106.8,
+    98.1,
+    137.94
+   ],
+   "sourceBodySha256": "3df5b4b149b09a857163e1cd893da5a916b667f0682b0bd204947d9467e32624",
+   "namedConcept": "Spinal anaesthesia"
+  },
+  {
+   "referenceId": "nmc-2024-ref:a4d8618d895e5f35d29a97a839343d1a70596bec797943f87af90c9fa57b50c3",
+   "objectiveVersionId": "lo:421a8f338dafd98b:mechanism:b7809b77@1",
+   "status": "proposed",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 453,
+   "rowBBox": [
+    46.7,
+    519.9,
+    98.1,
+    550.62
+   ],
+   "sourceBodySha256": "04ce74c33ffa07eeeb8ce8e11c56f604b5b62c177486f60ba0c7166b5d54b167",
+   "namedConcept": "Epidural anaesthesia"
+  },
+  {
+   "referenceId": "nmc-2024-ref:eec651f08e65633e4f8d9be511e0fe7e365ccad07e8392a1d85c2db496069ca3",
+   "objectiveVersionId": "lo:421a8f338dafd98b:mechanism:0f18dee4@1",
+   "status": "proposed",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 454,
+   "rowBBox": [
+    46.7,
+    106.8,
+    98.1,
+    137.94
+   ],
+   "sourceBodySha256": "3df5b4b149b09a857163e1cd893da5a916b667f0682b0bd204947d9467e32624",
+   "namedConcept": "Epidural anaesthesia"
+  },
+  {
+   "referenceId": "nmc-2024-ref:79c8bb2933932d865442b448e8fddaadd599d2ee63b8b7bc331ba8b071904c90",
+   "objectiveVersionId": "lo:421a8f338dafd98b:mechanism:21f5be6f@1",
+   "status": "proposed",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 454,
+   "rowBBox": [
+    46.7,
+    192.54,
+    98.1,
+    215.16
+   ],
+   "sourceBodySha256": "75b90d1591f3add14abd00e7c3e950dfc599a1fe5f960913f98ccce3d2321ed4",
+   "namedConcept": "Epidural anaesthesia"
+  },
+  {
+   "referenceId": "nmc-2024-ref:a2725149ef4e25d4f0bf9b0df20a800ed93eeb9eb471c656f37b8c9dc3cac5cd",
+   "objectiveVersionId": "lo:0b7e882ae6183e53:mechanism:ab40c7f9@1",
+   "status": "proposed",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 454,
+   "rowBBox": [
+    46.7,
+    137.94,
+    98.1,
+    165.48
+   ],
+   "sourceBodySha256": "5256d5ba035996ab7588ab7ec5001df45c55ff11956307d2d6063347849dad5e",
+   "namedConcept": "Peripheral nerve blocks"
+  },
+  {
+   "referenceId": "nmc-2024-ref:74907f95a7902df2058958d966dff32bcd60cdb5021daf5cc3a0e82ad1ca440d",
+   "objectiveVersionId": "lo:0b7e882ae6183e53:mechanism:4bcb4c8f@1",
+   "status": "proposed",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 454,
+   "rowBBox": [
+    46.7,
+    215.16,
+    98.1,
+    238.68
+   ],
+   "sourceBodySha256": "a3aa7acceeae2ca97aa168f465b07acafa00ea670c7643eae8b55cae10bf64b3",
+   "namedConcept": "Peripheral nerve blocks"
+  },
+  {
+   "referenceId": "nmc-2024-ref:26cf4470eeb4d6f2e04a07bdb89f4509fc6cca6aef0aef7a045616984406364e",
+   "objectiveVersionId": "lo:40b694c7baf881ce:mechanism:3c9f1cea@1",
+   "status": "proposed",
+   "basis": "source-exception-resolved",
+   "sourcePage": 454,
+   "rowBBox": [
+    46.7,
+    165.48,
+    98.1,
+    192.54
+   ],
+   "sourceBodySha256": "cfbe382b0ae22a030cf92c7b67468cd18f74ea6a63537033fbbcf35bff78fe56",
+   "namedConcept": "Local anaesthetics"
+  },
+  {
+   "referenceId": "nmc-2024-ref:4e2772917749fb5450ebd90656261f07e08d52fec8c1e85a750f51c08c515057",
+   "objectiveVersionId": "lo:725a026604b6943c:mechanism:58e18b1c@1",
+   "status": "proposed",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 453,
+   "rowBBox": [
+    46.7,
+    226.86,
+    98.1,
+    297.12
+   ],
+   "sourceBodySha256": "24456dbf68c2f0bc7ac910b1332858eb8c5901814af5053632ff420156c6cf29",
+   "namedConcept": "Intravenous anaesthetic agents"
+  },
+  {
+   "referenceId": "nmc-2024-ref:96c281609dd41a6fac209980c6395d714a1013dcde8fe52ec4d904bbd1f36f19",
+   "objectiveVersionId": "lo:725a026604b6943c:mechanism:636e33a7@1",
+   "status": "proposed",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 176,
+   "rowBBox": [
+    51.7,
+    354.42,
+    105.7,
+    395.1
+   ],
+   "sourceBodySha256": "968383667ac69f3e4c8c8cef39e968e13350d91a713c179407ae6b18d47d0363",
+   "namedConcept": "Intravenous anaesthetic agents"
+  },
+  {
+   "referenceId": "nmc-2024-ref:4e2772917749fb5450ebd90656261f07e08d52fec8c1e85a750f51c08c515057",
+   "objectiveVersionId": "lo:080d1d0e8a63b35f:mechanism:0e46a4ca@1",
+   "status": "proposed",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 453,
+   "rowBBox": [
+    46.7,
+    226.86,
+    98.1,
+    297.12
+   ],
+   "sourceBodySha256": "24456dbf68c2f0bc7ac910b1332858eb8c5901814af5053632ff420156c6cf29",
+   "namedConcept": "Inhalational anaesthetic agents"
+  },
+  {
+   "referenceId": "nmc-2024-ref:96c281609dd41a6fac209980c6395d714a1013dcde8fe52ec4d904bbd1f36f19",
+   "objectiveVersionId": "lo:080d1d0e8a63b35f:mechanism:90a0bc87@1",
+   "status": "proposed",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 176,
+   "rowBBox": [
+    51.7,
+    354.42,
+    105.7,
+    395.1
+   ],
+   "sourceBodySha256": "968383667ac69f3e4c8c8cef39e968e13350d91a713c179407ae6b18d47d0363",
+   "namedConcept": "Inhalational anaesthetic agents"
+  },
+  {
+   "referenceId": "nmc-2024-ref:cd87a7618d4efb0e5011ffa87f6917cca74694c227ebdc4ab3857622738788cf",
+   "objectiveVersionId": "lo:2443007cbed1b958:procedural-skill:1573a3a5@1",
+   "status": "proposed",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 455,
+   "rowBBox": [
+    46.7,
+    532.2,
+    98.5,
+    559.56
+   ],
+   "sourceBodySha256": "e58d3ce266e67f3110a7d1072fd0b3e40058da7b38524cde6ba60ffacff60b34",
+   "namedConcept": "Advanced airway management"
   }
  ]
 }

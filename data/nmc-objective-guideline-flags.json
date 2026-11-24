@@ -37,6 +37,12 @@
    ]
   },
   {
+   "objectiveVersionId": "lo:0b7e882ae6183e53:mechanism:ab40c7f9@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
    "objectiveVersionId": "lo:0d2f84dc9ab569dd:mechanism:7805876c@1",
    "reasons": [
     "law-or-regulation"
@@ -298,6 +304,12 @@
   },
   {
    "objectiveVersionId": "lo:3c2a351e7ac77dfc:mechanism:4c4a1c39@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:40b694c7baf881ce:mechanism:3c9f1cea@1",
    "reasons": [
     "dose-or-regimen"
    ]

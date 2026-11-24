@@ -1,0 +1,208 @@
+{
+ "schemaVersion": 1,
+ "bindingId": "nmc-anaesthesia-concepts-splits-v1-20261125:objective-bindings@1",
+ "batchId": "nmc-anaesthesia-concepts-splits-v1-20261125",
+ "batchSha256": "f52df110133e30ede67e4e3eaf928b890d782d30efd6f45d41e31a647cb884c7",
+ "acceptance": {
+  "table": "content_concept_batch_acceptances",
+  "acceptedAt": "2026-11-24T23:19:06.567896Z",
+  "itemCount": 6,
+  "receiptPairsSha256": "1e0a3052907e5f1f848a11c1e5a51f9616e81f643a3c5b9bacd80190f8b0b650"
+ },
+ "status": "bound-draft-not-in-objective-registry",
+ "learnerActivation": false,
+ "clinicalApproval": false,
+ "counts": {
+  "concepts": 7,
+  "objectives": 13
+ },
+ "concepts": [
+  {
+   "conceptKey": "nmc-concept:0cb2bc5c5ca4aacd",
+   "conceptId": "C-8c86288f-c0ac-4189-9e4f-5bda3d6cde5f",
+   "label": "Spinal anaesthesia",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:421a8f338dafd98b",
+   "conceptId": "C-1776ef32-e59f-41a2-b934-9617be598aa6",
+   "label": "Epidural anaesthesia",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:0b7e882ae6183e53",
+   "conceptId": "C-09002e9d-741c-470a-a1c6-7d14fee8944e",
+   "label": "Peripheral nerve blocks",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:40b694c7baf881ce",
+   "conceptId": "C-79f23c83-7a13-4fb6-bca4-3bf235d45e8b",
+   "label": "Local anaesthetics",
+   "identitySource": "existing-accepted-identity"
+  },
+  {
+   "conceptKey": "nmc-concept:725a026604b6943c",
+   "conceptId": "C-a232bb28-5a0b-4606-88da-f1cb7be84cf9",
+   "label": "Intravenous anaesthetic agents",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:080d1d0e8a63b35f",
+   "conceptId": "C-f8699868-4806-474b-ad18-6357b8eeaa4f",
+   "label": "Inhalational anaesthetic agents",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:2443007cbed1b958",
+   "conceptId": "C-89e2b851-2061-4559-96d7-1d70abea88d0",
+   "label": "Advanced airway management",
+   "identitySource": "batch-acceptance-receipt"
+  }
+ ],
+ "objectives": [
+  {
+   "objectiveVersionId": "lo:0cb2bc5c5ca4aacd:mechanism:27091888@1",
+   "conceptId": "C-8c86288f-c0ac-4189-9e4f-5bda3d6cde5f",
+   "conceptKey": "nmc-concept:0cb2bc5c5ca4aacd",
+   "referenceId": "nmc-2024-ref:a4d8618d895e5f35d29a97a839343d1a70596bec797943f87af90c9fa57b50c3",
+   "code": "AS5.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:0cb2bc5c5ca4aacd:mechanism:cc8bab42@1",
+   "conceptId": "C-8c86288f-c0ac-4189-9e4f-5bda3d6cde5f",
+   "conceptKey": "nmc-concept:0cb2bc5c5ca4aacd",
+   "referenceId": "nmc-2024-ref:eec651f08e65633e4f8d9be511e0fe7e365ccad07e8392a1d85c2db496069ca3",
+   "code": "AS5.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:421a8f338dafd98b:mechanism:b7809b77@1",
+   "conceptId": "C-1776ef32-e59f-41a2-b934-9617be598aa6",
+   "conceptKey": "nmc-concept:421a8f338dafd98b",
+   "referenceId": "nmc-2024-ref:a4d8618d895e5f35d29a97a839343d1a70596bec797943f87af90c9fa57b50c3",
+   "code": "AS5.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:421a8f338dafd98b:mechanism:0f18dee4@1",
+   "conceptId": "C-1776ef32-e59f-41a2-b934-9617be598aa6",
+   "conceptKey": "nmc-concept:421a8f338dafd98b",
+   "referenceId": "nmc-2024-ref:eec651f08e65633e4f8d9be511e0fe7e365ccad07e8392a1d85c2db496069ca3",
+   "code": "AS5.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:421a8f338dafd98b:mechanism:21f5be6f@1",
+   "conceptId": "C-1776ef32-e59f-41a2-b934-9617be598aa6",
+   "conceptKey": "nmc-concept:421a8f338dafd98b",
+   "referenceId": "nmc-2024-ref:79c8bb2933932d865442b448e8fddaadd599d2ee63b8b7bc331ba8b071904c90",
+   "code": "AS5.5",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:0b7e882ae6183e53:mechanism:ab40c7f9@1",
+   "conceptId": "C-09002e9d-741c-470a-a1c6-7d14fee8944e",
+   "conceptKey": "nmc-concept:0b7e882ae6183e53",
+   "referenceId": "nmc-2024-ref:a2725149ef4e25d4f0bf9b0df20a800ed93eeb9eb471c656f37b8c9dc3cac5cd",
+   "code": "AS5.3",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:0b7e882ae6183e53:mechanism:4bcb4c8f@1",
+   "conceptId": "C-09002e9d-741c-470a-a1c6-7d14fee8944e",
+   "conceptKey": "nmc-concept:0b7e882ae6183e53",
+   "referenceId": "nmc-2024-ref:74907f95a7902df2058958d966dff32bcd60cdb5021daf5cc3a0e82ad1ca440d",
+   "code": "AS5.6",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:40b694c7baf881ce:mechanism:3c9f1cea@1",
+   "conceptId": "C-79f23c83-7a13-4fb6-bca4-3bf235d45e8b",
+   "conceptKey": "nmc-concept:40b694c7baf881ce",
+   "referenceId": "nmc-2024-ref:26cf4470eeb4d6f2e04a07bdb89f4509fc6cca6aef0aef7a045616984406364e",
+   "code": "ASS.4",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:725a026604b6943c:mechanism:58e18b1c@1",
+   "conceptId": "C-a232bb28-5a0b-4606-88da-f1cb7be84cf9",
+   "conceptKey": "nmc-concept:725a026604b6943c",
+   "referenceId": "nmc-2024-ref:4e2772917749fb5450ebd90656261f07e08d52fec8c1e85a750f51c08c515057",
+   "code": "AS4.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:725a026604b6943c:mechanism:636e33a7@1",
+   "conceptId": "C-a232bb28-5a0b-4606-88da-f1cb7be84cf9",
+   "conceptKey": "nmc-concept:725a026604b6943c",
+   "referenceId": "nmc-2024-ref:96c281609dd41a6fac209980c6395d714a1013dcde8fe52ec4d904bbd1f36f19",
+   "code": "PH3.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:080d1d0e8a63b35f:mechanism:0e46a4ca@1",
+   "conceptId": "C-f8699868-4806-474b-ad18-6357b8eeaa4f",
+   "conceptKey": "nmc-concept:080d1d0e8a63b35f",
+   "referenceId": "nmc-2024-ref:4e2772917749fb5450ebd90656261f07e08d52fec8c1e85a750f51c08c515057",
+   "code": "AS4.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:080d1d0e8a63b35f:mechanism:90a0bc87@1",
+   "conceptId": "C-f8699868-4806-474b-ad18-6357b8eeaa4f",
+   "conceptKey": "nmc-concept:080d1d0e8a63b35f",
+   "referenceId": "nmc-2024-ref:96c281609dd41a6fac209980c6395d714a1013dcde8fe52ec4d904bbd1f36f19",
+   "code": "PH3.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:2443007cbed1b958:procedural-skill:1573a3a5@1",
+   "conceptId": "C-89e2b851-2061-4559-96d7-1d70abea88d0",
+   "conceptKey": "nmc-concept:2443007cbed1b958",
+   "referenceId": "nmc-2024-ref:cd87a7618d4efb0e5011ffa87f6917cca74694c227ebdc4ab3857622738788cf",
+   "code": "AS11.5",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "status": "draft"
+  }
+ ]
+}

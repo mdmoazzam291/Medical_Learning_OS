@@ -150,5 +150,41 @@
 "m": "Fresh frozen plasma is the right treatment for a low platelet count.",
 "fix": "FFP replaces clotting factors; thrombocytopenia needs platelet concentrate, and low fibrinogen needs cryoprecipitate.",
 "k": "confusion"
+},
+{
+"c": "Spinal anaesthesia",
+"m": "Hypotension after a spinal block is caused by the local anaesthetic acting on the heart.",
+"fix": "It is caused by sympathetic block producing vasodilatation and reduced venous return; treat with fluids, vasopressors and left uterine displacement in pregnancy.",
+"k": "mechanism"
+},
+{
+"c": "Epidural anaesthesia",
+"m": "An epidural test dose is unnecessary when the catheter is placed carefully.",
+"fix": "A test dose (often with adrenaline) helps detect intravascular or intrathecal placement, which would cause toxicity or a high spinal; aspirate and dose incrementally.",
+"k": "red-flag"
+},
+{
+"c": "Peripheral nerve blocks",
+"m": "A peripheral nerve block cannot cause systemic toxicity because the drug stays local.",
+"fix": "Large volumes near vessels can be absorbed or injected intravascularly; dose limits, aspiration, incremental injection and ultrasound guidance reduce the risk.",
+"k": "overgeneralisation"
+},
+{
+"c": "Intravenous anaesthetic agents",
+"m": "Etomidate is the safest induction agent for every critically ill patient.",
+"fix": "Etomidate keeps blood pressure stable but suppresses adrenal steroid synthesis; ketamine is an alternative in shock, and choice depends on the patient.",
+"k": "overgeneralisation"
+},
+{
+"c": "Inhalational anaesthetic agents",
+"m": "An agent that is more soluble in blood gives faster induction.",
+"fix": "Low blood-gas solubility (desflurane, sevoflurane, nitrous oxide) gives faster induction and recovery; highly soluble agents equilibrate slowly.",
+"k": "reversed"
+},
+{
+"c": "Advanced airway management",
+"m": "A laryngeal mask airway protects against aspiration as well as an endotracheal tube.",
+"fix": "An LMA sits above the glottis and does not reliably prevent aspiration; a cuffed endotracheal tube is the definitive airway when aspiration risk is high.",
+"k": "confusion"
 }
 ]

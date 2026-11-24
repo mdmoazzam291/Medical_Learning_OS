@@ -180,5 +180,41 @@
 "q": "Match each blood component to its main use.",
 "a": "Packed red cells for anaemia and blood loss, platelets for thrombocytopenia or platelet dysfunction with bleeding, fresh frozen plasma for clotting factor deficiency, cryoprecipitate for low fibrinogen.",
 "k": "recall"
+},
+{
+"c": "Spinal anaesthesia",
+"q": "List the absolute contraindications to spinal anaesthesia.",
+"a": "Patient refusal, infection at the injection site, raised intracranial pressure, uncorrected coagulopathy or full anticoagulation, and severe uncorrected hypovolaemia.",
+"k": "recall"
+},
+{
+"c": "Epidural anaesthesia",
+"q": "How is the epidural space identified, and why use a catheter?",
+"a": "By loss of resistance to saline or air as the needle passes the ligamentum flavum. A catheter allows repeated or continuous dosing for long surgery, labour and postoperative analgesia.",
+"k": "explain"
+},
+{
+"c": "Peripheral nerve blocks",
+"q": "Name the approaches to the brachial plexus and the area each covers best.",
+"a": "Interscalene (shoulder), supraclavicular (arm, risk of pneumothorax), infraclavicular (arm and elbow), axillary (forearm and hand).",
+"k": "recall"
+},
+{
+"c": "Intravenous anaesthetic agents",
+"q": "Match the IV induction agents to their key feature.",
+"a": "Propofol: smooth, rapid recovery, hypotension, antiemetic. Thiopentone: rapid, porphyria contraindicated. Ketamine: dissociative, analgesic, maintains blood pressure, bronchodilator. Etomidate: cardiovascular stability, adrenal suppression. Midazolam: sedation, amnesia.",
+"k": "recall"
+},
+{
+"c": "Inhalational anaesthetic agents",
+"q": "Define MAC and name the factors that reduce it.",
+"a": "MAC is the alveolar concentration preventing movement to skin incision in 50% of patients. Reduced by older age, hypothermia, pregnancy, opioids, sedatives and acute alcohol intake; increased in infants and chronic alcohol use.",
+"k": "recall"
+},
+{
+"c": "Advanced airway management",
+"q": "List the indications for endotracheal intubation.",
+"a": "Airway protection (GCS 8 or less, aspiration risk), failure of oxygenation or ventilation, need for prolonged ventilation, anticipated airway compromise (burns, trauma) and general anaesthesia needing a secure airway.",
+"k": "recall"
 }
 ]

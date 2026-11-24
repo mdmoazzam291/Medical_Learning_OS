@@ -1173,5 +1173,25 @@
   "a": "Testicular tumours",
   "b": "Hydrocele",
   "discriminator": "A hydrocele transilluminates and the testis may be felt separately; a testicular tumour is a firm, non-transilluminating mass of the testis itself needing ultrasound and markers"
+ },
+ {
+  "a": "Epidural anaesthesia",
+  "b": "Spinal anaesthesia",
+  "discriminator": "Spinal: subarachnoid, below L1–L2, small dose, rapid dense block, CSF seen. Epidural: epidural space, any level, larger volume, slower onset, loss of resistance, catheter for top-ups"
+ },
+ {
+  "a": "Inhalational anaesthetic agents",
+  "b": "Intravenous anaesthetic agents",
+  "discriminator": "IV agents give rapid induction and are dosed by mg/kg; inhalational agents are dosed by MAC, with depth controlled by inspired concentration and speed by blood-gas solubility"
+ },
+ {
+  "a": "Advanced airway management",
+  "b": "Airway management",
+  "discriminator": "Basic: head tilt, chin lift, jaw thrust, OPA/NPA and bag-mask. Advanced: endotracheal tube or LMA; only a cuffed tracheal tube is a definitive airway"
+ },
+ {
+  "a": "Peripheral nerve blocks",
+  "b": "Epidural anaesthesia",
+  "discriminator": "A peripheral block numbs one limb or nerve territory with little haemodynamic effect; an epidural blocks bilateral segments with sympathetic block and hypotension"
  }
 ]
