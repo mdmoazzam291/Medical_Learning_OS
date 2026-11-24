@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "draftVersion": "mbbs-foundation:original-objectives@28",
+ "draftVersion": "mbbs-foundation:original-objectives@29",
  "authoredCatalogVersion": 448,
  "sourceEdition": "nmc-cbme-2024-09-12",
  "sourceSha256": "aa601690b9e92b74f7412973a70969539e93210b41829018f052059bbf5ae23c",
@@ -14,7 +14,7 @@
     "objectiveVersionId": "lo:C-101d60e987915f6fa8175c469a265f79:localization@1",
     "conceptId": "C-101d60e987915f6fa8175c469a265f79",
     "task": "localization",
-    "depth": "applied",
+    "depth": "knows-how",
     "context": {
      "jurisdiction": "not-specified",
      "population": "not-specified",
@@ -39,7 +39,7 @@
     "objectiveVersionId": "lo:C-08a4114f-30af-45d9-a329-a0b0c82ea87f:an57.1:1@1",
     "conceptId": "C-08a4114f-30af-45d9-a329-a0b0c82ea87f",
     "task": "identification",
-    "depth": "applied",
+    "depth": "shows-how",
     "context": {
      "jurisdiction": "not-specified",
      "population": "not-specified",
@@ -51,7 +51,7 @@
    "authorship": "ai_generated_original",
    "status": "draft",
    "canonicalIdentitySha256": "a49d51ce837fbc5b886325c797dc875b7b5a3712b73cd2aac271fe9a59d5d5aa",
-   "assessability": "in-app",
+   "assessability": "in-app-partial",
    "taskFacets": [],
    "reviewState": "auto-checked",
    "reviewFindings": []
@@ -62,7 +62,7 @@
     "objectiveVersionId": "lo:C-01e6f2e6-b01e-418d-9e72-93bdb1989770:an57.2:2@1",
     "conceptId": "C-01e6f2e6-b01e-418d-9e72-93bdb1989770",
     "task": "comparison",
-    "depth": "applied",
+    "depth": "knows-how",
     "context": {
      "jurisdiction": "not-specified",
      "population": "not-specified",
@@ -85,7 +85,7 @@
     "objectiveVersionId": "lo:C-1f869f0c-e20d-43b1-94cf-c21dab94e88c:an57.3:3@1",
     "conceptId": "C-1f869f0c-e20d-43b1-94cf-c21dab94e88c",
     "task": "drawing",
-    "depth": "applied",
+    "depth": "knows-how",
     "context": {
      "jurisdiction": "not-specified",
      "population": "not-specified",
@@ -110,7 +110,7 @@
     "objectiveVersionId": "lo:C-9d978c84-6555-496d-943f-16e358baa9fb:an57.4:4@1",
     "conceptId": "C-9d978c84-6555-496d-943f-16e358baa9fb",
     "task": "classification",
-    "depth": "applied",
+    "depth": "knows-how",
     "context": {
      "jurisdiction": "not-specified",
      "population": "not-specified",
@@ -135,7 +135,7 @@
     "objectiveVersionId": "lo:C-1b73cb40-2310-41e9-a2f8-61387d0a323f:an57.5:5@1",
     "conceptId": "C-1b73cb40-2310-41e9-a2f8-61387d0a323f",
     "task": "localization",
-    "depth": "applied",
+    "depth": "knows-how",
     "context": {
      "jurisdiction": "not-specified",
      "population": "not-specified",
@@ -160,7 +160,7 @@
     "objectiveVersionId": "lo:C-09b479ba-d318-4c69-8d1b-062fc187e503:an57.5:6@1",
     "conceptId": "C-09b479ba-d318-4c69-8d1b-062fc187e503",
     "task": "localization",
-    "depth": "applied",
+    "depth": "knows-how",
     "context": {
      "jurisdiction": "not-specified",
      "population": "not-specified",
@@ -185,7 +185,7 @@
     "objectiveVersionId": "lo:C-cd73c008-c42d-4822-849a-60d222e2433e:an57.5:7@1",
     "conceptId": "C-cd73c008-c42d-4822-849a-60d222e2433e",
     "task": "localization",
-    "depth": "applied",
+    "depth": "knows-how",
     "context": {
      "jurisdiction": "not-specified",
      "population": "not-specified",
@@ -210,7 +210,7 @@
     "objectiveVersionId": "lo:C-bb568e1b-2969-4c29-92f2-1b409eeb7847:an57.5:8@1",
     "conceptId": "C-bb568e1b-2969-4c29-92f2-1b409eeb7847",
     "task": "anatomical-reasoning",
-    "depth": "applied",
+    "depth": "knows-how",
     "context": {
      "jurisdiction": "not-specified",
      "population": "not-specified",
@@ -233,7 +233,7 @@
     "objectiveVersionId": "lo:C-f476b8cc-e04c-425d-88b3-7657e9a22c39:an57.5:9@1",
     "conceptId": "C-f476b8cc-e04c-425d-88b3-7657e9a22c39",
     "task": "localization",
-    "depth": "applied",
+    "depth": "knows-how",
     "context": {
      "jurisdiction": "not-specified",
      "population": "not-specified",
@@ -258,7 +258,7 @@
     "objectiveVersionId": "lo:C-c3983ac7-58aa-4ec4-bbc6-3faacfa679d3:an57.5:10@1",
     "conceptId": "C-c3983ac7-58aa-4ec4-bbc6-3faacfa679d3",
     "task": "localization",
-    "depth": "applied",
+    "depth": "knows-how",
     "context": {
      "jurisdiction": "not-specified",
      "population": "not-specified",
@@ -283,7 +283,7 @@
     "objectiveVersionId": "lo:C-4facafc6-c8ef-4a4d-bf03-5d1d6af53375:an57.5:11@1",
     "conceptId": "C-4facafc6-c8ef-4a4d-bf03-5d1d6af53375",
     "task": "localization",
-    "depth": "applied",
+    "depth": "knows-how",
     "context": {
      "jurisdiction": "not-specified",
      "population": "not-specified",
@@ -308,7 +308,7 @@
     "objectiveVersionId": "lo:C-eb49cd44-f6b5-4a65-903a-65bebcefc7e3:py10.10:12@1",
     "conceptId": "C-eb49cd44-f6b5-4a65-903a-65bebcefc7e3",
     "task": "pattern-recognition",
-    "depth": "applied",
+    "depth": "knows-how",
     "context": {
      "jurisdiction": "not-specified",
      "population": "not-specified",
@@ -333,7 +333,7 @@
     "objectiveVersionId": "lo:C-eb49cd44-f6b5-4a65-903a-65bebcefc7e3:py10.10:13@1",
     "conceptId": "C-eb49cd44-f6b5-4a65-903a-65bebcefc7e3",
     "task": "pattern-recognition",
-    "depth": "applied",
+    "depth": "knows-how",
     "context": {
      "jurisdiction": "not-specified",
      "population": "not-specified",
@@ -358,7 +358,7 @@
     "objectiveVersionId": "lo:C-9d978c84-6555-496d-943f-16e358baa9fb:py10.7:14@1",
     "conceptId": "C-9d978c84-6555-496d-943f-16e358baa9fb",
     "task": "pathway-tracing",
-    "depth": "applied",
+    "depth": "knows-how",
     "context": {
      "jurisdiction": "not-specified",
      "population": "not-specified",
@@ -381,7 +381,7 @@
     "objectiveVersionId": "lo:C-9d978c84-6555-496d-943f-16e358baa9fb:py10.9:15@1",
     "conceptId": "C-9d978c84-6555-496d-943f-16e358baa9fb",
     "task": "pathway-tracing",
-    "depth": "applied",
+    "depth": "knows-how",
     "context": {
      "jurisdiction": "not-specified",
      "population": "not-specified",

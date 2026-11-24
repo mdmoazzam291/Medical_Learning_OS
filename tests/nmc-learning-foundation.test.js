@@ -58,7 +58,7 @@ test('Physiology batch v3 objectives sit in the registry on receipt-bound concep
  const inReg=bind.objectives.filter(o=>byOv.has(o.objectiveVersionId));
  assert.equal(inReg.length,187); // 185 + PY9.1 official-replacement pair (registry @23)
  for(const o of inReg){const r=byOv.get(o.objectiveVersionId);assert.equal(r.objective.conceptId,o.conceptId);assert.ok(['knows','knows-how','shows-how','performs'].includes(r.objective.depth));}
- assert.equal(pack.draftVersion,'mbbs-foundation:original-objectives@28');
+ assert.equal(pack.draftVersion,'mbbs-foundation:original-objectives@29');
 });
 test('source-exception bindings rest on an overlay resolution and deleted rows never bind',()=>{
  const pack=JSON.parse(readFileSync(new URL('../data/nmc-learning-foundation-drafts.json',import.meta.url)));
@@ -121,7 +121,7 @@ test('registry @25 learning metadata is deterministic, uses the question task vo
  const {classifyTask,taskFacets,assessability,contextFor}=await import('../src/domain/nmc-learning-metadata.js');
  const {TASKS}=await import('../src/domain/question-intelligence.js');
  const ev=JSON.parse(readFileSync(new URL('../docs/evidence/2026-11-17-nmc-learning-metadata-v1.json',import.meta.url)));
- assert.equal(pack.draftVersion,'mbbs-foundation:original-objectives@28');
+ assert.equal(pack.draftVersion,'mbbs-foundation:original-objectives@29');
  for(const row of pack.objectives){
   assert.ok(['in-app','in-app-partial','offline-only'].includes(row.assessability));
   assert.ok(row.taskFacets.every(t=>TASKS.includes(t)));
