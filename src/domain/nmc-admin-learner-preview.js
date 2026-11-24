@@ -32,7 +32,7 @@ export function parsePreviewFilters(params){
  return {subject:subject.trim(),search:search.trim().toLowerCase(),view:view||'subject',concept};
 }
 const objectiveView=i=>({objectiveRevisionId:i.objectiveRevisionId,code:i.code,conceptLabel:i.conceptLabel||null,pdfPage:i.pdfPage,mode:i.mode,task:i.task||null,assessability:i.assessability||null,
- reviewState:i.reviewState||null,reviewFindings:i.reviewFindings||[],prerequisiteCodes:i.prerequisiteCodes||[],objective:i.objective});
+ reviewState:i.reviewState||null,reviewFindings:i.reviewFindings||[],prerequisiteCodes:i.prerequisiteCodes||[],guidelineFlags:Array.isArray(i.guidelineFlags)?i.guidelineFlags:[],objective:i.objective});
 // Whole learning path: every earlier concept this one depends on (transitively), in study-step order, ending with the concept itself.
 const learningPath=(data,id,label)=>{const seen=new Map(),todo=[id];while(todo.length&&seen.size<60){const c=todo.shift();for(const a of data.concepts?.[c]?.after||[])if(a.conceptId&&a.conceptId!==id&&!seen.has(a.conceptId)){seen.set(a.conceptId,a.label);todo.push(a.conceptId);}}
  const st=c=>Number.isInteger(data.concepts?.[c]?.step)?data.concepts[c].step:0;

@@ -15,6 +15,7 @@ const SUBJECTS={anatomy:'Anatomy',physiology:'Physiology',biochemistry:'Biochemi
 const codeOf=new Map();for(const b of reg.sourceBindings)if(!codeOf.has(b.objectiveVersionId))codeOf.set(b.objectiveVersionId,ref.get(b.referenceId).observedCode);
 const prq=read('data/nmc-concept-prerequisites.json'),conf=read('data/nmc-concept-confusions.json');
 const mis=read('data/nmc-concept-misconceptions.json'),rcl=read('data/nmc-concept-recall-prompts.json'),pres=read('data/nmc-clinical-presentations.json');
+const gfl=new Map(read('data/nmc-objective-guideline-flags.json').flags.map(f=>[f.objectiveVersionId,f.reasons]));
 const firstBinding=new Map();for(const b of reg.sourceBindings)if(!firstBinding.has(b.objectiveVersionId))firstBinding.set(b.objectiveVersionId,b);
 const items=reg.objectives.map(row=>{
  const o=row.objective,b=firstBinding.get(o.objectiveVersionId),c=ref.get(b.referenceId),t=topic.get(c.topicId);
@@ -22,7 +23,7 @@ const items=reg.objectives.map(row=>{
   referenceId:b.referenceId,code:c.observedCode,conceptId:o.conceptId,conceptLabel:b.namedConcept,subjectId:c.subjectId,topicId:c.topicId,topicLabel:grouping.get(b.referenceId)||(t?t.label:null),
   topicLabelKind:grouping.has(b.referenceId)?'editorial-grouping':'source-topic',pdfPage:c.pdfPage,
   mode:row.assessability==='in-app'?'knowledge':'performance-and-knowledge',task:o.task,assessability:row.assessability,
-  reviewState:row.reviewState,reviewFindings:row.reviewFindings,prerequisiteCodes:[...new Set(o.prerequisites.map(q=>codeOf.get(q)))].sort(),objective:row.wording};
+  reviewState:row.reviewState,reviewFindings:row.reviewFindings,prerequisiteCodes:[...new Set(o.prerequisites.map(q=>codeOf.get(q)))].sort(),objective:row.wording,...(gfl.has(o.objectiveVersionId)?{guidelineFlags:gfl.get(o.objectiveVersionId)}:{})};
 }).sort((a,b)=>a.subjectId.localeCompare(b.subjectId)||a.pdfPage-b.pdfPage||a.code.localeCompare(b.code)||a.objectiveVersionId.localeCompare(b.objectiveVersionId));
 const concepts={};const at=id=>concepts[id]||(concepts[id]={});
 for(const l of prq.links)(at(l.conceptId).after||(at(l.conceptId).after=[])).push({conceptId:l.prerequisiteConceptId,label:l.prerequisiteLabel,strength:l.strength,reason:l.reason});

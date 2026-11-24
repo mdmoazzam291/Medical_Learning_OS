@@ -176,3 +176,15 @@ test('recall prompts: valid AI-draft layer, one per key foundation, shown escape
  const html=conceptLayerMarkup({label:'X',after:[],confusedWith:[],misconceptions:[],presentations:[],recall:[{question:'<q>?',keyPoints:'<k>',kind:'recall',guidelineSensitive:true}]});
  assert.match(html,/Check yourself/);assert.match(html,/<details><summary>Key points<\/summary><p>&lt;k&gt;/);assert.doesNotMatch(html,/<q>/);
 });
+
+test('objective guideline flags: valid rule-draft layer, carried into preview items and shown as a check marker',async()=>{
+ const {validateObjectiveGuidelineFlags}=await import('../src/domain/nmc-objective-guideline-flags.js');
+ const doc=JSON.parse(readFileSync(new URL('../data/nmc-objective-guideline-flags.json',import.meta.url)));
+ const reg=JSON.parse(readFileSync(new URL('../data/nmc-learning-foundation-drafts.json',import.meta.url)));
+ const r=validateObjectiveGuidelineFlags(doc,reg.objectives.map(o=>o.objective.objectiveVersionId));
+ assert.ok(r.objectives>100&&r.objectives<300);
+ assert.throws(()=>validateObjectiveGuidelineFlags({...doc,clinicalApproval:true},[]),/status/);
+ const flagged=data.items.filter(i=>i.guidelineFlags);assert.equal(flagged.length,r.objectives);
+ const page=previewPage(data,parsePreviewFilters({subject:flagged[0].subjectId}));
+ assert.match(learnerPreviewMarkup(page,{}),/Check against current guidance/);
+});

@@ -1,0 +1,1067 @@
+{
+ "schemaVersion": 1,
+ "contractId": "nmc-objective-guideline-flags-v1",
+ "status": "rule-draft",
+ "clinicalApproval": false,
+ "learnerActivation": false,
+ "method": "keyword rules v1 on objective wording (ops/nmc/build-objective-guideline-flags.js)",
+ "flags": [
+  {
+   "objectiveVersionId": "lo:060f1b72189e3ec5:mechanism:d0b1803a@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:072d2368534397d3:mechanism:abe4cfc5@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:077c0dc781376c12:mechanism:d5602b06@1",
+   "reasons": [
+    "criteria-or-cut-off"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:07fc96ae7e22a316:mechanism:b90d644d@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:0b29fa1cea1b0c6e:procedural-skill:39ff13f5@1",
+   "reasons": [
+    "staging"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:0d2f84dc9ab569dd:mechanism:7805876c@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:0d98be7eef467e23:mechanism:0c5788f5@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:0eab00af8439bcac:procedural-skill:989094b6@1",
+   "reasons": [
+    "criteria-or-cut-off"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:0ebc42853bc1585e:mechanism:77e13743@1",
+   "reasons": [
+    "criteria-or-cut-off"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:0ebc42853bc1585e:mechanism:945f08b5@1",
+   "reasons": [
+    "staging"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:100e37ee6f6c398c:mechanism:a3a121bf@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:12025163c80936b9:mechanism:9025b147@1",
+   "reasons": [
+    "staging"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:1711859c7ccb4ec3:procedural-skill:89020723@1",
+   "reasons": [
+    "criteria-or-cut-off"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:17d59134d7d3281b:procedural-skill:a89e0586@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:19ea8af61b99e484:mechanism:0a25c6e9@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:19ea8af61b99e484:procedural-skill:9a7e5a17@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:19ea8af61b99e484:procedural-skill:d8a3b105@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:1abdeaea7a5908bd:procedural-skill:8cf9c9a2@1",
+   "reasons": [
+    "staging"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:1bee047223f0f976:mechanism:b8b56fb5@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:1bee047223f0f976:mechanism:ca3fbcda@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:1bee047223f0f976:mechanism:f1d8ca33@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:1bfc721df02094fe:procedural-skill:df3d19b6@1",
+   "reasons": [
+    "national-programme-or-guidance",
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:1ca4914de9ff69f7:procedural-skill:4252ce04@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:1d014a92d5a16373:interpretation:2b2ecded@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:1d014a92d5a16373:interpretation:4eb633ac@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:1fb364cd74197991:mechanism:9935fea8@1",
+   "reasons": [
+    "staging"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:23fcf4f28273b932:procedural-skill:22033364@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:245bd59ac6ab83f1:mechanism:1381da9c@1",
+   "reasons": [
+    "staging"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:24bddc5574766970:mechanism:20d403de@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:25b7fadcf667a2bb:mechanism:9ce68ee6@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:25b7fadcf667a2bb:procedural-skill:fa6c1aae@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:26a315883be78255:mechanism:e5c574ec@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:2776434bfab34880:mechanism:e3a82949@1",
+   "reasons": [
+    "staging"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:27dee3adc7c39cf5:mechanism:b6e58d4e@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:28ef580e9f9b39a1:mechanism:96e88252@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:28ef580e9f9b39a1:procedural-skill:034e3c87@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:2df027f53fa1e949:mechanism:d28d8f20@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:30f23c2c0865b2fd:mechanism:823ac0e0@1",
+   "reasons": [
+    "national-programme-or-guidance",
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:3210b2cd5f53815c:mechanism:b5874170@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:326fc179c3ef9b29:mechanism:cf709b8a@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:32de7100be2b0158:mechanism:3670203d@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:33fe1e3e4e8a69b7:mechanism:f57a6e92@1",
+   "reasons": [
+    "criteria-or-cut-off"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:34a20c475cff8f37:mechanism:3ae25cac@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:3677065e460169fb:mechanism:2abf5806@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:3a715dc8072e0ae0:mechanism:2210478a@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:3a715dc8072e0ae0:mechanism:cea4786e@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:3aa28b9c2562ebab:mechanism:f1ef003f@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:3bb0ab5bb659d592:mechanism:26d28e42@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:3c2a351e7ac77dfc:mechanism:4c4a1c39@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:44c10137d5e2d062:mechanism:0e35cc61@1",
+   "reasons": [
+    "staging"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:46ef6558e8fbbb66:procedural-skill:f85c6437@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:48a6e7b2492c982c:mechanism:d62b6a29@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:4a0cc433480ec2d3:mechanism:a340e1fd@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:4b46d47ef298a422:mechanism:b6751d57@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:4c72afa5eb0c6937:mechanism:1ffaf273@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:4c72afa5eb0c6937:mechanism:65d5692a@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:4cecb216512cb3d7:mechanism:d87ceab8@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:4e0ece141865f580:mechanism:d07d9487@1",
+   "reasons": [
+    "staging"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:4f3567dd40f153a0:procedural-skill:50bc770b@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:5163393c2e461380:mechanism:f67bfa50@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:51f87fcd67d8b264:mechanism:0be01515@1",
+   "reasons": [
+    "criteria-or-cut-off"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:5338c7d57cf3273c:mechanism:850204bf@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:5a22d206125a12e3:mechanism:1c860659@1",
+   "reasons": [
+    "criteria-or-cut-off"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:5a22d206125a12e3:mechanism:b5a61773@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:5d0354a568583d9e:mechanism:7855c04a@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:5e3153b9793e7af0:mechanism:11b38d33@1",
+   "reasons": [
+    "criteria-or-cut-off",
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:5eafedf682af890a:mechanism:c422e03a@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:5f9ecc0814cfb512:procedural-skill:d8c839e3@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:69eea908ff71f495:mechanism:6e4e7025@1",
+   "reasons": [
+    "staging"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:6ed8b58dff60f204:mechanism:ae081004@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:702276f7eaadf213:procedural-skill:140f5d38@1",
+   "reasons": [
+    "staging"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:705cf9f43220af2d:mechanism:7fbd70f3@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:7369f08824ecaecb:mechanism:0f168b8e@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:75e0308c387f607c:procedural-skill:1cd93192@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:77719ce21f9a05ca:procedural-skill:dfd9546e@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:79ad4ff7ad4c6176:mechanism:1a2c4023@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:79bb41bb5ff1774c:procedural-skill:3bf27728@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:7b207e50bde3fd38:mechanism:94543c15@1",
+   "reasons": [
+    "criteria-or-cut-off"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:7b90d89600c4bf82:procedural-skill:21998b05@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:7b90d89600c4bf82:procedural-skill:b70aef7a@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:7f263c8ee682fb59:mechanism:6f63d41f@1",
+   "reasons": [
+    "criteria-or-cut-off"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:83738b855397f535:mechanism:d7ea333f@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:83738b855397f535:procedural-skill:3cccbd4e@1",
+   "reasons": [
+    "criteria-or-cut-off"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:8459c42385bd3f2d:mechanism:e501bc5c@1",
+   "reasons": [
+    "staging"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:8630915dec54e3ec:procedural-skill:58ea8ed2@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:863d8b65da8e1943:mechanism:3c8503bf@1",
+   "reasons": [
+    "staging"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:863d8b65da8e1943:mechanism:e8053f8c@1",
+   "reasons": [
+    "staging"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:87edc9d7ef227360:mechanism:cf479641@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:87f1f90a88cd3243:mechanism:610c9705@1",
+   "reasons": [
+    "criteria-or-cut-off"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:89677279981dbc1c:mechanism:de26885b@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:8c8006fa3be4890d:mechanism:7d229e8b@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:8e6f32779d5acfe6:mechanism:6ca95e70@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:8ffa7e6083e647db:mechanism:b0e31f90@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:90a966d2ab6c1556:mechanism:ebb5b522@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:930b268da1627362:mechanism:aa20245d@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:948c3485d89e1be0:mechanism:51778509@1",
+   "reasons": [
+    "staging"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:95d511b75b4691ff:mechanism:484fd913@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:960701e76fde651e:mechanism:912d800b@1",
+   "reasons": [
+    "staging"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:977a4de9f60cccdd:mechanism:46864131@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:9a879befe53db007:mechanism:0451c45b@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:9ab44634dd53bc8a:mechanism:e3455115@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:9c44d2801ca192cd:mechanism:df4638ad@1",
+   "reasons": [
+    "criteria-or-cut-off"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:9df409c5aea97ca5:mechanism:07a3b67f@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:9e16cb0bf9abb29a:mechanism:b68249dc@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:9ea1acc46ed07414:procedural-skill:fdf8b717@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:9f36b9d78bc8d0c7:mechanism:91db6d9f@1",
+   "reasons": [
+    "criteria-or-cut-off"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:9fb43dfd4e3b13ca:procedural-skill:82a319b2@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:9fbc2a127990bef0:mechanism:39d714da@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:a190dc8c6a91d9bb:mechanism:00560890@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:a1af7d0f7d58a6dd:mechanism:b42a979e@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:a96b330b6d638240:mechanism:fd279ec3@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:a9d648d2936ff4d7:mechanism:0c675cb9@1",
+   "reasons": [
+    "criteria-or-cut-off"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:ae90c3f49580a97a:mechanism:55026ed5@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:aec7044fa5aca88b:mechanism:bff3255f@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:aed350eead85b0f2:mechanism:5044b883@1",
+   "reasons": [
+    "staging"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:b104f0b014716f96:mechanism:3a1056f7@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:b104f0b014716f96:mechanism:51644b93@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:b104f0b014716f96:procedural-skill:354ad051@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:b2936db42c4ec9aa:mechanism:884761f3@1",
+   "reasons": [
+    "criteria-or-cut-off"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:b3048a6745b111b1:mechanism:14074d49@1",
+   "reasons": [
+    "staging"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:b30d3f5b907d7572:mechanism:381af2be@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:b30d3f5b907d7572:mechanism:664d6a1d@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:b31a22821c66b69c:mechanism:993d8443@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:b31a22821c66b69c:mechanism:af59e019@1",
+   "reasons": [
+    "dose-or-regimen",
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:b48106c10635a23c:mechanism:d68ea5df@1",
+   "reasons": [
+    "criteria-or-cut-off"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:bdde5fcba485709a:mechanism:5fb2421c@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:be1185f74efe2680:mechanism:34c7ec66@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:be1185f74efe2680:mechanism:d5290c56@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:be795f542424bd92:procedural-skill:3294cfd4@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:c0b5da8e4ecece24:mechanism:a5f03845@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:c1ab00bfd6339638:mechanism:043d4467@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:c3b070fe9a901e57:mechanism:bdf75a1c@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:c421e954aeda4606:mechanism:e309b8bd@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:c422bc1b724edbfd:mechanism:3dda9a2f@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:c5d751e92873c390:mechanism:c5df73c4@1",
+   "reasons": [
+    "staging"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:c6d6c8a2d154e0a0:procedural-skill:645fefd9@1",
+   "reasons": [
+    "dose-or-regimen",
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:c7a6bbcfee1318ce:mechanism:55226c6b@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:c81d3add65066695:mechanism:d4b09dea@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:c898c1ddee35a62a:procedural-skill:4d516b0e@1",
+   "reasons": [
+    "staging"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:cbb1ceed2a639070:procedural-skill:21ed01c9@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:ce74e7f27c302870:procedural-skill:4ae29758@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:cebf16b76aa42c49:mechanism:d81ca27c@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:d249aac550f2d9f2:mechanism:cdd5ae13@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:d249aac550f2d9f2:mechanism:ce8b2dfe@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:d4640c780d4fa10d:mechanism:0a80b61f@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:d49e2fe7be0f7018:mechanism:612b05cc@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:d7c78edeb44ba765:mechanism:3bc129bb@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:d7c78edeb44ba765:mechanism:a2f46102@1",
+   "reasons": [
+    "national-programme-or-guidance",
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:d83b786f39be4ceb:mechanism:47fe884e@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:d8cfbafb0f49782b:procedural-skill:5aeed68a@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:db2a2e1ba4e257f0:mechanism:3e3b227a@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:dcc050efe7945a73:mechanism:36914c99@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:dee99a3f3e7eb9f5:mechanism:c9b0991d@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:e01c4ca69d52c60d:mechanism:c0b33512@1",
+   "reasons": [
+    "staging"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:e48005b6c98677f8:mechanism:34530adc@1",
+   "reasons": [
+    "dose-or-regimen",
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:e48629bba5e19f86:mechanism:aa98dc80@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:e6b5832de8b8841a:mechanism:8c7b054a@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:e7fe09fab1dc1196:mechanism:1942f648@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:ea594bfc261d9cad:mechanism:920ab16c@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:eeb2a29f7cd7d043:mechanism:e3c91890@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:eee4665dd87e91e0:interpretation:d87f36e7@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:ef656544744976d6:mechanism:7a5b520e@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:f0408c7c54583906:mechanism:7794fb14@1",
+   "reasons": [
+    "criteria-or-cut-off"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:f11c78a5e2456b87:mechanism:50049fc1@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:f1a09024bcc31bf7:mechanism:3570e150@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:f1a57180f06ec2eb:interpretation:55e7baf0@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:f1e370c962124609:mechanism:fa3ababa@1",
+   "reasons": [
+    "criteria-or-cut-off"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:f4457f76b78131a1:mechanism:3c230a12@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:f5e404344007758f:mechanism:57f33715@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:f7d5bde40df326ef:mechanism:ea9613c0@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:f9245fbfff7d0024:procedural-skill:e2c89313@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:fa7429e2fe3d9049:mechanism:95196a44@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:fca2384795105f4f:mechanism:8f88c7f3@1",
+   "reasons": [
+    "staging"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:ffc0be82f8eb87a0:mechanism:d66676ba@1",
+   "reasons": [
+    "law-or-regulation"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:ffd13ad412e1faee:mechanism:3bc1c963@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  }
+ ]
+}

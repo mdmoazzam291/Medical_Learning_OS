@@ -17,3 +17,4 @@
 .nmc-g-node.is-current rect{fill:var(--surface-2,#e6eefb);stroke:var(--accent,#2457c5);stroke-width:2;}
 .nmc-g-edge{fill:none;stroke:var(--border,#9aa6b8);stroke-width:1.2;}
 #nmcarr path{fill:var(--border,#9aa6b8);}
+.nmc-gl-flag{color:var(--warn,#8a5a00);font-weight:600;}
