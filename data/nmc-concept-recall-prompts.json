@@ -33,6 +33,24 @@
    "guidelineSensitive": false
   },
   {
+   "promptId": "rp:dac379f2febb0e5a",
+   "conceptId": "C-15805602-d17d-4221-a430-90f6903af241",
+   "label": "Advanced life support",
+   "question": "Distinguish shockable and non-shockable rhythms in cardiac arrest and their drugs.",
+   "keyPoints": "Shockable: VF and pulseless VT, defibrillate then adrenaline after the third shock and amiodarone. Non-shockable: asystole and PEA, adrenaline as soon as possible; treat reversible causes (4 Hs and 4 Ts) in both.",
+   "kind": "recall",
+   "guidelineSensitive": true
+  },
+  {
+   "promptId": "rp:fb916d06c2647b06",
+   "conceptId": "C-40254681-d70d-4a9e-8187-c244f0bddb24",
+   "label": "Airway anatomy",
+   "question": "Why is the paediatric airway different from the adult airway?",
+   "keyPoints": "Larger head and tongue, higher and more anterior larynx (C3–C4), long floppy epiglottis, and narrowest point at the cricoid ring in young children.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
    "promptId": "rp:a8c0590c70e2029f",
    "conceptId": "C-631d3d1e-fb07-4737-882b-eb04c235c283",
    "label": "Airway management",
@@ -56,6 +74,24 @@
    "label": "Amino acids",
    "question": "Classify amino acids by nutritional need and list the essential ones.",
    "keyPoints": "Essential (must be eaten): phenylalanine, valine, threonine, tryptophan, isoleucine, methionine, histidine, leucine, lysine; arginine is semi-essential; the rest are non-essential.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:089a12b4bb3dd910",
+   "conceptId": "C-351939b2-0638-43ce-8248-88ddf256d909",
+   "label": "Anaesthesia outside the operating room",
+   "question": "Name the hazards of anaesthesia in remote locations such as MRI.",
+   "keyPoints": "Limited space and help, unfamiliar equipment, distance from resuscitation support, and in MRI the strong magnetic field: ferromagnetic objects, need for MRI-compatible monitors and pumps.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:f0d813e48a51a256",
+   "conceptId": "C-79d0924a-e2a2-43d8-92a9-9a1e538dcc8f",
+   "label": "Anaesthesiology",
+   "question": "List the roles of the anaesthesiologist beyond the operating theatre.",
+   "keyPoints": "Perioperative physician, intensive care, acute and chronic pain management including labour analgesia, resuscitation and palliative care (AS1.2).",
    "kind": "recall",
    "guidelineSensitive": false
   },
@@ -105,11 +141,29 @@
    "guidelineSensitive": false
   },
   {
+   "promptId": "rp:3ba4bcfb6c9f2fc8",
+   "conceptId": "C-5e4feff5-7ba5-4dd9-89eb-0f1f8c48c5a8",
+   "label": "Basic life support",
+   "question": "State the adult BLS sequence and compression standards.",
+   "keyPoints": "Check safety and response, call for help and an AED, check breathing (no more than 10 seconds), start compressions: 100–120/min, 5–6 cm deep, full recoil, 30:2 with breaths, minimal interruptions; attach AED as soon as available.",
+   "kind": "recall",
+   "guidelineSensitive": true
+  },
+  {
    "promptId": "rp:a060403ecb7feb3d",
    "conceptId": "C-0c3953c0-b611-4ea0-a99b-f23f3da66c08",
    "label": "Blood composition",
    "question": "State the components of blood and the main plasma proteins.",
    "keyPoints": "Plasma (about 55%) and formed elements (red cells, white cells, platelets). Plasma proteins: albumin, globulins, fibrinogen.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:6fe832da62202a16",
+   "conceptId": "C-82939e95-7c9f-4668-8f79-d55a253cd9cd",
+   "label": "Blood products",
+   "question": "Match each blood component to its main use.",
+   "keyPoints": "Packed red cells for anaemia and blood loss, platelets for thrombocytopenia or platelet dysfunction with bleeding, fresh frozen plasma for clotting factor deficiency, cryoprecipitate for low fibrinogen.",
    "kind": "recall",
    "guidelineSensitive": false
   },
@@ -281,6 +335,15 @@
    "label": "Concept of health",
    "question": "State the WHO definition of health and name its dimensions.",
    "keyPoints": "A state of complete physical, mental and social well-being and not merely the absence of disease or infirmity. Dimensions also discussed include spiritual, emotional and vocational.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:2842f108ce8c1298",
+   "conceptId": "C-a969c049-35be-45c1-8a11-f0bddb4ca34f",
+   "label": "Day-care anaesthesia",
+   "question": "List the criteria for discharge home after day-care anaesthesia.",
+   "keyPoints": "Stable vital signs, oriented, walking without dizziness, pain and nausea controlled, minimal bleeding, passed urine where needed, a responsible adult escort and written instructions.",
    "kind": "recall",
    "guidelineSensitive": false
   },
@@ -762,6 +825,24 @@
    "guidelineSensitive": false
   },
   {
+   "promptId": "rp:f9cda16123fba058",
+   "conceptId": "C-326aa73a-ebb4-4be2-877f-a78be8715daa",
+   "label": "Informed consent",
+   "question": "What makes consent for anaesthesia valid?",
+   "keyPoints": "Given voluntarily by a competent patient (or legal guardian) after information on the technique, its risks, benefits and alternatives, in understandable language, before premedication, and documented.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:5cc1e80904c6d742",
+   "conceptId": "C-22752560-66f7-401f-ae33-1ed3521a4007",
+   "label": "Intensive care unit",
+   "question": "Give the main indications for ICU admission.",
+   "keyPoints": "Need for organ support (ventilation, vasopressors, renal replacement), close monitoring after major surgery or in unstable illness, and a reversible condition with expected benefit.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
    "promptId": "rp:4b049caf4bc50033",
    "conceptId": "C-cc5da026-3fbf-4c3f-8c6e-2e0ee366cf05",
    "label": "Internal iliac artery",
@@ -1032,6 +1113,33 @@
    "guidelineSensitive": false
   },
   {
+   "promptId": "rp:34c1e17e9497588d",
+   "conceptId": "C-418a472f-5e3d-4b0d-81e1-6aba1ac19596",
+   "label": "Pain",
+   "question": "Classify pain by mechanism with an example of each.",
+   "keyPoints": "Nociceptive somatic (fracture), nociceptive visceral (renal colic), neuropathic (post-herpetic neuralgia), nociplastic or mixed (fibromyalgia, cancer pain).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:9dbf98c8cb6ac565",
+   "conceptId": "C-a4396a40-9125-4f8a-8245-76d2c02a8581",
+   "label": "Pain management",
+   "question": "Describe the WHO analgesic ladder.",
+   "keyPoints": "Step 1 non-opioid (paracetamol, NSAID) with or without adjuvant; step 2 weak opioid (tramadol, codeine) plus non-opioid; step 3 strong opioid (morphine) plus non-opioid; give by the mouth, by the clock and by the ladder.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:c8e0c5647a4033fa",
+   "conceptId": "C-36599f5a-30b5-4167-b9b3-c144b3f79f50",
+   "label": "Palliative care",
+   "question": "State the principles of palliative care.",
+   "keyPoints": "Relief of pain and other symptoms, psychological, social and spiritual support for patient and family, neither hastening nor postponing death, team-based care started early alongside other treatment.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
    "promptId": "rp:5460c3228ca69e80",
    "conceptId": "C-6edb7734-7e12-4fa7-915a-d3299dcd17bb",
    "label": "Pancreatic exocrine secretion",
@@ -1064,6 +1172,15 @@
    "label": "Pathology",
    "question": "Define aetiology, pathogenesis, morphological change and clinical significance.",
    "keyPoints": "Aetiology is the cause; pathogenesis the sequence of events from cause to disease; morphological changes the structural alterations; clinical significance the resulting signs, symptoms and course.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:f41353ccf1bcad4e",
+   "conceptId": "C-fa06de4b-5fee-4154-b1b4-adc1d98dd9c5",
+   "label": "Patient safety in anaesthesia",
+   "question": "Name the elements of the WHO surgical safety checklist.",
+   "keyPoints": "Sign in (before induction: identity, site marking, consent, machine and pulse oximeter check, allergies, airway and blood loss risk), time out (before incision) and sign out (before the patient leaves theatre).",
    "kind": "recall",
    "guidelineSensitive": false
   },
@@ -1172,6 +1289,15 @@
    "label": "Pregnancy",
    "question": "List the main physiological changes of pregnancy in the cardiovascular and blood systems.",
    "keyPoints": "Plasma volume and cardiac output rise (about 40%), red cell mass rises less (physiological anaemia), systemic vascular resistance falls, and clotting factors rise (hypercoagulable state).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:f898ceec7eea7010",
+   "conceptId": "C-42d10d08-8461-450a-9b9d-965190bd6dd4",
+   "label": "Premedication",
+   "question": "List the aims of premedication with one drug for each.",
+   "keyPoints": "Anxiolysis (midazolam), analgesia (opioid), drying secretions (glycopyrrolate), aspiration prophylaxis (ranitidine or omeprazole, metoclopramide), antiemesis (ondansetron).",
    "kind": "recall",
    "guidelineSensitive": false
   },
@@ -1410,11 +1536,29 @@
    "guidelineSensitive": false
   },
   {
+   "promptId": "rp:cea7a71ed0b7f73d",
+   "conceptId": "C-03be60df-afc8-448c-8e93-1ebf721556c1",
+   "label": "Unconscious patient",
+   "question": "Outline the immediate management of an unconscious patient.",
+   "keyPoints": "Airway with cervical spine care, breathing and oxygen, circulation and IV access, check glucose, assess GCS and pupils, then find the cause (history, examination, investigations) and treat.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
    "promptId": "rp:104207911437dcf0",
    "conceptId": "C-2ee83d3f-981d-42f3-a3f9-59187e9c0041",
    "label": "Urine formation",
    "question": "Name the three processes of urine formation.",
    "keyPoints": "Glomerular filtration, tubular reabsorption and tubular secretion.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:955de0620998b58b",
+   "conceptId": "C-76c5bfa3-dd7d-4d84-a358-6798ac3229b3",
+   "label": "Vascular access",
+   "question": "Name the sites for central venous access and one complication of each.",
+   "keyPoints": "Internal jugular (carotid puncture), subclavian (pneumothorax), femoral (infection and thrombosis); ultrasound guidance reduces complications.",
    "kind": "recall",
    "guidelineSensitive": false
   },

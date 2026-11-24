@@ -74,5 +74,6 @@
 {"id":"urinary-retention-incontinence","label":"Urinary retention or incontinence","causes":["Urinary retention","Benign prostatic hyperplasia","Neurogenic bladder","Prostate cancer"],"approach":["Spinal cord pathways"]},
 {"id":"pelvic-pain","label":"Painful periods and pelvic pain","causes":["Endometriosis","Pelvic inflammatory disease","Leiomyoma","Ectopic pregnancy","Ovarian tumours","Appendicitis"],"approach":["Menstrual cycle"]},
 {"id":"tiredness","label":"Tiredness and fatigue","causes":["Anaemia","Hypothyroidism","Depression","Diabetes mellitus","Chronic kidney disease","Pulmonary tuberculosis"],"approach":["General physical examination"]},
-{"id":"burns","label":"Burns","causes":["Burns"],"approach":["Wound care","Body fluid compartments"]}
+{"id":"burns","label":"Burns","causes":["Burns"],"approach":["Wound care","Body fluid compartments"]},
+{"id":"post-anaesthesia-problems","label":"Problems after surgery and anaesthesia","causes":["Hypoxia","Shock","Pain","Transfusion reactions","Hypersensitivity reactions","Sepsis"],"approach":["Post-anaesthesia care","Airway management","Oxygen therapy","Perioperative fluid therapy","Pain management","Intraoperative monitoring"]}
 ]

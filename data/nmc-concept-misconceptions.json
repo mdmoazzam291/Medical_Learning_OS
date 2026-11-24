@@ -258,6 +258,24 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:f7ebf6146b77e070",
+   "conceptId": "C-351939b2-0638-43ce-8248-88ddf256d909",
+   "label": "Anaesthesia outside the operating room",
+   "misconception": "Sedation in radiology or endoscopy suites needs less monitoring than theatre anaesthesia.",
+   "correction": "The same minimum monitoring and resuscitation standards apply; remote sites carry extra risk from unfamiliar layout, limited help and MRI-incompatible equipment.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:46373fab5b9d5e3a",
+   "conceptId": "C-79d0924a-e2a2-43d8-92a9-9a1e538dcc8f",
+   "label": "Anaesthesiology",
+   "misconception": "An anaesthesiologist's work is limited to putting patients to sleep in theatre.",
+   "correction": "The specialty covers perioperative medicine, intensive care, acute and chronic pain, labour analgesia, resuscitation and palliative care (AS1.2).",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:43fcdb2260913e87",
    "conceptId": "C-ba1578a2-bba1-49dd-8102-d1920ee5ca74",
    "label": "Anatomical terminology",
@@ -588,6 +606,15 @@
    "misconception": "Mean arterial pressure is the average of systolic and diastolic pressure.",
    "correction": "Because diastole lasts longer, MAP is approximately diastolic plus one-third of pulse pressure.",
    "kind": "reasoning",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:c10cf16dbe5310da",
+   "conceptId": "C-82939e95-7c9f-4668-8f79-d55a253cd9cd",
+   "label": "Blood products",
+   "misconception": "Fresh frozen plasma is the right treatment for a low platelet count.",
+   "correction": "FFP replaces clotting factors; thrombocytopenia needs platelet concentrate, and low fibrinogen needs cryoprecipitate.",
+   "kind": "confusion",
    "guidelineSensitive": false
   },
   {
@@ -2292,6 +2319,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:8f70ddcd37f879b8",
+   "conceptId": "C-22752560-66f7-401f-ae33-1ed3521a4007",
+   "label": "Intensive care unit",
+   "misconception": "Every seriously ill patient benefits from ICU admission.",
+   "correction": "Admission depends on reversibility and expected benefit, with explicit admission and discharge criteria; ICU care can prolong dying when recovery is not possible (AS7.2).",
+   "kind": "reasoning",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:e5306395694d7d41",
    "conceptId": "C-cc5da026-3fbf-4c3f-8c6e-2e0ee366cf05",
    "label": "Internal iliac artery",
@@ -3009,6 +3045,15 @@
    "misconception": "Pain felt in a region always comes from that region.",
    "correction": "Referred pain arises because visceral and somatic afferents converge on the same spinal segments, such as cardiac pain felt in the left arm or diaphragmatic pain in the shoulder.",
    "kind": "reasoning",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:4e20d7e942ec4b95",
+   "conceptId": "C-a4396a40-9125-4f8a-8245-76d2c02a8581",
+   "label": "Pain management",
+   "misconception": "Opioids should be withheld in severe acute pain for fear of addiction.",
+   "correction": "Short-term opioids, titrated and combined with non-opioids (multimodal analgesia), are appropriate for severe acute pain; under-treatment delays recovery.",
+   "kind": "management",
    "guidelineSensitive": false
   },
   {
@@ -4074,6 +4119,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:c2fbaabcc0c0885b",
+   "conceptId": "C-03be60df-afc8-448c-8e93-1ebf721556c1",
+   "label": "Unconscious patient",
+   "misconception": "An unconscious patient's airway is safe if they are breathing.",
+   "correction": "Loss of tone and protective reflexes causes obstruction and aspiration; position (recovery position) and airway protection come first, with GCS 8 or less often needing a definitive airway.",
+   "kind": "missed-red-flag",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:cdd1ddcec2bc06de",
    "conceptId": "C-2aa7da9c-4113-49bd-a826-8782937f04e9",
    "label": "Undescended testis",
@@ -4170,6 +4224,15 @@
    "misconception": "A varicocele that does not empty on lying down is harmless.",
    "correction": "A non-reducing or new right-sided varicocele can indicate retroperitoneal or renal pathology.",
    "kind": "missed-red-flag",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:e3cc20f4884cadaf",
+   "conceptId": "C-76c5bfa3-dd7d-4d84-a358-6798ac3229b3",
+   "label": "Vascular access",
+   "misconception": "A central line is the fastest route for rapid fluid resuscitation.",
+   "correction": "Flow depends on cannula length and radius (Poiseuille): two short wide peripheral cannulas (14–16 G) give faster flow than a long narrow central lumen.",
+   "kind": "mechanism",
    "guidelineSensitive": false
   },
   {

@@ -187,7 +187,7 @@ test('clinical presentations: known concepts, unique IDs, each has causes, AI-dr
  const doc=JSON.parse(readFileSync(new URL('../data/nmc-clinical-presentations.json',import.meta.url)));
  const ids=[...new Set(pack.objectives.map(r=>r.objective.conceptId))];
  validateClinicalPresentations(doc,ids);
- assert.equal(doc.presentations.length,76);
+ assert.equal(doc.presentations.length,77);
  assert.equal(doc.clinicalApproval,false);assert.equal(doc.learnerActivation,false);
  const jaundice=doc.presentations.find(p=>p.presentationId==='jaundice');
  const hep=jaundice.links.find(l=>l.label==='Viral hepatitis');
@@ -204,7 +204,7 @@ test('misconceptions: known concepts, stable hashed IDs, bounded per concept, AI
  const doc=JSON.parse(readFileSync(new URL('../data/nmc-concept-misconceptions.json',import.meta.url)));
  const ids=[...new Set(pack.objectives.map(r=>r.objective.conceptId))];
  validateConceptMisconceptions(doc,ids);
- assert.equal(doc.misconceptions.length,471);
+ assert.equal(doc.misconceptions.length,478);
  assert.equal(doc.clinicalApproval,false);assert.equal(doc.learnerActivation,false);
  for(const m of doc.misconceptions){
   assert.equal(m.misconceptionId,'mc:'+createHash('sha256').update(m.conceptId+'\n'+m.misconception).digest('hex').slice(0,16));

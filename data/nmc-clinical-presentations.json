@@ -4585,6 +4585,72 @@
      "role": "approach"
     }
    ]
+  },
+  {
+   "presentationId": "post-anaesthesia-problems",
+   "label": "Problems after surgery and anaesthesia",
+   "links": [
+    {
+     "conceptId": "C-feed7858-a94a-459f-9ba4-386f99db6802",
+     "label": "Hypoxia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-39ffe670-839b-4691-9aa9-186bcc20a865",
+     "label": "Shock",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-418a472f-5e3d-4b0d-81e1-6aba1ac19596",
+     "label": "Pain",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c5d7778f-318c-435c-92e9-1de9f2db455d",
+     "label": "Transfusion reactions",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c7c918ab-cefe-435f-8e16-0a0b1dbb5fdc",
+     "label": "Hypersensitivity reactions",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e0218f90-9eb4-4e29-8379-e612d1248a7f",
+     "label": "Sepsis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-bf874b1d-773e-4c39-a91f-d3d83df1832f",
+     "label": "Post-anaesthesia care",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-631d3d1e-fb07-4737-882b-eb04c235c283",
+     "label": "Airway management",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-07c074b3-34d3-4e07-84b1-49fb2ff7775f",
+     "label": "Oxygen therapy",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-d2cea6d4-2adc-4577-afaf-e42d8f270f6c",
+     "label": "Perioperative fluid therapy",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-a4396a40-9125-4f8a-8245-76d2c02a8581",
+     "label": "Pain management",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-6d963a2b-8384-453a-861b-0db02699b55d",
+     "label": "Intraoperative monitoring",
+     "role": "approach"
+    }
+   ]
   }
  ]
 }
