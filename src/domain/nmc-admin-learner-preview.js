@@ -33,7 +33,7 @@ export function parsePreviewFilters(params){
 }
 const objectiveView=i=>({objectiveRevisionId:i.objectiveRevisionId,code:i.code,conceptLabel:i.conceptLabel||null,pdfPage:i.pdfPage,mode:i.mode,task:i.task||null,assessability:i.assessability||null,
  reviewState:i.reviewState||null,reviewFindings:i.reviewFindings||[],prerequisiteCodes:i.prerequisiteCodes||[],objective:i.objective});
-const layerView=(data,id,label)=>{const l=data.concepts?.[id]||{};return {conceptId:id,label:label||'',after:l.after||[],confusedWith:l.confusedWith||[],misconceptions:l.misconceptions||[],presentations:l.presentations||[]};};
+const layerView=(data,id,label)=>{const l=data.concepts?.[id]||{};return {conceptId:id,label:label||'',after:l.after||[],confusedWith:l.confusedWith||[],misconceptions:l.misconceptions||[],presentations:l.presentations||[],leadsTo:l.leadsTo||[],step:Number.isInteger(l.step)?l.step:null,tags:l.tags&&typeof l.tags==='object'?{systems:l.tags.systems||[],organs:l.tags.organs||[],themes:l.tags.themes||[]}:null};};
 const head=data=>({contractId:PREVIEW_CONTRACT,audience:'admin-only',learnerActivation:false,status:data.status,sourceUrl:data.sourceUrl,subjects:data.subjects,total:data.items.length});
 // Concept-wise browsing: one canonical concept across only the subjects that actually link to it (no empty subject sections).
 function conceptPage(data,{subject,search,concept}){

@@ -29,6 +29,15 @@ for(const l of prq.links)(at(l.conceptId).after||(at(l.conceptId).after=[])).pus
 for(const q of conf.pairs){for(const [x,y] of [[q.conceptIdA,q.labelB],[q.conceptIdB,q.labelA]])(at(x).confusedWith||(at(x).confusedWith=[])).push({label:y,discriminator:q.discriminator});}
 for(const m of mis.misconceptions)(at(m.conceptId).misconceptions||(at(m.conceptId).misconceptions=[])).push({misconception:m.misconception,correction:m.correction,kind:m.kind,guidelineSensitive:m.guidelineSensitive});
 for(const p of pres.presentations)for(const l of p.links)(at(l.conceptId).presentations||(at(l.conceptId).presentations=[])).push({label:p.label,role:l.role});
+// Learning path (2026-11-24): what each concept leads to, and its step in the study order (longest prerequisite chain).
+const lbl=new Map(prq.links.flatMap(l=>[[l.conceptId,l.label],[l.prerequisiteConceptId,l.prerequisiteLabel]]));
+for(const l of prq.links)(at(l.prerequisiteConceptId).leadsTo||(at(l.prerequisiteConceptId).leadsTo=[])).push({label:l.label,strength:l.strength});
+{const ins=new Map();for(const l of prq.links)(ins.get(l.conceptId)||ins.set(l.conceptId,[]).get(l.conceptId)).push(l.prerequisiteConceptId);
+ const memo=new Map(),step=(id,seen=new Set())=>{if(memo.has(id))return memo.get(id);if(seen.has(id))return 0;seen.add(id);const p=ins.get(id)||[];const v=p.length?1+Math.max(...p.map(x=>step(x,seen))):0;memo.set(id,v);return v};
+ for(const id of new Set(prq.links.flatMap(l=>[l.conceptId,l.prerequisiteConceptId])))at(id).step=step(id)+1;}
+for(const c of Object.values(concepts))if(c.leadsTo)c.leadsTo.sort((a,b)=>a.label.localeCompare(b.label));
+// System, organ and theme tags (ADR-159), as loaded into production on 2026-11-24.
+const tags=read('data/nmc-concept-tags.json');for(const [id,t] of Object.entries(tags.concepts))at(id).tags=t;
 const used=new Set(items.map(i=>i.conceptId));for(const id of Object.keys(concepts))if(!used.has(id))delete concepts[id];
 // Sub-topic hierarchy (ADR-144): included only once links exist, so an empty registry leaves the pinned data unchanged.
 const hier=read('data/concept-hierarchy.json');

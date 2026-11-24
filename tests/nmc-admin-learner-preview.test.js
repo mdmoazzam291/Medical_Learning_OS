@@ -129,3 +129,11 @@ test('subject index follows the NMC document order and phases',()=>{
  const rank={'Phase 1':1,'Phase 2':2,'Phase III Part I':3,'Phase III Part II':4};
  assert.ok(idx.every((s,n)=>n===0||rank[idx[n-1].phase]<=rank[s.phase]));
 });
+
+test('concept layer shows study step, tags and leads-to, all escaped',()=>{
+ const html=conceptLayerMarkup({label:'Heart',after:[],confusedWith:[],misconceptions:[],presentations:[],step:3,tags:{systems:['cardiovascular','general'],organs:['heart'],themes:['<b>x']},leadsTo:[{label:'<i>Cardiac cycle',strength:'essential'}]});
+ assert.match(html,/Study step 3/);assert.match(html,/Leads to/);assert.match(html,/cardiovascular/);
+ assert.doesNotMatch(html,/>general</);assert.doesNotMatch(html,/<b>x|<i>Cardiac/);
+ const bare=conceptLayerMarkup({label:'X',after:[],confusedWith:[],misconceptions:[],presentations:[],leadsTo:[],step:null,tags:null});
+ assert.doesNotMatch(bare,/Study step|nmc-tag|Leads to/);
+});
