@@ -10,6 +10,10 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-11-24 (later) — Admin concept panel: full learning path
+- Collapsible 'Full learning path': every earlier concept (transitively) in study-step order, each clickable; the concept itself is highlighted. 1,326 concepts have a path (median 3, longest 33). Preview data now carries conceptId on Builds on / Leads to; repinned at `5f4306a`.
+- Tests 1,812/1,812; check passes. Not live: owner-api redeploy waits for the owner (no-live rule).
+
 ### 2026-11-24 — NMC prerequisites: phase-order review (Claude)
 - The map's new quality check found 46 links whose prerequisite is first taught in a later MBBS phase than the concept that needs it. All 46 were reviewed (`ops/nmc/reviews/2026-11-24-prerequisite-phase-order.json`): 5 reversed because they pointed the wrong way (Cardiovascular examination before Heart murmurs and JVP; Leprosy before Slit-skin smear; Maternal and child health before Maternal mortality; Apoptosis before Cell injury); 41 kept with a reason (21 spiral teaching, 12 earlier teaching not yet linked, 6 timetable, 1 AETCOM, 1 ambiguous label, Connective tissue disorders).
 - Applied by `ops/nmc/apply-prerequisite-review.js`: links stay 1,600, validator confirms no cycles. Admin preview rebuilt; owner-api preview pin moved to `364139d` (checksum `4ee63b66…`, served bytes verified).
