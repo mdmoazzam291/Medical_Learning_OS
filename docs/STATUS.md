@@ -10,6 +10,10 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-11-25 — Confusion pairs extended (AI draft)
+- 40 pairs added to `ops/nmc/confusions/pairs.json` (170 → 210; 362 concepts): e.g. iron deficiency vs thalassaemia trait, IBD vs intestinal TB, appendicitis vs ectopic pregnancy, UMN vs LMN facial palsy, basal vs squamous cell carcinoma, snakebite vs scorpion sting, kala-azar vs malaria. 25 proposed pairs already existed and were deduplicated by the builder. Preview repinned at `dbc3abb`.
+- Tests 1,815/1,815; check passes. Not live.
+
 ### 2026-11-25 — Misconceptions for the next tier (AI draft)
 - 83 misconceptions added (`ops/nmc/misconceptions/tier-2.json`), one for every concept with 5–9 dependent concepts that had none; total 370 → 453 (21 guideline-sensitive). Preview rebuilt and repinned at `115f151`.
 - Tests 1,815/1,815; check passes. Not live.
