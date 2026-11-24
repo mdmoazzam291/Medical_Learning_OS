@@ -3,12 +3,23 @@ const MODE={'knowledge':'Knowledge','performance-and-knowledge':'Skill + knowled
 const FINDING={'duplicate-wording':'duplicate wording','near-duplicate-in-concept':'near-duplicate in concept','no-leading-verb':'no action verb','non-measurable-verb':'non-measurable verb','no-source-binding':'no NMC row'};
 const KIND={'confusion':'confusion','reversed':'reversed','overgeneralisation':'overgeneralisation','mechanism':'mechanism','test-interpretation':'test interpretation','management':'management','sequence-timing':'sequence or timing','missed-red-flag':'missed red flag','reasoning':'reasoning','factual':'factual'};
 const list=(title,rows)=>rows.length?'<p><strong>'+e(title)+'</strong></p><ul>'+rows.join('')+'</ul>':'';
+// Learning-path graph: one column per study step, arrows from each prerequisite to what it supports. Pure SVG, no script.
+export function pathGraphMarkup(path){
+ if(!path||path.length<2)return '';
+ const steps=[...new Set(path.map(x=>x.step||0))].sort((a,b)=>a-b),col=new Map(steps.map((s,i)=>[s,i])),rows=new Map(),pos=new Map();
+ const W=150,H=34,G=40;for(const x of path){const c=col.get(x.step||0),r=rows.get(c)||0;rows.set(c,r+1);pos.set(x.conceptId,{x:8+c*(W+G),y:22+r*(H+10)});}
+ const w=16+steps.length*(W+G)-G,h=30+Math.max(...rows.values())*(H+10),cut=t=>t.length>22?t.slice(0,21)+'…':t;
+ const edges=path.flatMap(x=>(x.from||[]).filter(f=>pos.has(f)).map(f=>{const a=pos.get(f),b=pos.get(x.conceptId);return '<path d="M'+(a.x+W)+' '+(a.y+H/2)+' C'+(a.x+W+G/2)+' '+(a.y+H/2)+' '+(b.x-G/2)+' '+(b.y+H/2)+' '+b.x+' '+(b.y+H/2)+'" class="nmc-g-edge" marker-end="url(#nmcarr)"/>';}));
+ const heads=steps.map(s=>'<text x="'+(8+col.get(s)*(W+G))+'" y="12" class="nmc-g-head">'+(s?'Step '+e(s):'No step')+'</text>');
+ const nodes=path.map(x=>{const p=pos.get(x.conceptId);return '<g class="nmc-g-node'+(x.current?' is-current':'')+'"><title>'+e(x.label)+'</title><rect x="'+p.x+'" y="'+p.y+'" width="'+W+'" height="'+H+'" rx="6"/><text x="'+(p.x+8)+'" y="'+(p.y+21)+'">'+e(cut(x.label))+'</text></g>';});
+ return '<div class="nmc-g-wrap"><svg class="nmc-g" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" role="img" aria-label="Learning path graph, '+e(path.length)+' concepts"><defs><marker id="nmcarr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs>'+heads.join('')+edges.join('')+nodes.join('')+'</svg></div>';
+}
 export function conceptLayerMarkup(c){
  const nice=x=>String(x).replace(/-/g,' ');const tg=c.tags?[...(c.tags.systems||[]).filter(x=>x!=='general'),...(c.tags.organs||[]),...(c.tags.themes||[])]:[];
  return '<section class="nmc-concept-layer"><h4>'+e(c.label||'Concept')+'</h4>'+
   (c.step||tg.length?'<p class="nmc-concept-meta">'+(c.step?'<span>Study step '+e(c.step)+'</span> ':'')+tg.map(t=>'<span class="nmc-tag">'+e(nice(t))+'</span>').join(' ')+'</p>':'')+
   list('Builds on',c.after.map(a=>'<li>'+e(a.label)+(a.strength==='essential'?' <small>(essential)</small>':'')+' — '+e(a.reason)+'</li>'))+
-  ((c.path||[]).length>1?'<details class="nmc-path"><summary>Full learning path ('+e(c.path.length)+' steps)</summary><ol>'+c.path.map(x=>'<li'+(x.current?' aria-current="step"':'')+'><span class="nmc-step">'+e(x.step||'–')+'</span> '+(x.current?'<strong>'+e(x.label)+'</strong>':'<button type="button" class="link-button" data-preview-concept="'+e(x.conceptId)+'">'+e(x.label)+'</button>')+'</li>').join('')+'</ol></details>':'')+
+  ((c.path||[]).length>1?'<details class="nmc-path"><summary>Full learning path ('+e(c.path.length)+' steps)</summary>'+pathGraphMarkup(c.path)+'<ol>'+c.path.map(x=>'<li'+(x.current?' aria-current="step"':'')+'><span class="nmc-step">'+e(x.step||'–')+'</span> '+(x.current?'<strong>'+e(x.label)+'</strong>':'<button type="button" class="link-button" data-preview-concept="'+e(x.conceptId)+'">'+e(x.label)+'</button>')+'</li>').join('')+'</ol></details>':'')+
   list('Leads to',(c.leadsTo||[]).map(a=>'<li>'+e(a.label)+(a.strength==='essential'?' <small>(essential)</small>':'')+'</li>'))+
   list('Commonly confused with',c.confusedWith.map(x=>'<li>'+e(x.label)+' — '+e(x.discriminator)+'</li>'))+
   list('Common misconceptions',c.misconceptions.map(m=>'<li><p>✗ '+e(m.misconception)+'</p><p>✓ '+e(m.correction)+'</p><small>'+e(KIND[m.kind]||m.kind)+(m.guidelineSensitive?' · check against current guidelines':'')+'</small></li>'))+

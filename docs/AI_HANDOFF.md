@@ -1,6 +1,6 @@
 # AI handoff — current state
 
-Checked: 2026-11-24T19:05Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
+Checked: 2026-11-24T19:20Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
 ## Owner standing instructions
 - **Nothing goes live until the owner says so** (2026-11-24 21:04 IST): no merges, deploys, migrations or production data writes; keep work on branches and keep the claude.ai Project map files updated.
@@ -103,7 +103,7 @@ Checked: 2026-11-24T19:05Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Live-site access: allowed domains now include medretica.com, *.medretica.com, *.medicalos.workers.dev and the Supabase host. Never type learner passwords into production; audit signed-in screens via real data fed to a local copy, or via the owner's signed-in Chrome.
 
 ## Active task — NMC prerequisite phase-order review (2026-11-24, Claude)
-- Branch `feat/nmc-prerequisite-phase-review` from `main` `dbd49fc`; see STATUS 2026-11-24. Data-only: 5 links reversed, 41 kept with recorded reasons, 6 foundation links added (1,606); owner-api pins registry @29 and the preview at `03a8504` (370 misconceptions, 1,701 prerequisite links, 16 depths relabelled; 2 broad concepts kept); preview now at `5f4306a` with study step, tags, 'Leads to' and the full learning path (all earlier concepts in study-step order, clickable) in the Admin concept panel (milestone 3; 1,326 concepts have a path, longest 33); topic pages list concepts in study order (2026-11-25). No PR yet: the GitHub connector returns 403 for create/merge and direct pushes to `main` are blocked, so the owner opens the PR.
+- Branch `feat/nmc-prerequisite-phase-review` from `main` `dbd49fc`; see STATUS 2026-11-24. Data-only: 5 links reversed, 41 kept with recorded reasons, 6 foundation links added (1,606); owner-api pins registry @29 and the preview at `03a8504` (370 misconceptions, 1,701 prerequisite links, 16 depths relabelled; 2 broad concepts kept); preview now at `5f4306a` with study step, tags, 'Leads to' and the full learning path (all earlier concepts in study-step order, clickable) in the Admin concept panel (milestone 3; 1,326 concepts have a path, longest 33); topic pages list concepts in study order and the path is drawn as a step-column graph (2026-11-25). No PR yet: the GitHub connector returns 403 for create/merge and direct pushes to `main` are blocked, so the owner opens the PR.
 - Exact next action: CI green → owner merges → owner-api redeploy with the ADR-140 workflow (can share one deploy with PR #535). Rebase on `main` after #535 merges (both add STATUS/handoff entries).
 
 ## Known gaps

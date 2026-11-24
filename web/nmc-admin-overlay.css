@@ -9,3 +9,11 @@
 .nmc-step{display:inline-block;min-width:1.6rem;font-size:.8rem;opacity:.75;}
 .nmc-study-order{line-height:1.9;}
 .nmc-study-order .nmc-step{min-width:0;margin-right:.25rem;}
+.nmc-g-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.4rem 0;}
+.nmc-g{display:block;font:12px var(--font-body,system-ui);}
+.nmc-g-head{fill:currentColor;opacity:.6;font-size:11px;}
+.nmc-g-node rect{fill:var(--surface,#fff);stroke:var(--border,#9aa6b8);}
+.nmc-g-node text{fill:currentColor;}
+.nmc-g-node.is-current rect{fill:var(--surface-2,#e6eefb);stroke:var(--accent,#2457c5);stroke-width:2;}
+.nmc-g-edge{fill:none;stroke:var(--border,#9aa6b8);stroke-width:1.2;}
+#nmcarr path{fill:var(--border,#9aa6b8);}

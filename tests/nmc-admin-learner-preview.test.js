@@ -156,3 +156,12 @@ test('topic concepts are listed in study-step order with unstepped concepts last
  const html=learnerPreviewMarkup(r,{});
  assert.match(html,/class="nmc-study-order"/);
 });
+
+test('learning-path graph draws one column per step, arrows only inside the path, escaped labels',async()=>{
+ const {pathGraphMarkup}=await import('../web/nmc-admin-learner-preview.js');
+ const svg=pathGraphMarkup([{conceptId:'C-a',label:'<b>A',step:1,from:[]},{conceptId:'C-b',label:'B',step:2,from:['C-a','C-zz']},{conceptId:'C-c',label:'C',step:3,current:true,from:['C-b']}]);
+ assert.equal((svg.match(/class="nmc-g-edge"/g)||[]).length,2);
+ assert.equal((svg.match(/class="nmc-g-head"/g)||[]).length,3);
+ assert.match(svg,/is-current/);assert.doesNotMatch(svg,/<b>A/);
+ assert.equal(pathGraphMarkup([{conceptId:'C-a',label:'A',step:1}]),'');
+});

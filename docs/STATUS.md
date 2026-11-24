@@ -10,6 +10,10 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-11-25 — Admin concept panel: learning-path graph
+- 'Full learning path' now opens with an SVG graph (one column per study step, arrows from each prerequisite to what it supports, current concept highlighted; scrolls sideways on phones), above the clickable list. Path entries carry `from` ids (within the path only). No script, labels escaped. Preview data unchanged.
+- Tests 1,814/1,814; check passes; phone-width render checked locally (Dysplasia, 6 concepts). Not live (no-live rule).
+
 ### 2026-11-25 — Admin topic pages: concepts in study order
 - Each topic's concepts are sorted by study step (unstepped last), and a 'Study order' line lists them as clickable steps (e.g. Physiology › Haematology: 1 Blood composition → 1 Blood groups → 2 Haematocrit …). Objectives stay in NMC order. Web + domain only; preview data unchanged, no repin.
 - Tests 1,813/1,813; check passes. Not live (no-live rule).
