@@ -171,7 +171,7 @@ test('recall prompts: valid AI-draft layer, one per key foundation, shown escape
  const doc=JSON.parse(readFileSync(new URL('../data/nmc-concept-recall-prompts.json',import.meta.url)));
  const reg=JSON.parse(readFileSync(new URL('../data/nmc-learning-foundation-drafts.json',import.meta.url)));
  const r=validateConceptRecallPrompts(doc,reg.objectives.map(o=>o.objective.conceptId));
- assert.equal(r.prompts,146);assert.equal(r.concepts,146);
+ assert.equal(r.prompts,160);assert.equal(r.concepts,158);
  assert.throws(()=>validateConceptRecallPrompts({...doc,learnerActivation:true},[]),/status/);
  const html=conceptLayerMarkup({label:'X',after:[],confusedWith:[],misconceptions:[],presentations:[],recall:[{question:'<q>?',keyPoints:'<k>',kind:'recall',guidelineSensitive:true}]});
  assert.match(html,/Check yourself/);assert.match(html,/<details><summary>Key points<\/summary><p>&lt;k&gt;/);assert.doesNotMatch(html,/<q>/);

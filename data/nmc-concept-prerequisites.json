@@ -459,6 +459,14 @@
    "reason": "The pharynx is part of the upper airway"
   },
   {
+   "prerequisiteConceptId": "C-40254681-d70d-4a9e-8187-c244f0bddb24",
+   "conceptId": "C-631d3d1e-fb07-4737-882b-eb04c235c283",
+   "prerequisiteLabel": "Airway anatomy",
+   "label": "Airway management",
+   "strength": "essential",
+   "reason": "Airway opening and intubation depend on airway anatomy (AS4.2, AS11)"
+  },
+  {
    "prerequisiteConceptId": "C-235bc332-ab2a-463a-955a-ce8a5c7e071e",
    "conceptId": "C-631d3d1e-fb07-4737-882b-eb04c235c283",
    "prerequisiteLabel": "Larynx",
@@ -473,6 +481,14 @@
    "label": "Airway management",
    "strength": "helpful",
    "reason": "Tracheal anatomy guides intubation and surgical airway"
+  },
+  {
+   "prerequisiteConceptId": "C-03be60df-afc8-448c-8e93-1ebf721556c1",
+   "conceptId": "C-631d3d1e-fb07-4737-882b-eb04c235c283",
+   "prerequisiteLabel": "Unconscious patient",
+   "label": "Airway management",
+   "strength": "helpful",
+   "reason": "Loss of airway reflexes in the unconscious patient needs airway protection (AS7.3)"
   },
   {
    "prerequisiteConceptId": "C-73157719-0c8d-44c3-b819-357c1d294850",
@@ -1571,6 +1587,14 @@
    "reason": "BCC arises from basal cells"
   },
   {
+   "prerequisiteConceptId": "C-631d3d1e-fb07-4737-882b-eb04c235c283",
+   "conceptId": "C-5e4feff5-7ba5-4dd9-89eb-0f1f8c48c5a8",
+   "prerequisiteLabel": "Airway management",
+   "label": "Basic life support",
+   "strength": "essential",
+   "reason": "Opening the airway is a core BLS step (AS2.1, AS11.3)"
+  },
+  {
    "prerequisiteConceptId": "C-a10786ca-0ee7-46c0-b8cb-4197353c70fe",
    "conceptId": "C-5e4feff5-7ba5-4dd9-89eb-0f1f8c48c5a8",
    "prerequisiteLabel": "Artificial respiration",
@@ -1787,6 +1811,14 @@
    "reason": "Products are prepared for transfusion"
   },
   {
+   "prerequisiteConceptId": "C-d2cea6d4-2adc-4577-afaf-e42d8f270f6c",
+   "conceptId": "C-82939e95-7c9f-4668-8f79-d55a253cd9cd",
+   "prerequisiteLabel": "Perioperative fluid therapy",
+   "label": "Blood products",
+   "strength": "helpful",
+   "reason": "Blood products are used when fluid replacement is not enough (AS9.3, AS9.4)"
+  },
+  {
    "prerequisiteConceptId": "C-0c3953c0-b611-4ea0-a99b-f23f3da66c08",
    "conceptId": "C-41671cd6-5248-4696-8302-f0962a2a216c",
    "prerequisiteLabel": "Blood composition",
@@ -1897,6 +1929,14 @@
    "label": "Brain death",
    "strength": "essential",
    "reason": "Brain death is loss of brain function"
+  },
+  {
+   "prerequisiteConceptId": "C-22752560-66f7-401f-ae33-1ed3521a4007",
+   "conceptId": "C-2c3ce0a2-1f22-4494-842a-86781bc44f56",
+   "prerequisiteLabel": "Intensive care unit",
+   "label": "Brain death",
+   "strength": "helpful",
+   "reason": "Brain death is certified in ventilated ICU patients"
   },
   {
    "prerequisiteConceptId": "C-1e2ea95f-804f-49b6-80e0-dd6b96fcd594",
@@ -3233,6 +3273,14 @@
    "label": "Day-care anaesthesia",
    "strength": "essential",
    "reason": "Day-care anaesthesia adapts general anaesthesia"
+  },
+  {
+   "prerequisiteConceptId": "C-93fec1d5-8dfc-45f0-84e3-6736aebc104c",
+   "conceptId": "C-a969c049-35be-45c1-8a11-f0bddb4ca34f",
+   "prerequisiteLabel": "Preoperative assessment",
+   "label": "Day-care anaesthesia",
+   "strength": "essential",
+   "reason": "Patient selection for day care rests on preoperative assessment (AS4.6)"
   },
   {
    "prerequisiteConceptId": "C-93fec1d5-8dfc-45f0-84e3-6736aebc104c",
@@ -5187,6 +5235,22 @@
    "reason": "General anaesthesia uses anaesthetic drugs"
   },
   {
+   "prerequisiteConceptId": "C-42d10d08-8461-450a-9b9d-965190bd6dd4",
+   "conceptId": "C-8c98d763-c79b-4ff8-9fab-69c58da26b0b",
+   "prerequisiteLabel": "Premedication",
+   "label": "General anaesthesia",
+   "strength": "helpful",
+   "reason": "Premedication is given before induction"
+  },
+  {
+   "prerequisiteConceptId": "C-93fec1d5-8dfc-45f0-84e3-6736aebc104c",
+   "conceptId": "C-8c98d763-c79b-4ff8-9fab-69c58da26b0b",
+   "prerequisiteLabel": "Preoperative assessment",
+   "label": "General anaesthesia",
+   "strength": "essential",
+   "reason": "Readiness for anaesthesia is decided from the preoperative evaluation (AS3.5)"
+  },
+  {
    "prerequisiteConceptId": "C-34a9dc15-a0b4-455e-a98a-c2278aa0bbaa",
    "conceptId": "C-8c98d763-c79b-4ff8-9fab-69c58da26b0b",
    "prerequisiteLabel": "Skeletal muscle relaxants",
@@ -6859,6 +6923,14 @@
    "reason": "Intellectual disability is global developmental delay"
   },
   {
+   "prerequisiteConceptId": "C-6d963a2b-8384-453a-861b-0db02699b55d",
+   "conceptId": "C-22752560-66f7-401f-ae33-1ed3521a4007",
+   "prerequisiteLabel": "Intraoperative monitoring",
+   "label": "Intensive care unit",
+   "strength": "helpful",
+   "reason": "ICU monitoring extends intraoperative monitoring principles (AS7.5)"
+  },
+  {
    "prerequisiteConceptId": "C-c87c25b9-8c2f-4870-9fbc-6095b024201e",
    "conceptId": "C-22752560-66f7-401f-ae33-1ed3521a4007",
    "prerequisiteLabel": "Mechanical ventilation",
@@ -7923,12 +7995,36 @@
    "reason": "Blast injury includes mechanical trauma"
   },
   {
+   "prerequisiteConceptId": "C-f6438899-f640-4897-969b-f093ff5846a5",
+   "conceptId": "C-c87c25b9-8c2f-4870-9fbc-6095b024201e",
+   "prerequisiteLabel": "Acid-base disorders",
+   "label": "Mechanical ventilation",
+   "strength": "helpful",
+   "reason": "Ventilation changes PaCO2 and respiratory acid-base state"
+  },
+  {
+   "prerequisiteConceptId": "C-9a9ed63b-22c0-40fb-a77f-7c2a85b87172",
+   "conceptId": "C-c87c25b9-8c2f-4870-9fbc-6095b024201e",
+   "prerequisiteLabel": "Blood gas analysis",
+   "label": "Mechanical ventilation",
+   "strength": "essential",
+   "reason": "Ventilator settings are adjusted from arterial blood gases"
+  },
+  {
    "prerequisiteConceptId": "C-622a38c1-e454-404e-af4d-7ee9762004dd",
    "conceptId": "C-c87c25b9-8c2f-4870-9fbc-6095b024201e",
    "prerequisiteLabel": "Mechanics of breathing",
    "label": "Mechanical ventilation",
    "strength": "essential",
    "reason": "Ventilation replaces breathing mechanics"
+  },
+  {
+   "prerequisiteConceptId": "C-07c074b3-34d3-4e07-84b1-49fb2ff7775f",
+   "conceptId": "C-c87c25b9-8c2f-4870-9fbc-6095b024201e",
+   "prerequisiteLabel": "Oxygen therapy",
+   "label": "Mechanical ventilation",
+   "strength": "helpful",
+   "reason": "FiO2 and oxygenation targets carry over to ventilator settings (AS11.2, AS11.6)"
   },
   {
    "prerequisiteConceptId": "C-e8fc50ee-ac3a-41d0-b47e-98b76289d60d",
@@ -9699,6 +9795,14 @@
    "reason": "Opioids are central to palliative symptom control"
   },
   {
+   "prerequisiteConceptId": "C-a4396a40-9125-4f8a-8245-76d2c02a8581",
+   "conceptId": "C-36599f5a-30b5-4167-b9b3-c144b3f79f50",
+   "prerequisiteLabel": "Pain management",
+   "label": "Palliative care",
+   "strength": "essential",
+   "reason": "Pain control is the core of palliative care (AS8.4, AS8.5)"
+  },
+  {
    "prerequisiteConceptId": "C-24fdad08-2b66-4cf3-82b9-1e87530cc057",
    "conceptId": "C-920002b2-ec36-46f5-b8f1-de69afb7e4ff",
    "prerequisiteLabel": "Neoplasia",
@@ -10041,6 +10145,22 @@
    "label": "Perioperative fluid therapy",
    "strength": "essential",
    "reason": "Fluid prescribing follows body fluid compartments"
+  },
+  {
+   "prerequisiteConceptId": "C-39ffe670-839b-4691-9aa9-186bcc20a865",
+   "conceptId": "C-d2cea6d4-2adc-4577-afaf-e42d8f270f6c",
+   "prerequisiteLabel": "Shock",
+   "label": "Perioperative fluid therapy",
+   "strength": "helpful",
+   "reason": "Fluid resuscitation targets hypovolaemic shock"
+  },
+  {
+   "prerequisiteConceptId": "C-76c5bfa3-dd7d-4d84-a358-6798ac3229b3",
+   "conceptId": "C-d2cea6d4-2adc-4577-afaf-e42d8f270f6c",
+   "prerequisiteLabel": "Vascular access",
+   "label": "Perioperative fluid therapy",
+   "strength": "essential",
+   "reason": "Fluids need intravenous or central access (AS9.1–9.3)"
   },
   {
    "prerequisiteConceptId": "C-20722c22-625a-4437-8ed7-f6360aa1210a",
@@ -10483,12 +10603,28 @@
    "reason": "The portal system is a portal circulation"
   },
   {
+   "prerequisiteConceptId": "C-631d3d1e-fb07-4737-882b-eb04c235c283",
+   "conceptId": "C-bf874b1d-773e-4c39-a91f-d3d83df1832f",
+   "prerequisiteLabel": "Airway management",
+   "label": "Post-anaesthesia care",
+   "strength": "helpful",
+   "reason": "Airway obstruction is a common recovery-room complication (AS6.3)"
+  },
+  {
    "prerequisiteConceptId": "C-8c98d763-c79b-4ff8-9fab-69c58da26b0b",
    "conceptId": "C-bf874b1d-773e-4c39-a91f-d3d83df1832f",
    "prerequisiteLabel": "General anaesthesia",
    "label": "Post-anaesthesia care",
    "strength": "essential",
    "reason": "Recovery follows anaesthesia"
+  },
+  {
+   "prerequisiteConceptId": "C-fa06de4b-5fee-4154-b1b4-adc1d98dd9c5",
+   "conceptId": "C-bf874b1d-773e-4c39-a91f-d3d83df1832f",
+   "prerequisiteLabel": "Patient safety in anaesthesia",
+   "label": "Post-anaesthesia care",
+   "strength": "helpful",
+   "reason": "Perioperative hazards and errors continue into recovery (AS10.2)"
   },
   {
    "prerequisiteConceptId": "C-1b73cb40-2310-41e9-a2f8-61387d0a323f",
@@ -10611,12 +10747,36 @@
    "reason": "Premedication follows pre-operative assessment"
   },
   {
+   "prerequisiteConceptId": "C-50d758b1-d082-4338-b3ab-345b1bde78d6",
+   "conceptId": "C-42d10d08-8461-450a-9b9d-965190bd6dd4",
+   "prerequisiteLabel": "Sedative-hypnotics",
+   "label": "Premedication",
+   "strength": "essential",
+   "reason": "Benzodiazepines are the commonest premedicants (AS3.6)"
+  },
+  {
    "prerequisiteConceptId": "C-21adf388-e68a-4aaa-acb1-e8c1ae8c03fe",
    "conceptId": "C-7882e2fc-242b-4e96-84a2-3c604018bb23",
    "prerequisiteLabel": "Chromosomes",
    "label": "Prenatal screening",
    "strength": "helpful",
    "reason": "Screening detects chromosomal disorders"
+  },
+  {
+   "prerequisiteConceptId": "C-79d0924a-e2a2-43d8-92a9-9a1e538dcc8f",
+   "conceptId": "C-93fec1d5-8dfc-45f0-84e3-6736aebc104c",
+   "prerequisiteLabel": "Anaesthesiology",
+   "label": "Preoperative assessment",
+   "strength": "helpful",
+   "reason": "The anaesthesiologist's perioperative role frames the preoperative visit (AS1.2)"
+  },
+  {
+   "prerequisiteConceptId": "C-326aa73a-ebb4-4be2-877f-a78be8715daa",
+   "conceptId": "C-93fec1d5-8dfc-45f0-84e3-6736aebc104c",
+   "prerequisiteLabel": "Informed consent",
+   "label": "Preoperative assessment",
+   "strength": "helpful",
+   "reason": "Consent for anaesthesia is obtained during the preoperative visit (AS1.3, AS3)"
   },
   {
    "prerequisiteConceptId": "C-e0f3d6aa-cd79-4f0d-8e5c-4f572d564b0a",
@@ -11115,6 +11275,14 @@
    "reason": "Refractive surgery corrects refractive errors"
   },
   {
+   "prerequisiteConceptId": "C-fd98490f-7f44-4daf-abfb-3b3caa66da0a",
+   "conceptId": "C-325ccfa8-97bc-4139-b9dc-6c25703fca32",
+   "prerequisiteLabel": "Brachial plexus",
+   "label": "Regional anaesthesia",
+   "strength": "essential",
+   "reason": "Brachial plexus blocks need its correlative anatomy (AS5.2, AS5.6)"
+  },
+  {
    "prerequisiteConceptId": "C-79f23c83-7a13-4fb6-bca4-3bf235d45e8b",
    "conceptId": "C-325ccfa8-97bc-4139-b9dc-6c25703fca32",
    "prerequisiteLabel": "Local anaesthetics",
@@ -11123,12 +11291,44 @@
    "reason": "Regional anaesthesia uses local anaesthetics"
   },
   {
+   "prerequisiteConceptId": "C-418a472f-5e3d-4b0d-81e1-6aba1ac19596",
+   "conceptId": "C-325ccfa8-97bc-4139-b9dc-6c25703fca32",
+   "prerequisiteLabel": "Pain",
+   "label": "Regional anaesthesia",
+   "strength": "helpful",
+   "reason": "Regional techniques are used for acute and labour analgesia (AS1.2)"
+  },
+  {
    "prerequisiteConceptId": "C-e1472f82-88f8-4666-ad20-0bdfdf9877d3",
    "conceptId": "C-325ccfa8-97bc-4139-b9dc-6c25703fca32",
    "prerequisiteLabel": "Peripheral nervous system",
    "label": "Regional anaesthesia",
    "strength": "essential",
    "reason": "Blocks follow peripheral nerve anatomy"
+  },
+  {
+   "prerequisiteConceptId": "C-93fec1d5-8dfc-45f0-84e3-6736aebc104c",
+   "conceptId": "C-325ccfa8-97bc-4139-b9dc-6c25703fca32",
+   "prerequisiteLabel": "Preoperative assessment",
+   "label": "Regional anaesthesia",
+   "strength": "helpful",
+   "reason": "Choice of regional technique depends on the preoperative evaluation"
+  },
+  {
+   "prerequisiteConceptId": "C-6e0685c8-4a8f-49af-bcc3-df9ff047db64",
+   "conceptId": "C-325ccfa8-97bc-4139-b9dc-6c25703fca32",
+   "prerequisiteLabel": "Spinal nerves",
+   "label": "Regional anaesthesia",
+   "strength": "essential",
+   "reason": "Dermatomal levels define the extent of a block"
+  },
+  {
+   "prerequisiteConceptId": "C-93e27c6b-ea9f-437a-98d2-45e33e8d1987",
+   "conceptId": "C-325ccfa8-97bc-4139-b9dc-6c25703fca32",
+   "prerequisiteLabel": "Vertebral canal",
+   "label": "Regional anaesthesia",
+   "strength": "essential",
+   "reason": "Subarachnoid and epidural spaces are the sites of neuraxial blocks (AS5.2)"
   },
   {
    "prerequisiteConceptId": "C-1a7961d9-b80b-49b0-b722-b994800d357c",
@@ -12713,6 +12913,14 @@
    "label": "Trachoma",
    "strength": "essential",
    "reason": "Trachoma is chlamydial conjunctivitis"
+  },
+  {
+   "prerequisiteConceptId": "C-82939e95-7c9f-4668-8f79-d55a253cd9cd",
+   "conceptId": "C-c5d7778f-318c-435c-92e9-1de9f2db455d",
+   "prerequisiteLabel": "Blood products",
+   "label": "Transfusion reactions",
+   "strength": "helpful",
+   "reason": "Reactions depend on the product given (AS9.4)"
   },
   {
    "prerequisiteConceptId": "C-10026240-f836-4ea1-aa9c-8c105461dc5d",

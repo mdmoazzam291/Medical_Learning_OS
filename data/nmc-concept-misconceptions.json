@@ -177,6 +177,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:46620edd113a7608",
+   "conceptId": "C-631d3d1e-fb07-4737-882b-eb04c235c283",
+   "label": "Airway management",
+   "misconception": "A difficult airway can always be predicted at the preoperative visit.",
+   "correction": "Bedside tests (Mallampati, thyromental distance, mouth opening, neck movement) have limited accuracy; every intubation needs a backup plan and difficult-airway equipment.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:7542610b0f3cbe0b",
    "conceptId": "C-73157719-0c8d-44c3-b819-357c1d294850",
    "label": "Alcohol metabolism",
@@ -1032,6 +1041,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:1484463735ea96ab",
+   "conceptId": "C-a969c049-35be-45c1-8a11-f0bddb4ca34f",
+   "label": "Day-care anaesthesia",
+   "misconception": "Any patient can have day-care surgery if the operation is short.",
+   "correction": "Selection depends on the patient as well: stable medical conditions, an escort and a responsible adult at home, and access to help after discharge.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:6e6f8a9a0363bd09",
    "conceptId": "C-6eba5830-947c-44e3-b65b-fc80fc3ef56f",
    "label": "Death",
@@ -1707,12 +1725,39 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:713d802deb5bc025",
+   "conceptId": "C-8c98d763-c79b-4ff8-9fab-69c58da26b0b",
+   "label": "General anaesthesia",
+   "misconception": "Malignant hyperthermia is mainly a problem of high fever after surgery.",
+   "correction": "It is a pharmacogenetic crisis in theatre triggered by volatile agents or suxamethonium: rising end-tidal CO2, rigidity, tachycardia, then hyperthermia; stop triggers and give dantrolene.",
+   "kind": "missed-red-flag",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:97c02a346dfb2fdf",
    "conceptId": "C-363e5b94-17a7-4bd3-b1e1-523d3bbf25b0",
    "label": "General anaesthetics",
    "misconception": "A higher MAC means a more potent inhaled anaesthetic.",
    "correction": "Minimum alveolar concentration is inversely related to potency: a lower MAC means a more potent agent.",
    "kind": "reversed",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:dc3f126a49aa23c5",
+   "conceptId": "C-363e5b94-17a7-4bd3-b1e1-523d3bbf25b0",
+   "label": "General anaesthetics",
+   "misconception": "Nitrous oxide is a complete anaesthetic on its own.",
+   "correction": "Nitrous oxide is a good analgesic but weak anaesthetic (MAC about 104%), so it is used with other agents; it also expands closed air spaces.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:ff30b3f3ff99c079",
+   "conceptId": "C-363e5b94-17a7-4bd3-b1e1-523d3bbf25b0",
+   "label": "General anaesthetics",
+   "misconception": "Ketamine lowers blood pressure like other induction agents.",
+   "correction": "Ketamine stimulates the sympathetic system and usually maintains or raises blood pressure, which makes it useful in shocked patients; propofol and thiopentone cause hypotension.",
+   "kind": "overgeneralisation",
    "guidelineSensitive": false
   },
   {
@@ -2265,6 +2310,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:dac015560c46dcea",
+   "conceptId": "C-6d963a2b-8384-453a-861b-0db02699b55d",
+   "label": "Intraoperative monitoring",
+   "misconception": "Pulse oximetry detects hypoventilation early.",
+   "correction": "Saturation can stay normal for minutes while CO2 rises, especially with supplemental oxygen; capnography detects hypoventilation and disconnection much earlier.",
+   "kind": "test-interpretation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:54def46d82f2e2ac",
    "conceptId": "C-73519f68-c3e5-4f6d-a85d-0beab7db0fb0",
    "label": "Intrauterine contraceptive device",
@@ -2409,6 +2463,24 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:28f545ebad3aebdf",
+   "conceptId": "C-79f23c83-7a13-4fb6-bca4-3bf235d45e8b",
+   "label": "Local anaesthetics",
+   "misconception": "Local anaesthetic toxicity first shows as cardiac arrest.",
+   "correction": "Systemic toxicity usually starts with CNS signs (circumoral numbness, tinnitus, agitation, seizures) before cardiovascular collapse; bupivacaine is especially cardiotoxic and lipid emulsion is the antidote.",
+   "kind": "sequence-timing",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:83d870cc4d601eb1",
+   "conceptId": "C-79f23c83-7a13-4fb6-bca4-3bf235d45e8b",
+   "label": "Local anaesthetics",
+   "misconception": "Adding adrenaline to a local anaesthetic is safe for any block.",
+   "correction": "Adrenaline prolongs the block and raises the safe dose, but it is avoided in end-artery areas such as digital and penile blocks and in intravenous regional anaesthesia.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:1fde25444a736403",
    "conceptId": "C-63e2f711-f9b9-4bc5-b639-32577751f189",
    "label": "Lower limb regional anatomy",
@@ -2487,6 +2559,15 @@
    "misconception": "An abrasion cannot show the direction of the force that caused it.",
    "correction": "Abrasions often show heaped epithelium at the end away from the start of the impact, which indicates direction; their pattern can also mirror the causative object.",
    "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:bd5d67b2624f2379",
+   "conceptId": "C-c87c25b9-8c2f-4870-9fbc-6095b024201e",
+   "label": "Mechanical ventilation",
+   "misconception": "Raising the ventilator rate is the best way to improve oxygenation.",
+   "correction": "Rate and tidal volume mainly change CO2 clearance; oxygenation is improved by FiO2 and PEEP.",
+   "kind": "confusion",
    "guidelineSensitive": false
   },
   {
@@ -3003,6 +3084,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:f7add3af1a65e15a",
+   "conceptId": "C-fa06de4b-5fee-4154-b1b4-adc1d98dd9c5",
+   "label": "Patient safety in anaesthesia",
+   "misconception": "Positioning injuries happen only in long operations.",
+   "correction": "Nerve and pressure injuries (ulnar nerve, brachial plexus, common peroneal nerve, eyes) can occur in any case when padding and limb positions are wrong.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:15debbcd46d648e7",
    "conceptId": "C-25979f9e-dcb5-4c07-a918-58cbd9184761",
    "label": "Pelvic viscera",
@@ -3028,6 +3118,15 @@
    "correction": "It is a central fibromuscular node where several muscles attach; damage in childbirth weakens support and can lead to prolapse.",
    "kind": "factual",
    "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:47ac9fb9eff5135c",
+   "conceptId": "C-d2cea6d4-2adc-4577-afaf-e42d8f270f6c",
+   "label": "Perioperative fluid therapy",
+   "misconception": "Normal saline is the physiological fluid for all perioperative replacement.",
+   "correction": "Large volumes of 0.9% saline cause hyperchloraemic metabolic acidosis; balanced crystalloids such as Ringer lactate are usually preferred for replacement.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": true
   },
   {
    "misconceptionId": "mc:65e0f7aaf8144e4c",
@@ -3210,6 +3309,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:0591d6e60e28a167",
+   "conceptId": "C-bf874b1d-773e-4c39-a91f-d3d83df1832f",
+   "label": "Post-anaesthesia care",
+   "misconception": "A patient can leave recovery once awake.",
+   "correction": "Discharge needs stable airway, breathing, circulation, controlled pain and nausea, normothermia and adequate muscle strength, judged by a scoring system such as Aldrete.",
+   "kind": "management",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:372e61df87d2beb9",
    "conceptId": "C-bdda3977-1c3d-40d5-9d81-573aae48a428",
    "label": "Postmenopausal bleeding",
@@ -3237,6 +3345,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:4d6fccacd697b90a",
+   "conceptId": "C-42d10d08-8461-450a-9b9d-965190bd6dd4",
+   "label": "Premedication",
+   "misconception": "Premedication always means giving a sedative.",
+   "correction": "Premedication covers anxiolysis, analgesia, antisialagogues, aspiration prophylaxis (H2 blockers, prokinetics) and continuing the patient's own essential medicines.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:97d9b8ce5dce1e88",
    "conceptId": "C-93fec1d5-8dfc-45f0-84e3-6736aebc104c",
    "label": "Preoperative assessment",
@@ -3244,6 +3361,24 @@
    "correction": "Many drugs (e.g. beta-blockers, most antihypertensives) continue; some (anticoagulants, certain antidiabetics) are adjusted.",
    "kind": "management",
    "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:d62876bb957eff81",
+   "conceptId": "C-93fec1d5-8dfc-45f0-84e3-6736aebc104c",
+   "label": "Preoperative assessment",
+   "misconception": "ASA physical status describes the risk of the planned operation.",
+   "correction": "ASA class describes the patient's pre-existing systemic disease (I healthy to VI brain-dead donor, E for emergency); surgical risk is assessed separately.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:e20dc4338446aaf0",
+   "conceptId": "C-93fec1d5-8dfc-45f0-84e3-6736aebc104c",
+   "label": "Preoperative assessment",
+   "misconception": "A patient must have nothing by mouth from midnight before any surgery.",
+   "correction": "Current fasting rules are shorter: clear fluids up to about 2 hours, breast milk 4 hours, light meal 6 hours before elective anaesthesia; long fasting causes dehydration and hypoglycaemia.",
+   "kind": "management",
+   "guidelineSensitive": true
   },
   {
    "misconceptionId": "mc:39d771f7ca6f3edc",
@@ -3423,6 +3558,24 @@
    "misconception": "Spinal and epidural anaesthesia are the same.",
    "correction": "Spinal is injected into the subarachnoid space with rapid dense block; epidural is outside the dura, slower, and can be titrated by catheter.",
    "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:cb35e3516e62383b",
+   "conceptId": "C-325ccfa8-97bc-4139-b9dc-6c25703fca32",
+   "label": "Regional anaesthesia",
+   "misconception": "Post-dural puncture headache is worse lying down.",
+   "correction": "It is typically postural: worse sitting or standing and relieved by lying flat, caused by CSF leak; risk falls with smaller pencil-point needles.",
+   "kind": "reversed",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:ef9fb9e6b781832c",
+   "conceptId": "C-325ccfa8-97bc-4139-b9dc-6c25703fca32",
+   "label": "Regional anaesthesia",
+   "misconception": "Spinal anaesthesia is given at the level where the spinal cord is thickest.",
+   "correction": "It is given below the end of the cord (L1–L2 in adults), usually at L3–L4 or L4–L5, to avoid cord injury; the cord ends lower in infants.",
+   "kind": "factual",
    "guidelineSensitive": false
   },
   {
@@ -3612,6 +3765,15 @@
    "misconception": "ATP is needed for the myosin head to attach to actin but not for relaxation.",
    "correction": "ATP binding detaches myosin from actin, and ATP also drives calcium reuptake into the sarcoplasmic reticulum; without ATP, muscle stays locked (rigor mortis).",
    "kind": "reversed",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:3bb3b3fcaf0154b4",
+   "conceptId": "C-34a9dc15-a0b4-455e-a98a-c2278aa0bbaa",
+   "label": "Skeletal muscle relaxants",
+   "misconception": "Suxamethonium is safe in every patient for rapid intubation.",
+   "correction": "It can cause dangerous hyperkalaemia in burns after the first day, crush injury, denervation and prolonged immobility, and triggers malignant hyperthermia in susceptible patients.",
+   "kind": "missed-red-flag",
    "guidelineSensitive": false
   },
   {

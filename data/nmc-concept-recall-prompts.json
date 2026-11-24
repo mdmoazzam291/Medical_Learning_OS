@@ -33,6 +33,15 @@
    "guidelineSensitive": false
   },
   {
+   "promptId": "rp:a8c0590c70e2029f",
+   "conceptId": "C-631d3d1e-fb07-4737-882b-eb04c235c283",
+   "label": "Airway management",
+   "question": "How is correct endotracheal tube placement confirmed?",
+   "keyPoints": "Sustained end-tidal CO2 waveform on capnography is the most reliable sign; also seeing the tube pass the cords, bilateral chest rise and breath sounds, and absent gastric sounds.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
    "promptId": "rp:8c1e65568433feba",
    "conceptId": "C-73157719-0c8d-44c3-b819-357c1d294850",
    "label": "Alcohol metabolism",
@@ -510,6 +519,33 @@
    "guidelineSensitive": false
   },
   {
+   "promptId": "rp:504200d38f306001",
+   "conceptId": "C-8c98d763-c79b-4ff8-9fab-69c58da26b0b",
+   "label": "General anaesthesia",
+   "question": "What are the components of balanced general anaesthesia and the phases of an anaesthetic?",
+   "keyPoints": "Components: unconsciousness (hypnosis), analgesia, muscle relaxation and suppression of reflexes. Phases: induction, maintenance, emergence and recovery.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:e1d32102b48479d4",
+   "conceptId": "C-8c98d763-c79b-4ff8-9fab-69c58da26b0b",
+   "label": "General anaesthesia",
+   "question": "Name the triggers, earliest sign and specific treatment of malignant hyperthermia.",
+   "keyPoints": "Triggers: volatile anaesthetics and suxamethonium. Earliest sign: unexplained rise in end-tidal CO2 with tachycardia and rigidity. Treatment: stop triggers, hyperventilate with 100% oxygen, give dantrolene, cool and correct hyperkalaemia and acidosis.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:ac4dce59bfa036ab",
+   "conceptId": "C-363e5b94-17a7-4bd3-b1e1-523d3bbf25b0",
+   "label": "General anaesthetics",
+   "question": "Classify general anaesthetic agents with examples.",
+   "keyPoints": "Intravenous: propofol, thiopentone, ketamine, etomidate, midazolam. Inhalational: sevoflurane, isoflurane, desflurane, halothane, nitrous oxide.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
    "promptId": "rp:d098c51c517b1bf3",
    "conceptId": "C-0b1d8144-4a7a-4845-88e0-2ada8c6c53f9",
    "label": "Genetic variation",
@@ -735,6 +771,15 @@
    "guidelineSensitive": false
   },
   {
+   "promptId": "rp:4fe43e36635f9444",
+   "conceptId": "C-6d963a2b-8384-453a-861b-0db02699b55d",
+   "label": "Intraoperative monitoring",
+   "question": "Name the minimum standard monitoring during anaesthesia.",
+   "keyPoints": "Continuous presence of the anaesthetist, pulse oximetry, ECG, non-invasive blood pressure, capnography, inspired oxygen concentration, and temperature and neuromuscular monitoring when indicated.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
    "promptId": "rp:a4e1a507883fe986",
    "conceptId": "C-d37242ef-2027-4d25-887e-86e2d875ab99",
    "label": "Kidney",
@@ -789,12 +834,30 @@
    "guidelineSensitive": false
   },
   {
+   "promptId": "rp:12998844b4a17f92",
+   "conceptId": "C-79f23c83-7a13-4fb6-bca4-3bf235d45e8b",
+   "label": "Local anaesthetics",
+   "question": "State the features and treatment of local anaesthetic systemic toxicity.",
+   "keyPoints": "Early CNS signs (circumoral numbness, tinnitus, confusion, seizures), then arrhythmias and cardiovascular collapse. Stop injection, support airway and circulation, control seizures, give 20% lipid emulsion.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
    "promptId": "rp:8829f10f7875e2b3",
    "conceptId": "C-1c424d0b-7632-4d6d-a448-4895e4bb291e",
    "label": "Maternal pelvis and fetal skull",
    "question": "Name the diameters of the pelvic inlet and the presenting diameter of a well-flexed vertex.",
    "keyPoints": "Inlet: anteroposterior (true conjugate, about 11 cm), transverse (about 13 cm), oblique. Well-flexed vertex presents the suboccipitobregmatic diameter, about 9.5 cm.",
    "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:4787cd1248f6511f",
+   "conceptId": "C-c87c25b9-8c2f-4870-9fbc-6095b024201e",
+   "label": "Mechanical ventilation",
+   "question": "Which ventilator settings change oxygenation and which change CO2?",
+   "keyPoints": "Oxygenation: FiO2 and PEEP (mean airway pressure). CO2 clearance: respiratory rate and tidal volume (minute ventilation).",
+   "kind": "explain",
    "guidelineSensitive": false
   },
   {
@@ -960,6 +1023,15 @@
    "guidelineSensitive": false
   },
   {
+   "promptId": "rp:fe14a95e80cd7a7d",
+   "conceptId": "C-07c074b3-34d3-4e07-84b1-49fb2ff7775f",
+   "label": "Oxygen therapy",
+   "question": "Compare low-flow and high-flow oxygen delivery devices.",
+   "keyPoints": "Low-flow (nasal cannula, simple mask) give variable FiO2 that depends on breathing pattern. High-flow (Venturi mask, HFNC) give fixed or higher FiO2; non-rebreathing masks give high FiO2 at 10–15 L/min.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
    "promptId": "rp:5460c3228ca69e80",
    "conceptId": "C-6edb7734-7e12-4fa7-915a-d3299dcd17bb",
    "label": "Pancreatic exocrine secretion",
@@ -1001,6 +1073,15 @@
    "label": "Pelvic viscera",
    "question": "Name the pelvic viscera in the female from front to back.",
    "keyPoints": "Urinary bladder, uterus with vagina, rectum.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:4e1173014e0efb08",
+   "conceptId": "C-d2cea6d4-2adc-4577-afaf-e42d8f270f6c",
+   "label": "Perioperative fluid therapy",
+   "question": "Name the components of perioperative fluid requirement.",
+   "keyPoints": "Maintenance, deficit from fasting or prior losses, ongoing losses (blood, third-space and insensible) and replacement of blood loss with crystalloid, colloid or blood products as needed.",
    "kind": "recall",
    "guidelineSensitive": false
   },
@@ -1077,11 +1158,38 @@
    "guidelineSensitive": false
   },
   {
+   "promptId": "rp:35ada95a8d197000",
+   "conceptId": "C-bf874b1d-773e-4c39-a91f-d3d83df1832f",
+   "label": "Post-anaesthesia care",
+   "question": "List the common complications in the recovery room.",
+   "keyPoints": "Airway obstruction, hypoxaemia, hypoventilation, hypotension, hypertension, arrhythmias, nausea and vomiting, pain, hypothermia and shivering, emergence delirium, residual neuromuscular block.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
    "promptId": "rp:86b3ee1281235cfe",
    "conceptId": "C-a354e0e4-9638-44d8-876b-87ba9ecacf14",
    "label": "Pregnancy",
    "question": "List the main physiological changes of pregnancy in the cardiovascular and blood systems.",
    "keyPoints": "Plasma volume and cardiac output rise (about 40%), red cell mass rises less (physiological anaemia), systemic vascular resistance falls, and clotting factors rise (hypercoagulable state).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:ea3dce61b0c4bac9",
+   "conceptId": "C-93fec1d5-8dfc-45f0-84e3-6736aebc104c",
+   "label": "Preoperative assessment",
+   "question": "State the ASA physical status classes.",
+   "keyPoints": "I healthy; II mild systemic disease; III severe systemic disease; IV severe systemic disease that is a constant threat to life; V moribund, not expected to survive without surgery; VI brain-dead organ donor; E added for emergency surgery.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:ef8d52c3abe3e2d4",
+   "conceptId": "C-93fec1d5-8dfc-45f0-84e3-6736aebc104c",
+   "label": "Preoperative assessment",
+   "question": "List the bedside tests used to predict a difficult airway.",
+   "keyPoints": "Mallampati class, mouth opening (inter-incisor gap), thyromental distance, neck extension, mandibular protrusion, and history of previous difficult intubation or obstructive sleep apnoea.",
    "kind": "recall",
    "guidelineSensitive": false
   },
@@ -1122,6 +1230,15 @@
    "guidelineSensitive": false
   },
   {
+   "promptId": "rp:53a8a2b9ccbe3772",
+   "conceptId": "C-325ccfa8-97bc-4139-b9dc-6c25703fca32",
+   "label": "Regional anaesthesia",
+   "question": "Compare spinal and epidural anaesthesia.",
+   "keyPoints": "Spinal: drug into subarachnoid CSF below L1–L2, small dose, fast dense block, clear CSF as end-point. Epidural: drug into the epidural space, larger volume, slower onset, can be topped up through a catheter, loss-of-resistance technique.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
    "promptId": "rp:2cd431c19d311da4",
    "conceptId": "C-b8544d1a-dbec-43d0-ac75-1a2fa592a3ff",
    "label": "Respectful maternity care",
@@ -1155,6 +1272,15 @@
    "question": "Name four types of serological test and what each detects.",
    "keyPoints": "Agglutination (antibody to particulate antigen, e.g. Widal), precipitation (soluble antigen), ELISA (antigen or antibody by enzyme-linked detection), immunochromatography (rapid tests).",
    "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:84024a29a15c1093",
+   "conceptId": "C-34a9dc15-a0b4-455e-a98a-c2278aa0bbaa",
+   "label": "Skeletal muscle relaxants",
+   "question": "Compare depolarising and non-depolarising neuromuscular blockers.",
+   "keyPoints": "Depolarising (suxamethonium): fasciculations, rapid short action, no fade, not reversed by neostigmine. Non-depolarising (rocuronium, vecuronium, atracurium): competitive, fade on train-of-four, reversed by neostigmine (or sugammadex for rocuronium and vecuronium).",
+   "kind": "explain",
    "guidelineSensitive": false
   },
   {
