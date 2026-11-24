@@ -6,6 +6,15 @@
  "learnerActivation": false,
  "misconceptions": [
   {
+   "misconceptionId": "mc:0461d5dac1cfff05",
+   "conceptId": "C-bdaf7db6-8353-4b08-bf63-13b7f07d1723",
+   "label": "Abdominal viscera",
+   "misconception": "Pain from an abdominal organ is always felt over that organ.",
+   "correction": "Visceral pain is felt in the midline by embryological origin (foregut epigastric, midgut periumbilical, hindgut suprapubic) and becomes localised only when the parietal peritoneum is involved, as in appendicitis.",
+   "kind": "reasoning",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:678c98eb2c36e6c9",
    "conceptId": "C-ade6010f-83b5-48f2-99e2-4cb1ad31603c",
    "label": "Abnormal uterine bleeding",
@@ -114,12 +123,30 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:7542610b0f3cbe0b",
+   "conceptId": "C-73157719-0c8d-44c3-b819-357c1d294850",
+   "label": "Alcohol metabolism",
+   "misconception": "Fatty liver in alcohol use is mainly caused by the calories in alcohol.",
+   "correction": "Alcohol oxidation raises the NADH/NAD+ ratio, which blocks fatty-acid oxidation and favours triglyceride synthesis; it also causes lactic acidosis and fasting hypoglycaemia.",
+   "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:dd6946ddb781d2d0",
    "conceptId": "C-37ece2da-9af1-47ba-959c-586c657d804e",
    "label": "Amblyopia",
    "misconception": "A lazy eye can be treated at any age with equal success.",
    "correction": "Amblyopia responds best in early childhood within the visual development period.",
    "kind": "sequence-timing",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:25c5370ae9d2aaba",
+   "conceptId": "C-22ec0a50-8b39-4735-8a05-ad9c5cc7adbf",
+   "label": "Amino acids",
+   "misconception": "Essential amino acids are the ones the body needs most.",
+   "correction": "Essential means the body cannot synthesise them and must get them from diet; non-essential amino acids are just as needed but can be made.",
+   "kind": "factual",
    "guidelineSensitive": false
   },
   {
@@ -213,6 +240,15 @@
    "guidelineSensitive": true
   },
   {
+   "misconceptionId": "mc:8f0ccd94ef5edd09",
+   "conceptId": "C-f7b02278-84e4-41d4-bc3a-81a92b30e634",
+   "label": "Antimicrobial chemotherapy",
+   "misconception": "A broader-spectrum antibiotic is always the safer choice.",
+   "correction": "Broad-spectrum use drives resistance and C. difficile infection; choose the narrowest effective drug and de-escalate once cultures return.",
+   "kind": "management",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:02c38f25908b43fd",
    "conceptId": "C-9e9630b9-83e1-4e4a-a9b7-39724d447a25",
    "label": "Antimicrobial resistance",
@@ -276,6 +312,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:64fbc0777c1c7669",
+   "conceptId": "C-d481b63b-7010-4f22-bbad-58b10f6b5611",
+   "label": "Apoptosis",
+   "misconception": "Apoptosis always causes inflammation, like necrosis.",
+   "correction": "Apoptosis keeps the membrane intact and fragments are phagocytosed without inflammation; necrosis leaks contents and provokes inflammation.",
+   "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:fead79f494ed3c94",
    "conceptId": "C-749e5c60-ad07-4688-82a0-0f1e17fc9f68",
    "label": "Appendicitis",
@@ -303,6 +348,24 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:164c22436b648c5b",
+   "conceptId": "C-43e98e73-2dc0-45d0-b324-e3be766d00f4",
+   "label": "Atherosclerosis",
+   "misconception": "Atherosclerosis is just cholesterol building up in vessel walls like grease in a pipe.",
+   "correction": "It is a chronic inflammatory response to endothelial injury, involving macrophages, smooth-muscle proliferation and fibrous caps; plaque rupture rather than size causes most acute events.",
+   "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:13a57cda742ae850",
+   "conceptId": "C-cfbebd88-b509-4118-a1a6-3faa3fd8b39b",
+   "label": "Autoimmunity",
+   "misconception": "A positive autoantibody test means the person has an autoimmune disease.",
+   "correction": "Low-titre autoantibodies (for example ANA) occur in healthy people, especially older women; diagnosis needs matching clinical features.",
+   "kind": "test-interpretation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:523f985d70ae7689",
    "conceptId": "C-5e4feff5-7ba5-4dd9-89eb-0f1f8c48c5a8",
    "label": "Basic life support",
@@ -318,6 +381,15 @@
    "misconception": "Antidepressants alone are good treatment for bipolar depression.",
    "correction": "Antidepressant monotherapy can trigger mania; mood stabilisers are central.",
    "kind": "management",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:d8230cee47306399",
+   "conceptId": "C-0c3953c0-b611-4ea0-a99b-f23f3da66c08",
+   "label": "Blood composition",
+   "misconception": "Haematocrit and haemoglobin give the total red cell mass, so they are accurate in acute haemorrhage.",
+   "correction": "They are concentrations; in acute bleeding they stay near normal until fluid shifts or fluids dilute the blood hours later.",
+   "kind": "test-interpretation",
    "guidelineSensitive": false
   },
   {
@@ -357,6 +429,33 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:31dd8d71d69cf89d",
+   "conceptId": "C-53fa36cb-621f-4a48-8ab1-a99a34915587",
+   "label": "Blood vessels",
+   "misconception": "Arteries hold most of the blood volume because they carry blood under the highest pressure.",
+   "correction": "Veins are capacitance vessels holding about two-thirds of blood volume; arterioles provide most of the resistance.",
+   "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:76c5dfb68a180e5c",
+   "conceptId": "C-817b17da-2d9a-49c4-b977-bedd3b58be0b",
+   "label": "Bone",
+   "misconception": "Bone is a static tissue once growth stops.",
+   "correction": "Bone is remodelled throughout life by osteoclasts and osteoblasts, responding to load, hormones (PTH, oestrogen) and calcium needs.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:65b8cbac02b61978",
+   "conceptId": "C-665d60ae-4ada-4abb-9a5b-7a22a3270b5f",
+   "label": "Bony pelvis",
+   "misconception": "The obstetric conjugate is the diameter measured on vaginal examination.",
+   "correction": "The diagonal conjugate is measured clinically; the obstetric conjugate (the narrowest AP diameter of the inlet) is estimated as about 1.5–2 cm less.",
+   "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:f293887dbd377ec5",
    "conceptId": "C-35f01536-a3a1-4948-9077-5835c4bbd68b",
    "label": "Breast cancer",
@@ -393,12 +492,39 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:48fd39ef6cca9c4a",
+   "conceptId": "C-c6b3ff27-58d5-43cc-aecc-a3e4768cf7f5",
+   "label": "Calcium metabolism",
+   "misconception": "Parathyroid hormone lowers blood calcium.",
+   "correction": "PTH raises calcium (bone resorption, renal reabsorption, activation of vitamin D); calcitonin has a minor lowering effect.",
+   "kind": "reversed",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:27ab306c70fdaf0f",
+   "conceptId": "C-f4c282dc-0610-42ab-85de-5c587d3cef91",
+   "label": "Carbohydrates",
+   "misconception": "All sugars are reducing sugars.",
+   "correction": "Sucrose is non-reducing because both anomeric carbons are joined in the glycosidic bond; glucose, fructose, lactose and maltose are reducing.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:ebaf163aa3e2e047",
    "conceptId": "C-6989415c-edfe-472f-8fee-045935b6b0d4",
    "label": "Cardiac biomarkers",
    "misconception": "Troponin rises within minutes of myocardial injury, so a single early value is enough.",
    "correction": "Troponin takes about 3–6 hours to rise with conventional assays; serial testing is needed, and it also rises in non-ischaemic injury.",
    "kind": "sequence-timing",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:edc6a423578baae0",
+   "conceptId": "C-89898250-7d12-4e32-b496-9acf5ccf86d1",
+   "label": "Cardiac conduction system",
+   "misconception": "The AV node conducts impulses quickly to keep the heart rate up.",
+   "correction": "The AV node delays conduction (about 0.1 s) so the atria finish emptying before ventricular contraction; this delay is the PR interval.",
+   "kind": "reversed",
    "guidelineSensitive": false
   },
   {
@@ -411,6 +537,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:f3ab08812dd2a9e7",
+   "conceptId": "C-3a1a6f31-a2ad-40ae-be8e-6f55b86b1eba",
+   "label": "Cardiac muscle properties",
+   "misconception": "Cardiac muscle can be tetanised like skeletal muscle.",
+   "correction": "Its long refractory period (lasting through most of contraction) prevents tetanus, allowing the heart to relax and refill.",
+   "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:ab0500c934ed768b",
    "conceptId": "C-457f7157-a44b-4e0a-a20f-5f6fd960f77f",
    "label": "Cardiac output",
@@ -420,12 +555,75 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:eb9050b80d8da612",
+   "conceptId": "C-7d3f8df6-c118-45d3-8bc3-9b71a057d9ec",
+   "label": "Cardiovascular regulation",
+   "misconception": "The baroreceptor reflex sets long-term blood pressure.",
+   "correction": "Baroreceptors buffer moment-to-moment changes and reset within days; long-term pressure is set by renal sodium and fluid handling (pressure natriuresis, RAAS).",
+   "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:5a085286dc1617bf",
    "conceptId": "C-c7b5c09f-1c2f-487f-b9c9-81fc54048b53",
    "label": "Cataract",
    "misconception": "A cataract must be 'ripe' before surgery.",
    "correction": "Surgery is done when vision affects daily life; waiting for maturity is outdated.",
    "kind": "management",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:5b3f13329900d54b",
+   "conceptId": "C-2ac9ab3d-64e8-4e0f-ae4d-f8a58ba6331b",
+   "label": "Cell",
+   "misconception": "Mitochondria are the only organelle that contains DNA in a human cell.",
+   "correction": "The nucleus holds most DNA; mitochondria carry a small, maternally inherited genome of their own, which is why mitochondrial disorders follow maternal inheritance.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:ef725e983ae7c511",
+   "conceptId": "C-2526989b-350b-4122-949b-1ef52659a5c4",
+   "label": "Cell cycle",
+   "misconception": "DNA is copied during mitosis.",
+   "correction": "DNA replication happens in S phase of interphase; mitosis separates the already duplicated chromosomes.",
+   "kind": "sequence-timing",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:3e9b65e1c4af6a03",
+   "conceptId": "C-5a44595a-91dd-4f89-8c66-f793abd20d8c",
+   "label": "Cell injury",
+   "misconception": "Any cell injury that changes the cell's appearance is irreversible.",
+   "correction": "Cellular swelling and fatty change are reversible; irreversibility is marked by mitochondrial dysfunction and membrane damage (nuclear pyknosis, karyorrhexis, karyolysis).",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:0402524b9c5ab6d8",
+   "conceptId": "C-df2f89c7-f2bc-4732-94f5-ee6ed0b36e17",
+   "label": "Cell membrane",
+   "misconception": "The cell membrane is a rigid barrier that lets nothing through without a channel.",
+   "correction": "It is a fluid lipid bilayer: small non-polar molecules (O2, CO2, steroids) diffuse straight through; ions and polar molecules need channels or carriers.",
+   "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:77890e496ac32045",
+   "conceptId": "C-474dd5f0-9fbf-48fe-98b0-682d2308efe6",
+   "label": "Cell-mediated immunity",
+   "misconception": "CD8 T cells recognise antigen presented on MHC class II.",
+   "correction": "CD8 cytotoxic cells recognise MHC class I (on all nucleated cells); CD4 helper cells recognise MHC class II on antigen-presenting cells.",
+   "kind": "reversed",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:92ca51571335af5a",
+   "conceptId": "C-c2c4195a-db70-491d-a04f-96ec1ce12dce",
+   "label": "Central nervous system",
+   "misconception": "Upper motor neuron lesions cause flaccid weakness with wasting.",
+   "correction": "UMN lesions give spasticity, brisk reflexes and an extensor plantar (after an initial shock phase); flaccidity, wasting and fasciculation point to a lower motor neuron lesion.",
+   "kind": "confusion",
    "guidelineSensitive": false
   },
   {
@@ -462,6 +660,33 @@
    "misconception": "Cholesteatoma is a benign condition that can be managed with drops.",
    "correction": "Cholesteatoma is locally destructive and needs surgery to prevent intracranial and other complications.",
    "kind": "management",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:0b7a5de6f03b331b",
+   "conceptId": "C-64846678-af73-4840-9803-98f42c607844",
+   "label": "Cholesterol metabolism",
+   "misconception": "Most blood cholesterol comes from the diet.",
+   "correction": "Most cholesterol is synthesised in the body (mainly liver) via HMG-CoA reductase, the step statins inhibit; dietary intake has a smaller effect.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:250d781933a42372",
+   "conceptId": "C-21adf388-e68a-4aaa-acb1-e8c1ae8c03fe",
+   "label": "Chromosomes",
+   "misconception": "Down syndrome is always caused by maternal non-disjunction, so it never recurs in families.",
+   "correction": "About 95% is non-disjunction trisomy, but about 4% is Robertsonian translocation, which can be inherited and carries a real recurrence risk.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:bec884c785be6633",
+   "conceptId": "C-3f041abe-d4b3-4932-89e0-7a03811f2c1e",
+   "label": "Chronic inflammation",
+   "misconception": "Chronic inflammation is simply acute inflammation that has lasted longer.",
+   "correction": "It is a different process dominated by macrophages, lymphocytes and plasma cells with simultaneous tissue destruction and repair (fibrosis, angiogenesis), and can begin without an acute phase.",
+   "kind": "factual",
    "guidelineSensitive": false
   },
   {
@@ -507,6 +732,15 @@
    "misconception": "Rectal bleeding in an older adult can be attributed to haemorrhoids without further tests.",
    "correction": "New rectal bleeding or a change in bowel habit in older adults needs evaluation for colorectal cancer.",
    "kind": "missed-red-flag",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:a2c4efb91e16ac71",
+   "conceptId": "C-3d1fe18d-9fec-49af-bfe2-729ff59e51da",
+   "label": "Concept of health",
+   "misconception": "Health means the absence of disease.",
+   "correction": "WHO defines health as a state of complete physical, mental and social well-being, not merely the absence of disease or infirmity.",
+   "kind": "factual",
    "guidelineSensitive": false
   },
   {
@@ -636,6 +870,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:22e5a407e8d34a29",
+   "conceptId": "C-0e7bbc4e-ca6e-4959-a160-ca857bf7b6b0",
+   "label": "Digestive system",
+   "misconception": "Most digestion and absorption happen in the stomach.",
+   "correction": "The stomach starts protein digestion and stores food; most digestion and nearly all absorption occur in the small intestine.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:bd2fa7baccf9e3cc",
    "conceptId": "C-e2a2f2a9-3c19-416c-91fa-006652db36eb",
    "label": "Disseminated intravascular coagulation",
@@ -651,6 +894,15 @@
    "misconception": "Loop and thiazide diuretics have the same effect on calcium.",
    "correction": "Loop diuretics increase calcium excretion; thiazides reduce it.",
    "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:8f9411edbf548e57",
+   "conceptId": "C-04af74ac-029f-4e02-8001-3d9a5b2b4a6b",
+   "label": "DNA replication",
+   "misconception": "Both DNA strands are copied continuously in the same direction.",
+   "correction": "Polymerase adds only 5'→3', so the leading strand is continuous and the lagging strand is made in Okazaki fragments joined by ligase.",
+   "kind": "mechanism",
    "guidelineSensitive": false
   },
   {
@@ -717,6 +969,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:bd91856201a6ce59",
+   "conceptId": "C-3c0c9596-3f12-409d-a536-f4acee42e8f3",
+   "label": "Ear",
+   "misconception": "In conductive deafness Rinne's test is positive.",
+   "correction": "In conductive loss bone conduction is better than air conduction, so Rinne is negative; Weber lateralises to the affected ear.",
+   "kind": "test-interpretation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:2b16075c54dba170",
    "conceptId": "C-5b6c3164-3368-4737-8205-16983e1d6897",
    "label": "Ectopic pregnancy",
@@ -771,6 +1032,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:200c5e7a02486c8a",
+   "conceptId": "C-e78f94d6-348b-4b80-b423-0d2e53fb9917",
+   "label": "Endocrine system",
+   "misconception": "A high hormone level always means the gland that makes it is overactive.",
+   "correction": "Levels must be read with their feedback signal: high TSH with low T4 is primary hypothyroidism, not a thyroid-stimulating disorder of the pituitary.",
+   "kind": "reasoning",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:f890c1c3216e5450",
    "conceptId": "C-1a08f716-bf2d-48db-999f-34880ad7c945",
    "label": "Enteric fever",
@@ -798,11 +1068,29 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:74597597c598b08d",
+   "conceptId": "C-e42c7e4c-8efd-4ad3-866e-02fe04cf783e",
+   "label": "Enzymes",
+   "misconception": "A competitive inhibitor lowers the Vmax of an enzyme.",
+   "correction": "Competitive inhibitors raise the apparent Km with Vmax unchanged (overcome by more substrate); non-competitive inhibitors lower Vmax.",
+   "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:21f22a86eb3adb84",
    "conceptId": "C-c34fd895-dd08-4a64-9bba-6cfa70f16cea",
    "label": "Epidemiological study designs",
    "misconception": "Case-control studies measure incidence directly.",
    "correction": "Case-control studies estimate odds ratios; cohort studies measure incidence and relative risk.",
+   "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:41547b12234e9dad",
+   "conceptId": "C-5cfbccab-07ce-4f50-aa71-227be1c05113",
+   "label": "Epidemiology",
+   "misconception": "Incidence and prevalence measure the same thing.",
+   "correction": "Incidence counts new cases over a period; prevalence counts all existing cases at a time. Prevalence ≈ incidence × duration, so chronic diseases have high prevalence.",
    "kind": "confusion",
    "guidelineSensitive": false
   },
@@ -825,6 +1113,33 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:e1f801416a5f3b31",
+   "conceptId": "C-4d0068fb-ea30-4f07-847c-78b7f10f7fb3",
+   "label": "Epithelium",
+   "misconception": "The trachea is lined by stratified squamous epithelium to resist friction.",
+   "correction": "It is pseudostratified ciliated columnar epithelium with goblet cells (mucociliary clearance); in smokers it can undergo squamous metaplasia.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:f004436c2a387073",
+   "conceptId": "C-03c4b5a6-3872-480a-9898-3eec8ee7f13d",
+   "label": "Erythropoiesis",
+   "misconception": "Erythropoietin is mainly made by the bone marrow.",
+   "correction": "It is made mainly by peritubular interstitial cells of the kidney in response to hypoxia, which is why chronic kidney disease causes anaemia.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:8f8ae837ec061f78",
+   "conceptId": "C-b1077a77-da34-4363-ae66-cbf49392e0a6",
+   "label": "Eyeball",
+   "misconception": "The lens does most of the focusing of light in the eye.",
+   "correction": "The cornea provides about two-thirds of the eye's refractive power (about 43 D); the lens adds about 20 D and is adjustable for accommodation.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:981ae8951491258e",
    "conceptId": "C-f0218df1-d3ae-4ae4-afd1-2c2cd3a6224b",
    "label": "Facial nerve palsy",
@@ -840,6 +1155,33 @@
    "misconception": "Febrile seizures mean the child has epilepsy.",
    "correction": "Simple febrile seizures carry only a small added risk of epilepsy and do not need long-term antiseizure medicines.",
    "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:ada9a2e46ca08729",
+   "conceptId": "C-9735c557-c0e8-4578-875c-f76570728927",
+   "label": "Fed-fast cycle",
+   "misconception": "In prolonged starvation the brain keeps using only glucose.",
+   "correction": "After several days the brain adapts to use ketone bodies for much of its energy, which spares muscle protein from gluconeogenesis.",
+   "kind": "sequence-timing",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:fb47d9f628c48237",
+   "conceptId": "C-5d8ce34a-437e-4345-a660-e57d966a7802",
+   "label": "Female reproductive system",
+   "misconception": "Ovulation always happens on day 14 of every menstrual cycle.",
+   "correction": "The luteal phase is fairly constant at about 14 days, so ovulation occurs about 14 days before the next period; in a 35-day cycle that is around day 21.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:c4f9b0cc6dad814a",
+   "conceptId": "C-d8e102a9-9d3b-41a6-adea-72106e89f16e",
+   "label": "Fertilisation",
+   "misconception": "Fertilisation normally takes place in the uterus.",
+   "correction": "It normally occurs in the ampulla of the uterine tube; the zygote reaches the uterus as a blastocyst about 4–5 days later.",
+   "kind": "factual",
    "guidelineSensitive": false
   },
   {
@@ -879,6 +1221,24 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:667397f8767cd47d",
+   "conceptId": "C-4cf208e3-a75b-497c-a3b5-f1ad7db46583",
+   "label": "Gametogenesis",
+   "misconception": "Oocytes, like sperm, are produced continuously from puberty onwards.",
+   "correction": "All primary oocytes form before birth and stay arrested in prophase I until ovulation; spermatogenesis is continuous from puberty.",
+   "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:891315483563d345",
+   "conceptId": "C-cbf897f0-7b70-4fcf-a7fb-059c6114bfec",
+   "label": "Gastric secretion",
+   "misconception": "Intrinsic factor is secreted by chief cells.",
+   "correction": "Parietal cells secrete both acid and intrinsic factor, so their loss (atrophic gastritis) causes B12 deficiency; chief cells secrete pepsinogen.",
+   "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:8fd843a06a8618c1",
    "conceptId": "C-8dbaba9c-a8ee-41a8-a38c-850886708ca1",
    "label": "Gastrointestinal bleeding",
@@ -888,12 +1248,66 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:5c7917318077dd45",
+   "conceptId": "C-b4a16bb8-8891-40ee-8c72-0b9031631fbc",
+   "label": "Gastrointestinal hormones",
+   "misconception": "Secretin stimulates gastric acid secretion.",
+   "correction": "Gastrin stimulates acid; secretin, released by acid in the duodenum, stimulates pancreatic bicarbonate and inhibits gastric acid.",
+   "kind": "reversed",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:e9054415b60eb4a0",
+   "conceptId": "C-53be03df-148b-4626-accb-9fd60b65027b",
+   "label": "Gene mutations",
+   "misconception": "Every mutation changes the protein and causes disease.",
+   "correction": "Many mutations are silent (synonymous) or neutral; effects depend on type (missense, nonsense, frameshift) and location.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:4294634fdae01833",
+   "conceptId": "C-3b9f08e3-68f7-4b43-a44d-ad6556fcd5f7",
+   "label": "Gluconeogenesis",
+   "misconception": "Gluconeogenesis is simply glycolysis running in reverse.",
+   "correction": "Three irreversible glycolytic steps are bypassed by different enzymes (pyruvate carboxylase, PEPCK, fructose-1,6-bisphosphatase, glucose-6-phosphatase).",
+   "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:bbb8d8d2952f1f10",
+   "conceptId": "C-7ce2f2c2-f895-4182-bf0b-e8ddd9ac1e6e",
+   "label": "Glycaemic tests",
+   "misconception": "A normal HbA1c rules out diabetes in every patient.",
+   "correction": "HbA1c reflects about 3 months of glycaemia and is unreliable with altered red-cell lifespan (haemolysis, recent bleeding, iron deficiency, pregnancy, haemoglobinopathies); plasma glucose or OGTT is needed then.",
+   "kind": "test-interpretation",
+   "guidelineSensitive": true
+  },
+  {
    "misconceptionId": "mc:7dfd95e0eb55f487",
    "conceptId": "C-3eab92b2-84cd-4d25-bfab-9f23a344b58f",
    "label": "Glycated haemoglobin",
    "misconception": "HbA1c reflects blood glucose over the previous week.",
    "correction": "HbA1c reflects average glucose over about 2–3 months, and is unreliable in haemolysis and haemoglobinopathies.",
    "kind": "sequence-timing",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:2d61e183937f194a",
+   "conceptId": "C-24259d33-e9ba-467b-a81d-60a744b384f5",
+   "label": "Glycogen metabolism",
+   "misconception": "Muscle glycogen can maintain blood glucose during fasting.",
+   "correction": "Muscle lacks glucose-6-phosphatase, so its glycogen fuels only the muscle; liver glycogen maintains blood glucose.",
+   "kind": "reversed",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:e29b14ffc8a60daa",
+   "conceptId": "C-d21ea49e-9254-42dd-9913-9a18e1960b4e",
+   "label": "Glycolysis",
+   "misconception": "Glycolysis needs oxygen.",
+   "correction": "Glycolysis is anaerobic and occurs in the cytoplasm; without oxygen pyruvate becomes lactate to regenerate NAD+, which is why red cells (no mitochondria) depend on it.",
+   "kind": "mechanism",
    "guidelineSensitive": false
   },
   {
@@ -912,6 +1326,33 @@
    "misconception": "Gram-positive bacteria stain pink.",
    "correction": "Gram-positive organisms retain crystal violet and stain purple; Gram-negative ones stain pink with the counterstain.",
    "kind": "reversed",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:fb811bee917d0a87",
+   "conceptId": "C-ab223fa1-6148-4880-99f4-c8f996e837e4",
+   "label": "Granulomatous inflammation",
+   "misconception": "Every granuloma means tuberculosis.",
+   "correction": "Granulomas also occur in sarcoidosis, leprosy, fungal infections, Crohn disease and foreign-body reactions; caseation favours but does not prove TB.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:8614affad8ca96a8",
+   "conceptId": "C-79c17799-c571-4967-9df5-bf10744093cd",
+   "label": "Growth and development",
+   "misconception": "Children grow at a steady rate from birth to adulthood.",
+   "correction": "Growth is fastest in infancy, slows in childhood and spurts again at puberty; each period has its own normal velocity on growth charts.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:0b28f9e89fb2aa63",
+   "conceptId": "C-20b45dcd-131d-4f98-8e8c-1c90b4737622",
+   "label": "Haematopoiesis",
+   "misconception": "Blood is made in the bone marrow from birth onwards only.",
+   "correction": "Haematopoiesis starts in the yolk sac, moves to liver and spleen in the fetus, and reaches marrow later; in adults extramedullary haematopoiesis can return in marrow failure.",
+   "kind": "sequence-timing",
    "guidelineSensitive": false
   },
   {
@@ -978,12 +1419,30 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:8ec3e483976cd436",
+   "conceptId": "C-63ed7978-7558-43e2-ad7c-c6de64135755",
+   "label": "Heart",
+   "misconception": "The left ventricle pumps more blood each beat than the right ventricle.",
+   "correction": "Both ventricles eject the same stroke volume over time; the left generates higher pressure because systemic resistance is higher.",
+   "kind": "reversed",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:a142c9d54441386e",
    "conceptId": "C-6078a16c-e191-4b0b-bc71-cb40cf9ffc5d",
    "label": "Heart failure",
    "misconception": "Heart failure always means a low ejection fraction.",
    "correction": "About half of patients have preserved ejection fraction (HFpEF), with diastolic dysfunction as the main problem.",
    "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:83b93f0b2b20630e",
+   "conceptId": "C-169d1592-9eb3-472b-a5aa-014705ffff77",
+   "label": "Heart rate",
+   "misconception": "A heart rate above 100 always needs treatment.",
+   "correction": "Sinus tachycardia is usually a response to fever, pain, anaemia, hypovolaemia or anxiety; treat the cause rather than the rate.",
+   "kind": "reasoning",
    "guidelineSensitive": false
   },
   {
@@ -1038,6 +1497,33 @@
    "misconception": "Hookworm infection spreads mainly through contaminated food.",
    "correction": "Larvae penetrate the skin, usually through bare feet on contaminated soil.",
    "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:bc8e8fb62a21a99d",
+   "conceptId": "C-e0f02828-d619-4703-b154-120f28014a3d",
+   "label": "Host response to infection",
+   "misconception": "Fever is always harmful and must always be brought down.",
+   "correction": "Fever is part of the host defence; treat it for comfort or in at-risk patients, and look for the cause rather than chasing the temperature.",
+   "kind": "management",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:f755fde246c9b362",
+   "conceptId": "C-780ef061-375d-4ae4-950d-2a9f3e8e594b",
+   "label": "Human development",
+   "misconception": "The fetus is most vulnerable to teratogens in the third trimester, when it grows fastest.",
+   "correction": "The embryonic period (weeks 3–8, organogenesis) is most sensitive to major malformations; the first two weeks are all-or-none.",
+   "kind": "sequence-timing",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:490a7f55b8404d4c",
+   "conceptId": "C-e7ba1170-ad03-451e-b2bc-dafbc6f3ee18",
+   "label": "Humoral immunity",
+   "misconception": "IgM is the antibody that crosses the placenta to protect the newborn.",
+   "correction": "Only IgG crosses the placenta; IgM is too large, so IgM in cord blood indicates fetal infection.",
+   "kind": "confusion",
    "guidelineSensitive": false
   },
   {
@@ -1131,6 +1617,15 @@
    "guidelineSensitive": true
   },
   {
+   "misconceptionId": "mc:740fa2518d5d1e04",
+   "conceptId": "C-90d792a8-2138-4675-bae6-bc08b6fb7d30",
+   "label": "Hypothalamus and limbic system",
+   "misconception": "Thirst and ADH release are controlled by the pituitary.",
+   "correction": "Osmoreceptors in the hypothalamus drive both thirst and ADH release; the posterior pituitary only releases the stored ADH.",
+   "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:31308adf224c04da",
    "conceptId": "C-f45674f5-0546-4f85-9cec-de79f3ddadd6",
    "label": "Hypothyroidism",
@@ -1158,12 +1653,39 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:967690955b0b5f67",
+   "conceptId": "C-11745acf-4db4-4c0d-b998-59a94bbedd13",
+   "label": "Immune system",
+   "misconception": "Innate immunity has no memory and no specificity at all, so it plays no part in vaccine responses.",
+   "correction": "Innate cells recognise conserved patterns (PAMPs via Toll-like receptors) and their activation is what primes the adaptive response that vaccines rely on.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:4ff7899207b69c0d",
    "conceptId": "C-531f85ce-a287-436a-9b7d-08d2103e285e",
    "label": "Immune thrombocytopenia",
    "misconception": "Every child with immune thrombocytopenia needs platelet transfusion.",
    "correction": "Most childhood ITP resolves spontaneously; transfusion is for life-threatening bleeding only, because platelets are rapidly destroyed.",
    "kind": "management",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:dc35d911d2f09fc8",
+   "conceptId": "C-b276a56d-46dd-46da-8d36-d996257c01af",
+   "label": "Immunisation",
+   "misconception": "Live vaccines can be given safely to anyone.",
+   "correction": "Live attenuated vaccines (such as MMR, BCG and oral polio) are generally avoided in pregnancy and severe immunodeficiency because the vaccine strain can cause disease.",
+   "kind": "management",
+   "guidelineSensitive": true
+  },
+  {
+   "misconceptionId": "mc:d11f74306f0ca409",
+   "conceptId": "C-f15a4c44-bfa1-43fa-9859-483181c09d6e",
+   "label": "Implantation",
+   "misconception": "Implantation occurs immediately after fertilisation.",
+   "correction": "The blastocyst implants about 6–7 days after fertilisation, usually in the posterior upper uterine wall; hCG becomes detectable soon after.",
+   "kind": "sequence-timing",
    "guidelineSensitive": false
   },
   {
@@ -1182,6 +1704,15 @@
    "misconception": "A negative single blood culture excludes infective endocarditis.",
    "correction": "At least three sets from separate sites are needed before antibiotics; culture-negative endocarditis also exists.",
    "kind": "test-interpretation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:9f4aa61328f4a993",
+   "conceptId": "C-a0e8d5ad-070d-47cb-af9e-ce57edd776d7",
+   "label": "Inflammation",
+   "misconception": "Inflammation is always harmful and should be suppressed.",
+   "correction": "Acute inflammation is a protective response that removes the cause and starts repair; harm comes when it is excessive, misdirected or persistent.",
+   "kind": "factual",
    "guidelineSensitive": false
   },
   {
@@ -1239,6 +1770,24 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:0ea7cda14d261331",
+   "conceptId": "C-d37242ef-2027-4d25-887e-86e2d875ab99",
+   "label": "Kidney",
+   "misconception": "Most water and sodium are reabsorbed in the collecting duct under hormonal control.",
+   "correction": "About two-thirds is reabsorbed in the proximal tubule regardless of hormones; ADH and aldosterone fine-tune the smaller distal fraction.",
+   "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:145c71df5014b050",
+   "conceptId": "C-235bc332-ab2a-463a-955a-ce8a5c7e071e",
+   "label": "Larynx",
+   "misconception": "All intrinsic muscles of the larynx are supplied by the recurrent laryngeal nerve.",
+   "correction": "Cricothyroid is supplied by the external laryngeal nerve; the recurrent laryngeal nerve supplies the rest, and posterior cricoarytenoid is the only abductor.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:fc27474e0b55c69d",
    "conceptId": "C-2de1b44e-ee2b-4ef4-a97d-5b4232a00d3b",
    "label": "Leprosy",
@@ -1266,12 +1815,30 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:068c95f5c959b79b",
+   "conceptId": "C-35a73690-53b0-4d3d-86f9-41e586070eb8",
+   "label": "Lipids",
+   "misconception": "All dietary fats raise blood cholesterol and are harmful.",
+   "correction": "Saturated and trans fats raise LDL; mono- and polyunsaturated fats (including omega-3) do not, and essential fatty acids must come from diet.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:9ab52261639e9fd5",
    "conceptId": "C-bd6f2630-3461-4e98-b6db-6474e07ceb55",
    "label": "Lipoproteins",
    "misconception": "HDL carries cholesterol from the liver to tissues.",
    "correction": "HDL mediates reverse cholesterol transport from tissues to the liver; LDL delivers cholesterol to tissues.",
    "kind": "reversed",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:532dc60d4ee200e2",
+   "conceptId": "C-6a665032-76c9-4b06-a1a8-4757dc0e4150",
+   "label": "Liver",
+   "misconception": "Normal liver enzymes mean normal liver function.",
+   "correction": "Transaminases reflect injury, not function; synthetic function is judged by albumin, INR and bilirubin, and enzymes can be normal in end-stage cirrhosis.",
+   "kind": "test-interpretation",
    "guidelineSensitive": false
   },
   {
@@ -1311,12 +1878,48 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:f3543336a1609d68",
+   "conceptId": "C-1c424d0b-7632-4d6d-a448-4895e4bb291e",
+   "label": "Maternal pelvis and fetal skull",
+   "misconception": "A well-flexed vertex presents the occipitofrontal diameter.",
+   "correction": "Full flexion presents the smallest diameter, suboccipitobregmatic (9.5 cm); deflexion gives occipitofrontal and brow gives mentovertical, the largest.",
+   "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:af2691271daabbe2",
    "conceptId": "C-2d5b4b53-d06e-4e59-978d-96e13e04dd79",
    "label": "Measures of morbidity and mortality",
    "misconception": "Prevalence and incidence mean the same thing.",
    "correction": "Incidence counts new cases over time; prevalence counts all existing cases at a point or period.",
    "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:78ca9d2afc118b93",
+   "conceptId": "C-622a38c1-e454-404e-af4d-7ee9762004dd",
+   "label": "Mechanics of breathing",
+   "misconception": "Expiration at rest is an active process that needs the abdominal muscles.",
+   "correction": "Quiet expiration is passive elastic recoil of lungs and chest wall; expiratory muscles are recruited only in forced expiration or exercise.",
+   "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:fc50473b3cb228b5",
+   "conceptId": "C-0b5d49c4-c1e9-4f7f-b63d-1f7ed36e963c",
+   "label": "Mechanism of labour",
+   "misconception": "In occipito-anterior position the head enters the pelvis with the occiput facing directly forward.",
+   "correction": "The head usually engages in a transverse or oblique diameter and undergoes internal rotation of the occiput anteriorly at the pelvic floor.",
+   "kind": "sequence-timing",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:e835c3e1f9505cf9",
+   "conceptId": "C-f0dac750-64ff-4f93-9acc-19231bb22d29",
+   "label": "Medical ethics",
+   "misconception": "Relatives can give consent on behalf of any adult patient.",
+   "correction": "A competent adult consents for themselves; relatives cannot consent or refuse for them, and in emergencies treatment proceeds in the patient's best interest.",
+   "kind": "factual",
    "guidelineSensitive": false
   },
   {
@@ -1347,6 +1950,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:7a285dc699251f82",
+   "conceptId": "C-fa53e5ce-d8a9-4a55-84f4-05ad0e83af7f",
+   "label": "Membrane transport",
+   "misconception": "Facilitated diffusion uses ATP because it needs a carrier protein.",
+   "correction": "Facilitated diffusion moves solutes down their gradient without energy; only active transport (primary like Na+/K+ ATPase, or secondary) uses energy.",
+   "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:bae3c2857bd888d8",
    "conceptId": "C-d76a7ddf-2be1-4ab2-a618-90a5d39a8305",
    "label": "Meningitis",
@@ -1371,6 +1983,24 @@
    "misconception": "Carcinomas mainly spread through the blood and sarcomas through lymphatics.",
    "correction": "Carcinomas typically spread first by lymphatics and sarcomas by blood (with exceptions such as RCC, HCC, follicular thyroid).",
    "kind": "reversed",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:7bffc9ef42f24440",
+   "conceptId": "C-30203f0e-f266-48f8-8bc3-cee5814a4b1b",
+   "label": "Microbiological specimen collection",
+   "misconception": "Blood cultures can be taken any time, even after antibiotics have started.",
+   "correction": "Take cultures before the first antibiotic dose whenever possible; prior antibiotics greatly reduce yield.",
+   "kind": "sequence-timing",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:a5a48f746abf4a16",
+   "conceptId": "C-7eb05f6c-d868-4204-8f1b-1230b7b7fd86",
+   "label": "Microorganisms",
+   "misconception": "All bacteria that stain Gram-positive have no outer membrane and so are always sensitive to penicillin.",
+   "correction": "Gram staining reflects wall structure, not drug sensitivity; many Gram-positive organisms (MRSA, enterococci) resist penicillins by other mechanisms.",
+   "kind": "overgeneralisation",
    "guidelineSensitive": false
   },
   {
@@ -1419,6 +2049,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:1062f7a600bd154d",
+   "conceptId": "C-24fdad08-2b66-4cf3-82b9-1e87530cc057",
+   "label": "Neoplasia",
+   "misconception": "Any tumour that grows quickly is malignant.",
+   "correction": "Malignancy is defined by invasion and metastasis, not growth rate; some benign tumours grow fast and some cancers grow slowly.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:f8f599431668d538",
    "conceptId": "C-bf496c22-d5a9-44f1-a162-43090f64c385",
    "label": "Nephrotic syndrome",
@@ -1437,12 +2076,57 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:d7b88392219c8bf8",
+   "conceptId": "C-17785168-8736-405d-b35f-622ab672919f",
+   "label": "Neuron",
+   "misconception": "A stronger stimulus produces a bigger action potential.",
+   "correction": "Action potentials are all-or-none; stimulus strength is coded by firing frequency and the number of fibres recruited.",
+   "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:2a86dcb56ab01c36",
+   "conceptId": "C-2f1cdae0-62bd-427a-ac3c-9e01c8ad8f9a",
+   "label": "Neurotransmitters",
+   "misconception": "Acetylcholine is only excitatory.",
+   "correction": "Its effect depends on the receptor: nicotinic receptors excite skeletal muscle, while muscarinic M2 receptors slow the heart.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:e03a030e570b3431",
    "conceptId": "C-d63eee28-ec75-45ce-9caf-26c14c6c4c95",
    "label": "Non-opioid analgesics",
    "misconception": "Paracetamol is safe in any dose because it is available over the counter.",
    "correction": "Overdose causes hepatotoxicity; N-acetylcysteine is the antidote.",
    "kind": "management",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:7e3819263564f2a1",
+   "conceptId": "C-537c829a-d84a-41b9-b20a-47f3c42c1332",
+   "label": "Normal labour",
+   "misconception": "The first stage of labour begins with the first painful contraction.",
+   "correction": "The active first stage is defined by regular contractions with progressive cervical dilatation (from about 5 cm in WHO labour care guidance); earlier contractions are the latent phase.",
+   "kind": "factual",
+   "guidelineSensitive": true
+  },
+  {
+   "misconceptionId": "mc:e42d78e62e3b00b7",
+   "conceptId": "C-12f308cf-ae32-4904-a9cf-2c3dd8e53178",
+   "label": "Nucleic acids",
+   "misconception": "RNA contains thymine like DNA.",
+   "correction": "RNA uses uracil instead of thymine and has ribose rather than deoxyribose; it is usually single-stranded.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:fbbb3ce488f0b9c8",
+   "conceptId": "C-ff23a7a1-056b-4bae-a15e-13ad0edf7867",
+   "label": "Nutrients",
+   "misconception": "Vitamins provide energy.",
+   "correction": "Vitamins are micronutrients that act as cofactors; energy comes only from carbohydrates, fats, proteins and alcohol.",
+   "kind": "factual",
    "guidelineSensitive": false
   },
   {
@@ -1491,12 +2175,30 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:0fba8fd8107ab2eb",
+   "conceptId": "C-189dbaad-fa43-48bf-80f3-8f6738f4f49c",
+   "label": "Optics of the eye",
+   "misconception": "Myopia is corrected with convex lenses.",
+   "correction": "In myopia light focuses in front of the retina and needs concave (minus) lenses; hypermetropia needs convex (plus) lenses.",
+   "kind": "reversed",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:7b551938ed6316e1",
    "conceptId": "C-42d068bc-0a32-488a-8bc0-2e8f8a369531",
    "label": "Oral rehydration therapy",
    "misconception": "ORS stops diarrhoea.",
    "correction": "ORS replaces losses and prevents dehydration; it does not reduce stool output (zinc shortens the illness).",
    "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:86de81ce40cb8c82",
+   "conceptId": "C-915d89cf-e95c-4b93-97ef-2a988e557eac",
+   "label": "Orbit",
+   "misconception": "The thickest orbital wall is the one most likely to fracture after a blunt blow.",
+   "correction": "The thin orbital floor (and medial wall) fractures in a blow-out injury, which can trap the inferior rectus and limit upward gaze.",
+   "kind": "reversed",
    "guidelineSensitive": false
   },
   {
@@ -1536,6 +2238,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:2be00495205a5393",
+   "conceptId": "C-6edb7734-7e12-4fa7-915a-d3299dcd17bb",
+   "label": "Pancreatic exocrine secretion",
+   "misconception": "Trypsinogen is activated inside the pancreas.",
+   "correction": "It is activated in the duodenum by enterokinase; premature activation inside the pancreas causes acute pancreatitis.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:d40aa90b94744383",
    "conceptId": "C-7fea1949-fab7-4691-b979-613af3f720a6",
    "label": "Pancreatitis",
@@ -1551,6 +2262,24 @@
    "misconception": "Paraneoplastic syndromes are caused by direct spread of the tumour.",
    "correction": "They are caused by hormones, cytokines or antibodies produced by or against the tumour, at sites remote from it.",
    "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:1c7b28b35523b846",
+   "conceptId": "C-f324da9d-45fc-42f2-b54a-e2843363e211",
+   "label": "Parturition",
+   "misconception": "Labour is started by maternal oxytocin.",
+   "correction": "The trigger involves the fetal hypothalamic–pituitary–adrenal axis, placental CRH and prostaglandins; oxytocin rises and maintains contractions once labour is under way.",
+   "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:15debbcd46d648e7",
+   "conceptId": "C-25979f9e-dcb5-4c07-a918-58cbd9184761",
+   "label": "Pelvic viscera",
+   "misconception": "The rectum is covered by peritoneum along its whole length.",
+   "correction": "Peritoneum covers the upper third front and sides, the middle third front only, and the lower third not at all.",
+   "kind": "factual",
    "guidelineSensitive": false
   },
   {
@@ -1581,6 +2310,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:3411fbe3dd8db840",
+   "conceptId": "C-66424e48-1a18-419d-9cb9-d9ca896d0d06",
+   "label": "Peritoneum",
+   "misconception": "The peritoneal cavity contains the abdominal organs.",
+   "correction": "Organs lie outside the peritoneal cavity, covered by visceral peritoneum; the cavity itself is a potential space with a thin film of fluid.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:726331e16aff4d25",
    "conceptId": "C-8dc435de-9076-43a4-8088-a99ade47edea",
    "label": "Pesticide poisoning",
@@ -1590,12 +2328,66 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:5011fb4abc906903",
+   "conceptId": "C-54340ace-104e-49c5-874b-5a00c1502754",
+   "label": "Pharmacodynamics",
+   "misconception": "A more potent drug is always more effective.",
+   "correction": "Potency is the dose needed for an effect; efficacy is the maximum effect. A less potent drug can have higher efficacy (for example furosemide versus thiazides).",
+   "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:1e3d5d9390465a2e",
    "conceptId": "C-5001a553-0e21-4cc9-9041-7c595e5fcb06",
    "label": "Pharmacokinetics",
    "misconception": "Doubling the dose doubles the duration of drug action.",
    "correction": "With first-order kinetics, doubling the dose prolongs action by about one half-life only.",
    "kind": "reasoning",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:211b0e947c90782e",
+   "conceptId": "C-b11b1f64-ad11-4fa2-b6cd-d2c02ccb3d41",
+   "label": "Pharmacology",
+   "misconception": "A drug's generic and brand forms differ in active ingredient, so brands work better.",
+   "correction": "Generic and brand products contain the same active drug; approved generics must show bioequivalence, and differences lie only in excipients and price.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:c33bb0f72cc59cfa",
+   "conceptId": "C-ca62283b-d1dd-4c44-b6d1-0feba41b2fa1",
+   "label": "Pharynx",
+   "misconception": "The piriform fossa is part of the larynx.",
+   "correction": "It is a recess of the laryngopharynx on each side of the laryngeal inlet; foreign bodies such as fish bones lodge there.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:e7d750a1c8f2d4f8",
+   "conceptId": "C-aab0f877-59bc-4753-a8df-a0457d082ab4",
+   "label": "Pituitary gland",
+   "misconception": "The posterior pituitary makes ADH and oxytocin.",
+   "correction": "They are synthesised in hypothalamic supraoptic and paraventricular nuclei and only stored and released by the posterior pituitary.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:a9e8262bb946a2b1",
+   "conceptId": "C-2fcaaea4-5909-48b7-8c9a-ab152b6449bf",
+   "label": "Placenta and fetal development",
+   "misconception": "Maternal and fetal blood mix in the placenta.",
+   "correction": "They are separated by the placental barrier; exchange occurs across it, and only small fetomaternal haemorrhages (for example at delivery) let fetal cells cross.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:ffb6b857c696a2d5",
+   "conceptId": "C-c1ec079a-b2b3-43f7-be0b-751dc99ecff5",
+   "label": "Platelets",
+   "misconception": "A normal platelet count rules out a platelet problem in a bleeding patient.",
+   "correction": "Function can be abnormal with a normal count (aspirin, uraemia, von Willebrand disease); bleeding time or function tests are needed.",
+   "kind": "test-interpretation",
    "guidelineSensitive": false
   },
   {
@@ -1662,6 +2454,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:69d7104fea8b562c",
+   "conceptId": "C-a354e0e4-9638-44d8-876b-87ba9ecacf14",
+   "label": "Pregnancy",
+   "misconception": "Breathlessness, tachycardia and a soft systolic murmur in pregnancy always mean heart disease.",
+   "correction": "Plasma volume and cardiac output rise about 40–50%, so a soft flow murmur and mild breathlessness are physiological; diastolic murmurs are never normal.",
+   "kind": "missed-red-flag",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:97d9b8ce5dce1e88",
    "conceptId": "C-93fec1d5-8dfc-45f0-84e3-6736aebc104c",
    "label": "Preoperative assessment",
@@ -1716,12 +2517,30 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:63251f2f7a50c6dd",
+   "conceptId": "C-164ce1db-de7e-4248-b2bb-40e1f97d1829",
+   "label": "Proteins",
+   "misconception": "Denaturing a protein breaks its peptide bonds.",
+   "correction": "Denaturation disrupts secondary, tertiary and quaternary structure (hydrogen, ionic and hydrophobic bonds); the primary sequence of peptide bonds stays intact.",
+   "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:9952fbfeba65e008",
    "conceptId": "C-6cb3f44e-c0da-4140-8bcc-a094964e6d57",
    "label": "Psoriasis",
    "misconception": "Psoriasis is contagious.",
    "correction": "Psoriasis is an immune-mediated disease and is not infectious.",
    "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:a08cba23600aba5a",
+   "conceptId": "C-e8fc50ee-ac3a-41d0-b47e-98b76289d60d",
+   "label": "Pulmonary compliance and gas exchange",
+   "misconception": "Carbon dioxide diffuses more slowly than oxygen, so it is retained first in lung disease.",
+   "correction": "CO2 is about 20 times more soluble and diffuses faster; diffusion defects cause hypoxaemia first, and CO2 rises mainly with hypoventilation.",
+   "kind": "reversed",
    "guidelineSensitive": false
   },
   {
@@ -1815,6 +2634,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:cc946ae128a2f421",
+   "conceptId": "C-36967369-44ee-4847-a9ad-54e42615161d",
+   "label": "Respiratory system",
+   "misconception": "The right and left lungs are mirror images.",
+   "correction": "The right lung has three lobes and a wider, more vertical main bronchus (so aspirated objects usually go right); the left has two lobes and the cardiac notch.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:3040ac9b1b504c0a",
    "conceptId": "C-a5b9f2bb-46b3-409a-9e48-17853365c1d7",
    "label": "Rh isoimmunisation",
@@ -1869,6 +2697,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:edd686483f0b793e",
+   "conceptId": "C-6fed1710-5c0e-47ab-b713-b395720b1236",
+   "label": "Sensory receptors",
+   "misconception": "All sensory receptors keep firing at the same rate while a stimulus lasts.",
+   "correction": "Phasic receptors (such as Pacinian corpuscles) adapt rapidly; tonic receptors (such as muscle spindles and nociceptors) adapt slowly.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:16f97a692ce87bd6",
    "conceptId": "C-e0218f90-9eb4-4e29-8379-e612d1248a7f",
    "label": "Sepsis",
@@ -1914,12 +2751,66 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:3b8aab09de6e96e7",
+   "conceptId": "C-d7d9ffed-4ed0-4e03-8e1a-82a472889957",
+   "label": "Skin histology",
+   "misconception": "Melanocytes are more numerous in dark skin than in fair skin.",
+   "correction": "Melanocyte numbers are similar across skin types; pigmentation differs in the amount and type of melanin and how melanosomes are distributed.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:3d5f6eb9c746905e",
+   "conceptId": "C-b7ed754f-295a-4624-90da-bf47293b9f1e",
+   "label": "Social determinants of health",
+   "misconception": "Health outcomes depend mainly on access to hospitals and doctors.",
+   "correction": "Income, education, housing, water, sanitation and nutrition shape health more than medical care does.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:9887909e32c3489e",
+   "conceptId": "C-f1518627-ff04-4e62-8c35-a6cb50b83e92",
+   "label": "Somatic sensation",
+   "misconception": "Loss of joint-position sense with a positive Romberg test points to a cerebellar lesion.",
+   "correction": "Romberg positivity means sensory (dorsal column or peripheral) ataxia; cerebellar ataxia is present with eyes open too.",
+   "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:6ea50087fe8b5ce4",
+   "conceptId": "C-9d978c84-6555-496d-943f-16e358baa9fb",
+   "label": "Spinal cord pathways",
+   "misconception": "Pain and temperature fibres ascend on the same side as they enter the cord.",
+   "correction": "Spinothalamic fibres cross within one or two segments and ascend contralaterally; dorsal column fibres ascend ipsilaterally and cross in the medulla (basis of Brown-Séquard syndrome).",
+   "kind": "reversed",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:67c07cb28f0cbe19",
+   "conceptId": "C-1f869f0c-e20d-43b1-94cf-c21dab94e88c",
+   "label": "Spinal cord sectional anatomy",
+   "misconception": "The spinal cord ends at the lower border of L4 in adults, so lumbar puncture there risks the cord.",
+   "correction": "In adults the cord ends at about L1–L2 (lower in infants, about L3), so lumbar puncture is done at L3–L4 or L4–L5.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:f23b2ee1ac319267",
    "conceptId": "C-0ac37d8b-721c-4599-acfa-2f33f4217889",
    "label": "Spinal injuries",
    "misconception": "An alert patient who moves all limbs cannot have an unstable spinal injury.",
    "correction": "Unstable injuries can exist without deficits; immobilise until cleared clinically or by imaging.",
    "kind": "management",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:b252768044bb704c",
+   "conceptId": "C-5b56177b-a601-4e90-ab6b-488b116956cd",
+   "label": "Stem cells",
+   "misconception": "Every adult tissue regenerates from its own stem cells, so all organs can regrow after injury.",
+   "correction": "Labile tissues (epithelia, marrow) divide continuously, stable tissues (liver) can re-enter the cycle, but permanent tissues (neurons, cardiac muscle) heal by scarring.",
+   "kind": "overgeneralisation",
    "guidelineSensitive": false
   },
   {
@@ -1947,6 +2838,15 @@
    "misconception": "A normal early CT scan rules out ischaemic stroke.",
    "correction": "Early CT is often normal in ischaemic stroke; its main early role is to exclude haemorrhage before thrombolysis.",
    "kind": "test-interpretation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:553cd73bdf419ebe",
+   "conceptId": "C-e132c81b-ccd6-40da-b4b0-d36ffdcfe6fe",
+   "label": "Synapse",
+   "misconception": "Neurotransmitter release at a synapse is triggered by sodium entering the nerve terminal.",
+   "correction": "Depolarisation opens voltage-gated calcium channels and calcium entry triggers vesicle fusion; this is why hypocalcaemia and magnesium alter transmission.",
+   "kind": "mechanism",
    "guidelineSensitive": false
   },
   {
@@ -1991,6 +2891,15 @@
    "label": "Thalassaemia",
    "misconception": "Thalassaemia trait needs iron supplements because the cells are microcytic.",
    "correction": "Iron stores are normal in trait; unnecessary iron risks overload. Distinguish it from iron deficiency with iron studies and HbA2.",
+   "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:c7f3af95f5021202",
+   "conceptId": "C-f822df0f-9571-4904-aa38-e5c690b180a2",
+   "label": "Thermoregulation",
+   "misconception": "Fever and heat stroke are the same process.",
+   "correction": "In fever the hypothalamic set point is raised by pyrogens; in heat stroke the set point is normal but heat gain overwhelms loss, so antipyretics do not help and active cooling is needed.",
    "kind": "confusion",
    "guidelineSensitive": false
   },
@@ -2040,12 +2949,39 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:2c9bbe08e90aa546",
+   "conceptId": "C-a3e51d73-dcb4-4020-bd8e-e4d6c422d068",
+   "label": "Trace elements",
+   "misconception": "Iron is absorbed equally well from all foods.",
+   "correction": "Haem iron (meat) is absorbed much better than non-haem iron; vitamin C helps absorption while tea, phytates and calcium reduce it.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:658d66702bc4a37c",
+   "conceptId": "C-60525ccd-c657-4e19-bdd1-6b852a860524",
+   "label": "Transmission of infection",
+   "misconception": "An infection can only spread from people who have symptoms.",
+   "correction": "Carriers and people in the incubation or subclinical stage transmit many infections (typhoid, polio, COVID-19, hepatitis B).",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:f010a4c5ac2e38bd",
    "conceptId": "C-2d6dbc72-6158-415b-8587-1313de6e841f",
    "label": "Transport of respiratory gases",
    "misconception": "Most carbon dioxide is carried in blood bound to haemoglobin.",
    "correction": "Most CO2 (about 70%) is carried as bicarbonate; smaller amounts are carbamino compounds and dissolved gas.",
    "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:7ecd07051690bb91",
+   "conceptId": "C-36dcbf56-6a0b-4022-9323-2328ccda466f",
+   "label": "Triglyceride metabolism",
+   "misconception": "Fatty acids can be converted to glucose when blood sugar is low.",
+   "correction": "Acetyl-CoA from even-chain fatty acids cannot make net glucose in humans; only the glycerol backbone (and odd-chain propionyl-CoA) is gluconeogenic.",
+   "kind": "mechanism",
    "guidelineSensitive": false
   },
   {
@@ -2190,6 +3126,24 @@
    "misconception": "Antiseptics should be applied repeatedly to all clean wounds.",
    "correction": "Repeated strong antiseptics can damage healing tissue; clean with saline and keep the wound moist and covered.",
    "kind": "management",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:aa42cd0b0f97c3f2",
+   "conceptId": "C-075d073b-8417-446e-af88-001e69a29178",
+   "label": "Wound healing",
+   "misconception": "A sutured wound regains its full original strength once it has healed.",
+   "correction": "Scar tissue reaches only about 70–80% of original strength after about 3 months and never fully recovers.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:cb1e4d2e76e3f9b1",
+   "conceptId": "C-9840d126-a15d-4ade-87e2-32a4b24eea0f",
+   "label": "Xenobiotic metabolism",
+   "misconception": "Drug metabolism always makes drugs less active.",
+   "correction": "Metabolism usually inactivates, but prodrugs are activated (for example enalapril, clopidogrel) and some metabolites are toxic (paracetamol's NAPQI).",
+   "kind": "overgeneralisation",
    "guidelineSensitive": false
   },
   {
