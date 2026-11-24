@@ -251,14 +251,6 @@
    "reason": "Otitis media follows middle ear anatomy"
   },
   {
-   "prerequisiteConceptId": "C-8e4e5af2-baee-4f38-b8b4-40a15a0b510f",
-   "conceptId": "C-27ebe127-1aa4-4513-be55-50277fbc6c14",
-   "prerequisiteLabel": "Topical ENT medicines",
-   "label": "Acute suppurative otitis media",
-   "strength": "helpful",
-   "reason": "Topical drops in otitis externa"
-  },
-  {
    "prerequisiteConceptId": "C-8d9c97af-800d-41dd-b03c-981376c7f843",
    "conceptId": "C-a81bd3f8-3423-479f-877b-71a2a85b4109",
    "prerequisiteLabel": "Ischaemia",
@@ -633,14 +625,6 @@
    "label": "Anaemia",
    "strength": "essential",
    "reason": "Production failure vs loss or destruction classifies anaemia"
-  },
-  {
-   "prerequisiteConceptId": "C-c04c826b-6135-4514-b0fe-efc5cda6d980",
-   "conceptId": "C-f9d4f7fe-fe76-41cd-843f-4c9b9efd6bcb",
-   "prerequisiteLabel": "Haematology referral",
-   "label": "Anaemia",
-   "strength": "helpful",
-   "reason": "When to refer anaemia"
   },
   {
    "prerequisiteConceptId": "C-45e8e6a5-1c59-4062-a2f9-c2bd293b273c",
@@ -2971,14 +2955,6 @@
    "reason": "Consumer law addresses negligence"
   },
   {
-   "prerequisiteConceptId": "C-e8a0a3da-bf71-491e-a805-64131993a573",
-   "conceptId": "C-c9154160-3a41-4767-928b-eddc29a19061",
-   "prerequisiteLabel": "Family welfare programme",
-   "label": "Contraception",
-   "strength": "essential",
-   "reason": "Contraception is the core of family welfare"
-  },
-  {
    "prerequisiteConceptId": "C-ce20e759-cb42-4a66-b69d-011be60032ad",
    "conceptId": "C-c9154160-3a41-4767-928b-eddc29a19061",
    "prerequisiteLabel": "Menstrual cycle",
@@ -3633,14 +3609,6 @@
    "label": "Diarrhoea",
    "strength": "essential",
    "reason": "Osmotic vs secretory diarrhoea follows absorption physiology"
-  },
-  {
-   "prerequisiteConceptId": "C-ba058629-eb17-4bb8-b0bc-c9af865c8a40",
-   "conceptId": "C-e735a8bd-0002-4258-b4aa-aacebef784e0",
-   "prerequisiteLabel": "Gastrointestinal history taking",
-   "label": "Diarrhoea",
-   "strength": "helpful",
-   "reason": "History in diarrhoea"
   },
   {
    "prerequisiteConceptId": "C-d1e33bd9-b3cb-4ee2-a156-68ddc4da7aa7",
@@ -4547,6 +4515,14 @@
    "reason": "The Eustachian tube opens into the nasopharynx"
   },
   {
+   "prerequisiteConceptId": "C-c38e21df-0b56-408b-9824-7079a7949a9f",
+   "conceptId": "C-2c9b6aa2-d1ba-42d1-90a5-e539f91dddaa",
+   "prerequisiteLabel": "Thyroid gland",
+   "label": "Examination of a swelling",
+   "strength": "helpful",
+   "reason": "Thyroid anatomy comes before examining a thyroid swelling"
+  },
+  {
    "prerequisiteConceptId": "C-11d2440b-4c27-4bf5-afae-14251c122440",
    "conceptId": "C-e949b305-7e97-4233-84d0-00916ece64ab",
    "prerequisiteLabel": "Environmental health",
@@ -4657,6 +4633,14 @@
    "label": "Family health assessment",
    "strength": "helpful",
    "reason": "Family assessment covers social determinants"
+  },
+  {
+   "prerequisiteConceptId": "C-c9154160-3a41-4767-928b-eddc29a19061",
+   "conceptId": "C-e8a0a3da-bf71-491e-a805-64131993a573",
+   "prerequisiteLabel": "Contraception",
+   "label": "Family welfare programme",
+   "strength": "essential",
+   "reason": "Contraceptive methods are learnt before the programme that delivers them"
   },
   {
    "prerequisiteConceptId": "C-35a73690-53b0-4d3d-86f9-41e586070eb8",
@@ -5123,6 +5107,14 @@
    "reason": "Variceal bleeding comes from portal hypertension"
   },
   {
+   "prerequisiteConceptId": "C-e735a8bd-0002-4258-b4aa-aacebef784e0",
+   "conceptId": "C-ba058629-eb17-4bb8-b0bc-c9af865c8a40",
+   "prerequisiteLabel": "Diarrhoea",
+   "label": "Gastrointestinal history taking",
+   "strength": "helpful",
+   "reason": "Knowing diarrhoea comes before taking a focused history"
+  },
+  {
    "prerequisiteConceptId": "C-d85274d0-8ab7-4617-8cca-ead96930db4d",
    "conceptId": "C-ba058629-eb17-4bb8-b0bc-c9af865c8a40",
    "prerequisiteLabel": "Empathetic communication with children",
@@ -5273,14 +5265,6 @@
    "label": "Geriatric health services",
    "strength": "essential",
    "reason": "Services target elderly health problems"
-  },
-  {
-   "prerequisiteConceptId": "C-c0774de5-4fd5-4270-9a95-e5853930d39a",
-   "conceptId": "C-309d9274-150b-415f-ae67-4427dccf2f0a",
-   "prerequisiteLabel": "Long-term care services",
-   "label": "Geriatric health services",
-   "strength": "helpful",
-   "reason": "Long-term care in geriatrics"
   },
   {
    "prerequisiteConceptId": "C-2fcaaea4-5909-48b7-8c9a-ab152b6449bf",
@@ -5521,6 +5505,14 @@
    "label": "Haematocrit",
    "strength": "essential",
    "reason": "Haematocrit is red cell volume fraction"
+  },
+  {
+   "prerequisiteConceptId": "C-f9d4f7fe-fe76-41cd-843f-4c9b9efd6bcb",
+   "conceptId": "C-c04c826b-6135-4514-b0fe-efc5cda6d980",
+   "prerequisiteLabel": "Anaemia",
+   "label": "Haematology referral",
+   "strength": "helpful",
+   "reason": "Anaemia is learnt before when to refer it"
   },
   {
    "prerequisiteConceptId": "C-5b56177b-a601-4e90-ab6b-488b116956cd",
@@ -6153,6 +6145,14 @@
    "label": "Hurt",
    "strength": "essential",
    "reason": "Hurt is the legal classification of injuries"
+  },
+  {
+   "prerequisiteConceptId": "C-64d4948e-35f0-451f-bbd4-8d18bbac4383",
+   "conceptId": "C-02a78a4d-09c2-4660-a67c-39182cd47ab4",
+   "prerequisiteLabel": "Poisoning",
+   "label": "Hydrocarbon poisoning",
+   "strength": "helpful",
+   "reason": "General principles of poisoning come before hydrocarbon poisoning"
   },
   {
    "prerequisiteConceptId": "C-00deb4ab-6c75-45d4-ba09-4196de9072aa",
@@ -7027,6 +7027,14 @@
    "reason": "Dislocations follow joint stability anatomy"
   },
   {
+   "prerequisiteConceptId": "C-24c185be-b0f4-4db0-81ab-ce1b72004da9",
+   "conceptId": "C-1b4ae16c-2d58-4580-a42f-bc8b58a1382c",
+   "prerequisiteLabel": "Rheumatoid arthritis",
+   "label": "Joint pain",
+   "strength": "helpful",
+   "reason": "Arthritis types are learnt before the clinical approach to joint pain"
+  },
+  {
    "prerequisiteConceptId": "C-817b17da-2d9a-49c4-b977-bedd3b58be0b",
    "conceptId": "C-8d3bc755-5dd8-4c49-98ec-81044cb4273c",
    "prerequisiteLabel": "Bone",
@@ -7169,6 +7177,14 @@
    "label": "KOH mount",
    "strength": "helpful",
    "reason": "KOH dissolves keratin to show fungi"
+  },
+  {
+   "prerequisiteConceptId": "C-04790641-1de4-484e-8545-58a3b6c1e935",
+   "conceptId": "C-44125ec9-d2eb-465b-b08b-b35f146b61b7",
+   "prerequisiteLabel": "Urolithiasis",
+   "label": "KUB radiograph",
+   "strength": "helpful",
+   "reason": "Stones are learnt before reading them on a KUB film"
   },
   {
    "prerequisiteConceptId": "C-7dcad40d-6be8-4702-a9eb-632ab93e725b",
@@ -7553,6 +7569,14 @@
    "label": "Local anaesthetics",
    "strength": "essential",
    "reason": "Local anaesthetics block nerve conduction"
+  },
+  {
+   "prerequisiteConceptId": "C-309d9274-150b-415f-ae67-4427dccf2f0a",
+   "conceptId": "C-c0774de5-4fd5-4270-9a95-e5853930d39a",
+   "prerequisiteLabel": "Geriatric health services",
+   "label": "Long-term care services",
+   "strength": "helpful",
+   "reason": "Geriatric services frame long-term care"
   },
   {
    "prerequisiteConceptId": "C-f9d4f7fe-fe76-41cd-843f-4c9b9efd6bcb",
@@ -9931,14 +9955,6 @@
    "reason": "Ulcers follow imbalance of acid and defence"
   },
   {
-   "prerequisiteConceptId": "C-0e9f1b43-7745-4947-ab25-7a7669bc5853",
-   "conceptId": "C-63a4b041-8208-4455-9245-1e97572e0da5",
-   "prerequisiteLabel": "Upper gastrointestinal endoscopy",
-   "label": "Peptic ulcer disease",
-   "strength": "helpful",
-   "reason": "Endoscopy diagnoses peptic ulcer"
-  },
-  {
    "prerequisiteConceptId": "C-a0e8d5ad-070d-47cb-af9e-ce57edd776d7",
    "conceptId": "C-a3aa9ce0-b811-463a-98cc-9f5cfd298bc0",
    "prerequisiteLabel": "Inflammation",
@@ -10345,14 +10361,6 @@
    "label": "Pneumonia",
    "strength": "essential",
    "reason": "Pneumonia is a lower respiratory tract infection"
-  },
-  {
-   "prerequisiteConceptId": "C-02a78a4d-09c2-4660-a67c-39182cd47ab4",
-   "conceptId": "C-64d4948e-35f0-451f-bbd4-8d18bbac4383",
-   "prerequisiteLabel": "Hydrocarbon poisoning",
-   "label": "Poisoning",
-   "strength": "helpful",
-   "reason": "Common childhood poisoning"
   },
   {
    "prerequisiteConceptId": "C-5001a553-0e21-4cc9-9041-7c595e5fcb06",
@@ -11377,14 +11385,6 @@
    "label": "Rheumatoid arthritis",
    "strength": "essential",
    "reason": "RA is autoimmune"
-  },
-  {
-   "prerequisiteConceptId": "C-1b4ae16c-2d58-4580-a42f-bc8b58a1382c",
-   "conceptId": "C-24c185be-b0f4-4db0-81ab-ce1b72004da9",
-   "prerequisiteLabel": "Joint pain",
-   "label": "Rheumatoid arthritis",
-   "strength": "helpful",
-   "reason": "Joint pain approach leads to arthritis diagnosis"
   },
   {
    "prerequisiteConceptId": "C-c7c918ab-cefe-435f-8e16-0a0b1dbb5fdc",
@@ -12555,14 +12555,6 @@
    "reason": "The thyroid lies in the anterior neck"
   },
   {
-   "prerequisiteConceptId": "C-2c9b6aa2-d1ba-42d1-90a5-e539f91dddaa",
-   "conceptId": "C-c38e21df-0b56-408b-9824-7079a7949a9f",
-   "prerequisiteLabel": "Examination of a swelling",
-   "label": "Thyroid gland",
-   "strength": "helpful",
-   "reason": "General swelling examination applied to thyroid swellings"
-  },
-  {
    "prerequisiteConceptId": "C-aab0f877-59bc-4753-a8df-a0457d082ab4",
    "conceptId": "C-c38e21df-0b56-408b-9824-7079a7949a9f",
    "prerequisiteLabel": "Pituitary gland",
@@ -12657,6 +12649,14 @@
    "label": "Tonsillitis",
    "strength": "essential",
    "reason": "Tonsillitis affects the palatine tonsil"
+  },
+  {
+   "prerequisiteConceptId": "C-27ebe127-1aa4-4513-be55-50277fbc6c14",
+   "conceptId": "C-8e4e5af2-baee-4f38-b8b4-40a15a0b510f",
+   "prerequisiteLabel": "Acute suppurative otitis media",
+   "label": "Topical ENT medicines",
+   "strength": "helpful",
+   "reason": "Otitis media is learnt before the topical drops used for it"
   },
   {
    "prerequisiteConceptId": "C-b57c545a-4b8a-4725-9ac1-cb3167cf2835",
@@ -12963,6 +12963,14 @@
    "reason": "UMN and LMN lesions follow motor pathways"
   },
   {
+   "prerequisiteConceptId": "C-63a4b041-8208-4455-9245-1e97572e0da5",
+   "conceptId": "C-0e9f1b43-7745-4947-ab25-7a7669bc5853",
+   "prerequisiteLabel": "Peptic ulcer disease",
+   "label": "Upper gastrointestinal endoscopy",
+   "strength": "helpful",
+   "reason": "The disease is learnt before its endoscopic diagnosis"
+  },
+  {
    "prerequisiteConceptId": "C-03a2de0f-c5fb-4965-855e-95b1e21f39ca",
    "conceptId": "C-91ea9aa6-9039-45cb-889f-39788c5e57c4",
    "prerequisiteLabel": "Upper limb regional anatomy",
@@ -13089,14 +13097,6 @@
    "label": "Urolithiasis",
    "strength": "essential",
    "reason": "Calcium handling explains most stones"
-  },
-  {
-   "prerequisiteConceptId": "C-44125ec9-d2eb-465b-b08b-b35f146b61b7",
-   "conceptId": "C-04790641-1de4-484e-8545-58a3b6c1e935",
-   "prerequisiteLabel": "KUB radiograph",
-   "label": "Urolithiasis",
-   "strength": "helpful",
-   "reason": "KUB detects stones"
   },
   {
    "prerequisiteConceptId": "C-22457423-7498-4bf8-a6de-3bb29f5bcc2d",

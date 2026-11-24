@@ -1,0 +1,76 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-prerequisite-phase-order-2026-11-24b",
+ "status": "AI review; not faculty reviewed",
+ "categories": {
+  "reverse": "link pointed the wrong way; reversed",
+  "spiral": "correct: earlier phase introduces, later phase completes"
+ },
+ "decisions": [
+  {
+   "prerequisite": "Topical ENT medicines",
+   "concept": "Acute suppurative otitis media",
+   "decision": "reverse",
+   "newReason": "Otitis media is learnt before the topical drops used for it"
+  },
+  {
+   "prerequisite": "Haematology referral",
+   "concept": "Anaemia",
+   "decision": "reverse",
+   "newReason": "Anaemia is learnt before when to refer it"
+  },
+  {
+   "prerequisite": "Family welfare programme",
+   "concept": "Contraception",
+   "decision": "reverse",
+   "newReason": "Contraceptive methods are learnt before the programme that delivers them"
+  },
+  {
+   "prerequisite": "Gastrointestinal history taking",
+   "concept": "Diarrhoea",
+   "decision": "reverse",
+   "newReason": "Knowing diarrhoea comes before taking a focused history"
+  },
+  {
+   "prerequisite": "Long-term care services",
+   "concept": "Geriatric health services",
+   "decision": "reverse",
+   "newReason": "Geriatric services frame long-term care"
+  },
+  {
+   "prerequisite": "Upper gastrointestinal endoscopy",
+   "concept": "Peptic ulcer disease",
+   "decision": "reverse",
+   "newReason": "The disease is learnt before its endoscopic diagnosis"
+  },
+  {
+   "prerequisite": "Hydrocarbon poisoning",
+   "concept": "Poisoning",
+   "decision": "reverse",
+   "newReason": "General principles of poisoning come before hydrocarbon poisoning"
+  },
+  {
+   "prerequisite": "Joint pain",
+   "concept": "Rheumatoid arthritis",
+   "decision": "reverse",
+   "newReason": "Arthritis types are learnt before the clinical approach to joint pain"
+  },
+  {
+   "prerequisite": "Examination of a swelling",
+   "concept": "Thyroid gland",
+   "decision": "reverse",
+   "newReason": "Thyroid anatomy comes before examining a thyroid swelling"
+  },
+  {
+   "prerequisite": "KUB radiograph",
+   "concept": "Urolithiasis",
+   "decision": "reverse",
+   "newReason": "Stones are learnt before reading them on a KUB film"
+  },
+  {
+   "prerequisite": "Immune system",
+   "concept": "Thymus",
+   "decision": "spiral"
+  }
+ ]
+}
