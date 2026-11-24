@@ -42,6 +42,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:7f760a0d3033979d",
+   "conceptId": "C-d1641fbd-5e04-4dd1-8a89-6c36b330df89",
+   "label": "Acid-base buffer systems",
+   "misconception": "Haemoglobin plays no part in buffering; the bicarbonate system does all of it.",
+   "correction": "Bicarbonate is the main extracellular buffer, but haemoglobin is the main buffer of carbonic acid inside red cells, and phosphate and proteins buffer intracellular fluid.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:16d1266a36e03096",
    "conceptId": "C-f6438899-f640-4897-969b-f093ff5846a5",
    "label": "Acid-base disorders",
@@ -96,6 +105,15 @@
    "guidelineSensitive": true
   },
   {
+   "misconceptionId": "mc:2daf1fc193bf9bb6",
+   "conceptId": "C-292c0d76-eab3-4101-9b09-aacf9070290c",
+   "label": "Adrenal gland",
+   "misconception": "All adrenal hormones are controlled by ACTH.",
+   "correction": "ACTH mainly controls cortisol (and adrenal androgens); aldosterone is mainly controlled by the renin–angiotensin system and potassium, and the medulla is controlled by sympathetic nerves.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:27a54a4a7d4d3ffa",
    "conceptId": "C-069f1d4b-b6f0-470c-89f1-214ceca655a8",
    "label": "Adrenal insufficiency",
@@ -132,6 +150,24 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:14e53800c023d102",
+   "conceptId": "C-f3892c15-1ce1-452f-8e2e-b14e4c48dbae",
+   "label": "Ageing",
+   "misconception": "Confusion and incontinence in an older person are simply normal ageing.",
+   "correction": "They are common presentations of treatable illness (infection, drugs, metabolic disturbance) and need assessment rather than acceptance as ageing.",
+   "kind": "missed-red-flag",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:4481370d1743c7ed",
+   "conceptId": "C-40254681-d70d-4a9e-8187-c244f0bddb24",
+   "label": "Airway anatomy",
+   "misconception": "An inhaled foreign body is equally likely to enter either main bronchus.",
+   "correction": "The right main bronchus is wider, shorter and more vertical, so aspirated material more often enters it.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:278b0edff44e0f2e",
    "conceptId": "C-631d3d1e-fb07-4737-882b-eb04c235c283",
    "label": "Airway management",
@@ -150,6 +186,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:65906fed46940dbc",
+   "conceptId": "C-67aab62b-586a-465d-a79f-9cdd8e23e136",
+   "label": "Alcohol-related liver disease",
+   "misconception": "Only people who drink spirits daily get alcohol-related liver disease.",
+   "correction": "Risk depends on total alcohol consumed over time, whatever the beverage, with added effects of sex, obesity, hepatitis and genetics.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:dd6946ddb781d2d0",
    "conceptId": "C-37ece2da-9af1-47ba-959c-586c657d804e",
    "label": "Amblyopia",
@@ -165,6 +210,15 @@
    "misconception": "Essential amino acids are the ones the body needs most.",
    "correction": "Essential means the body cannot synthesise them and must get them from diet; non-essential amino acids are just as needed but can be made.",
    "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:a8dbd4b76bbdeaa9",
+   "conceptId": "C-7d10a5b6-1192-4564-b922-44a367b5001f",
+   "label": "Ammonia metabolism",
+   "misconception": "Ammonia is mainly excreted by the kidney as free ammonia.",
+   "correction": "The liver converts ammonia to urea, which the kidney excretes; renal ammoniagenesis mainly serves acid excretion as ammonium.",
+   "kind": "mechanism",
    "guidelineSensitive": false
   },
   {
@@ -191,6 +245,24 @@
    "label": "Anaemia in pregnancy",
    "misconception": "Haemoglobin falls in pregnancy only because of iron deficiency.",
    "correction": "Physiological haemodilution lowers haemoglobin; iron deficiency is common but pregnancy has its own cut-offs.",
+   "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:43fcdb2260913e87",
+   "conceptId": "C-ba1578a2-bba1-49dd-8102-d1920ee5ca74",
+   "label": "Anatomical terminology",
+   "misconception": "Anatomical position has the palms facing backwards.",
+   "correction": "In the anatomical position the body stands upright, eyes forward, arms by the sides with palms facing forward and feet together.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:4c9a96c05ba884ab",
+   "conceptId": "C-83906d5b-cc4e-4431-806e-3f408d0dcf96",
+   "label": "Androgens",
+   "misconception": "Testosterone acts on all its target tissues in the same form.",
+   "correction": "In tissues such as the prostate and genital skin it is converted by 5-alpha-reductase to the more potent dihydrotestosterone; in others it acts directly or after aromatisation to oestradiol.",
    "kind": "mechanism",
    "guidelineSensitive": false
   },
@@ -357,6 +429,24 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:78f26afd83018781",
+   "conceptId": "C-7d7ee881-1f50-43e8-8bed-00d02d7e41a7",
+   "label": "Arterial pulse",
+   "misconception": "A palpable radial pulse reliably shows a normal blood pressure.",
+   "correction": "A radial pulse can be felt at low pressures, and the pulse only gives rough information; blood pressure must be measured.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:cbe1051cbc392145",
+   "conceptId": "C-a10786ca-0ee7-46c0-b8cb-4197353c70fe",
+   "label": "Artificial respiration",
+   "misconception": "In adult cardiac arrest, rescue breaths should start before chest compressions.",
+   "correction": "Adult basic life support starts with chest compressions (C-A-B), because circulating already-oxygenated blood matters most in the first minutes.",
+   "kind": "sequence-timing",
+   "guidelineSensitive": true
+  },
+  {
    "misconceptionId": "mc:97ca47f32edc9cb7",
    "conceptId": "C-672d30ab-d0e4-438d-a0ed-293b0ade7416",
    "label": "Association and causation",
@@ -384,12 +474,30 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:acb883d9fe5d3f22",
+   "conceptId": "C-c77cb3f8-dc74-4673-bb67-69eff5b13c0d",
+   "label": "Auditory pathway",
+   "misconception": "A lesion of one auditory cortex causes deafness in the opposite ear.",
+   "correction": "Auditory pathways are bilateral above the cochlear nuclei, so a unilateral central lesion does not cause unilateral deafness; one-sided deafness points to the ear, nerve or cochlear nucleus.",
+   "kind": "reasoning",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:13a57cda742ae850",
    "conceptId": "C-cfbebd88-b509-4118-a1a6-3faa3fd8b39b",
    "label": "Autoimmunity",
    "misconception": "A positive autoantibody test means the person has an autoimmune disease.",
    "correction": "Low-titre autoantibodies (for example ANA) occur in healthy people, especially older women; diagnosis needs matching clinical features.",
    "kind": "test-interpretation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:a8072462b6a8a7ca",
+   "conceptId": "C-e13191ba-ef00-4bb8-b47b-c1c3124a6a27",
+   "label": "Basal ganglia",
+   "misconception": "The basal ganglia directly send motor commands to the spinal cord.",
+   "correction": "They act through loops with the thalamus and cortex, modulating the initiation and scaling of movement rather than sending descending commands themselves.",
+   "kind": "mechanism",
    "guidelineSensitive": false
   },
   {
@@ -402,12 +510,30 @@
    "guidelineSensitive": true
   },
   {
+   "misconceptionId": "mc:0f98aa4986331256",
+   "conceptId": "C-0f92b112-7ee0-4ec8-99e7-759b7fbc7579",
+   "label": "Bile",
+   "misconception": "Bile contains digestive enzymes that break down fat.",
+   "correction": "Bile has no digestive enzymes; bile salts emulsify fat and form micelles so that pancreatic lipase can act and fats can be absorbed.",
+   "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:1232742a3a8ca602",
    "conceptId": "C-3b8bff0a-01de-4992-8d36-6aa6557fe861",
    "label": "Bipolar disorder",
    "misconception": "Antidepressants alone are good treatment for bipolar depression.",
    "correction": "Antidepressant monotherapy can trigger mania; mood stabilisers are central.",
    "kind": "management",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:ccc2b8064e3db81b",
+   "conceptId": "C-428b7857-b499-492c-b58c-245b05446e03",
+   "label": "Blast injuries",
+   "misconception": "A person with no visible external wounds after an explosion is uninjured.",
+   "correction": "Primary blast injury damages air-filled organs (ears, lungs, bowel) without external signs; blast lung can appear hours later.",
+   "kind": "missed-red-flag",
    "guidelineSensitive": false
   },
   {
@@ -456,12 +582,30 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:7a75b3952029e318",
+   "conceptId": "C-910dad41-a204-4bf3-a8a3-7b9d7a6db693",
+   "label": "Blood urea",
+   "misconception": "A raised blood urea always means kidney failure.",
+   "correction": "Urea also rises with dehydration, gastrointestinal bleeding, high protein intake and catabolic states; it must be read with creatinine and the clinical picture.",
+   "kind": "test-interpretation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:31dd8d71d69cf89d",
    "conceptId": "C-53fa36cb-621f-4a48-8ab1-a99a34915587",
    "label": "Blood vessels",
    "misconception": "Arteries hold most of the blood volume because they carry blood under the highest pressure.",
    "correction": "Veins are capacitance vessels holding about two-thirds of blood volume; arterioles provide most of the resistance.",
    "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:3f1d22b1aa951617",
+   "conceptId": "C-ca64414c-c0a3-40be-9aa0-846a1bff08f0",
+   "label": "Body fluid compartments",
+   "misconception": "Most body water is in the blood.",
+   "correction": "About two-thirds of total body water is intracellular; plasma is only about a quarter of extracellular fluid.",
+   "kind": "factual",
    "guidelineSensitive": false
   },
   {
@@ -474,12 +618,30 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:dd60b80d99e3f2cd",
+   "conceptId": "C-e45b1657-41ed-4fdc-bb2b-8c90656bfceb",
+   "label": "Bones of the upper limb",
+   "misconception": "Fractures of the clavicle usually occur at its medial end.",
+   "correction": "Most clavicle fractures occur at the junction of the middle and lateral thirds, its weakest point.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:65b8cbac02b61978",
    "conceptId": "C-665d60ae-4ada-4abb-9a5b-7a22a3270b5f",
    "label": "Bony pelvis",
    "misconception": "The obstetric conjugate is the diameter measured on vaginal examination.",
    "correction": "The diagonal conjugate is measured clinically; the obstetric conjugate (the narrowest AP diameter of the inlet) is estimated as about 1.5–2 cm less.",
    "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:e813144f0f0da8b2",
+   "conceptId": "C-c0a77490-b0e0-4c93-b1d5-22b424e8d0eb",
+   "label": "Breast",
+   "misconception": "Most breast lymph drains to the internal thoracic nodes.",
+   "correction": "About 75% drains to the axillary nodes; the internal thoracic nodes receive most of the rest, mainly from the medial part.",
+   "kind": "factual",
    "guidelineSensitive": false
   },
   {
@@ -525,6 +687,15 @@
    "misconception": "Parathyroid hormone lowers blood calcium.",
    "correction": "PTH raises calcium (bone resorption, renal reabsorption, activation of vitamin D); calcitonin has a minor lowering effect.",
    "kind": "reversed",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:872b0fa60cd76651",
+   "conceptId": "C-c46f0873-5939-4a43-9f96-25066e60e6e7",
+   "label": "Calcium-regulating hormones",
+   "misconception": "Calcitonin is the main hormone keeping blood calcium normal in adults.",
+   "correction": "Parathyroid hormone and calcitriol are the main regulators; removing the thyroid (and its calcitonin) does not cause clinically important calcium disturbance.",
+   "kind": "overgeneralisation",
    "guidelineSensitive": false
   },
   {
@@ -582,12 +753,30 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:324cf63c87f75462",
+   "conceptId": "C-e25470c0-0a39-4a70-b0c8-6897c45944f3",
+   "label": "Cardiovascular examination",
+   "misconception": "Every murmur means heart disease.",
+   "correction": "Innocent flow murmurs are common in children, pregnancy, fever and anaemia; features such as diastolic timing, thrill, symptoms or abnormal heart sounds suggest a pathological murmur.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:eb9050b80d8da612",
    "conceptId": "C-7d3f8df6-c118-45d3-8bc3-9b71a057d9ec",
    "label": "Cardiovascular regulation",
    "misconception": "The baroreceptor reflex sets long-term blood pressure.",
    "correction": "Baroreceptors buffer moment-to-moment changes and reset within days; long-term pressure is set by renal sodium and fluid handling (pressure natriuresis, RAAS).",
    "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:c8b8ba4e7bc0950f",
+   "conceptId": "C-8bdfb90f-9769-46b6-977c-ebe4c1c9c7d6",
+   "label": "Cartilage",
+   "misconception": "Cartilage heals quickly because it has a good blood supply.",
+   "correction": "Cartilage is avascular and is nourished by diffusion, so it heals poorly; articular cartilage damage is often permanent.",
+   "kind": "reversed",
    "guidelineSensitive": false
   },
   {
@@ -645,12 +834,30 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:7ffede1990ddcfe8",
+   "conceptId": "C-3e8a2486-7993-46f8-8454-a4659156f0d5",
+   "label": "Cellular ageing",
+   "misconception": "Cells can divide indefinitely if given enough nutrients.",
+   "correction": "Most somatic cells reach replicative senescence because telomeres shorten with each division; only cells with telomerase (stem and germ cells, many cancers) avoid it.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:92ca51571335af5a",
    "conceptId": "C-c2c4195a-db70-491d-a04f-96ec1ce12dce",
    "label": "Central nervous system",
    "misconception": "Upper motor neuron lesions cause flaccid weakness with wasting.",
    "correction": "UMN lesions give spasticity, brisk reflexes and an extensor plantar (after an initial shock phase); flaccidity, wasting and fasciculation point to a lower motor neuron lesion.",
    "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:d56929360be18572",
+   "conceptId": "C-8d21954d-6d08-4cdc-8cad-472b2e0726a3",
+   "label": "Cerebral cortex",
+   "misconception": "Language is located in the right hemisphere in most right-handed people.",
+   "correction": "Language is in the left hemisphere in about 95% of right-handed people and most left-handed people.",
+   "kind": "factual",
    "guidelineSensitive": false
   },
   {
@@ -771,6 +978,24 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:560d44a34bbe49ec",
+   "conceptId": "C-1fac435c-1aff-4ac4-9562-d3ec7012a4a7",
+   "label": "Cornea",
+   "misconception": "The cornea gets its oxygen and nutrients from its own blood vessels.",
+   "correction": "The normal cornea is avascular; it gets oxygen mainly from the air through the tear film and nutrients from the aqueous humour and limbal vessels.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:86777c12b77b9f07",
+   "conceptId": "C-cf863984-06c6-4dde-be84-02d8d42d2a99",
+   "label": "Coronary circulation",
+   "misconception": "The left ventricle receives most of its blood flow during systole.",
+   "correction": "Ventricular contraction compresses intramural vessels, so most left coronary flow occurs in diastole; tachycardia shortens diastole and reduces perfusion.",
+   "kind": "reversed",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:b880f29c5124b501",
    "conceptId": "C-1bc73f65-023a-474d-b44b-5e4a2c732bbc",
    "label": "Corticosteroids",
@@ -807,6 +1032,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:6e6f8a9a0363bd09",
+   "conceptId": "C-6eba5830-947c-44e3-b65b-fc80fc3ef56f",
+   "label": "Death",
+   "misconception": "Somatic death and molecular death occur at the same moment.",
+   "correction": "Somatic (clinical) death is irreversible loss of brain and circulatory function; individual cells die over the following hours, which allows organ donation and supravital reactions.",
+   "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:a44c5a7fe23d047c",
    "conceptId": "C-6c15b72e-9078-4a50-8103-8cd7da321578",
    "label": "Delirium",
@@ -822,6 +1056,15 @@
    "misconception": "Memory loss in older people is a normal part of ageing.",
    "correction": "Progressive memory loss that affects daily function is not normal ageing and needs evaluation for dementia and reversible causes.",
    "kind": "missed-red-flag",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:c6367d17d13d3932",
+   "conceptId": "C-59b32009-a0f3-4ec8-83e2-92c68cca1a0d",
+   "label": "Demography",
+   "misconception": "A falling crude death rate always means a population's health is improving.",
+   "correction": "Crude rates depend on age structure; age-standardised rates are needed to compare populations or time periods fairly.",
+   "kind": "reasoning",
    "guidelineSensitive": false
   },
   {
@@ -906,6 +1149,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:a3c732739024ca06",
+   "conceptId": "C-e735a8bd-0002-4258-b4aa-aacebef784e0",
+   "label": "Diarrhoea",
+   "misconception": "Children with diarrhoea should be given less fluid and food to rest the gut.",
+   "correction": "Feeding and fluids should continue; oral rehydration solution replaces losses and zinc is given to children, while starving worsens malnutrition.",
+   "kind": "management",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:60d4fbe39ed57f50",
    "conceptId": "C-1a9cc0ed-5435-4de0-bebf-65eb9bbcbc81",
    "label": "Diencephalon",
@@ -948,6 +1200,24 @@
    "misconception": "The muscularis externa of the whole gut has the same two smooth-muscle layers.",
    "correction": "The upper oesophagus has skeletal muscle and the stomach adds an inner oblique layer; the colon's outer layer forms taeniae coli.",
    "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:0c1c86cb0fd95584",
+   "conceptId": "C-2a989063-6376-4d86-8dea-198301686c36",
+   "label": "Disease causation",
+   "misconception": "Every disease has a single cause.",
+   "correction": "Most diseases are multifactorial; models such as the epidemiological triad and the web of causation describe agent, host and environment acting together.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:a4de7cce82035b6e",
+   "conceptId": "C-27e75789-c530-4be9-a10a-2d4076e274bc",
+   "label": "Disinfection",
+   "misconception": "Disinfection and sterilisation mean the same thing.",
+   "correction": "Sterilisation kills all organisms including spores; disinfection removes most pathogens but not necessarily spores.",
+   "kind": "confusion",
    "guidelineSensitive": false
   },
   {
@@ -1059,6 +1329,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:9c4435b536e16845",
+   "conceptId": "C-deb0f70c-5975-4f16-b481-ec248142fa03",
+   "label": "Early embryonic development",
+   "misconception": "The embryo is least vulnerable to teratogens in the first eight weeks.",
+   "correction": "Organogenesis (about weeks 3–8) is the most sensitive period for major structural malformations; earlier exposure tends to cause all-or-none effects.",
+   "kind": "reversed",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:2b16075c54dba170",
    "conceptId": "C-5b6c3164-3368-4737-8205-16983e1d6897",
    "label": "Ectopic pregnancy",
@@ -1083,6 +1362,15 @@
    "misconception": "ECT is outdated and causes permanent brain damage.",
    "correction": "ECT under anaesthesia is safe and highly effective for severe depression and catatonia; memory effects are usually temporary.",
    "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:2c70e70b28bdcd9c",
+   "conceptId": "C-25ea8448-3810-491e-a64f-4c2abef56c55",
+   "label": "Electroencephalogram",
+   "misconception": "A normal EEG rules out epilepsy.",
+   "correction": "A single interictal EEG is normal in many people with epilepsy; the diagnosis is clinical, and repeat or sleep-deprived recordings increase yield.",
+   "kind": "test-interpretation",
    "guidelineSensitive": false
   },
   {
@@ -1212,6 +1500,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:0d00a5528278ff26",
+   "conceptId": "C-11d939a5-7670-47bb-82df-fff773503064",
+   "label": "Essential medicines",
+   "misconception": "Essential medicines are the cheapest medicines available.",
+   "correction": "They are chosen for public-health relevance, evidence of efficacy and safety, and comparative cost-effectiveness, not for lowest price alone.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:8f8ae837ec061f78",
    "conceptId": "C-b1077a77-da34-4363-ae66-cbf49392e0a6",
    "label": "Eyeball",
@@ -1227,6 +1524,15 @@
    "misconception": "Facial weakness that spares the forehead is Bell palsy.",
    "correction": "Forehead sparing suggests an upper motor neuron lesion such as stroke; Bell palsy involves the forehead.",
    "kind": "reversed",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:80a002acddb60e44",
+   "conceptId": "C-abdf5f51-b915-45f2-ab6c-78ca92a9a397",
+   "label": "Fatty liver",
+   "misconception": "Fatty liver is always caused by alcohol.",
+   "correction": "Metabolic dysfunction (obesity, diabetes, insulin resistance) is now the commonest cause; drugs, malnutrition and pregnancy are others.",
+   "kind": "overgeneralisation",
    "guidelineSensitive": false
   },
   {
@@ -1257,6 +1563,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:d8f5662c3149cd66",
+   "conceptId": "C-b3059aef-bb4d-4d60-83d4-f876f7627fb9",
+   "label": "Female sex hormones",
+   "misconception": "Progesterone causes the LH surge that triggers ovulation.",
+   "correction": "Sustained high oestradiol switches to positive feedback and triggers the LH surge; progesterone rises after ovulation from the corpus luteum.",
+   "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:c4f9b0cc6dad814a",
    "conceptId": "C-d8e102a9-9d3b-41a6-adea-72106e89f16e",
    "label": "Fertilisation",
@@ -1282,6 +1597,24 @@
    "correction": "Benefit is strictly time-dependent within a narrow window, and haemorrhage must be excluded first.",
    "kind": "sequence-timing",
    "guidelineSensitive": true
+  },
+  {
+   "misconceptionId": "mc:47c847cff47a5cc2",
+   "conceptId": "C-eaaccbf4-73fc-47ba-adaa-eb1c55d501e4",
+   "label": "Food adulteration",
+   "misconception": "Food that looks and tastes normal cannot be adulterated.",
+   "correction": "Many adulterants (such as metanil yellow, argemone oil or water in milk) are not obvious and need simple or laboratory tests to detect.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:25c55b699652fc2c",
+   "conceptId": "C-27d3cdf1-7320-4917-be28-062368db2296",
+   "label": "Food labelling",
+   "misconception": "A product labelled 'natural' is automatically healthy.",
+   "correction": "Health judgement needs the nutrition panel and ingredients, such as sugar, salt, fat and additives; marketing terms do not guarantee nutritional quality.",
+   "kind": "factual",
+   "guidelineSensitive": false
   },
   {
    "misconceptionId": "mc:4ceeb991f7961392",
@@ -1338,6 +1671,24 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:97067a45c333e323",
+   "conceptId": "C-ccea7522-e731-417f-bc8e-b324b6328430",
+   "label": "Gastrointestinal motility",
+   "misconception": "Peristalsis needs an intact nerve supply from the brain.",
+   "correction": "The enteric nervous system can coordinate peristalsis on its own; extrinsic autonomic nerves only modulate it.",
+   "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:3de659ec0597697c",
+   "conceptId": "C-411faf96-f5db-4b60-b7a4-7b4b534802fc",
+   "label": "Gastrulation",
+   "misconception": "Gastrulation produces two germ layers.",
+   "correction": "Gastrulation in the third week converts the bilaminar disc into three germ layers: ectoderm, mesoderm and endoderm.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:1bcee1bf32748ded",
    "conceptId": "C-54fdfe75-96ec-4abc-921d-5f5ff9e0bef4",
    "label": "Gender and health",
@@ -1356,12 +1707,39 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:97c02a346dfb2fdf",
+   "conceptId": "C-363e5b94-17a7-4bd3-b1e1-523d3bbf25b0",
+   "label": "General anaesthetics",
+   "misconception": "A higher MAC means a more potent inhaled anaesthetic.",
+   "correction": "Minimum alveolar concentration is inversely related to potency: a lower MAC means a more potent agent.",
+   "kind": "reversed",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:40c4387405f95c05",
+   "conceptId": "C-e8f4b9a7-7a43-49c5-bab5-3f4eba0bfc90",
+   "label": "General physical examination",
+   "misconception": "Pallor is an accurate measure of haemoglobin level.",
+   "correction": "Pallor is subjective and is affected by skin pigmentation and vasoconstriction; haemoglobin must be measured to confirm anaemia.",
+   "kind": "test-interpretation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:023f1175df92d0c4",
    "conceptId": "C-0b1d8144-4a7a-4845-88e0-2ada8c6c53f9",
    "label": "Genetic variation",
    "misconception": "All genetic variation comes from new mutations.",
    "correction": "Most variation in a person comes from meiotic recombination and independent assortment of existing alleles; new mutations add a small amount each generation.",
    "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:e9dacae30caa7565",
+   "conceptId": "C-a0238b23-43eb-4e2a-acb4-3cf9a23983d0",
+   "label": "Gestational age calculation",
+   "misconception": "Gestational age is counted from the date of conception.",
+   "correction": "By convention it is counted from the first day of the last menstrual period, about two weeks before conception; an early ultrasound is used to confirm or correct it.",
+   "kind": "factual",
    "guidelineSensitive": false
   },
   {
@@ -1524,6 +1902,15 @@
    "misconception": "A sudden severe headache that settles with analgesics is unlikely to be serious.",
    "correction": "Thunderclap headache needs evaluation for subarachnoid haemorrhage regardless of response to analgesia.",
    "kind": "missed-red-flag",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:a781ec61eb3d6bf5",
+   "conceptId": "C-516420eb-4757-446f-b6c6-80c83f5ba629",
+   "label": "Hearing",
+   "misconception": "In Rinne's test, a positive result means hearing loss.",
+   "correction": "Rinne positive (air conduction better than bone) is the normal result and is also found in sensorineural loss; Rinne negative suggests conductive loss.",
+   "kind": "test-interpretation",
    "guidelineSensitive": false
   },
   {
@@ -1752,6 +2139,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:796cdd2823b03380",
+   "conceptId": "C-ce8f4cd2-1b82-404f-a455-0cc7ca53a853",
+   "label": "Imaging modalities",
+   "misconception": "MRI uses ionising radiation like CT.",
+   "correction": "MRI uses magnetic fields and radiofrequency pulses, without ionising radiation; X-ray, CT and nuclear medicine use ionising radiation.",
+   "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:be010d2c40711f62",
    "conceptId": "C-f3204ace-ef68-4106-9f9b-c555ec96c6fb",
    "label": "Imaging safety",
@@ -1786,6 +2182,15 @@
    "correction": "Live attenuated vaccines (such as MMR, BCG and oral polio) are generally avoided in pregnancy and severe immunodeficiency because the vaccine strain can cause disease.",
    "kind": "management",
    "guidelineSensitive": true
+  },
+  {
+   "misconceptionId": "mc:12ccb8f170b1a9c4",
+   "conceptId": "C-f23f781b-b877-4d07-a186-c64cc03add52",
+   "label": "Immunodeficiency",
+   "misconception": "Recurrent infections always mean a problem with antibodies.",
+   "correction": "The pattern of infection points to the defect: encapsulated bacteria suggest antibody or complement defects, while viruses, fungi and intracellular organisms suggest T-cell defects.",
+   "kind": "reasoning",
+   "guidelineSensitive": false
   },
   {
    "misconceptionId": "mc:d11f74306f0ca409",
@@ -1851,6 +2256,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:2c456ebf1bb4bc89",
+   "conceptId": "C-d1e33bd9-b3cb-4ee2-a156-68ddc4da7aa7",
+   "label": "Intestinal secretion",
+   "misconception": "Cholera causes diarrhoea by damaging the intestinal lining.",
+   "correction": "Cholera toxin raises cAMP in enterocytes, causing chloride and water secretion with an intact mucosa; this is why glucose-coupled sodium absorption (oral rehydration) still works.",
+   "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:54def46d82f2e2ac",
    "conceptId": "C-73519f68-c3e5-4f6d-a85d-0beab7db0fb0",
    "label": "Intrauterine contraceptive device",
@@ -1866,6 +2280,24 @@
    "misconception": "A normal serum ferritin excludes iron deficiency in an inflamed patient.",
    "correction": "Ferritin is an acute-phase reactant; it may be normal or high despite iron deficiency in inflammation.",
    "kind": "test-interpretation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:c7cd2e218c201ff1",
+   "conceptId": "C-ccc56e83-719b-41db-8752-a697db197db9",
+   "label": "Iron metabolism",
+   "misconception": "The body controls iron balance mainly by excreting excess iron.",
+   "correction": "There is no regulated excretion pathway; balance is controlled by absorption, via hepcidin acting on ferroportin.",
+   "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:664daa986f9c27cf",
+   "conceptId": "C-8d9c97af-800d-41dd-b03c-981376c7f843",
+   "label": "Ischaemia",
+   "misconception": "Ischaemia and hypoxia mean the same thing.",
+   "correction": "Hypoxia is reduced oxygen supply; ischaemia is reduced blood flow, which also removes nutrients and leaves metabolites behind, so it injures tissue faster than hypoxia alone.",
+   "kind": "confusion",
    "guidelineSensitive": false
   },
   {
@@ -1977,6 +2409,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:1fde25444a736403",
+   "conceptId": "C-63e2f711-f9b9-4bc5-b639-32577751f189",
+   "label": "Lower limb regional anatomy",
+   "misconception": "Foot drop is caused by injury to the tibial nerve.",
+   "correction": "Foot drop results from common peroneal (fibular) nerve injury, often at the neck of the fibula; tibial nerve injury weakens plantar flexion.",
+   "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:e3b6d5a21f99d0b6",
    "conceptId": "C-6ecca386-f9b5-47d4-9411-6a4944ffdaa9",
    "label": "Lung carcinoma",
@@ -1995,12 +2436,30 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:0e9ca4eea5be1303",
+   "conceptId": "C-b26a8d75-e8aa-4e4e-a459-361e8cbdf914",
+   "label": "Lymphatic system",
+   "misconception": "Lymph flows back to the heart mainly through the right lymphatic duct.",
+   "correction": "The thoracic duct drains most of the body, everything except the right upper quadrant, into the left venous angle.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:b6b3ea5310f90207",
    "conceptId": "C-eb68b0c6-88ff-4df8-9d4e-c8f96b44ea4a",
    "label": "Malaria",
    "misconception": "A single negative smear rules out malaria.",
    "correction": "Repeat smears or rapid tests at intervals are needed when clinical suspicion persists.",
    "kind": "test-interpretation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:65fd6ab9f83142fc",
+   "conceptId": "C-b3855e8f-7d02-45e9-9205-07a36ad2ba54",
+   "label": "Male reproductive system",
+   "misconception": "Sperm are made in the epididymis.",
+   "correction": "Sperm are made in the seminiferous tubules of the testis; the epididymis stores them while they mature and gain motility.",
+   "kind": "factual",
    "guidelineSensitive": false
   },
   {
@@ -2022,6 +2481,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:6944df19e3c42b70",
+   "conceptId": "C-3753cbbb-4d97-43ff-bd88-a556e02ce37a",
+   "label": "Mechanical injuries",
+   "misconception": "An abrasion cannot show the direction of the force that caused it.",
+   "correction": "Abrasions often show heaped epithelium at the end away from the start of the impact, which indicates direction; their pattern can also mirror the causative object.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:78ca9d2afc118b93",
    "conceptId": "C-622a38c1-e454-404e-af4d-7ee9762004dd",
    "label": "Mechanics of breathing",
@@ -2037,6 +2505,15 @@
    "misconception": "In occipito-anterior position the head enters the pelvis with the occiput facing directly forward.",
    "correction": "The head usually engages in a transverse or oblique diameter and undergoes internal rotation of the occiput anteriorly at the pelvic floor.",
    "kind": "sequence-timing",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:f64bce9056495c81",
+   "conceptId": "C-a3dd622c-af64-42b0-a225-ab4e4bcb2870",
+   "label": "Mediastinum",
+   "misconception": "The heart lies in the superior mediastinum.",
+   "correction": "The heart and pericardium lie in the middle mediastinum, part of the inferior mediastinum; the superior mediastinum contains the great vessels, trachea and oesophagus.",
+   "kind": "factual",
    "guidelineSensitive": false
   },
   {
@@ -2112,6 +2589,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:42333239ad79cab3",
+   "conceptId": "C-ba2f6710-93b6-47a1-8db1-9b121e3d64c4",
+   "label": "Mental disorders",
+   "misconception": "Mental disorders are a sign of weak character rather than illness.",
+   "correction": "Mental disorders arise from interacting biological, psychological and social factors and respond to treatment; stigma delays care.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:ea5a2aabd4e328ca",
    "conceptId": "C-e26bd6aa-887c-4c99-a77d-9e21a5c9a367",
    "label": "Metastasis",
@@ -2139,6 +2625,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:1677cad7469e6afa",
+   "conceptId": "C-48580e5f-d83b-4d62-ba41-bfc4e5ff6182",
+   "label": "Modes of inheritance",
+   "misconception": "An autosomal recessive disorder cannot appear when both parents are healthy.",
+   "correction": "Two healthy carrier parents have a 1 in 4 chance of an affected child with each pregnancy; recessive disorders often appear without a family history.",
+   "kind": "reasoning",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:5c10a0ce85d87320",
    "conceptId": "C-5858970e-8f4c-49c5-b2fb-11ff63101317",
    "label": "Multiple myeloma",
@@ -2154,6 +2649,24 @@
    "misconception": "Weakness in myasthenia gravis is worst in the morning.",
    "correction": "Weakness worsens with activity and later in the day (fatigability).",
    "kind": "reversed",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:1e415d2a208f767e",
+   "conceptId": "C-792322ae-a3e7-4426-9694-ef4044920620",
+   "label": "Nasal cavity",
+   "misconception": "Most nosebleeds come from the back of the nose.",
+   "correction": "About 90% arise from Little's area (Kiesselbach plexus) on the anterior septum; posterior bleeds are less common and more severe.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:b651596f823a218c",
+   "conceptId": "C-7c0aba97-8df1-4f8a-98d9-bd0dc6ccdcc1",
+   "label": "Natural history of disease",
+   "misconception": "Disease starts only when symptoms appear.",
+   "correction": "The natural history includes a pre-pathogenesis phase and a pre-symptomatic stage of pathogenesis, which is the target of screening and early diagnosis.",
+   "kind": "factual",
    "guidelineSensitive": false
   },
   {
@@ -2199,6 +2712,15 @@
    "misconception": "Nephrotic syndrome causes visible blood in the urine.",
    "correction": "Nephrotic syndrome features heavy proteinuria, hypoalbuminaemia and oedema; haematuria and hypertension point to nephritic syndrome.",
    "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:724e437ca1915600",
+   "conceptId": "C-a76f7d46-3d90-4b8c-bb39-82d2884bbdc0",
+   "label": "Nervous system organisation",
+   "misconception": "The autonomic nervous system is under no control from the brain.",
+   "correction": "Autonomic output is integrated by the hypothalamus and brainstem centres, though it works without conscious control.",
+   "kind": "mechanism",
    "guidelineSensitive": false
   },
   {
@@ -2265,6 +2787,33 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:a1062d09addeb6e2",
+   "conceptId": "C-119e6563-e123-4370-8dac-c0e4acdfac97",
+   "label": "Nutritional assessment",
+   "misconception": "A normal weight means a person is well nourished.",
+   "correction": "Weight can hide micronutrient deficiency, oedema and muscle loss; assessment combines anthropometry, dietary history, clinical signs and laboratory tests.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:3c2eda234a657d8f",
+   "conceptId": "C-a40ab47d-0b34-4094-b1c2-502f268421c5",
+   "label": "Obesity",
+   "misconception": "BMI alone fully describes obesity-related risk.",
+   "correction": "BMI does not show fat distribution; waist circumference reflects central (visceral) fat, and Asian Indian cut-offs are lower than WHO global ones.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": true
+  },
+  {
+   "misconceptionId": "mc:cc4ebaff25262767",
+   "conceptId": "C-617b1dac-a189-40d2-accd-6f168922d685",
+   "label": "Occupational hazards",
+   "misconception": "Silicosis develops only after very high short-term exposure.",
+   "correction": "Silicosis usually results from years of inhaling crystalline silica; risk relates to cumulative dose, and it raises the risk of tuberculosis.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:7d829d47a3fc807d",
    "conceptId": "C-7e981623-edd5-4e99-a9db-1f9ac85c52ad",
    "label": "Ocular trauma",
@@ -2280,6 +2829,15 @@
    "misconception": "All oedema should be treated with diuretics.",
    "correction": "Treat the cause; diuretics may harm in hypovolaemia, and lymphoedema or venous oedema responds poorly.",
    "kind": "management",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:8609612f28b29c45",
+   "conceptId": "C-ff7469b8-0b81-40a1-b46b-2b2b07a2c433",
+   "label": "Oncogenes and tumour suppressor genes",
+   "misconception": "Tumour suppressor genes cause cancer when they are overactive.",
+   "correction": "Proto-oncogenes cause cancer when activated (gain of function, usually one allele); tumour suppressor genes cause cancer when inactivated (loss of function, usually both alleles).",
+   "kind": "reversed",
    "guidelineSensitive": false
   },
   {
@@ -2364,6 +2922,24 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:4f8fb4d86382b546",
+   "conceptId": "C-418a472f-5e3d-4b0d-81e1-6aba1ac19596",
+   "label": "Pain",
+   "misconception": "Pain felt in a region always comes from that region.",
+   "correction": "Referred pain arises because visceral and somatic afferents converge on the same spinal segments, such as cardiac pain felt in the left arm or diaphragmatic pain in the shoulder.",
+   "kind": "reasoning",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:98a44798c7d43b8a",
+   "conceptId": "C-28e7878c-baa3-4c06-8456-fadfc961c628",
+   "label": "Palatine tonsil and soft palate",
+   "misconception": "Bleeding after tonsillectomy comes mainly from the tonsillar artery.",
+   "correction": "The tonsillar branch of the facial artery is the main arterial supply, but troublesome bleeding often arises from the paratonsillar (external palatine) vein.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:0ce74274970e3f3b",
    "conceptId": "C-36599f5a-30b5-4167-b9b3-c144b3f79f50",
    "label": "Palliative care",
@@ -2445,6 +3021,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:c3f32b703b269e71",
+   "conceptId": "C-6be5ec5b-94d8-42b5-8989-e35a898c2860",
+   "label": "Perineum",
+   "misconception": "The perineal body is unimportant to pelvic floor support.",
+   "correction": "It is a central fibromuscular node where several muscles attach; damage in childbirth weakens support and can lead to prolapse.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:65e0f7aaf8144e4c",
    "conceptId": "C-a36053ab-123f-4607-b2ac-732f191adbec",
    "label": "Peripheral arterial disease",
@@ -2459,6 +3044,15 @@
    "label": "Peripheral nerve injury",
    "misconception": "Loss of sensation and loss of power always occur together after nerve injury.",
    "correction": "Pure motor, pure sensory or mixed deficits depend on the nerve and level injured.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:ec9154f9fafff29f",
+   "conceptId": "C-e1472f82-88f8-4666-ad20-0bdfdf9877d3",
+   "label": "Peripheral nervous system",
+   "misconception": "Peripheral nerves contain only motor fibres or only sensory fibres.",
+   "correction": "Most spinal nerves are mixed, carrying motor, sensory and autonomic fibres; a few cranial nerves are purely sensory or purely motor.",
    "kind": "overgeneralisation",
    "guidelineSensitive": false
   },
@@ -2544,6 +3138,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:d7144ad2711c1de3",
+   "conceptId": "C-d773b497-4ec6-486a-954e-39f0c2213271",
+   "label": "Pleura",
+   "misconception": "The visceral pleura is very sensitive to pain.",
+   "correction": "The parietal pleura has somatic innervation and is pain-sensitive; the visceral pleura has autonomic innervation and is insensitive to pain.",
+   "kind": "reversed",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:ff40d14b9dcaf748",
    "conceptId": "C-e10f4fda-02a2-41af-8ea8-19033d6654bc",
    "label": "Pleural fluid analysis",
@@ -2562,6 +3165,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:6ce9b76c9131e069",
+   "conceptId": "C-64d4948e-35f0-451f-bbd4-8d18bbac4383",
+   "label": "Poisoning",
+   "misconception": "Inducing vomiting is the first step for any swallowed poison.",
+   "correction": "Emesis is not recommended routinely and is dangerous with corrosives, hydrocarbons and reduced consciousness; assess the airway, breathing and circulation first.",
+   "kind": "management",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:f0f4bb30b9011d61",
    "conceptId": "C-6e590d86-b57e-4f9c-9a25-f04299f78925",
    "label": "Polycystic ovary syndrome",
@@ -2577,6 +3189,15 @@
    "misconception": "A positive PCR always means live, active infection.",
    "correction": "PCR detects nucleic acid, which can persist after the organism is dead or the infection is cleared.",
    "kind": "test-interpretation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:8710ff239599b507",
+   "conceptId": "C-20fa0423-f1d0-4db0-a7d3-08476d310200",
+   "label": "Popliteal fossa",
+   "misconception": "The popliteal artery is the most superficial structure in the popliteal fossa.",
+   "correction": "From superficial to deep: tibial nerve, popliteal vein, popliteal artery, which lies deepest on the bone.",
+   "kind": "reversed",
    "guidelineSensitive": false
   },
   {
@@ -2652,6 +3273,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:6c92653d3cb0276a",
+   "conceptId": "C-9e700d08-7a69-4274-bd26-58864d34e8dd",
+   "label": "Prostate",
+   "misconception": "Prostate cancer usually arises in the zone that causes urinary obstruction.",
+   "correction": "Benign prostatic hyperplasia arises in the transition zone and obstructs early; carcinoma usually arises in the peripheral zone, which is why it can be felt on rectal examination.",
+   "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:4412f1f0f902a2a5",
    "conceptId": "C-0ef05790-7561-42b1-ae9e-b3e8c687996c",
    "label": "Prostate cancer",
@@ -2715,6 +3345,15 @@
    "guidelineSensitive": true
   },
   {
+   "misconceptionId": "mc:0d8a8914cd7902cd",
+   "conceptId": "C-22457423-7498-4bf8-a6de-3bb29f5bcc2d",
+   "label": "Purine metabolism",
+   "misconception": "Gout is caused by eating too much protein in general.",
+   "correction": "Gout results from raised uric acid, mostly from reduced renal excretion; purine-rich foods, alcohol and fructose contribute, but most hyperuricaemia is not diet-driven.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:44ad39a72bf708fc",
    "conceptId": "C-e2c86e59-d626-4d30-818d-86cacb6b2546",
    "label": "Pyrexia of unknown origin",
@@ -2739,6 +3378,15 @@
    "misconception": "Lead aprons make radiation exposure harmless at any distance or time.",
    "correction": "Protection relies on time, distance and shielding together.",
    "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:eebe26d33ae55aae",
+   "conceptId": "C-4c09a114-de2b-4217-bc45-ea3ff9be6a40",
+   "label": "Rational use of medicines",
+   "misconception": "Prescribing more drugs gives better patient outcomes.",
+   "correction": "Rational use means the right drug, dose and duration for the clinical need at the lowest cost; polypharmacy increases interactions and adverse effects.",
+   "kind": "management",
    "guidelineSensitive": false
   },
   {
@@ -2823,6 +3471,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:350085a16a2c437c",
+   "conceptId": "C-84ccc19e-294c-42a4-a488-1538d721e95c",
+   "label": "Reticular activating system",
+   "misconception": "Consciousness depends only on the cerebral cortex.",
+   "correction": "Wakefulness depends on the ascending reticular activating system in the brainstem and its thalamic projections; brainstem lesions can cause coma with an intact cortex.",
+   "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:3040ac9b1b504c0a",
    "conceptId": "C-a5b9f2bb-46b3-409a-9e48-17853365c1d7",
    "label": "Rh isoimmunisation",
@@ -2904,6 +3561,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:ab0f8523ed09219e",
+   "conceptId": "C-58920ee2-35c2-4e13-aa9c-fbc7fe401270",
+   "label": "Serum creatinine",
+   "misconception": "A normal serum creatinine means normal kidney function.",
+   "correction": "Creatinine may stay normal until GFR falls substantially and depends on muscle mass; estimated GFR and urine findings give a better picture.",
+   "kind": "test-interpretation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:ff8df197fbc91105",
    "conceptId": "C-e2dc4c05-6bf0-449b-b0ff-460eb3a9d672",
    "label": "Severe acute malnutrition",
@@ -2911,6 +3577,15 @@
    "correction": "Start cautiously with F-75 in the stabilisation phase to avoid refeeding problems, then progress to F-100 or RUTF.",
    "kind": "sequence-timing",
    "guidelineSensitive": true
+  },
+  {
+   "misconceptionId": "mc:65374283fcaf4100",
+   "conceptId": "C-44b483d9-c7f0-42c0-9482-ebca0067ca7c",
+   "label": "Sexually transmitted infections",
+   "misconception": "Treating only the patient is enough for a sexually transmitted infection.",
+   "correction": "Partners must be notified and treated, otherwise reinfection is common; screening for other STIs including HIV and syphilis is also advised.",
+   "kind": "management",
+   "guidelineSensitive": false
   },
   {
    "misconceptionId": "mc:6dfcae57989d3b53",
@@ -2931,12 +3606,39 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:0c9b66e426ee1356",
+   "conceptId": "C-4e3724ca-8c00-422e-80bc-85dc0d72fb4a",
+   "label": "Skeletal muscle contraction",
+   "misconception": "ATP is needed for the myosin head to attach to actin but not for relaxation.",
+   "correction": "ATP binding detaches myosin from actin, and ATP also drives calcium reuptake into the sarcoplasmic reticulum; without ATP, muscle stays locked (rigor mortis).",
+   "kind": "reversed",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:935a3d9b2d469296",
+   "conceptId": "C-34a9dc15-a0b4-455e-a98a-c2278aa0bbaa",
+   "label": "Skeletal muscle relaxants",
+   "misconception": "Neostigmine reverses every neuromuscular blocker.",
+   "correction": "Neostigmine reverses non-depolarising blockers by raising acetylcholine; it prolongs a depolarising (suxamethonium) phase I block. Sugammadex reverses rocuronium and vecuronium by binding them.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:3b8aab09de6e96e7",
    "conceptId": "C-d7d9ffed-4ed0-4e03-8e1a-82a472889957",
    "label": "Skin histology",
    "misconception": "Melanocytes are more numerous in dark skin than in fair skin.",
    "correction": "Melanocyte numbers are similar across skin types; pigmentation differs in the amount and type of melanin and how melanosomes are distributed.",
    "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:8d8e9f6bd4db7f2e",
+   "conceptId": "C-14ba308b-8288-430d-940b-1a2bedd07907",
+   "label": "Smooth muscle contraction",
+   "misconception": "Smooth muscle contraction is triggered by calcium binding to troponin.",
+   "correction": "Smooth muscle lacks troponin; calcium binds calmodulin, which activates myosin light-chain kinase to phosphorylate myosin.",
+   "kind": "confusion",
    "guidelineSensitive": false
   },
   {
@@ -2982,6 +3684,15 @@
    "misconception": "An alert patient who moves all limbs cannot have an unstable spinal injury.",
    "correction": "Unstable injuries can exist without deficits; immobilise until cleared clinically or by imaging.",
    "kind": "management",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:715fe4cdbae3d377",
+   "conceptId": "C-6e0685c8-4a8f-49af-bcc3-df9ff047db64",
+   "label": "Spinal nerves",
+   "misconception": "The spinal nerves exit at the same vertebral level as their spinal cord segment.",
+   "correction": "The cord ends around L1–L2, so lower roots run down as the cauda equina before exiting; cervical nerves exit above their numbered vertebra and C8 below C7.",
+   "kind": "factual",
    "guidelineSensitive": false
   },
   {
@@ -3129,12 +3840,30 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:ae4d4f871f6b9196",
+   "conceptId": "C-70ee57fa-cdb1-4801-9193-25776eb71a34",
+   "label": "Toxicology",
+   "misconception": "The dose of a substance does not change whether it is a poison.",
+   "correction": "Toxicity depends on dose, route, duration and individual factors; almost any substance becomes toxic at a high enough dose.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:2c9bbe08e90aa546",
    "conceptId": "C-a3e51d73-dcb4-4020-bd8e-e4d6c422d068",
    "label": "Trace elements",
    "misconception": "Iron is absorbed equally well from all foods.",
    "correction": "Haem iron (meat) is absorbed much better than non-haem iron; vitamin C helps absorption while tea, phytates and calcium reduce it.",
    "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:2bc4f9483f059260",
+   "conceptId": "C-03ec3ae9-0c63-47cf-8e80-b60b68647dc7",
+   "label": "Trachea",
+   "misconception": "The tracheal rings are complete circles of cartilage.",
+   "correction": "They are C-shaped and open posteriorly, where the trachealis muscle lies next to the oesophagus.",
+   "kind": "factual",
    "guidelineSensitive": false
   },
   {
@@ -3198,6 +3927,15 @@
    "misconception": "Acute upper motor neuron lesions always cause spasticity and brisk reflexes.",
    "correction": "In the acute phase (spinal or cerebral shock) tone and reflexes may be reduced before UMN signs appear.",
    "kind": "sequence-timing",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:74544d177217dd0f",
+   "conceptId": "C-63575197-eae1-440f-8641-8072a9193423",
+   "label": "Urinalysis",
+   "misconception": "A positive urine dipstick for blood always means red cells are present.",
+   "correction": "The dipstick also reacts with free haemoglobin and myoglobin; microscopy is needed to confirm red cells.",
+   "kind": "test-interpretation",
    "guidelineSensitive": false
   },
   {
@@ -3297,6 +4035,15 @@
    "misconception": "Vitiligo is a form of leprosy.",
    "correction": "Vitiligo is autoimmune depigmentation with normal sensation; leprosy patches are hypopigmented with sensory loss.",
    "kind": "confusion",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:f305f937408d4fac",
+   "conceptId": "C-20722c22-625a-4437-8ed7-f6360aa1210a",
+   "label": "Water and electrolyte balance",
+   "misconception": "Serum sodium mainly reflects total body sodium.",
+   "correction": "Serum sodium mainly reflects water balance relative to sodium; hyponatraemia often occurs with normal or high total body sodium, so volume status must be assessed separately.",
+   "kind": "reasoning",
    "guidelineSensitive": false
   },
   {
