@@ -10,6 +10,10 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-11-25 — Guideline flags on objectives (rule draft)
+- New layer `data/nmc-objective-guideline-flags.json` (contract nmc-objective-guideline-flags-v1, status rule-draft): 175 objectives whose answers depend on changing documents — national programme or guidance 55, law or regulation 52, dose or regimen 34, staging 22, criteria or cut-off 19. Keyword rules in `ops/nmc/build-objective-guideline-flags.js` (staging excluded for anatomy/physiology/biochemistry; Hilton's law excluded). Admin objective lines show 'Check against current guidance' with the reasons. Preview repinned at `1823be7`.
+- Keyword rules miss objectives that need current guidance without naming it, and flag on wording only. Tests 1,816/1,816; check passes. Not live.
+
 ### 2026-11-25 — Clinical presentations extended; connective tissue split proposed
 - 10 presentations added (66 → 76; 825 links, 538 concepts): constipation, heartburn and indigestion, high or low blood sugar, numbness and tingling, facial weakness, mouth lesions, urinary retention or incontinence, pelvic pain, tiredness, burns. Preview repinned at `27524dd`.
 - 'Connective tissue disorders' split prepared, not applied: `ops/nmc/reviews/2026-11-25-connective-tissue-split.json` (Heritable connective tissue disorders ← BC6.2; Systemic autoimmune rheumatic diseases ← GM7.7, GM7.17). Needs owner go-ahead because it changes production concept identities.
