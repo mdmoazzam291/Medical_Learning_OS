@@ -10,6 +10,10 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-11-25 — Recall prompts for key foundations (AI draft)
+- New layer `data/nmc-concept-recall-prompts.json` (contract nmc-concept-recall-prompts-v1, ai-draft, no clinical approval, no learner activation): 146 prompts, one per concept with 10+ dependent concepts; built from `ops/nmc/recall-prompts/*.json` by `ops/nmc/build-concept-recall-prompts.js`; 1 marked guideline-sensitive (glycaemic tests). Shown in the Admin concept panel as 'Check yourself' with hidden key points. Preview repinned at `bfd1f24`.
+- Not a mastery measure; nothing scores answers yet. Tests pass; check passes. Not live.
+
 ### 2026-11-25 — Admin concept panel: learning-path graph
 - 'Full learning path' now opens with an SVG graph (one column per study step, arrows from each prerequisite to what it supports, current concept highlighted; scrolls sideways on phones), above the clickable list. Path entries carry `from` ids (within the path only). No script, labels escaped. Preview data unchanged.
 - Tests 1,814/1,814; check passes; phone-width render checked locally (Dysplasia, 6 concepts). Not live (no-live rule).
