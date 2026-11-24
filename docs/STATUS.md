@@ -15,6 +15,7 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Applied by `ops/nmc/apply-prerequisite-review.js`: links stay 1,600, validator confirms no cycles. Admin preview rebuilt; owner-api preview pin moved to `364139d` (checksum `4ee63b66…`, served bytes verified).
 - Verified locally: npm test 1,810/1,810, npm run check. Not yet: CI, merge, owner-api deploy (ask owner).
 - Follow-up done the same night: 6 links give Lens, Stomach, Spleen and Lower limb venous system their Phase 1 foundations (Eyeball, Optics of the eye, Abdominal viscera, Lymphoid organs, Lower limb regional anatomy); 1,606 links, no cycles; preview pin moved to `a984c35` (`31bf2067…`, served bytes verified). The other four (Haematopoiesis, Growth and development, Immune system, Bilirubin metabolism) are first taught in Phase 2 by NMC itself, so they stay as spiral teaching. Open: whether to split 'Connective tissue disorders'.
+- 24 Nov afternoon: 106 AI-drafted misconceptions added (244 → 350), one for every concept that 10 or more others build on and had none (`ops/nmc/misconceptions/foundations.json`; 3 guideline-sensitive). Preview pin moved to `ae24a86` (`3550ecd0…`, served bytes verified). npm test 1,810/1,810, npm run check pass. Also in production: objective MI 6.2 (encephalitis) rewritten as wording revision 207.
 - PR #535's decision renumbered ADR-158 → ADR-159 because PR #534 already uses ADR-158. Direct pushes to `main` are blocked for the agent; the owner merges both PRs.
 
 ### 2026-11-22 — Navigation merges (owner "Go", 12:17 IST)
