@@ -6,6 +6,24 @@
  "learnerActivation": false,
  "misconceptions": [
   {
+   "misconceptionId": "mc:5fa0585ab49716ac",
+   "conceptId": "C-0d6c705b-a700-42ea-8d9a-3b536d1c77ff",
+   "label": "Abdominal aorta and its branches",
+   "misconception": "The superior mesenteric artery supplies the whole small and large intestine.",
+   "correction": "The SMA supplies the midgut to two-thirds of the transverse colon; the inferior mesenteric artery supplies the rest of the hindgut.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:0ac2d61dbf4f544e",
+   "conceptId": "C-5029724f-d6fd-4fec-93dc-ac0f3be5d239",
+   "label": "Abdominal autonomic plexuses",
+   "misconception": "Coeliac plexus block relieves pain from all abdominal and pelvic organs.",
+   "correction": "It relieves pain from foregut-derived organs (pancreas, stomach, liver); pelvic organ pain needs a superior hypogastric plexus block.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:0461d5dac1cfff05",
    "conceptId": "C-bdaf7db6-8353-4b08-bf63-13b7f07d1723",
    "label": "Abdominal viscera",
@@ -192,6 +210,15 @@
    "misconception": "A vaginal examination is the first step in painless bleeding late in pregnancy.",
    "correction": "Placenta praevia must be excluded by ultrasound before any digital vaginal examination.",
    "kind": "sequence-timing",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:765d82ff359b7c54",
+   "conceptId": "C-c259b045-9351-4fa9-9499-e1d921b00dad",
+   "label": "Anterior triangle of the neck",
+   "misconception": "The carotid sheath contains the vagus, the internal jugular vein and the external carotid artery.",
+   "correction": "It contains the common and internal carotid arteries, internal jugular vein and vagus nerve; the external carotid lies outside the sheath.",
+   "kind": "factual",
    "guidelineSensitive": false
   },
   {
@@ -870,12 +897,57 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:742c1e0a53183696",
+   "conceptId": "C-a156d20c-e199-4714-a7d6-6255851564b6",
+   "label": "Diaphragm",
+   "misconception": "The phrenic nerve supplies only motor fibres to the diaphragm, so diaphragmatic irritation cannot cause shoulder pain.",
+   "correction": "The phrenic nerve (C3–C5) also carries sensory fibres from the central diaphragm, so irritation refers pain to the shoulder tip (C4 dermatome).",
+   "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:60d4fbe39ed57f50",
+   "conceptId": "C-1a9cc0ed-5435-4de0-bebf-65eb9bbcbc81",
+   "label": "Diencephalon",
+   "misconception": "The thalamus only relays sensations and plays no role in motor control.",
+   "correction": "Thalamic nuclei (VA, VL) relay basal ganglia and cerebellar output to the motor cortex, and the thalamus also takes part in arousal and memory.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:88ec0ac35bc16543",
+   "conceptId": "C-3f06359c-d6a0-46bd-8dec-48782c0ac567",
+   "label": "Dietary fibre",
+   "misconception": "Dietary fibre has no nutritional value, so it can be left out of the diet.",
+   "correction": "Fibre adds bulk, lowers LDL and post-meal glucose, and is fermented to short-chain fatty acids that nourish colonocytes.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:8e06ba5c3dac73a0",
+   "conceptId": "C-449f505c-2dc5-4801-ae07-72baebbb8077",
+   "label": "Digestion and absorption",
+   "misconception": "Carbohydrates are absorbed as disaccharides such as sucrose and lactose.",
+   "correction": "Only monosaccharides are absorbed; brush-border enzymes break disaccharides, and lactase deficiency leaves lactose to cause osmotic diarrhoea.",
+   "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:22e5a407e8d34a29",
    "conceptId": "C-0e7bbc4e-ca6e-4959-a160-ca857bf7b6b0",
    "label": "Digestive system",
    "misconception": "Most digestion and absorption happen in the stomach.",
    "correction": "The stomach starts protein digestion and stores food; most digestion and nearly all absorption occur in the small intestine.",
    "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:3f0c64ca222533ce",
+   "conceptId": "C-50f633e4-1e47-4188-a634-d6770543bb52",
+   "label": "Digestive system histology",
+   "misconception": "The muscularis externa of the whole gut has the same two smooth-muscle layers.",
+   "correction": "The upper oesophagus has skeletal muscle and the stomach adds an inner oblique layer; the colon's outer layer forms taeniae coli.",
+   "kind": "overgeneralisation",
    "guidelineSensitive": false
   },
   {
@@ -912,6 +984,15 @@
    "misconception": "Enzyme inducers increase the effect of drugs metabolised by that enzyme.",
    "correction": "Inducers speed metabolism and reduce effect (e.g. rifampicin with oral contraceptives); inhibitors increase it.",
    "kind": "reversed",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:bfc6203765fbe75d",
+   "conceptId": "C-9e1e8e03-22e8-4b96-b5a7-7b3452adc1d2",
+   "label": "Drug nomenclature",
+   "misconception": "Brand names are the official names used in prescriptions and textbooks.",
+   "correction": "The non-proprietary (generic) name is the official name; prescribing by generic name is encouraged and brand names vary between companies and countries.",
+   "kind": "factual",
    "guidelineSensitive": false
   },
   {
@@ -1257,12 +1338,30 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:1bcee1bf32748ded",
+   "conceptId": "C-54fdfe75-96ec-4abc-921d-5f5ff9e0bef4",
+   "label": "Gender and health",
+   "misconception": "Sex and gender mean the same thing in health.",
+   "correction": "Sex is biological; gender is the socially constructed roles and norms that shape exposure, access to care and health outcomes.",
+   "kind": "factual",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:e9054415b60eb4a0",
    "conceptId": "C-53be03df-148b-4626-accb-9fd60b65027b",
    "label": "Gene mutations",
    "misconception": "Every mutation changes the protein and causes disease.",
    "correction": "Many mutations are silent (synonymous) or neutral; effects depend on type (missense, nonsense, frameshift) and location.",
    "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:023f1175df92d0c4",
+   "conceptId": "C-0b1d8144-4a7a-4845-88e0-2ada8c6c53f9",
+   "label": "Genetic variation",
+   "misconception": "All genetic variation comes from new mutations.",
+   "correction": "Most variation in a person comes from meiotic recombination and independent assortment of existing alleles; new mutations add a small amount each generation.",
+   "kind": "mechanism",
    "guidelineSensitive": false
   },
   {
@@ -1345,6 +1444,15 @@
    "correction": "Growth is fastest in infancy, slows in childhood and spurts again at puberty; each period has its own normal velocity on growth charts.",
    "kind": "overgeneralisation",
    "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:d17691577f5a8149",
+   "conceptId": "C-1c059786-8584-47d9-a0b3-e4a0f7b96ed0",
+   "label": "Haematocrit",
+   "misconception": "A rising haematocrit in dengue means the patient is recovering.",
+   "correction": "A rising haematocrit with falling platelets signals plasma leakage, a warning sign of severe dengue.",
+   "kind": "missed-red-flag",
+   "guidelineSensitive": true
   },
   {
    "misconceptionId": "mc:0b28f9e89fb2aa63",
@@ -1734,6 +1842,15 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:e5306395694d7d41",
+   "conceptId": "C-cc5da026-3fbf-4c3f-8c6e-2e0ee366cf05",
+   "label": "Internal iliac artery",
+   "misconception": "Ligating the internal iliac artery stops the uterus receiving blood, causing necrosis.",
+   "correction": "Rich collaterals (lumbar, median sacral, superior rectal) keep the pelvic organs perfused, which is why bilateral ligation is used to control postpartum haemorrhage.",
+   "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:54def46d82f2e2ac",
    "conceptId": "C-73519f68-c3e5-4f6d-a85d-0beab7db0fb0",
    "label": "Intrauterine contraceptive device",
@@ -1776,6 +1893,15 @@
    "misconception": "Most water and sodium are reabsorbed in the collecting duct under hormonal control.",
    "correction": "About two-thirds is reabsorbed in the proximal tubule regardless of hormones; ADH and aldosterone fine-tune the smaller distal fraction.",
    "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:f9ebc9a0ab96ed45",
+   "conceptId": "C-8ad79e01-2f25-41c2-aebe-65781995bfe0",
+   "label": "Laboratory equipment and biosafety",
+   "misconception": "Gloves alone protect against all laboratory infection risks.",
+   "correction": "Biosafety relies on combined measures: biosafety cabinets for aerosols, sharps safety, hand hygiene, decontamination and correct waste disposal.",
+   "kind": "management",
    "guidelineSensitive": false
   },
   {
@@ -1929,6 +2055,15 @@
    "misconception": "Any bad outcome after treatment is medical negligence.",
    "correction": "Negligence requires a duty of care, a breach of the standard of care, and harm caused by that breach.",
    "kind": "test-interpretation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:fb393be654e9a654",
+   "conceptId": "C-c086b4d7-284f-428e-8e23-c54003ba77d5",
+   "label": "Medical regulation",
+   "misconception": "Once registered, a doctor can practise any speciality without further oversight.",
+   "correction": "Registration is subject to the regulator's code of ethics; misconduct can lead to warnings, suspension or erasure, and specialist practice needs recognised qualifications.",
+   "kind": "factual",
    "guidelineSensitive": false
   },
   {
@@ -2265,12 +2400,30 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:48820ca50ec147dc",
+   "conceptId": "C-9f13c669-ef1b-4950-b382-34719d38383f",
+   "label": "Parathyroid glands",
+   "misconception": "There are always exactly four parathyroid glands in fixed positions.",
+   "correction": "Most people have four, but numbers vary and inferior glands (from the third pouch) can be ectopic, even in the thymus or mediastinum, which matters in neck surgery.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:1c7b28b35523b846",
    "conceptId": "C-f324da9d-45fc-42f2-b54a-e2843363e211",
    "label": "Parturition",
    "misconception": "Labour is started by maternal oxytocin.",
    "correction": "The trigger involves the fetal hypothalamic–pituitary–adrenal axis, placental CRH and prostaglandins; oxytocin rises and maintains contractions once labour is under way.",
    "kind": "mechanism",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:fdff813550ac3a8d",
+   "conceptId": "C-4b72fc95-9e9b-43b0-941e-e4071d44aa68",
+   "label": "Pathology",
+   "misconception": "Pathology is only about examining dead tissue at autopsy.",
+   "correction": "Most pathology is diagnostic work on living patients: biopsies, cytology, blood and body-fluid tests that guide treatment.",
+   "kind": "factual",
    "guidelineSensitive": false
   },
   {
@@ -2589,6 +2742,24 @@
    "guidelineSensitive": false
   },
   {
+   "misconceptionId": "mc:8376d94535c101d0",
+   "conceptId": "C-9bff84ee-8e2f-49ca-959e-3588e2911758",
+   "label": "Red cell count",
+   "misconception": "A normal red cell count excludes anaemia.",
+   "correction": "Anaemia is defined by haemoglobin; in thalassaemia trait the red cell count can be normal or high with low haemoglobin and microcytosis.",
+   "kind": "test-interpretation",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:314932a228a16ec2",
+   "conceptId": "C-bc3f0fef-fb14-4b5e-b3f2-206d655df3c7",
+   "label": "Red cell indices",
+   "misconception": "Low MCV always means iron deficiency.",
+   "correction": "Microcytosis also occurs in thalassaemia trait, anaemia of chronic disease and sideroblastic anaemia; iron studies and Mentzer index help separate them.",
+   "kind": "overgeneralisation",
+   "guidelineSensitive": false
+  },
+  {
    "misconceptionId": "mc:37af3d1b7de75e30",
    "conceptId": "C-2971f30b-863a-4518-86cb-aeb7ee687a0b",
    "label": "Red eye",
@@ -2631,6 +2802,15 @@
    "misconception": "ACE inhibitors and ARBs should be combined for extra kidney protection.",
    "correction": "Dual blockade increases hyperkalaemia and kidney injury without added benefit.",
    "kind": "management",
+   "guidelineSensitive": false
+  },
+  {
+   "misconceptionId": "mc:9a2f1cbd681d01f2",
+   "conceptId": "C-b8544d1a-dbec-43d0-ac75-1a2fa592a3ff",
+   "label": "Respectful maternity care",
+   "misconception": "Respectful maternity care is a courtesy that matters less than clinical safety.",
+   "correction": "Disrespect and abuse deter women from facility births; WHO treats respectful, consented, dignified care as part of the quality of care itself.",
+   "kind": "factual",
    "guidelineSensitive": false
   },
   {
