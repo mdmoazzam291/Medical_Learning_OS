@@ -14,7 +14,7 @@ const grouping=new Map(overlay.rows.filter(r=>r.kind==='topic-group').map(r=>[r.
 const SUBJECTS={anatomy:'Anatomy',physiology:'Physiology',biochemistry:'Biochemistry',pharmacology:'Pharmacology',pathology:'Pathology',microbiology:'Microbiology','forensic-medicine':'Forensic Medicine & Toxicology','community-medicine':'Community Medicine',medicine:'General Medicine',surgery:'General Surgery','obstetrics-gynaecology':'Obstetrics & Gynaecology',pediatrics:'Paediatrics',ent:'ENT',ophthalmology:'Ophthalmology',orthopaedics:'Orthopaedics',dermatology:'Dermatology',psychiatry:'Psychiatry',anaesthesia:'Anaesthesiology',radiology:'Radiodiagnosis'};
 const codeOf=new Map();for(const b of reg.sourceBindings)if(!codeOf.has(b.objectiveVersionId))codeOf.set(b.objectiveVersionId,ref.get(b.referenceId).observedCode);
 const prq=read('data/nmc-concept-prerequisites.json'),conf=read('data/nmc-concept-confusions.json');
-const mis=read('data/nmc-concept-misconceptions.json'),pres=read('data/nmc-clinical-presentations.json');
+const mis=read('data/nmc-concept-misconceptions.json'),rcl=read('data/nmc-concept-recall-prompts.json'),pres=read('data/nmc-clinical-presentations.json');
 const firstBinding=new Map();for(const b of reg.sourceBindings)if(!firstBinding.has(b.objectiveVersionId))firstBinding.set(b.objectiveVersionId,b);
 const items=reg.objectives.map(row=>{
  const o=row.objective,b=firstBinding.get(o.objectiveVersionId),c=ref.get(b.referenceId),t=topic.get(c.topicId);
@@ -27,6 +27,7 @@ const items=reg.objectives.map(row=>{
 const concepts={};const at=id=>concepts[id]||(concepts[id]={});
 for(const l of prq.links)(at(l.conceptId).after||(at(l.conceptId).after=[])).push({conceptId:l.prerequisiteConceptId,label:l.prerequisiteLabel,strength:l.strength,reason:l.reason});
 for(const q of conf.pairs){for(const [x,y] of [[q.conceptIdA,q.labelB],[q.conceptIdB,q.labelA]])(at(x).confusedWith||(at(x).confusedWith=[])).push({label:y,discriminator:q.discriminator});}
+for(const r of rcl.prompts)(at(r.conceptId).recall||(at(r.conceptId).recall=[])).push({question:r.question,keyPoints:r.keyPoints,kind:r.kind,guidelineSensitive:r.guidelineSensitive});
 for(const m of mis.misconceptions)(at(m.conceptId).misconceptions||(at(m.conceptId).misconceptions=[])).push({misconception:m.misconception,correction:m.correction,kind:m.kind,guidelineSensitive:m.guidelineSensitive});
 for(const p of pres.presentations)for(const l of p.links)(at(l.conceptId).presentations||(at(l.conceptId).presentations=[])).push({label:p.label,role:l.role});
 // Learning path (2026-11-24): what each concept leads to, and its step in the study order (longest prerequisite chain).

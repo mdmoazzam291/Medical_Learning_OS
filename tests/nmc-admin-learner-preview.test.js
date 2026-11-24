@@ -165,3 +165,14 @@ test('learning-path graph draws one column per step, arrows only inside the path
  assert.match(svg,/is-current/);assert.doesNotMatch(svg,/<b>A/);
  assert.equal(pathGraphMarkup([{conceptId:'C-a',label:'A',step:1}]),'');
 });
+
+test('recall prompts: valid AI-draft layer, one per key foundation, shown escaped with hidden key points',async()=>{
+ const {validateConceptRecallPrompts}=await import('../src/domain/nmc-concept-recall-prompts.js');
+ const doc=JSON.parse(readFileSync(new URL('../data/nmc-concept-recall-prompts.json',import.meta.url)));
+ const reg=JSON.parse(readFileSync(new URL('../data/nmc-learning-foundation-drafts.json',import.meta.url)));
+ const r=validateConceptRecallPrompts(doc,reg.objectives.map(o=>o.objective.conceptId));
+ assert.equal(r.prompts,146);assert.equal(r.concepts,146);
+ assert.throws(()=>validateConceptRecallPrompts({...doc,learnerActivation:true},[]),/status/);
+ const html=conceptLayerMarkup({label:'X',after:[],confusedWith:[],misconceptions:[],presentations:[],recall:[{question:'<q>?',keyPoints:'<k>',kind:'recall',guidelineSensitive:true}]});
+ assert.match(html,/Check yourself/);assert.match(html,/<details><summary>Key points<\/summary><p>&lt;k&gt;/);assert.doesNotMatch(html,/<q>/);
+});

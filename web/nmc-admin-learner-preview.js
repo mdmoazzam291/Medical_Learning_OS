@@ -21,6 +21,7 @@ export function conceptLayerMarkup(c){
   list('Builds on',c.after.map(a=>'<li>'+e(a.label)+(a.strength==='essential'?' <small>(essential)</small>':'')+' — '+e(a.reason)+'</li>'))+
   ((c.path||[]).length>1?'<details class="nmc-path"><summary>Full learning path ('+e(c.path.length)+' steps)</summary>'+pathGraphMarkup(c.path)+'<ol>'+c.path.map(x=>'<li'+(x.current?' aria-current="step"':'')+'><span class="nmc-step">'+e(x.step||'–')+'</span> '+(x.current?'<strong>'+e(x.label)+'</strong>':'<button type="button" class="link-button" data-preview-concept="'+e(x.conceptId)+'">'+e(x.label)+'</button>')+'</li>').join('')+'</ol></details>':'')+
   list('Leads to',(c.leadsTo||[]).map(a=>'<li>'+e(a.label)+(a.strength==='essential'?' <small>(essential)</small>':'')+'</li>'))+
+  list('Check yourself',(c.recall||[]).map(r=>'<li><p>'+e(r.question)+'</p><details><summary>Key points</summary><p>'+e(r.keyPoints)+'</p></details>'+(r.guidelineSensitive?'<small>check against current guidelines</small>':'')+'</li>'))+
   list('Commonly confused with',c.confusedWith.map(x=>'<li>'+e(x.label)+' — '+e(x.discriminator)+'</li>'))+
   list('Common misconceptions',c.misconceptions.map(m=>'<li><p>✗ '+e(m.misconception)+'</p><p>✓ '+e(m.correction)+'</p><small>'+e(KIND[m.kind]||m.kind)+(m.guidelineSensitive?' · check against current guidelines':'')+'</small></li>'))+
   list('Seen in presentations',c.presentations.map(x=>'<li>'+e(x.label)+' <small>('+(x.role==='cause'?'cause to consider':'part of the approach')+')</small></li>'))+'</section>';

@@ -1,0 +1,1323 @@
+{
+ "schemaVersion": 1,
+ "contractId": "nmc-concept-recall-prompts-v1",
+ "status": "ai-draft",
+ "clinicalApproval": false,
+ "learnerActivation": false,
+ "prompts": [
+  {
+   "promptId": "rp:dc9f5e3de0fa966d",
+   "conceptId": "C-0d6c705b-a700-42ea-8d9a-3b536d1c77ff",
+   "label": "Abdominal aorta and its branches",
+   "question": "Name the unpaired visceral branches of the abdominal aorta and their vertebral levels.",
+   "keyPoints": "Coeliac trunk (T12), superior mesenteric artery (L1), inferior mesenteric artery (L3).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:7fff65687cf22402",
+   "conceptId": "C-5029724f-d6fd-4fec-93dc-ac0f3be5d239",
+   "label": "Abdominal autonomic plexuses",
+   "question": "Name the main abdominal autonomic plexuses and the source of their parasympathetic supply.",
+   "keyPoints": "Coeliac, superior mesenteric, aorticorenal, inferior mesenteric and hypogastric plexuses. Parasympathetic: vagus to about the left colic flexure, pelvic splanchnic nerves (S2–S4) beyond.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:533953a5c3e6dc3c",
+   "conceptId": "C-bdaf7db6-8353-4b08-bf63-13b7f07d1723",
+   "label": "Abdominal viscera",
+   "question": "Name the organs in each abdominal quadrant.",
+   "keyPoints": "Right upper: liver, gallbladder, duodenum, right kidney. Left upper: stomach, spleen, pancreas tail, left kidney. Right lower: caecum, appendix. Left lower: sigmoid colon. Pelvic organs below.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:8c1e65568433feba",
+   "conceptId": "C-73157719-0c8d-44c3-b819-357c1d294850",
+   "label": "Alcohol metabolism",
+   "question": "Outline the steps of ethanol metabolism and why it causes fatty liver.",
+   "keyPoints": "Alcohol dehydrogenase converts ethanol to acetaldehyde, aldehyde dehydrogenase to acetate (also MEOS, CYP2E1). The raised NADH/NAD+ ratio inhibits fatty acid oxidation and favours triglyceride synthesis.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:c3d2e69653cd43df",
+   "conceptId": "C-22ec0a50-8b39-4735-8a05-ad9c5cc7adbf",
+   "label": "Amino acids",
+   "question": "Classify amino acids by nutritional need and list the essential ones.",
+   "keyPoints": "Essential (must be eaten): phenylalanine, valine, threonine, tryptophan, isoleucine, methionine, histidine, leucine, lysine; arginine is semi-essential; the rest are non-essential.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:4bc234a395450f48",
+   "conceptId": "C-c259b045-9351-4fa9-9499-e1d921b00dad",
+   "label": "Anterior triangle of the neck",
+   "question": "State the boundaries and subdivisions of the anterior triangle.",
+   "keyPoints": "Midline, anterior border of sternocleidomastoid and lower border of mandible. Subdivided into submental, submandibular, carotid and muscular triangles.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:fc9ae33ffa112664",
+   "conceptId": "C-f7b02278-84e4-41d4-bc3a-81a92b30e634",
+   "label": "Antimicrobial chemotherapy",
+   "question": "Classify antibacterials by mechanism of action with one example each.",
+   "keyPoints": "Cell wall synthesis (beta-lactams), protein synthesis (aminoglycosides, macrolides), nucleic acid synthesis (fluoroquinolones), folate synthesis (sulfonamides, trimethoprim), cell membrane (polymyxins).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:c1a95ab1262a3b53",
+   "conceptId": "C-d481b63b-7010-4f22-bbad-58b10f6b5611",
+   "label": "Apoptosis",
+   "question": "Give three features that distinguish apoptosis from necrosis.",
+   "keyPoints": "Apoptosis affects single cells, keeps the membrane intact with apoptotic bodies, and causes no inflammation; necrosis involves groups of cells, membrane rupture and inflammation.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:d4fabebfb892ff83",
+   "conceptId": "C-43e98e73-2dc0-45d0-b324-e3be766d00f4",
+   "label": "Atherosclerosis",
+   "question": "Describe the stages of atheroma formation.",
+   "keyPoints": "Endothelial injury, LDL entry and oxidation, monocyte entry and foam cell formation (fatty streak), smooth muscle migration and fibrous cap formation, then plaque complications (rupture, thrombosis, calcification).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:44aaa4ebb4ff8950",
+   "conceptId": "C-cfbebd88-b509-4118-a1a6-3faa3fd8b39b",
+   "label": "Autoimmunity",
+   "question": "Explain how loss of self-tolerance leads to autoimmunity.",
+   "keyPoints": "Failure of central or peripheral tolerance (deletion, anergy, regulatory T cells), often with genetic susceptibility (HLA) and environmental triggers such as infection, allows self-reactive lymphocytes to act.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:a060403ecb7feb3d",
+   "conceptId": "C-0c3953c0-b611-4ea0-a99b-f23f3da66c08",
+   "label": "Blood composition",
+   "question": "State the components of blood and the main plasma proteins.",
+   "keyPoints": "Plasma (about 55%) and formed elements (red cells, white cells, platelets). Plasma proteins: albumin, globulins, fibrinogen.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:addcfe675d390d0e",
+   "conceptId": "C-53fa36cb-621f-4a48-8ab1-a99a34915587",
+   "label": "Blood vessels",
+   "question": "Compare the walls of large arteries, veins and capillaries.",
+   "keyPoints": "Elastic arteries have a thick tunica media rich in elastic fibres; veins have thin walls, a wide lumen and valves; capillaries are a single endothelial layer on basement membrane.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:96c81cb9c0ae08f3",
+   "conceptId": "C-817b17da-2d9a-49c4-b977-bedd3b58be0b",
+   "label": "Bone",
+   "question": "Name the bone cells and their functions.",
+   "keyPoints": "Osteoprogenitor cells (precursors), osteoblasts (form matrix), osteocytes (maintain bone, sense strain), osteoclasts (resorb bone).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:86d92430df3ae456",
+   "conceptId": "C-665d60ae-4ada-4abb-9a5b-7a22a3270b5f",
+   "label": "Bony pelvis",
+   "question": "Name the bones of the pelvis and the joints between them.",
+   "keyPoints": "Two hip bones (ilium, ischium, pubis), sacrum and coccyx; sacroiliac joints, pubic symphysis, sacrococcygeal joint.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:49576173c19a5fba",
+   "conceptId": "C-c6b3ff27-58d5-43cc-aecc-a3e4768cf7f5",
+   "label": "Calcium metabolism",
+   "question": "Name the hormones regulating calcium and their net effect on serum calcium.",
+   "keyPoints": "Parathyroid hormone raises it, calcitriol (active vitamin D) raises it by gut absorption, calcitonin lowers it.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:9e3776885272c508",
+   "conceptId": "C-f4c282dc-0610-42ab-85de-5c587d3cef91",
+   "label": "Carbohydrates",
+   "question": "Classify carbohydrates with an example of each class.",
+   "keyPoints": "Monosaccharides (glucose), disaccharides (sucrose, lactose), oligosaccharides, polysaccharides (starch, glycogen, cellulose).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:b12c9a271e828577",
+   "conceptId": "C-89898250-7d12-4e32-b496-9acf5ccf86d1",
+   "label": "Cardiac conduction system",
+   "question": "List the conduction system in order and name the normal pacemaker.",
+   "keyPoints": "SA node (pacemaker), atrial pathways, AV node (delay), bundle of His, right and left bundle branches, Purkinje fibres.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:a58cf5e9b32ba1db",
+   "conceptId": "C-fc93dae3-42da-4f07-8724-2452e48571e5",
+   "label": "Cardiac cycle",
+   "question": "Relate the heart sounds to valve events in the cardiac cycle.",
+   "keyPoints": "S1 is closure of mitral and tricuspid valves at the start of systole; S2 is closure of aortic and pulmonary valves at the start of diastole.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:275d5a058ab0c78b",
+   "conceptId": "C-3a1a6f31-a2ad-40ae-be8e-6f55b86b1eba",
+   "label": "Cardiac muscle properties",
+   "question": "List the properties of cardiac muscle and why it cannot be tetanised.",
+   "keyPoints": "Automaticity, excitability, conductivity, contractility, rhythmicity. Its long refractory period (lasting through most of contraction) prevents tetanus.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:0fc05fbb4544f548",
+   "conceptId": "C-7d3f8df6-c118-45d3-8bc3-9b71a057d9ec",
+   "label": "Cardiovascular regulation",
+   "question": "Describe the baroreceptor reflex response to a sudden fall in blood pressure.",
+   "keyPoints": "Reduced firing from carotid sinus and aortic arch receptors leads to increased sympathetic and reduced vagal output: tachycardia, increased contractility and vasoconstriction.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:31abc7a494da4289",
+   "conceptId": "C-2ac9ab3d-64e8-4e0f-ae4d-f8a58ba6331b",
+   "label": "Cell",
+   "question": "Name the organelles of a eukaryotic cell that make ATP, synthesise proteins for export, and degrade worn-out components.",
+   "keyPoints": "Mitochondria make most ATP by oxidative phosphorylation; rough endoplasmic reticulum with Golgi make and package secretory proteins; lysosomes (and proteasomes for proteins) degrade components.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:ec62a39001f9eb8c",
+   "conceptId": "C-2526989b-350b-4122-949b-1ef52659a5c4",
+   "label": "Cell cycle",
+   "question": "Name the phases of the cell cycle and the main checkpoints.",
+   "keyPoints": "G1, S, G2, M (with G0 resting); checkpoints at G1/S (p53, Rb), G2/M, and the spindle checkpoint in metaphase.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:8e293c603faf7b7c",
+   "conceptId": "C-5a44595a-91dd-4f89-8c66-f793abd20d8c",
+   "label": "Cell injury",
+   "question": "What separates reversible from irreversible cell injury?",
+   "keyPoints": "Reversible: cell swelling, fatty change, ribosome detachment. Irreversible: inability to restore mitochondrial function and severe membrane damage, with lysosomal enzyme leak and nuclear changes.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:b16863115d00ed8e",
+   "conceptId": "C-df2f89c7-f2bc-4732-94f5-ee6ed0b36e17",
+   "label": "Cell membrane",
+   "question": "Describe the fluid mosaic model.",
+   "keyPoints": "A phospholipid bilayer with cholesterol, in which integral and peripheral proteins move laterally; carbohydrate chains on the outer surface form the glycocalyx.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:e5ca685f84b490b4",
+   "conceptId": "C-474dd5f0-9fbf-48fe-98b0-682d2308efe6",
+   "label": "Cell-mediated immunity",
+   "question": "Distinguish CD4 and CD8 T cells by MHC restriction and function.",
+   "keyPoints": "CD4 helper cells recognise antigen on MHC class II and direct responses by cytokines; CD8 cytotoxic cells recognise MHC class I and kill infected or abnormal cells.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:7d8330d282dcd754",
+   "conceptId": "C-c2c4195a-db70-491d-a04f-96ec1ce12dce",
+   "label": "Central nervous system",
+   "question": "Name the main divisions of the brain and what each mainly controls.",
+   "keyPoints": "Cerebrum (cognition, voluntary movement, sensation), diencephalon (thalamus relay, hypothalamus homeostasis), brainstem (vital centres, cranial nerve nuclei), cerebellum (coordination).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:56ef3c003ec37d6f",
+   "conceptId": "C-64846678-af73-4840-9803-98f42c607844",
+   "label": "Cholesterol metabolism",
+   "question": "Name the rate-limiting enzyme of cholesterol synthesis and three products made from cholesterol.",
+   "keyPoints": "HMG-CoA reductase. Products: bile acids, steroid hormones, vitamin D.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:d07baf99423b3c80",
+   "conceptId": "C-21adf388-e68a-4aaa-acb1-e8c1ae8c03fe",
+   "label": "Chromosomes",
+   "question": "Classify chromosomes by centromere position and give the normal human karyotype.",
+   "keyPoints": "Metacentric, submetacentric, acrocentric (telocentric absent in humans). Normal karyotype 46,XX or 46,XY.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:68fd6712bfb7c9c2",
+   "conceptId": "C-3f041abe-d4b3-4932-89e0-7a03811f2c1e",
+   "label": "Chronic inflammation",
+   "question": "Name the dominant cells and outcome features of chronic inflammation.",
+   "keyPoints": "Macrophages, lymphocytes and plasma cells, with simultaneous tissue destruction, attempts at repair, angiogenesis and fibrosis.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:aca68516fe789815",
+   "conceptId": "C-3d1fe18d-9fec-49af-bfe2-729ff59e51da",
+   "label": "Concept of health",
+   "question": "State the WHO definition of health and name its dimensions.",
+   "keyPoints": "A state of complete physical, mental and social well-being and not merely the absence of disease or infirmity. Dimensions also discussed include spiritual, emotional and vocational.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:0b11c7750b563d9f",
+   "conceptId": "C-3ec81eff-d64a-4682-a816-351afa99165d",
+   "label": "Diabetes mellitus",
+   "question": "Distinguish type 1 and type 2 diabetes by mechanism and typical onset.",
+   "keyPoints": "Type 1: autoimmune beta-cell destruction, absolute insulin deficiency, usually young, ketosis-prone. Type 2: insulin resistance with relative deficiency, usually adult, linked to obesity.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:e1ce8a764f2e78ae",
+   "conceptId": "C-a156d20c-e199-4714-a7d6-6255851564b6",
+   "label": "Diaphragm",
+   "question": "State the motor nerve supply of the diaphragm and its root values.",
+   "keyPoints": "Phrenic nerve, C3–C5.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:16fded5a4f990230",
+   "conceptId": "C-1a9cc0ed-5435-4de0-bebf-65eb9bbcbc81",
+   "label": "Diencephalon",
+   "question": "Name the parts of the diencephalon and the main role of each.",
+   "keyPoints": "Thalamus (sensory relay), hypothalamus (homeostasis, pituitary control), epithalamus (pineal gland), subthalamus (motor control).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:643a6e42afdc925d",
+   "conceptId": "C-3f06359c-d6a0-46bd-8dec-48782c0ac567",
+   "label": "Dietary fibre",
+   "question": "Distinguish soluble and insoluble fibre and their health effects.",
+   "keyPoints": "Soluble fibre (pectin, gums) slows glucose absorption and lowers cholesterol; insoluble fibre (cellulose, lignin) adds bulk and reduces constipation.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:248f3f5c1a10b3e0",
+   "conceptId": "C-449f505c-2dc5-4801-ae07-72baebbb8077",
+   "label": "Digestion and absorption",
+   "question": "Where are iron, vitamin B12 and bile salts mainly absorbed?",
+   "keyPoints": "Iron in the duodenum and upper jejunum; vitamin B12 (with intrinsic factor) and bile salts in the terminal ileum.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:04ca3b5240b8b4ad",
+   "conceptId": "C-0e7bbc4e-ca6e-4959-a160-ca857bf7b6b0",
+   "label": "Digestive system",
+   "question": "List the organs of the digestive tract and the accessory glands.",
+   "keyPoints": "Mouth, pharynx, oesophagus, stomach, small intestine, large intestine, anal canal; accessory: salivary glands, liver, gallbladder, pancreas.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:5cf9f251f6558cc8",
+   "conceptId": "C-50f633e4-1e47-4188-a634-d6770543bb52",
+   "label": "Digestive system histology",
+   "question": "Name the four layers of the gastrointestinal tract wall.",
+   "keyPoints": "Mucosa, submucosa (Meissner plexus), muscularis externa (Auerbach plexus between layers), serosa or adventitia.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:5c1953bb38db4dea",
+   "conceptId": "C-04af74ac-029f-4e02-8001-3d9a5b2b4a6b",
+   "label": "DNA replication",
+   "question": "Name the key enzymes of DNA replication and their roles.",
+   "keyPoints": "Helicase unwinds, primase lays RNA primers, DNA polymerase extends 5′→3′ (leading continuous, lagging as Okazaki fragments), ligase joins fragments, topoisomerase relieves supercoiling.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:6ce9fe435266001d",
+   "conceptId": "C-9e1e8e03-22e8-4b96-b5a7-7b3452adc1d2",
+   "label": "Drug nomenclature",
+   "question": "Distinguish a drug's chemical, non-proprietary and brand names.",
+   "keyPoints": "Chemical name describes structure; non-proprietary (generic) name is the official approved name used in prescribing; brand name is the manufacturer's trade name.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:e14ba413d6f17754",
+   "conceptId": "C-3c0c9596-3f12-409d-a536-f4acee42e8f3",
+   "label": "Ear",
+   "question": "Name the parts of the external, middle and inner ear.",
+   "keyPoints": "External: auricle and external canal. Middle: tympanic membrane, ossicles (malleus, incus, stapes), Eustachian tube. Inner: cochlea (hearing) and vestibular apparatus (balance).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:1cc2d4476d6bbe57",
+   "conceptId": "C-7548bf71-830d-4b81-93ef-64923a4a69a7",
+   "label": "Embolism",
+   "question": "Classify emboli with an example of each.",
+   "keyPoints": "Thromboembolism (pulmonary embolism from deep vein thrombosis), fat (long-bone fracture), air (neck vein injury), amniotic fluid (labour), tumour and septic emboli.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:f71915f88306b3f6",
+   "conceptId": "C-ffd0cfe1-f995-4a60-b23c-54553de833ed",
+   "label": "Endocrine pancreas",
+   "question": "Name the islet cell types and their hormones.",
+   "keyPoints": "Beta (insulin), alpha (glucagon), delta (somatostatin), PP cells (pancreatic polypeptide).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:cf27fce19ac5cc36",
+   "conceptId": "C-e78f94d6-348b-4b80-b423-0d2e53fb9917",
+   "label": "Endocrine system",
+   "question": "Explain negative feedback using the hypothalamic–pituitary–thyroid axis.",
+   "keyPoints": "TRH stimulates TSH, TSH stimulates T4/T3 release; rising T4/T3 inhibit TRH and TSH, so hormone levels are held near a set point.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:aa7733c9888e0aa9",
+   "conceptId": "C-e42c7e4c-8efd-4ad3-866e-02fe04cf783e",
+   "label": "Enzymes",
+   "question": "Define Km and Vmax and state how competitive inhibition changes them.",
+   "keyPoints": "Vmax is the maximal rate at saturation; Km is the substrate concentration giving half Vmax. Competitive inhibition raises Km and leaves Vmax unchanged.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:89253509b01fcc9e",
+   "conceptId": "C-5cfbccab-07ce-4f50-aa71-227be1c05113",
+   "label": "Epidemiology",
+   "question": "Distinguish incidence and prevalence and state their relationship.",
+   "keyPoints": "Incidence is new cases over a period in the population at risk; prevalence is all existing cases at a time. Prevalence ≈ incidence × mean duration.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:9d7b2dd18b5a2714",
+   "conceptId": "C-4d0068fb-ea30-4f07-847c-78b7f10f7fb3",
+   "label": "Epithelium",
+   "question": "Classify epithelium with an example site for each type.",
+   "keyPoints": "Simple squamous (alveoli), simple cuboidal (renal tubules), simple columnar (intestine), pseudostratified ciliated (trachea), stratified squamous (skin, oesophagus), transitional (bladder).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:3f0c5e4501e7f2e3",
+   "conceptId": "C-03c4b5a6-3872-480a-9898-3eec8ee7f13d",
+   "label": "Erythropoiesis",
+   "question": "What regulates erythropoiesis and which nutrients does it need?",
+   "keyPoints": "Erythropoietin from the kidney responds to tissue hypoxia. It needs iron, vitamin B12, folate, protein and other factors such as copper and vitamin C.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:13602b136163d078",
+   "conceptId": "C-b1077a77-da34-4363-ae66-cbf49392e0a6",
+   "label": "Eyeball",
+   "question": "Name the three coats of the eyeball and their main parts.",
+   "keyPoints": "Fibrous (sclera, cornea), vascular uvea (choroid, ciliary body, iris), and neural (retina).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:7a871cfc61dd5cda",
+   "conceptId": "C-9735c557-c0e8-4578-875c-f76570728927",
+   "label": "Fed-fast cycle",
+   "question": "Contrast the main metabolic pathways active in the fed and fasting states.",
+   "keyPoints": "Fed (insulin): glycolysis, glycogen synthesis, lipogenesis, protein synthesis. Fasting (glucagon): glycogenolysis, then gluconeogenesis, lipolysis and ketogenesis.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:e1ad8a878f958a5b",
+   "conceptId": "C-5d8ce34a-437e-4345-a660-e57d966a7802",
+   "label": "Female reproductive system",
+   "question": "Name the internal female genital organs and their main function.",
+   "keyPoints": "Ovaries (gametes and hormones), uterine tubes (fertilisation, transport), uterus (implantation and gestation), cervix and vagina (passage).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:141259263d359fa3",
+   "conceptId": "C-d8e102a9-9d3b-41a6-adea-72106e89f16e",
+   "label": "Fertilisation",
+   "question": "Describe the steps of fertilisation and where it usually occurs.",
+   "keyPoints": "In the ampulla of the uterine tube: capacitation, acrosome reaction, penetration of corona and zona pellucida, zona reaction blocking polyspermy, completion of meiosis II, fusion of pronuclei.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:f234e3b837087dc9",
+   "conceptId": "C-4cf208e3-a75b-497c-a3b5-f1ad7db46583",
+   "label": "Gametogenesis",
+   "question": "Compare spermatogenesis and oogenesis in timing and products.",
+   "keyPoints": "Spermatogenesis is continuous from puberty and gives four sperm per primary spermatocyte; oogenesis begins before birth, arrests in prophase I, and gives one ovum plus polar bodies.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:9f272f48d696f311",
+   "conceptId": "C-cbf897f0-7b70-4fcf-a7fb-059c6114bfec",
+   "label": "Gastric secretion",
+   "question": "Name the gastric cell types and what each secretes.",
+   "keyPoints": "Parietal cells (HCl, intrinsic factor), chief cells (pepsinogen), G cells (gastrin), mucous cells (mucus, bicarbonate), D cells (somatostatin).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:6a794b7210853537",
+   "conceptId": "C-b4a16bb8-8891-40ee-8c72-0b9031631fbc",
+   "label": "Gastrointestinal hormones",
+   "question": "Name four GI hormones with their source and main action.",
+   "keyPoints": "Gastrin (G cells, antrum; acid secretion), secretin (S cells, duodenum; bicarbonate), CCK (I cells; gallbladder contraction, enzyme secretion), GIP (K cells; insulin release).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:7466c8ed0106f748",
+   "conceptId": "C-54fdfe75-96ec-4abc-921d-5f5ff9e0bef4",
+   "label": "Gender and health",
+   "question": "Distinguish sex and gender and give one example of how gender affects health.",
+   "keyPoints": "Sex is biological; gender is socially constructed roles and norms. Example: gender norms reduce women's access to timely care and nutrition in many settings.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:a9fa9fc0ddc92ddb",
+   "conceptId": "C-53be03df-148b-4626-accb-9fd60b65027b",
+   "label": "Gene mutations",
+   "question": "Classify point mutations and give their effect on protein.",
+   "keyPoints": "Silent (same amino acid), missense (different amino acid, e.g. sickle cell), nonsense (premature stop codon); frameshift mutations from insertions or deletions alter all downstream codons.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:d098c51c517b1bf3",
+   "conceptId": "C-0b1d8144-4a7a-4845-88e0-2ada8c6c53f9",
+   "label": "Genetic variation",
+   "question": "Name the patterns of single-gene inheritance with one example each.",
+   "keyPoints": "Autosomal dominant (Huntington disease), autosomal recessive (sickle cell disease), X-linked recessive (haemophilia A), X-linked dominant (vitamin D–resistant rickets), mitochondrial (Leber optic neuropathy).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:b127baa9fb484f4a",
+   "conceptId": "C-3b9f08e3-68f7-4b43-a44d-ad6556fcd5f7",
+   "label": "Gluconeogenesis",
+   "question": "Name the substrates of gluconeogenesis and the organs that perform it.",
+   "keyPoints": "Lactate, glycerol, glucogenic amino acids (mainly alanine) and propionate; liver mainly, kidney in prolonged fasting.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:3d2e38c204e0dcb6",
+   "conceptId": "C-7ce2f2c2-f895-4182-bf0b-e8ddd9ac1e6e",
+   "label": "Glycaemic tests",
+   "question": "Name the tests used to diagnose diabetes and what each reflects.",
+   "keyPoints": "Fasting plasma glucose and 2-hour oral glucose tolerance test reflect current glycaemia; HbA1c reflects average glucose over about 2–3 months. Diagnostic thresholds follow current guidelines.",
+   "kind": "recall",
+   "guidelineSensitive": true
+  },
+  {
+   "promptId": "rp:f88d5d62e567d1e1",
+   "conceptId": "C-24259d33-e9ba-467b-a81d-60a744b384f5",
+   "label": "Glycogen metabolism",
+   "question": "Name the rate-limiting enzymes of glycogen synthesis and breakdown and their hormonal control.",
+   "keyPoints": "Glycogen synthase (activated by insulin) and glycogen phosphorylase (activated by glucagon and adrenaline).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:cf52eeab34d2cf46",
+   "conceptId": "C-d21ea49e-9254-42dd-9913-9a18e1960b4e",
+   "label": "Glycolysis",
+   "question": "State the net yield of glycolysis and its rate-limiting enzyme.",
+   "keyPoints": "From one glucose: 2 pyruvate, net 2 ATP and 2 NADH. Rate-limiting enzyme: phosphofructokinase-1.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:ac0baee93572949a",
+   "conceptId": "C-ab223fa1-6148-4880-99f4-c8f996e837e4",
+   "label": "Granulomatous inflammation",
+   "question": "Define a granuloma and give three causes.",
+   "keyPoints": "A focal collection of activated macrophages (epithelioid cells), often with giant cells and a lymphocyte cuff. Causes: tuberculosis, leprosy, sarcoidosis, fungal infection, foreign bodies.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:241d8d337a2428cc",
+   "conceptId": "C-79c17799-c571-4967-9df5-bf10744093cd",
+   "label": "Growth and development",
+   "question": "Name the domains of child development assessed at milestone checks.",
+   "keyPoints": "Gross motor, fine motor, language, and social and adaptive development, alongside growth measurements plotted on standard charts.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:866db02f3177cae8",
+   "conceptId": "C-1c059786-8584-47d9-a0b3-e4a0f7b96ed0",
+   "label": "Haematocrit",
+   "question": "Define haematocrit and give the normal adult ranges.",
+   "keyPoints": "Packed cell volume, the fraction of blood volume occupied by red cells: about 40–50% in men and 36–46% in women (laboratory ranges vary).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:2ba57affb8bbd3ba",
+   "conceptId": "C-20b45dcd-131d-4f98-8e8c-1c90b4737622",
+   "label": "Haematopoiesis",
+   "question": "State the main sites of blood formation from fetal life to adulthood.",
+   "keyPoints": "Yolk sac, then liver (and spleen) in mid-gestation, then bone marrow; in adults mainly the axial skeleton and proximal long bones.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:ecbcd73d2a92fe06",
+   "conceptId": "C-1a7961d9-b80b-49b0-b722-b994800d357c",
+   "label": "Haemodynamics",
+   "question": "State the relationship between pressure, flow and resistance, and the main determinant of resistance.",
+   "keyPoints": "Flow = pressure difference / resistance. By Poiseuille's law resistance varies inversely with the fourth power of radius, so vessel calibre dominates.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:5fd3caf3325b9bb9",
+   "conceptId": "C-45e8e6a5-1c59-4062-a2f9-c2bd293b273c",
+   "label": "Haemoglobin",
+   "question": "Describe the structure of adult haemoglobin and name the main other forms.",
+   "keyPoints": "HbA is two alpha and two beta chains, each with a haem (Fe2+) group. Others: HbA2 (α2δ2) and fetal HbF (α2γ2) with higher oxygen affinity.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:b32fc0236e3c6819",
+   "conceptId": "C-492420e5-53bc-42ab-859f-2cf3ad020663",
+   "label": "Haemostasis",
+   "question": "Outline primary and secondary haemostasis.",
+   "keyPoints": "Primary: vasoconstriction and platelet plug. Secondary: coagulation cascade generating thrombin and fibrin to stabilise the plug; fibrinolysis later removes the clot.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:b745f5cb88a5938c",
+   "conceptId": "C-63ed7978-7558-43e2-ad7c-c6de64135755",
+   "label": "Heart",
+   "question": "Name the chambers and valves of the heart in the order blood passes through them.",
+   "keyPoints": "Right atrium, tricuspid, right ventricle, pulmonary valve, lungs, left atrium, mitral, left ventricle, aortic valve.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:8b9357a0663e5731",
+   "conceptId": "C-169d1592-9eb3-472b-a5aa-014705ffff77",
+   "label": "Heart rate",
+   "question": "Name the factors that raise and lower heart rate.",
+   "keyPoints": "Raised by sympathetic activity, adrenaline, fever, thyroid hormone, hypoxia and exercise. Lowered by vagal activity, raised intracranial pressure, hypothermia and athletic training.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:4ae38e5565c5c70e",
+   "conceptId": "C-e0f02828-d619-4703-b154-120f28014a3d",
+   "label": "Host response to infection",
+   "question": "Name the components of host defence against infection.",
+   "keyPoints": "Barriers (skin, mucosa, normal flora), innate responses (complement, phagocytes, NK cells, fever), and adaptive immunity (antibody and T cells).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:9a4af84fd4ff4a54",
+   "conceptId": "C-780ef061-375d-4ae4-950d-2a9f3e8e594b",
+   "label": "Human development",
+   "question": "Name the three germ layers and two derivatives of each.",
+   "keyPoints": "Ectoderm (epidermis, nervous system), mesoderm (muscle, heart and kidneys), endoderm (gut epithelium, liver and lungs).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:b4a20d2d3e140d4d",
+   "conceptId": "C-e7ba1170-ad03-451e-b2bc-dafbc6f3ee18",
+   "label": "Humoral immunity",
+   "question": "Name the five antibody classes and one key function of each.",
+   "keyPoints": "IgG (crosses placenta, main secondary response), IgM (first response, pentamer), IgA (mucosal secretions), IgE (allergy, parasites), IgD (B cell receptor).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:2c493e0eea8f60ad",
+   "conceptId": "C-c7c918ab-cefe-435f-8e16-0a0b1dbb5fdc",
+   "label": "Hypersensitivity reactions",
+   "question": "Give the mechanism and one example for each of the four types of hypersensitivity.",
+   "keyPoints": "Type I IgE–mast cell (anaphylaxis); Type II antibody against cell antigens (haemolytic transfusion reaction); Type III immune complexes (post-streptococcal glomerulonephritis); Type IV T-cell mediated (tuberculin reaction).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:48ac4bbd3f7de98b",
+   "conceptId": "C-90d792a8-2138-4675-bae6-bc08b6fb7d30",
+   "label": "Hypothalamus and limbic system",
+   "question": "List the main homeostatic functions of the hypothalamus.",
+   "keyPoints": "Temperature, hunger and satiety, thirst and water balance (ADH), control of the pituitary, circadian rhythm, autonomic output and emotional behaviour with the limbic system.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:ca7a39fa0a08f77d",
+   "conceptId": "C-feed7858-a94a-459f-9ba4-386f99db6802",
+   "label": "Hypoxia",
+   "question": "Classify hypoxia with one cause of each type.",
+   "keyPoints": "Hypoxic (high altitude), anaemic (anaemia, CO poisoning), stagnant or circulatory (shock, heart failure), histotoxic (cyanide poisoning).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:9497a663b6b318f7",
+   "conceptId": "C-11745acf-4db4-4c0d-b998-59a94bbedd13",
+   "label": "Immune system",
+   "question": "Contrast innate and adaptive immunity in speed, specificity and memory.",
+   "keyPoints": "Innate: immediate, pattern-recognition receptors, no memory. Adaptive: days to develop, antigen-specific via T and B cell receptors, generates memory.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:85dfa106a79c987d",
+   "conceptId": "C-b276a56d-46dd-46da-8d36-d996257c01af",
+   "label": "Immunisation",
+   "question": "Distinguish active and passive immunisation with an example of each.",
+   "keyPoints": "Active: the body makes its own antibodies after a vaccine (measles vaccine), slow but lasting. Passive: ready-made antibodies given (tetanus immunoglobulin), immediate but short-lived.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:d06c88f8079081e5",
+   "conceptId": "C-f15a4c44-bfa1-43fa-9859-483181c09d6e",
+   "label": "Implantation",
+   "question": "When and where does implantation normally occur?",
+   "keyPoints": "About day 6–7 after fertilisation, the blastocyst implants into the posterior wall of the upper uterine body.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:4b579fd24c1355e9",
+   "conceptId": "C-a0e8d5ad-070d-47cb-af9e-ce57edd776d7",
+   "label": "Inflammation",
+   "question": "List the vascular and cellular events of acute inflammation.",
+   "keyPoints": "Vasodilation, increased permeability with exudate; then leukocyte margination, rolling, adhesion, transmigration, chemotaxis and phagocytosis (neutrophils first).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:4b049caf4bc50033",
+   "conceptId": "C-cc5da026-3fbf-4c3f-8c6e-2e0ee366cf05",
+   "label": "Internal iliac artery",
+   "question": "Name the main branches of the anterior division of the internal iliac artery.",
+   "keyPoints": "Umbilical (superior vesical), obturator, inferior vesical or vaginal, middle rectal, uterine, internal pudendal and inferior gluteal arteries.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:a4e1a507883fe986",
+   "conceptId": "C-d37242ef-2027-4d25-887e-86e2d875ab99",
+   "label": "Kidney",
+   "question": "List the functions of the kidney beyond urine formation.",
+   "keyPoints": "Fluid, electrolyte and acid–base balance; erythropoietin; renin; activation of vitamin D; gluconeogenesis; excretion of wastes and drugs.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:bc9feccbea3bd2d1",
+   "conceptId": "C-8ad79e01-2f25-41c2-aebe-65781995bfe0",
+   "label": "Laboratory equipment and biosafety",
+   "question": "State the principle of the autoclave and its standard cycle.",
+   "keyPoints": "Moist heat under pressure: 121 °C at 15 psi for 15 minutes kills spores as well as vegetative organisms.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:4546b00388416d33",
+   "conceptId": "C-235bc332-ab2a-463a-955a-ce8a5c7e071e",
+   "label": "Larynx",
+   "question": "Name the nerves supplying the larynx and the one muscle supplied differently.",
+   "keyPoints": "Recurrent laryngeal nerve supplies all intrinsic muscles except cricothyroid (external laryngeal nerve); sensation above the cords is internal laryngeal, below is recurrent laryngeal.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:7e322523306993b5",
+   "conceptId": "C-35a73690-53b0-4d3d-86f9-41e586070eb8",
+   "label": "Lipids",
+   "question": "Classify lipids with one example of each class.",
+   "keyPoints": "Simple (triglycerides, waxes), compound (phospholipids, glycolipids, lipoproteins), derived (fatty acids, steroids such as cholesterol).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:27f67525b6d2806e",
+   "conceptId": "C-bd6f2630-3461-4e98-b6db-6474e07ceb55",
+   "label": "Lipoproteins",
+   "question": "Name the lipoproteins in order of density and the main lipid each carries.",
+   "keyPoints": "Chylomicrons (dietary triglyceride), VLDL (hepatic triglyceride), IDL, LDL (cholesterol to tissues), HDL (reverse cholesterol transport).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:302448ce690ef23a",
+   "conceptId": "C-6a665032-76c9-4b06-a1a8-4757dc0e4150",
+   "label": "Liver",
+   "question": "List the main functions of the liver.",
+   "keyPoints": "Carbohydrate, protein and lipid metabolism; synthesis of albumin and clotting factors; bile production; detoxification and drug metabolism; storage of glycogen, vitamins and iron.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:8829f10f7875e2b3",
+   "conceptId": "C-1c424d0b-7632-4d6d-a448-4895e4bb291e",
+   "label": "Maternal pelvis and fetal skull",
+   "question": "Name the diameters of the pelvic inlet and the presenting diameter of a well-flexed vertex.",
+   "keyPoints": "Inlet: anteroposterior (true conjugate, about 11 cm), transverse (about 13 cm), oblique. Well-flexed vertex presents the suboccipitobregmatic diameter, about 9.5 cm.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:76bb39bac9b314aa",
+   "conceptId": "C-622a38c1-e454-404e-af4d-7ee9762004dd",
+   "label": "Mechanics of breathing",
+   "question": "Describe the pressure changes that produce quiet inspiration.",
+   "keyPoints": "Diaphragm contraction enlarges the thorax, intrapleural pressure becomes more negative, alveolar pressure falls below atmospheric, and air flows in.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:3d1d9439ddd58781",
+   "conceptId": "C-0b5d49c4-c1e9-4f7f-b63d-1f7ed36e963c",
+   "label": "Mechanism of labour",
+   "question": "List the cardinal movements of labour in a vertex presentation.",
+   "keyPoints": "Engagement, descent, flexion, internal rotation, extension, restitution, external rotation, expulsion.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:382c36aead0e07eb",
+   "conceptId": "C-f0dac750-64ff-4f93-9acc-19231bb22d29",
+   "label": "Medical ethics",
+   "question": "State the four core principles of medical ethics.",
+   "keyPoints": "Autonomy, beneficence, non-maleficence and justice.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:b6acdebb2054bd6c",
+   "conceptId": "C-c086b4d7-284f-428e-8e23-c54003ba77d5",
+   "label": "Medical regulation",
+   "question": "Name the statutory body that regulates medical education and practice in India and its main functions.",
+   "keyPoints": "The National Medical Commission (NMC Act 2019): sets standards for medical education, regulates institutions, maintains registration through its boards, and sets ethics for practitioners.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:b555f07bc7feae1b",
+   "conceptId": "C-5563d4f1-94e1-4c3d-b152-27611448ddd3",
+   "label": "Membrane potentials",
+   "question": "Explain the ionic basis of the resting membrane potential.",
+   "keyPoints": "High membrane permeability to K+ at rest lets K+ diffuse out down its gradient; the Na+/K+ pump maintains the gradients, giving about −70 to −90 mV inside.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:81c1c6df99a3bc85",
+   "conceptId": "C-fa53e5ce-d8a9-4a55-84f4-05ad0e83af7f",
+   "label": "Membrane transport",
+   "question": "Classify membrane transport with one example of each type.",
+   "keyPoints": "Simple diffusion (O2), facilitated diffusion (GLUT), primary active (Na+/K+ ATPase), secondary active (SGLT), osmosis, and vesicular transport (endocytosis, exocytosis).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:7fb25afb872a620a",
+   "conceptId": "C-ce20e759-cb42-4a66-b69d-011be60032ad",
+   "label": "Menstrual cycle",
+   "question": "Link the ovarian and endometrial phases with their dominant hormones.",
+   "keyPoints": "Follicular phase (oestrogen) with proliferative endometrium; LH surge triggers ovulation; luteal phase (progesterone from corpus luteum) with secretory endometrium; falling progesterone causes menstruation.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:bf0892573b62f85b",
+   "conceptId": "C-30203f0e-f266-48f8-8bc3-cee5814a4b1b",
+   "label": "Microbiological specimen collection",
+   "question": "State the general rules for collecting a specimen for culture.",
+   "keyPoints": "Collect before antimicrobials, from the actual site, with aseptic technique, in the right container and volume, label correctly, and transport promptly at the right temperature.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:a001268dd7b788db",
+   "conceptId": "C-7eb05f6c-d868-4204-8f1b-1230b7b7fd86",
+   "label": "Microorganisms",
+   "question": "Classify microorganisms and name one structural feature that separates bacteria from fungi.",
+   "keyPoints": "Bacteria, viruses, fungi, parasites (protozoa, helminths) and prions. Bacteria are prokaryotes with peptidoglycan walls; fungi are eukaryotes with chitin walls and ergosterol membranes.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:dcbb21dcd94a8678",
+   "conceptId": "C-24fdad08-2b66-4cf3-82b9-1e87530cc057",
+   "label": "Neoplasia",
+   "question": "Give four features that separate malignant from benign tumours.",
+   "keyPoints": "Malignant tumours show anaplasia, rapid growth, local invasion and metastasis; benign tumours are well differentiated, slow, often encapsulated and do not metastasise.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:0af2fb5a4de29903",
+   "conceptId": "C-7b7954c5-9aa2-4611-a9b0-0d89c2299b84",
+   "label": "Neuromuscular transmission",
+   "question": "Describe transmission at the neuromuscular junction.",
+   "keyPoints": "Action potential opens Ca2+ channels, acetylcholine is released, binds nicotinic receptors, end-plate potential triggers a muscle action potential; acetylcholinesterase ends the signal.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:0be4789c6588c3ff",
+   "conceptId": "C-17785168-8736-405d-b35f-622ab672919f",
+   "label": "Neuron",
+   "question": "Name the parts of a neuron and the direction of impulse flow.",
+   "keyPoints": "Dendrites and cell body receive input, axon hillock initiates the action potential, axon conducts it, terminals release transmitter.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:e84f9b8abf515ca2",
+   "conceptId": "C-2f1cdae0-62bd-427a-ac3c-9e01c8ad8f9a",
+   "label": "Neurotransmitters",
+   "question": "Classify neurotransmitters with an example of each class.",
+   "keyPoints": "Amino acids (glutamate excitatory, GABA and glycine inhibitory), amines (dopamine, noradrenaline, serotonin), acetylcholine, peptides (substance P, endorphins), gases (nitric oxide).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:ea35b404ae43456e",
+   "conceptId": "C-537c829a-d84a-41b9-b20a-47f3c42c1332",
+   "label": "Normal labour",
+   "question": "Define the stages of labour and what ends each.",
+   "keyPoints": "First stage: onset of true labour to full cervical dilatation. Second: full dilatation to delivery of the baby. Third: delivery of baby to delivery of placenta. Fourth: observation in the first hour after.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:faa346c9bf44ac68",
+   "conceptId": "C-12f308cf-ae32-4904-a9cf-2c3dd8e53178",
+   "label": "Nucleic acids",
+   "question": "Compare DNA and RNA in sugar, bases and structure.",
+   "keyPoints": "DNA: deoxyribose, thymine, double helix. RNA: ribose, uracil, usually single stranded, with mRNA, tRNA and rRNA types.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:832158cf2dcb73b4",
+   "conceptId": "C-ff23a7a1-056b-4bae-a15e-13ad0edf7867",
+   "label": "Nutrients",
+   "question": "Classify nutrients and give the energy yield of each macronutrient.",
+   "keyPoints": "Macronutrients: carbohydrate 4 kcal/g, protein 4 kcal/g, fat 9 kcal/g. Micronutrients: vitamins and minerals. Water is also essential.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:af6e599c5947903e",
+   "conceptId": "C-189dbaad-fa43-48bf-80f3-8f6738f4f49c",
+   "label": "Optics of the eye",
+   "question": "Define myopia, hypermetropia and presbyopia and their corrective lenses.",
+   "keyPoints": "Myopia: image focuses in front of the retina, corrected by concave lens. Hypermetropia: behind the retina, convex lens. Presbyopia: age-related loss of accommodation, convex lens for near.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:b20d17a2c4681ca5",
+   "conceptId": "C-915d89cf-e95c-4b93-97ef-2a988e557eac",
+   "label": "Orbit",
+   "question": "Name the structures passing through the superior orbital fissure and the optic canal.",
+   "keyPoints": "Superior orbital fissure: oculomotor, trochlear, abducent, lacrimal, frontal and nasociliary nerves, superior ophthalmic vein. Optic canal: optic nerve and ophthalmic artery.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:5460c3228ca69e80",
+   "conceptId": "C-6edb7734-7e12-4fa7-915a-d3299dcd17bb",
+   "label": "Pancreatic exocrine secretion",
+   "question": "Name the pancreatic enzymes and how they are kept inactive until reaching the gut.",
+   "keyPoints": "Proteases (trypsinogen, chymotrypsinogen), amylase, lipase. Proteases are released as zymogens; enterokinase activates trypsinogen in the duodenum, and trypsin then activates the others.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:ba20f9c8e1eb0f52",
+   "conceptId": "C-9f13c669-ef1b-4950-b382-34719d38383f",
+   "label": "Parathyroid glands",
+   "question": "State the actions of parathyroid hormone.",
+   "keyPoints": "Raises serum calcium: increases bone resorption, increases renal calcium reabsorption, decreases renal phosphate reabsorption, and increases renal activation of vitamin D.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:1fe242e9f5ace01f",
+   "conceptId": "C-f324da9d-45fc-42f2-b54a-e2843363e211",
+   "label": "Parturition",
+   "question": "Explain the positive feedback that drives labour.",
+   "keyPoints": "Cervical stretch triggers oxytocin release (Ferguson reflex); oxytocin with prostaglandins strengthens contractions, causing further stretch until delivery.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:7e1fbf2c5e4df600",
+   "conceptId": "C-4b72fc95-9e9b-43b0-941e-e4071d44aa68",
+   "label": "Pathology",
+   "question": "Define aetiology, pathogenesis, morphological change and clinical significance.",
+   "keyPoints": "Aetiology is the cause; pathogenesis the sequence of events from cause to disease; morphological changes the structural alterations; clinical significance the resulting signs, symptoms and course.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:322dc02b424a4618",
+   "conceptId": "C-25979f9e-dcb5-4c07-a918-58cbd9184761",
+   "label": "Pelvic viscera",
+   "question": "Name the pelvic viscera in the female from front to back.",
+   "keyPoints": "Urinary bladder, uterus with vagina, rectum.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:8e93cb14a9ea16d2",
+   "conceptId": "C-66424e48-1a18-419d-9cb9-d9ca896d0d06",
+   "label": "Peritoneum",
+   "question": "Distinguish intraperitoneal and retroperitoneal organs with examples.",
+   "keyPoints": "Intraperitoneal organs are wrapped by peritoneum with a mesentery (stomach, jejunum, transverse colon). Retroperitoneal organs lie behind it (kidneys, pancreas except tail, ascending and descending colon).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:d2bd1a4c31ff0cd0",
+   "conceptId": "C-54340ace-104e-49c5-874b-5a00c1502754",
+   "label": "Pharmacodynamics",
+   "question": "Define agonist, antagonist, potency and efficacy.",
+   "keyPoints": "Agonist activates a receptor; antagonist blocks it without activation. Potency is the dose needed for an effect (EC50); efficacy is the maximal effect achievable.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:23ed99fbb9a9b227",
+   "conceptId": "C-5001a553-0e21-4cc9-9041-7c595e5fcb06",
+   "label": "Pharmacokinetics",
+   "question": "Define half-life and state how many half-lives a drug takes to reach steady state.",
+   "keyPoints": "Half-life is the time for plasma concentration to fall by half. Steady state is reached after about 4–5 half-lives of regular dosing.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:2a0cf8d594329ecd",
+   "conceptId": "C-b11b1f64-ad11-4fa2-b6cd-d2c02ccb3d41",
+   "label": "Pharmacology",
+   "question": "Define pharmacokinetics and pharmacodynamics.",
+   "keyPoints": "Pharmacokinetics is what the body does to the drug (absorption, distribution, metabolism, excretion); pharmacodynamics is what the drug does to the body (mechanism and effects).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:20ad0e9184cda852",
+   "conceptId": "C-ca62283b-d1dd-4c44-b6d1-0feba41b2fa1",
+   "label": "Pharynx",
+   "question": "Name the parts of the pharynx and the structures that open into each.",
+   "keyPoints": "Nasopharynx (Eustachian tubes, choanae), oropharynx (oral cavity, tonsils), laryngopharynx (larynx, oesophagus).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:b7e079d4c3ca7fef",
+   "conceptId": "C-aab0f877-59bc-4753-a8df-a0457d082ab4",
+   "label": "Pituitary gland",
+   "question": "List the anterior and posterior pituitary hormones.",
+   "keyPoints": "Anterior: GH, prolactin, TSH, ACTH, FSH, LH. Posterior (stored, made in hypothalamus): ADH (vasopressin) and oxytocin.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:a5d3017b2cde9766",
+   "conceptId": "C-2fcaaea4-5909-48b7-8c9a-ab152b6449bf",
+   "label": "Placenta and fetal development",
+   "question": "List the functions of the placenta.",
+   "keyPoints": "Gas exchange, nutrition, excretion of fetal wastes, hormone production (hCG, progesterone, oestrogens, hPL), barrier and transfer of IgG.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:c6c4511a9cdef0ca",
+   "conceptId": "C-c1ec079a-b2b3-43f7-be0b-751dc99ecff5",
+   "label": "Platelets",
+   "question": "Describe the three steps of platelet plug formation.",
+   "keyPoints": "Adhesion to exposed collagen via von Willebrand factor (GPIb), activation and release of ADP and thromboxane A2, aggregation via fibrinogen bridging GPIIb/IIIa.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:86b3ee1281235cfe",
+   "conceptId": "C-a354e0e4-9638-44d8-876b-87ba9ecacf14",
+   "label": "Pregnancy",
+   "question": "List the main physiological changes of pregnancy in the cardiovascular and blood systems.",
+   "keyPoints": "Plasma volume and cardiac output rise (about 40%), red cell mass rises less (physiological anaemia), systemic vascular resistance falls, and clotting factors rise (hypercoagulable state).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:67b340e86a7cb2dd",
+   "conceptId": "C-164ce1db-de7e-4248-b2bb-40e1f97d1829",
+   "label": "Proteins",
+   "question": "Define the four levels of protein structure.",
+   "keyPoints": "Primary (amino acid sequence), secondary (alpha helix, beta sheet by hydrogen bonds), tertiary (3D folding of one chain), quaternary (assembly of subunits).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:ad43eb30e994d731",
+   "conceptId": "C-e8fc50ee-ac3a-41d0-b47e-98b76289d60d",
+   "label": "Pulmonary compliance and gas exchange",
+   "question": "Define lung compliance and name the factors that determine gas diffusion across the alveolar membrane.",
+   "keyPoints": "Compliance is volume change per unit pressure change. Diffusion depends on surface area, membrane thickness, partial pressure gradient and gas solubility (Fick's law).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:34c31b7802037c67",
+   "conceptId": "C-9bff84ee-8e2f-49ca-959e-3588e2911758",
+   "label": "Red cell count",
+   "question": "Give the normal red cell count and name causes of a raised count.",
+   "keyPoints": "About 4.5–5.5 million/µL in men and 4–5 million/µL in women. Raised in high altitude, chronic hypoxia, dehydration and polycythaemia vera.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:6842f193e0c47ad5",
+   "conceptId": "C-bc3f0fef-fb14-4b5e-b3f2-206d655df3c7",
+   "label": "Red cell indices",
+   "question": "Define MCV, MCH and MCHC and how MCV classifies anaemia.",
+   "keyPoints": "MCV is mean cell volume; MCH mean haemoglobin per cell; MCHC haemoglobin concentration per cell. Low MCV is microcytic, normal is normocytic, high is macrocytic.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:2cd431c19d311da4",
+   "conceptId": "C-b8544d1a-dbec-43d0-ac75-1a2fa592a3ff",
+   "label": "Respectful maternity care",
+   "question": "State the core principles of respectful maternity care.",
+   "keyPoints": "Freedom from harm and ill-treatment, consent and information, privacy and confidentiality, dignity, equity without discrimination, timely care, liberty and choice of companion.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:ea70a9d525736700",
+   "conceptId": "C-36967369-44ee-4847-a9ad-54e42615161d",
+   "label": "Respiratory system",
+   "question": "Divide the airway into conducting and respiratory zones.",
+   "keyPoints": "Conducting: nose to terminal bronchioles (no gas exchange, anatomical dead space). Respiratory: respiratory bronchioles, alveolar ducts and alveoli.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:7faebc4db02c5b49",
+   "conceptId": "C-6fed1710-5c0e-47ab-b713-b395720b1236",
+   "label": "Sensory receptors",
+   "question": "Classify sensory receptors by adaptation with examples.",
+   "keyPoints": "Rapidly adapting (Pacinian and Meissner corpuscles) signal change; slowly adapting (Merkel discs, Ruffini endings, muscle spindles, pain receptors) signal sustained stimuli.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:dcffcf67c0864ae5",
+   "conceptId": "C-979da4ed-0f86-4781-af21-cd4d0abf3114",
+   "label": "Serological tests",
+   "question": "Name four types of serological test and what each detects.",
+   "keyPoints": "Agglutination (antibody to particulate antigen, e.g. Widal), precipitation (soluble antigen), ELISA (antigen or antibody by enzyme-linked detection), immunochromatography (rapid tests).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:fe3d726659d627c2",
+   "conceptId": "C-d7d9ffed-4ed0-4e03-8e1a-82a472889957",
+   "label": "Skin histology",
+   "question": "List the layers of the epidermis from deep to superficial.",
+   "keyPoints": "Stratum basale, spinosum, granulosum, lucidum (thick skin only), corneum.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:d84cfb5bf8a93b1c",
+   "conceptId": "C-b7ed754f-295a-4624-90da-bf47293b9f1e",
+   "label": "Social determinants of health",
+   "question": "Give five social determinants of health.",
+   "keyPoints": "Income, education, occupation, housing and living conditions, access to health care, social support, gender and caste or social status.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:18e2d5e4180f8d17",
+   "conceptId": "C-f1518627-ff04-4e62-8c35-a6cb50b83e92",
+   "label": "Somatic sensation",
+   "question": "List the modalities of somatic sensation and their pathways.",
+   "keyPoints": "Fine touch, vibration and proprioception by dorsal columns; pain, temperature and crude touch by the spinothalamic tracts; unconscious proprioception by spinocerebellar tracts.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:d1555fd29993bcc5",
+   "conceptId": "C-9d978c84-6555-496d-943f-16e358baa9fb",
+   "label": "Spinal cord pathways",
+   "question": "Which tracts carry fine touch and pain, and where does each cross?",
+   "keyPoints": "Dorsal column–medial lemniscus (fine touch, vibration, proprioception) crosses in the medulla; spinothalamic (pain, temperature) crosses within one or two spinal segments of entry.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:e75af8d5477cd831",
+   "conceptId": "C-1f869f0c-e20d-43b1-94cf-c21dab94e88c",
+   "label": "Spinal cord sectional anatomy",
+   "question": "Describe the arrangement of grey and white matter in a cross-section of the spinal cord.",
+   "keyPoints": "Central H-shaped grey matter with dorsal (sensory), ventral (motor) and, in T1–L2, lateral (sympathetic) horns; surrounding white matter in dorsal, lateral and ventral columns.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:6b04ec3f7cf77b6b",
+   "conceptId": "C-5b56177b-a601-4e90-ab6b-488b116956cd",
+   "label": "Stem cells",
+   "question": "Distinguish totipotent, pluripotent and multipotent stem cells with an example of each.",
+   "keyPoints": "Totipotent (zygote) forms embryo and placenta; pluripotent (inner cell mass, embryonic stem cells) forms all three germ layers; multipotent (haematopoietic stem cells) forms cells of one lineage family.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:fceac7b3fcae2422",
+   "conceptId": "C-e132c81b-ccd6-40da-b4b0-d36ffdcfe6fe",
+   "label": "Synapse",
+   "question": "List the steps of chemical synaptic transmission.",
+   "keyPoints": "Action potential reaches terminal, voltage-gated Ca2+ entry, vesicle exocytosis, transmitter binds postsynaptic receptors, postsynaptic potential, transmitter removed by reuptake, enzymes or diffusion.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:2cf2b2a8cb44b321",
+   "conceptId": "C-f822df0f-9571-4904-aa38-e5c690b180a2",
+   "label": "Thermoregulation",
+   "question": "Describe how the body responds to cold.",
+   "keyPoints": "Hypothalamic set point detects cooling; vasoconstriction, piloerection, shivering, non-shivering thermogenesis (brown fat in infants, thyroid and sympathetic effects) and behavioural changes conserve and produce heat.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:ded5ba2588673dcb",
+   "conceptId": "C-4468ae1c-c203-4120-a221-4f1c26b1d1c4",
+   "label": "Thrombosis",
+   "question": "State Virchow's triad.",
+   "keyPoints": "Endothelial injury, abnormal blood flow (stasis or turbulence), and hypercoagulability.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:ad50bd37d572cf65",
+   "conceptId": "C-c38e21df-0b56-408b-9824-7079a7949a9f",
+   "label": "Thyroid gland",
+   "question": "Outline the steps of thyroid hormone synthesis.",
+   "keyPoints": "Iodide trapping (Na+/I− symporter), oxidation by thyroid peroxidase, organification onto thyroglobulin tyrosines (MIT, DIT), coupling to T3 and T4, storage in colloid, release by proteolysis.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:15e7d763db00d713",
+   "conceptId": "C-a3e51d73-dcb4-4020-bd8e-e4d6c422d068",
+   "label": "Trace elements",
+   "question": "Name four trace elements with one deficiency feature each.",
+   "keyPoints": "Iron (microcytic anaemia), iodine (goitre), zinc (poor wound healing, acrodermatitis), copper (anaemia, Menkes disease), selenium (cardiomyopathy).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:d7499335119f49db",
+   "conceptId": "C-60525ccd-c657-4e19-bdd1-6b852a860524",
+   "label": "Transmission of infection",
+   "question": "List the links in the chain of infection.",
+   "keyPoints": "Agent, reservoir, portal of exit, mode of transmission (direct or indirect), portal of entry, susceptible host.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:851545ef2cd3acae",
+   "conceptId": "C-2d6dbc72-6158-415b-8587-1313de6e841f",
+   "label": "Transport of respiratory gases",
+   "question": "State how oxygen and carbon dioxide are carried in blood.",
+   "keyPoints": "O2: about 98% bound to haemoglobin, the rest dissolved. CO2: about 70% as bicarbonate, 20–23% as carbamino compounds, 7–10% dissolved.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:10466f26af571efc",
+   "conceptId": "C-36dcbf56-6a0b-4022-9323-2328ccda466f",
+   "label": "Triglyceride metabolism",
+   "question": "Describe how stored triglycerides are mobilised in fasting.",
+   "keyPoints": "Hormone-sensitive lipase (activated by glucagon and adrenaline, inhibited by insulin) releases fatty acids and glycerol; fatty acids undergo beta-oxidation, glycerol goes to gluconeogenesis.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:104207911437dcf0",
+   "conceptId": "C-2ee83d3f-981d-42f3-a3f9-59187e9c0041",
+   "label": "Urine formation",
+   "question": "Name the three processes of urine formation.",
+   "keyPoints": "Glomerular filtration, tubular reabsorption and tubular secretion.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:d4c421944ae176cc",
+   "conceptId": "C-3b1bb622-41f0-4cef-83f3-6020dff8c1ce",
+   "label": "Vitamins",
+   "question": "List the fat-soluble vitamins and one deficiency feature of each.",
+   "keyPoints": "A (night blindness), D (rickets, osteomalacia), E (haemolysis, neuropathy), K (bleeding from low clotting factors II, VII, IX, X).",
+   "kind": "recall",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:ed444acb8a7f18c6",
+   "conceptId": "C-075d073b-8417-446e-af88-001e69a29178",
+   "label": "Wound healing",
+   "question": "Compare healing by primary and secondary intention.",
+   "keyPoints": "Primary: clean, apposed edges, little granulation tissue, small scar. Secondary: large gaps, abundant granulation tissue, wound contraction by myofibroblasts, larger scar.",
+   "kind": "explain",
+   "guidelineSensitive": false
+  },
+  {
+   "promptId": "rp:c8eabc2f07568731",
+   "conceptId": "C-9840d126-a15d-4ade-87e2-32a4b24eea0f",
+   "label": "Xenobiotic metabolism",
+   "question": "Describe phase I and phase II drug metabolism.",
+   "keyPoints": "Phase I (oxidation, reduction, hydrolysis; mainly cytochrome P450) adds or exposes a polar group. Phase II conjugates (glucuronide, sulfate, acetyl, glutathione) to make the compound water-soluble for excretion.",
+   "kind": "recall",
+   "guidelineSensitive": false
+  }
+ ]
+}
