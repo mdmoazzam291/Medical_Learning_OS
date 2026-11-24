@@ -27,6 +27,13 @@
    "discriminator": "Acute scrotum is painful and urgent (torsion); hydrocele is painless and transilluminates"
   },
   {
+   "conceptIdA": "C-27ebe127-1aa4-4513-be55-50277fbc6c14",
+   "conceptIdB": "C-3cc1e893-966c-4ae7-8abd-245c38a8cbb0",
+   "labelA": "Acute suppurative otitis media",
+   "labelB": "Otitis media with effusion",
+   "discriminator": "Acute otitis media: ear pain, fever, red bulging drum. Otitis media with effusion: painless, dull retracted drum with fluid and conductive hearing loss"
+  },
+  {
    "conceptIdA": "C-069f1d4b-b6f0-470c-89f1-214ceca655a8",
    "conceptIdB": "C-720774b8-d18d-429a-891e-028c93fff261",
    "labelA": "Adrenal insufficiency",
@@ -39,6 +46,13 @@
    "labelA": "Adrenergic drugs",
    "labelB": "Cholinergic drugs",
    "discriminator": "Adrenergic drugs act on sympathetic receptors; cholinergic on parasympathetic"
+  },
+  {
+   "conceptIdA": "C-4aa529b9-53e9-4dc2-9a58-651c3ed22aaf",
+   "conceptIdB": "C-6adbce4f-1611-4095-ac1c-36857807178c",
+   "labelA": "Alcohol intoxication",
+   "labelB": "Opioid analgesics",
+   "discriminator": "Opioid toxicity: pinpoint pupils, respiratory depression, reversed by naloxone. Alcohol intoxication: alcohol smell, ataxia, normal or dilated pupils; check glucose and head injury"
   },
   {
    "conceptIdA": "C-57abfde3-0b0f-4b9f-bf19-de7b4b2ae62d",
@@ -109,6 +123,13 @@
    "labelA": "Anxiety disorders",
    "labelB": "Depression",
    "discriminator": "Depression: low mood and anhedonia; anxiety: worry and autonomic arousal"
+  },
+  {
+   "conceptIdA": "C-61803e8b-3ed1-4577-934d-a662481abb19",
+   "conceptIdB": "C-c68b6fe1-0d9b-4c4b-8e69-4564a55362e3",
+   "labelA": "Aplastic anaemia",
+   "labelB": "Acute lymphoblastic leukaemia",
+   "discriminator": "Both cause pancytopenia. ALL: blasts, lymphadenopathy, hepatosplenomegaly, bone pain, packed marrow. Aplastic anaemia: no organomegaly, hypocellular fatty marrow"
   },
   {
    "conceptIdA": "C-749e5c60-ad07-4688-82a0-0f1e17fc9f68",
@@ -244,6 +265,13 @@
    "discriminator": "Adaptations are reversible changes in cell size or type; dysplasia is disordered growth that may precede cancer"
   },
   {
+   "conceptIdA": "C-e66b9721-0dd1-45c7-b80b-bd6e2be988cf",
+   "conceptIdB": "C-edfdfde2-0e99-46fe-9148-f07402ccb6b0",
+   "labelA": "Cervical cancer",
+   "labelB": "Endometrial carcinoma",
+   "discriminator": "Cervical cancer: younger women, HPV-related, postcoital bleeding, visible cervical lesion. Endometrial carcinoma: postmenopausal bleeding, linked to unopposed oestrogen, obesity and diabetes"
+  },
+  {
    "conceptIdA": "C-64846678-af73-4840-9803-98f42c607844",
    "conceptIdB": "C-bd6f2630-3461-4e98-b6db-6474e07ceb55",
    "labelA": "Cholesterol metabolism",
@@ -300,6 +328,13 @@
    "discriminator": "Radial nerve injury gives wrist drop; claw hand follows ulnar or median-ulnar loss"
   },
   {
+   "conceptIdA": "C-8eb3ea18-003a-4759-a2b8-1ce487911f5c",
+   "conceptIdB": "C-d336f144-533b-42e0-b774-1eca34b08427",
+   "labelA": "Colorectal carcinoma",
+   "labelB": "Inflammatory bowel disease",
+   "discriminator": "Change in bowel habit, rectal bleeding and iron deficiency in an older adult suggest colorectal cancer; long-standing colitis itself raises cancer risk and needs surveillance"
+  },
+  {
    "conceptIdA": "C-61e37073-b7c8-4b3a-8ce8-2d3f11457105",
    "conceptIdB": "C-7babeef7-2657-4f54-8169-e9d4366c31eb",
    "labelA": "Croup",
@@ -321,6 +356,13 @@
    "discriminator": "Urticaria is transient wheals; drug reactions range from rashes to SJS/TEN with a drug link"
   },
   {
+   "conceptIdA": "C-68eb5aa1-15c4-4572-8cb4-49d4e09176a8",
+   "conceptIdB": "C-9815a56b-753b-4549-9dd6-9e647c7e2a83",
+   "labelA": "Cutaneous squamous cell carcinoma",
+   "labelB": "Basal cell carcinoma",
+   "discriminator": "Basal cell: pearly nodule with rolled edge and telangiectasia, locally invasive, rarely metastasises. Squamous cell: keratotic or ulcerated lesion that can metastasise to nodes"
+  },
+  {
    "conceptIdA": "C-62be3e4a-84c1-4b05-a716-e686e8fd7530",
    "conceptIdB": "C-feed7858-a94a-459f-9ba4-386f99db6802",
    "labelA": "Cyanosis",
@@ -333,6 +375,13 @@
    "labelA": "Delirium",
    "labelB": "Dementia",
    "discriminator": "Delirium is acute and fluctuating with inattention; dementia is chronic and progressive"
+  },
+  {
+   "conceptIdA": "C-7932594e-e1b7-42ab-afb0-2c62a1f7b990",
+   "conceptIdB": "C-7eac8e66-d06a-4371-bc58-a7c761430d9d",
+   "labelA": "Dementia",
+   "labelB": "Depression",
+   "discriminator": "Depressive pseudodementia: rapid onset, low mood first, 'don't know' answers, patient complains of memory loss. Dementia: insidious, confabulation, patient often unaware"
   },
   {
    "conceptIdA": "C-b3c08dab-01b8-42c3-9a29-581488a11e0e",
@@ -354,6 +403,13 @@
    "labelA": "Diabetic ketoacidosis",
    "labelB": "Hyperosmolar hyperglycaemic state",
    "discriminator": "DKA has ketosis and acidosis; HHS has extreme hyperglycaemia and osmolality without significant ketosis"
+  },
+  {
+   "conceptIdA": "C-a5110e62-bd5c-42fd-b8bf-b59741f34c81",
+   "conceptIdB": "C-f97c8419-1017-4459-a2c1-67eae7d11a48",
+   "labelA": "Diabetic retinopathy",
+   "labelB": "Retinal vascular occlusion",
+   "discriminator": "Central retinal vein occlusion: sudden painless visual loss, 'blood and thunder' fundus in one eye. Diabetic retinopathy: gradual, bilateral microaneurysms, dot-blot haemorrhages and exudates"
   },
   {
    "conceptIdA": "C-04af74ac-029f-4e02-8001-3d9a5b2b4a6b",
@@ -389,6 +445,13 @@
    "labelA": "Dysentery",
    "labelB": "Diarrhoea",
    "discriminator": "Dysentery has blood and mucus with tenesmus; watery diarrhoea has none"
+  },
+  {
+   "conceptIdA": "C-5b6c3164-3368-4737-8205-16983e1d6897",
+   "conceptIdB": "C-749e5c60-ad07-4688-82a0-0f1e17fc9f68",
+   "labelA": "Ectopic pregnancy",
+   "labelB": "Appendicitis",
+   "discriminator": "Both cause right iliac fossa pain in women; a pregnancy test separates them. Ectopic: missed period, vaginal bleeding, positive hCG, empty uterus on ultrasound"
   },
   {
    "conceptIdA": "C-5b6c3164-3368-4737-8205-16983e1d6897",
@@ -447,6 +510,13 @@
    "discriminator": "Epilepsy is recurrent unprovoked seizures; febrile seizures are provoked by fever in young children"
   },
   {
+   "conceptIdA": "C-7e1af8e4-b7d2-46f8-89c6-8e157ce278d9",
+   "conceptIdB": "C-9583a4d9-e46d-4ddf-b6b3-1daa832f0268",
+   "labelA": "Femoral shaft fracture",
+   "labelB": "Femoral neck fracture",
+   "discriminator": "Neck fracture: older person after minor fall, shortened externally rotated leg, risk to femoral head blood supply. Shaft fracture: high-energy trauma, large blood loss, thigh deformity"
+  },
+  {
    "conceptIdA": "C-49310e63-15a2-406b-8dff-1a85a57a4b2d",
    "conceptIdB": "C-aa86c456-dc25-4816-b038-29f8f0d73067",
    "labelA": "Fetal circulation",
@@ -487,6 +557,20 @@
    "labelA": "Gene transcription",
    "labelB": "Protein synthesis",
    "discriminator": "Transcription makes mRNA; translation makes protein from mRNA"
+  },
+  {
+   "conceptIdA": "C-57699b57-3d51-4387-804f-8e67fd55d467",
+   "conceptIdB": "C-6633209a-7dc0-493a-86b2-1207ae99bb45",
+   "labelA": "Gestational trophoblastic disease",
+   "labelB": "Abortion",
+   "discriminator": "Molar pregnancy: uterus large for dates, very high hCG, snowstorm ultrasound, early pre-eclampsia or hyperemesis. Threatened or missed abortion: uterus appropriate or small, normal or falling hCG"
+  },
+  {
+   "conceptIdA": "C-9850c4d1-fd03-499a-962f-f752122218f5",
+   "conceptIdB": "C-c1c9f47f-588a-4e63-8b7b-46d504d33dd1",
+   "labelA": "Glomerulonephritis",
+   "labelB": "Pyelonephritis",
+   "discriminator": "Glomerulonephritis: haematuria with red cell casts, hypertension, oedema, no fever. Pyelonephritis: fever, loin pain, pyuria with white cell casts, positive urine culture"
   },
   {
    "conceptIdA": "C-3b9f08e3-68f7-4b43-a44d-ad6556fcd5f7",
@@ -559,11 +643,25 @@
    "discriminator": "Health promotion is the broad strategy; health education is one of its tools"
   },
   {
+   "conceptIdA": "C-49bd0eb3-bf9f-44e7-bd07-b94772312c2d",
+   "conceptIdB": "C-d62a498f-4352-4463-87dd-ff0384745136",
+   "labelA": "Hepatocellular carcinoma",
+   "labelB": "Cirrhosis",
+   "discriminator": "Sudden decompensation, weight loss or a new liver mass in a person with cirrhosis suggests hepatocellular carcinoma; cirrhosis needs ultrasound (with or without AFP) surveillance"
+  },
+  {
    "conceptIdA": "C-01baff8e-b4ca-4cb5-9c0a-102574fbdcb2",
    "conceptIdB": "C-e7ba1170-ad03-451e-b2bc-dafbc6f3ee18",
    "labelA": "Herd immunity",
    "labelB": "Humoral immunity",
    "discriminator": "Humoral immunity protects the individual; herd immunity protects the population"
+  },
+  {
+   "conceptIdA": "C-921778b5-e1de-4439-9c14-1d3166587fb9",
+   "conceptIdB": "C-cf50b0f4-8f11-443c-9063-2a68cee76a3a",
+   "labelA": "Hookworm infection",
+   "labelB": "Iron deficiency anaemia",
+   "discriminator": "Hookworm causes chronic blood loss and is a common cause of iron deficiency in India; stool examination finds eggs, and deworming is part of anaemia control"
   },
   {
    "conceptIdA": "C-badab649-9c8d-43b9-b46c-8efb8d94aba9",
@@ -578,6 +676,13 @@
    "labelA": "Hyperandrogenism",
    "labelB": "Polycystic ovary syndrome",
    "discriminator": "PCOS is the syndrome with anovulation; hyperandrogenism is one feature of many causes"
+  },
+  {
+   "conceptIdA": "C-2f39b9a5-3ef7-4c66-9e26-26a866326a0b",
+   "conceptIdB": "C-57699b57-3d51-4387-804f-8e67fd55d467",
+   "labelA": "Hyperemesis gravidarum",
+   "labelB": "Gestational trophoblastic disease",
+   "discriminator": "Severe vomiting in early pregnancy with a uterus large for dates and very high hCG suggests a molar pregnancy; ultrasound separates it from hyperemesis gravidarum"
   },
   {
    "conceptIdA": "C-3bc32ba4-cb3f-45bd-98b9-8d99b9b7ba7d",
@@ -630,6 +735,13 @@
   },
   {
    "conceptIdA": "C-797b3b93-443d-4175-acfe-765a45a748b3",
+   "conceptIdB": "C-8df81be3-aa74-4e43-90ca-694f1c33efdc",
+   "labelA": "Infarction",
+   "labelB": "Gangrene",
+   "discriminator": "Infarction is ischaemic necrosis from blocked supply; gangrene is necrosis of a tissue mass, dry (mummified) or wet (with infection and putrefaction)"
+  },
+  {
+   "conceptIdA": "C-797b3b93-443d-4175-acfe-765a45a748b3",
    "conceptIdB": "C-8d9c97af-800d-41dd-b03c-981376c7f843",
    "labelA": "Infarction",
    "labelB": "Ischaemia",
@@ -662,6 +774,20 @@
    "labelA": "Intertrochanteric fracture",
    "labelB": "Femoral neck fracture",
    "discriminator": "Neck fracture is intracapsular with avascular necrosis risk; intertrochanteric is extracapsular and heals well"
+  },
+  {
+   "conceptIdA": "C-3c0dc59a-c2de-4ce2-bde2-5550508bb952",
+   "conceptIdB": "C-d336f144-533b-42e0-b774-1eca34b08427",
+   "labelA": "Intestinal tuberculosis",
+   "labelB": "Inflammatory bowel disease",
+   "discriminator": "Both cause ileocaecal ulcers. TB: transverse ulcers, caseating granulomas, necrotic nodes, chest TB. Crohn: longitudinal ulcers, skip lesions, fistulae, non-caseating granulomas"
+  },
+  {
+   "conceptIdA": "C-a2adf544-5ee4-4719-a0ee-f8ab62dc4f46",
+   "conceptIdB": "C-a3aa9ce0-b811-463a-98cc-9f5cfd298bc0",
+   "labelA": "Ischaemic heart disease",
+   "labelB": "Pericardial disease",
+   "discriminator": "Pericarditis pain is sharp, worse lying down and better sitting forward, with a friction rub and widespread concave ST elevation; ischaemic pain is pressure-like with regional ECG changes"
   },
   {
    "conceptIdA": "C-20fd4723-19f0-480c-a675-6370bab9ecd2",
@@ -714,10 +840,24 @@
   },
   {
    "conceptIdA": "C-26a1135f-6398-4a62-8d1c-0e159c8f40db",
+   "conceptIdB": "C-cf8a6389-ac3e-480f-9781-aff248b6ac34",
+   "labelA": "Leiomyoma",
+   "labelB": "Endometriosis",
+   "discriminator": "Leiomyoma: enlarged irregular uterus with heavy menstrual bleeding. Endometriosis: cyclical pain, dysmenorrhoea, dyspareunia and infertility, often with a normal-sized uterus"
+  },
+  {
+   "conceptIdA": "C-26a1135f-6398-4a62-8d1c-0e159c8f40db",
    "conceptIdB": "C-c95c9340-f9c7-48cb-8792-31142b9b9c45",
    "labelA": "Leiomyoma",
    "labelB": "Leiomyosarcoma",
    "discriminator": "Leiomyoma is benign; leiomyosarcoma is the rare malignant counterpart"
+  },
+  {
+   "conceptIdA": "C-26a1135f-6398-4a62-8d1c-0e159c8f40db",
+   "conceptIdB": "C-de92ea28-cd9b-4d83-8f57-7d6d07727aac",
+   "labelA": "Leiomyoma",
+   "labelB": "Ovarian tumours",
+   "discriminator": "Both present as pelvic masses. Fibroids move with the cervix and are part of the uterus; ovarian masses are separate from the uterus, with a groove between them on examination"
   },
   {
    "conceptIdA": "C-2de1b44e-ee2b-4ef4-a97d-5b4232a00d3b",
@@ -741,11 +881,39 @@
    "discriminator": "Low birth weight is a weight under 2.5 kg; FGR is failure to reach growth potential"
   },
   {
+   "conceptIdA": "C-6ecca386-f9b5-47d4-9411-6a4944ffdaa9",
+   "conceptIdB": "C-a3b77de9-1005-465d-98ac-0b47d0fc7b45",
+   "labelA": "Lung carcinoma",
+   "labelB": "Pulmonary tuberculosis",
+   "discriminator": "Both cause cough, haemoptysis and weight loss. Older smokers with a mass or hilar lesion and no response to TB treatment need investigation for lung cancer"
+  },
+  {
    "conceptIdA": "C-3f1c18af-8496-4543-852d-7d3612bb594c",
    "conceptIdB": "C-5d75462b-933f-4ade-8982-5804f31c0ce8",
    "labelA": "Lymphangitis",
    "labelB": "Lymphoedema",
    "discriminator": "Lymphoedema is chronic non-pitting swelling; lymphangitis is acute infection with red streaks"
+  },
+  {
+   "conceptIdA": "C-5d75462b-933f-4ade-8982-5804f31c0ce8",
+   "conceptIdB": "C-ac2adcac-4b0f-4a98-8a25-f80f0086542c",
+   "labelA": "Lymphoedema",
+   "labelB": "Lymphatic filariasis",
+   "discriminator": "Filariasis is a common cause of lymphoedema in endemic India; diagnose by night blood smear or antigen test and treat with mass drug administration"
+  },
+  {
+   "conceptIdA": "C-5d75462b-933f-4ade-8982-5804f31c0ce8",
+   "conceptIdB": "C-9031664e-3387-4b66-bbff-77de566ac960",
+   "labelA": "Lymphoedema",
+   "labelB": "Oedema",
+   "discriminator": "Most oedema is pitting from raised capillary pressure or low oncotic pressure; lymphoedema is from lymphatic obstruction, becoming non-pitting with skin thickening (Stemmer sign)"
+  },
+  {
+   "conceptIdA": "C-eb68b0c6-88ff-4df8-9d4e-c8f96b44ea4a",
+   "conceptIdB": "C-f6228a56-6335-4d0d-93ac-e6f9c6b0e49d",
+   "labelA": "Malaria",
+   "labelB": "Visceral leishmaniasis",
+   "discriminator": "Both cause fever and splenomegaly. Kala-azar: prolonged fever, massive spleen, pancytopenia, skin darkening, rK39 positive. Malaria: paroxysmal fever with parasites on smear"
   },
   {
    "conceptIdA": "C-2d5b4b53-d06e-4e59-978d-96e13e04dd79",
@@ -763,10 +931,24 @@
   },
   {
    "conceptIdA": "C-26a9c011-7145-48db-8e9b-6796b02a293e",
+   "conceptIdB": "C-cf50b0f4-8f11-443c-9063-2a68cee76a3a",
+   "labelA": "Megaloblastic anaemia",
+   "labelB": "Iron deficiency anaemia",
+   "discriminator": "Iron deficiency is microcytic hypochromic; megaloblastic is macrocytic with hypersegmented neutrophils from B12 or folate deficiency"
+  },
+  {
+   "conceptIdA": "C-26a9c011-7145-48db-8e9b-6796b02a293e",
    "conceptIdB": "C-87971129-9398-4d82-bc97-18782af8b182",
    "labelA": "Megaloblastic anaemia",
    "labelB": "Microcytic anaemia",
    "discriminator": "Microcytic (low MCV) mostly iron deficiency; megaloblastic (high MCV) B12 or folate deficiency"
+  },
+  {
+   "conceptIdA": "C-964469fa-f469-4f00-ba7b-38073718a582",
+   "conceptIdB": "C-9815a56b-753b-4549-9dd6-9e647c7e2a83",
+   "labelA": "Melanoma",
+   "labelB": "Basal cell carcinoma",
+   "discriminator": "Melanoma is a pigmented lesion with ABCDE changes and high metastatic risk; pigmented basal cell carcinoma keeps a pearly rolled edge and rarely spreads"
   },
   {
    "conceptIdA": "C-7dd8c746-542b-4e78-a03d-5a88a7c45db0",
@@ -788,6 +970,13 @@
    "labelA": "Modes of death",
    "labelB": "Manner of death",
    "discriminator": "Manner is natural, accidental, suicidal or homicidal; mode is the physiological route of death"
+  },
+  {
+   "conceptIdA": "C-09b479ba-d318-4c69-8d1b-062fc187e503",
+   "conceptIdB": "C-6ca33c69-e47b-492d-abfa-c7ec2d5c8def",
+   "labelA": "Motor neuron disease",
+   "labelB": "Myasthenia gravis",
+   "discriminator": "Motor neuron disease: progressive weakness with wasting, fasciculations and mixed upper and lower motor neuron signs. Myasthenia: fatigable weakness without wasting, ptosis and diplopia"
   },
   {
    "conceptIdA": "C-09b479ba-d318-4c69-8d1b-062fc187e503",
@@ -837,6 +1026,13 @@
    "labelA": "Neoplasia",
    "labelB": "Dysplasia",
    "discriminator": "Neoplasia is autonomous growth; dysplasia is a preneoplastic change"
+  },
+  {
+   "conceptIdA": "C-8e0516ea-1827-4580-b0d2-ba4f3d0d10eb",
+   "conceptIdB": "C-b8ec9c01-860e-41a0-afe5-f27e6069ddf3",
+   "labelA": "Nephritic syndrome",
+   "labelB": "IgA nephropathy",
+   "discriminator": "IgA nephropathy gives haematuria within 1–2 days of a sore throat with normal complement; post-streptococcal nephritis follows 1–3 weeks later with low C3"
   },
   {
    "conceptIdA": "C-8e0516ea-1827-4580-b0d2-ba4f3d0d10eb",
@@ -909,6 +1105,20 @@
    "discriminator": "Chronic otitis media has a perforation and discharge; otitis media with effusion has an intact drum and fluid"
   },
   {
+   "conceptIdA": "C-7fea1949-fab7-4691-b979-613af3f720a6",
+   "conceptIdB": "C-f8435738-4b3c-4563-b93b-f45a72a85ea3",
+   "labelA": "Pancreatitis",
+   "labelB": "Cholecystitis",
+   "discriminator": "Cholecystitis: right upper quadrant pain, Murphy's sign, thickened gallbladder on ultrasound. Pancreatitis: epigastric pain to the back, lipase at least 3 times normal"
+  },
+  {
+   "conceptIdA": "C-63a4b041-8208-4455-9245-1e97572e0da5",
+   "conceptIdB": "C-a2c5f67e-9ece-4727-8cb4-22290d987c79",
+   "labelA": "Peptic ulcer disease",
+   "labelB": "Gastric carcinoma",
+   "discriminator": "Alarm features (age over 55 with new symptoms, weight loss, anaemia, vomiting, dysphagia, mass) suggest gastric cancer; any gastric ulcer is biopsied to exclude malignancy"
+  },
+  {
    "conceptIdA": "C-a36053ab-123f-4607-b2ac-732f191adbec",
    "conceptIdB": "C-ea0abc66-63f1-499d-a611-900b7866e80b",
    "labelA": "Peripheral arterial disease",
@@ -965,6 +1175,20 @@
    "discriminator": "Psoriasis: well-defined silvery plaques on extensors; eczema: ill-defined itchy patches on flexures"
   },
   {
+   "conceptIdA": "C-c1c9f47f-588a-4e63-8b7b-46d504d33dd1",
+   "conceptIdB": "C-d15e0b17-67ef-4d98-a5f7-cb7cb58e0df7",
+   "labelA": "Pyelonephritis",
+   "labelB": "Tubulointerstitial nephritis",
+   "discriminator": "Pyelonephritis is bacterial infection with positive culture. Acute interstitial nephritis is usually drug-induced: rash, fever, eosinophilia, sterile pyuria and white cell casts"
+  },
+  {
+   "conceptIdA": "C-7808faaf-0983-4818-8541-2aadeb68067e",
+   "conceptIdB": "C-c7b5c09f-1c2f-487f-b9c9-81fc54048b53",
+   "labelA": "Refractive errors",
+   "labelB": "Cataract",
+   "discriminator": "Both blur vision. Refractive error improves with a pinhole; cataract shows lens opacity and dims the red reflex, and does not fully correct with lenses"
+  },
+  {
    "conceptIdA": "C-59d3b8ab-2a28-40b2-b49b-83288bd1bb1f",
    "conceptIdB": "C-9918b646-21a3-466d-a289-5d28564adf54",
    "labelA": "Renal regulation of fluid, electrolytes and acid-base",
@@ -986,6 +1210,20 @@
    "discriminator": "Osteoarthritis: degenerative, worse with use; rheumatoid: inflammatory, morning stiffness, symmetric small joints"
   },
   {
+   "conceptIdA": "C-24c185be-b0f4-4db0-81ab-ce1b72004da9",
+   "conceptIdB": "C-e0f1e127-87dc-41c9-aa90-9de3d29a9535",
+   "labelA": "Rheumatoid arthritis",
+   "labelB": "Systemic lupus erythematosus",
+   "discriminator": "Both cause symmetric small-joint arthritis. SLE arthritis is non-erosive, with rash, cytopenias, renal disease and anti-dsDNA. Rheumatoid arthritis is erosive with RF and anti-CCP"
+  },
+  {
+   "conceptIdA": "C-5a1c069f-b8c3-48b3-a741-02d8e7c8d8a2",
+   "conceptIdB": "C-60214ec4-a241-4b8e-bd4b-29c35fd67ed6",
+   "labelA": "Scaphoid fracture",
+   "labelB": "Distal radius fracture",
+   "discriminator": "Both follow a fall on the outstretched hand. Scaphoid: anatomical snuffbox tenderness, early X-ray may be normal, risk of avascular necrosis. Distal radius: visible deformity on X-ray"
+  },
+  {
    "conceptIdA": "C-1aa39154-2c33-4727-9aeb-2280f7fa6fb8",
    "conceptIdB": "C-3b8bff0a-01de-4992-8d36-6aa6557fe861",
    "labelA": "Schizophrenia",
@@ -998,6 +1236,13 @@
    "labelA": "Scleritis",
    "labelB": "Episcleritis",
    "discriminator": "Episcleritis is mild and blanches with phenylephrine; scleritis is painful and sight-threatening"
+  },
+  {
+   "conceptIdA": "C-2cfaedc1-57da-433e-b8f2-5933441f58c3",
+   "conceptIdB": "C-f42d7efc-54dd-4dee-b592-c0746d7af247",
+   "labelA": "Scorpion sting",
+   "labelB": "Snakebite",
+   "discriminator": "Snakebite: neurotoxic (ptosis, paralysis) or haemotoxic (bleeding, 20-minute clotting test) envenomation treated with antivenom. Scorpion sting: autonomic storm, hypertension and pulmonary oedema treated with prazosin"
   },
   {
    "conceptIdA": "C-12faa4d0-d453-4401-be67-fa5b77b94a7a",
@@ -1084,6 +1329,20 @@
    "discriminator": "Syringomyelia: cape-like loss of pain and temperature; SCD: dorsal column and corticospinal loss from B12 deficiency"
   },
   {
+   "conceptIdA": "C-5c0b29fc-c025-4b70-8f4e-e704fb4f3cb8",
+   "conceptIdB": "C-badab649-9c8d-43b9-b46c-8efb8d94aba9",
+   "labelA": "Testicular tumours",
+   "labelB": "Hydrocele",
+   "discriminator": "A hydrocele transilluminates and the testis may be felt separately; a testicular tumour is a firm, non-transilluminating mass of the testis itself needing ultrasound and markers"
+  },
+  {
+   "conceptIdA": "C-8a55037e-fc4f-41db-8687-3eac945f3fd2",
+   "conceptIdB": "C-cf50b0f4-8f11-443c-9063-2a68cee76a3a",
+   "labelA": "Thalassaemia",
+   "labelB": "Iron deficiency anaemia",
+   "discriminator": "Both microcytic. Iron deficiency: low ferritin, high RDW. Thalassaemia trait: normal or high ferritin, red cell count high for the haemoglobin, raised HbA2 in beta trait"
+  },
+  {
    "conceptIdA": "C-4468ae1c-c203-4120-a221-4f1c26b1d1c4",
    "conceptIdB": "C-7548bf71-830d-4b81-93ef-64923a4a69a7",
    "labelA": "Thrombosis",
@@ -1119,6 +1378,13 @@
    "discriminator": "Deafness is hearing loss; tinnitus is a perceived sound"
   },
   {
+   "conceptIdA": "C-b3d983d3-bc2b-4dbc-bad5-e0c789b9bd8f",
+   "conceptIdB": "C-c188ee66-655d-486d-a536-92cd5194e323",
+   "labelA": "Trachoma",
+   "labelB": "Conjunctivitis",
+   "discriminator": "Trachoma is chronic chlamydial conjunctivitis with follicles, upper tarsal scarring and trichiasis leading to blindness; ordinary conjunctivitis is acute and self-limiting"
+  },
+  {
    "conceptIdA": "C-bc65579e-a951-4c48-bcc0-cbe6cbb901ae",
    "conceptIdB": "C-ca2a24c4-9004-411b-9008-17dffd85707a",
    "labelA": "Turner syndrome",
@@ -1133,11 +1399,25 @@
    "discriminator": "Type 1: autoimmune insulin deficiency, ketosis-prone; type 2: insulin resistance, often obese"
   },
   {
+   "conceptIdA": "C-d0eba639-0935-4a0b-941b-0a4bf7f19632",
+   "conceptIdB": "C-f0218df1-d3ae-4ae4-afd1-2c2cd3a6224b",
+   "labelA": "Upper and lower motor neuron lesions",
+   "labelB": "Facial nerve palsy",
+   "discriminator": "Lower motor neuron facial palsy weakens the whole half of the face including the forehead; an upper motor neuron lesion spares the forehead because of bilateral cortical supply"
+  },
+  {
    "conceptIdA": "C-c5a0323d-f6e6-4c6d-bdc9-f627b3daa224",
    "conceptIdB": "C-ec957217-56cb-4b0b-8a05-d70de3ca0f95",
    "labelA": "Urinary retention",
    "labelB": "Neurogenic bladder",
    "discriminator": "Urinary retention is often obstructive; neurogenic bladder is a nerve control failure"
+  },
+  {
+   "conceptIdA": "C-28462a96-ae0c-4f3a-9bb6-dd7172490ce9",
+   "conceptIdB": "C-4b628ded-320e-4924-89aa-50f057289b62",
+   "labelA": "Uveitis",
+   "labelB": "Allergic conjunctivitis",
+   "discriminator": "Conjunctivitis: itch or discharge, diffuse redness, normal vision and pupil. Anterior uveitis: pain, photophobia, reduced vision, circumcorneal congestion, small irregular pupil"
   },
   {
    "conceptIdA": "C-28462a96-ae0c-4f3a-9bb6-dd7172490ce9",

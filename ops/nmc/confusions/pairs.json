@@ -848,5 +848,330 @@
   "a": "Amniocentesis",
   "b": "Chorionic villus sampling",
   "discriminator": "Amniocentesis samples amniotic fluid after 15 weeks; CVS samples placental villi at 10-13 weeks"
+ },
+ {
+  "a": "Nephritic syndrome",
+  "b": "Nephrotic syndrome",
+  "discriminator": "Nephritic: haematuria, hypertension, oliguria, modest proteinuria. Nephrotic: proteinuria >3.5 g/day, hypoalbuminaemia, oedema, hyperlipidaemia"
+ },
+ {
+  "a": "Type 1 diabetes mellitus",
+  "b": "Type 2 diabetes mellitus",
+  "discriminator": "Type 1: autoimmune beta-cell loss, absolute insulin deficiency, ketosis-prone. Type 2: insulin resistance with relative deficiency, usually adult and overweight"
+ },
+ {
+  "a": "Hodgkin lymphoma",
+  "b": "Non-Hodgkin lymphoma",
+  "discriminator": "Hodgkin: Reed-Sternberg cells, contiguous nodal spread, often young adults. Non-Hodgkin: no Reed-Sternberg cells, non-contiguous and extranodal spread"
+ },
+ {
+  "a": "Iron deficiency anaemia",
+  "b": "Thalassaemia",
+  "discriminator": "Both microcytic. Iron deficiency: low ferritin, high RDW. Thalassaemia trait: normal or high ferritin, red cell count high for the haemoglobin, raised HbA2 in beta trait"
+ },
+ {
+  "a": "Iron deficiency anaemia",
+  "b": "Megaloblastic anaemia",
+  "discriminator": "Iron deficiency is microcytic hypochromic; megaloblastic is macrocytic with hypersegmented neutrophils from B12 or folate deficiency"
+ },
+ {
+  "a": "Osteoarthritis",
+  "b": "Rheumatoid arthritis",
+  "discriminator": "Osteoarthritis: degenerative, weight-bearing joints and DIP, pain worse with use, short stiffness. Rheumatoid: symmetric small joints (MCP, PIP), morning stiffness over an hour, systemic features"
+ },
+ {
+  "a": "Gout",
+  "b": "Septic arthritis",
+  "discriminator": "Both cause an acute hot joint; joint aspiration decides. Gout shows negatively birefringent urate crystals; septic arthritis shows organisms and very high neutrophil count"
+ },
+ {
+  "a": "Angle-closure glaucoma",
+  "b": "Primary open-angle glaucoma",
+  "discriminator": "Angle-closure: acute painful red eye, haloes, mid-dilated pupil, very high pressure. Open-angle: painless, gradual peripheral field loss with cupping"
+ },
+ {
+  "a": "Lambert-Eaton myasthenic syndrome",
+  "b": "Myasthenia gravis",
+  "discriminator": "Myasthenia: antibodies to ACh receptors, weakness worsens with use, ocular features prominent. Lambert-Eaton: antibodies to presynaptic Ca2+ channels, strength improves briefly with use, often paraneoplastic"
+ },
+ {
+  "a": "Delirium",
+  "b": "Dementia",
+  "discriminator": "Delirium: acute onset, fluctuating attention and consciousness, usually reversible cause. Dementia: gradual onset, clear consciousness, progressive memory and cognitive decline"
+ },
+ {
+  "a": "Bipolar disorder",
+  "b": "Schizophrenia",
+  "discriminator": "Bipolar: episodes of mania and depression with return to baseline; psychosis is mood-congruent. Schizophrenia: persistent psychosis with negative symptoms and functional decline"
+ },
+ {
+  "a": "Dementia",
+  "b": "Depression",
+  "discriminator": "Depressive pseudodementia: rapid onset, low mood first, 'don't know' answers, patient complains of memory loss. Dementia: insidious, confabulation, patient often unaware"
+ },
+ {
+  "a": "Acute kidney injury",
+  "b": "Chronic kidney disease",
+  "discriminator": "AKI develops over hours to days, often reversible. CKD lasts over 3 months, with small kidneys on ultrasound (usually), anaemia and bone disease"
+ },
+ {
+  "a": "Inflammatory bowel disease",
+  "b": "Intestinal tuberculosis",
+  "discriminator": "Both cause ileocaecal ulcers. TB: transverse ulcers, caseating granulomas, necrotic nodes, chest TB. Crohn: longitudinal ulcers, skip lesions, fistulae, non-caseating granulomas"
+ },
+ {
+  "a": "Enteric fever",
+  "b": "Malaria",
+  "discriminator": "Enteric: step-ladder fever, relative bradycardia, abdominal symptoms, blood culture positive. Malaria: paroxysmal fever with chills, parasites on smear or rapid test"
+ },
+ {
+  "a": "Embolism",
+  "b": "Thrombosis",
+  "discriminator": "Thrombosis is a clot formed in place within a vessel; embolism is a mass carried by blood that lodges at a distant site"
+ },
+ {
+  "a": "Gangrene",
+  "b": "Infarction",
+  "discriminator": "Infarction is ischaemic necrosis from blocked supply; gangrene is necrosis of a tissue mass, dry (mummified) or wet (with infection and putrefaction)"
+ },
+ {
+  "a": "Hanging",
+  "b": "Strangulation",
+  "discriminator": "Hanging: oblique, non-continuous ligature mark high on the neck, body weight as force. Ligature strangulation: horizontal, continuous mark lower on the neck, external force"
+ },
+ {
+  "a": "Disinfection",
+  "b": "Sterilisation",
+  "discriminator": "Sterilisation kills all organisms including spores; disinfection removes most pathogens on objects but not necessarily spores"
+ },
+ {
+  "a": "Eczema",
+  "b": "Psoriasis",
+  "discriminator": "Psoriasis: well-demarcated plaques with silvery scale on extensor surfaces, Auspitz sign. Eczema: ill-defined itchy patches, often flexural, with oozing or lichenification"
+ },
+ {
+  "a": "Cholecystitis",
+  "b": "Pancreatitis",
+  "discriminator": "Cholecystitis: right upper quadrant pain, Murphy's sign, thickened gallbladder on ultrasound. Pancreatitis: epigastric pain to the back, lipase at least 3 times normal"
+ },
+ {
+  "a": "Appendicitis",
+  "b": "Ectopic pregnancy",
+  "discriminator": "Both cause right iliac fossa pain in women; a pregnancy test separates them. Ectopic: missed period, vaginal bleeding, positive hCG, empty uterus on ultrasound"
+ },
+ {
+  "a": "Endometriosis",
+  "b": "Leiomyoma",
+  "discriminator": "Leiomyoma: enlarged irregular uterus with heavy menstrual bleeding. Endometriosis: cyclical pain, dysmenorrhoea, dyspareunia and infertility, often with a normal-sized uterus"
+ },
+ {
+  "a": "Abortion",
+  "b": "Gestational trophoblastic disease",
+  "discriminator": "Molar pregnancy: uterus large for dates, very high hCG, snowstorm ultrasound, early pre-eclampsia or hyperemesis. Threatened or missed abortion: uterus appropriate or small, normal or falling hCG"
+ },
+ {
+  "a": "Facial nerve palsy",
+  "b": "Upper and lower motor neuron lesions",
+  "discriminator": "Lower motor neuron facial palsy weakens the whole half of the face including the forehead; an upper motor neuron lesion spares the forehead because of bilateral cortical supply"
+ },
+ {
+  "a": "Hyperkalaemia",
+  "b": "Hypokalaemia",
+  "discriminator": "Hyperkalaemia ECG: peaked T waves, wide QRS, sine wave. Hypokalaemia ECG: flat T waves, ST depression, U waves"
+ },
+ {
+  "a": "Encephalitis",
+  "b": "Meningitis",
+  "discriminator": "Meningitis: headache, neck stiffness, photophobia with preserved function early. Encephalitis: altered behaviour or consciousness, seizures and focal signs from brain parenchyma involvement"
+ },
+ {
+  "a": "Asthma",
+  "b": "Chronic obstructive pulmonary disease",
+  "discriminator": "Asthma: younger onset, variable symptoms, large bronchodilator reversibility. COPD: smokers over 40, progressive symptoms, persistent airflow limitation (post-bronchodilator FEV1/FVC below 0.7)"
+ },
+ {
+  "a": "Pneumonia",
+  "b": "Pulmonary tuberculosis",
+  "discriminator": "Pneumonia: acute fever, lobar consolidation, rapid response to antibiotics. Tuberculosis: cough over 2 weeks, weight loss, night sweats, upper lobe or cavitating lesions, sputum testing"
+ },
+ {
+  "a": "Haemophilia",
+  "b": "Immune thrombocytopenia",
+  "discriminator": "Platelet disorders (ITP) cause skin and mucosal bleeding with low platelets. Haemophilia causes deep joint and muscle bleeds with prolonged aPTT and normal platelets"
+ },
+ {
+  "a": "Acute lymphoblastic leukaemia",
+  "b": "Aplastic anaemia",
+  "discriminator": "Both cause pancytopenia. ALL: blasts, lymphadenopathy, hepatosplenomegaly, bone pain, packed marrow. Aplastic anaemia: no organomegaly, hypocellular fatty marrow"
+ },
+ {
+  "a": "Sickle cell disease",
+  "b": "Thalassaemia",
+  "discriminator": "Sickle cell: abnormal haemoglobin structure (HbS), vaso-occlusive crises. Thalassaemia: reduced globin chain synthesis, microcytosis, ineffective erythropoiesis and iron overload"
+ },
+ {
+  "a": "Sepsis",
+  "b": "Shock",
+  "discriminator": "Sepsis is organ dysfunction from a dysregulated response to infection; shock is circulatory failure with tissue hypoperfusion from any cause. Septic shock is the overlap"
+ },
+ {
+  "a": "Allergic conjunctivitis",
+  "b": "Uveitis",
+  "discriminator": "Conjunctivitis: itch or discharge, diffuse redness, normal vision and pupil. Anterior uveitis: pain, photophobia, reduced vision, circumcorneal congestion, small irregular pupil"
+ },
+ {
+  "a": "Cavernous sinus thrombosis",
+  "b": "Orbital cellulitis",
+  "discriminator": "Both cause proptosis and painful eye movements. Cavernous sinus thrombosis becomes bilateral, with cranial nerve palsies (III, IV, V1, V2, VI) and signs of sepsis"
+ },
+ {
+  "a": "Acute suppurative otitis media",
+  "b": "Otitis media with effusion",
+  "discriminator": "Acute otitis media: ear pain, fever, red bulging drum. Otitis media with effusion: painless, dull retracted drum with fluid and conductive hearing loss"
+ },
+ {
+  "a": "Epilepsy",
+  "b": "Febrile seizures",
+  "discriminator": "Febrile seizure: age 6 months to 5 years, with fever, no CNS infection, usually brief generalised and benign. Epilepsy: recurrent unprovoked seizures"
+ },
+ {
+  "a": "Rheumatoid arthritis",
+  "b": "Systemic lupus erythematosus",
+  "discriminator": "Both cause symmetric small-joint arthritis. SLE arthritis is non-erosive, with rash, cytopenias, renal disease and anti-dsDNA. Rheumatoid arthritis is erosive with RF and anti-CCP"
+ },
+ {
+  "a": "Osteomalacia and rickets",
+  "b": "Osteoporosis",
+  "discriminator": "Osteoporosis: reduced bone mass with normal mineralisation and normal calcium, phosphate and ALP. Osteomalacia: defective mineralisation, raised ALP, often low calcium or phosphate"
+ },
+ {
+  "a": "Lymphoedema",
+  "b": "Oedema",
+  "discriminator": "Most oedema is pitting from raised capillary pressure or low oncotic pressure; lymphoedema is from lymphatic obstruction, becoming non-pitting with skin thickening (Stemmer sign)"
+ },
+ {
+  "a": "Ischaemic heart disease",
+  "b": "Pericardial disease",
+  "discriminator": "Pericarditis pain is sharp, worse lying down and better sitting forward, with a friction rub and widespread concave ST elevation; ischaemic pain is pressure-like with regional ECG changes"
+ },
+ {
+  "a": "Motor neuron disease",
+  "b": "Myasthenia gravis",
+  "discriminator": "Motor neuron disease: progressive weakness with wasting, fasciculations and mixed upper and lower motor neuron signs. Myasthenia: fatigable weakness without wasting, ptosis and diplopia"
+ },
+ {
+  "a": "Glomerulonephritis",
+  "b": "Pyelonephritis",
+  "discriminator": "Glomerulonephritis: haematuria with red cell casts, hypertension, oedema, no fever. Pyelonephritis: fever, loin pain, pyuria with white cell casts, positive urine culture"
+ },
+ {
+  "a": "IgA nephropathy",
+  "b": "Nephritic syndrome",
+  "discriminator": "IgA nephropathy gives haematuria within 1–2 days of a sore throat with normal complement; post-streptococcal nephritis follows 1–3 weeks later with low C3"
+ },
+ {
+  "a": "Pyelonephritis",
+  "b": "Tubulointerstitial nephritis",
+  "discriminator": "Pyelonephritis is bacterial infection with positive culture. Acute interstitial nephritis is usually drug-induced: rash, fever, eosinophilia, sterile pyuria and white cell casts"
+ },
+ {
+  "a": "Basal cell carcinoma",
+  "b": "Cutaneous squamous cell carcinoma",
+  "discriminator": "Basal cell: pearly nodule with rolled edge and telangiectasia, locally invasive, rarely metastasises. Squamous cell: keratotic or ulcerated lesion that can metastasise to nodes"
+ },
+ {
+  "a": "Melanoma",
+  "b": "Basal cell carcinoma",
+  "discriminator": "Melanoma is a pigmented lesion with ABCDE changes and high metastatic risk; pigmented basal cell carcinoma keeps a pearly rolled edge and rarely spreads"
+ },
+ {
+  "a": "Distal radius fracture",
+  "b": "Scaphoid fracture",
+  "discriminator": "Both follow a fall on the outstretched hand. Scaphoid: anatomical snuffbox tenderness, early X-ray may be normal, risk of avascular necrosis. Distal radius: visible deformity on X-ray"
+ },
+ {
+  "a": "Femoral neck fracture",
+  "b": "Femoral shaft fracture",
+  "discriminator": "Neck fracture: older person after minor fall, shortened externally rotated leg, risk to femoral head blood supply. Shaft fracture: high-energy trauma, large blood loss, thigh deformity"
+ },
+ {
+  "a": "Opioid analgesics",
+  "b": "Alcohol intoxication",
+  "discriminator": "Opioid toxicity: pinpoint pupils, respiratory depression, reversed by naloxone. Alcohol intoxication: alcohol smell, ataxia, normal or dilated pupils; check glucose and head injury"
+ },
+ {
+  "a": "Snakebite",
+  "b": "Scorpion sting",
+  "discriminator": "Snakebite: neurotoxic (ptosis, paralysis) or haemotoxic (bleeding, 20-minute clotting test) envenomation treated with antivenom. Scorpion sting: autonomic storm, hypertension and pulmonary oedema treated with prazosin"
+ },
+ {
+  "a": "Hyperemesis gravidarum",
+  "b": "Gestational trophoblastic disease",
+  "discriminator": "Severe vomiting in early pregnancy with a uterus large for dates and very high hCG suggests a molar pregnancy; ultrasound separates it from hyperemesis gravidarum"
+ },
+ {
+  "a": "Cervical cancer",
+  "b": "Endometrial carcinoma",
+  "discriminator": "Cervical cancer: younger women, HPV-related, postcoital bleeding, visible cervical lesion. Endometrial carcinoma: postmenopausal bleeding, linked to unopposed oestrogen, obesity and diabetes"
+ },
+ {
+  "a": "Ovarian tumours",
+  "b": "Leiomyoma",
+  "discriminator": "Both present as pelvic masses. Fibroids move with the cervix and are part of the uterus; ovarian masses are separate from the uterus, with a groove between them on examination"
+ },
+ {
+  "a": "Retinal vascular occlusion",
+  "b": "Diabetic retinopathy",
+  "discriminator": "Central retinal vein occlusion: sudden painless visual loss, 'blood and thunder' fundus in one eye. Diabetic retinopathy: gradual, bilateral microaneurysms, dot-blot haemorrhages and exudates"
+ },
+ {
+  "a": "Cataract",
+  "b": "Refractive errors",
+  "discriminator": "Both blur vision. Refractive error improves with a pinhole; cataract shows lens opacity and dims the red reflex, and does not fully correct with lenses"
+ },
+ {
+  "a": "Trachoma",
+  "b": "Conjunctivitis",
+  "discriminator": "Trachoma is chronic chlamydial conjunctivitis with follicles, upper tarsal scarring and trichiasis leading to blindness; ordinary conjunctivitis is acute and self-limiting"
+ },
+ {
+  "a": "Lung carcinoma",
+  "b": "Pulmonary tuberculosis",
+  "discriminator": "Both cause cough, haemoptysis and weight loss. Older smokers with a mass or hilar lesion and no response to TB treatment need investigation for lung cancer"
+ },
+ {
+  "a": "Gastric carcinoma",
+  "b": "Peptic ulcer disease",
+  "discriminator": "Alarm features (age over 55 with new symptoms, weight loss, anaemia, vomiting, dysphagia, mass) suggest gastric cancer; any gastric ulcer is biopsied to exclude malignancy"
+ },
+ {
+  "a": "Colorectal carcinoma",
+  "b": "Inflammatory bowel disease",
+  "discriminator": "Change in bowel habit, rectal bleeding and iron deficiency in an older adult suggest colorectal cancer; long-standing colitis itself raises cancer risk and needs surveillance"
+ },
+ {
+  "a": "Hepatocellular carcinoma",
+  "b": "Cirrhosis",
+  "discriminator": "Sudden decompensation, weight loss or a new liver mass in a person with cirrhosis suggests hepatocellular carcinoma; cirrhosis needs ultrasound (with or without AFP) surveillance"
+ },
+ {
+  "a": "Lymphatic filariasis",
+  "b": "Lymphoedema",
+  "discriminator": "Filariasis is a common cause of lymphoedema in endemic India; diagnose by night blood smear or antigen test and treat with mass drug administration"
+ },
+ {
+  "a": "Visceral leishmaniasis",
+  "b": "Malaria",
+  "discriminator": "Both cause fever and splenomegaly. Kala-azar: prolonged fever, massive spleen, pancytopenia, skin darkening, rK39 positive. Malaria: paroxysmal fever with parasites on smear"
+ },
+ {
+  "a": "Hookworm infection",
+  "b": "Iron deficiency anaemia",
+  "discriminator": "Hookworm causes chronic blood loss and is a common cause of iron deficiency in India; stool examination finds eggs, and deworming is part of anaemia control"
+ },
+ {
+  "a": "Testicular tumours",
+  "b": "Hydrocele",
+  "discriminator": "A hydrocele transilluminates and the testis may be felt separately; a testicular tumour is a firm, non-transilluminating mass of the testis itself needing ultrasound and markers"
  }
 ]
