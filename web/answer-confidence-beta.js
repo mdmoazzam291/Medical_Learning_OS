@@ -20,7 +20,7 @@ let draft = null;
 async function request(path, { method = 'GET', body, retry = true } = {}) {
   const session = await auth.getSession();
   if (!session?.accessToken) throw Object.assign(new Error('not_authenticated'), { status: 401 });
-  const response = await fetch(`${cloudConfig.projectUrl}/functions/v1/study-api/answer-confidence${path}`, {
+  const response = await fetch(`${cloudConfig.apiUrl || cloudConfig.projectUrl}/functions/v1/study-api/answer-confidence${path}`, {
     method,
     headers: {
       apikey: cloudConfig.publishableKey,

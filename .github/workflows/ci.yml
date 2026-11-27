@@ -52,6 +52,34 @@ jobs:
         run: PGLITE_MODULE_URL="file://$RUNNER_TEMP/mlos-pg/node_modules/@electric-sql/pglite/dist/index.js" node scripts/concept-subject-revision-db-check.js
       - name: Verify concept identity edits
         run: PGLITE_MODULE_URL="file://$RUNNER_TEMP/mlos-pg/node_modules/@electric-sql/pglite/dist/index.js" node scripts/concept-identity-edits-db-check.js
+      - name: Verify D1 concept ports match PostgreSQL
+        run: PGLITE_MODULE_URL="file://$RUNNER_TEMP/mlos-pg/node_modules/@electric-sql/pglite/dist/index.js" node scripts/d1-concepts-parity-db-check.js
+      - name: Verify D1 owner ports match PostgreSQL
+        run: PGLITE_MODULE_URL="file://$RUNNER_TEMP/mlos-pg/node_modules/@electric-sql/pglite/dist/index.js" node scripts/d1-owner-parity-db-check.js
+      - name: Verify D1 learner administration matches PostgreSQL
+        run: PGLITE_MODULE_URL="file://$RUNNER_TEMP/mlos-pg/node_modules/@electric-sql/pglite/dist/index.js" node scripts/d1-learner-admin-parity-db-check.js
+      - name: Verify D1 infrastructure alerts match PostgreSQL
+        run: PGLITE_MODULE_URL="file://$RUNNER_TEMP/mlos-pg/node_modules/@electric-sql/pglite/dist/index.js" node scripts/d1-infrastructure-parity-db-check.js
+      - name: Verify D1 study sessions and answers match PostgreSQL (full migration chain)
+        run: PGLITE_MODULE_URL="file://$RUNNER_TEMP/mlos-pg/node_modules/@electric-sql/pglite/dist/index.js" node scripts/d1-study-parity-db-check.js
+      - name: Verify D1 study evidence projections match PostgreSQL (full migration chain)
+        run: PGLITE_MODULE_URL="file://$RUNNER_TEMP/mlos-pg/node_modules/@electric-sql/pglite/dist/index.js" node scripts/d1-study-evidence-parity-db-check.js
+      - name: Verify D1 NeuralVault writes match PostgreSQL (full migration chain)
+        run: PGLITE_MODULE_URL="file://$RUNNER_TEMP/mlos-pg/node_modules/@electric-sql/pglite/dist/index.js" node scripts/d1-vault-parity-db-check.js
+      - name: Verify D1 exam simulator functions match PostgreSQL (full migration chain)
+        run: PGLITE_MODULE_URL="file://$RUNNER_TEMP/mlos-pg/node_modules/@electric-sql/pglite/dist/index.js" node scripts/d1-exam-parity-db-check.js
+      - name: Verify D1 visual interaction and retention consent functions match PostgreSQL (full migration chain)
+        run: PGLITE_MODULE_URL="file://$RUNNER_TEMP/mlos-pg/node_modules/@electric-sql/pglite/dist/index.js" node scripts/d1-visual-consent-parity-db-check.js
+      - name: Verify D1 retention-probe delivery functions match PostgreSQL (full migration chain)
+        run: PGLITE_MODULE_URL="file://$RUNNER_TEMP/mlos-pg/node_modules/@electric-sql/pglite/dist/index.js" node scripts/d1-retention-probe-parity-db-check.js
+      - name: Verify D1 retention research gate and report triage match PostgreSQL (full migration chain)
+        run: PGLITE_MODULE_URL="file://$RUNNER_TEMP/mlos-pg/node_modules/@electric-sql/pglite/dist/index.js" node scripts/d1-retention-research-parity-db-check.js
+      - name: D1 copy rehearsal, dry run (repo migration chain into a local D1)
+        run: PGLITE_MODULE_URL="file://$RUNNER_TEMP/mlos-pg/node_modules/@electric-sql/pglite/dist/index.js" node ops/d1-content/copy-rehearsal.js
+      - name: Verify the FSRS shadow schedule with ts-fsrs 5.4.2
+        run: |
+          npm install --prefix "$RUNNER_TEMP/mlos-fsrs" --no-audit --no-fund ts-fsrs@5.4.2
+          TS_FSRS_MODULE_URL="file://$RUNNER_TEMP/mlos-fsrs/node_modules/ts-fsrs/dist/index.mjs" node scripts/fsrs-shadow-engine-check.js
       - name: Verify immutable private syllabus checklist proposals
         run: PGLITE_MODULE_URL="file://$RUNNER_TEMP/mlos-pg/node_modules/@electric-sql/pglite/dist/index.js" node scripts/syllabus-baseline-db-check.js
       - name: Verify protected medical relationship registry against isolated PostgreSQL

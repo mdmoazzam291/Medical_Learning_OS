@@ -1,0 +1,53 @@
+// Content Worker entry (step 20, ADR-159). NOT DEPLOYED: config in wrangler.content.jsonc (ADR-178);
+// deployment follows docs/D1_CUTOVER_PLAN.md. The FSRS engine (ts-fsrs) loads lazily for study-api.
+// Expected bindings: CONTENT_DB (D1), SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY,
+// SUPABASE_SECRET_KEY (secret), MLOS_ALLOWED_ORIGINS, MLOS_ADMIN_MFA_STRICT, MLOS_WATERMARK_SALT
+// (secret). Monitor (ADR-168): cron trigger "*/15 * * * *"; RESEND_API_KEY, MLOS_ALERT_FROM,
+// SENTRY_AUTH_TOKEN, SENTRY_ORG, SENTRY_PROJECT (secrets); MLOS_D1_BUDGET_BYTES,
+// MLOS_CLOUDFLARE_EDGE_HEALTH_URL, MLOS_RENDER_HEALTH_URL (optional).
+// Still to wire when the binding is added: deps.foundationData, deps.nmcBatch, deps.nmcPreview
+// (pinned GitHub data), the dashboard probes (deps.storageBuckets, edgeHealth, workflowHealth)
+// and, for study-api (ADR-170), deps.signMedia (signed links for storage://mlos-media/ images;
+// production has no media yet, so a missing signer only matters once images are published).
+// Paths under /study-api/ and /retention-probe-api/ (ADR-175) go to the learner routes; everything else to the Admin routes.
+import { handleContentRequest, allowedOriginSet } from '../src/server/content-d1-api.js';
+import { handleStudyRequest, studyOriginSet } from '../src/server/study-d1-api.js';
+import { handleRetentionProbeRequest } from '../src/server/retention-probe-d1-api.js';
+import { jwksCache, supabaseIdentity } from '../src/adapters/content-worker-auth.js';
+import { supabaseSigninDirectory } from '../src/adapters/signin-directory.js';
+import { runMonitor } from '../src/server/infrastructure-monitor.js';
+
+let fsrsLib;
+let keyFor = null;
+const signinFor = (env) => supabaseSigninDirectory({ supabaseUrl: env.SUPABASE_URL, secretKey: env.SUPABASE_SECRET_KEY });
+
+export default {
+  async fetch(request, env) {
+    keyFor ??= jwksCache({ supabaseUrl: env.SUPABASE_URL });
+    const identity = supabaseIdentity({ supabaseUrl: env.SUPABASE_URL, publishableKey: env.SUPABASE_PUBLISHABLE_KEY, secretKey: env.SUPABASE_SECRET_KEY });
+    const segments = new URL(request.url).pathname.split('/');
+    if (segments.includes('retention-probe-api')) {
+      return handleRetentionProbeRequest(request, { db: env.CONTENT_DB, identity, keyFor, supabaseUrl: env.SUPABASE_URL, allowedOrigins: studyOriginSet(env.MLOS_ALLOWED_ORIGINS) });
+    }
+    if (segments.includes('study-api')) {
+      fsrsLib ??= (await import('./fsrs-lib.js')).fsrsLib;
+      return handleStudyRequest(request, { db: env.CONTENT_DB, identity, keyFor, supabaseUrl: env.SUPABASE_URL,
+        watermarkSalt: env.MLOS_WATERMARK_SALT, allowedOrigins: studyOriginSet(env.MLOS_ALLOWED_ORIGINS), fsrsLib });
+    }
+    return handleContentRequest(request, {
+      db: env.CONTENT_DB,
+      identity,
+      signin: signinFor(env),
+      watermarkSalt: env.MLOS_WATERMARK_SALT,
+      keyFor,
+      supabaseUrl: env.SUPABASE_URL,
+      strict: env.MLOS_ADMIN_MFA_STRICT,
+      allowedOrigins: allowedOriginSet(env.MLOS_ALLOWED_ORIGINS),
+    });
+  },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runMonitor({ env, db: env.CONTENT_DB, signin: signinFor(env) }).then((report) => {
+      console.log(JSON.stringify({ event: 'infrastructure_monitor', providers: report.providers.map((p) => [p.provider, p.status]), deliveries: report.deliveries.length }));
+    }, () => console.error(JSON.stringify({ event: 'infrastructure_monitor_failed' }))));
+  },
+};

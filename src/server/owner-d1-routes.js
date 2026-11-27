@@ -1,0 +1,150 @@
+// owner-api concept routes on D1 (ADR-165). Same paths, body limits, checks and error codes as
+// the owner-api edge function (index.ts, _shared/concept-*.js, foundation-edits.js, nmc-preview.ts).
+// The caller has already run the sign-in, runtime-access, Admin and two-factor gate.
+// Pinned GitHub data (foundation registry, NMC batch and preview files) is injected through deps,
+// so these routes do not depend on where or how those files are fetched.
+import { validateIdentityEdit, validateObjectiveEdit, sha256Text } from '../domain/foundation-edits.js';
+import { validateConceptAcceptance } from '../domain/concept-acceptance.js';
+import { validateConceptDraft } from '../domain/concept-drafts.js';
+import { parseAcceptRequest, batchAcceptInput, batchSummary, revisionAcceptInput, revisionSummary } from '../domain/nmc-concept-batch.js';
+import { parsePreviewFilters, previewPage } from '../domain/nmc-admin-learner-preview.js';
+import { reportRoutes, ReportError } from './owner-d1-reports.js';
+import { learnerRoutes, LearnerRouteError } from './owner-d1-learners.js';
+import { ConceptError, editConceptIdentity, reviseObjectiveWording, acceptConceptDraft, saveConceptDraft, inspectConceptDrafts, acceptConceptBatch, reviseConceptSubjects } from '../adapters/d1-concepts.js';
+
+export class OwnerError extends Error { constructor(status, code) { super(code); this.status = status; this.code = code; } }
+const fail = (status, code) => { throw new OwnerError(status, code); };
+const messageOf = (error) => (error instanceof ConceptError ? error.code : String(error?.message ?? ''));
+
+// owner-api routePath: the path after the last "owner-api" segment.
+export function ownerPath(url) {
+  const parts = url.pathname.split('/').filter(Boolean);
+  const i = parts.lastIndexOf('owner-api');
+  return i < 0 ? null : `/${parts.slice(i + 1).join('/')}`;
+}
+
+// owner-api jsonBody: declared and actual size, JSON content type, empty body = {}.
+async function jsonBody(request, maxBytes = 16384) {
+  if (Number(request.headers.get('content-length') || 0) > maxBytes) fail(413, 'body_too_large');
+  if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type') || '')) fail(415, 'json_required');
+  const text = await request.text();
+  if (new TextEncoder().encode(text).byteLength > maxBytes) fail(413, 'body_too_large');
+  let value; try { value = JSON.parse(text || '{}'); } catch { fail(400, 'invalid_json'); }
+  if (!value || typeof value !== 'object' || Array.isArray(value)) fail(400, 'invalid_json');
+  return value;
+}
+
+// foundation-edits.js mapError.
+function mapEditError(error, codes, invalid) {
+  const code = codes.find((x) => messageOf(error).includes(x));
+  fail(code === 'content_admin_required' ? 403 : code?.endsWith('_not_found') ? 404 : code === invalid ? 400 : code ? 409 : 503, code || invalid.replace('_invalid', '_unavailable'));
+}
+const ACCEPT_CODES = ['content_admin_required', 'concept_accept_not_found', 'concept_accept_request_conflict', 'concept_accept_stale', 'concept_already_accepted', 'concept_accept_target_changed',
+  'concept_accept_identity_conflict', 'concept_accept_revision_requires_release', 'concept_accept_invalid', 'concept_accept_catalog_unavailable'];
+const DRAFT_CODES = ['content_admin_required', 'concept_draft_not_found', 'concept_draft_request_conflict', 'concept_draft_stale', 'concept_draft_target_changed', 'concept_draft_invalid'];
+const uuid = (x) => typeof x === 'string' && /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(x);
+
+// deps: db; foundationData() -> { pack }; nmcBatch() -> { batch, sha256, isRevision }; nmcPreview() -> validated preview data.
+export async function ownerRoutes(request, path, deps, auth, now, respond) {
+  const db = deps.db; const actor = auth.userId; const url = new URL(request.url); const params = url.searchParams;
+  if (!['GET', 'POST'].includes(request.method)) fail(405, 'method_not_allowed');
+
+  if (path === '/concept-identity-edits' || path === '/foundation-objective-edits') {
+    const identity = path === '/concept-identity-edits';
+    const input = request.method === 'POST' ? await jsonBody(request, 16384) : undefined;
+    if (request.method !== 'POST') fail(405, 'method_not_allowed');
+    if (identity) {
+      if (params.size) fail(400, 'concept_edit_invalid');
+      let checked; try { checked = validateIdentityEdit(input); } catch { fail(400, 'concept_edit_invalid'); }
+      try { return respond(200, await editConceptIdentity(db, { actor, input: checked, now })); } catch (e) {
+        mapEditError(e, ['content_admin_required', 'concept_edit_not_found', 'concept_edit_request_conflict', 'concept_edit_stale', 'concept_edit_no_change',
+          'concept_edit_identity_conflict', 'concept_edit_learner_visible', 'concept_edit_invalid'], 'concept_edit_invalid');
+      }
+    }
+    if (params.size) fail(400, 'objective_edit_invalid');
+    let checked; try { checked = validateObjectiveEdit(input); } catch { fail(400, 'objective_edit_invalid'); }
+    let pack; try { ({ pack } = await deps.foundationData()); } catch { fail(503, 'objective_edit_unavailable'); }
+    const row = pack.objectives.find((r) => r.objective.objectiveVersionId === checked.objectiveVersionId);
+    if (!row) fail(404, 'objective_edit_not_found');
+    let latest; try { latest = await db.prepare('SELECT wording_sha256 FROM foundation_objective_current_wordings WHERE objective_version_id = ?').bind(checked.objectiveVersionId).first(); } catch { fail(503, 'objective_edit_unavailable'); }
+    const current = latest?.wording_sha256 || await sha256Text(row.wording);
+    if (checked.baseWordingSha256 !== current) fail(409, 'objective_edit_stale');
+    try { return respond(200, await reviseObjectiveWording(db, { actor, input: checked, now })); } catch (e) {
+      mapEditError(e, ['content_admin_required', 'objective_edit_request_conflict', 'objective_edit_stale', 'objective_edit_no_change', 'objective_edit_invalid'], 'objective_edit_invalid');
+    }
+  }
+
+  if (path === '/concept-draft-accept') {
+    const input = request.method === 'POST' ? await jsonBody(request, 8192) : undefined;
+    if (request.method !== 'POST') fail(405, 'method_not_allowed');
+    if (params.size) fail(400, 'concept_accept_invalid');
+    let checked; try { checked = validateConceptAcceptance(input); } catch { fail(400, 'concept_accept_invalid'); }
+    try { return respond(200, await acceptConceptDraft(db, { actor, input: checked, now })); } catch (e) {
+      const code = ACCEPT_CODES.find((x) => messageOf(e).includes(x));
+      fail(code === 'content_admin_required' ? 403 : code === 'concept_accept_not_found' ? 404 : code === 'concept_accept_invalid' ? 400
+        : code === 'concept_accept_catalog_unavailable' || !code ? 503 : 409, code || 'concept_accept_unavailable');
+    }
+  }
+
+  if (path === '/concept-drafts' || path.startsWith('/concept-drafts/')) {
+    const match = /^\/concept-drafts(?:\/([a-fA-F0-9-]{36}))?$/.exec(path);
+    if (!match) fail(404, 'not_found');
+    const proposalId = match[1] || null;
+    const input = request.method === 'POST' ? await jsonBody(request, 262144) : undefined;
+    if (request.method === 'POST' && proposalId) fail(405, 'method_not_allowed');
+    for (const key of params.keys()) if (!['offset', 'revision'].includes(key) || params.getAll(key).length !== 1) fail(400, 'concept_draft_invalid');
+    if (proposalId && !uuid(proposalId)) fail(400, 'concept_draft_invalid');
+    let run;
+    if (request.method === 'GET') {
+      const offset = params.get('offset') || '0'; const revision = params.get('revision');
+      if (!/^(0|[1-9]\d{0,4})$/.test(offset) || Number(offset) > 50000 || (revision && !/^[1-9]\d{0,3}$|^10000$/.test(revision)) || (!proposalId && revision) || (proposalId && params.has('offset'))) fail(400, 'concept_draft_invalid');
+      run = () => inspectConceptDrafts(db, { actor, proposalId, revision: revision ? Number(revision) : null, offset: Number(offset) });
+    } else {
+      if (params.size) fail(400, 'concept_draft_invalid');
+      let checked; try { checked = validateConceptDraft(input); } catch { fail(400, 'concept_draft_invalid'); }
+      run = () => saveConceptDraft(db, { actor, input: checked, now });
+    }
+    try { return respond(200, await run()); } catch (e) {
+      const code = DRAFT_CODES.find((x) => messageOf(e).includes(x));
+      fail(code === 'content_admin_required' ? 403 : code === 'concept_draft_not_found' ? 404 : code === 'concept_draft_invalid' ? 400 : code ? 409 : 503, code || 'concept_draft_unavailable');
+    }
+  }
+
+  if (path === '/nmc-preview' || path.startsWith('/nmc-preview/')) return nmcPreviewRoutes(request, path, url, deps, actor, now, respond);
+  try {
+    return (await reportRoutes(request, path, deps, auth, now, respond, jsonBody)) ?? (await learnerRoutes(request, path, deps, auth, now, respond, jsonBody));
+  } catch (e) { if (e instanceof ReportError || e instanceof LearnerRouteError) fail(e.status, e.code); throw e; }
+}
+
+// nmc-preview.ts: Admin learner preview page, pinned concept batch status and acceptance.
+async function nmcPreviewRoutes(request, path, url, deps, actor, now, respond) {
+  const db = deps.db;
+  const sub = path.slice('/nmc-preview'.length) || '/';
+  if (sub === '/batch' && request.method === 'GET') {
+    const { batch, isRevision } = await deps.nmcBatch();
+    const table = isRevision ? 'content_concept_revision_batches' : 'content_concept_batch_acceptances';
+    let done; try { done = await db.prepare(`SELECT batch_id, accepted_at, item_count FROM ${table} WHERE batch_id = ?`).bind(batch.batchId).first(); } catch { fail(503, 'batch_state_unavailable'); }
+    return respond(200, isRevision ? revisionSummary(batch, done ?? null) : batchSummary(batch, done ?? null));
+  }
+  if (sub === '/batch-accept' && request.method === 'POST') {
+    const { batch, sha256, isRevision } = await deps.nmcBatch();
+    let decision;
+    try { decision = parseAcceptRequest(await jsonBody(request, 8192), batch.batchId); } catch (e) { if (e instanceof OwnerError) throw e; fail(400, 'batch_accept_invalid'); }
+    try {
+      return respond(200, isRevision
+        ? await reviseConceptSubjects(db, { actor, input: revisionAcceptInput(batch, sha256, decision), now })
+        : await acceptConceptBatch(db, { actor, input: batchAcceptInput(batch, sha256, decision), now }));
+    } catch (e) {
+      const code = messageOf(e).match(/concept_[a-z_]+/)?.[0] || 'batch_accept_failed';
+      fail(code === 'content_admin_required' ? 403 : 409, code);
+    }
+  }
+  if (sub !== '/' || request.method !== 'GET') fail(404, 'not_found');
+  let filters;
+  try {
+    if ([...url.searchParams.keys()].some((k) => url.searchParams.getAll(k).length !== 1)) throw new Error();
+    filters = parsePreviewFilters(Object.fromEntries(url.searchParams));
+  } catch { fail(400, 'preview_filter_invalid'); }
+  const data = await deps.nmcPreview();
+  try { return respond(200, previewPage(data, filters)); } catch { fail(400, 'preview_filter_invalid'); }
+}

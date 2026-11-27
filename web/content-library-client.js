@@ -5,7 +5,7 @@ export const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&
 export async function request(path, body, retry = true) {
   const session = await auth.getSession();
   if (!session?.accessToken) throw Object.assign(new Error('Sign in to continue.'), { code: 'authentication_required' });
-  const response = await fetch(cloudConfig.projectUrl + '/functions/v1/content-library-api' + path, {
+  const response = await fetch((cloudConfig.apiUrl || cloudConfig.projectUrl) + '/functions/v1/content-library-api' + path, {
     method: body === undefined ? 'GET' : 'POST',
     headers: {apikey:cloudConfig.publishableKey,Authorization:'Bearer '+session.accessToken,...(body === undefined ? {} : {'Content-Type':'application/json'})},
     body: body === undefined ? undefined : JSON.stringify(body), cache:'no-store'

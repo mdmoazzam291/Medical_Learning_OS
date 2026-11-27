@@ -15,5 +15,8 @@
     "start:api": "node scripts/api.js",
     "check:portability": "node scripts/check-portability.js",
     "migration:pack": "node scripts/migration-pack.js"
+  },
+  "dependencies": {
+    "ts-fsrs": "5.4.2"
   }
 }
