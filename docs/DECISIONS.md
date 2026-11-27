@@ -2016,3 +2016,9 @@ Owner instruction (2026-11-18 01:47 IST): mark the foundation complete and keep 
 - Sign-in lookups migration (`20261127120000`) applied to Supabase. Spot counts after the copy were equal in Supabase and D1, so no re-copy was needed; no learner writes during the night.
 - `web/cloud-config.js` `apiUrl` → `https://api.medretica.com`; added to `connect-src`. Sign-in, `learner-experiment-api` and `nmc-admin-preview` stay on Supabase. Rollback: set `apiUrl` back to the Supabase project and redeploy pages; writes made on D1 after the switch are not copied back.
 - Still on Supabase until moved: the 15-minute monitor cron. Supabase tables stay as the read-only fallback for one week.
+
+## ADR-181 — Library routes and review-api paths on the content Worker (28 November 2026)
+- Found by the owner on iPad after the switch (ADR-180): the Library and the NMC integrated view failed. Cause: content-library-api's learner routes (GET /library, POST /study) were never ported, and the Worker matched only `/content-api/…` paths, so `/functions/v1/review-api/…` and `/content-library-api/…` (imports) returned 404. Owner chose "Fix forward".
+- `src/server/library-d1-api.js`: learner gate (not Admin), snapshot as `content_library_snapshot_v1` (catalog with source fingerprints, published notes, metadata, links, the learner's original-presentation observations), preparation context; POST /study starts or resumes a session, with concise-variant presentations. Medical relationships (none exist) are returned with every verification flag false until the review-grant checks are ported.
+- `routePath` accepts review-api and content-library-api prefixes; review-api `GET /me` answers non-Admin learners `{isAdmin:false, reviewKinds:[]}` as before.
+- Tests: `tests/library-d1-routes.test.js`.

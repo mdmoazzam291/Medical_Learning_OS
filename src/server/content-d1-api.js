@@ -1,6 +1,6 @@
 // HTTP routes of the content Worker (step 20, ADR-159). Provider bindings are
 // passed in (`deps`), so this runs unchanged in a Worker or in tests.
-// Every route goes through the Admin gate first; there is no anonymous route.
+// Every route goes through the Admin gate first, except the learner library routes (ADR-181); there is no anonymous route.
 import { authenticateContentAdmin, AuthFailure } from '../adapters/content-worker-auth.js';
 import { REVIEW_KINDS } from '../adapters/d1-content-access.js';
 import { recordContentReview, recordNeuralNoteReview, recordFullQuestionReviewBundle, recordStructuredReviewBatch, recordReferencesBatchWithMeasurement, recordReviewMeasurement, ReviewError, REVIEW_HTTP, STRUCTURED_REASONS } from '../adapters/d1-reviews.js';
@@ -12,6 +12,7 @@ import { parsePgJson } from '../domain/pg-jsonb.js';
 import { questionSignature } from '../domain/content-library.js';
 import { ownerRoutes, ownerPath, OwnerError } from './owner-d1-routes.js';
 import { researchRoutes, ResearchRouteError } from './research-d1-routes.js';
+import { libraryPath, handleLibraryLearnerRequest } from './library-d1-api.js';
 
 // Same list as content-library-api: these publish errors are 409, others 500.
 const LIBRARY_KNOWN = new Set(['import_payload_conflict', 'stale_import_digest', 'answer_conflict', 'question_identity_conflict', 'concept_identity_conflict', 'source_identity_conflict', 'duplicate_target_not_published', 'duplicate_concept_conflict', 'publication_rights_unresolved', 'rights_not_resolved', 'publication_review_evidence_invalid', 'source_unknown', 'concept_unknown', 'linked_question_unknown', 'rights_source_invalid', 'note_link_invalid', 'source_evidence_required', 'rights_decision_conflict', 'stale_source_version', 'intelligence_version_conflict', 'compression_gate_failed', 'publication_conflict_retry']);
@@ -80,7 +81,8 @@ function headers(origin, allowed) {
 
 export function routePath(url) {
   const parts = url.pathname.split('/').filter(Boolean);
-  const i = parts.lastIndexOf('content-api');
+  // The browser calls /functions/v1/<review-api|content-library-api|content-api>/… (ADR-181).
+  const i = Math.max(parts.lastIndexOf('content-api'), parts.lastIndexOf('review-api'), parts.lastIndexOf('content-library-api'));
   return `/${(i >= 0 ? parts.slice(i + 1) : parts).join('/')}`;
 }
 
@@ -91,6 +93,9 @@ export async function handleContentRequest(request, deps) {
   try {
     if (origin && !deps.allowedOrigins.has(origin)) return respond(403, { error: 'origin_not_allowed' });
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: headers(origin, deps.allowedOrigins) });
+    // Learner library routes (ADR-181) use the learner gate, not the Admin gate.
+    const lib = libraryPath(new URL(request.url));
+    if (lib === '/library' || lib === '/study') return await handleLibraryLearnerRequest(request, lib, deps, respond);
     const now = deps.now ? deps.now() : new Date();
     // deps.authenticate exists only for route tests; the Worker entry never sets it.
     const auth = deps.authenticate ? await deps.authenticate(request) : await authenticateContentAdmin({
@@ -129,6 +134,8 @@ export async function handleContentRequest(request, deps) {
 
     return respond(404, { error: 'not_found' });
   } catch (error) {
+    // review-api /me answered every signed-in learner with isAdmin:false; keep that for non-Admins.
+    if (error instanceof AuthFailure && error.code === 'content_admin_required' && request.method === 'GET' && routePath(new URL(request.url)) === '/me') return respond(200, { isAdmin: false, reviewKinds: [] });
     if (error instanceof AuthFailure || error instanceof BadRequest) return respond(error.status, { error: error.code });
     if (error instanceof OwnerError) return respond(error.status, { error: error.code });
     if (error instanceof ReviewError) { const [status, code] = reviewFailure(error); return respond(status, { error: code }); }
