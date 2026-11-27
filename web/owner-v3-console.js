@@ -9,7 +9,7 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&a
 async function request(path, { method = 'GET', body } = {}) {
   const session = await auth.getSession();
   if (!session?.accessToken) throw Object.assign(new Error('not_authenticated'), { status: 401 });
-  const response = await fetch(`${cloudConfig.projectUrl}/functions/v1/owner-api${path}`, {
+  const response = await fetch(`${cloudConfig.apiUrl || cloudConfig.projectUrl}/functions/v1/owner-api${path}`, {
     method,
     headers: {
       apikey: cloudConfig.publishableKey,

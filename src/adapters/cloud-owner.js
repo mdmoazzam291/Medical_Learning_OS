@@ -6,13 +6,19 @@ export class CloudOwnerError extends Error {
   }
 }
 
+function cleanApiBase(url) {
+  if (typeof url !== 'string' || !/^https:\/\/[a-z0-9.-]+(?::\d+)?$/.test(url.replace(/\/+$/, ''))) throw new Error('invalid_api_url');
+  return url.replace(/\/+$/, '');
+}
 function cleanBase(url) {
   if (typeof url !== 'string' || !/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)) throw new Error('invalid_supabase_url');
   return url.replace(/\/$/, '');
 }
 
-export function createCloudOwner({ projectUrl, publishableKey, auth, fetchFn = fetch }) {
-  const base = cleanBase(projectUrl);
+export function createCloudOwner({ projectUrl, apiUrl = projectUrl, publishableKey, auth, fetchFn = fetch }) {
+  cleanBase(projectUrl);
+  // API calls go to apiUrl (ADR-178): the Supabase project today, the content Worker after cutover.
+  const base = cleanApiBase(apiUrl);
   if (typeof publishableKey !== 'string' || !publishableKey.startsWith('sb_publishable_')) throw new Error('invalid_publishable_key');
   if (!auth || typeof auth.getSession !== 'function') throw new Error('invalid_auth');
 

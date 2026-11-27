@@ -22,7 +22,8 @@ const MIRRORS=[
  path=>'https://cdn.jsdelivr.net/gh/mdmoazzam291/Medical_Learning_OS@'+FOUNDATION_DATA_COMMIT+'/'+path
 ];
 async function readBytes(path){
- if(typeof Deno!=='undefined'){
+ // Deno (owner-api) and the Cloudflare content Worker (ADR-178) fetch the pinned files; Node reads the tree.
+ if(typeof Deno!=='undefined'||globalThis.navigator?.userAgent==='Cloudflare-Workers'){
   for(const url of MIRRORS.map(m=>m(path))){
    try{
     const res=await fetch(url,{headers:{'User-Agent':'medical-learning-os-owner-api'},signal:AbortSignal.timeout(12000)});

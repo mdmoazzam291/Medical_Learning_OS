@@ -1,0 +1,134 @@
+{
+  "generatedFrom": "ops/d1-content/postgres-schema-snapshot.json",
+  "capturedAt": "2026-11-27",
+  "regexChecks": [
+    {
+      "table": "content_concept_classification_revisions",
+      "constraint": "content_concept_classification_revisions_concept_id_check",
+      "column": "concept_id",
+      "pattern": "^C-([a-f0-9]{32}|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$",
+      "mustMatch": true
+    },
+    {
+      "table": "foundation_objective_revisions",
+      "constraint": "foundation_objective_revisions_objective_version_id_check",
+      "column": "objective_version_id",
+      "pattern": "^lo:[A-Za-z0-9:._-]{1,200}@[0-9]{1,4}$",
+      "mustMatch": true
+    },
+    {
+      "table": "foundation_objective_revisions",
+      "constraint": "foundation_objective_revisions_wording_check",
+      "column": "wording",
+      "pattern": "[[:cntrl:]]",
+      "mustMatch": false
+    },
+    {
+      "table": "owner_medical_source_observations",
+      "constraint": "owner_medical_source_observations_evidence_url_check",
+      "column": "evidence_url",
+      "pattern": "^https://",
+      "mustMatch": true
+    }
+  ],
+  "checksToWorker": [],
+  "workerDuties": [
+    {
+      "table": "content_concept_acceptances",
+      "postgres": "concept_identity_names_refresh_v1 (AFTER INSERT)",
+      "worker": "Rebuild content_concept_identity_names for the concept in the same D1 batch as the insert (identityNameStatements in src/domain/d1-content.js; used by src/adapters/d1-concepts.js)."
+    },
+    {
+      "table": "content_concept_identity_revisions",
+      "postgres": "concept_identity_names_refresh_v1 (AFTER INSERT)",
+      "worker": "Same as above."
+    },
+    {
+      "table": "content_review_events",
+      "postgres": "content_review_fill_target_identity (BEFORE INSERT sets target_type/target_id)",
+      "worker": "Fill target_type and target_id before insert; SQLite cannot change NEW. The CHECK still refuses a row without them."
+    },
+    {
+      "table": "content_review_events",
+      "postgres": "content_review_current_status_guard (question branch reads study_catalog)",
+      "worker": "study_catalog stays on Supabase, so the Worker must confirm the question is in_review there before inserting. The neural-note branch is a SQLite trigger."
+    },
+    {
+      "table": "study_attempts",
+      "postgres": "study_bind_question_presentation_v1 (BEFORE INSERT sets presentation and receipt from the session, catalog and question metadata)",
+      "worker": "Compute presentation and receipt before the insert; SQLite cannot change NEW."
+    },
+    {
+      "table": "study_attempts",
+      "postgres": "study_stamp_attempt_trust_v1 (AFTER INSERT writes study_attempt_trust from question_key_trust_v1, never blocking the answer)",
+      "worker": "Insert the study_attempt_trust row in the same D1 batch; on any error record trust_level unknown, as Postgres does."
+    },
+    {
+      "table": "(erasure)",
+      "postgres": "session setting mlos.privacy_erasure = 'learner-erasure-v1'",
+      "worker": "Account erasure batch: INSERT INTO mlos_privacy_erasure_mode first, deletes, then DELETE FROM mlos_privacy_erasure_mode last, all in one D1 batch."
+    },
+    {
+      "table": "(all)",
+      "postgres": "FOREIGN KEY ... REFERENCES auth.users",
+      "worker": "User ids come only from the verified Supabase token. Account erasure must also delete or anonymise the user's D1 rows (reviewer grants cascade today)."
+    },
+    {
+      "table": "study_catalog",
+      "postgres": "body jsonb (one row)",
+      "worker": "Replaced by catalog_* tables (0003_catalog.sql); readCatalog rebuilds the JSON and validates it. Every Postgres function that read c.body must read through readCatalog or the catalog_* tables."
+    },
+    {
+      "table": "owner_content_coverage_snapshots",
+      "postgres": "payload jsonb allowed up to 8 MB",
+      "worker": "D1 refuses rows over 2 MB; keep payloads under 1.5 MB or store them in R2 with a pointer."
+    },
+    {
+      "table": "(all)",
+      "postgres": "learner_runtime_access_v1 and other learner gates read learner_* and owner_learner_access_state",
+      "worker": "These tables move too (owner 2026-11-27: Supabase keeps only sign-in), so the runtime access check becomes a D1 query in the Worker; until then it stays a Supabase call."
+    },
+    {
+      "table": "(all)",
+      "postgres": "row-level security policies",
+      "worker": "Every route checks the verified user against content_admin_account or content_reviewer_grants before reading or writing."
+    }
+  ],
+  "replacedTables": {
+    "study_catalog": "cloudflare/d1-content/0003_catalog.sql (one row per concept, source and question version; ADR-160)"
+  },
+  "droppedForeignKeys": [
+    "content_admin_account: FOREIGN KEY (admin_user_id) REFERENCES auth.users(id) ON DELETE RESTRICT",
+    "content_library_imports: FOREIGN KEY (submitted_by) REFERENCES auth.users(id)",
+    "neural_canonical_note_versions: FOREIGN KEY (author_id) REFERENCES auth.users(id) ON DELETE RESTRICT",
+    "content_review_events: FOREIGN KEY (reviewer_id) REFERENCES auth.users(id) ON DELETE RESTRICT",
+    "content_review_workflow_batch_measurements: FOREIGN KEY (reviewer_id) REFERENCES auth.users(id) ON DELETE RESTRICT",
+    "content_review_workflow_measurements: FOREIGN KEY (reviewer_id) REFERENCES auth.users(id) ON DELETE RESTRICT",
+    "content_reviewer_grant_events: FOREIGN KEY (actor_id) REFERENCES auth.users(id) ON DELETE RESTRICT",
+    "content_reviewer_grant_events: FOREIGN KEY (reviewer_id) REFERENCES auth.users(id) ON DELETE RESTRICT",
+    "content_reviewer_grants: FOREIGN KEY (granted_by) REFERENCES auth.users(id) ON DELETE RESTRICT",
+    "content_reviewer_grants: FOREIGN KEY (reviewer_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+    "exam_runs: FOREIGN KEY (learner_id) REFERENCES auth.users(id) ON DELETE RESTRICT",
+    "exam_run_events: FOREIGN KEY (learner_id) REFERENCES auth.users(id) ON DELETE RESTRICT",
+    "exam_run_receipts: FOREIGN KEY (learner_id) REFERENCES auth.users(id) ON DELETE RESTRICT",
+    "learner_request_counters: FOREIGN KEY (learner_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+    "learner_throttles: FOREIGN KEY (learner_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+    "medical_relationship_versions: FOREIGN KEY (submitted_by) REFERENCES auth.users(id) ON DELETE RESTRICT",
+    "source_rights_events: FOREIGN KEY (reviewer_id) REFERENCES auth.users(id) ON DELETE RESTRICT",
+    "medical_relationship_events: FOREIGN KEY (actor_id) REFERENCES auth.users(id) ON DELETE RESTRICT",
+    "study_sessions: FOREIGN KEY (learner_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+    "study_attempts: FOREIGN KEY (learner_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+    "study_bookmarks: FOREIGN KEY (learner_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+    "study_recommendation_transport_events: FOREIGN KEY (learner_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+    "study_transfer_pair_validations: FOREIGN KEY (validator_id) REFERENCES auth.users(id) ON DELETE RESTRICT",
+    "study_retention_probe_activation_events: FOREIGN KEY (authorizer_id) REFERENCES auth.users(id) ON DELETE RESTRICT",
+    "study_retention_probe_assignments: FOREIGN KEY (learner_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+    "study_retention_probe_served_events: FOREIGN KEY (learner_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+    "study_retention_probe_client_events: FOREIGN KEY (learner_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+    "study_retention_probe_consent_events: FOREIGN KEY (learner_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+    "study_retention_probe_response_bindings: FOREIGN KEY (learner_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+    "study_visual_interaction_events: FOREIGN KEY (learner_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+  ],
+  "skippedIndexes": [],
+  "skippedDefaults": []
+}

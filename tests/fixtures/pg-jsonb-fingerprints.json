@@ -1,0 +1,17 @@
+{
+  "note": "Captured read-only from production Postgres on 2026-11-27: (source - 'rights')::text and public.current_source_fingerprint_sha256. Public reference sources only.",
+  "jsonbText": [
+    { "postgresText": "{\"a\": \"x\\\"\\\\\\n\\t\\u0001é/\", \"b\": 1, \"c\": [1, null, true, {\"y\": [], \"z\": 1}], \"aa\": 2, \"ab\": {}}", "sha256": "cf1819431c4415a2690d69fdc48d190505ae8511320246cf761af0c744ea4fe7" },
+    { "postgresText": "{\"e\": 1000, \"n\": 1.50, \"big\": 12345678901234567890, \"neg\": -0.5}", "sha256": "0a3183f3d6abfa7c54f0b5d4a16079d52485a29464c7bb9936b426e2abec410e" },
+    { "postgresText": "{\"z\": 2, \"ab\": 3, \"é\": 1}", "sha256": "a831e526b8285447ea0a8c21ac958e7a23475f717bbfcbd228f5502eae9259e2" }
+  ],
+  "sources": [
+    { "source": { "url": "https://professional.heart.org/-/media/PHD-Files-2/Science-News/2/2022/2022-Aortic-Disease-Guideline-Slide-Set.pdf", "title": "2022 ACC/AHA Aortic Disease Guideline slide set", "version": "2022; accessed 2026-10-24", "sourceId": "REF-AHA-AORTA-2022" }, "fingerprint": "2e136cb509eaaa80ab9e56275cfc22930e0e8bc07a9f15ca07b16a3702c90c98" },
+    { "source": { "url": "https://www.ncbi.nlm.nih.gov/mesh/68018437", "title": "NLM MeSH: Brown-Sequard Syndrome", "version": "MeSH 2026; accessed 2026-10-24", "sourceId": "REF-NLM-MESH-D018437" }, "fingerprint": "7ff80012daf75ad0b84842a0109c68ac4acca52b469745eae79888289689b9a4" },
+    { "source": { "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b1303f15-c48b-a44d-b28a-72f370094e02", "title": "DailyMed: Naloxone hydrochloride injection", "version": "setid:b1303f15-c48b-a44d-b28a-72f370094e02; accessed 2026-10-24", "sourceId": "REF-DM-NALOXONE-b1303f15" }, "fingerprint": "c6dcd0bca54d0bba9d154ea84fac1b53ff0a1e5c891e90d672e1205859eba3b8" },
+    { "source": { "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section3.html", "title": "CDC Principles of Epidemiology: Mortality Frequency Measures", "version": "Archived lesson 3 section 3; accessed 2026-10-24", "sourceId": "REF-CDC-CFR-L3S3" }, "fingerprint": "fb19d868244b02e92aef1c629a35de0ab0281131798a9fec108a9669d14705d7" },
+    { "source": { "url": "https://medlineplus.gov/genetics/condition/marfan-syndrome/", "title": "MedlinePlus Genetics: Marfan syndrome", "version": "accessed 2026-10-24", "sourceId": "REF-NLM-MARFAN" }, "fingerprint": "0c9945b8e318844024dbf3e5ff278c223f4abf5d143714fb65d826c838ed8d98" },
+    { "source": { "url": "https://medlineplus.gov/genetics/condition/ornithine-transcarbamylase-deficiency/", "title": "MedlinePlus Genetics: Ornithine transcarbamylase deficiency", "version": "accessed 2026-10-24", "sourceId": "REF-NLM-OTC" }, "fingerprint": "9783738d76a9547a2de8d385093a109d869f573db3ddbd9005a453346f3f79b4" },
+    { "source": { "url": "https://www.ncbi.nlm.nih.gov/books/NBK154378/", "title": "GeneReviews: Ornithine Transcarbamylase Deficiency", "version": "indexed excerpts accessed 2026-10-24", "sourceId": "REF-GR-OTC-NBK154378" }, "fingerprint": "3293bdb0e5aea23fc3f8fd3617fc38c46122b65ed17fab8b2bc7d962ef0427ad" }
+  ]
+}

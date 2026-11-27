@@ -336,6 +336,7 @@
     "supabase"
   ],
   "supabase/functions/owner-api/_shared/foundation-data.js": [
+    "cloudflare",
     "supabase"
   ],
   "supabase/functions/owner-api/_shared/nmc-learning-foundation.js": [
@@ -895,6 +896,27 @@
     "cloudflare",
     "render"
   ],
+  "cloudflare/owner-data.js": [
+    "cloudflare",
+    "supabase"
+  ],
+  "cloudflare/fsrs-lib.js": [
+    "cloudflare"
+  ],
+  ".github/workflows/d1-cutover.yml": [
+    "cloudflare",
+    "github",
+    "resend",
+    "supabase"
+  ],
+  "ops/d1-content/verify-remote-counts.js": [
+    "cloudflare"
+  ],
+  "wrangler.content.jsonc": [
+    "cloudflare",
+    "resend",
+    "supabase"
+  ],
   "scripts/concept-identity-edits-db-check.js": [
     "supabase"
   ],
@@ -920,6 +942,99 @@
     "supabase"
   ],
   "web/nmc-admin-overlay-boot.js": [
+    "supabase"
+  ],
+  "cloudflare/d1-content/worker-checks.json": [
+    "cloudflare",
+    "supabase"
+  ],
+  "ops/d1-content/build-d1-schema.js": [
+    "cloudflare",
+    "supabase"
+  ],
+  "src/adapters/d1-content-access.js": [
+    "cloudflare",
+    "supabase"
+  ],
+  "cloudflare/d1-content/0001_content_schema.sql": [
+    "cashfree",
+    "cloudflare"
+  ],
+  "cloudflare/d1-content/0002_content_guards.sql": [
+    "cloudflare"
+  ],
+  "cloudflare/content-worker.js": [
+    "cloudflare",
+    "resend",
+    "sentry",
+    "supabase"
+  ],
+  "src/adapters/content-worker-auth.js": [
+    "supabase"
+  ],
+  "src/server/content-d1-api.js": [
+    "supabase"
+  ],
+  "ops/d1-content/postgres-schema-snapshot.json": [
+    "cashfree",
+    "supabase"
+  ],
+  "cloudflare/d1-content/0003_catalog.sql": [
+    "cloudflare"
+  ],
+  "cloudflare/d1-content/0004_review_guards.sql": [
+    "cloudflare"
+  ],
+  "cloudflare/d1-content/0005_views.sql": [
+    "cloudflare"
+  ],
+  "scripts/d1-concepts-parity-db-check.js": [
+    "supabase"
+  ],
+  "supabase/migrations/20261123215520_concept_classification_revisions.sql": [
+    "supabase"
+  ],
+  "scripts/d1-owner-parity-db-check.js": [
+    "cloudflare",
+    "supabase"
+  ],
+  "scripts/d1-learner-admin-parity-db-check.js": [
+    "supabase"
+  ],
+  "src/adapters/signin-directory.js": [
+    "cloudflare",
+    "supabase"
+  ],
+  "src/server/owner-d1-learners.js": [
+    "cloudflare",
+    "resend",
+    "sentry",
+    "supabase"
+  ],
+  "supabase/migrations/20261127120000_signin_lookups.sql": [
+    "cloudflare",
+    "supabase"
+  ],
+  "scripts/d1-infrastructure-parity-db-check.js": [
+    "resend",
+    "supabase"
+  ],
+  "src/server/infrastructure-monitor.js": [
+    "cloudflare",
+    "github",
+    "render",
+    "resend",
+    "sentry",
+    "supabase"
+  ],
+  "src/server/study-d1-api.js": [
+    "render",
+    "supabase"
+  ],
+  "scripts/d1-exam-parity-db-check.js": [
+    "supabase"
+  ],
+  "src/server/retention-probe-d1-api.js": [
     "supabase"
   ]
 }

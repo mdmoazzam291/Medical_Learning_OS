@@ -1,0 +1,24 @@
+// Content Worker (step 20, ADR-178): Admin, owner, study, review and retention-probe APIs on D1.
+// DRAFT, NOT DEPLOYED. The cutover plan (docs/D1_CUTOVER_PLAN.md) fills database_id after creating the
+// D1 database and sets the secrets with `wrangler secret put` (never in this file):
+//   SUPABASE_SECRET_KEY, RESEND_API_KEY, MLOS_WATERMARK_SALT.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "medical-learning-os-content",
+  "main": "cloudflare/content-worker.js",
+  "compatibility_date": "2026-10-01",
+  // owner-api's foundation loader has a Node-only branch (never run here); the flag lets it bundle.
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "d1_databases": [
+    { "binding": "CONTENT_DB", "database_name": "medical-learning-os-content", "database_id": "SET-AT-CUTOVER" }
+  ],
+  // The 15-minute infrastructure monitor (ADR-168); enabled only when the Supabase cron job is switched off.
+  "triggers": { "crons": [] },
+  "vars": {
+    "SUPABASE_URL": "https://iyapppmeieqhflnzslao.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_Iohyc6yoLk2vWb07YZfEjw_XmJJ3koE",
+    "MLOS_ALLOWED_ORIGINS": "https://medretica.com,https://www.medretica.com",
+    "MLOS_ADMIN_MFA_STRICT": "false"
+  }
+}

@@ -10,6 +10,93 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-11-27 — D1 step 1: cutover preparation (ADR-178, Claude)
+- Owner chose Option A: the production copy is the first cutover step (no separate rehearsal).
+- API calls now use `apiUrl` (same as the Supabase project until cutover); draft `wrangler.content.jsonc`; cutover plan in `docs/D1_CUTOVER_PLAN.md`.
+- Verified locally: `npm test` 1,939/1,939, `npm run check`. Uncommitted (owner hold); backed up to Drive.
+- Owner 22:07 IST: API origin `api.medretica.com`; FSRS added (`ts-fsrs` 5.4.2, first dependency, lockfile); hold lifted for the D1 move. Owner adding GitHub secrets (Cloudflare token/account, Supabase DB URL/secret key).
+- Pushed as draft PR #536; owner-console data wired (`cloudflare/owner-data.js`); Worker bundles (~840 KB). Verified locally: `npm test` 1,942/1,942, `npm run check`.
+- Next: CI green; cutover workflow; merge on go-ahead.
+
+## 2026-11-28 — D1 cutover workflow (ADR-179, Claude)
+- Added `.github/workflows/d1-cutover.yml` (stages `build-database`, `deploy-worker`), `ops/d1-content/export-inserts.js`, `ops/d1-content/verify-remote-counts.js`; baseline entries reviewed. Dry run copy → export → local load → guards: 0 mismatches. `npm test` 1,942/1,942, `npm run check` pass.
+- Limitation: remote wrangler steps and the custom domain are unproven until the first run. Nothing live.
+- Next: CI on PR #536, owner go-ahead to merge, run `build-database` then `deploy-worker`.
+
+## 2026-11-27 — D1 step 1: copy rehearsal tool, dry run (ADR-177, Claude)
+- `ops/d1-content/copy-rehearsal.js`: copies all shared tables into a local D1 and checks counts, foreign keys, guards and the catalog. Dry run on the repo migration chain: 86 tables, no problems (added to CI).
+- Verified locally: the dry run, `npm run check`. Uncommitted (owner hold); backed up to Drive.
+- Owner (21:15 IST): run the real rehearsal; drop the MedMCQA staging tables at cutover. Production layout equals the repo chain (md5 match); arrays now copied as JSON text.
+- Owner chose to fold the production copy into the cutover (ADR-178).
+
+## 2026-11-27 — D1 step 1: retention research gate and learner-report triage (ADR-176, Claude)
+- Ported review-api's last routes (transfer pairs, pair validation, retention-probe authorization, learner reports and triage); functions in `src/adapters/d1-retention-research.js`, routes in `src/server/research-d1-routes.js`. Every review-api and study-api route now has a Worker version.
+- Parity check `scripts/d1-retention-research-parity-db-check.js`: 106 comparisons match (added to CI), including a scheduler candidate and a delivered, answered probe in the feasibility report. Route tests in `tests/research-d1-routes.test.js`.
+- Verified locally: `npm test` 1,934/1,934, `npm run check`, the new parity check. Uncommitted (owner hold); backed up to Drive.
+- Next: the copy rehearsal on a test D1 database.
+
+## 2026-11-27 — D1 step 1: retention-probe learner delivery (ADR-175, Claude)
+- Ported retention-probe-api (inbox, start, render, answer, origin readiness and origin session) to the Worker; functions in `src/adapters/d1-retention-probe.js`, routes in `src/server/retention-probe-d1-api.js`.
+- Parity check `scripts/d1-retention-probe-parity-db-check.js`: 75 comparisons match (added to CI); new helper `tests/helpers/pg-to-d1-copy.js` copies Postgres rows into D1's storage form (reusable for the copy rehearsal). Route tests in `tests/retention-probe-d1-routes.test.js`.
+- Verified locally: `npm test` 1,932/1,932, `npm run check`, the new parity check. Uncommitted (owner hold); backed up to Drive.
+- Next: the review-api study routes; then the copy rehearsal on a test D1 database.
+
+## 2026-11-27 — D1 step 1: question media, visual detection and retention consent (ADR-174, Claude)
+- Ported the last study-api routes: question media, server-scored visual detection, retention-probe consent; functions in `src/adapters/d1-visual-consent.js`. Every study-api route now has a Worker version.
+- Parity check `scripts/d1-visual-consent-parity-db-check.js`: 72 comparisons match (added to CI). Route tests in `tests/study-d1-visual-consent-routes.test.js`.
+- Verified locally: `npm test` 1,930/1,930, `npm run check`, the new parity check. Uncommitted (owner hold); backed up to Drive.
+- Next: retention-probe-api and the review-api study routes; then the copy rehearsal on a test D1 database.
+
+## 2026-11-27 — D1 step 1: exam simulator and Exam DNA (ADR-173, Claude)
+- Ported the exam simulator (readiness, runs, answer/review/cancel, clock completion, autopsy, internal test runs) and Exam DNA routes; functions in `src/adapters/d1-exam.js`; shared exam runtime and GT autopsy reused unchanged.
+- Parity check `scripts/d1-exam-parity-db-check.js`: 70 comparisons match (added to CI).
+- Verified locally: `npm test` 1,924/1,924, `npm run check`, the exam parity check. Uncommitted (owner hold); backed up to Drive.
+- Next: media, visual detection and retention consent; then retention-probe-api and the review-api study routes.
+
+## 2026-11-27 — D1 step 1: NeuralVault, content reports, activity and export (ADR-172, Claude)
+- Ported the vault (search, concepts, notes, corrections), content reports, activity, exam history, attempt review and export routes; vault writes in `src/adapters/d1-vault.js`.
+- Parity check `scripts/d1-vault-parity-db-check.js`: 41 comparisons match (added to CI). Shared read modules reused through `src/adapters/d1-rest-reader.js`.
+- Verified locally: `npm test` 1,921/1,921, `npm run check`, the vault parity check. Uncommitted (owner hold); backed up to Drive.
+- Next: the exam simulator; then media, visual detection and retention consent.
+
+## 2026-11-27 — D1 step 1: learning-loop evidence and Study Now (ADR-171, Claude)
+- Ported the revision, FSRS shadow, progress, diagnostics, policy evaluation, Study Now and memory-rating routes, and their eight database functions (`src/adapters/d1-study-evidence.js`).
+- New parity check `scripts/d1-study-evidence-parity-db-check.js`: 95 comparisons match; FSRS builder checked with the real ts-fsrs 5.4.2 (`scripts/fsrs-shadow-engine-check.js`). Both added to CI.
+- Bundling ts-fsrs into the Worker is a cutover decision; until then the FSRS shadow page answers 500 and ratings are saved without a shadow decision.
+- Verified locally: `npm test` 1,918/1,918, `npm run check`, both study parity checks, the FSRS engine check. Uncommitted (owner hold); backed up to Drive.
+- Next: vault, content reports and export; then the exam simulator; then media, visual detection and retention consent.
+
+## 2026-11-27 — D1 step 1: study-api session loop on the Worker (ADR-170, Claude)
+- New `src/server/study-d1-api.js`: learner gate, quota (429), features, answer confidence, question list, bookmarks and the session loop (start, state, summary, answer, next, cancel); the Worker sends `/study-api/` paths there.
+- Ported six more functions (revision rebuild, schedule decision, Study Now transport, answer confidence, media prompt, Admin status); all equal production in logic. Parity check now 134 comparisons, all matching.
+- Verified locally: `npm test` 1,911/1,911, `npm run check`, the study parity check. Uncommitted (owner hold); backed up to Drive.
+- Open: media signing (`deps.signMedia`, R2 or Supabase Storage); production has no media yet.
+- Next: the remaining study-api routes (revision, Study Now, memory judgments, vault, diagnostics, export, exam), then retention-probe-api and the review-api study routes.
+
+## 2026-11-27 — D1 step 1: study sessions and answers (ADR-169, Claude)
+- Ported the core answer loop to D1 (`src/adapters/d1-study.js`): start, answer (with the presentation binding and trust stamp), next, cancel, the request quota and feature entitlements.
+- New Postgres fixture: the whole repo migration chain runs in PGlite (`tests/helpers/pg-migration-chain.js`); parity check `scripts/d1-study-parity-db-check.js`: 80 comparisons match, added to CI.
+- Production comparison (read-only): 55 study-side function bodies; 46 identical, 9 identical apart from comments and whitespace.
+- Verified locally: `npm test` 1,904/1,904, `npm run check`, the new parity check. Uncommitted (owner hold); backed up to Drive.
+- Next: the study-api routes on the Worker with the revision rebuild, schedule decision, recommendation transport and answer confidence.
+
+## 2026-11-27 — D1 content database, step 1 (local only, Claude)
+- Owner: "I want to move to cloudflare", "Start step 1". Branch `feat/d1-content-db` from `main` `dbd49fc`, **not committed or pushed** (25 Nov hold); **not yet backed up** (the claude.ai Project is out of room; a compressed patch waits in the workspace at `/home/claude/local-changes-d1-content.patch.b64.txt`). ADR-159.
+- Built: generated D1 schema for 37 tables (172/172 CHECKs, 26 indexes, 14 in-scope foreign keys), 21 append-only tables plus 5 guard triggers, Worker-side rules (name index refresh, review target fill, 3 regexes, timestamp/row conversion for the copy), Admin/reviewer access checks.
+- Verified locally: npm test 1,826/1,826 (16 new), npm run check passes (portability baseline: 5 reviewed D1 paths; services.json records D1 as planned).
+- Later the same morning: owner chose "Move answers too" (Supabase keeps only sign-in). Schema widened to 86 tables (391/391 CHECKs, 73 indexes, 46 protected tables incl. 17 erasable learner-evidence tables); Worker sign-in gate (local ES256 check + Supabase user/runtime access + Admin + two-factor) and `GET /content-api/me`. npm test 1,831/1,831, check passes.
+- 06:02 IST ("Do what is necessary and do next task"): backups moved to Google Drive (Medical Learning OS / Engineering backups (uncommitted code)), verified byte-for-byte; the claude.ai Project is over its knowledge limit (4.2M of 2.0M) and refuses new files. Published question list split into rows (ADR-160): 6 new tests, round trip identical. npm test 1,837/1,837, check passes.
+- 06:09 IST ("Ok next"): question and note reviews ported (ADR-161); fingerprints verified equal to production Postgres; reviewer-grant check corrected to require the Admin. npm test 1,845/1,845, check passes.
+- 06:18 IST ("Next"): question and note publishing ported (ADR-162) with batch assertions in place of row locks. npm test 1,851/1,851, check passes.
+- 06:26 IST ("Next"): library imports ported (ADR-163): stage, bulk publish as one batch, widen, routes; Postgres validator ported; text normaliser corrected to the measured Postgres whitespace rules; review guards narrowed to what Postgres enforced. npm test 1,863/1,863, check passes.
+- 08:43 IST ("Next"): remaining review-api content routes ported (ADR-164): queues, note drafts, source rights, full-question review, structured and references batches, review measurements and summaries, admin search, pipeline status. Postgres numeric division and half-even medians reproduced; pipeline status body, key order and timestamp text checked against production. npm test 1,875/1,875, check passes.
+- 13:03 IST ("Next"): owner-api concept work ported (ADR-165): drafts, acceptance, NMC batch acceptance, subject revisions, identity edits, objective wording edits, the four views; parity with Postgres checked in PGlite (62 calls, 29 stored rows identical); production-only migration `concept_classification_revisions` restored to the repo. npm test 1,881/1,881, check passes, all concept db-checks pass.
+- Observed 2026-11-27 in the production migration ledger: `dataset_question_staging`, `question_rights_owner_waiver` and `question_admin_preview_audience` are applied (the MedMCQA handoff entry saying "not applied" is out of date); 9 ledger entries from Sep–Oct (e.g. `owner_operations_v2_repo_alignment`) have no repo file of that name.
+- 13:29 IST ("Next"): owner-api routes without sign-in data ported (ADR-166): audit, billing, feature flags, infrastructure alerts, content coverage and integrity, source watch, syllabus drafts and preflight, foundation drafts; parity with Postgres checked in PGlite (42 calls). npm test 1,887/1,887, check passes, both parity checks and the existing db-checks pass.
+- 15:46 IST: owner chose "small sign-in lookups in Supabase" (ADR-167). Learner administration ported: dashboard, access signals, learner funnel, learner search/detail, throttle, beta, suspend/restore, watermark trace; four read-only lookups in migration `20261127120000_signin_lookups.sql` (not applied); parity with the original Postgres functions checked in PGlite (35 comparisons). npm test 1,893/1,893, check passes, all three D1 parity checks pass.
+- 16:01 IST ("Next"): infrastructure monitor ported to a Cloudflare cron trigger writing D1 (ADR-168); alert recorder parity with Postgres checked in PGlite (26 calls, every notification kind). npm test 1,898/1,898, check passes, all four D1 parity checks pass.
+- Not done: study-side routes (learner reports, transfer pairs, retention probe, the AI-test review routes in study-api) with answers, sessions and exams; copy rehearsal; wrangler binding. Nothing live changed.
+
 ### 2026-11-22 — Navigation merges (owner "Go", 12:17 IST)
 - Exams › GT Autopsy merged into Past Runs: completed runs open their GT Autopsy; old `section=autopsy` links still show completed runs only.
 - Home › Published Material removed (identical to Library › Concept Notes).
