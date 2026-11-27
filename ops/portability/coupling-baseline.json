@@ -912,6 +912,9 @@
   "ops/d1-content/verify-remote-counts.js": [
     "cloudflare"
   ],
+  "src/server/library-d1-api.js": [
+    "supabase"
+  ],
   "wrangler.content.jsonc": [
     "cloudflare",
     "resend",
