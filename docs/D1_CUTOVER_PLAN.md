@@ -9,9 +9,9 @@ this plan runs until the owner lifts the 25 Nov hold and says "start cutover".
    web pages still call Supabase: `web/cloud-config.js` has `apiUrl` equal to `projectUrl`.
 2. FSRS: done (owner 2026-11-27 "Add FSRS"): `ts-fsrs` 5.4.2 exact in `package.json`, loaded lazily
    by `cloudflare/content-worker.js` through `cloudflare/fsrs-lib.js`.
-2a. Wire the owner-console data still passed as Worker deps: `deps.foundationData`, `deps.nmcBatch`,
-   `deps.nmcPreview` (pinned GitHub data) and the dashboard probes (`deps.storageBuckets`,
-   `edgeHealth`, `workflowHealth`). Without them those owner-console panels fail after the switch.
+2a. Owner-console data: done (`cloudflare/owner-data.js`: the same pinned, checksum-checked GitHub
+   files as owner-api). The dashboard probes (`deps.storageBuckets`, `edgeHealth`, `workflowHealth`)
+   stay unwired: those dashboard tiles show "not connected" until wired.
 3. Media signing (`deps.signMedia`) stays unwired: production has no media. Wire it before the
    first `storage://` image is published.
 4. API origin: `api.medretica.com` (owner 2026-11-27), a Custom Domain on the content Worker.

@@ -15,7 +15,8 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - API calls now use `apiUrl` (same as the Supabase project until cutover); draft `wrangler.content.jsonc`; cutover plan in `docs/D1_CUTOVER_PLAN.md`.
 - Verified locally: `npm test` 1,939/1,939, `npm run check`. Uncommitted (owner hold); backed up to Drive.
 - Owner 22:07 IST: API origin `api.medretica.com`; FSRS added (`ts-fsrs` 5.4.2, first dependency, lockfile); hold lifted for the D1 move. Owner adding GitHub secrets (Cloudflare token/account, Supabase DB URL/secret key).
-- Next: push, CI; wire owner-console data deps; cutover workflow; merge on go-ahead.
+- Pushed as draft PR #536; owner-console data wired (`cloudflare/owner-data.js`); Worker bundles (~840 KB). Verified locally: `npm test` 1,942/1,942, `npm run check`.
+- Next: CI green; cutover workflow; merge on go-ahead.
 
 ## 2026-11-27 — D1 step 1: copy rehearsal tool, dry run (ADR-177, Claude)
 - `ops/d1-content/copy-rehearsal.js`: copies all shared tables into a local D1 and checks counts, foreign keys, guards and the catalog. Dry run on the repo migration chain: 86 tables, no problems (added to CI).

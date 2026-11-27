@@ -7,6 +7,8 @@
   "name": "medical-learning-os-content",
   "main": "cloudflare/content-worker.js",
   "compatibility_date": "2026-10-01",
+  // owner-api's foundation loader has a Node-only branch (never run here); the flag lets it bundle.
+  "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   "d1_databases": [
     { "binding": "CONTENT_DB", "database_name": "medical-learning-os-content", "database_id": "SET-AT-CUTOVER" }

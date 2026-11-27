@@ -5,19 +5,21 @@
 // (secret). Monitor (ADR-168): cron trigger "*/15 * * * *"; RESEND_API_KEY, MLOS_ALERT_FROM,
 // SENTRY_AUTH_TOKEN, SENTRY_ORG, SENTRY_PROJECT (secrets); MLOS_D1_BUDGET_BYTES,
 // MLOS_CLOUDFLARE_EDGE_HEALTH_URL, MLOS_RENDER_HEALTH_URL (optional).
-// Still to wire when the binding is added: deps.foundationData, deps.nmcBatch, deps.nmcPreview
-// (pinned GitHub data), the dashboard probes (deps.storageBuckets, edgeHealth, workflowHealth)
+// Owner-console data (foundationData, nmcBatch, nmcPreview) comes from cloudflare/owner-data.js.
+// Still to wire: the dashboard probes (deps.storageBuckets, edgeHealth, workflowHealth)
 // and, for study-api (ADR-170), deps.signMedia (signed links for storage://mlos-media/ images;
 // production has no media yet, so a missing signer only matters once images are published).
 // Paths under /study-api/ and /retention-probe-api/ (ADR-175) go to the learner routes; everything else to the Admin routes.
 import { handleContentRequest, allowedOriginSet } from '../src/server/content-d1-api.js';
 import { handleStudyRequest, studyOriginSet } from '../src/server/study-d1-api.js';
 import { handleRetentionProbeRequest } from '../src/server/retention-probe-d1-api.js';
+import { ownerData } from './owner-data.js';
 import { jwksCache, supabaseIdentity } from '../src/adapters/content-worker-auth.js';
 import { supabaseSigninDirectory } from '../src/adapters/signin-directory.js';
 import { runMonitor } from '../src/server/infrastructure-monitor.js';
 
 let fsrsLib;
+let owner = null; // pinned owner-console data, cached per isolate
 let keyFor = null;
 const signinFor = (env) => supabaseSigninDirectory({ supabaseUrl: env.SUPABASE_URL, secretKey: env.SUPABASE_SECRET_KEY });
 
@@ -34,7 +36,9 @@ export default {
       return handleStudyRequest(request, { db: env.CONTENT_DB, identity, keyFor, supabaseUrl: env.SUPABASE_URL,
         watermarkSalt: env.MLOS_WATERMARK_SALT, allowedOrigins: studyOriginSet(env.MLOS_ALLOWED_ORIGINS), fsrsLib });
     }
+    owner ??= ownerData();
     return handleContentRequest(request, {
+      ...owner,
       db: env.CONTENT_DB,
       identity,
       signin: signinFor(env),

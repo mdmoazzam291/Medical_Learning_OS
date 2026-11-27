@@ -336,6 +336,7 @@
     "supabase"
   ],
   "supabase/functions/owner-api/_shared/foundation-data.js": [
+    "cloudflare",
     "supabase"
   ],
   "supabase/functions/owner-api/_shared/nmc-learning-foundation.js": [
@@ -894,6 +895,10 @@
   "wrangler.jsonc": [
     "cloudflare",
     "render"
+  ],
+  "cloudflare/owner-data.js": [
+    "cloudflare",
+    "supabase"
   ],
   "cloudflare/fsrs-lib.js": [
     "cloudflare"
