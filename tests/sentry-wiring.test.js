@@ -28,6 +28,6 @@ test('Sentry preview wiring is errors-only, privacy constrained, and preview-onl
   assert.match(monitoring, /__MLOS_SENTRY_READY_LISTENERS__/);
 
   assert.match(server, /script-src 'self' https:\/\/js\.sentry-cdn\.com https:\/\/browser\.sentry-cdn\.com/);
-  assert.match(server, /connect-src 'self' https:\/\/iyapppmeieqhflnzslao\.supabase\.co https:\/\/o4512152153751552\.ingest\.us\.sentry\.io/);
+  assert.match(server, /connect-src 'self' https:\/\/iyapppmeieqhflnzslao\.supabase\.co https:\/\/api\.medretica\.com https:\/\/o4512152153751552\.ingest\.us\.sentry\.io/);
   assert.doesNotMatch(server, /connect-src[^"]*\*\.sentry\.io/);
 });
