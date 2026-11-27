@@ -132,7 +132,7 @@ try {
     const go = async url => { await page.waitForLoadState('networkidle'); await page.goto(url); };
     const reload = async () => { await page.waitForLoadState('networkidle'); await page.reload(); };
     const writes = []; let attemptReviewState = "available", admin = true, selectionLibrary = library, selectedIds = null, libraryUnavailable = false, flagsUnavailable = false, alertsUnavailable = false, largeFlags = false, accessStatus = 200, projectionUnavailable = false, projectionDelayed = false, dashboardUnavailable = false, dashboardReads = 0, logoutFails = false;
-    await page.route('https://iyapppmeieqhflnzslao.supabase.co/**', async route => {
+    await page.route(/^https:\/\/(iyapppmeieqhflnzslao\.supabase\.co|api\.medretica\.com)\//, async route => {
       const req = route.request(), path = new URL(req.url()).pathname;
       const reply = (body, status = 200) => route.fulfill({ status, headers: { 'access-control-allow-origin': origin }, contentType: 'application/json', body: JSON.stringify(body) });
       if (req.method() !== 'GET') writes.push(path);

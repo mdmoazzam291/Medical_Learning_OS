@@ -19,7 +19,7 @@ let correction = null;
 const correctionBodies = [];
 const reportBodies = [];
 
-await page.route('https://iyapppmeieqhflnzslao.supabase.co/**', async route => {
+await page.route(/^https:\/\/(iyapppmeieqhflnzslao\.supabase\.co|api\.medretica\.com)\//, async route => {
   const url = route.request().url();
   if (url.includes('/functions/v1/study-api/vault/concepts/') && !url.endsWith('/vault/concepts')) {
     return route.fulfill({

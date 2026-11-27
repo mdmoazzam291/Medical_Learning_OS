@@ -16,7 +16,7 @@ try {
     const page = await context.newPage();
     page.on('pageerror', error => errors.push(error.message));
     await context.addInitScript(() => localStorage.setItem('mlos-supabase-auth-v1', JSON.stringify({ accessToken: 'jwt-test', refreshToken: 'refresh-test', expiresAt: 2100000000, user: { id: '11111111-1111-4111-8111-111111111111', email: 'fixture@example.invalid', emailConfirmedAt: '2026-09-29T00:00:00Z' } })));
-    await page.route('https://iyapppmeieqhflnzslao.supabase.co/**', async route => {
+    await page.route(/^https:\/\/(iyapppmeieqhflnzslao\.supabase\.co|api\.medretica\.com)\//, async route => {
       const path = new URL(route.request().url()).pathname.split('/functions/v1/study-api')[1];
       const method = route.request().method();
       if (method !== 'GET') writes.push(path);

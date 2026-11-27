@@ -61,6 +61,7 @@ try{
       return reply({});
     };
     await context.route(cloudConfig.projectUrl+'/**',routeApi);
+    await context.route(cloudConfig.apiUrl+'/**',routeApi);
     const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
     await page.goto(origin+'/web/account.html');
     await page.getByRole('button',{name:'Save goals',exact:true}).waitFor({state:'visible'});

@@ -45,7 +45,7 @@ async function fixture(viewport, options = {}) {
   const question = () => ({ questionVersionId: `interface:confidence-${state.position}@1`, conceptId: 'interface:confidence',
     stem: 'Synthetic interface question: choose the first option.', options: [{ optionId: 'a', text: 'First option' }, { optionId: 'b', text: 'Second option' }] });
   const session = () => ({ sessionId, position: state.position, total: 2, closed: false, question: question(), receipt: state.receipt, memoryJudgment: null });
-  await page.route('https://iyapppmeieqhflnzslao.supabase.co/**', async route => {
+  await page.route(/^https:\/\/(iyapppmeieqhflnzslao\.supabase\.co|api\.medretica\.com)\//, async route => {
     const request = route.request();
     const path = new URL(request.url()).pathname;
     const reply = (body, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });

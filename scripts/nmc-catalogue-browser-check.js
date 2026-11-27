@@ -36,7 +36,7 @@ try{
   await page.getByRole('link',{name:'Sign in to find learning material',exact:true}).waitFor();
   let libraryMode='normal',libraryCalls=0;
   const fixture={concepts:[{conceptId:'existing-anemia',label:'Anemia',aliases:[],classification:{subjects:['medicine','pediatrics'],systems:['hematology'],organs:['blood']}}],questions:[{questionId:'q1',conceptLinks:[{conceptId:'existing-anemia',role:'primary'}]}],notes:[{noteVersionId:'n1',conceptId:'existing-anemia'}]};
-  await page.route('https://iyapppmeieqhflnzslao.supabase.co/**',async route=>{
+  await page.route(/^https:\/\/(iyapppmeieqhflnzslao\.supabase\.co|api\.medretica\.com)\//,async route=>{
    const path=new URL(route.request().url()).pathname;
    if(path.endsWith('/content-library-api/library')){
     assert.equal(route.request().method(),'GET');libraryCalls++;

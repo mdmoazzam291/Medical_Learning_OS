@@ -14,7 +14,7 @@ try {
     let rejectCreate = true;
     let rejectUpdate = true;
     const writes = [];
-    await page.route('https://iyapppmeieqhflnzslao.supabase.co/**', async route => {
+    await page.route(/^https:\/\/(iyapppmeieqhflnzslao\.supabase\.co|api\.medretica\.com)\//, async route => {
       const req = route.request();
       const path = new URL(req.url()).pathname.split('/functions/v1/study-api')[1];
       const fulfill = (body, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });

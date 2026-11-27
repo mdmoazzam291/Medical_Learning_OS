@@ -22,7 +22,7 @@ try{
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));let saved=null,status='draft',events=[],failPublish=false,failStage=false,stageWrites=0,publishWrites=0,rightsReady=true,reviewKinds=['medical','references','rights'],stageGate=null,publishGate=null;
   const packet=()=>({reviewKinds,version:{relationshipVersionId:'synthetic@'+saved.version,digest:saved.version===1?digest:secondDigest,assertion:saved,bindings},isLatest:true,currentBindings:bindings,rightsReady,source:catalog.sources[0],concepts:catalog.concepts,events});
   const queue=()=>({reviewKinds,versions:saved?[{relationshipVersionId:'synthetic@'+saved.version,status}]:[]});
-  await context.route('https://iyapppmeieqhflnzslao.supabase.co/**',async route=>{
+  await context.route(/^https:\/\/(iyapppmeieqhflnzslao\.supabase\.co|api\.medretica\.com)\//,async route=>{
    const req=route.request(),path=new URL(req.url()).pathname,body=req.postDataJSON();const reply=(data,code=200)=>route.fulfill({status:code,contentType:'application/json',body:JSON.stringify(data)});
    if(path.endsWith('/review-api/me'))return reply({isAdmin:true,reviewKinds});
    if(path.endsWith('/content-library-api/imports'))return reply({imports:[]});
