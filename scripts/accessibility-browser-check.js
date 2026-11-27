@@ -17,6 +17,7 @@ const engine = process.env.BROWSER_ENGINE === 'webkit' ? playwright.webkit : pla
 const origin = process.env.APP_URL || 'http://127.0.0.1:3000';
 const allowedOrigin = new URL(origin).origin;
 const apiOrigin = new URL(cloudConfig.projectUrl).origin;
+const workerOrigin = new URL(cloudConfig.apiUrl).origin;
 
 const axePath = process.env.AXE_CORE_PATH;
 assert.ok(axePath, 'AXE_CORE_PATH must point to axe-core/axe.min.js');
@@ -155,7 +156,7 @@ try {
       await context.route('**/*', route => {
         const requestOrigin = new URL(route.request().url()).origin;
         if (requestOrigin === allowedOrigin) return route.continue();
-        if (signedIn && requestOrigin === apiOrigin) return routeSignedInApi(route, unexpectedWrites);
+        if (signedIn && (requestOrigin === apiOrigin || requestOrigin === workerOrigin)) return routeSignedInApi(route, unexpectedWrites);
         return route.abort();
       });
       const page = await context.newPage();
