@@ -1,0 +1,167 @@
+name: D1 cutover (content database and Worker)
+
+# Manual, owner-triggered (ADR-179). Two stages; neither changes what learners see, because the web
+# pages keep calling Supabase until `apiUrl` in web/cloud-config.js is switched (a later, separate PR).
+#   build-database: create the D1 database, apply the tables, copy production rows (read-only source),
+#                   apply the guards, compare row counts per table.
+#   deploy-worker:  deploy the content Worker on api.medretica.com and set its secrets.
+# Secrets (repository): CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, SUPABASE_DB_URL2, SUPABASE_SECRET_KEY2.
+# Optional: RESEND_API_KEY, MLOS_WATERMARK_SALT. Row contents are never printed or uploaded as artifacts.
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: Stage to run
+        required: true
+        type: choice
+        options:
+          - build-database
+          - deploy-worker
+      confirm:
+        description: Type "start cutover" to confirm
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: d1-cutover
+  cancel-in-progress: false
+
+jobs:
+  cutover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: production
+    env:
+      STAGE: ${{ inputs.stage }}
+      D1_NAME: medical-learning-os-content
+      WORKER_DOMAIN: api.medretica.com
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL2 }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY2 }}
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      MLOS_WATERMARK_SALT: ${{ secrets.MLOS_WATERMARK_SALT }}
+    steps:
+      - name: Guard inputs, branch and secrets
+        run: |
+          set -euo pipefail
+          [ "$GITHUB_REF" = "refs/heads/main" ] || { echo "Run only from main (got $GITHUB_REF)"; exit 1; }
+          [ "${{ inputs.confirm }}" = "start cutover" ] || { echo "Confirmation text does not match"; exit 1; }
+          missing=""
+          need() { [ -n "${!1}" ] || missing="$missing $1"; }
+          need CLOUDFLARE_API_TOKEN; need CLOUDFLARE_ACCOUNT_ID
+          if [ "$STAGE" = "build-database" ]; then need SUPABASE_DB_URL; fi
+          if [ "$STAGE" = "deploy-worker" ]; then need SUPABASE_SECRET_KEY; fi
+          [ -z "$missing" ] || { echo "Missing secrets:$missing"; exit 1; }
+          case "$SUPABASE_DB_URL" in *'['*|*']'*) echo "SUPABASE_DB_URL2 still contains [ ] brackets: the password placeholder was not replaced"; exit 1;; esac
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - name: Cloudflare token check
+        run: |
+          set -euo pipefail
+          npx wrangler@4 whoami | grep -v -i "email" | head -20
+
+      # ---------------------------------------------------------------- build-database
+      - name: Tests and checks
+        if: env.STAGE == 'build-database'
+        run: npm test && npm run check
+      - name: Create database (refuses if it already holds tables)
+        if: env.STAGE == 'build-database'
+        run: |
+          set -euo pipefail
+          if npx wrangler@4 d1 list --json | node -e "const l=JSON.parse(require('fs').readFileSync(0,'utf8'));process.exit(l.some(d=>d.name===process.env.D1_NAME)?0:1)"; then
+            n=$(npx wrangler@4 d1 execute "$D1_NAME" --remote --json --command "SELECT count(*) AS n FROM sqlite_master WHERE type='table' AND name NOT LIKE '_cf_%' AND name NOT LIKE 'sqlite_%'" | node -e "console.log(JSON.parse(require('fs').readFileSync(0,'utf8'))[0].results[0].n)")
+            [ "$n" = "0" ] || { echo "Database $D1_NAME already has $n tables. Refusing to touch it."; exit 1; }
+            echo "Database exists and is empty; reusing it."
+          else
+            npx wrangler@4 d1 create "$D1_NAME" --location apac
+          fi
+      - name: Apply tables
+        if: env.STAGE == 'build-database'
+        run: |
+          set -euo pipefail
+          for f in 0001_content_schema 0003_catalog 0005_views; do
+            echo "Applying $f"
+            npx wrangler@4 d1 execute "$D1_NAME" --remote --yes --file "cloudflare/d1-content/$f.sql" > /dev/null
+          done
+      - name: Copy production rows into a local file (read-only source)
+        if: env.STAGE == 'build-database'
+        env:
+          DATABASE_URL: ${{ secrets.SUPABASE_DB_URL2 }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pg" "$RUNNER_TEMP/copy"
+          (cd "$RUNNER_TEMP/pg" && npm init -y >/dev/null && npm i --silent pg@8)
+          PG_MODULE_URL="file://$RUNNER_TEMP/pg/node_modules/pg/lib/index.js" \
+            node ops/d1-content/copy-rehearsal.js --out "$RUNNER_TEMP/copy/d1-copy.sqlite" | tee "$RUNNER_TEMP/copy/report.json" | node -e "const r=JSON.parse(require('fs').readFileSync(0,'utf8'));console.log(JSON.stringify({source:r.source,tableCount:r.tableCount,rowCount:r.rowCount,problems:r.problems,pgOnly:r.pgOnly}))"
+          node ops/d1-content/export-inserts.js "$RUNNER_TEMP/copy/d1-copy.sqlite" "$RUNNER_TEMP/copy/out"
+      - name: Load rows into remote D1
+        if: env.STAGE == 'build-database'
+        run: |
+          set -euo pipefail
+          for f in "$RUNNER_TEMP"/copy/out/load-*.sql; do
+            echo "Loading $(basename "$f")"
+            npx wrangler@4 d1 execute "$D1_NAME" --remote --yes --file "$f" > /dev/null
+          done
+      - name: Apply guards
+        if: env.STAGE == 'build-database'
+        run: |
+          set -euo pipefail
+          for f in 0002_content_guards 0004_review_guards; do
+            echo "Applying $f"
+            npx wrangler@4 d1 execute "$D1_NAME" --remote --yes --file "cloudflare/d1-content/$f.sql" > /dev/null
+          done
+      - name: Compare row counts per table
+        if: env.STAGE == 'build-database'
+        run: |
+          set -euo pipefail
+          node ops/d1-content/verify-remote-counts.js "$RUNNER_TEMP/copy/out/counts.json" "$D1_NAME" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Remove local copies
+        if: always() && env.STAGE == 'build-database'
+        run: rm -rf "$RUNNER_TEMP/copy" "$RUNNER_TEMP/pg"
+
+      # ---------------------------------------------------------------- deploy-worker
+      - name: Tests and checks
+        if: env.STAGE == 'deploy-worker'
+        run: npm test && npm run check
+      - name: Write deploy config (database id and custom domain)
+        if: env.STAGE == 'deploy-worker'
+        run: |
+          set -euo pipefail
+          id=$(npx wrangler@4 d1 list --json | node -e "const l=JSON.parse(require('fs').readFileSync(0,'utf8'));const d=l.find(x=>x.name===process.env.D1_NAME);if(!d){console.error('D1 database not found: run build-database first');process.exit(1)}console.log(d.uuid)")
+          node -e "
+            const fs=require('fs');
+            const text=fs.readFileSync('wrangler.content.jsonc','utf8').split('\n').filter(l=>!l.trim().startsWith('//')).join('\n');
+            const c=JSON.parse(text);
+            c.d1_databases[0].database_id=process.argv[1];
+            c.routes=[{pattern:process.env.WORKER_DOMAIN,custom_domain:true}];
+            fs.writeFileSync('wrangler.content.deploy.json',JSON.stringify(c,null,1));
+          " "$id"
+      - name: Deploy Worker
+        if: env.STAGE == 'deploy-worker'
+        run: npx wrangler@4 deploy -c wrangler.content.deploy.json
+      - name: Set Worker secrets
+        if: env.STAGE == 'deploy-worker'
+        run: |
+          set -euo pipefail
+          put() { printf '%s' "$2" | npx wrangler@4 secret put "$1" -c wrangler.content.deploy.json > /dev/null && echo "set $1"; }
+          put SUPABASE_SECRET_KEY "$SUPABASE_SECRET_KEY"
+          [ -z "$RESEND_API_KEY" ] || put RESEND_API_KEY "$RESEND_API_KEY"
+          [ -z "$MLOS_WATERMARK_SALT" ] || put MLOS_WATERMARK_SALT "$MLOS_WATERMARK_SALT"
+      - name: Signed-out check (expects 401)
+        if: env.STAGE == 'deploy-worker'
+        run: |
+          set -u
+          for i in $(seq 1 16); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://$WORKER_DOMAIN/content-api/me" || true)
+            echo "attempt $i: HTTP $code"
+            [ "$code" = "401" ] && { echo "Worker answers on $WORKER_DOMAIN" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; }
+            sleep 15
+          done
+          echo "No 401 from $WORKER_DOMAIN after 4 minutes (custom domain may still be provisioning)"; exit 1

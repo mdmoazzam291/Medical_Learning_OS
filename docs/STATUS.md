@@ -18,6 +18,11 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Pushed as draft PR #536; owner-console data wired (`cloudflare/owner-data.js`); Worker bundles (~840 KB). Verified locally: `npm test` 1,942/1,942, `npm run check`.
 - Next: CI green; cutover workflow; merge on go-ahead.
 
+## 2026-11-28 — D1 cutover workflow (ADR-179, Claude)
+- Added `.github/workflows/d1-cutover.yml` (stages `build-database`, `deploy-worker`), `ops/d1-content/export-inserts.js`, `ops/d1-content/verify-remote-counts.js`; baseline entries reviewed. Dry run copy → export → local load → guards: 0 mismatches. `npm test` 1,942/1,942, `npm run check` pass.
+- Limitation: remote wrangler steps and the custom domain are unproven until the first run. Nothing live.
+- Next: CI on PR #536, owner go-ahead to merge, run `build-database` then `deploy-worker`.
+
 ## 2026-11-27 — D1 step 1: copy rehearsal tool, dry run (ADR-177, Claude)
 - `ops/d1-content/copy-rehearsal.js`: copies all shared tables into a local D1 and checks counts, foreign keys, guards and the catalog. Dry run on the repo migration chain: 86 tables, no problems (added to CI).
 - Verified locally: the dry run, `npm run check`. Uncommitted (owner hold); backed up to Drive.

@@ -903,6 +903,15 @@
   "cloudflare/fsrs-lib.js": [
     "cloudflare"
   ],
+  ".github/workflows/d1-cutover.yml": [
+    "cloudflare",
+    "github",
+    "resend",
+    "supabase"
+  ],
+  "ops/d1-content/verify-remote-counts.js": [
+    "cloudflare"
+  ],
   "wrangler.content.jsonc": [
     "cloudflare",
     "resend",
