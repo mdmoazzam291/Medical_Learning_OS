@@ -2022,3 +2022,7 @@ Owner instruction (2026-11-18 01:47 IST): mark the foundation complete and keep 
 - `src/server/library-d1-api.js`: learner gate (not Admin), snapshot as `content_library_snapshot_v1` (catalog with source fingerprints, published notes, metadata, links, the learner's original-presentation observations), preparation context; POST /study starts or resumes a session, with concise-variant presentations. Medical relationships (none exist) are returned with every verification flag false until the review-grant checks are ported.
 - `routePath` accepts review-api and content-library-api prefixes; review-api `GET /me` answers non-Admin learners `{isAdmin:false, reviewKinds:[]}` as before.
 - Tests: `tests/library-d1-routes.test.js`.
+
+## ADR-182 — Owner-console NMC data bundled into the content Worker (28 November 2026)
+- Found by the owner on iPhone after the switch: NMC objective drafts, learner preview and concept batch failed. Cause: the repository is now private, so the pinned raw.githubusercontent.com (and jsDelivr) URLs return 404; the Worker could not load the files.
+- The Worker now bundles the same nine files (about 1.5 MB compressed; bundle about 1.7 MB gzip). The pins remain; `tests/owner-data-pins.test.js` checks every bundled file hashes to its pin. Supabase owner-api has the same fetch dependency and is no longer the live path.

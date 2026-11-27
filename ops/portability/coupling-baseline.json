@@ -897,8 +897,7 @@
     "render"
   ],
   "cloudflare/owner-data.js": [
-    "cloudflare",
-    "supabase"
+    "cloudflare"
   ],
   "cloudflare/fsrs-lib.js": [
     "cloudflare"

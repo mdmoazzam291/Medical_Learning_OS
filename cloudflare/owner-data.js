@@ -1,38 +1,34 @@
-// Owner-console data for the content Worker (ADR-178, cutover plan item 2a): the same commit-pinned,
-// SHA-256-checked GitHub files owner-api reads (fail closed). foundationData reuses owner-api's
-// loader; the NMC preview and batch pins are owner-api's (tests/owner-data-pins.test.js keeps the
-// two copies equal).
-import { loadFoundationData } from '../supabase/functions/owner-api/_shared/foundation-data.js';
+// Owner-console data for the content Worker (ADR-178, ADR-182). The repository is private, so the
+// pinned GitHub URLs no longer serve files; the Worker bundles the same files instead. The pins stay as
+// the record of which content is expected: tests/owner-data-pins.test.js checks the bundled files hash
+// to them and to owner-api's foundation pins, so a changed file cannot ship unnoticed.
 import { validatePreviewData } from '../src/domain/nmc-admin-learner-preview.js';
 import { validateBatch, validateRevisionBatch } from '../src/domain/nmc-concept-batch.js';
 import { OwnerError } from '../src/server/owner-d1-routes.js';
+import preview from '../data/nmc-admin-learner-preview.json' with { type: 'json' };
+import batchFile from '../docs/evidence/2026-11-17-nmc-concept-subject-revisions-batch-v1.json' with { type: 'json' };
+import supplement from '../docs/evidence/2026-11-12-nmc-unified-queue-reuse-supplement.json' with { type: 'json' };
+import relationships from '../docs/evidence/2026-11-12-nmc-shared-name-relationships.json' with { type: 'json' };
+import unified from '../docs/evidence/2026-11-09-nmc-unified-subject-reference-audit.json' with { type: 'json' };
+import names from '../docs/evidence/2026-11-09-nmc-names-only-source-linked-draft-projection.json' with { type: 'json' };
+import pack from '../data/nmc-learning-foundation-drafts.json' with { type: 'json' };
+import overlay from '../data/nmc-reference-overlay.json' with { type: 'json' };
+import catalogue from '../data/nmc-reference-catalogue.json' with { type: 'json' };
 
 export const NMC_PREVIEW_PIN = { url: 'https://raw.githubusercontent.com/mdmoazzam291/Medical_Learning_OS/dad4cbd99e959d999263d49f8d8b256dcc433881/data/nmc-admin-learner-preview.json',
-  sha256: '2d056482b204c61800708c65e0f0d18ec09a7d791d1fc0fe6979da8bf3050787' };
+  sha256: '2d056482b204c61800708c65e0f0d18ec09a7d791d1fc0fe6979da8bf3050787', path: 'data/nmc-admin-learner-preview.json' };
 export const NMC_BATCH_PIN = { url: 'https://raw.githubusercontent.com/mdmoazzam291/Medical_Learning_OS/235dd578377582fe2a9111d101db2704233151ee/docs/evidence/2026-11-17-nmc-concept-subject-revisions-batch-v1.json',
-  sha256: '1172a375ab96c47ca238b971b2b1340bb54b4890ae3d90e447af20bba78a8d5d' };
-const fail = (status, code) => { throw new OwnerError(status, code); };
+  sha256: '1172a375ab96c47ca238b971b2b1340bb54b4890ae3d90e447af20bba78a8d5d', path: 'docs/evidence/2026-11-17-nmc-concept-subject-revisions-batch-v1.json' };
 const isRevision = (b) => b?.kind === 'subject-revision';
+const once = (fn) => { let v; return () => (v ??= fn()); };
+const checked = (fn) => once(() => { try { return fn(); } catch { throw new OwnerError(503, 'pinned_data_invalid'); } });
 
-export function ownerData({ fetchFn = fetch } = {}) {
-  const cache = new Map();
-  async function pinnedJson({ url, sha256 }, validate) {
-    if (cache.has(url)) return cache.get(url);
-    const res = await fetchFn(url, { headers: { 'User-Agent': 'medical-learning-os-content-worker' } });
-    if (!res.ok) fail(503, 'pinned_data_unavailable');
-    const bytes = new Uint8Array(await res.arrayBuffer());
-    const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))).map((b) => b.toString(16).padStart(2, '0')).join('');
-    if (digest !== sha256) fail(503, 'pinned_data_checksum_mismatch');
-    let value; try { value = validate(JSON.parse(new TextDecoder().decode(bytes))); } catch { fail(503, 'pinned_data_invalid'); }
-    cache.set(url, value);
-    return value;
-  }
+export function ownerData() {
+  const previewData = checked(() => validatePreviewData(structuredClone(preview)));
+  const batch = checked(() => (isRevision(batchFile) ? validateRevisionBatch(structuredClone(batchFile)) : validateBatch(structuredClone(batchFile))));
   return {
-    foundationData: () => loadFoundationData(),
-    nmcPreview: () => pinnedJson(NMC_PREVIEW_PIN, validatePreviewData),
-    nmcBatch: async () => {
-      const batch = await pinnedJson(NMC_BATCH_PIN, (b) => (isRevision(b) ? validateRevisionBatch(b) : validateBatch(b)));
-      return { batch, sha256: NMC_BATCH_PIN.sha256, isRevision: isRevision(batch) };
-    },
+    foundationData: async () => ({ supplement, relationships, unified, names, pack, overlay, catalogue }),
+    nmcPreview: async () => previewData(),
+    nmcBatch: async () => ({ batch: batch(), sha256: NMC_BATCH_PIN.sha256, isRevision: isRevision(batchFile) }),
   };
 }
