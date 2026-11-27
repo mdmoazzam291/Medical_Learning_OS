@@ -8,7 +8,7 @@ const user = { id: '11111111-1111-4111-8111-111111111111', email: 'fixture@examp
 const token = { access_token: 'synthetic-access', refresh_token: 'synthetic-refresh', expires_at: 2100000000, user };
 
 async function fixture(page, state = {}) {
-  await page.route('https://iyapppmeieqhflnzslao.supabase.co/**', async route => {
+  await page.route(/^https:\/\/(iyapppmeieqhflnzslao\.supabase\.co|api\.medretica\.com)\//, async route => {
     const url = new URL(route.request().url());
     const reply = (body, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
     if (url.pathname === '/auth/v1/token') {

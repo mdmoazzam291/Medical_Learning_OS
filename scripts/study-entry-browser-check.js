@@ -22,7 +22,7 @@ try {
     let releaseStart;
     let startGate = null;
     const session = id => ({ sessionId: id, position: 0, total: 1, closed, question: closed ? null : question, receipt: closed ? null : savedReceipt, memoryJudgment: null });
-    await page.route('https://iyapppmeieqhflnzslao.supabase.co/**', async route => {
+    await page.route(/^https:\/\/(iyapppmeieqhflnzslao\.supabase\.co|api\.medretica\.com)\//, async route => {
       const request = route.request();
       const pathname = new URL(request.url()).pathname;
       const experimentPath = pathname.split('/functions/v1/study-api/answer-confidence')[1];

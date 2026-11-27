@@ -28,7 +28,7 @@ try {
     let releaseAlternate;
     let slowAlternate = null;
     const summary = () => ({ contractId: 'study-session-summary-v1', sessionId, closed: true, selectedCount: 1, answeredCount: 1, correctCount: 0, incorrectCount: 1, unansweredCount: 0, completedAllSelected: true, concepts: [{ conceptId, label: concepts[0].label, incorrectCount: 1 }], revision: { available: false } });
-    await page.route('https://iyapppmeieqhflnzslao.supabase.co/**', async route => {
+    await page.route(/^https:\/\/(iyapppmeieqhflnzslao\.supabase\.co|api\.medretica\.com)\//, async route => {
       const request = route.request();
       const url = new URL(request.url());
       const path = url.pathname.split('/functions/v1/study-api')[1];

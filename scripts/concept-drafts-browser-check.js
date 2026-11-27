@@ -25,7 +25,7 @@ try{
 
   const syllabusId='44444444-4444-4444-8444-444444444444',syllabusVersions=[],syllabusReceipts=new Map(),syllabusRequests=[];let syllabusFailSave=true;
 
-  await context.route('https://iyapppmeieqhflnzslao.supabase.co/**',async route=>{
+  await context.route(/^https:\/\/(iyapppmeieqhflnzslao\.supabase\.co|api\.medretica\.com)\//,async route=>{
    const req=route.request(),url=new URL(req.url()),path=url.pathname;const reply=(data,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(data)});
    if(req.method()!=='GET')writes.push(path);
    if(path.endsWith('/auth/v1/user'))return reply(user);

@@ -49,7 +49,7 @@ try {
   let studyNowCalls = 0;
   let revisionMode = 'ready';
 
-  await page.route('https://iyapppmeieqhflnzslao.supabase.co/**', async route => {
+  await page.route(/^https:\/\/(iyapppmeieqhflnzslao\.supabase\.co|api\.medretica\.com)\//, async route => {
     const url = route.request().url();
 
     if (url.includes('/auth/v1/token?grant_type=password')) {

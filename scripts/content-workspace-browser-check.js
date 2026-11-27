@@ -22,7 +22,7 @@ try{
  for(const [name,width,height] of [['phone',390,844],['split',768,1024],['ipad-portrait',820,1180],['ipad-landscape',1180,820],['desktop',1600,1000]]){
   const context=await browser.newContext({viewport:{width,height}});await context.addInitScript(()=>{if(window!==window.top)return;localStorage.setItem('mlos-supabase-auth-v1',JSON.stringify({accessToken:'synthetic',refreshToken:'synthetic',expiresAt:2100000000,user:{id:'11111111-1111-4111-8111-111111111111',email:'fixture@example.invalid'}}));});
   console.log('Workspace viewport:',name);const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));const writes=[];let empty=false,medicalState='absent',focusedMedical=false;
-  await page.route('https://iyapppmeieqhflnzslao.supabase.co/**',async route=>{const request=route.request(),path=new URL(request.url()).pathname;const reply=body=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(body)});if(request.method()!=='GET')writes.push(path);
+  await page.route(/^https:\/\/(iyapppmeieqhflnzslao\.supabase\.co|api\.medretica\.com)\//,async route=>{const request=route.request(),path=new URL(request.url()).pathname;const reply=body=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(body)});if(request.method()!=='GET')writes.push(path);
    if(path.endsWith('/content-library-api/library')) {
     const source={...library.sources[0],fingerprintSha256:'a'.repeat(64)};
     const relations=medicalState==='absent'?[]:Array.from({length:230},(_,i)=>({

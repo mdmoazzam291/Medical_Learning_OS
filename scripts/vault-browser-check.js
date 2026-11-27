@@ -21,7 +21,7 @@ try {
     const writes = [];
     let releaseSearch;
     const searchResponse = new Promise(resolve => { releaseSearch = resolve; });
-    await page.route('https://iyapppmeieqhflnzslao.supabase.co/**', async route => {
+    await page.route(/^https:\/\/(iyapppmeieqhflnzslao\.supabase\.co|api\.medretica\.com)\//, async route => {
       const request = route.request();
       const path = new URL(request.url()).pathname.split('/functions/v1/study-api')[1];
       const method = request.method();

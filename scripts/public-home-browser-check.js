@@ -15,7 +15,7 @@ try {
       await context.route('**/*', async route => {
         const url = new URL(route.request().url());
         if (url.origin === origin) return route.continue();
-        if (url.hostname !== 'iyapppmeieqhflnzslao.supabase.co') return route.abort();
+        if (url.hostname !== 'iyapppmeieqhflnzslao.supabase.co' && url.hostname !== 'api.medretica.com') return route.abort();
         const reply = body => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
         if (url.pathname === '/auth/v1/recover') { recoveryCalls++; return reply({}); }
         if (url.pathname === '/auth/v1/signup') { signupCalls++; return reply({ user, session: null }); }

@@ -12,7 +12,7 @@ async function fixture(context, counters={}) {
   await context.route('**/*', async route=>{
     const url=new URL(route.request().url());
     if(url.origin===origin) return route.continue();
-    if(url.hostname!=='iyapppmeieqhflnzslao.supabase.co') return route.abort();
+    if(url.hostname!=='iyapppmeieqhflnzslao.supabase.co'&&url.hostname!=='api.medretica.com') return route.abort();
     const reply=(data,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(data)});
     if(url.pathname==='/auth/v1/token')return reply(token);
     if(url.pathname==='/auth/v1/user')return reply(user);

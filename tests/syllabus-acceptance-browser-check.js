@@ -35,7 +35,7 @@ try {
     await route.fulfill({status:200,body:content,contentType:path.endsWith('.html')?'text/html':path.endsWith('.css')?'text/css':'text/javascript'});
     return;
    }
-   if(url.origin!==api){await route.abort();return;}
+   if(url.origin!==api&&url.origin!=='https://api.medretica.com'){await route.abort();return;}
    const path=url.pathname,method=request.method();
    const auth=request.headers()['authorization'];
    records.push({path,method,signed:Boolean(auth)});
