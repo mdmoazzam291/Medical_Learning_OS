@@ -22,4 +22,4 @@ for (const [name, make, call] of [['study', createCloudStudy, (c) => c.features?
     assert.throws(() => make({ ...base, apiUrl: 'http://insecure.example' }), /invalid_api_url/);
   });
 }
-test('web config: apiUrl stays on the Supabase project until cutover', () => assert.equal(cloudConfig.apiUrl, cloudConfig.projectUrl));
+test('web config: API calls go to the content Worker after cutover (ADR-180); sign-in stays on Supabase', () => { assert.equal(cloudConfig.apiUrl, 'https://api.medretica.com'); assert.match(cloudConfig.projectUrl, /supabase\.co$/); });

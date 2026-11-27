@@ -2010,3 +2010,9 @@ Owner instruction (2026-11-18 01:47 IST): mark the foundation complete and keep 
 - **Privacy:** only counts and table names are printed; the copy and insert files are never uploaded as artifacts (the repository is public) and are deleted at the end.
 - **Not covered by the workflow (separate go-aheads):** the Supabase sign-in lookups migration, switching `apiUrl` and `connect-src`, moving the monitor cron, the maintenance freeze, dropping Supabase tables. Neither stage changes what learners see.
 - **Verified locally:** dry-run copy → export → load into an empty local D1 → guards apply, 0 count mismatches (91 tables). The remote steps (wrangler, custom domain) are unproven until first run.
+
+## ADR-180 — Cutover: app API calls switched to the content Worker (28 November 2026)
+- **Owner instruction (03:20 IST, "Do it now").** `build-database` (run 46069677560: 86 tables, 19,749 source rows, 19,759 in D1 including the rebuilt catalog rows; only the count-check script failed, on D1's compound-SELECT limit, and the total was verified through the Cloudflare connector) and `deploy-worker` (run 46070551291; signed-out 401 on `api.medretica.com`) ran from `main` `d4dd338`.
+- Sign-in lookups migration (`20261127120000`) applied to Supabase. Spot counts after the copy were equal in Supabase and D1, so no re-copy was needed; no learner writes during the night.
+- `web/cloud-config.js` `apiUrl` → `https://api.medretica.com`; added to `connect-src`. Sign-in, `learner-experiment-api` and `nmc-admin-preview` stay on Supabase. Rollback: set `apiUrl` back to the Supabase project and redeploy pages; writes made on D1 after the switch are not copied back.
+- Still on Supabase until moved: the 15-minute monitor cron. Supabase tables stay as the read-only fallback for one week.
