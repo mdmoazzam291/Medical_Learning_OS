@@ -14,7 +14,7 @@
     { "binding": "CONTENT_DB", "database_name": "medical-learning-os-content", "database_id": "SET-AT-CUTOVER" }
   ],
   // The 15-minute infrastructure monitor (ADR-168); enabled only when the Supabase cron job is switched off.
-  "triggers": { "crons": [] },
+  "triggers": { "crons": ["*/15 * * * *"] },
   "vars": {
     "SUPABASE_URL": "https://iyapppmeieqhflnzslao.supabase.co",
     "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_Iohyc6yoLk2vWb07YZfEjw_XmJJ3koE",
