@@ -903,7 +903,8 @@
     "cloudflare"
   ],
   ".github/workflows/d1-r2-backup.yml": [
-    "cloudflare"
+    "cloudflare",
+    "github"
   ],
   ".github/workflows/d1-cutover.yml": [
     "cloudflare",
