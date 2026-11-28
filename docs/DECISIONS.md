@@ -2029,3 +2029,7 @@ Owner instruction (2026-11-18 01:47 IST): mark the foundation complete and keep 
 
 ## ADR-183 — Infrastructure monitor moved to the content Worker cron (28 November 2026)
 - Owner "Move monitor" (08:27 IST). `wrangler.content.jsonc` cron `*/15 * * * *` runs the Worker's monitor (ADR-168), which writes to D1 — the database the Infrastructure Alerts page now reads. The Supabase `pg_cron` job `mlos-owner-infrastructure-monitor-v1` is unscheduled after the first Worker run is confirmed; the `infrastructure-monitor` function stays until the one-week cleanup.
+
+## ADR-184 — Daily backup of the D1 content database to R2 (29 November 2026)
+- Owner "continue stepwise" after the cost-steps list (04:18 IST). Since the cutover, learner and content data live in D1, which the weekly Supabase backup does not cover.
+- `.github/workflows/d1-r2-backup.yml`, daily 02:11 IST and on demand: `wrangler d1 export --remote`, a restore check (the SQL loads into an empty SQLite database with at least 86 tables; counts printed, never rows), gzip, age encryption when `MLOS_RECOVERY_AGE_RECIPIENT` is set, then upload with checksum to the existing private R2 bucket under `d1-content/YYYY/MM/DD/`. Uses the existing R2 and Cloudflare secrets. D1's own Time Travel (30 days on the paid plan, 7 on free) remains the first-line point-in-time restore.

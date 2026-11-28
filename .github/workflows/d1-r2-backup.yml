@@ -1,0 +1,75 @@
+name: D1 content database backup to R2
+
+# Daily backup of the Cloudflare D1 content database (ADR-184): export the whole database as SQL,
+# check it restores into a fresh SQLite file with every table, then upload it to the private R2
+# backup bucket. Encrypted with age when the MLOS_RECOVERY_AGE_RECIPIENT variable is set.
+# Prints table and row counts only; never row contents.
+on:
+  schedule:
+    - cron: '41 20 * * *' # 02:11 IST daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: d1-r2-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      D1_NAME: medical-learning-os-content
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      R2_BUCKET: ${{ vars.R2_BUCKET }}
+      R2_ENDPOINT: ${{ vars.R2_ENDPOINT }}
+      MLOS_RECOVERY_AGE_RECIPIENT: ${{ vars.MLOS_RECOVERY_AGE_RECIPIENT }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check configuration
+        run: |
+          set -euo pipefail
+          for v in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY R2_BUCKET R2_ENDPOINT; do
+            [ -n "${!v}" ] || { echo "Missing $v"; exit 1; }
+          done
+      - name: Export, restore-check and upload
+        run: |
+          set -euo pipefail
+          ts="$(date -u +%Y%m%dT%H%M%SZ)"; day="$(date -u +%Y/%m/%d)"
+          dir="$RUNNER_TEMP/d1-backup"; mkdir -p "$dir"; chmod 700 "$dir"
+          npx -y wrangler@4 d1 export "$D1_NAME" --remote --output "$dir/d1.sql" > /dev/null
+          # Restore check: load into an empty SQLite file and count tables and rows.
+          node --input-type=module -e "
+            import { DatabaseSync } from 'node:sqlite'; import { readFileSync } from 'node:fs';
+            const db = new DatabaseSync(':memory:'); db.exec(readFileSync(process.argv[1], 'utf8'));
+            const t = db.prepare(\"SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%'\").all().map(r => r.name);
+            const rows = t.reduce((a, n) => a + Number(db.prepare('SELECT count(*) AS n FROM \"' + n + '\"').get().n), 0);
+            console.log(JSON.stringify({ tables: t.length, rows }));
+            if (t.length < 86) { console.error('restore check failed: too few tables'); process.exit(1); }
+          " "$dir/d1.sql" | tee "$dir/restore-check.json"
+          gzip -9 "$dir/d1.sql"; file="d1.sql.gz"
+          if [ -n "$MLOS_RECOVERY_AGE_RECIPIENT" ]; then
+            bash ops/r2-backups/install_age.sh
+            "$RUNNER_TEMP/mlos-age/age" -r "$MLOS_RECOVERY_AGE_RECIPIENT" -o "$dir/d1.sql.gz.age" "$dir/d1.sql.gz"
+            rm "$dir/d1.sql.gz"; file="d1.sql.gz.age"
+          fi
+          (cd "$dir" && sha256sum "$file" > "$file.sha256")
+          prefix="d1-content/$day/$ts"
+          for f in "$file" "$file.sha256" restore-check.json; do
+            aws s3 cp "$dir/$f" "s3://$R2_BUCKET/$prefix/$f" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          done
+          aws s3api head-object --bucket "$R2_BUCKET" --key "$prefix/$file" --endpoint-url "$R2_ENDPOINT" > /dev/null
+          echo "Uploaded $prefix/$file ($(stat -c%s "$dir/$file") bytes)" | tee -a "$GITHUB_STEP_SUMMARY"
+          rm -rf "$dir"

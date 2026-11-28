@@ -902,6 +902,10 @@
   "cloudflare/fsrs-lib.js": [
     "cloudflare"
   ],
+  ".github/workflows/d1-r2-backup.yml": [
+    "cloudflare",
+    "github"
+  ],
   ".github/workflows/d1-cutover.yml": [
     "cloudflare",
     "github",

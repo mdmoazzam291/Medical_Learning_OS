@@ -134,7 +134,7 @@ export async function learnerRoutes(request, path, deps, auth, now, respond, jso
       banDuration = `${Number(input.suspensionHours)}h`;
     } else if (input.suspensionHours !== null && input.suspensionHours !== undefined) fail(400, 'owner_suspension_duration_invalid');
     try { await signin.setBan(learnerId, banDuration); } catch { fail(500, 'owner_auth_action_failed'); }
-    let afterDetail; try { afterDetail = await learnerDetail(db, signin, learnerId, new Date()); } catch { afterDetail = null; }
+    let afterDetail; try { afterDetail = await learnerDetail(db, signin, learnerId, now); } catch { afterDetail = null; }
     if (!afterDetail) {
       if (action === 'suspend') await signin.setBan(learnerId, 'none').catch(() => {});
       fail(500, 'owner_learner_detail_unavailable');
