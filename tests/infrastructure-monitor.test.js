@@ -8,14 +8,15 @@ import { runMonitor, probes } from '../src/server/infrastructure-monitor.js';
 import worker from '../cloudflare/content-worker.js';
 
 const signin = { users: async (ids) => ids.filter((id) => id === ADMIN).map((id) => ({ id, email: 'owner@example.org' })) };
-function world({ edgeOk = true, resendStatus = 200 } = {}) {
+// runAt: when the fake backup run happened; tests with a fixed clock pass a time just before it.
+function world({ edgeOk = true, resendStatus = 200, runAt = Date.now() - 86400000 } = {}) {
   const sent = [];
   const fetchImpl = async (url, init = {}) => {
     const u = String(url);
     const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
     if (u.includes('__edge-health')) return edgeOk ? json({ ok: true, service: 'edge' }) : json({ ok: false }, 503);
     if (u.includes('/healthz')) return json({ status: 'ok' });
-    if (u.includes('api.github.com')) return json({ workflow_runs: [{ status: 'completed', conclusion: 'success', created_at: new Date(Date.now() - 86400000).toISOString() }] });
+    if (u.includes('api.github.com')) return json({ workflow_runs: [{ status: 'completed', conclusion: 'success', created_at: new Date(runAt).toISOString() }] });
     if (u.includes('/auth/v1/health')) return json({ name: 'GoTrue' });
     if (u.endsWith('/usage')) return json({ emails: { daily: { used: 1, limit: 100 }, monthly: { used: 5, limit: 3000 } } });
     if (u.endsWith('/emails')) { sent.push(JSON.parse(init.body)); return resendStatus === 200 ? json({ id: `msg-${sent.length}` }) : json({ message: 'no' }, resendStatus); }
@@ -27,7 +28,7 @@ const env = { SUPABASE_URL: 'https://p.supabase.co', SUPABASE_PUBLISHABLE_KEY: '
 
 test('two failing rounds open an alert and e-mail the owner once', async () => {
   const d1 = await contentFixture();
-  const w = world({ edgeOk: false });
+  const w = world({ edgeOk: false, runAt: Date.parse('2026-11-26T10:00:00.000Z') });
   let t = Date.parse('2026-11-27T10:00:00.000Z'); const clock = () => t;
   const r1 = await runMonitor({ env, db: d1, signin, fetchImpl: w.fetchImpl, clock });
   assert.deepEqual(r1.providers.map((p) => [p.provider, p.status]), [['cloudflare', 'degraded'], ['render', 'healthy'], ['r2', 'healthy'], ['supabase', 'healthy'], ['d1', 'healthy'], ['resend', 'healthy'], ['sentry', 'configured']]);
@@ -46,7 +47,7 @@ test('two failing rounds open an alert and e-mail the owner once', async () => {
 
 test('failed e-mail is recorded and retried with backoff, then recovery is sent', async () => {
   const d1 = await contentFixture();
-  const w = world({ edgeOk: false, resendStatus: 500 });
+  const w = world({ edgeOk: false, resendStatus: 500, runAt: Date.parse('2026-11-26T10:00:00.000Z') });
   let t = Date.parse('2026-11-27T10:00:00.000Z'); const clock = () => t;
   for (let i = 0; i < 2; i += 1) { await runMonitor({ env, db: d1, signin, fetchImpl: w.fetchImpl, clock }); t += 15 * 60000; }
   assert.equal(d1.raw.prepare("SELECT count(*) n FROM owner_infrastructure_notification_delivery_events WHERE outcome = 'failed' AND error_code = 'resend_alert_http_500'").get().n, 1);
@@ -55,7 +56,7 @@ test('failed e-mail is recorded and retried with backoff, then recovery is sent'
   t += 60000;
   const skipped = await runMonitor({ env, db: d1, signin, fetchImpl: w.fetchImpl, clock });
   assert.equal(skipped.deliveries[0].skipped, 'retry_backoff');
-  const ok = world({ edgeOk: true });
+  const ok = world({ edgeOk: true, runAt: Date.parse('2026-11-26T10:00:00.000Z') });
   for (let i = 0; i < 2; i += 1) { t += 6 * 3600000; await runMonitor({ env, db: d1, signin, fetchImpl: ok.fetchImpl, clock }); }
   assert.ok(ok.sent.some((m) => m.subject.endsWith('cloudflare recovery')));
   assert.equal(d1.raw.prepare("SELECT state FROM owner_infrastructure_alerts WHERE provider = 'cloudflare'").get().state, 'resolved');
