@@ -2026,3 +2026,6 @@ Owner instruction (2026-11-18 01:47 IST): mark the foundation complete and keep 
 ## ADR-182 — Owner-console NMC data bundled into the content Worker (28 November 2026)
 - Found by the owner on iPhone after the switch: NMC objective drafts, learner preview and concept batch failed. Cause: the repository is now private, so the pinned raw.githubusercontent.com (and jsDelivr) URLs return 404; the Worker could not load the files.
 - The Worker now bundles the same nine files (about 1.5 MB compressed; bundle about 1.7 MB gzip). The pins remain; `tests/owner-data-pins.test.js` checks every bundled file hashes to its pin. Supabase owner-api has the same fetch dependency and is no longer the live path.
+
+## ADR-183 — Infrastructure monitor moved to the content Worker cron (28 November 2026)
+- Owner "Move monitor" (08:27 IST). `wrangler.content.jsonc` cron `*/15 * * * *` runs the Worker's monitor (ADR-168), which writes to D1 — the database the Infrastructure Alerts page now reads. The Supabase `pg_cron` job `mlos-owner-infrastructure-monitor-v1` is unscheduled after the first Worker run is confirmed; the `infrastructure-monitor` function stays until the one-week cleanup.
