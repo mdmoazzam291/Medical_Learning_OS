@@ -1,0 +1,76 @@
+// Help assistant (ADR-191): FAQ-only answers, medical refusal, model output checks, rate limits.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { answerHelp, matchFaq, looksMedical, acceptGenerated, validateQuestion } from '../src/domain/help-assistant.js';
+import { handleHelpRequest } from '../src/server/help-d1-api.js';
+import { createD1 } from './helpers/d1-sqlite.js';
+
+const faq = JSON.parse(readFileSync(new URL('../data/help-faq.json', import.meta.url), 'utf8'));
+const ORIGIN = 'https://medretica.com';
+
+test('the FAQ is well formed and contains no medical content', () => {
+  const ids = new Set();
+  for (const e of faq.entries) {
+    assert.ok(e.id && !ids.has(e.id)); ids.add(e.id);
+    assert.ok(e.question && e.answer && e.keywords.length);
+    assert.equal(looksMedical(e.answer), false, e.id);
+  }
+});
+
+test('common questions reach the right FAQ entry', () => {
+  const top = (q) => matchFaq(q, faq)[0]?.id;
+  assert.equal(top('How do I turn on 2FA?'), 'two-factor');
+  assert.equal(top('I forgot my password'), 'forgot-password');
+  assert.equal(top('how much does pro cost'), 'plans');
+  assert.equal(top('what is study now'), 'study-now');
+  assert.equal(top('can I delete my data'), 'data-export-delete');
+  assert.deepEqual(matchFaq('qwerty zxcv', faq), []);
+});
+
+test('medical questions are refused before any model call', async () => {
+  let called = false;
+  const r = await answerHelp('What is the treatment of pneumonia?', faq, { generate: async () => { called = true; return 'x'; } });
+  assert.equal(r.mode, 'refused-medical'); assert.equal(called, false);
+});
+
+test('model output is used only when it passes the checks; otherwise the FAQ text', async () => {
+  const ok = await answerHelp('How do I turn on 2FA?', faq, { generate: async () => 'Open Account & Security and choose Set up two-factor, then scan the code.' });
+  assert.equal(ok.mode, 'ai');
+  for (const bad of [async () => 'See https://evil.example now for help.', async () => 'Email me at x@y.com for help please.', async () => { throw new Error(); }, async () => '']) {
+    const r = await answerHelp('How do I turn on 2FA?', faq, { generate: bad });
+    assert.equal(r.mode, 'faq'); assert.equal(r.answer, faq.entries.find((e) => e.id === 'two-factor').answer);
+  }
+  assert.equal((await answerHelp('qwerty zxcv', faq)).mode, 'no-match');
+  assert.equal(acceptGenerated('Contact support@medretica.com about it.', []), 'Contact support@medretica.com about it.');
+  assert.equal(validateQuestion('x'.repeat(401)), null);
+});
+
+function call(d1, body, { origin = ORIGIN, ip = '1.2.3.4', now = new Date('2026-11-30T10:15:00Z'), extra = {} } = {}) {
+  return handleHelpRequest(new Request('https://api.medretica.com/functions/v1/help-api/ask', { method: 'POST', headers: { origin, 'content-type': 'application/json', 'cf-connecting-ip': ip }, body: JSON.stringify(body) }),
+    { db: d1, faq, allowedOrigins: new Set([ORIGIN]), salt: 's', now: () => now, ...extra });
+}
+
+test('route: answers, rejects bad input and other origins, never stores the question', async () => {
+  const d1 = createD1();
+  const r = await call(d1, { question: 'How do I sign in?' });
+  assert.equal(r.status, 200); assert.equal((await r.json()).contractId, 'medretica-help-answer-v1');
+  assert.equal(r.headers.get('access-control-allow-origin'), ORIGIN);
+  assert.equal((await call(d1, { question: 'hi', extra: 1 })).status, 400);
+  assert.equal((await call(d1, { question: 'How do I sign in?' }, { origin: 'https://evil.example' })).status, 403);
+  const stored = JSON.stringify(d1.raw.prepare('SELECT * FROM mlos_help_ask_counters').all());
+  assert.doesNotMatch(stored, /sign in|1\.2\.3\.4/);
+});
+
+test('route: per-connection hourly limit, and the daily cap only switches the model off', async () => {
+  const d1 = createD1();
+  for (let i = 0; i < 3; i++) assert.equal((await call(d1, { question: 'How do I sign in?' }, { extra: { perHour: 3 } })).status, 200);
+  assert.equal((await call(d1, { question: 'How do I sign in?' }, { extra: { perHour: 3 } })).status, 429);
+  assert.equal((await call(d1, { question: 'How do I sign in?' }, { ip: '5.6.7.8', extra: { perHour: 3 } })).status, 200, 'other connection unaffected');
+  assert.equal((await call(d1, { question: 'How do I sign in?' }, { now: new Date('2026-11-30T11:01:00Z'), extra: { perHour: 3 } })).status, 200, 'next hour resets');
+  let calls = 0; const generate = async () => { calls++; return 'Open Account and choose Google or email and password to sign in.'; };
+  const d2 = createD1();
+  const a = await (await call(d2, { question: 'How do I sign in?' }, { extra: { perDay: 1, generate } })).json();
+  const b = await (await call(d2, { question: 'How do I sign in?' }, { ip: '9.9.9.9', extra: { perDay: 1, generate } })).json();
+  assert.equal(a.mode, 'ai'); assert.equal(b.mode, 'faq'); assert.equal(calls, 1);
+});

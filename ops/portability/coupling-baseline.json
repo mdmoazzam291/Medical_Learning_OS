@@ -1048,5 +1048,11 @@
   ],
   "src/server/retention-probe-d1-api.js": [
     "supabase"
+  ],
+  "cloudflare/d1-content/0008_help_ask_counters.sql": [
+    "cloudflare"
+  ],
+  "src/adapters/workers-ai-help.js": [
+    "cloudflare"
   ]
 }

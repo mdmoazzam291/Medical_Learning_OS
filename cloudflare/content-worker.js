@@ -23,6 +23,9 @@ import { jwksCache, supabaseIdentity } from '../src/adapters/content-worker-auth
 import { supabaseSigninDirectory } from '../src/adapters/signin-directory.js';
 import { runMonitor } from '../src/server/infrastructure-monitor.js';
 import { pruneFailedDeliveries } from '../src/adapters/d1-infrastructure.js';
+import { handleHelpRequest } from '../src/server/help-d1-api.js';
+import { workersAiGenerate } from '../src/adapters/workers-ai-help.js';
+import helpFaq from '../data/help-faq.json' with { type: 'json' };
 
 let fsrsLib;
 let owner = null; // pinned owner-console data, cached per isolate
@@ -34,6 +37,11 @@ export default {
     keyFor ??= jwksCache({ supabaseUrl: env.SUPABASE_URL });
     const identity = supabaseIdentity({ supabaseUrl: env.SUPABASE_URL, publishableKey: env.SUPABASE_PUBLISHABLE_KEY, secretKey: env.SUPABASE_SECRET_KEY });
     const segments = new URL(request.url).pathname.split('/');
+    // Public help assistant (ADR-191): no sign-in, rate limited, Workers AI binding AI (optional).
+    if (segments.includes('help-api')) {
+      return handleHelpRequest(request, { db: env.CONTENT_DB, faq: helpFaq, allowedOrigins: studyOriginSet(env.MLOS_ALLOWED_ORIGINS),
+        generate: workersAiGenerate(env.AI), salt: env.MLOS_WATERMARK_SALT });
+    }
     if (segments.includes('retention-probe-api')) {
       return handleRetentionProbeRequest(request, { db: env.CONTENT_DB, identity, keyFor, supabaseUrl: env.SUPABASE_URL, allowedOrigins: studyOriginSet(env.MLOS_ALLOWED_ORIGINS) });
     }
