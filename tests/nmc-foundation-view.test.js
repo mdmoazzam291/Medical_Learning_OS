@@ -42,3 +42,13 @@ test('owner edits: forms appear on demand, send the displayed wording digest and
   assert.match(root.innerHTML,/Not saved: objective_edit_stale/);assert.equal(loads,3);
  }finally{globalThis.FormData=FD;}
 });
+
+test('Admin review shows AI editorial system/organ tags and a body-system index (ADR-188), escaped', () => {
+  const p = packet(); const id = p.objectives[0].objective.conceptId;
+  p.classificationRevisions = { [id]: { revision: 1, systems: ['cardio-vascular', '<b>x</b>'], organs: ['heart'], themes: [], editedAt: '2026-11-24T00:00:00Z' } };
+  const html = foundationReviewMarkup(p);
+  assert.match(html, /Tags \(AI editorial, revision 1\): System: cardio vascular, &lt;b&gt;x&lt;\/b&gt; · Organ: heart/);
+  assert.match(html, /Browse by body system \(1 concepts tagged\)/);
+  assert.doesNotMatch(html, /<b>x/);
+  assert.doesNotMatch(foundationReviewMarkup(packet()), /Browse by body system/);
+});
