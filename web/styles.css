@@ -179,3 +179,8 @@
 .guest-page{max-width:940px;margin:0 auto;padding-top:28px}.guest-page .page-heading{margin:18px 0 24px}.guest-page h1{max-width:24ch}.guest-page .page-heading p{max-width:65ch}.guest-card{max-width:760px}.guest-card h2{font-size:1.125rem}.guest-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0 24px}.guest-actions .action-link{margin-top:0;min-height:44px;display:inline-flex;align-items:center}.guest-card ul{padding-left:20px;line-height:1.7}.guest-card li{margin:10px 0}.guest-availability{border-top:1px solid var(--line);padding-top:18px;font-size:.875rem;color:var(--muted)}
 @media(min-width:800px) and (max-width:1050px){.public-home .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px}.public-home .session-card{padding:20px}}
 @media(max-width:700px){.guest-page{padding-top:20px}.guest-page h1{font-size:1.75rem}.guest-actions{gap:10px}}
+
+/* Admin-only AI-draft "watch out" block after a wrong answer (concept-watch-v1). */
+.concept-watch { margin-top: 1rem; padding: .75rem 1rem; border: 1px dashed var(--line, #c9c2b3); border-radius: 10px; }
+.concept-watch ul { margin: .5rem 0 0; padding-left: 1.1rem; }
+.concept-watch li { margin: .4rem 0; line-height: 1.45; }

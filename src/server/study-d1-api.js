@@ -23,6 +23,7 @@ import { buildCanonicalPostAnswerTeaching } from '../../supabase/functions/study
 import { startSession, recordAttempt, advanceSession, cancelSession, requestQuota, featureEntitlements, featureAllowed, rebuildRevisionState,
   recordScheduleDecision, recordRecommendationTransport, recordAnswerConfidence, mediaPrompt, adminStatus } from '../adapters/d1-study.js';
 import { adminPreviewOnlyConceptIds } from '../domain/content-library.js';
+import { conceptWatchFor } from '../domain/concept-watch.js';
 import { recordMemoryJudgment, startRecommendationSession, conceptEvidence, mistakeEvidence, fsrsShadowEvidence, schedulePolicyOutcomes, recommendationOutcomes, studyNowIntegrity } from '../adapters/d1-study-evidence.js';
 import { buildFsrsShadowSchedule, FSRS_SHADOW_ENGINE } from '../domain/fsrs-shadow-schedule.js';
 import { preparationQuestionScope } from '../domain/preparation-pathways.js';
@@ -1183,6 +1184,13 @@ export async function handleStudyRequest(request, deps) {
         try { await recordRecommendationTransport(db, { learner, session: s.id, attempt: String(stored.event.eventId), transportKind: transportKind(request, allowed), now: now() }); }
         catch { console.warn(JSON.stringify({ event: 'study_now_transport_evidence_deferred', code: 'study_now_transport_evidence_failed' })); }
       }
+      // AI-draft "watch out" block after a wrong answer; Admin only, display only, not stored in the receipt.
+      let watch = null;
+      if (stored?.event?.correct === false && deps.conceptWatch) {
+        const w = conceptWatchFor(deps.conceptWatch(), stored.event.conceptId);
+        if (w && await isAdmin()) watch = w;
+      }
+      const extra = watch ? { conceptWatch: watch } : {};
       if (hasConfidence) {
         // Observational only: recorded after the attempt, scoring and revision; never changes them.
         let answerConfidence;
@@ -1193,9 +1201,9 @@ export async function handleStudyRequest(request, deps) {
           try { const r = await recordAnswerConfidence(db, { learner, session: s.id, confidence: input.confidence, now: now() }); answerConfidence = r?.error ? { saved: false, code: String(r.error) } : { saved: true, code: null }; }
           catch { answerConfidence = { saved: false, code: 'answer_confidence_write_failed' }; }
         }
-        return respond(200, { ...stored, answerConfidence });
+        return respond(200, { ...stored, ...extra, answerConfidence });
       }
-      return respond(200, stored);
+      return respond(200, { ...stored, ...extra });
     }
 
     return fail(404, 'route_not_found');

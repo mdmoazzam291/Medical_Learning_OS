@@ -149,6 +149,17 @@ function canonicalTeachingFeedback(receipt) {
     escape(teaching.headline || 'Review the reasoning.') + '</h2>' + claimText + nextPrompt + '</div>';
 }
 
+// Admin-only AI-draft "watch out" block (concept-watch-v1); shown only when the server returns it.
+function conceptWatchFeedback(receipt) {
+  const w = receipt?.conceptWatch;
+  if (receipt?.event?.correct !== false || w?.contractId !== 'concept-watch-v1' || w.audience !== 'admin-only') return '';
+  const mis = (Array.isArray(w.misconceptions) ? w.misconceptions : []).map(m => '<li><strong>Common error:</strong> ' + escape(m.misconception) + '<br><strong>Instead:</strong> ' + escape(m.correction) + '</li>').join('');
+  const conf = (Array.isArray(w.confusable) ? w.confusable : []).map(c => '<li><strong>Often confused with ' + escape(c.label) + ':</strong> ' + escape(c.discriminator) + '</li>').join('');
+  if (!mis && !conf) return '';
+  return '<div class="concept-watch"><span class="eyebrow">WATCH OUT · AI DRAFT · ADMIN ONLY</span><p class="muted">Not clinically reviewed. Not a diagnosis of your error.</p>' +
+    (mis ? '<ul>' + mis + '</ul>' : '') + (conf ? '<ul>' + conf + '</ul>' : '') + '</div>';
+}
+
 function signedOut() {
   return guestPage('study', location.pathname + location.search);
 }
@@ -296,7 +307,7 @@ function studyView() {
   const answerExplanation = answered
     ? canonicalTeaching || (
         '<div><h2>Reasoning</h2><p>' + escape(receipt.explanation || '') + '</p></div>'
-      )
+      ) + conceptWatchFeedback(receipt)
     : '';
   const visualEvidence = answered && receipt?.visualDetection
     ? '<div class="visual-evidence-status"><strong>Visual recognition evidence saved.</strong><span>Image-specific evidence is stored separately from your scored question attempt.</span></div>'
