@@ -40,6 +40,16 @@ function namesOnlyRelationshipMarkup(relationships){
   relationships.map(({narrower,broader})=>'<li>'+endpoint(narrower)+' is narrower than '+endpoint(broader)+'</li>').join('')+
   '</ul></details>';
 }
+// ADR-188: body-system/organ/theme tags (AI editorial tagging, not clinical review), shown beside each objective.
+const tagLine=t=>t&&(t.systems.length||t.organs.length||t.themes.length)?'<p><small>Tags (AI editorial, revision '+e(t.revision)+'): '+
+ [['System',t.systems],['Organ',t.organs],['Theme',t.themes]].filter(([,v])=>v.length).map(([k,v])=>k+': '+v.map(x=>e(String(x).replaceAll('-',' '))).join(', ')).join(' · ')+'</small></p>':'';
+function systemIndexMarkup(p){
+ const tags=p.classificationRevisions||{};const label=new Map(p.objectives.map(r=>[r.objective.conceptId,r.canonicalLabel]));
+ const by=new Map();for(const [id,t] of Object.entries(tags))for(const s of t.systems||[]){if(!by.has(s))by.set(s,new Set());by.get(s).add(id);}
+ if(!by.size)return '';
+ return '<details><summary>Browse by body system ('+e(Object.keys(tags).length)+' concepts tagged)</summary><ul>'+[...by].sort((a,b)=>a[0].localeCompare(b[0])).map(([s,ids])=>
+  '<li><details><summary>'+e(s.replaceAll('-',' '))+' ('+e(ids.size)+')</summary><p>'+[...ids].map(id=>e(label.get(id)||id)).sort((a,b)=>a.localeCompare(b)).join(' · ')+'</p></details></li>').join('')+'</ul></details>';
+}
 export function foundationReviewMarkup(p=null,filters={},message='Load the first objective proposal batch to inspect it.',editing=null){
  const intro='<h2>NMC foundation objective drafts</h2><p>AI-generated original learning goals. Clinical review and source alignment are pending. Reference appearances are not a unique competency denominator. This batch does not establish curriculum coverage or learner readiness.</p>';
  if(!p)return intro+'<p role="status">'+e(message)+'</p><button type="button" data-foundation-load>Load objective drafts</button>';
@@ -49,9 +59,9 @@ export function foundationReviewMarkup(p=null,filters={},message='Load the first
  '<p>'+e(p.totals.objectiveDrafts)+' original drafts · '+e(p.totals.sourceLinkedReferences)+' source appearances with proposed links · '+e(p.totals.unboundObjectiveDrafts)+' drafts without NMC links · '+e(p.totals.sourceReferences)+' reference appearances</p>'+
  (!p.catalogVersionMatches?'<p role="alert">Catalog version changed since authoring. Recheck the draft context.</p>':'')+
  (!p.identityBindingsCurrent?'<p role="alert">Canonical identities changed or are missing. These links require review.</p>':'')+
- namesOnlyMarkup(p.namesOnlyPreview)+
+ namesOnlyMarkup(p.namesOnlyPreview)+systemIndexMarkup(p)+
  namesOnlyRelationshipMarkup(p.namesOnlyRelationships)+
- '<details><summary>Original objectives and canonical identities</summary><ul>'+p.objectives.map(r=>'<li><strong>'+e(r.canonicalLabel)+'</strong> · '+e(r.identityState)+(r.identityKind==='accepted-private'?' · Admin-private identity':'')+'<p>'+e(r.wording)+'</p>'+(r.wordingRevision?'<p><small>Owner-edited wording, revision '+e(r.wordingRevision)+'. Registry wording: '+e(r.registryWording)+'</small></p>':'')+
+ '<details><summary>Original objectives and canonical identities</summary><ul>'+p.objectives.map(r=>'<li><strong>'+e(r.canonicalLabel)+'</strong> · '+e(r.identityState)+(r.identityKind==='accepted-private'?' · Admin-private identity':'')+'<p>'+e(r.wording)+'</p>'+tagLine((p.classificationRevisions||{})[r.objective.conceptId])+(r.wordingRevision?'<p><small>Owner-edited wording, revision '+e(r.wordingRevision)+'. Registry wording: '+e(r.registryWording)+'</small></p>':'')+
  (r.reviewState==='needs-attention'?'<p><strong>Needs attention: '+e((r.reviewFindings||[]).map(f=>FINDING[f]||f).join(', '))+'</strong></p>':'')+
  '<p>'+e(r.objective.task)+' / '+e(r.objective.depth)+(r.objective.prerequisites?.length?' · '+e(r.objective.prerequisites.length)+' prerequisite'+(r.objective.prerequisites.length===1?'':'s'):'')+' · '+e(r.objective.conceptId)+' · '+e(r.objective.objectiveVersionId)+'</p>'+editMarkup(r,editing,identities)+
  (r.sourceReferences.length?'<p>Proposed source links: '+r.sourceReferences.map(b=>e(b.code)+' ('+e(b.subjectId)+', PDF page '+e(b.sourcePage)+')').join('; ')+'. Each link proposes a specific task for review. Full competency coverage requires separate review.</p>':'<p>NMC source alignment unresolved.</p>')+'</li>').join('')+'</ul></details>'+
