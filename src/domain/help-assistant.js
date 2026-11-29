@@ -49,19 +49,23 @@ export function acceptGenerated(text, entries) {
   return t;
 }
 
-const reply = (mode, answer, entries) => ({ contractId: HELP_CONTRACT, mode, answer, sourceIds: entries.map((e) => e.id), handoff: true });
+// modelStatus says why the model was or wasn't used (diagnostic; never contains the question).
+const reply = (mode, answer, entries, modelStatus = 'not_needed') => ({ contractId: HELP_CONTRACT, mode, answer, sourceIds: entries.map((e) => e.id), handoff: true, modelStatus });
+const errorCode = (e) => String(e?.name || 'Error').replace(/[^A-Za-z]/g, '').slice(0, 40) + (/\d{4}/.test(String(e?.message)) ? ':' + String(e.message).match(/\d{4}/)[0] : '');
 
-export async function answerHelp(question, faq, { generate = null } = {}) {
+export async function answerHelp(question, faq, { generate = null, modelUnavailable = null } = {}) {
   if (looksMedical(question)) {
     return reply('refused-medical', 'I can only help with using Medretica, not with medical questions. For study content, use the Library and NeuralVault; for anything else, choose Talk to a person.', []);
   }
   const entries = matchFaq(question, faq);
   if (!entries.length) return reply('no-match', 'I am not sure about that one. Choose Talk to a person and we will reply, or email support@medretica.com.', []);
+  let status = modelUnavailable || 'no_model';
   if (generate) {
     try {
       const text = acceptGenerated(await generate(promptFor(question, entries)), entries);
-      if (text) return reply('ai', text, entries);
-    } catch { /* fall back to the FAQ text */ }
+      if (text) return reply('ai', text, entries, 'used');
+      status = 'rejected';
+    } catch (e) { status = 'error:' + errorCode(e); }
   }
-  return reply('faq', entries[0].answer, entries.slice(0, 1));
+  return reply('faq', entries[0].answer, entries.slice(0, 1), status);
 }

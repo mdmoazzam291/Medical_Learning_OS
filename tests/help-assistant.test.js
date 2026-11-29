@@ -74,3 +74,14 @@ test('route: per-connection hourly limit, and the daily cap only switches the mo
   const b = await (await call(d2, { question: 'How do I sign in?' }, { ip: '9.9.9.9', extra: { perDay: 1, generate } })).json();
   assert.equal(a.mode, 'ai'); assert.equal(b.mode, 'faq'); assert.equal(calls, 1);
 });
+
+test('modelStatus explains why the model was not used, without the question', async () => {
+  const q = 'How do I turn on 2FA?';
+  assert.equal((await answerHelp(q, faq)).modelStatus, 'no_model');
+  assert.equal((await answerHelp(q, faq, { generate: async () => 'See https://x.example now.' })).modelStatus, 'rejected');
+  const err = new Error('AiError: 5007: no such model'); err.name = 'InferenceUpstreamError';
+  assert.equal((await answerHelp(q, faq, { generate: async () => { throw err; } })).modelStatus, 'error:InferenceUpstreamError:5007');
+  assert.equal((await answerHelp(q, faq, { generate: async () => 'Open Account & Security and choose Set up two-factor.' })).modelStatus, 'used');
+  assert.equal((await answerHelp(q, faq, { modelUnavailable: 'daily_cap' })).modelStatus, 'daily_cap');
+  assert.equal((await answerHelp('qwerty zxcv', faq)).modelStatus, 'not_needed');
+});

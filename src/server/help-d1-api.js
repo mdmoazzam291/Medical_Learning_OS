@@ -48,5 +48,5 @@ export async function handleHelpRequest(request, deps) {
   // Over the daily total the FAQ still answers; only the model is skipped.
   const modelAllowed = (await bump(deps.db, `day:${day}`, dayEnd, nowIso)) <= (deps.perDay ?? 500);
   if (Math.random() < 0.02) await deps.db.prepare('DELETE FROM mlos_help_ask_counters WHERE expires_at <= ?').bind(nowIso).run();
-  return respond(200, await answerHelp(question, deps.faq, { generate: modelAllowed ? deps.generate : null }));
+  return respond(200, await answerHelp(question, deps.faq, { generate: modelAllowed ? deps.generate : null, modelUnavailable: modelAllowed ? null : 'daily_cap' }));
 }
