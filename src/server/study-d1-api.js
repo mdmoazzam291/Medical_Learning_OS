@@ -22,6 +22,7 @@ import { buildSessionSummary } from '../../supabase/functions/study-api/_shared/
 import { buildCanonicalPostAnswerTeaching } from '../../supabase/functions/study-api/_shared/post-answer-teaching.js';
 import { startSession, recordAttempt, advanceSession, cancelSession, requestQuota, featureEntitlements, featureAllowed, rebuildRevisionState,
   recordScheduleDecision, recordRecommendationTransport, recordAnswerConfidence, mediaPrompt, adminStatus } from '../adapters/d1-study.js';
+import { adminPreviewOnlyConceptIds } from '../domain/content-library.js';
 import { recordMemoryJudgment, startRecommendationSession, conceptEvidence, mistakeEvidence, fsrsShadowEvidence, schedulePolicyOutcomes, recommendationOutcomes, studyNowIntegrity } from '../adapters/d1-study-evidence.js';
 import { buildFsrsShadowSchedule, FSRS_SHADOW_ENGINE } from '../domain/fsrs-shadow-schedule.js';
 import { preparationQuestionScope } from '../domain/preparation-pathways.js';
@@ -172,6 +173,12 @@ export async function handleStudyRequest(request, deps) {
 
     let adminCheck = null;
     const isAdmin = () => (adminCheck ??= adminStatus(db, { user: learner, now: now() }).then((s) => s.isAdmin === true, () => false));
+    // ADR-151: concepts reached only through Admin-preview questions are hidden from learners' Vault;
+    // the Admin check runs only when such concepts exist.
+    const hiddenVaultConcepts = async (catalogBody, publishedNoteConceptIds) => {
+      const hidden = adminPreviewOnlyConceptIds(catalogBody, { publishedNoteConceptIds: publishedNoteConceptIds.map(String) });
+      return hidden.size && !(await isAdmin()) ? hidden : new Set();
+    };
     const sessionQuestion = async (body, qv) => published(body).find((q) => q.questionVersionId === qv)
       ?? (await isAdmin() ? adminPreview(body).find((q) => q.questionVersionId === qv) : undefined);
     const catalog = async () => { try { return await readCatalog(db); } catch { return fail(500, 'catalog_unavailable'); } };
@@ -762,7 +769,8 @@ export async function handleStudyRequest(request, deps) {
       const byConcept = new Map();
       for (const row of annotations) { const k = String(row.concept_id); const list = byConcept.get(k) ?? []; list.push(row); byConcept.set(k, list); }
       const normalize = (v) => String(v ?? '').toLocaleLowerCase();
-      const results = (Array.isArray(cat.body?.concepts) ? cat.body.concepts : []).flatMap((concept, catalogOrder) => {
+      const hiddenConcepts = await hiddenVaultConcepts(cat.body, [...noteByConcept.keys()]);
+      const results = (Array.isArray(cat.body?.concepts) ? cat.body.concepts : []).filter((c) => !hiddenConcepts.has(String(c.conceptId))).flatMap((concept, catalogOrder) => {
         const conceptId = String(concept.conceptId); const canonical = noteByConcept.get(conceptId); const personal = byConcept.get(conceptId) ?? [];
         const fields = { label: normalize(concept.label), aliases: normalize((Array.isArray(concept.aliases) ? concept.aliases : []).join(' ')),
           subjectTags: normalize((Array.isArray(concept.subjectTags) ? concept.subjectTags : []).join(' ')), canonicalTitle: normalize(canonical?.title),
@@ -785,7 +793,8 @@ export async function handleStudyRequest(request, deps) {
       const noteByConcept = new Map(notes.map((r) => [String(r.concept_id), r]));
       const counts = new Map(); const corrections = new Map();
       for (const row of annotations) { const k = String(row.concept_id); counts.set(k, (counts.get(k) ?? 0) + 1); if (row.annotation_kind === 'correction') corrections.set(k, (corrections.get(k) ?? 0) + 1); }
-      const concepts = Array.isArray(cat.body?.concepts) ? cat.body.concepts.map((concept) => { const canonical = noteByConcept.get(String(concept.conceptId));
+      const hiddenConcepts = await hiddenVaultConcepts(cat.body, [...noteByConcept.keys()]);
+      const concepts = Array.isArray(cat.body?.concepts) ? cat.body.concepts.filter((c) => !hiddenConcepts.has(String(c.conceptId))).map((concept) => { const canonical = noteByConcept.get(String(concept.conceptId));
         return { conceptId: concept.conceptId, label: concept.label, aliases: Array.isArray(concept.aliases) ? concept.aliases : [], subjectTags: Array.isArray(concept.subjectTags) ? concept.subjectTags : [],
           canonicalNote: canonical ? { noteVersionId: canonical.id, version: canonical.version, title: canonical.title, publishedAt: canonical.published_at } : null,
           annotationCount: counts.get(String(concept.conceptId)) ?? 0, correctionCount: corrections.get(String(concept.conceptId)) ?? 0 }; }) : [];
@@ -804,6 +813,7 @@ export async function handleStudyRequest(request, deps) {
       } catch (e) { if (e instanceof ApiError) throw e; fail(500, 'vault_read_failed'); }
       if (notes.length > 1) fail(500, 'vault_read_failed'); // maybeSingle over more than one row
       if (!concept) fail(404, 'vault_concept_not_found');
+      if ((await hiddenVaultConcepts(cat.body, notes[0] ? [notes[0].concept_id] : [])).has(conceptId)) fail(404, 'vault_concept_not_found');
       const canonical = notes[0] ? restRow(notes[0], { ts: ['published_at'], json: ['source_ids'] }) : null;
       const catalogQuestions = Array.isArray(cat.body?.questions) ? cat.body.questions : [];
       return respond(200, { concept,
