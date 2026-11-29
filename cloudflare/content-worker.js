@@ -14,6 +14,11 @@ import { handleContentRequest, allowedOriginSet } from '../src/server/content-d1
 import { handleStudyRequest, studyOriginSet } from '../src/server/study-d1-api.js';
 import { handleRetentionProbeRequest } from '../src/server/retention-probe-d1-api.js';
 import { ownerData } from './owner-data.js';
+import { conceptWatchIndex } from '../src/domain/concept-watch.js';
+import misconceptions from '../data/nmc-concept-misconceptions.json' with { type: 'json' };
+import confusions from '../data/nmc-concept-confusions.json' with { type: 'json' };
+let watchIndex;
+const conceptWatch = () => (watchIndex ??= conceptWatchIndex({ misconceptions, confusions }));
 import { jwksCache, supabaseIdentity } from '../src/adapters/content-worker-auth.js';
 import { supabaseSigninDirectory } from '../src/adapters/signin-directory.js';
 import { runMonitor } from '../src/server/infrastructure-monitor.js';
@@ -35,7 +40,7 @@ export default {
     if (segments.includes('study-api')) {
       fsrsLib ??= (await import('./fsrs-lib.js')).fsrsLib;
       return handleStudyRequest(request, { db: env.CONTENT_DB, identity, keyFor, supabaseUrl: env.SUPABASE_URL,
-        watermarkSalt: env.MLOS_WATERMARK_SALT, allowedOrigins: studyOriginSet(env.MLOS_ALLOWED_ORIGINS), fsrsLib });
+        watermarkSalt: env.MLOS_WATERMARK_SALT, allowedOrigins: studyOriginSet(env.MLOS_ALLOWED_ORIGINS), fsrsLib, conceptWatch });
     }
     owner ??= ownerData();
     return handleContentRequest(request, {
