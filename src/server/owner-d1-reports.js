@@ -13,7 +13,7 @@ import { foundationDraftPage, parseFoundationFilters } from '../domain/nmc-learn
 import { isContentAdmin } from '../adapters/d1-content-access.js';
 import { readCatalog } from '../adapters/d1-catalog.js';
 import { OwnerDataError, auditEvents, billingReads, featureFlags, setFeatureFlag, infrastructureAlerts, coverageSnapshot, saveSyllabusBaseline, inspectSyllabusBaselines,
-  syllabusReviewPreflight, catalogStamp, integrityReads, sourceWatchReads, insertSourceSighting, foundationDraftReads, currentWordings } from '../adapters/d1-owner.js';
+  syllabusReviewPreflight, catalogStamp, integrityReads, sourceWatchReads, insertSourceSighting, foundationDraftReads, currentWordings, currentClassifications } from '../adapters/d1-owner.js';
 
 class ReportError extends Error { constructor(status, code) { super(code); this.status = status; this.code = code; } }
 const fail = (status, code) => { throw new ReportError(status, code); };
@@ -217,6 +217,7 @@ async function foundationDrafts(db, actor, method, params, deps) {
       const r = edited.get(o.objective.objectiveVersionId);
       return r ? { ...o, registryWording: o.wording, wording: r.wording, wordingRevision: r.revision, wordingEditedAt: r.edited_at } : { ...o, wordingRevision: 0 };
     });
+    page.classificationRevisions = await currentClassifications(db);
     const used = new Set(pack.objectives.map((row) => row.objective.conceptId));
     page.editableIdentities = concepts.filter((c) => c.identityKind === 'accepted-private' && used.has(c.conceptId))
       .map((c) => ({ conceptId: c.conceptId, label: c.label, aliases: c.aliases, identityDigest: c.identityDigest }));
