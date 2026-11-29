@@ -353,6 +353,15 @@ export async function foundationDraftReads(db, missingIds) {
   }
   return { version: meta?.version ?? null, concepts, identities };
 }
+// ADR-188: latest body-system/organ/theme tags per concept, kept apart from identities.
+export async function currentClassifications(db) {
+  const out = {};
+  for (const r of await rows(db, 'SELECT concept_id, revision, systems, organs, themes, edited_at FROM content_concept_current_classifications LIMIT 10000')) {
+    const x = restRow(r, { ts: ['edited_at'], json: ['systems', 'organs', 'themes'] });
+    out[x.concept_id] = { revision: x.revision, systems: x.systems, organs: x.organs, themes: x.themes, editedAt: x.edited_at };
+  }
+  return out;
+}
 export async function currentWordings(db) {
   return (await rows(db, 'SELECT objective_version_id, revision, wording, edited_at FROM foundation_objective_current_wordings LIMIT 10000')).map((r) => restRow(r, { ts: ['edited_at'] }));
 }

@@ -112,3 +112,13 @@ test('foundation objective drafts use the pinned registry with D1 identities and
   const { call: offline } = await setup({ foundationData: async () => { throw new Error('offline'); } });
   assert.deepEqual(await err(await offline('GET', '/foundation-objective-drafts')), [503, 'foundation_drafts_unavailable']);
 });
+
+test('foundation page returns the current classification tags per concept (ADR-188)', async () => {
+  const { call, d1 } = await setup();
+  const C = 'C-0123456789abcdef0123456789abcdef';
+  const ins = d1.raw.prepare("INSERT INTO content_concept_classification_revisions (concept_id, revision, systems, organs, themes, change_reason, edited_by, edited_at, request_id, request_fingerprint) VALUES (?, ?, ?, ?, '[]', 'AI editorial tagging test', '00000000-0000-4000-8000-000000000001', ?, ?, 'f')");
+  ins.run(C, 1, '["cardiovascular"]', '["heart"]', '2026-11-24T00:00:00.000Z', '00000000-0000-4000-8000-0000000000a1');
+  ins.run(C, 2, '["cardiovascular","renal"]', '["heart","kidney"]', '2026-11-25T00:00:00.000Z', '00000000-0000-4000-8000-0000000000a2');
+  const page = await (await call('GET', '/foundation-objective-drafts?subject=physiology')).json();
+  assert.deepEqual(page.classificationRevisions[C], { revision: 2, systems: ['cardiovascular', 'renal'], organs: ['heart', 'kidney'], themes: [], editedAt: '2026-11-25T00:00:00+00:00' });
+});
