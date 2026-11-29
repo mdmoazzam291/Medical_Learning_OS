@@ -17,6 +17,7 @@ import { ownerData } from './owner-data.js';
 import { jwksCache, supabaseIdentity } from '../src/adapters/content-worker-auth.js';
 import { supabaseSigninDirectory } from '../src/adapters/signin-directory.js';
 import { runMonitor } from '../src/server/infrastructure-monitor.js';
+import { pruneFailedDeliveries } from '../src/adapters/d1-infrastructure.js';
 
 let fsrsLib;
 let owner = null; // pinned owner-console data, cached per isolate
@@ -52,6 +53,9 @@ export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(runMonitor({ env, db: env.CONTENT_DB, signin: signinFor(env) }).then((report) => {
       console.log(JSON.stringify({ event: 'infrastructure_monitor', providers: report.providers.map((p) => [p.provider, p.status]), deliveries: report.deliveries.length }));
-    }, () => console.error(JSON.stringify({ event: 'infrastructure_monitor_failed' }))));
+    }, () => console.error(JSON.stringify({ event: 'infrastructure_monitor_failed' })))
+      // ADR-158: 30-day retention of failed alert-delivery records, after the monitor run.
+      .then(() => pruneFailedDeliveries(env.CONTENT_DB)).then((n) => { if (n) console.log(JSON.stringify({ event: 'alert_log_pruned', deleted: n })); },
+        () => console.error(JSON.stringify({ event: 'alert_log_prune_failed' }))));
   },
 };
