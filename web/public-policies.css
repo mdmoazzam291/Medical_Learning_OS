@@ -4,3 +4,10 @@
 .policy-brand .mlos-brand-mark{width:40px;height:40px}
 .policy-brand .policy-brand-copy{display:grid;gap:5px;font:inherit;color:var(--ink)}
 .policy-brand-copy small{font-size:.875rem;line-height:1.4;font-weight:400;color:var(--muted)}
+
+/* Help page (ADR-191) */
+.help-assistant form { display: grid; gap: .5rem; margin: .75rem 0; }
+.help-assistant textarea { font: inherit; font-size: 16px; padding: .6rem; border-radius: 8px; }
+.help-assistant button[type="submit"] { justify-self: start; min-height: 44px; padding: 0 1.1rem; }
+.help-answer { margin-top: .5rem; padding: .75rem 1rem; border-radius: 10px; border: 1px solid var(--line, #d8d2c4); }
+.help-common .link-button { min-height: 44px; }

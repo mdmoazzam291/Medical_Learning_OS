@@ -70,6 +70,8 @@ export const publicFiles = Object.freeze([
   'src/domain/question-intelligence.js',
   'web/services.html',
   'web/contact.html',
+  'web/help.html',
+  'web/help.js',
   'web/refunds.html',
   'web/delivery.html',
   'web/terms.html',
