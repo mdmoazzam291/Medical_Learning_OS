@@ -1,6 +1,6 @@
 # AI handoff — current state
 
-Checked: 2026-11-29T11:45Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
+Checked: 2026-11-29T15:35Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
 ## Owner standing instructions
 - Complete the NMC foundation and necessary follow-up tasks; no private-bank question import yet.
@@ -27,6 +27,8 @@ Checked: 2026-11-29T11:45Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Verified: owner device checks of Library, NMC Foundation and Infrastructure Alerts after fixes; all 86 client API paths have a Worker route (static check). Not verifiable end to end: study session and exam (0 published questions).
 - Known gaps: medical relationships return verification flags false (none exist; port the review-grant checks before any is published); media signing `deps.signMedia` unwired (no stored images); `learner-experiment-api` and `nmc-admin-preview` are still deployed on Supabase but no web code calls them (folded into study-api/owner-api by ADR-156; checked 2026-11-29): delete them with the clean-up; `verify-remote-counts.js` fixed 2026-11-29 (scalar subqueries, 40 tables per query); GitHub artifact storage quota still blocks upload steps in CI (tests pass).
 - 2026-11-29: #542 (handoff), #543 (Worker keeps the catalog in memory, ADR-185), #544, #545 (CI skips heavy jobs for docs-only PRs) and #546 (Workers Builds, ADR-186) merged. Counter `mlos_catalog_generation` + 21 triggers applied to live D1 via the Cloudflare connector. **The content Worker now deploys through Cloudflare Workers Builds on every push to main** (build `npm ci && npm test`, deploy `npx wrangler deploy -c wrangler.content.jsonc`, `NODE_VERSION=24`, preview builds off); first build ae303e25 succeeded 2026-11-29 ~11:25Z (version bd227553), ADR-185 cache live; api.medretica.com 401 signed out. GitHub Actions had refused jobs (billing/minutes) from ~10:30Z but ran again on the 11:20Z push to main.
+- 2026-11-29 evening (owner go-aheads per PR): #550 `22b3a46` Admin-preview concepts hidden from learners' Vault on the Worker (ADR-151; #520 closed); #551 `88bd004` 30-day retention of failed alert-delivery records (ADR-187; trigger 0007 applied to live D1 before merge; first cron run deleted ~500 rows; #534 closed); #552 `5abb503` foundation page returns the 1,167 system/organ/theme tags already in D1 (ADR-188; #535 closed). Docs PRs #513, #527, #533 closed as out of date (registry kept in the claude.ai Project). All deployed by Workers Builds.
+- Repository made **public** by the owner 2026-11-29 ~20:29 IST; GitHub Actions minutes no longer limited. A PR with a merge conflict gets no CI run: rebase first.
 - Exact next action: watch that the nightly `d1-r2-backup` runs (Actions minutes on the private repo are tight; check-in scheduled 1 Dec 10:07 IST). Then owner picks (a) email past the free tier (ZeptoMail or SES), (b) Turnstile, (c) Google sign-in check.
 - Lowest-cost items deferred (owner 2026-11-29 17:01 "do what is safe now, rest in handoff"):
   - Second backup copy on Backblaze B2 (10 GB free): owner creates the account and bucket and adds two GitHub secrets; then add a weekly copy step to `d1-r2-backup.yml`.
@@ -40,7 +42,7 @@ Checked: 2026-11-29T11:45Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Owner actions open: delete `learner-experiment-api` and `nmc-admin-preview` in the Supabase dashboard; decide on `internal-qa-bootstrap`, `m10a-media-ingest-once`, `m10a-media-register-once`, `content-reset-once`; set `RESEND_API_KEY` + `MLOS_ALERT_FROM` for alert email.
 - Deferred: single concept page (UX choice); sending answer confidence inside the answer request.
 
-## Active task — phone navigation Version 4 (2026-11-21, Claude)
+## Completed — phone navigation Version 4 (merged as #526 `20d0f14`; checked 2026-11-29)
 - Branch `feat/phone-nav-v4`, stacked on `docs/adr154-merged` (#525) over `main` `c91bd87`; ADR-155; see STATUS 2026-11-21. Web pages only.
 - Verified locally: npm test 1,803/1,803, check, axe, 29 Chromium browser checks. Not yet: CI, owner device check, merge.
 - Exact next action: CI green → owner go-ahead → squash-merge (includes #525; close it afterwards). Later: server list of open sessions for cross-device resume; honest count badges once the learner model exposes them.
@@ -61,7 +63,7 @@ Checked: 2026-11-29T11:45Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Workspace cannot reach `cdn.hf.co` or `datasets-server.huggingface.co`; the Drive copy (`MedMCQA for medretica/data.zip`, 55 MB) is too large for the connector, so the workflow downloads on GitHub runners.
 - Next after go-ahead: merge #511 → apply staging migration → run workflow (per_subject_train 1000) → verify counts via Supabase MCP; merge #512 → rolled-back trial → apply → redeploy content-library-api. Then ADR-147 Admin-only audience for published questions (today publishing reaches every learner), NMC concept mapping, manifests (100 questions each), unverified-key handling outside mastery/FSRS.
 
-## Active task — sub-topic hierarchy (2026-11-20, Claude)
+## Completed — sub-topic hierarchy (merged as #509 `aeebeb8`; checked 2026-11-29)
 - Branch `feat/concept-topic-hierarchy` from `main` `c3475d9`; ADR-144; see STATUS 2026-11-20. Verified locally: `npm test` 1,765/1,765, `npm run check` passes. Not yet: CI, merge.
 - No deploy needed: preview data unchanged (hierarchy is added to it only once links exist). Web pages deploy from `main` on merge (adds breadcrumb/sub-topic markup that renders nothing while the registry is empty).
 - Exact next action: wait for Workers Builds, check, browser, webkit → ask owner → merge. Then MedMCQA import planning (see STATUS).
