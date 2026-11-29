@@ -39,8 +39,25 @@ export async function readCatalogConcepts(db) {
   return (await all(db, 'SELECT * FROM catalog_concepts ORDER BY position')).map((c) => ({ conceptId: c.concept_id, label: c.label, aliases: JSON.parse(c.aliases), subjectTags: JSON.parse(c.subject_tags) }));
 }
 
-// Rebuilds { schemaVersion, concepts, sources, questions } in the original order.
+// ADR-185: readCatalog() is called on most requests and reads every catalog and review row. The
+// Worker keeps the rebuilt catalog in memory per database binding and re-reads it only when
+// mlos_catalog_generation changes (triggers bump it on any write to the tables read here), so a
+// request costs one row read. Without the counter table (before 0006 is applied) it reads every time.
+const CACHE = new WeakMap();
 export async function readCatalog(db) {
+  let gen = null;
+  try { gen = (await db.prepare('SELECT gen FROM mlos_catalog_generation WHERE id = 1').bind().first())?.gen ?? null; } catch { gen = null; }
+  if (gen === null) return readCatalogFresh(db);
+  const hit = CACHE.get(db);
+  if (hit && hit.gen === gen) return structuredClone(hit.value);
+  const value = await readCatalogFresh(db);
+  const after = (await db.prepare('SELECT gen FROM mlos_catalog_generation WHERE id = 1').bind().first())?.gen ?? null;
+  if (after === gen) CACHE.set(db, { gen, value: structuredClone(value) }); // a write landed mid-read: do not cache
+  return value;
+}
+
+// Rebuilds { schemaVersion, concepts, sources, questions } in the original order.
+export async function readCatalogFresh(db) {
   const meta = await db.prepare('SELECT schema_version, version, updated_at FROM catalog_meta WHERE id = 1').bind().first();
   const concepts = await readCatalogConcepts(db);
   const sources = (await all(db, 'SELECT * FROM catalog_sources ORDER BY position')).map((s) => ({ sourceId: s.source_id, title: s.title, url: s.url, version: s.version, rights: { status: s.rights_status, evidence: s.rights_evidence } }));

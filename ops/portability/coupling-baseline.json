@@ -899,6 +899,9 @@
   "cloudflare/owner-data.js": [
     "cloudflare"
   ],
+  "cloudflare/d1-content/0006_catalog_generation.sql": [
+    "cloudflare"
+  ],
   "cloudflare/fsrs-lib.js": [
     "cloudflare"
   ],
