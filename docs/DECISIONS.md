@@ -2067,3 +2067,8 @@ Owner instruction (2026-11-18 01:47 IST): mark the foundation complete and keep 
 - **Audience:** Admin only, because both layers are AI drafts (`clinicalApproval:false`, `learnerActivation:false`). The study page labels it "AI draft · Admin only · Not clinically reviewed · Not a diagnosis of your error". Opening it to learners needs an owner decision.
 - **Bounds:** display only. Not stored in the attempt receipt; never changes scoring, revision, Study Now, mastery or mistake records; does not claim which misconception the learner holds (that needs distractor-to-misconception links on real questions, a later step). The Admin check runs only on a wrong answer whose concept has entries.
 - Image-detection answers (separate endpoint) do not get the block yet.
+
+## ADR-190 — Prerequisite graph on the Admin concept page: clickable "Builds on" and reverse "Leads to" (29 November 2026)
+- **Owner:** "Go" (2026-11-29 22:44 IST) to using the prerequisite graph.
+- **Change:** the NMC Admin learner preview concept page (owner-api, view `concept`) adds `conceptId` to each "Builds on" entry whose label names exactly one concept, and a reverse list `leadsTo` (concepts that build on this one, essential first). Both render as links to the other concept page. All 1,600 AI-drafted links resolve. Computed from the bundled preview data at request time; the pinned data file is unchanged.
+- **Not done, on purpose:** Study Now ordering by prerequisites. The links are AI drafts (`learnerActivation:false`) and Study Now serves learners, and there is no learner evidence to validate them yet. Revisit with published questions and an owner decision.

@@ -3,9 +3,11 @@ const MODE={'knowledge':'Knowledge','performance-and-knowledge':'Skill + knowled
 const FINDING={'duplicate-wording':'duplicate wording','near-duplicate-in-concept':'near-duplicate in concept','no-leading-verb':'no action verb','non-measurable-verb':'non-measurable verb','no-source-binding':'no NMC row'};
 const KIND={'confusion':'confusion','reversed':'reversed','overgeneralisation':'overgeneralisation','mechanism':'mechanism','test-interpretation':'test interpretation','management':'management','sequence-timing':'sequence or timing','missed-red-flag':'missed red flag','reasoning':'reasoning','factual':'factual'};
 const list=(title,rows)=>rows.length?'<p><strong>'+e(title)+'</strong></p><ul>'+rows.join('')+'</ul>':'';
+const conceptName=a=>a.conceptId?'<button type="button" class="link-button" data-preview-concept="'+e(a.conceptId)+'">'+e(a.label)+'</button>':e(a.label);
 export function conceptLayerMarkup(c){
  return '<section class="nmc-concept-layer"><h4>'+e(c.label||'Concept')+'</h4>'+
-  list('Builds on',c.after.map(a=>'<li>'+e(a.label)+(a.strength==='essential'?' <small>(essential)</small>':'')+' — '+e(a.reason)+'</li>'))+
+  list('Builds on',c.after.map(a=>'<li>'+conceptName(a)+(a.strength==='essential'?' <small>(essential)</small>':'')+' — '+e(a.reason)+'</li>'))+
+  list('Leads to',(c.leadsTo||[]).map(a=>'<li>'+conceptName(a)+(a.strength==='essential'?' <small>(needs this)</small>':'')+' — '+e(a.reason)+'</li>'))+
   list('Commonly confused with',c.confusedWith.map(x=>'<li>'+e(x.label)+' — '+e(x.discriminator)+'</li>'))+
   list('Common misconceptions',c.misconceptions.map(m=>'<li><p>✗ '+e(m.misconception)+'</p><p>✓ '+e(m.correction)+'</p><small>'+e(KIND[m.kind]||m.kind)+(m.guidelineSensitive?' · check against current guidelines':'')+'</small></li>'))+
   list('Seen in presentations',c.presentations.map(x=>'<li>'+e(x.label)+' <small>('+(x.role==='cause'?'cause to consider':'part of the approach')+')</small></li>'))+'</section>';

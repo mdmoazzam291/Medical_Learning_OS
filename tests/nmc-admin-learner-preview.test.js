@@ -129,3 +129,18 @@ test('subject index follows the NMC document order and phases',()=>{
  const rank={'Phase 1':1,'Phase 2':2,'Phase III Part I':3,'Phase III Part II':4};
  assert.ok(idx.every((s,n)=>n===0||rank[idx[n-1].phase]<=rank[s.phase]));
 });
+
+test('concept page links the prerequisite graph both ways (AI draft): Builds on with ids, Leads to reversed', () => {
+  const withAfter = Object.entries(data.concepts).find(([, l]) => (l.after || []).length);
+  const [id, layer] = withAfter;
+  const page = previewPage(data, parsePreviewFilters({ view: 'concept', concept: id }));
+  assert.equal(page.concept.after.length, layer.after.length);
+  const target = page.concept.after.find((a) => a.conceptId);
+  assert.ok(target, 'at least one prerequisite resolves to a concept');
+  const back = previewPage(data, parsePreviewFilters({ view: 'concept', concept: target.conceptId }));
+  assert.ok(back.concept.leadsTo.some((x) => x.conceptId === id), 'reverse link appears as Leads to');
+  const html = conceptLayerMarkup({ label: 'X', after: [{ label: '<b>P</b>', conceptId: 'C-1', strength: 'essential', reason: 'r' }],
+    leadsTo: [{ label: 'Q', conceptId: 'C-2', strength: 'helpful', reason: 's' }], confusedWith: [], misconceptions: [], presentations: [] });
+  assert.match(html, /data-preview-concept="C-1">&lt;b&gt;P&lt;\/b&gt;<\/button> <small>\(essential\)/);
+  assert.match(html, /<strong>Leads to<\/strong>.*data-preview-concept="C-2">Q/);
+});
