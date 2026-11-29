@@ -152,3 +152,12 @@ export async function failedDeliveries(db, idempotencyKey) {
   const r = await first(db, "SELECT count(*) AS n, max(recorded_at) AS last FROM owner_infrastructure_notification_delivery_events WHERE idempotency_key = ? AND outcome = 'failed'", idempotencyKey);
   return { failedAttempts: r.n, lastFailedAt: stamp(r.last) };
 }
+
+// ADR-158: delete failed delivery records older than 30 days, a bounded batch per cron run (D1 CPU limit).
+// The database trigger independently refuses anything newer or any 'sent' row.
+export async function pruneFailedDeliveries(db, { now = new Date(), keepDays = 30, limit = 500 } = {}) {
+  const cutoff = new Date(now.getTime() - Math.max(30, keepDays) * 86400000).toISOString();
+  const r = await db.prepare("DELETE FROM owner_infrastructure_notification_delivery_events WHERE id IN (SELECT id FROM owner_infrastructure_notification_delivery_events WHERE outcome = 'failed' AND recorded_at < ? ORDER BY recorded_at LIMIT ?)")
+    .bind(cutoff, limit).run();
+  return r.meta?.changes ?? 0;
+}

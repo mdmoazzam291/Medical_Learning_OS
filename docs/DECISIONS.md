@@ -2049,3 +2049,9 @@ Owner instruction (2026-11-18 01:47 IST): mark the foundation complete and keep 
 - **Problem:** publishing a batch as Admin preview adds its NMC concepts to the shared catalogue. The Library hides them, but Vault list, search and concept detail returned every catalogue concept to every learner, against the owner rule that the NMC foundation stays Admin + owner only (2026-11-20 04:44 IST).
 - **Rule:** `adminPreviewOnlyConceptIds` (`src/domain/content-library.js`): a concept linked from at least one `admin_preview` question, from no `published` question and with no published canonical note is hidden from those three routes for non-Admins (detail 404 `vault_concept_not_found`). Concepts with no question links are unchanged; widening a batch makes its concepts visible automatically. The Admin check runs only when hidden concepts exist.
 - **Where:** first written for Supabase study-api (PR #520, not merged); after the move to Cloudflare it lives in `src/server/study-d1-api.js`, deployed by Workers Builds. Must be live before any batch is published as Admin preview.
+
+## ADR-187 — 30-day retention of failed alert-delivery records on D1 (29 November 2026)
+- Carries ADR-158 (PR #534, Supabase, never merged) to Cloudflare D1. Owner decision 2026-11-22 21:36 IST: keep 30 days of failed delivery attempts.
+- `cloudflare/d1-content/0007_alert_delivery_retention.sql` narrows the no-delete trigger: a row may be deleted only if `outcome = 'failed'` and it is older than 30 days. `sent` rows stay permanent; UPDATE stays blocked.
+- The Worker cron deletes up to 500 such rows after each 15-minute monitor run (`pruneFailedDeliveries`), within the free-plan CPU limit. On 29 Nov D1 held 11,341 failed and 58 sent rows.
+- Effect on backoff: the monitor counts failed attempts per alert; after 30 days the older attempts drop out of that count, as in ADR-158.

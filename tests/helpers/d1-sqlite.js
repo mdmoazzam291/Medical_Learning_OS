@@ -8,7 +8,7 @@ const sizeOf = (db) => db.prepare('PRAGMA page_count').get().page_count * db.pre
 // Copy order (step 2): tables first, then the copied rows, then the guards,
 // so historical rows are not re-judged as new writes.
 export const D1_TABLE_FILES = ['cloudflare/d1-content/0001_content_schema.sql', 'cloudflare/d1-content/0003_catalog.sql', 'cloudflare/d1-content/0005_views.sql'];
-export const D1_GUARD_FILES = ['cloudflare/d1-content/0002_content_guards.sql', 'cloudflare/d1-content/0004_review_guards.sql', 'cloudflare/d1-content/0006_catalog_generation.sql'];
+export const D1_GUARD_FILES = ['cloudflare/d1-content/0002_content_guards.sql', 'cloudflare/d1-content/0004_review_guards.sql', 'cloudflare/d1-content/0006_catalog_generation.sql', 'cloudflare/d1-content/0007_alert_delivery_retention.sql'];
 export const D1_SCHEMA_FILES = [...D1_TABLE_FILES, ...D1_GUARD_FILES];
 
 class Statement {

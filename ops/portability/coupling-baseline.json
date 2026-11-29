@@ -902,6 +902,9 @@
   "cloudflare/d1-content/0006_catalog_generation.sql": [
     "cloudflare"
   ],
+  "cloudflare/d1-content/0007_alert_delivery_retention.sql": [
+    "cloudflare"
+  ],
   "cloudflare/fsrs-lib.js": [
     "cloudflare"
   ],
