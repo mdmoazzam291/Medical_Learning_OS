@@ -18,6 +18,11 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Pushed as draft PR #536; owner-console data wired (`cloudflare/owner-data.js`); Worker bundles (~840 KB). Verified locally: `npm test` 1,942/1,942, `npm run check`.
 - Next: CI green; cutover workflow; merge on go-ahead.
 
+## 2026-11-29 — Cloudflare D1 live; daily D1 backup (ADR-180–184, Claude)
+- Live 28 Nov: app API on api.medretica.com (Worker + D1, 86 tables); Supabase keeps sign-in. Fixes after owner device checks: library routes and review-api paths (ADR-181), owner NMC data bundled (ADR-182). Monitor moved to the Worker cron, Supabase job paused (ADR-183). Daily encrypted D1 backup to R2 with restore check, first run passed (ADR-184).
+- Verification: npm test 1,944/1,944, npm run check; CI tests pass, only artifact uploads fail (GitHub storage quota).
+- Next: owner picks email/Turnstile/Google sign-in; Supabase clean-up after ~5 Dec with go-ahead.
+
 ## 2026-11-28 — D1 cutover workflow (ADR-179, Claude)
 - Added `.github/workflows/d1-cutover.yml` (stages `build-database`, `deploy-worker`), `ops/d1-content/export-inserts.js`, `ops/d1-content/verify-remote-counts.js`; baseline entries reviewed. Dry run copy → export → local load → guards: 0 mismatches. `npm test` 1,942/1,942, `npm run check` pass.
 - Limitation: remote wrangler steps and the custom domain are unproven until the first run. Nothing live.
