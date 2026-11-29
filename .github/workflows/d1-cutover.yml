@@ -17,6 +17,7 @@ on:
         options:
           - build-database
           - deploy-worker
+          - apply-0006
       confirm:
         description: Type "start cutover" to confirm
         required: true
@@ -113,7 +114,7 @@ jobs:
         if: env.STAGE == 'build-database'
         run: |
           set -euo pipefail
-          for f in 0002_content_guards 0004_review_guards; do
+          for f in 0002_content_guards 0004_review_guards 0006_catalog_generation; do
             echo "Applying $f"
             npx wrangler@4 d1 execute "$D1_NAME" --remote --yes --file "cloudflare/d1-content/$f.sql" > /dev/null
           done
@@ -125,6 +126,14 @@ jobs:
       - name: Remove local copies
         if: always() && env.STAGE == 'build-database'
         run: rm -rf "$RUNNER_TEMP/copy" "$RUNNER_TEMP/pg"
+
+      # ---------------------------------------------------------------- apply-0006 (ADR-185)
+      - name: Apply catalog generation counter (idempotent)
+        if: env.STAGE == 'apply-0006'
+        run: |
+          set -euo pipefail
+          npx wrangler@4 d1 execute "$D1_NAME" --remote --yes --file cloudflare/d1-content/0006_catalog_generation.sql > /dev/null
+          npx wrangler@4 d1 execute "$D1_NAME" --remote --json --command "SELECT gen, (SELECT count(*) FROM sqlite_master WHERE type='trigger' AND name LIKE 'mlos_catgen_%') AS triggers FROM mlos_catalog_generation" | node -e "const r=JSON.parse(require('fs').readFileSync(0,'utf8'))[0].results[0];console.log(JSON.stringify(r));if(r.triggers!==21)process.exit(1)"
 
       # ---------------------------------------------------------------- deploy-worker
       - name: Tests and checks

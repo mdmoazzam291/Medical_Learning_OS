@@ -74,7 +74,7 @@ test('bookmarks, cancel, and a question that is no longer published', async () =
   await call('POST', '/bookmarks', { questionVersionId: QV, bookmarked: false });
   assert.deepEqual((await call('POST', '/sessions', { filter: 'bookmarks' })).body, { error: 'no_published_questions' });
   d1.raw.exec('DROP TRIGGER IF EXISTS catalog_questions_guard_update; PRAGMA ignore_check_constraints = ON;');
-  for (const t of d1.raw.prepare("SELECT name FROM sqlite_master WHERE type = 'trigger' AND tbl_name = 'catalog_questions'").all()) d1.raw.exec(`DROP TRIGGER "${t.name}"`);
+  for (const t of d1.raw.prepare("SELECT name FROM sqlite_master WHERE type = 'trigger' AND tbl_name = 'catalog_questions' AND name NOT LIKE 'mlos_catgen_%'").all()) d1.raw.exec(`DROP TRIGGER "${t.name}"`);
   d1.raw.prepare("UPDATE catalog_questions SET status = 'retired'").run();
   assert.deepEqual((await call('GET', `/sessions/${sid}`)).body.blocked, 'question_no_longer_published');
   assert.deepEqual((await call('POST', `/sessions/${sid}/answer`, { requestId: 'r', position: 0, optionId: 'same-id' })).body, { error: 'question_no_longer_published' });
