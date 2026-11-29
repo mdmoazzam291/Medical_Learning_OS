@@ -1,6 +1,6 @@
 # AI handoff — current state
 
-Checked: 2026-11-29T11:30Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
+Checked: 2026-11-29T11:35Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
 ## Owner standing instructions
 - Complete the NMC foundation and necessary follow-up tasks; no private-bank question import yet.
@@ -27,7 +27,13 @@ Checked: 2026-11-29T11:30Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Verified: owner device checks of Library, NMC Foundation and Infrastructure Alerts after fixes; all 86 client API paths have a Worker route (static check). Not verifiable end to end: study session and exam (0 published questions).
 - Known gaps: `ops/d1-content/verify-remote-counts.js` exceeds D1's compound-SELECT limit (use one SELECT of scalar subqueries); medical relationships return verification flags false; media signing `deps.signMedia` unwired (no stored images); `learner-experiment-api` and `nmc-admin-preview` still on Supabase (nmc-admin-preview fails: private repo); GitHub artifact storage quota still blocks upload steps in CI (tests pass).
 - 2026-11-29: #542 (handoff), #543 (Worker keeps the catalog in memory, ADR-185), #544, #545 (CI skips heavy jobs for docs-only PRs) and #546 (Workers Builds, ADR-186) merged. Counter `mlos_catalog_generation` + 21 triggers applied to live D1 via the Cloudflare connector. **The content Worker now deploys through Cloudflare Workers Builds on every push to main** (build `npm ci && npm test`, deploy `npx wrangler deploy -c wrangler.content.jsonc`, `NODE_VERSION=24`, preview builds off); first build ae303e25 succeeded 2026-11-29 ~11:25Z (version bd227553), ADR-185 cache live; api.medretica.com 401 signed out. GitHub Actions had refused jobs (billing/minutes) from ~10:30Z but ran again on the 11:20Z push to main.
-- Exact next action: watch that the nightly `d1-r2-backup` runs (Actions minutes on the private repo are tight; check-in scheduled 1 Dec 10:07 IST). Then (a) email past the free tier (ZeptoMail or SES), (b) Turnstile, (c) Google sign-in check; Supabase clean-up around 5 Dec with go-ahead. Answer batching rejected (ADR-185); device cache, release packages and bulk publishing wait for real content.
+- Exact next action: watch that the nightly `d1-r2-backup` runs (Actions minutes on the private repo are tight; check-in scheduled 1 Dec 10:07 IST). Then owner picks (a) email past the free tier (ZeptoMail or SES), (b) Turnstile, (c) Google sign-in check.
+- Lowest-cost items deferred (owner 2026-11-29 17:01 "do what is safe now, rest in handoff"):
+  - Second backup copy on Backblaze B2 (10 GB free): owner creates the account and bucket and adds two GitHub secrets; then add a weekly copy step to `d1-r2-backup.yml`.
+  - Around 5 Dec, with go-ahead: drop old Supabase public tables (incl. MedMCQA staging), delete the replaced Supabase functions and the paused cron job; reduce `supabase-r2-backup` to sign-in data only (or retire it if Supabase's auth export is used).
+  - When learners write data: keep raw event rows 90 days, then summaries only; archive attempts older than 6 months to R2 on a Worker cron.
+  - With the first published image: R2 images, Cloudflare Images resizing, wire `deps.signMedia`.
+  - With real published questions: answer-free question pack cached on the device. Answer batching rejected (ADR-185); release packages and bulk publishing wait for the content import.
 
 ## Completed — simplification pass (2026-11-22, Claude)
 - PR #528 squash-merged as `4764678` on owner go-ahead (01:51 IST); ADR-156. Deployed: study-api v58, owner-api v31, infrastructure-monitor v8; web via Workers Builds; migration applied (ledger `20261121205051`). Backoff verified on the 20:45Z monitor run.
