@@ -35,6 +35,18 @@ const objectiveView=i=>({objectiveRevisionId:i.objectiveRevisionId,code:i.code,c
  reviewState:i.reviewState||null,reviewFindings:i.reviewFindings||[],prerequisiteCodes:i.prerequisiteCodes||[],objective:i.objective});
 const layerView=(data,id,label)=>{const l=data.concepts?.[id]||{};return {conceptId:id,label:label||'',after:l.after||[],confusedWith:l.confusedWith||[],misconceptions:l.misconceptions||[],presentations:l.presentations||[]};};
 const head=data=>({contractId:PREVIEW_CONTRACT,audience:'admin-only',learnerActivation:false,status:data.status,sourceUrl:data.sourceUrl,subjects:data.subjects,total:data.items.length});
+// Prerequisite graph on the concept page (AI draft): "Builds on" entries gain a conceptId when their label names exactly
+// one concept, and "Leads to" lists concepts whose "Builds on" names this one. Labels are matched case-insensitively.
+function prerequisiteNeighbours(data,conceptId,label){
+ const ids=new Map();for(const i of data.items){const k=(i.conceptLabel||'').trim().toLowerCase();if(!k)continue;if(!ids.has(k))ids.set(k,new Set());ids.get(k).add(i.conceptId);}
+ const idOf=l=>{const s=ids.get(String(l||'').trim().toLowerCase());return s&&s.size===1?[...s][0]:null;};
+ const after=(data.concepts?.[conceptId]?.after||[]).map(a=>({...a,conceptId:idOf(a.label)}));
+ const own=String(label||'').trim().toLowerCase(),labelOf=new Map(data.items.map(i=>[i.conceptId,i.conceptLabel||'']));
+ const leadsTo=own?Object.entries(data.concepts||{}).filter(([id,l])=>id!==conceptId&&(l.after||[]).some(a=>String(a.label||'').trim().toLowerCase()===own))
+  .map(([id,l])=>{const a=l.after.find(x=>String(x.label||'').trim().toLowerCase()===own);return {conceptId:id,label:labelOf.get(id)||id,strength:a.strength,reason:a.reason};})
+  .sort((x,y)=>(x.strength==='essential'?0:1)-(y.strength==='essential'?0:1)||x.label.localeCompare(y.label)):[];
+ return {after,leadsTo};
+}
 // Concept-wise browsing: one canonical concept across only the subjects that actually link to it (no empty subject sections).
 function conceptPage(data,{subject,search,concept}){
  const subjectOrder=new Map(data.subjects.map((s,n)=>[s.subjectId,n]));
@@ -44,7 +56,8 @@ function conceptPage(data,{subject,search,concept}){
   const bySubject=new Map();
   for(const i of items){if(!bySubject.has(i.subjectId))bySubject.set(i.subjectId,[]);bySubject.get(i.subjectId).push({...objectiveView(i),topicLabel:i.topicLabel,topicLabelKind:i.topicLabelKind});}
   const sections=[...bySubject].sort(([a],[b])=>subjectOrder.get(a)-subjectOrder.get(b)).map(([subjectId,objectives])=>({subjectId,objectives}));
-  return {...head(data),view:'concept',totalConcepts:conceptCount(data),matched:items.length,concept:{...layerView(data,concept,items[0].conceptLabel),subjectIds:sections.map(s=>s.subjectId),sections,hierarchy:hierarchyView(data,concept)}};
+  const layer=layerView(data,concept,items[0].conceptLabel),graph=prerequisiteNeighbours(data,concept,layer.label);
+  return {...head(data),view:'concept',totalConcepts:conceptCount(data),matched:items.length,concept:{...layer,after:graph.after,leadsTo:graph.leadsTo,subjectIds:sections.map(s=>s.subjectId),sections,hierarchy:hierarchyView(data,concept)}};
  }
  const index=new Map();
  for(const i of data.items){
