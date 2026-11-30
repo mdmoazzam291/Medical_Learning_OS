@@ -110,3 +110,8 @@ test('the AI adapter reads both response shapes and uses a current model', async
   assert.equal(await g1([]), 'a'); assert.equal(await g2([]), 'b'); assert.equal(seen[0], HELP_MODEL);
   assert.equal(workersAiGenerate(undefined), null);
 });
+
+test('Help is reachable from both account menus', () => {
+  const src = readFileSync(new URL('../web/navigation-view.js', import.meta.url), 'utf8');
+  assert.equal((src.match(/href=\\?"\/web\/help\.html\\?"/g) || []).length, 2);
+});
