@@ -38,15 +38,20 @@ export function promptFor(question, entries) {
 }
 
 // A generated reply is used only if it is short, non-empty and mentions nothing outside the facts' contact details.
-export function acceptGenerated(text, entries) {
-  if (typeof text !== 'string') return null;
+// rejectReason says which check failed (diagnostic; never contains the text).
+export function rejectReason(text, entries) {
+  if (typeof text !== 'string') return 'not_text';
   const t = text.trim();
-  if (t.length < 10 || t.length > 600) return null;
-  if (/https?:\/\//i.test(t)) return null;
+  if (t.length < 10) return 'empty';
+  if (t.length > 600) return 'too_long';
+  if (/https?:\/\//i.test(t)) return 'link';
   const emails = t.match(/[a-z0-9._-]+@[a-z0-9.-]+/gi) ?? [];
-  if (emails.some((m) => m.toLowerCase() !== 'support@medretica.com')) return null;
-  if (looksMedical(t) && !entries.some((e) => looksMedical(e.answer))) return null;
-  return t;
+  if (emails.some((m) => m.toLowerCase() !== 'support@medretica.com')) return 'email';
+  if (looksMedical(t) && !entries.some((e) => looksMedical(e.answer))) return 'medical';
+  return null;
+}
+export function acceptGenerated(text, entries) {
+  return rejectReason(text, entries) ? null : text.trim();
 }
 
 // modelStatus says why the model was or wasn't used (diagnostic; never contains the question).
@@ -62,9 +67,10 @@ export async function answerHelp(question, faq, { generate = null, modelUnavaila
   let status = modelUnavailable || 'no_model';
   if (generate) {
     try {
-      const text = acceptGenerated(await generate(promptFor(question, entries)), entries);
-      if (text) return reply('ai', text, entries, 'used');
-      status = 'rejected';
+      const raw = await generate(promptFor(question, entries));
+      const why = rejectReason(raw, entries);
+      if (!why) return reply('ai', raw.trim(), entries, 'used');
+      status = 'rejected:' + why;
     } catch (e) { status = 'error:' + errorCode(e); }
   }
   return reply('faq', entries[0].answer, entries.slice(0, 1), status);
