@@ -85,3 +85,16 @@ test('modelStatus explains why the model was not used, without the question', as
   assert.equal((await answerHelp(q, faq, { modelUnavailable: 'daily_cap' })).modelStatus, 'daily_cap');
   assert.equal((await answerHelp('qwerty zxcv', faq)).modelStatus, 'not_needed');
 });
+
+test('model-worded answers are cached by question hash; a repeat uses no model call and stores no question', async () => {
+  const store = new Map();
+  const cache = { match: async (r) => store.get(r.url)?.clone() ?? null, put: async (r, res) => { store.set(r.url, res); } };
+  let calls = 0; const generate = async () => { calls++; return 'Open Account and choose Google or email and password to sign in.'; };
+  const d1 = createD1();
+  const a = await (await call(d1, { question: 'How do I sign in?' }, { extra: { generate, cache } })).json();
+  const b = await (await call(d1, { question: 'how do i SIGN in' }, { ip: '8.8.8.8', extra: { generate, cache } })).json();
+  assert.equal(a.modelStatus, 'used'); assert.equal(b.modelStatus, 'cached'); assert.equal(b.answer, a.answer); assert.equal(calls, 1);
+  assert.doesNotMatch([...store.keys()].join(' '), /sign/);
+  const faqOnly = await (await call(createD1(), { question: 'How do I sign in?' }, { extra: { cache: { match: async () => null, put: async () => { throw new Error('not for faq'); } } } })).json();
+  assert.equal(faqOnly.mode, 'faq');
+});
