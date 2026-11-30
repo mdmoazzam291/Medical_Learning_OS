@@ -19,6 +19,7 @@ export const publicFiles = Object.freeze([
   'sitemap.xml',
   'robots.txt',
   'sw.js',
+  '.well-known/assetlinks.json',
   'web/manifest.webmanifest',
   'web/pwa-register.js',
   'web/offline.html',
