@@ -30,6 +30,6 @@
   "isChromeOSOnly": false,
   "isMetaQuest": false,
   "fullScopeUrl": "https://medretica.com/",
-  "minSdkVersion": 21,
+  "minSdkVersion": 24,
   "orientationLock": false
 }

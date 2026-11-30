@@ -33,7 +33,11 @@ jobs:
       - name: Configure Bubblewrap
         run: |
           mkdir -p ~/.bubblewrap
-          printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JAVA_HOME" "$ANDROID_SDK_ROOT" > ~/.bubblewrap/config.json
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "Android SDK: $SDK"
+          # Bubblewrap expects $SDK/tools or $SDK/bin; the runner ships cmdline-tools/latest.
+          [ -e "$SDK/tools" ] || sudo ln -s "$SDK/cmdline-tools/latest" "$SDK/tools"
+          printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JAVA_HOME" "$SDK" > ~/.bubblewrap/config.json
       - name: Restore signing key
         working-directory: android-twa
         env: { KEYSTORE_B64: '${{ secrets.ANDROID_KEYSTORE_BASE64 }}' }
@@ -54,7 +58,7 @@ jobs:
       - name: Check signature matches the registered key
         working-directory: android-twa
         run: |
-          APKSIGNER=$(ls "$ANDROID_SDK_ROOT"/build-tools/*/apksigner | tail -1)
+          APKSIGNER=$(ls "${ANDROID_HOME:-$ANDROID_SDK_ROOT}"/build-tools/*/apksigner | tail -1)
           "$APKSIGNER" verify --print-certs app-release-signed.apk | tee certs.txt
           grep -qi "119a2596e3182dd56ad9b542bf21b23d77a9133a32fec26b5ac11d67894364c8" certs.txt
       - name: Remove signing key
