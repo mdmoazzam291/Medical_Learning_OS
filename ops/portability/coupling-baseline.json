@@ -242,6 +242,7 @@
     "supabase"
   ],
   "scripts/serve.js": [
+    "cloudflare",
     "sentry",
     "supabase"
   ],

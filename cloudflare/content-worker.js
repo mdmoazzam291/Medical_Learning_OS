@@ -40,7 +40,7 @@ export default {
     // Public help assistant (ADR-191): no sign-in, rate limited, Workers AI binding AI (optional).
     if (segments.includes('help-api')) {
       return handleHelpRequest(request, { db: env.CONTENT_DB, faq: helpFaq, allowedOrigins: studyOriginSet(env.MLOS_ALLOWED_ORIGINS),
-        generate: workersAiGenerate(env.AI), salt: env.MLOS_WATERMARK_SALT });
+        generate: workersAiGenerate(env.AI), salt: env.MLOS_WATERMARK_SALT, cache: globalThis.caches?.default ?? null });
     }
     if (segments.includes('retention-probe-api')) {
       return handleRetentionProbeRequest(request, { db: env.CONTENT_DB, identity, keyFor, supabaseUrl: env.SUPABASE_URL, allowedOrigins: studyOriginSet(env.MLOS_ALLOWED_ORIGINS) });

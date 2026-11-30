@@ -48,5 +48,17 @@ export async function handleHelpRequest(request, deps) {
   // Over the daily total the FAQ still answers; only the model is skipped.
   const modelAllowed = (await bump(deps.db, `day:${day}`, dayEnd, nowIso)) <= (deps.perDay ?? 500);
   if (Math.random() < 0.02) await deps.db.prepare('DELETE FROM mlos_help_ask_counters WHERE expires_at <= ?').bind(nowIso).run();
-  return respond(200, await answerHelp(question, deps.faq, { generate: modelAllowed ? deps.generate : null }));
+  // Free-tier saving: a model-worded answer is cached at the edge for a day, keyed by a hash of the
+  // normalised question (the question itself is not kept). Repeats cost no model allowance.
+  const cache = deps.cache ?? null;
+  const key = cache ? new Request('https://help-cache.medretica.invalid/' + await sha256Hex('v1|' + question.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim())) : null;
+  if (key) {
+    const hit = await cache.match(key).catch(() => null);
+    if (hit) { const cached = await hit.json().catch(() => null); if (cached?.mode === 'ai') return respond(200, { ...cached, modelStatus: 'cached' }); }
+  }
+  const result = await answerHelp(question, deps.faq, { generate: modelAllowed ? deps.generate : null, modelUnavailable: modelAllowed ? null : 'daily_cap' });
+  if (key && result.mode === 'ai') {
+    await cache.put(key, new Response(JSON.stringify(result), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=86400' } })).catch(() => {});
+  }
+  return respond(200, result);
 }
