@@ -14,9 +14,13 @@ on:
         description: 'Version name shown to users'
         required: true
         default: '1.0.0'
+      publish:
+        description: 'Publish as the public download on medretica.com (GitHub Release)'
+        type: boolean
+        default: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -71,3 +75,14 @@ jobs:
             android-twa/app-release-signed.apk
             android-twa/app-release-bundle.aab
           if-no-files-found: error
+      - name: Publish public download
+        if: inputs.publish
+        env: { GH_TOKEN: '${{ github.token }}' }
+        working-directory: android-twa
+        run: |
+          cp app-release-signed.apk medretica.apk
+          sha256sum medretica.apk | tee medretica.apk.sha256
+          gh release create "android-v${{ inputs.version_name }}" medretica.apk medretica.apk.sha256 \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
+            --title "Medretica for Android ${{ inputs.version_name }}" \
+            --notes "Signed Android app (com.medretica.app, version code ${{ inputs.version_code }}). Signing certificate SHA-256: 11:9A:25:96:E3:18:2D:D5:6A:D9:B5:42:BF:21:B2:3D:77:A9:13:3A:32:FE:C2:6B:5A:C1:1D:67:89:43:64:C8"
