@@ -34,7 +34,9 @@ jobs:
         run: |
           mkdir -p ~/.bubblewrap
           SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
-          echo "Android SDK: $SDK"; ls "$SDK"
+          echo "Android SDK: $SDK"
+          # Bubblewrap expects $SDK/tools or $SDK/bin; the runner ships cmdline-tools/latest.
+          [ -e "$SDK/tools" ] || sudo ln -s "$SDK/cmdline-tools/latest" "$SDK/tools"
           printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JAVA_HOME" "$SDK" > ~/.bubblewrap/config.json
       - name: Restore signing key
         working-directory: android-twa
