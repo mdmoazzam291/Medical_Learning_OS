@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Medretica — Medical Learning OS",
+  "short_name": "Medretica",
+  "description": "An integrated medical learning platform for study, practice, revision and progress.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f8f4",
+  "theme_color": "#183e34",
+  "lang": "en",
+  "categories": ["education", "medical"],
+  "icons": [
+    { "src": "/web/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/web/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/web/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

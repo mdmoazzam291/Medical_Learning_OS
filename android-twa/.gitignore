@@ -1,0 +1,6 @@
+*.jks
+app/
+*.apk
+*.aab
+.gradle/
+build/
