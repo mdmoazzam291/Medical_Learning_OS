@@ -98,3 +98,13 @@ test('model-worded answers are cached by question hash; a repeat uses no model c
   const faqOnly = await (await call(createD1(), { question: 'How do I sign in?' }, { extra: { cache: { match: async () => null, put: async () => { throw new Error('not for faq'); } } } })).json();
   assert.equal(faqOnly.mode, 'faq');
 });
+
+test('the AI adapter reads both response shapes and uses a current model', async () => {
+  const { workersAiGenerate, HELP_MODEL } = await import('../src/adapters/workers-ai-help.js');
+  assert.notEqual(HELP_MODEL, '@cf/meta/llama-3.1-8b-instruct');
+  const seen = [];
+  const g1 = workersAiGenerate({ run: async (m) => { seen.push(m); return { response: 'a' }; } });
+  const g2 = workersAiGenerate({ run: async () => ({ choices: [{ message: { content: 'b' } }] }) });
+  assert.equal(await g1([]), 'a'); assert.equal(await g2([]), 'b'); assert.equal(seen[0], HELP_MODEL);
+  assert.equal(workersAiGenerate(undefined), null);
+});
