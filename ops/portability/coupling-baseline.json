@@ -1058,5 +1058,8 @@
   ],
   ".github/workflows/android-apk.yml": [
     "github"
+  ],
+  "web/pwa-register.js": [
+    "github"
   ]
 }
