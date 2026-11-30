@@ -77,6 +77,12 @@
     } else {
       sheet.append(steps(['Open this page in Chrome', 'Tap the ⋮ menu at the top right', 'Tap “Install app” or “Add to Home screen”']));
     }
+    if (isAndroid) {
+      const apk = el('a', 'Or download the Android app (APK)', { display: 'block', textAlign: 'center', color: '#d6ebaa', marginTop: '12px', fontWeight: '600' });
+      apk.href = 'https://github.com/mdmoazzam291/Medical_Learning_OS/releases/latest/download/medretica.apk';
+      apk.rel = 'noopener';
+      sheet.append(apk);
+    }
     const later = el('button', 'Not now', { width: '100%', background: 'transparent', color: '#d6ebaa', border: '0', minHeight: '44px', marginTop: '6px', fontWeight: '600' });
     later.type = 'button'; later.addEventListener('click', close);
     sheet.append(later);
