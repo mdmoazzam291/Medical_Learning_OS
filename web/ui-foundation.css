@@ -88,3 +88,26 @@ a.text-button,.study-entry-topbar a,.vault-topbar a,.library-intro+p a,.workspac
 
 /* ADR-155: large stat numbers use the system face — Atkinson's slashed zero reads as a "not allowed" sign at display sizes. */
 .metrics strong,.schedule-count,.stat-value{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+/* Global chrome cleanup (2026-12-02): hide legacy duplicate in-page nav rows when
+   global navigation (body.mlos-app) is mounted, while preserving contextual return links
+   (such as "← Return to study" and "← Study overview"). */
+body.mlos-app .study-entry-page .study-entry-topbar,
+body.mlos-app .library-page>nav[aria-label="Workspace"],
+body.mlos-app .nmc-page>nav[aria-label="Workspace"],
+body.mlos-app .account-page>a.text-button[href="/"]{display:none}
+body.mlos-app .study-entry-topbar a[href="/web/library.html"],
+body.mlos-app .study-entry-topbar a[href="/web/account.html"]{display:none}
+body.mlos-app .vault-topbar:not(:has(a.action-link)){display:none}
+body.mlos-app .vault-topbar a.text-button{display:none}
+
+/* Compact signed-in utility footer: keep all policy links visible and accessible,
+   without the tall marketing block on active study/vault/exam workspaces. */
+body.mlos-app[data-public-navigation="false"] .public-policy-footer{max-width:1260px;padding:10px 24px 16px;font-size:.75rem;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px}
+body.mlos-app[data-public-navigation="false"] .public-policy-footer p{margin:0;font-size:inherit;color:var(--muted)}
+body.mlos-app[data-public-navigation="false"] .public-policy-footer nav{margin:0;gap:0 14px;align-items:center}
+body.mlos-app[data-public-navigation="false"] .public-policy-footer nav a{color:var(--muted);text-decoration:none}
+body.mlos-app[data-public-navigation="false"] .public-policy-footer nav a:hover{color:var(--ink);text-decoration:underline}
+@media (max-width:700px){
+  body.mlos-app[data-public-navigation="false"] .public-policy-footer{padding:10px 16px 14px;gap:4px 12px}
+  body.mlos-app[data-public-navigation="false"] .public-policy-footer nav{display:flex;flex-wrap:wrap;gap:0 14px}
+}
