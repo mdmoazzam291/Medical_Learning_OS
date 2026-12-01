@@ -95,7 +95,7 @@ try {
     if (process.env.SCREENSHOT_DIR) await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/vault-drafts-' + name + '.png', fullPage: true });
     // Leaving has an unsaved-work guard. Discard clears it without a write.
     const dismissed = page.waitForEvent('dialog').then(dialog => { assert.equal(dialog.type(), 'beforeunload'); return dialog.dismiss(); });
-    await page.getByRole('link', { name: '← Home', exact: true }).click({ noWaitAfter: true });
+    await page.getByRole('link', { name: 'Medretica Home', exact: true }).click({ noWaitAfter: true });
     await dismissed;
     assert.match(page.url(), /vault\.html/);
     await page.locator('form[data-form="create-correction"]').getByRole('button', { name: 'Discard this draft', exact: true }).click();
