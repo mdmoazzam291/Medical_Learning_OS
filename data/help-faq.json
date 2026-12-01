@@ -2,78 +2,229 @@
   "schemaVersion": 1,
   "contractId": "medretica-help-faq-v1",
   "scope": "How to use Medretica: accounts, sign-in, security, study features, plans and support. No medical content.",
-  "checkedAgainst": "web/account*.js, web/plans.html, web/contact.html, web/index.html on 2026-11-30",
+  "checkedAgainst": "web/account*.js, web/plans.html, web/contact.html, web/index.html on 2026-11-30; about entries approved by the owner 2026-11-30 19:45 IST",
   "entries": [
+    {
+      "id": "what-is-medretica",
+      "question": "What is Medretica?",
+      "keywords": [
+        "what is medretica",
+        "medretica",
+        "about",
+        "what is this",
+        "what does it do",
+        "purpose",
+        "platform"
+      ],
+      "answer": "Medretica is your medical learning operating system: one place to study, practise questions, revise before you forget, and track your progress. Concepts, notes and questions are linked, so each answer shows you what to study and revise next."
+    },
+    {
+      "id": "who-is-it-for",
+      "question": "Who is Medretica for?",
+      "keywords": [
+        "who is it for",
+        "who",
+        "audience",
+        "neet",
+        "neet-pg",
+        "ini-cet",
+        "inicet",
+        "fmge",
+        "fmg",
+        "mbbs",
+        "student",
+        "students",
+        "exam prep",
+        "preparation"
+      ],
+      "answer": "Medical students and graduates in India preparing for NEET-PG, INI-CET and FMGE, and MBBS students who want to learn and revise subjects properly. Content follows the NMC competency-based curriculum."
+    },
     {
       "id": "sign-in-methods",
       "question": "How do I sign in or create an account?",
-      "keywords": ["sign in", "signin", "login", "log in", "create account", "sign up", "signup", "register", "google", "password", "account"],
+      "keywords": [
+        "sign in",
+        "signin",
+        "login",
+        "log in",
+        "create account",
+        "sign up",
+        "signup",
+        "register",
+        "google",
+        "password",
+        "account"
+      ],
       "answer": "Open Account and sign in with Google or with your email and a password. If you use Google and email/password with the same verified email address, both open the same learner account, so your history stays together."
     },
     {
       "id": "forgot-password",
       "question": "I forgot my password. What do I do?",
-      "keywords": ["forgot", "reset", "password", "can't sign in", "cannot sign in", "locked out", "recover"],
+      "keywords": [
+        "forgot",
+        "reset",
+        "password",
+        "can't sign in",
+        "cannot sign in",
+        "locked out",
+        "recover"
+      ],
       "answer": "On the Account page, choose the password reset option and enter your email; a reset link is sent to that address. If you originally joined with Google, you can simply continue with Google instead."
     },
     {
       "id": "two-factor",
       "question": "How do I turn on two-factor sign-in?",
-      "keywords": ["two-factor", "2fa", "two factor", "authenticator", "security", "code", "mfa", "otp"],
+      "keywords": [
+        "two-factor",
+        "2fa",
+        "two factor",
+        "authenticator",
+        "security",
+        "code",
+        "mfa",
+        "otp"
+      ],
       "answer": "Go to Account, then Account & Security, and choose Set up two-factor. Scan the code with an authenticator app (for example Google Authenticator or Apple Passwords) and enter the 6-digit code it shows. After that, sign-in asks for a code from that app."
     },
     {
       "id": "study-now",
       "question": "What is Study Now?",
-      "keywords": ["study now", "what to study", "next", "recommendation", "plan", "today", "start studying"],
+      "keywords": [
+        "study now",
+        "what to study",
+        "next",
+        "recommendation",
+        "plan",
+        "today",
+        "start studying"
+      ],
       "answer": "Study Now suggests your next study block from your own answers and revision schedule. It works best after you have practised some questions; until then it shows general practice. It never shows a mastery score or a predicted rank."
     },
     {
       "id": "revision",
       "question": "How does revision work?",
-      "keywords": ["revision", "revise", "review", "memory", "forget", "spaced", "schedule", "due"],
+      "keywords": [
+        "revision",
+        "revise",
+        "review",
+        "memory",
+        "forget",
+        "spaced",
+        "schedule",
+        "due"
+      ],
       "answer": "After you answer questions, Medretica schedules them to come back before you are likely to forget them. Questions due for revision appear in Study Now and in your Workspace."
     },
     {
       "id": "neuralvault",
       "question": "What is NeuralVault?",
-      "keywords": ["neuralvault", "vault", "notes", "note", "annotation", "highlight"],
+      "keywords": [
+        "neuralvault",
+        "vault",
+        "notes",
+        "note",
+        "annotation",
+        "highlight"
+      ],
       "answer": "NeuralVault is where you read concept notes and keep your own personal notes. Your personal notes belong to you and are kept separate from Medretica's own content."
     },
     {
       "id": "exam-mode",
       "question": "How do mock exams work?",
-      "keywords": ["exam", "mock", "test", "grand test", "gt", "timed", "neet", "ini-cet", "inicet"],
+      "keywords": [
+        "exam",
+        "mock",
+        "test",
+        "grand test",
+        "gt",
+        "timed",
+        "neet",
+        "ini-cet",
+        "inicet"
+      ],
       "answer": "Exam mode runs a timed paper under exam rules and then shows a review of your answers. Mock papers appear once enough reviewed questions are published."
     },
     {
       "id": "no-questions-yet",
       "question": "Why are there no questions yet?",
-      "keywords": ["no questions", "empty", "nothing", "being prepared", "where are", "content", "questions"],
+      "keywords": [
+        "no questions",
+        "empty",
+        "nothing",
+        "being prepared",
+        "where are",
+        "content",
+        "questions"
+      ],
       "answer": "Questions and notes are still being prepared and reviewed before they are published, so the library may look empty for now. Your account and settings are ready, and new material appears automatically once it is published."
     },
     {
       "id": "plans",
       "question": "How much does Medretica cost?",
-      "keywords": ["price", "pricing", "cost", "plan", "plans", "pro", "pay", "payment", "subscription", "free", "upgrade", "refund"],
+      "keywords": [
+        "price",
+        "pricing",
+        "cost",
+        "plan",
+        "plans",
+        "pro",
+        "pay",
+        "payment",
+        "subscription",
+        "free",
+        "upgrade",
+        "refund"
+      ],
       "answer": "Medretica is free to use right now. The Plans page shows proposed Pro and AI Pro prices, but they are a preview only: checkout and payments are not active, so you cannot be charged."
     },
     {
       "id": "data-export-delete",
       "question": "Can I download or delete my data?",
-      "keywords": ["download", "export", "delete", "remove", "erase", "data", "privacy", "my data", "close account"],
+      "keywords": [
+        "download",
+        "export",
+        "delete",
+        "remove",
+        "erase",
+        "data",
+        "privacy",
+        "my data",
+        "close account"
+      ],
       "answer": "Your Workspace includes a data export of your own learning record and notes. To delete your account or for any privacy request, write to support@medretica.com from your account email."
     },
     {
       "id": "devices",
       "question": "Does it work on my phone or tablet?",
-      "keywords": ["phone", "iphone", "android", "ipad", "tablet", "mobile", "app", "device", "laptop"],
+      "keywords": [
+        "phone",
+        "iphone",
+        "android",
+        "ipad",
+        "tablet",
+        "mobile",
+        "app",
+        "device",
+        "laptop"
+      ],
       "answer": "Yes. Medretica runs in the browser on phones, tablets and computers. Sign in with the same account on each device to keep the same learning record."
     },
     {
       "id": "contact",
       "question": "How do I contact a person?",
-      "keywords": ["contact", "human", "person", "support", "help", "email", "talk", "complaint", "bug", "problem", "issue"],
+      "keywords": [
+        "contact",
+        "human",
+        "person",
+        "support",
+        "help",
+        "email",
+        "talk",
+        "complaint",
+        "bug",
+        "problem",
+        "issue"
+      ],
       "answer": "Use Talk to a person on this page, or email support@medretica.com. Describe what happened and roughly when."
     }
   ]

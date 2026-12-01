@@ -115,3 +115,11 @@ test('Help is reachable from both account menus', () => {
   const src = readFileSync(new URL('../web/navigation-view.js', import.meta.url), 'utf8');
   assert.equal((src.match(/href=\\?"\/web\/help\.html\\?"/g) || []).length, 2);
 });
+
+test('about questions reach the owner-approved entries', () => {
+  const top = (q) => matchFaq(q, faq)[0]?.id;
+  assert.equal(top('What is medretica'), 'what-is-medretica');
+  assert.equal(top('Is this for FMGE?'), 'who-is-it-for');
+  assert.equal(top('who is it for'), 'who-is-it-for');
+  assert.equal(top('is it free'), 'plans');
+});
