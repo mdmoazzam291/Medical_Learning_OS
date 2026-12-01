@@ -111,3 +111,19 @@ body.mlos-app[data-public-navigation="false"] .public-policy-footer nav a:hover{
   body.mlos-app[data-public-navigation="false"] .public-policy-footer{padding:10px 16px 14px;gap:4px 12px}
   body.mlos-app[data-public-navigation="false"] .public-policy-footer nav{display:flex;flex-wrap:wrap;gap:0 14px}
 }
+/* Home & Account cleanup (2026-12-02): single-column Study Now hero when no duplicate
+   session-card is rendered, plus clean Account jump links, paired security grid, and
+   collapsible content governance. */
+.home-shell .study-next:not(:has(.session-card)),
+.hero.study-next:not(:has(.session-card)){grid-template-columns:1fr}
+body.mlos-app .account-quick-links,
+body.mlos-app>footer.account-page:not([data-public-policies]){display:none}
+.account-jump-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.account-jump-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:.875rem;font-weight:600;text-decoration:none}
+.account-jump-nav a:hover{background:var(--soft)}
+.account-security-grid{margin-bottom:22px;align-items:start}
+.account-security-grid #account-two-factor>.panel{margin-bottom:0}
+.account-governance{padding:14px 22px}
+.account-governance>summary{font-weight:600;font-size:.875rem;color:var(--muted)}
+.account-governance[open]>summary{color:var(--ink)}
+.account-governance>p{margin:8px 0 4px}
