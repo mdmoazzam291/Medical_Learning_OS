@@ -127,3 +127,27 @@ body.mlos-app>footer.account-page:not([data-public-policies]){display:none}
 .account-governance>summary{font-weight:600;font-size:.875rem;color:var(--muted)}
 .account-governance[open]>summary{color:var(--ink)}
 .account-governance>p{margin:8px 0 4px}
+/* Study & Exam focus (2026-12-02): compact QBank progress strip with stem-first layout,
+   tighter mobile option spacing, and question-first Exam Mode on mobile/tablet. */
+.study-active-page{padding-top:16px}
+.study-progress-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.study-progress-meta{flex:1 1 180px;display:grid;gap:6px;min-width:140px;max-width:340px}
+.study-progress-count{font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.study-progress-track{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.study-progress-fill{display:block;height:100%;border-radius:999px;background:var(--forest);transition:width .2s ease}
+.study-active-page .panel.study{margin-top:0}
+.study-active-page .study fieldset{margin:10px 0 22px}
+.study-meta-footer{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.study-meta-footer p{margin:4px 0}
+.exam-topbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.exam-palette-jump{display:none}
+@media (max-width:900px){
+  .exam-question{order:-1}
+  .exam-palette{max-height:240px;overflow-y:auto;scroll-margin-top:90px}
+  .exam-palette-jump{display:inline-flex;font-size:.875rem;padding:8px 12px}
+  .exam-topbar .exam-topbar-actions{grid-column:1/-1;justify-content:space-between}
+}
+@media (max-width:700px){
+  .study-active-page .option,.exam-question .option{min-height:56px;padding:12px 14px}
+  .study-progress-bar .study-task-tag{display:none}
+}
