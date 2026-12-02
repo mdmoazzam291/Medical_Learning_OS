@@ -119,6 +119,8 @@ body.mlos-app[data-public-navigation="false"] .public-policy-footer nav a:hover{
 .hero.study-next:not(:has(.session-card)){grid-template-columns:1fr}
 body.mlos-app .account-quick-links,
 body.mlos-app>footer.account-page:not([data-public-policies]){display:none}
+body.mlos-app .account-page .page-heading [data-action="signout"]{background:transparent;border:0;color:var(--muted);padding:6px 10px;font-weight:500}
+@media (max-width:700px){body.mlos-app .account-page .page-heading [data-action="signout"]{display:none}}
 .account-jump-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .account-jump-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:.875rem;font-weight:600;text-decoration:none}
 .account-jump-nav a:hover{background:var(--soft)}

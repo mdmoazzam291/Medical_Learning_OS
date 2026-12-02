@@ -203,6 +203,11 @@ shell.addEventListener('click', event => {
     closeDrawer(); closeAccount(); closePublicMenu(); save({ type: 'theme' });
     render(fromMenu ? '.mlos-account summary' : '[data-theme]');
   }
+  if (button.hasAttribute('data-palette-toggle')) {
+    closeDrawer(); closeAccount(); closePublicMenu();
+    save({ type: 'palette', value: prefs.palette === 'lavender_precision' ? 'sage_precision' : 'lavender_precision' });
+    render('.mlos-account summary');
+  }
   if (button.dataset.pin) {
     event.preventDefault();
     const menuMaster = workspaceMaster;

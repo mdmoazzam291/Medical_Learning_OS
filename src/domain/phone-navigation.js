@@ -95,7 +95,7 @@ const ACTIONS = Object.freeze([
   { label: 'Start mistake review', detail: 'Questions you got wrong', href: '/web/workspace.html?master=study&section=mistakes', words: 'start mistake mistakes wrong review' },
   { label: 'Start revision', detail: 'Spaced reviews', href: '/web/workspace.html?master=study&section=revision', words: 'start revision revise spaced review due' },
   { label: 'Start a timed test', detail: 'Exam simulator', href: '/web/exam.html', words: 'start timed test mock exam simulator grand' },
-  { label: 'Set exam goals', detail: 'Account', href: '/web/account.html', words: 'set exam goals target account preparation' },
+  { label: 'Set exam goals', detail: 'Account', href: '/web/account.html#preparation-profile', words: 'set exam goals target account preparation' },
   { label: 'Open NeuralVault', detail: 'Personal concept notes', href: '/web/vault.html', words: 'open neuralvault vault personal notes concepts' }
 ]);
 

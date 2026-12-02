@@ -25,7 +25,7 @@ test('#4 account dropdown uses distinct icons for every signed-in action', () =>
   // Extract all SVG inner paths inside the menu nav and confirm none are repeated
   const menu = light.split('<nav class="mlos-account-menu"')[1].split('</nav>')[0];
   const svgs = [...menu.matchAll(/<svg[^>]*>([\s\S]*?)<\/svg>/g)].map(m => m[1]);
-  assert.equal(svgs.length, 8);
+  assert.equal(svgs.length, 10);
   assert.equal(new Set(svgs).size, svgs.length, 'every signed-in menu item has a distinct icon');
 });
 
@@ -75,6 +75,6 @@ test('#6 account dropdown popover polish preserves accessible Dark mode label, r
   assert.doesNotMatch(css, /\.mlos-account-menu>:last-child\{[^}]*border-radius:0/);
   assert.match(css, /\.mlos-account-group\+\.mlos-account-group\{[^}]*border-top:1px solid var\(--line\)/);
   assert.match(css, /\.mlos-theme-pill\{[^}]*margin-left:auto/);
-  assert.match(css, /\.mlos-theme-item\[aria-pressed="true"\] \.mlos-theme-pill\{background:var\(--forest\);color:var\(--surface\)\}/);
+  assert.match(css, /\.mlos-theme-item\[aria-pressed="true"\] \.mlos-theme-pill,[\s\S]*?\{background:var\(--forest\);color:var\(--surface\)\}/);
   assert.match(css, /\.mlos-account-menu \.mlos-signout-item\{color:var\(--danger,var\(--incorrect\)\)\}/);
 });
