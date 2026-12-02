@@ -94,7 +94,8 @@ a.text-button,.study-entry-topbar a,.vault-topbar a,.library-intro+p a,.workspac
 body.mlos-app .study-entry-page .study-entry-topbar,
 body.mlos-app .library-page>nav[aria-label="Workspace"],
 body.mlos-app .nmc-page>nav[aria-label="Workspace"],
-body.mlos-app .account-page>a.text-button[href="/"]{display:none}
+body.mlos-app .account-page>a.text-button[href="/"],
+body.mlos-app .exam-page>a.text-button[href="/web/medical.html"]{display:none}
 body.mlos-app .study-entry-topbar a[href="/web/library.html"],
 body.mlos-app .study-entry-topbar a[href="/web/account.html"]{display:none}
 body.mlos-app .vault-topbar:not(:has(a.action-link)){display:none}
