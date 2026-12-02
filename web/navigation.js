@@ -52,7 +52,7 @@ function render(focusSelector, captureSearch = true) {
   closeWorkspaceMenu();
   applyAppearance();
   navigationUser = navigationAuth.currentUser();
-  shell.innerHTML = navigationMarkup({ ...identity, prefs: { ...prefs, expanded: expanded() }, isAdmin, signedIn: Boolean(navigationUser), phone, currentHref: location.pathname + location.search + location.hash });
+  shell.innerHTML = navigationMarkup({ ...identity, prefs: { ...prefs, expanded: expanded() }, isAdmin, signedIn: Boolean(navigationUser), userEmail: navigationUser?.email || '', phone, currentHref: location.pathname + location.search + location.hash });
   const nextSearch = shell.querySelector('#mlos-global-search');
   if (nextSearch) nextSearch.value = searchQuery;
   opener = null;

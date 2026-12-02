@@ -117,11 +117,17 @@
 .mlos-account>summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--accent)}
 .mlos-account>summary::-webkit-details-marker{display:none}
 .mlos-account[open]>summary,.mlos-account>summary[data-active="true"]{box-shadow:inset 0 0 0 2px var(--accent)}
-.mlos-header .mlos-account-menu{position:absolute;top:54px;right:0;display:grid;gap:3px;width:240px;max-width:calc(100vw - 24px);padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 36px #0002;max-height:calc(100dvh - 90px);overflow:auto}
+.mlos-header .mlos-account-menu{position:absolute;top:54px;right:0;display:grid;gap:2px;width:224px;max-width:calc(100vw - 24px);padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.16),0 2px 8px rgba(0,0,0,.08);max-height:calc(100dvh - 90px);overflow:auto}
+.mlos-account-header{padding:6px 12px 8px;margin-bottom:2px;border-bottom:1px solid var(--line);font-size:.75rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mlos-account-group{display:grid;gap:2px}
+.mlos-account-group+.mlos-account-group{border-top:1px solid var(--line);margin-top:4px;padding-top:4px}
 .mlos-account-menu a,.mlos-account-menu button{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:44px;padding:10px 12px;font-size:.875rem;font-weight:400;text-decoration:none;color:var(--ink);background:transparent;border:0;border-radius:8px;white-space:normal;text-align:left}
 .mlos-account-menu a span{display:inline;opacity:1}
 .mlos-account-menu a:hover,.mlos-account-menu button:hover{background:var(--soft)}
-.mlos-account-menu>:last-child{border-top:1px solid var(--line);border-radius:0;margin-top:5px}
+.mlos-theme-pill{margin-left:auto;padding:2px 8px;border-radius:999px;font-size:.6875rem;font-weight:700;letter-spacing:.04em;background:var(--soft);color:var(--ink)}
+.mlos-theme-item[aria-pressed="true"] .mlos-theme-pill{background:var(--forest);color:var(--surface)}
+.mlos-account-menu .mlos-signout-item{color:var(--danger,var(--incorrect))}
+@supports (background:color-mix(in srgb,red 10%,transparent)){.mlos-account-menu .mlos-signout-item:hover{background:color-mix(in srgb,var(--danger,var(--incorrect)) 10%,transparent)}}
 .mlos-drawer-scrim{display:none}
 .mlos-app main{padding-left:28px;padding-right:28px}
 .mlos-panel-toolbar button{border-radius:8px;flex-shrink:0}
