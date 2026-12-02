@@ -10,6 +10,19 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-12-02 — UI & navigation polish pass (#569–#576, Gemini)
+- Merged PRs #569–#576 into `main` (latest `5dae597`), deployed to `medretica.com` via Workers Builds:
+  - `#569` (`67caf16`): global chrome cleanup (hide duplicate in-page navs, compact signed-in footer, home copy).
+  - `#570` (`b8cb890`): Home & Account cleanup (deduplicate Due reviews, group Account security panels, collapse governance).
+  - `#571` (`d6e7323`): Study & Exam focus (compact QBank progress strip, tighter phone options, question-first mobile Exam Mode).
+  - `#572` (`ba90d08`): phone nav palette token fixes, clean-URL `/web/medical` resume guard, and *"Set exam goals"* / *"Open NeuralVault"* search actions.
+  - `#573` (`2662c7a`): Account dropdown distinct SVG icons, `userEmail` header, 3-group layout, `224px` popover, `OFF`/`ON` Dark mode pill.
+  - `#574` (`aa63dea`): hide legacy Exam Mode back link on `body.mlos-app`, centered `Search…` pill, `44px` `.mlos-crumb button`.
+  - `#575` (`3596780`): flat phone area lists (`<= 5` pages), NeuralVault in `DEFAULT_YOURS.library`, compact `Search · All sections` sheet footer.
+  - `#576` (`5dae597`): fix Account `Sign-in & Security` anchor (`#sign-in-methods`), surface `Exam goals` (`#preparation-profile`) and `My Data`, add `Palette [SAGE / LAVENDER]` toggle, tone down duplicate desktop `Sign out` and hide on phone.
+- Verification: PR #576 (`59c09e2`, identical tree to `5dae597`) passed all 5 CI checks (`Workers Builds`, `check`, `browser`, `webkit`, `changes`); on `main` push (`5dae597`, run `46918173951`), `Workers Builds`, `check`, `webkit`, and `changes` passed while `browser (push)` hit a transient 3s failure at `scripts/public-home-browser-check.js`. Local `npm run check` and 24/24 navigation/guest tests pass.
+- Next: merge this docs/handoff update to `main` (triggering a fresh `Foundation checks` run on `main`), or re-run failed `browser (push)` job `46918173951`.
+
 ### 2026-11-27 — D1 step 1: cutover preparation (ADR-178, Claude)
 - Owner chose Option A: the production copy is the first cutover step (no separate rehearsal).
 - API calls now use `apiUrl` (same as the Supabase project until cutover); draft `wrangler.content.jsonc`; cutover plan in `docs/D1_CUTOVER_PLAN.md`.
@@ -148,7 +161,7 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Branch `feat/concept-topic-hierarchy`: parent → sub-topic links for concepts and topics (ADR-144). Registry `data/concept-hierarchy.json` (empty), domain `src/domain/concept-hierarchy.js`, CLI `ops/hierarchy/link-subtopic.js`, preview breadcrumb/sub-topics, tests `tests/concept-hierarchy.test.js`. Preview data unchanged (same checksum; no redeploy needed for this change). `npm test` 1,765/1,765; `npm run check` passes.
 - Next: MedMCQA import (owner decisions 04:40 IST: rights paused, unverified keys and no source acceptable) — questions link to NMC concepts, appear in Library and Question bank via roll-up, answers kept out of mastery/FSRS evidence until keys are verified.
 
-### 2026-11-20 — NMC preview: conventional 19-subject view with textbook-style integration
+### 2026-11-20 — NMC preview: 19-subject view with textbook-style integration
 - Owner request (02:31 IST): browse like conventional books — a subject's topics, each with the other subjects that teach the same thing.
 - Browse by Subject now opens on a 19-subject index in NMC document/phase order (Phase 1 Anatomy, Physiology, Biochemistry → Phase III Part II), each card with topics, concepts, objectives and concepts shared with other subjects. Each topic in a subject shows an **"Also taught in …"** box: per shared concept, the other subjects' objectives (expandable, with NMC code links), labelled "Linked by shared concept (AI-mapped), not NMC's own integration list" — the 2024 metadata holds no integration table. Admin console and the Admin-only learner-page panel both get it.
 - Domain: `previewPage` adds `subjectIndex` (no-filter Subject view) and `topics[].integration`; `NMC_SUBJECT_ORDER` is tested against `data/nmc-competency-source-metadata.json`. Preview data unchanged (@28, same checksum). **nmc-admin-preview must be redeployed** for the server part; web pages deploy from `main`.
@@ -228,7 +241,7 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Navigation: the reported duplicate Account navigation is **not yet reproduced**. Current source renders Profile, Preferences, Plans, Account & Security, and Sign out in the signed-in account menu; Profile and Account & Security are distinct destinations/anchors within the account experience. Existing unit/browser checks verify expected menu entries, but do not establish the user's reported duplicate. Do not remove either destination or change shared navigation without a concrete page, viewport, auth state, and reproduction sequence.
 - Cloudflare PR preview build/deployment was reported successful before merge. This session verified the GitHub post-merge workflow; it did not independently perform a visual inspection of the live production site.
 - Documentation follow-up commit [`690c25a29d4d35ff0e4b23a49de8d0dcdaf0ba7a`](https://github.com/mdmoazzam291/Medical_Learning_OS/commit/690c25a29d4d35ff0e4b23a49de8d0dcdaf0ba7a) also passed workflow [#3428](https://github.com/mdmoazzam291/Medical_Learning_OS/actions/runs/44391794239): `check`, Chromium `browser`, and `webkit` all completed successfully. This verifies the updated status and handoff documentation commit.
-- Deferred separately: shared client-side navigation/app shell and instrumented edge cold-start improvements. Do not fold these into the Account navigation investigation.
+- Deferred separately: shared client-side navigation/app shell and instrumented edge cold-start latency. Do not fold these into the Account navigation investigation.
 
 ### 2026-11-18 — Learner loading: fewer requests, no false consent error
 - Investigated owner's phone recording (12:37–12:44 IST) against production function logs: no learner call failed. Slowness = 5–6 API calls per page load (0.3–2 s each, ~2 s on cold start), CORS preflights, full page reload on every section switch, and a duplicate `review-api/me` per page.
