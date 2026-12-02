@@ -19,7 +19,7 @@ const DESCRIPTIONS = Object.freeze({
   'exams:simulator': 'Full-length mocks', 'exams:dna': 'Past-year patterns', 'exams:past': 'Your attempts', 'exams:autopsy': 'Analyse a grand test', 'exams:rules': 'Dates and pattern'
 });
 
-const DEFAULT_YOURS = Object.freeze({ home: ['today', 'progress', 'recent'], study: ['practice', 'mistakes', 'revision', 'build'], library: ['notes', 'questions', 'references', 'graph'], exams: ['simulator', 'past', 'dna'] });
+const DEFAULT_YOURS = Object.freeze({ home: ['today', 'progress', 'recent'], study: ['practice', 'mistakes', 'revision', 'build'], library: ['notes', 'questions', 'mynotes', 'references'], exams: ['simulator', 'past', 'dna'] });
 const YOURS_LIMIT = 4;
 
 export function isPhoneArea(master) { return PHONE_AREAS.includes(master); }
