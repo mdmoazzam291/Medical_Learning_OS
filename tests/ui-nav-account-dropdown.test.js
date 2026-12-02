@@ -25,7 +25,8 @@ test('#4 account dropdown uses distinct icons for every signed-in action', () =>
   // Extract all SVG inner paths inside the menu nav and confirm none are repeated
   const menu = light.split('<nav class="mlos-account-menu"')[1].split('</nav>')[0];
   const svgs = [...menu.matchAll(/<svg[^>]*>([\s\S]*?)<\/svg>/g)].map(m => m[1]);
-  assert.equal(svgs.length, 10);
+  assert.ok(light.includes(icon('graph') + '<span>Progress</span>'));
+  assert.equal(svgs.length, 11);
   assert.equal(new Set(svgs).size, svgs.length, 'every signed-in menu item has a distinct icon');
 });
 

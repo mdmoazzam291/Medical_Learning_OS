@@ -8,7 +8,7 @@ const read = p => readFile(new URL('../' + p, import.meta.url), 'utf8');
 test('proposed plan page is reachable from the account menu but not a sixth master nav destination', async () => {
   const nav = accountMarkup({ signedIn: false });
   assert.match(nav, /href="\/web\/plans\.html"/);
-  assert.deepEqual(routeIdentity('/web/plans.html'), { master: 'account', section: 'overview' });
+  assert.deepEqual(routeIdentity('/web/plans.html'), { master: 'account', section: 'plans' });
   assert.equal(publicFileSet.has('web/plans.html'), true);
   assert.equal(publicFileSet.has('web/plans.css'), true);
   assert.equal(publicFileSet.has('web/plans.js'), true);

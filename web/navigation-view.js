@@ -102,6 +102,7 @@ export function accountMarkup({ signedIn = false, active = false, workspaceTools
   const header = email ? '<div class="mlos-account-header" title="' + escapeText(email) + '">' + escapeText(email) + '</div>' : '';
   const accountGroup = '<div class="mlos-account-group">' +
     '<a href="/web/account.html">' + icon('user') + '<span>Profile</span></a>' +
+    '<a href="/web/workspace.html?master=home&amp;section=progress">' + icon('graph') + '<span>Progress</span></a>' +
     '<a href="/web/account.html#sign-in-methods">' + icon('shield') + '<span>Account &amp; Security</span></a>' +
     '<a href="/web/plans.html">' + icon('card') + '<span>Plans</span></a>' +
     '<a href="/web/workspace.html?master=account&amp;section=data">' + icon('reference') + '<span>My Data</span></a>' +
