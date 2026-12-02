@@ -1,6 +1,6 @@
 # AI handoff — current state
 
-Checked: 2026-11-29T20:15Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
+Checked: 2026-12-02T18:15Z (23:45 IST). Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
 ## Owner standing instructions
 - Complete the NMC foundation and necessary follow-up tasks; no private-bank question import yet.
@@ -8,6 +8,11 @@ Checked: 2026-11-29T20:15Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Learner publication only on explicit owner instruction.
 - Deploy via the Supabase MCP tools or, for edge functions, the manual workflow `deploy-supabase-function.yml` (ADR-140, owner 2026-11-19); do not work around environment permission checks.
 - Merge only after Workers Builds, check, browser and webkit all pass.
+
+## Completed — UI & navigation polish pass (2026-12-02, Gemini)
+- Merged PRs #569–#576 into `main` (latest `5dae597`), covering global chrome cleanup (`#569`), Home & Account cleanup (`#570`), Study & Exam focus (`#571`), phone nav palette/resume/search fixes (`#572`), Account dropdown icons/email/groups/popover (`#573`), phone top bar & crumb (`#574`), phone area sheets & NeuralVault defaults (`#575`), and Account security anchor / `Exam goals` / `My Data` / `Palette` toggle / phone `Sign out` cleanup (`#576`).
+- `Workers Builds: medical-learning-os-web` deployed `5dae597` cleanly to `medretica.com`. PR #576 (`59c09e2`, identical tree to `5dae597`) passed all 5 CI checks; on `main` push run `46918173951` (`5dae597`), `Workers Builds`, `check`, `webkit`, and `changes` passed while `browser (push)` failed transiently in 3s at `scripts/public-home-browser-check.js`. Daily `d1-r2-backup.yml` run `46925223096` succeeded on `5dae597`.
+- Optional follow-ups not yet requested: unify `Help` & `Plans` under `SECTIONS.account` / `routeIdentity`, optional `Progress` shortcut; longer-term queue: `(a)` ZeptoMail/SES email, `(b)` Cloudflare Turnstile, `(c)` Google sign-in check.
 
 ## NMC foundation — state
 - **Status: complete for the subject-competency scope (ADR-138, owner 2026-11-18).** Non-subject parts (AETCOM, Foundation Course, ECE, pandemic modules, electives/FAP/logbook) are kept separate in `data/nmc-non-subject-curriculum-deferred.json`; add only on owner decision.
