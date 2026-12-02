@@ -73,7 +73,7 @@ function decorate() {
 
 function renderResume() {
   const root = shell(); root.querySelector('.mlos-resume')?.remove();
-  if (location.pathname.endsWith('/medical.html')) return;
+  if (/\/medical(?:\.html)?$/.test(location.pathname)) return;
   const record = resumeRecordFor(readStudyResume(), learnerId);
   if (!record || read(DISMISSED_KEY, '') === record.sessionId) return;
   const bar = document.createElement('div');
