@@ -47,3 +47,17 @@ test('#6 tones down in-page Account Sign out on desktop (keeping browser-check h
   assert.match(uiCss, /body\.mlos-app \.account-page \.page-heading \[data-action="signout"\]\{background:transparent;border:0;color:var\(--muted\)/);
   assert.match(uiCss, /@media \(max-width:700px\)\{body\.mlos-app \.account-page \.page-heading \[data-action="signout"\]\{display:none\}\}/);
 });
+
+test('#7 unifies Plans and Help under Account sections and routeIdentity', () => {
+  const accountRows = navigationFor('account');
+  assert.equal(accountRows.find(row => row.id === 'plans')?.href, '/web/plans.html');
+  assert.equal(accountRows.find(row => row.id === 'help')?.href, '/web/help.html');
+  assert.deepEqual(routeIdentity('/web/plans.html'), { master: 'account', section: 'plans' });
+  assert.deepEqual(routeIdentity('/web/help.html'), { master: 'account', section: 'help' });
+  assert.deepEqual(routeIdentity('/web/help'), { master: 'account', section: 'help' });
+});
+
+test('#8 adds Progress shortcut to signed-in Account dropdown with distinct graph icon', () => {
+  const html = accountMarkup({ signedIn: true });
+  assert.ok(html.includes('<a href="/web/workspace.html?master=home&amp;section=progress">' + icon('graph') + '<span>Progress</span></a>'));
+});
