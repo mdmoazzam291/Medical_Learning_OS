@@ -91,11 +91,14 @@ function rowMarkup(row, { showArea = false } = {}) {
 function sheetMarkup(model) {
   const concept = model.concept ? '<section class="mlos-sheet-concept" aria-label="Shortcuts for this concept"><h3>For ' + esc(model.concept.label) + '</h3><div>' + model.concept.links.map(l => '<a href="' + esc(l.href) + '"' + (l.current ? ' aria-current="page"' : '') + '>' + esc(l.label) + '</a>').join('') + '</div></section>' : '';
   const pinned = model.pinned.length ? '<h3>★ Pinned</h3><ul>' + model.pinned.map(r => rowMarkup(r, { showArea: true })).join('') + '</ul>' : '';
-  const yours = '<h3>Your pages</h3><ul>' + model.yours.map(r => rowMarkup(r)).join('') + '</ul>';
-  const all = '<button type="button" class="mlos-sheet-all" data-sheet-all aria-expanded="' + showAll + '" aria-controls="mlos-sheet-groups">All ' + model.count + ' ' + esc(model.label) + ' pages <span aria-hidden="true">' + (showAll ? '▴' : '▾') + '</span></button><div id="mlos-sheet-groups"' + (showAll ? '' : ' hidden') + '>' + model.groups.map(g => (g.name ? '<h3>' + esc(g.name) + '</h3>' : '') + '<ul>' + g.rows.map(r => rowMarkup(r)).join('') + '</ul>').join('') + '</div>';
+  const compact = model.count <= 5;
+  const groupsHtml = model.groups.map(g => (g.name ? '<h3>' + esc(g.name) + '</h3>' : '') + '<ul>' + g.rows.map(r => rowMarkup(r)).join('') + '</ul>').join('');
+  const yours = compact ? groupsHtml : '<h3>Your pages</h3><ul>' + model.yours.map(r => rowMarkup(r)).join('') + '</ul>';
+  const all = compact ? '' : '<button type="button" class="mlos-sheet-all" data-sheet-all aria-expanded="' + showAll + '" aria-controls="mlos-sheet-groups">All ' + model.count + ' ' + esc(model.label) + ' pages <span aria-hidden="true">' + (showAll ? '▴' : '▾') + '</span></button><div id="mlos-sheet-groups"' + (showAll ? '' : ' hidden') + '>' + groupsHtml + '</div>';
+  const footer = '<div class="mlos-sheet-footer"><a class="mlos-sheet-search" href="#" data-sheet-search>Search</a><span class="mlos-sheet-sep" aria-hidden="true">·</span><button type="button" class="mlos-sheet-more" data-sheet-drawer aria-label="All sections &amp; settings">All sections</button></div>';
   return '<button type="button" class="mlos-sheet-backdrop" data-sheet-close tabindex="-1" aria-label="Close ' + esc(model.label) + ' pages"></button>' +
     '<section class="mlos-sheet" role="dialog" aria-modal="false" aria-labelledby="mlos-sheet-title"><div class="mlos-sheet-head"><span class="mlos-sheet-grip" aria-hidden="true"></span><div><h2 id="mlos-sheet-title" tabindex="-1">' + esc(model.label) + '</h2>' + (model.start ? '<a class="mlos-sheet-start" href="' + esc(model.start.href) + '">Open ' + esc(model.start.label) + ' ›</a>' : '') + '<button type="button" class="mlos-sheet-close" data-sheet-close aria-label="Close">✕</button></div></div>' +
-    '<div class="mlos-sheet-body">' + concept + pinned + yours + all + '<a class="mlos-sheet-search" href="#" data-sheet-search>Looking for a topic or an action? Search everything</a><button type="button" class="mlos-sheet-more" data-sheet-drawer>All sections &amp; settings</button></div></section>';
+    '<div class="mlos-sheet-body">' + concept + pinned + yours + all + footer + '</div></section>';
 }
 
 function renderSheet(focus = true) {

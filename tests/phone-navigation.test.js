@@ -22,7 +22,7 @@ test('your pages: frequently visited first, topped up from defaults, at most fou
   const pages = yourPages('library', { 'library:media': 9, 'library:compare': 3, 'library:graph': 1 });
   assert.deepEqual(pages.map(p => p.id), ['media', 'compare', 'notes', 'questions']);
   // Atlas merged into Media drops out of saved visit counts.
-  assert.deepEqual(yourPages('library', { 'library:atlas': 9 }).map(p => p.id), ['notes', 'questions', 'references', 'graph']);
+  assert.deepEqual(yourPages('library', { 'library:atlas': 9 }).map(p => p.id), ['notes', 'questions', 'mynotes', 'references']);
   assert.deepEqual(yourPages('exams', {}).map(p => p.id), ['simulator', 'past', 'dna']);
 });
 
