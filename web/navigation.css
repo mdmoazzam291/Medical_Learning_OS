@@ -125,7 +125,7 @@
 .mlos-account-menu a span{display:inline;opacity:1}
 .mlos-account-menu a:hover,.mlos-account-menu button:hover{background:var(--soft)}
 .mlos-theme-pill{margin-left:auto;padding:2px 8px;border-radius:999px;font-size:.6875rem;font-weight:700;letter-spacing:.04em;background:var(--soft);color:var(--ink)}
-.mlos-theme-item[aria-pressed="true"] .mlos-theme-pill{background:var(--forest);color:var(--surface)}
+.mlos-theme-item[aria-pressed="true"] .mlos-theme-pill,.mlos-palette-item[aria-pressed="true"] .mlos-theme-pill{background:var(--forest);color:var(--surface)}
 .mlos-account-menu .mlos-signout-item{color:var(--danger,var(--incorrect))}
 @supports (background:color-mix(in srgb,red 10%,transparent)){.mlos-account-menu .mlos-signout-item:hover{background:color-mix(in srgb,var(--danger,var(--incorrect)) 10%,transparent)}}
 .mlos-drawer-scrim{display:none}
