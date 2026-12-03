@@ -10,4 +10,8 @@
 .help-assistant textarea { font: inherit; font-size: 16px; padding: .6rem; border-radius: 8px; }
 .help-assistant button[type="submit"] { justify-self: start; min-height: 44px; padding: 0 1.1rem; }
 .help-answer { margin-top: .5rem; padding: .75rem 1rem; border-radius: 10px; border: 1px solid var(--line, #d8d2c4); }
-.help-common .link-button { min-height: 44px; }
+.help-common { margin-top: 1rem; }
+.help-common-label { display: block; font-size: .875rem; color: var(--muted, #5b6660); margin-bottom: .4rem; }
+.help-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.help-chip { min-height: 44px; padding: 0 .9rem; border-radius: 999px; border: 1px solid var(--line, #d8d2c4); background: transparent; color: inherit; font: inherit; font-size: .9375rem; cursor: pointer; }
+.help-chip:active { transform: scale(.97); }
