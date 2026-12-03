@@ -144,3 +144,62 @@ test('concept page links the prerequisite graph both ways (AI draft): Builds on 
   assert.match(html, /data-preview-concept="C-1">&lt;b&gt;P&lt;\/b&gt;<\/button> <small>\(essential\)/);
   assert.match(html, /<strong>Leads to<\/strong>.*data-preview-concept="C-2">Q/);
 });
+
+test('concept layer shows study step, tags and leads-to, all escaped',()=>{
+ const html=conceptLayerMarkup({label:'Heart',after:[],confusedWith:[],misconceptions:[],presentations:[],step:3,tags:{systems:['cardiovascular','general'],organs:['heart'],themes:['<b>x']},leadsTo:[{label:'<i>Cardiac cycle',strength:'essential'}]});
+ assert.match(html,/Study step 3/);assert.match(html,/Leads to/);assert.match(html,/cardiovascular/);
+ assert.doesNotMatch(html,/>general</);assert.doesNotMatch(html,/<b>x|<i>Cardiac/);
+ const bare=conceptLayerMarkup({label:'X',after:[],confusedWith:[],misconceptions:[],presentations:[],leadsTo:[],step:null,tags:null});
+ assert.doesNotMatch(bare,/Study step|nmc-tag|Leads to/);
+});
+
+test('concept layer shows the full learning path in study order and escapes labels',()=>{
+ const html=conceptLayerMarkup({label:'C',after:[],confusedWith:[],misconceptions:[],presentations:[],leadsTo:[],path:[{conceptId:'C-a',label:'<i>A',step:1},{conceptId:'C-b',label:'B',step:2},{conceptId:'C-c',label:'C',step:3,current:true}]});
+ assert.match(html,/Full learning path \(3 steps\)/);
+ assert.ok(html.indexOf('&lt;i&gt;A')<html.indexOf('>B<'));
+ assert.match(html,/aria-current="step"><span class="nmc-step">3<\/span> <strong>C<\/strong>/);
+ assert.doesNotMatch(html,/<i>A/);
+ assert.doesNotMatch(conceptLayerMarkup({label:'X',after:[],confusedWith:[],misconceptions:[],presentations:[],path:[]}),/learning path/);
+});
+
+test('topic concepts are listed in study-step order with unstepped concepts last',async()=>{
+ const data=JSON.parse((await import('node:fs')).readFileSync(new URL('../data/nmc-admin-learner-preview.json',import.meta.url)));
+ const r=previewPage(data,parsePreviewFilters({subject:'physiology'}));
+ let checked=0;
+ for(const t of r.topics){const s=t.concepts.map(c=>c.step??1e9);for(let i=1;i<s.length;i++)assert.ok(s[i-1]<=s[i]);if(s.length>1)checked++;}
+ assert.ok(checked>5);
+ const html=learnerPreviewMarkup(r,{});
+ assert.match(html,/class="nmc-study-order"/);
+});
+
+test('learning-path graph draws one column per step, arrows only inside the path, escaped labels',async()=>{
+ const {pathGraphMarkup}=await import('../web/nmc-admin-learner-preview.js');
+ const svg=pathGraphMarkup([{conceptId:'C-a',label:'<b>A',step:1,from:[]},{conceptId:'C-b',label:'B',step:2,from:['C-a','C-zz']},{conceptId:'C-c',label:'C',step:3,current:true,from:['C-b']}]);
+ assert.equal((svg.match(/class="nmc-g-edge"/g)||[]).length,2);
+ assert.equal((svg.match(/class="nmc-g-head"/g)||[]).length,3);
+ assert.match(svg,/is-current/);assert.doesNotMatch(svg,/<b>A/);
+ assert.equal(pathGraphMarkup([{conceptId:'C-a',label:'A',step:1}]),'');
+});
+
+test('recall prompts: valid AI-draft layer, one per key foundation, shown escaped with hidden key points',async()=>{
+ const {validateConceptRecallPrompts}=await import('../src/domain/nmc-concept-recall-prompts.js');
+ const doc=JSON.parse(readFileSync(new URL('../data/nmc-concept-recall-prompts.json',import.meta.url)));
+ const reg=JSON.parse(readFileSync(new URL('../data/nmc-learning-foundation-drafts.json',import.meta.url)));
+ const r=validateConceptRecallPrompts(doc,reg.objectives.map(o=>o.objective.conceptId));
+ assert.equal(r.prompts,1786);assert.equal(r.concepts,1730);
+ assert.throws(()=>validateConceptRecallPrompts({...doc,learnerActivation:true},[]),/status/);
+ const html=conceptLayerMarkup({label:'X',after:[],confusedWith:[],misconceptions:[],presentations:[],recall:[{question:'<q>?',keyPoints:'<k>',kind:'recall',guidelineSensitive:true}]});
+ assert.match(html,/Check yourself/);assert.match(html,/<details><summary>Key points<\/summary><p>&lt;k&gt;/);assert.doesNotMatch(html,/<q>/);
+});
+
+test('objective guideline flags: valid rule-draft layer, carried into preview items and shown as a check marker',async()=>{
+ const {validateObjectiveGuidelineFlags}=await import('../src/domain/nmc-objective-guideline-flags.js');
+ const doc=JSON.parse(readFileSync(new URL('../data/nmc-objective-guideline-flags.json',import.meta.url)));
+ const reg=JSON.parse(readFileSync(new URL('../data/nmc-learning-foundation-drafts.json',import.meta.url)));
+ const r=validateObjectiveGuidelineFlags(doc,reg.objectives.map(o=>o.objective.objectiveVersionId));
+ assert.ok(r.objectives>100&&r.objectives<300);
+ assert.throws(()=>validateObjectiveGuidelineFlags({...doc,clinicalApproval:true},[]),/status/);
+ const flagged=data.items.filter(i=>i.guidelineFlags);assert.equal(flagged.length,r.objectives);
+ const page=previewPage(data,parsePreviewFilters({subject:flagged[0].subjectId}));
+ assert.match(learnerPreviewMarkup(page,{}),/Check against current guidance/);
+});

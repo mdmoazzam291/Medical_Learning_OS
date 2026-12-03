@@ -32,8 +32,13 @@ export function parsePreviewFilters(params){
  return {subject:subject.trim(),search:search.trim().toLowerCase(),view:view||'subject',concept};
 }
 const objectiveView=i=>({objectiveRevisionId:i.objectiveRevisionId,code:i.code,conceptLabel:i.conceptLabel||null,pdfPage:i.pdfPage,mode:i.mode,task:i.task||null,assessability:i.assessability||null,
- reviewState:i.reviewState||null,reviewFindings:i.reviewFindings||[],prerequisiteCodes:i.prerequisiteCodes||[],objective:i.objective});
-const layerView=(data,id,label)=>{const l=data.concepts?.[id]||{};return {conceptId:id,label:label||'',after:l.after||[],confusedWith:l.confusedWith||[],misconceptions:l.misconceptions||[],presentations:l.presentations||[]};};
+ reviewState:i.reviewState||null,reviewFindings:i.reviewFindings||[],prerequisiteCodes:i.prerequisiteCodes||[],guidelineFlags:Array.isArray(i.guidelineFlags)?i.guidelineFlags:[],objective:i.objective});
+// Whole learning path: every earlier concept this one depends on (transitively), in study-step order, ending with the concept itself.
+const learningPath=(data,id,label)=>{const seen=new Map(),todo=[id];while(todo.length&&seen.size<60){const c=todo.shift();for(const a of data.concepts?.[c]?.after||[])if(a.conceptId&&a.conceptId!==id&&!seen.has(a.conceptId)){seen.set(a.conceptId,a.label);todo.push(a.conceptId);}}
+ const st=c=>Number.isInteger(data.concepts?.[c]?.step)?data.concepts[c].step:0;
+ if(!seen.size)return [];const inPath=new Set([...seen.keys(),id]),from=c=>(data.concepts?.[c]?.after||[]).map(a=>a.conceptId).filter(x=>x&&inPath.has(x));
+ return [...[...seen].map(([c,l])=>({conceptId:c,label:l,step:st(c),from:from(c)})).sort((a,b)=>a.step-b.step||a.label.localeCompare(b.label)),{conceptId:id,label:label||'',step:st(id),current:true,from:from(id)}];};
+const layerView=(data,id,label)=>{const l=data.concepts?.[id]||{};return {path:learningPath(data,id,label),conceptId:id,label:label||'',after:l.after||[],confusedWith:l.confusedWith||[],misconceptions:l.misconceptions||[],recall:l.recall||[],presentations:l.presentations||[],leadsTo:l.leadsTo||[],step:Number.isInteger(l.step)?l.step:null,tags:l.tags&&typeof l.tags==='object'?{systems:l.tags.systems||[],organs:l.tags.organs||[],themes:l.tags.themes||[]}:null};};
 const head=data=>({contractId:PREVIEW_CONTRACT,audience:'admin-only',learnerActivation:false,status:data.status,sourceUrl:data.sourceUrl,subjects:data.subjects,total:data.items.length});
 // Prerequisite graph on the concept page (AI draft): "Builds on" entries gain a conceptId when their label names exactly
 // one concept, and "Leads to" lists concepts whose "Builds on" names this one. Labels are matched case-insensitively.
@@ -109,5 +114,7 @@ export function previewPage(data,{subject='',search='',view='subject',concept=''
   t.objectives.push({...objectiveView(i),conceptId:i.conceptId||null});
   if(i.conceptId&&!t.integration.some(c=>c.conceptId===i.conceptId)){const connected=connectedFor(i.conceptId,i.subjectId);if(connected.length)t.integration.push({conceptId:i.conceptId,label:i.conceptLabel||'',connected});}
  }
+ // Concepts in a topic read in study order: lower study step first, unstepped last, then by label.
+ for(const t of topics)t.concepts.sort((a,b)=>(a.step??1e9)-(b.step??1e9)||a.label.localeCompare(b.label));
  return {...head(data),view:'subject',matched:items.length,topics};
 }

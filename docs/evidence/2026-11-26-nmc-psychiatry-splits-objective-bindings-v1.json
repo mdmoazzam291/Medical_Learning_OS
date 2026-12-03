@@ -1,0 +1,91 @@
+{
+ "schemaVersion": 1,
+ "bindingId": "nmc-psychiatry-concepts-splits-v1-20261126:objective-bindings@1",
+ "batchId": "nmc-psychiatry-concepts-splits-v1-20261126",
+ "batchSha256": "3a99f94dadae6e8508e7e17e9c52b473a6246e7021351789326070bb3661b5fd",
+ "acceptance": {
+  "table": "content_concept_batch_acceptances",
+  "acceptedAt": "2026-11-25T23:30:50.585396Z",
+  "itemCount": 4,
+  "receiptPairsSha256": "004df22e1b469cbc997f9c91535153a3da4ad5b4ce8221e1f0fd400afe01a6e4"
+ },
+ "status": "bound-draft-not-in-objective-registry",
+ "learnerActivation": false,
+ "clinicalApproval": false,
+ "counts": {
+  "concepts": 4,
+  "objectives": 4
+ },
+ "concepts": [
+  {
+   "conceptKey": "nmc-concept:41c6ca72f6ad3551",
+   "conceptId": "C-29edd2b5-1455-4efb-9547-32fdc3b8eeed",
+   "label": "Obsessive-compulsive disorder",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:af66b4bd15b9fbe2",
+   "conceptId": "C-bde6bc5a-8dee-42a2-87f8-a60c9e767a49",
+   "label": "Panic disorder",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:7d3bf18a5c317463",
+   "conceptId": "C-fc1e3a9e-f157-4738-aec9-5d1679f1b6ae",
+   "label": "Generalised anxiety disorder",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:a126e6d7058be4b1",
+   "conceptId": "C-14927ec7-db31-4a7b-a571-7f6030dbe9d4",
+   "label": "Phobic anxiety disorders",
+   "identitySource": "batch-acceptance-receipt"
+  }
+ ],
+ "objectives": [
+  {
+   "objectiveVersionId": "lo:41c6ca72f6ad3551:procedural-skill:3d749601@1",
+   "conceptId": "C-29edd2b5-1455-4efb-9547-32fdc3b8eeed",
+   "conceptKey": "nmc-concept:41c6ca72f6ad3551",
+   "referenceId": "nmc-2024-ref:b1524ce815fe723017bc6643f603407a98159bef1c88ee10214b65edb368fdc8",
+   "code": "PS 7.1",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:af66b4bd15b9fbe2:procedural-skill:6d7fda2a@1",
+   "conceptId": "C-bde6bc5a-8dee-42a2-87f8-a60c9e767a49",
+   "conceptKey": "nmc-concept:af66b4bd15b9fbe2",
+   "referenceId": "nmc-2024-ref:b1524ce815fe723017bc6643f603407a98159bef1c88ee10214b65edb368fdc8",
+   "code": "PS 7.1",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:7d3bf18a5c317463:procedural-skill:49e15379@1",
+   "conceptId": "C-fc1e3a9e-f157-4738-aec9-5d1679f1b6ae",
+   "conceptKey": "nmc-concept:7d3bf18a5c317463",
+   "referenceId": "nmc-2024-ref:b1524ce815fe723017bc6643f603407a98159bef1c88ee10214b65edb368fdc8",
+   "code": "PS 7.1",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:a126e6d7058be4b1:procedural-skill:36a586de@1",
+   "conceptId": "C-14927ec7-db31-4a7b-a571-7f6030dbe9d4",
+   "conceptKey": "nmc-concept:a126e6d7058be4b1",
+   "referenceId": "nmc-2024-ref:b1524ce815fe723017bc6643f603407a98159bef1c88ee10214b65edb368fdc8",
+   "code": "PS 7.1",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "status": "draft"
+  }
+ ]
+}

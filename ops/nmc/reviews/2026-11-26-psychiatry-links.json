@@ -1,0 +1,69 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-psychiatry-links-2026-11-26",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "Subject linkage review of Psychiatry: concepts with no prerequisite link inside the subject. Links added between existing concepts only.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Mental status examination",
+   "concept": "Delirium",
+   "strength": "essential",
+   "reason": "Fluctuating attention and orientation are found on MSE"
+  },
+  {
+   "prerequisite": "Delirium",
+   "concept": "Dementia",
+   "strength": "helpful",
+   "reason": "Delirium must be excluded before diagnosing dementia"
+  },
+  {
+   "prerequisite": "Mental status examination",
+   "concept": "Dementia",
+   "strength": "essential",
+   "reason": "Cognitive testing is part of the MSE"
+  },
+  {
+   "prerequisite": "Psychiatric history taking",
+   "concept": "Substance use disorders",
+   "strength": "essential",
+   "reason": "Substance history identifies use, dependence and withdrawal"
+  },
+  {
+   "prerequisite": "Substance use disorders",
+   "concept": "Delirium",
+   "strength": "helpful",
+   "reason": "Withdrawal (delirium tremens) causes delirium"
+  },
+  {
+   "prerequisite": "Classification of mental disorders",
+   "concept": "Child and adolescent psychiatric disorders",
+   "strength": "helpful",
+   "reason": "Neurodevelopmental disorders are classified separately"
+  },
+  {
+   "prerequisite": "Child and adolescent psychiatric disorders",
+   "concept": "Intellectual disability",
+   "strength": "helpful",
+   "reason": "Intellectual disability is a neurodevelopmental disorder"
+  },
+  {
+   "prerequisite": "Classification of mental disorders",
+   "concept": "Intellectual disability",
+   "strength": "helpful",
+   "reason": "Graded by IQ and adaptive function"
+  },
+  {
+   "prerequisite": "Psychiatric history taking",
+   "concept": "Sexual dysfunction",
+   "strength": "helpful",
+   "reason": "Sexual history is part of psychiatric assessment"
+  },
+  {
+   "prerequisite": "Depression",
+   "concept": "Sexual dysfunction",
+   "strength": "helpful",
+   "reason": "Depression and antidepressants cause sexual dysfunction"
+  }
+ ]
+}

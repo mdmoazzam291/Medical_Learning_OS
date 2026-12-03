@@ -1,0 +1,1070 @@
+{
+ "schemaVersion": 1,
+ "proposalId": "nmc-paediatrics-splits-enrichment-proposed-2026-11-25",
+ "status": "PROPOSED, NOT APPLIED: AI-drafted; not faculty reviewed; local only. Apply only after the owner accepts ops/nmc/specs/paediatrics_splits_v1.py in production.",
+ "umbrellas": {
+  "Bilirubin encephalopathy": "Neonatal hyperbilirubinaemia",
+  "Biliary atresia": "Neonatal hyperbilirubinaemia",
+  "Hyaline membrane disease": "Neonatal respiratory distress",
+  "Transient tachypnoea of the newborn": "Neonatal respiratory distress",
+  "Meconium aspiration syndrome": "Neonatal respiratory distress",
+  "Necrotising enterocolitis": "Low birth weight",
+  "Retinopathy of prematurity": "Oxygen toxicity",
+  "Congenital diaphragmatic hernia": "Neonatal surgical conditions",
+  "Abdominal wall defects": "Neonatal surgical conditions",
+  "Ventricular septal defect": "Congenital heart disease",
+  "Atrial septal defect": "Congenital heart disease",
+  "Patent ductus arteriosus": "Congenital heart disease",
+  "Coarctation of the aorta": "Congenital heart disease",
+  "Tetralogy of Fallot": "Congenital heart disease",
+  "Transposition of the great arteries": "Congenital heart disease",
+  "Bronchiolitis": "Lower respiratory tract infections in children",
+  "Empyema thoracis": "Lower respiratory tract infections in children",
+  "Measles": "Viral exanthematous illnesses",
+  "Mumps": "Viral exanthematous illnesses",
+  "Rubella": "Viral exanthematous illnesses",
+  "Pertussis": "Diphtheria, pertussis and tetanus",
+  "Diphtheria": "Diphtheria, pertussis and tetanus",
+  "Tetanus": "Diphtheria, pertussis and tetanus",
+  "Hereditary spherocytosis": "Haemolytic anaemia",
+  "G6PD deficiency": "Haemolytic anaemia",
+  "Spinal muscular atrophy": "Floppy infant",
+  "Congenital hypothyroidism": "Hypothyroidism",
+  "Congenital adrenal hyperplasia": "Disorders of sex development",
+  "Coeliac disease": "Malabsorption syndrome",
+  "Cystic fibrosis": "Malabsorption syndrome"
+ },
+ "links": [
+  {
+   "prerequisite": "Neonatal hyperbilirubinaemia",
+   "concept": "Bilirubin encephalopathy",
+   "strength": "essential",
+   "reason": "Bilirubin encephalopathy is a specific form within neonatal hyperbilirubinaemia"
+  },
+  {
+   "prerequisite": "Neonatal hyperbilirubinaemia",
+   "concept": "Biliary atresia",
+   "strength": "essential",
+   "reason": "Biliary atresia is a specific form within neonatal hyperbilirubinaemia"
+  },
+  {
+   "prerequisite": "Neonatal respiratory distress",
+   "concept": "Hyaline membrane disease",
+   "strength": "essential",
+   "reason": "Hyaline membrane disease is a specific form within neonatal respiratory distress"
+  },
+  {
+   "prerequisite": "Neonatal respiratory distress",
+   "concept": "Transient tachypnoea of the newborn",
+   "strength": "essential",
+   "reason": "Transient tachypnoea of the newborn is a specific form within neonatal respiratory distress"
+  },
+  {
+   "prerequisite": "Neonatal respiratory distress",
+   "concept": "Meconium aspiration syndrome",
+   "strength": "essential",
+   "reason": "Meconium aspiration syndrome is a specific form within neonatal respiratory distress"
+  },
+  {
+   "prerequisite": "Low birth weight",
+   "concept": "Necrotising enterocolitis",
+   "strength": "essential",
+   "reason": "Necrotising enterocolitis is a specific form within low birth weight"
+  },
+  {
+   "prerequisite": "Oxygen toxicity",
+   "concept": "Retinopathy of prematurity",
+   "strength": "essential",
+   "reason": "Retinopathy of prematurity is a specific form within oxygen toxicity"
+  },
+  {
+   "prerequisite": "Neonatal surgical conditions",
+   "concept": "Congenital diaphragmatic hernia",
+   "strength": "essential",
+   "reason": "Congenital diaphragmatic hernia is a specific form within neonatal surgical conditions"
+  },
+  {
+   "prerequisite": "Neonatal surgical conditions",
+   "concept": "Abdominal wall defects",
+   "strength": "essential",
+   "reason": "Abdominal wall defects is a specific form within neonatal surgical conditions"
+  },
+  {
+   "prerequisite": "Congenital heart disease",
+   "concept": "Ventricular septal defect",
+   "strength": "essential",
+   "reason": "Ventricular septal defect is a specific form within congenital heart disease"
+  },
+  {
+   "prerequisite": "Congenital heart disease",
+   "concept": "Atrial septal defect",
+   "strength": "essential",
+   "reason": "Atrial septal defect is a specific form within congenital heart disease"
+  },
+  {
+   "prerequisite": "Congenital heart disease",
+   "concept": "Patent ductus arteriosus",
+   "strength": "essential",
+   "reason": "Patent ductus arteriosus is a specific form within congenital heart disease"
+  },
+  {
+   "prerequisite": "Congenital heart disease",
+   "concept": "Coarctation of the aorta",
+   "strength": "essential",
+   "reason": "Coarctation of the aorta is a specific form within congenital heart disease"
+  },
+  {
+   "prerequisite": "Congenital heart disease",
+   "concept": "Tetralogy of Fallot",
+   "strength": "essential",
+   "reason": "Tetralogy of Fallot is a specific form within congenital heart disease"
+  },
+  {
+   "prerequisite": "Congenital heart disease",
+   "concept": "Transposition of the great arteries",
+   "strength": "essential",
+   "reason": "Transposition of the great arteries is a specific form within congenital heart disease"
+  },
+  {
+   "prerequisite": "Lower respiratory tract infections in children",
+   "concept": "Bronchiolitis",
+   "strength": "essential",
+   "reason": "Bronchiolitis is a specific form within lower respiratory tract infections in children"
+  },
+  {
+   "prerequisite": "Lower respiratory tract infections in children",
+   "concept": "Empyema thoracis",
+   "strength": "essential",
+   "reason": "Empyema thoracis is a specific form within lower respiratory tract infections in children"
+  },
+  {
+   "prerequisite": "Viral exanthematous illnesses",
+   "concept": "Measles",
+   "strength": "essential",
+   "reason": "Measles is a specific form within viral exanthematous illnesses"
+  },
+  {
+   "prerequisite": "Viral exanthematous illnesses",
+   "concept": "Mumps",
+   "strength": "essential",
+   "reason": "Mumps is a specific form within viral exanthematous illnesses"
+  },
+  {
+   "prerequisite": "Viral exanthematous illnesses",
+   "concept": "Rubella",
+   "strength": "essential",
+   "reason": "Rubella is a specific form within viral exanthematous illnesses"
+  },
+  {
+   "prerequisite": "Diphtheria, pertussis and tetanus",
+   "concept": "Pertussis",
+   "strength": "essential",
+   "reason": "Pertussis is a specific form within diphtheria, pertussis and tetanus"
+  },
+  {
+   "prerequisite": "Diphtheria, pertussis and tetanus",
+   "concept": "Diphtheria",
+   "strength": "essential",
+   "reason": "Diphtheria is a specific form within diphtheria, pertussis and tetanus"
+  },
+  {
+   "prerequisite": "Diphtheria, pertussis and tetanus",
+   "concept": "Tetanus",
+   "strength": "essential",
+   "reason": "Tetanus is a specific form within diphtheria, pertussis and tetanus"
+  },
+  {
+   "prerequisite": "Haemolytic anaemia",
+   "concept": "Hereditary spherocytosis",
+   "strength": "essential",
+   "reason": "Hereditary spherocytosis is a specific form within haemolytic anaemia"
+  },
+  {
+   "prerequisite": "Haemolytic anaemia",
+   "concept": "G6PD deficiency",
+   "strength": "essential",
+   "reason": "G6PD deficiency is a specific form within haemolytic anaemia"
+  },
+  {
+   "prerequisite": "Floppy infant",
+   "concept": "Spinal muscular atrophy",
+   "strength": "essential",
+   "reason": "Spinal muscular atrophy is a specific form within floppy infant"
+  },
+  {
+   "prerequisite": "Hypothyroidism",
+   "concept": "Congenital hypothyroidism",
+   "strength": "essential",
+   "reason": "Congenital hypothyroidism is a specific form within hypothyroidism"
+  },
+  {
+   "prerequisite": "Disorders of sex development",
+   "concept": "Congenital adrenal hyperplasia",
+   "strength": "essential",
+   "reason": "Congenital adrenal hyperplasia is a specific form within disorders of sex development"
+  },
+  {
+   "prerequisite": "Malabsorption syndrome",
+   "concept": "Coeliac disease",
+   "strength": "essential",
+   "reason": "Coeliac disease is a specific form within malabsorption syndrome"
+  },
+  {
+   "prerequisite": "Malabsorption syndrome",
+   "concept": "Cystic fibrosis",
+   "strength": "essential",
+   "reason": "Cystic fibrosis is a specific form within malabsorption syndrome"
+  },
+  {
+   "prerequisite": "Bilirubin metabolism",
+   "concept": "Bilirubin encephalopathy",
+   "strength": "helpful",
+   "reason": "Unconjugated bilirubin crosses the blood-brain barrier when it exceeds albumin binding"
+  },
+  {
+   "prerequisite": "Bilirubin metabolism",
+   "concept": "Biliary atresia",
+   "strength": "helpful",
+   "reason": "Biliary atresia blocks excretion of conjugated bilirubin"
+  },
+  {
+   "prerequisite": "Low birth weight",
+   "concept": "Hyaline membrane disease",
+   "strength": "helpful",
+   "reason": "Prematurity is the main risk for surfactant deficiency"
+  },
+  {
+   "prerequisite": "Hyaline membrane disease",
+   "concept": "Patent ductus arteriosus",
+   "strength": "helpful",
+   "reason": "PDA often complicates preterm respiratory distress"
+  },
+  {
+   "prerequisite": "Low birth weight",
+   "concept": "Retinopathy of prematurity",
+   "strength": "essential",
+   "reason": "ROP affects preterm low birth weight babies"
+  },
+  {
+   "prerequisite": "Breastfeeding",
+   "concept": "Necrotising enterocolitis",
+   "strength": "helpful",
+   "reason": "Human milk lowers the risk of NEC"
+  },
+  {
+   "prerequisite": "Newborn assessment",
+   "concept": "Congenital diaphragmatic hernia",
+   "strength": "helpful",
+   "reason": "A scaphoid abdomen and respiratory distress at birth suggest CDH"
+  },
+  {
+   "prerequisite": "Cardiovascular examination",
+   "concept": "Ventricular septal defect",
+   "strength": "helpful",
+   "reason": "A pansystolic murmur at the left lower sternal edge suggests VSD"
+  },
+  {
+   "prerequisite": "Cardiovascular examination",
+   "concept": "Coarctation of the aorta",
+   "strength": "essential",
+   "reason": "Weak or delayed femoral pulses are found on examination"
+  },
+  {
+   "prerequisite": "Paediatric hypertension",
+   "concept": "Coarctation of the aorta",
+   "strength": "helpful",
+   "reason": "Coarctation is a cause of upper limb hypertension in children"
+  },
+  {
+   "prerequisite": "Ventricular septal defect",
+   "concept": "Tetralogy of Fallot",
+   "strength": "helpful",
+   "reason": "A large VSD is one of the four components of tetralogy"
+  },
+  {
+   "prerequisite": "Chest radiograph",
+   "concept": "Tetralogy of Fallot",
+   "strength": "helpful",
+   "reason": "The boot-shaped heart with oligaemic lungs is typical"
+  },
+  {
+   "prerequisite": "Chest radiograph",
+   "concept": "Transposition of the great arteries",
+   "strength": "helpful",
+   "reason": "The egg-on-side heart with plethoric lungs is typical"
+  },
+  {
+   "prerequisite": "Respiratory distress in children",
+   "concept": "Bronchiolitis",
+   "strength": "helpful",
+   "reason": "Bronchiolitis is a common cause of respiratory distress in infants"
+  },
+  {
+   "prerequisite": "Pneumonia",
+   "concept": "Empyema thoracis",
+   "strength": "essential",
+   "reason": "Empyema is a complication of pneumonia"
+  },
+  {
+   "prerequisite": "Viral exanthematous illnesses",
+   "concept": "Measles",
+   "strength": "essential",
+   "reason": "Measles is the classic viral exanthem"
+  },
+  {
+   "prerequisite": "Vitamin A deficiency",
+   "concept": "Measles",
+   "strength": "helpful",
+   "reason": "Vitamin A deficiency worsens measles; vitamin A is part of treatment"
+  },
+  {
+   "prerequisite": "Vaccine-preventable diseases",
+   "concept": "Mumps",
+   "strength": "helpful",
+   "reason": "Mumps is prevented by the MMR vaccine"
+  },
+  {
+   "prerequisite": "Vaccine-preventable diseases",
+   "concept": "Rubella",
+   "strength": "helpful",
+   "reason": "Rubella is prevented by the MR vaccine"
+  },
+  {
+   "prerequisite": "Perinatal infections",
+   "concept": "Rubella",
+   "strength": "helpful",
+   "reason": "Maternal rubella causes congenital rubella syndrome"
+  },
+  {
+   "prerequisite": "Vaccine-preventable diseases",
+   "concept": "Pertussis",
+   "strength": "helpful",
+   "reason": "Pertussis is prevented by DTP vaccines"
+  },
+  {
+   "prerequisite": "Vaccine-preventable diseases",
+   "concept": "Diphtheria",
+   "strength": "helpful",
+   "reason": "Diphtheria is prevented by DTP vaccines"
+  },
+  {
+   "prerequisite": "Vaccine-preventable diseases",
+   "concept": "Tetanus",
+   "strength": "helpful",
+   "reason": "Tetanus is prevented by immunisation and clean delivery"
+  },
+  {
+   "prerequisite": "Peripheral blood smear",
+   "concept": "Hereditary spherocytosis",
+   "strength": "essential",
+   "reason": "Spherocytes on the smear suggest the diagnosis"
+  },
+  {
+   "prerequisite": "Hereditary spherocytosis",
+   "concept": "Splenectomy",
+   "strength": "helpful",
+   "reason": "Splenectomy is used for severe spherocytosis"
+  },
+  {
+   "prerequisite": "Neonatal hyperbilirubinaemia",
+   "concept": "G6PD deficiency",
+   "strength": "helpful",
+   "reason": "G6PD deficiency causes neonatal jaundice"
+  },
+  {
+   "prerequisite": "Developmental milestones",
+   "concept": "Spinal muscular atrophy",
+   "strength": "helpful",
+   "reason": "SMA presents with motor delay and loss of milestones"
+  },
+  {
+   "prerequisite": "Growth monitoring",
+   "concept": "Congenital hypothyroidism",
+   "strength": "helpful",
+   "reason": "Untreated hypothyroidism causes growth and developmental delay"
+  },
+  {
+   "prerequisite": "Newborn assessment",
+   "concept": "Congenital adrenal hyperplasia",
+   "strength": "helpful",
+   "reason": "Ambiguous genitalia in a girl at birth suggests CAH"
+  },
+  {
+   "prerequisite": "Sodium and potassium disorders",
+   "concept": "Congenital adrenal hyperplasia",
+   "strength": "helpful",
+   "reason": "Salt-wasting CAH causes hyponatraemia and hyperkalaemia"
+  },
+  {
+   "prerequisite": "Growth faltering",
+   "concept": "Coeliac disease",
+   "strength": "helpful",
+   "reason": "Coeliac disease presents with growth faltering"
+  },
+  {
+   "prerequisite": "Lower respiratory tract infections in children",
+   "concept": "Cystic fibrosis",
+   "strength": "helpful",
+   "reason": "Recurrent chest infections suggest cystic fibrosis"
+  }
+ ],
+ "misconceptions": [
+  {
+   "c": "Bilirubin encephalopathy",
+   "m": "Kernicterus occurs only at extremely high bilirubin levels.",
+   "fix": "Risk is higher at lower levels in preterm, septic, acidotic or haemolysing babies; treat by age-specific nomograms.",
+   "k": "red-flag",
+   "gs": true
+  },
+  {
+   "c": "Biliary atresia",
+   "m": "Prolonged jaundice in a breastfed baby can always be put down to breast milk jaundice.",
+   "fix": "Check conjugated bilirubin and stool colour in any jaundice beyond 2 weeks; Kasai works best before about 60 days.",
+   "k": "red-flag"
+  },
+  {
+   "c": "Hyaline membrane disease",
+   "m": "Respiratory distress syndrome worsens steadily from birth without a peak.",
+   "fix": "It worsens over the first 48–72 hours and then improves as surfactant production rises; antenatal steroids reduce it.",
+   "k": "natural-history"
+  },
+  {
+   "c": "Transient tachypnoea of the newborn",
+   "m": "Transient tachypnoea needs antibiotics and surfactant.",
+   "fix": "It is self-limiting over 24–72 hours with supportive care; exclude sepsis and other causes.",
+   "k": "management"
+  },
+  {
+   "c": "Meconium aspiration syndrome",
+   "m": "All meconium-stained babies need tracheal suctioning at birth.",
+   "fix": "Routine intubation and suction of non-vigorous babies is no longer advised; start ventilation promptly.",
+   "k": "management",
+   "gs": true
+  },
+  {
+   "c": "Necrotising enterocolitis",
+   "m": "NEC is mainly a disease of term babies.",
+   "fix": "NEC mainly affects preterm babies after starting feeds; formula feeding raises risk.",
+   "k": "overgeneralisation"
+  },
+  {
+   "c": "Retinopathy of prematurity",
+   "m": "ROP screening is needed only for babies who received oxygen.",
+   "fix": "Screen by birth weight and gestation (e.g. under 2,000 g or under 34 weeks in India) or sickness, whatever the oxygen history.",
+   "k": "overgeneralisation",
+   "gs": true
+  },
+  {
+   "c": "Congenital diaphragmatic hernia",
+   "m": "A baby with CDH should be resuscitated with bag-and-mask ventilation.",
+   "fix": "Bag-and-mask fills the gut in the chest; intubate early and place a nasogastric tube.",
+   "k": "management"
+  },
+  {
+   "c": "Abdominal wall defects",
+   "m": "Gastroschisis and omphalocele have the same associated anomalies.",
+   "fix": "Omphalocele has a sac and frequent chromosomal and cardiac anomalies; gastroschisis has no sac and few associations.",
+   "k": "confusion"
+  },
+  {
+   "c": "Ventricular septal defect",
+   "m": "A louder VSD murmur means a larger defect.",
+   "fix": "Small restrictive VSDs are often loudest; large defects may have soft murmurs with heart failure.",
+   "k": "reversed"
+  },
+  {
+   "c": "Atrial septal defect",
+   "m": "ASD causes a loud murmur across the defect.",
+   "fix": "The murmur is an ejection murmur from increased pulmonary flow; the fixed wide split second sound is the key sign.",
+   "k": "mechanism"
+  },
+  {
+   "c": "Patent ductus arteriosus",
+   "m": "A PDA should always be closed in a preterm baby.",
+   "fix": "Many close on their own; treat when haemodynamically significant (drugs such as paracetamol or ibuprofen, or surgery).",
+   "k": "management",
+   "gs": true
+  },
+  {
+   "c": "Coarctation of the aorta",
+   "m": "Coarctation presents only in adults with hypertension.",
+   "fix": "Severe coarctation presents in neonates with shock when the duct closes; always feel femoral pulses.",
+   "k": "red-flag"
+  },
+  {
+   "c": "Tetralogy of Fallot",
+   "m": "A hypercyanotic spell is treated first with oxygen alone.",
+   "fix": "Knee-chest position, oxygen, morphine, fluids and beta-blocker or phenylephrine are used; spells can be fatal.",
+   "k": "management"
+  },
+  {
+   "c": "Transposition of the great arteries",
+   "m": "Cyanosis in TGA improves with high oxygen like lung disease.",
+   "fix": "Oxygen barely helps (failed hyperoxia test); keep the duct open with prostaglandin and arrange balloon septostomy.",
+   "k": "test-interpretation"
+  },
+  {
+   "c": "Bronchiolitis",
+   "m": "Bronchiolitis responds well to bronchodilators and steroids.",
+   "fix": "Treatment is supportive (oxygen, fluids, suction); bronchodilators and steroids are not routinely effective.",
+   "k": "management",
+   "gs": true
+  },
+  {
+   "c": "Empyema thoracis",
+   "m": "Empyema in children can be treated with antibiotics alone.",
+   "fix": "Most need drainage (chest drain with fibrinolytics or VATS) along with prolonged antibiotics.",
+   "k": "management"
+  },
+  {
+   "c": "Measles",
+   "m": "Measles is a harmless childhood illness.",
+   "fix": "Measles causes pneumonia, diarrhoea, encephalitis, blindness (with vitamin A deficiency) and later SSPE; give vitamin A to all cases.",
+   "k": "overgeneralisation",
+   "gs": true
+  },
+  {
+   "c": "Mumps",
+   "m": "Mumps orchitis is common in young children.",
+   "fix": "Orchitis mainly affects post-pubertal males; children usually have parotitis only.",
+   "k": "timing"
+  },
+  {
+   "c": "Rubella",
+   "m": "Postnatal rubella in a child is dangerous.",
+   "fix": "Childhood rubella is mild; the danger is infection in early pregnancy (congenital rubella syndrome).",
+   "k": "reasoning"
+  },
+  {
+   "c": "Pertussis",
+   "m": "Infants with pertussis always whoop.",
+   "fix": "Young infants often have apnoea or cyanosis without a whoop; lymphocytosis is a clue.",
+   "k": "overgeneralisation"
+  },
+  {
+   "c": "Diphtheria",
+   "m": "Antitoxin can wait for culture confirmation.",
+   "fix": "Give antitoxin on clinical suspicion; delay increases toxin damage to heart and nerves.",
+   "k": "sequence"
+  },
+  {
+   "c": "Tetanus",
+   "m": "A child with tetanus is unconscious during spasms.",
+   "fix": "Consciousness is preserved; spasms are painful and triggered by stimuli.",
+   "k": "fact"
+  },
+  {
+   "c": "Hereditary spherocytosis",
+   "m": "Spherocytes on smear always mean hereditary spherocytosis.",
+   "fix": "Spherocytes also occur in autoimmune haemolysis; a negative Coombs test and family history support hereditary spherocytosis.",
+   "k": "test-interpretation"
+  },
+  {
+   "c": "G6PD deficiency",
+   "m": "G6PD levels are reliable during an acute haemolytic crisis.",
+   "fix": "Young red cells have higher G6PD, so levels can be falsely normal during haemolysis; retest after recovery.",
+   "k": "test-interpretation"
+  },
+  {
+   "c": "Spinal muscular atrophy",
+   "m": "Infants with SMA have poor social interaction.",
+   "fix": "They are alert and socially normal with profound weakness, absent reflexes and tongue fasciculations.",
+   "k": "confusion"
+  },
+  {
+   "c": "Congenital hypothyroidism",
+   "m": "Wait for clinical signs before treating a high newborn screening TSH.",
+   "fix": "Most babies look normal; confirm with serum TSH and free T4 and start levothyroxine within the first 2 weeks.",
+   "k": "timing",
+   "gs": true
+  },
+  {
+   "c": "Congenital adrenal hyperplasia",
+   "m": "Boys with CAH are diagnosed at birth by their genitalia.",
+   "fix": "Boys have normal genitalia and may present at 1–3 weeks with salt-wasting crisis; check electrolytes and 17-OHP.",
+   "k": "red-flag"
+  },
+  {
+   "c": "Coeliac disease",
+   "m": "Coeliac serology stays valid after starting a gluten-free diet.",
+   "fix": "Test while the child is eating gluten; a gluten-free diet makes serology and biopsy falsely negative.",
+   "k": "test-interpretation"
+  },
+  {
+   "c": "Cystic fibrosis",
+   "m": "Cystic fibrosis does not occur in Indian children.",
+   "fix": "It is underdiagnosed in India; consider it in recurrent chest infections with malabsorption and do a sweat chloride test.",
+   "k": "overgeneralisation"
+  }
+ ],
+ "recallPrompts": [
+  {
+   "c": "Bilirubin encephalopathy",
+   "q": "Name the stages and features of acute bilirubin encephalopathy.",
+   "a": "Early: lethargy, hypotonia, poor suck. Intermediate: irritability, hypertonia, retrocollis, opisthotonus, high-pitched cry. Advanced: apnoea, seizures, coma; chronic kernicterus causes athetoid CP, deafness and gaze palsy.",
+   "k": "recall"
+  },
+  {
+   "c": "Biliary atresia",
+   "q": "State the features of biliary atresia.",
+   "a": "Jaundice beyond 2 weeks, pale stools, dark urine, hepatomegaly, raised conjugated bilirubin and GGT; treated by Kasai portoenterostomy, ideally before 60 days.",
+   "k": "recall"
+  },
+  {
+   "c": "Hyaline membrane disease",
+   "q": "Name the chest X-ray features of hyaline membrane disease.",
+   "a": "Low volume lungs, ground-glass (reticulogranular) appearance, air bronchograms, and in severe cases white-out.",
+   "k": "recall"
+  },
+  {
+   "c": "Transient tachypnoea of the newborn",
+   "q": "State the features of transient tachypnoea of the newborn.",
+   "a": "Term or near-term baby after caesarean, tachypnoea soon after birth, mild oxygen need, fluid in fissures on X-ray, resolves in 1–3 days.",
+   "k": "recall"
+  },
+  {
+   "c": "Meconium aspiration syndrome",
+   "q": "Name the complications of meconium aspiration syndrome.",
+   "a": "Airway obstruction, air leak (pneumothorax), chemical pneumonitis, surfactant inactivation and persistent pulmonary hypertension of the newborn.",
+   "k": "recall"
+  },
+  {
+   "c": "Necrotising enterocolitis",
+   "q": "Name the X-ray signs of necrotising enterocolitis.",
+   "a": "Dilated loops, bowel wall thickening, pneumatosis intestinalis (pathognomonic), portal venous gas and pneumoperitoneum with perforation.",
+   "k": "recall"
+  },
+  {
+   "c": "Retinopathy of prematurity",
+   "q": "Name the risk factors for retinopathy of prematurity.",
+   "a": "Low gestational age and birth weight, unmonitored oxygen, sepsis, poor weight gain and blood transfusions.",
+   "k": "recall"
+  },
+  {
+   "c": "Congenital diaphragmatic hernia",
+   "q": "State the features of congenital diaphragmatic hernia.",
+   "a": "Respiratory distress at birth, scaphoid abdomen, bowel sounds in the chest, heart sounds shifted to the right; usually left-sided (Bochdalek).",
+   "k": "recall"
+  },
+  {
+   "c": "Abdominal wall defects",
+   "q": "Compare gastroschisis and omphalocele.",
+   "a": "Gastroschisis: right of umbilicus, no sac, young mothers, few anomalies. Omphalocele: central, covered sac, frequent chromosomal and cardiac anomalies (Beckwith-Wiedemann).",
+   "k": "recall"
+  },
+  {
+   "c": "Ventricular septal defect",
+   "q": "Describe the natural history of VSD.",
+   "a": "Small muscular VSDs often close spontaneously; large VSDs cause heart failure in infancy and pulmonary hypertension (Eisenmenger) if untreated.",
+   "k": "recall"
+  },
+  {
+   "c": "Atrial septal defect",
+   "q": "Name the signs of an atrial septal defect.",
+   "a": "Wide fixed split second heart sound, ejection systolic murmur in the pulmonary area, mid-diastolic tricuspid flow murmur; often asymptomatic until later.",
+   "k": "recall"
+  },
+  {
+   "c": "Patent ductus arteriosus",
+   "q": "Name the signs of PDA.",
+   "a": "Continuous machinery murmur below the left clavicle, bounding pulses and wide pulse pressure; preterm babies may have heart failure.",
+   "k": "recall"
+  },
+  {
+   "c": "Coarctation of the aorta",
+   "q": "Name the features of coarctation of the aorta.",
+   "a": "Weak, delayed femoral pulses, radio-femoral delay, upper limb hypertension, rib notching later, association with Turner syndrome and bicuspid valve.",
+   "k": "recall"
+  },
+  {
+   "c": "Tetralogy of Fallot",
+   "q": "Name the four components of tetralogy of Fallot.",
+   "a": "Ventricular septal defect, right ventricular outflow tract obstruction (pulmonary stenosis), overriding aorta and right ventricular hypertrophy.",
+   "k": "recall"
+  },
+  {
+   "c": "Transposition of the great arteries",
+   "q": "State the features of transposition of the great arteries.",
+   "a": "Severe cyanosis in the first days, little murmur, egg-on-side heart; survival depends on mixing (PDA, ASD); prostaglandin and arterial switch.",
+   "k": "recall"
+  },
+  {
+   "c": "Bronchiolitis",
+   "q": "State the features of bronchiolitis.",
+   "a": "Infants under 1 year (peak 2–6 months), coryza then cough, tachypnoea, wheeze and crackles, feeding difficulty; RSV commonest; supportive care.",
+   "k": "recall"
+  },
+  {
+   "c": "Empyema thoracis",
+   "q": "How is empyema diagnosed and treated in a child?",
+   "a": "Persisting fever on antibiotics, dullness, ultrasound showing loculated fluid; treat with chest drain, intrapleural fibrinolytics or VATS, and antibiotics.",
+   "k": "recall"
+  },
+  {
+   "c": "Measles",
+   "q": "State the timeline of measles.",
+   "a": "Incubation 10–14 days, prodrome of fever, cough, coryza, conjunctivitis and Koplik spots, rash on day 3–4 spreading head to toe, infectious from 4 days before to 4 days after rash.",
+   "k": "recall"
+  },
+  {
+   "c": "Mumps",
+   "q": "Name the complications of mumps.",
+   "a": "Orchitis (post-pubertal), aseptic meningitis, encephalitis, pancreatitis, oophoritis and sensorineural deafness.",
+   "k": "recall"
+  },
+  {
+   "c": "Rubella",
+   "q": "Name the features of congenital rubella syndrome.",
+   "a": "Cataract, sensorineural deafness, patent ductus arteriosus or pulmonary stenosis, microcephaly, growth restriction and blueberry muffin rash.",
+   "k": "recall"
+  },
+  {
+   "c": "Pertussis",
+   "q": "State the treatment and prevention of pertussis.",
+   "a": "Macrolide (azithromycin) early and for contacts, supportive care for apnoea in infants; prevented by DTP vaccines and maternal Tdap in pregnancy.",
+   "k": "recall"
+  },
+  {
+   "c": "Diphtheria",
+   "q": "Name the complications of diphtheria.",
+   "a": "Airway obstruction (bull neck), myocarditis, palatal and other nerve palsies, and renal involvement.",
+   "k": "recall"
+  },
+  {
+   "c": "Tetanus",
+   "q": "Name the features of neonatal tetanus.",
+   "a": "Normal suck in the first days then inability to suck at 3–10 days, trismus, spasms and opisthotonus; prevented by maternal Td and clean cord care.",
+   "k": "recall"
+  },
+  {
+   "c": "Hereditary spherocytosis",
+   "q": "Name the tests that confirm hereditary spherocytosis.",
+   "a": "Spherocytes on smear, raised MCHC, negative direct Coombs test, raised osmotic fragility or EMA binding test, family history.",
+   "k": "recall"
+  },
+  {
+   "c": "G6PD deficiency",
+   "q": "Name the triggers of haemolysis in G6PD deficiency.",
+   "a": "Infections, drugs (primaquine, dapsone, nitrofurantoin, sulphonamides, rasburicase), fava beans and naphthalene.",
+   "k": "recall"
+  },
+  {
+   "c": "Spinal muscular atrophy",
+   "q": "Name the features of SMA type 1.",
+   "a": "Onset before 6 months, severe hypotonia and weakness, absent reflexes, tongue fasciculations, frog-leg posture, alert face; SMN1 deletion; new gene therapies available.",
+   "k": "recall"
+  },
+  {
+   "c": "Congenital hypothyroidism",
+   "q": "Name the causes of congenital hypothyroidism.",
+   "a": "Thyroid dysgenesis (ectopic, aplastic, hypoplastic; commonest), dyshormonogenesis, iodine deficiency, maternal antithyroid drugs, and central hypothyroidism.",
+   "k": "recall"
+  },
+  {
+   "c": "Congenital adrenal hyperplasia",
+   "q": "State the features of salt-wasting CAH.",
+   "a": "Ambiguous genitalia in girls, vomiting, poor weight gain, dehydration and shock at 1–3 weeks, hyponatraemia, hyperkalaemia, high 17-hydroxyprogesterone.",
+   "k": "recall"
+  },
+  {
+   "c": "Coeliac disease",
+   "q": "Outline the treatment of coeliac disease.",
+   "a": "Strict lifelong gluten-free diet (avoid wheat, barley, rye), correct deficiencies (iron, folate, vitamin D), and monitor serology and growth.",
+   "k": "recall"
+  },
+  {
+   "c": "Cystic fibrosis",
+   "q": "Name the features of cystic fibrosis.",
+   "a": "Meconium ileus, recurrent chest infections, bronchiectasis, steatorrhoea and poor growth, rectal prolapse, salty sweat; sweat chloride 60 mmol/L or more confirms.",
+   "k": "recall"
+  }
+ ],
+ "pairs": [
+  {
+   "a": "Hyaline membrane disease",
+   "b": "Transient tachypnoea of the newborn",
+   "discriminator": "HMD: preterm, worsens over 48–72 hours, ground-glass lungs. TTN: term after caesarean, mild, fluid in fissures, settles in 1–3 days"
+  },
+  {
+   "a": "Meconium aspiration syndrome",
+   "b": "Hyaline membrane disease",
+   "discriminator": "Meconium aspiration: term or post-term, meconium-stained liquor, patchy hyperinflated lungs; HMD: preterm with low-volume ground-glass lungs"
+  },
+  {
+   "a": "Biliary atresia",
+   "b": "Neonatal hyperbilirubinaemia",
+   "discriminator": "Physiological jaundice is unconjugated and fades by 2 weeks; biliary atresia is conjugated with pale stools"
+  },
+  {
+   "a": "Bilirubin encephalopathy",
+   "b": "Neonatal seizures",
+   "discriminator": "Bilirubin encephalopathy follows severe jaundice with hypertonia and high-pitched cry; other neonatal seizures need glucose, calcium and sepsis checks"
+  },
+  {
+   "a": "Necrotising enterocolitis",
+   "b": "Neonatal sepsis",
+   "discriminator": "Both present with feed intolerance and instability; abdominal distension, bloody stools and pneumatosis point to NEC"
+  },
+  {
+   "a": "Congenital diaphragmatic hernia",
+   "b": "Hyaline membrane disease",
+   "discriminator": "CDH has a scaphoid abdomen and bowel in the chest from birth; HMD has a normal abdomen in a preterm"
+  },
+  {
+   "a": "Ventricular septal defect",
+   "b": "Atrial septal defect",
+   "discriminator": "VSD: pansystolic murmur at lower left sternal edge; ASD: ejection murmur at upper left sternal edge with a fixed split second sound"
+  },
+  {
+   "a": "Patent ductus arteriosus",
+   "b": "Ventricular septal defect",
+   "discriminator": "PDA: continuous murmur below the left clavicle with bounding pulses; VSD: pansystolic murmur lower down"
+  },
+  {
+   "a": "Tetralogy of Fallot",
+   "b": "Transposition of the great arteries",
+   "discriminator": "Tetralogy: cyanosis increases over months with spells and a boot-shaped heart; TGA: severe cyanosis in the first days with an egg-on-side heart"
+  },
+  {
+   "a": "Coarctation of the aorta",
+   "b": "Paediatric hypertension",
+   "discriminator": "Coarctation is a structural cause; check femoral pulses and leg BP in every hypertensive child"
+  },
+  {
+   "a": "Bronchiolitis",
+   "b": "Asthma",
+   "discriminator": "Bronchiolitis is a first viral episode in infants; recurrent wheeze in older children with atopy suggests asthma"
+  },
+  {
+   "a": "Bronchiolitis",
+   "b": "Pneumonia",
+   "discriminator": "Bronchiolitis: infant, wheeze with crackles after coryza, afebrile or low fever; pneumonia: higher fever, focal signs, consolidation"
+  },
+  {
+   "a": "Empyema thoracis",
+   "b": "Pneumonia",
+   "discriminator": "Persistent fever after 48–72 hours of antibiotics with dullness suggests empyema complicating pneumonia"
+  },
+  {
+   "a": "Measles",
+   "b": "Rubella",
+   "discriminator": "Measles: high fever, cough, coryza, conjunctivitis, Koplik spots, a sick child; rubella: mild, postauricular nodes, short rash"
+  },
+  {
+   "a": "Measles",
+   "b": "Kawasaki disease",
+   "discriminator": "Measles has cough, coryza and Koplik spots; Kawasaki has non-purulent conjunctivitis, red cracked lips and swollen hands without cough"
+  },
+  {
+   "a": "Mumps",
+   "b": "Salivary gland disorders",
+   "discriminator": "Mumps parotitis is bilateral with fever in an unvaccinated child; bacterial parotitis is unilateral with pus from the duct"
+  },
+  {
+   "a": "Pertussis",
+   "b": "Bronchiolitis",
+   "discriminator": "Pertussis: paroxysmal cough with whoop or apnoea, few chest signs between bouts, lymphocytosis; bronchiolitis: wheeze and crackles"
+  },
+  {
+   "a": "Diphtheria",
+   "b": "Croup",
+   "discriminator": "Diphtheria: grey adherent membrane, toxic child, bull neck; croup: barking cough, no membrane, well between episodes"
+  },
+  {
+   "a": "Tetanus",
+   "b": "Neonatal seizures",
+   "discriminator": "Tetanus spasms are triggered by touch with preserved consciousness and trismus; seizures are unprovoked"
+  },
+  {
+   "a": "Hereditary spherocytosis",
+   "b": "G6PD deficiency",
+   "discriminator": "Spherocytosis: chronic haemolysis with splenomegaly and spherocytes; G6PD: episodic haemolysis after triggers with bite and blister cells"
+  },
+  {
+   "a": "Hereditary spherocytosis",
+   "b": "Thalassaemia",
+   "discriminator": "Spherocytosis has high MCHC and spherocytes; thalassaemia has low MCV, target cells and raised HbF or HbA2"
+  },
+  {
+   "a": "G6PD deficiency",
+   "b": "Neonatal hyperbilirubinaemia",
+   "discriminator": "Severe early neonatal jaundice in a boy should prompt a G6PD test"
+  },
+  {
+   "a": "Spinal muscular atrophy",
+   "b": "Cerebral palsy",
+   "discriminator": "SMA: alert, weak, areflexic with fasciculations; hypotonic cerebral palsy: reflexes preserved, delayed social and motor development"
+  },
+  {
+   "a": "Congenital hypothyroidism",
+   "b": "Down syndrome",
+   "discriminator": "Both cause hypotonia, large tongue and umbilical hernia; Down syndrome has typical facies; check thyroid in Down syndrome too"
+  },
+  {
+   "a": "Congenital adrenal hyperplasia",
+   "b": "Acute gastroenteritis",
+   "discriminator": "Vomiting and dehydration at 1–3 weeks with high potassium suggests salt-wasting CAH, not gastroenteritis"
+  },
+  {
+   "a": "Coeliac disease",
+   "b": "Cystic fibrosis",
+   "discriminator": "Coeliac: gluten-related, tTG positive, no chest disease; cystic fibrosis: chest infections, raised sweat chloride, pancreatic insufficiency"
+  },
+  {
+   "a": "Abdominal wall defects",
+   "b": "Congenital diaphragmatic hernia",
+   "discriminator": "Abdominal wall defects are visible bowel outside the abdomen; CDH has bowel inside the chest with respiratory distress"
+  },
+  {
+   "a": "Retinopathy of prematurity",
+   "b": "Oxygen toxicity",
+   "discriminator": "Unmonitored oxygen is one ROP risk; screening is by gestation and weight, treatment by laser or anti-VEGF"
+  }
+ ],
+ "presentations": [
+  {
+   "id": "neonate-unwell",
+   "causes": [
+    "Bilirubin encephalopathy",
+    "Necrotising enterocolitis",
+    "Congenital diaphragmatic hernia",
+    "Transposition of the great arteries",
+    "Congenital adrenal hyperplasia",
+    "Tetanus"
+   ]
+  },
+  {
+   "id": "jaundice",
+   "causes": [
+    "Biliary atresia",
+    "Hereditary spherocytosis",
+    "G6PD deficiency"
+   ]
+  },
+  {
+   "id": "breathlessness",
+   "causes": [
+    "Hyaline membrane disease",
+    "Transient tachypnoea of the newborn",
+    "Meconium aspiration syndrome",
+    "Bronchiolitis",
+    "Ventricular septal defect",
+    "Empyema thoracis"
+   ]
+  },
+  {
+   "id": "wheeze-stridor",
+   "causes": [
+    "Bronchiolitis",
+    "Diphtheria"
+   ]
+  },
+  {
+   "id": "cough",
+   "causes": [
+    "Pertussis",
+    "Cystic fibrosis",
+    "Measles"
+   ]
+  },
+  {
+   "id": "fever-rash",
+   "causes": [
+    "Measles",
+    "Rubella"
+   ]
+  },
+  {
+   "id": "anaemia",
+   "causes": [
+    "Hereditary spherocytosis",
+    "G6PD deficiency"
+   ]
+  },
+  {
+   "id": "splenomegaly",
+   "causes": [
+    "Hereditary spherocytosis"
+   ]
+  },
+  {
+   "id": "child-poor-growth",
+   "causes": [
+    "Coeliac disease",
+    "Cystic fibrosis",
+    "Ventricular septal defect"
+   ]
+  },
+  {
+   "id": "diarrhoea",
+   "causes": [
+    "Coeliac disease",
+    "Cystic fibrosis"
+   ]
+  },
+  {
+   "id": "child-delay",
+   "causes": [
+    "Spinal muscular atrophy",
+    "Congenital hypothyroidism"
+   ]
+  },
+  {
+   "id": "visual-loss",
+   "causes": [
+    "Retinopathy of prematurity"
+   ]
+  },
+  {
+   "id": "hypertension",
+   "causes": [
+    "Coarctation of the aorta"
+   ]
+  },
+  {
+   "id": "palpitations",
+   "causes": [
+    "Atrial septal defect",
+    "Patent ductus arteriosus"
+   ]
+  },
+  {
+   "id": "neck-swelling",
+   "causes": [
+    "Mumps"
+   ]
+  },
+  {
+   "id": "scrotal-swelling",
+   "causes": [
+    "Mumps"
+   ]
+  },
+  {
+   "id": "gi-bleeding",
+   "causes": [
+    "Necrotising enterocolitis"
+   ]
+  },
+  {
+   "id": "seizures",
+   "causes": [
+    "Bilirubin encephalopathy",
+    "Tetanus"
+   ]
+  },
+  {
+   "id": "weakness-limbs",
+   "causes": [
+    "Spinal muscular atrophy",
+    "Diphtheria"
+   ]
+  },
+  {
+   "id": "electrolyte",
+   "causes": [
+    "Congenital adrenal hyperplasia"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,429 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-surgery-links-2026-11-25",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "Subject linkage review of General Surgery: concepts with no prerequisite link inside the subject. Links added between existing concepts only, anchored on the SU topic each concept sits in.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Wound care",
+   "concept": "Injury report",
+   "strength": "helpful",
+   "reason": "Injury reports record the wounds found and their care"
+  },
+  {
+   "prerequisite": "Soft tissue injuries",
+   "concept": "Injury report",
+   "strength": "helpful",
+   "reason": "The report describes the type and extent of soft tissue injury"
+  },
+  {
+   "prerequisite": "Investigations in surgical patients",
+   "concept": "Surgical oncology",
+   "strength": "helpful",
+   "reason": "Cancer staging and work-up use the standard surgical investigations"
+  },
+  {
+   "prerequisite": "Surgical oncology",
+   "concept": "Breast cancer",
+   "strength": "helpful",
+   "reason": "Breast cancer care follows general surgical oncology principles (staging, multimodal treatment)"
+  },
+  {
+   "prerequisite": "Investigations in surgical patients",
+   "concept": "Diagnostic test counselling",
+   "strength": "essential",
+   "reason": "Counselling about a test needs knowing what the test shows and its risks"
+  },
+  {
+   "prerequisite": "Informed consent",
+   "concept": "Diagnostic test counselling",
+   "strength": "helpful",
+   "reason": "Test counselling uses the same consent principles"
+  },
+  {
+   "prerequisite": "Pain management",
+   "concept": "Perioperative care",
+   "strength": "helpful",
+   "reason": "Postoperative analgesia is part of perioperative care"
+  },
+  {
+   "prerequisite": "Malnutrition in surgical patients",
+   "concept": "Nutritional support",
+   "strength": "essential",
+   "reason": "Nutritional support is given to malnourished surgical patients"
+  },
+  {
+   "prerequisite": "Nutritional support",
+   "concept": "Perioperative care",
+   "strength": "helpful",
+   "reason": "Pre- and postoperative nutrition is part of perioperative care"
+  },
+  {
+   "prerequisite": "Organ donation",
+   "concept": "Organ transplantation",
+   "strength": "essential",
+   "reason": "Transplantation depends on donated organs"
+  },
+  {
+   "prerequisite": "Surgical incisions and instruments",
+   "concept": "Minor surgical procedures",
+   "strength": "essential",
+   "reason": "Minor procedures use the basic incisions and instruments"
+  },
+  {
+   "prerequisite": "Aseptic technique",
+   "concept": "Surgical incisions and instruments",
+   "strength": "helpful",
+   "reason": "Instruments are handled under aseptic technique"
+  },
+  {
+   "prerequisite": "Aseptic technique",
+   "concept": "Biomedical waste management",
+   "strength": "helpful",
+   "reason": "Safe disposal of sharps and contaminated waste follows asepsis and infection control"
+  },
+  {
+   "prerequisite": "Prehospital trauma care",
+   "concept": "Chest trauma",
+   "strength": "helpful",
+   "reason": "Chest injuries are first assessed and managed in the primary survey"
+  },
+  {
+   "prerequisite": "Airway management",
+   "concept": "Chest trauma",
+   "strength": "helpful",
+   "reason": "Airway and breathing come first in chest trauma"
+  },
+  {
+   "prerequisite": "Examination of a swelling",
+   "concept": "Skin tumours",
+   "strength": "essential",
+   "reason": "Skin tumours are assessed with the standard examination of a swelling"
+  },
+  {
+   "prerequisite": "Skin tumours",
+   "concept": "Head and neck cancer",
+   "strength": "helpful",
+   "reason": "Many head and neck cancers start as skin or mucosal squamous lesions"
+  },
+  {
+   "prerequisite": "Examination of a swelling",
+   "concept": "Salivary gland disorders",
+   "strength": "essential",
+   "reason": "Salivary swellings are assessed by examination of a swelling"
+  },
+  {
+   "prerequisite": "Examination of a swelling",
+   "concept": "Lymphadenopathy",
+   "strength": "essential",
+   "reason": "Enlarged nodes are examined as swellings"
+  },
+  {
+   "prerequisite": "Lymphatic system examination",
+   "concept": "Lymphadenopathy",
+   "strength": "essential",
+   "reason": "Lymphadenopathy is found on lymphatic system examination"
+  },
+  {
+   "prerequisite": "Lymphadenopathy",
+   "concept": "Head and neck cancer",
+   "strength": "helpful",
+   "reason": "Neck node enlargement is often the first sign of head and neck cancer"
+  },
+  {
+   "prerequisite": "Surgical oncology",
+   "concept": "Head and neck cancer",
+   "strength": "helpful",
+   "reason": "Head and neck cancer follows surgical oncology principles"
+  },
+  {
+   "prerequisite": "Minor surgical procedures",
+   "concept": "Cleft lip and palate",
+   "strength": "helpful",
+   "reason": "Cleft repair builds on basic surgical technique and wound healing"
+  },
+  {
+   "prerequisite": "Wound healing",
+   "concept": "Cleft lip and palate",
+   "strength": "helpful",
+   "reason": "Cleft repair outcome depends on wound healing and scarring"
+  },
+  {
+   "prerequisite": "Thyroid gland",
+   "concept": "Parathyroid glands",
+   "strength": "helpful",
+   "reason": "The parathyroids lie behind the thyroid and share its blood supply"
+  },
+  {
+   "prerequisite": "Parathyroid glands",
+   "concept": "Hyperparathyroidism",
+   "strength": "essential",
+   "reason": "Hyperparathyroidism is overactivity of the parathyroid glands"
+  },
+  {
+   "prerequisite": "Parathyroid glands",
+   "concept": "Hypoparathyroidism",
+   "strength": "essential",
+   "reason": "Hypoparathyroidism is underactivity of the parathyroid glands"
+  },
+  {
+   "prerequisite": "Thyroid neoplasms",
+   "concept": "Hypoparathyroidism",
+   "strength": "helpful",
+   "reason": "Post-thyroidectomy hypocalcaemia is the commonest cause of hypoparathyroidism"
+  },
+  {
+   "prerequisite": "Hyperparathyroidism",
+   "concept": "Urolithiasis",
+   "strength": "helpful",
+   "reason": "Hypercalcaemia from hyperparathyroidism causes renal stones"
+  },
+  {
+   "prerequisite": "Abdominal examination",
+   "concept": "Pancreatitis",
+   "strength": "helpful",
+   "reason": "Epigastric tenderness and Cullen/Grey Turner signs are found on abdominal examination"
+  },
+  {
+   "prerequisite": "Biliary tract disease",
+   "concept": "Pancreatitis",
+   "strength": "essential",
+   "reason": "Gallstones are the commonest cause of acute pancreatitis in India"
+  },
+  {
+   "prerequisite": "Pancreatitis",
+   "concept": "Peritonitis",
+   "strength": "helpful",
+   "reason": "Severe pancreatitis causes chemical peritonitis"
+  },
+  {
+   "prerequisite": "Adrenal tumours",
+   "concept": "Pancreatic endocrine tumours",
+   "strength": "helpful",
+   "reason": "Both are functioning endocrine tumours; MEN syndromes link them"
+  },
+  {
+   "prerequisite": "Hyperparathyroidism",
+   "concept": "Pancreatic endocrine tumours",
+   "strength": "helpful",
+   "reason": "MEN 1 combines hyperparathyroidism with pancreatic endocrine tumours"
+  },
+  {
+   "prerequisite": "Chest trauma",
+   "concept": "Cardiac surgery",
+   "strength": "helpful",
+   "reason": "Cardiac tamponade and great-vessel injury from chest trauma need cardiothoracic surgery"
+  },
+  {
+   "prerequisite": "Lymphadenopathy",
+   "concept": "Mediastinal disorders",
+   "strength": "helpful",
+   "reason": "Lymphoma and nodal disease are common mediastinal masses"
+  },
+  {
+   "prerequisite": "Surgical oncology",
+   "concept": "Lung carcinoma",
+   "strength": "helpful",
+   "reason": "Lung cancer resection follows surgical oncology principles"
+  },
+  {
+   "prerequisite": "Mediastinal disorders",
+   "concept": "Lung carcinoma",
+   "strength": "helpful",
+   "reason": "Mediastinal node spread decides resectability of lung cancer"
+  },
+  {
+   "prerequisite": "Peripheral vascular examination",
+   "concept": "Peripheral arterial disease",
+   "strength": "essential",
+   "reason": "Pulses, ABI and limb signs identify arterial disease"
+  },
+  {
+   "prerequisite": "Peripheral vascular examination",
+   "concept": "Varicose veins",
+   "strength": "essential",
+   "reason": "Varicose veins are assessed by venous examination (Trendelenburg, tourniquet tests)"
+  },
+  {
+   "prerequisite": "Peripheral vascular examination",
+   "concept": "Vasospastic disorders",
+   "strength": "essential",
+   "reason": "Raynaud colour changes and pulses are assessed on vascular examination"
+  },
+  {
+   "prerequisite": "Vasospastic disorders",
+   "concept": "Gangrene",
+   "strength": "helpful",
+   "reason": "Severe vasospasm can cause digital ulcers and gangrene"
+  },
+  {
+   "prerequisite": "Lymphatic system examination",
+   "concept": "Lymphoedema",
+   "strength": "essential",
+   "reason": "Lymphoedema is identified by limb and node examination (Stemmer sign)"
+  },
+  {
+   "prerequisite": "Lymphangitis",
+   "concept": "Lymphoedema",
+   "strength": "helpful",
+   "reason": "Recurrent lymphangitis damages lymphatics and causes lymphoedema"
+  },
+  {
+   "prerequisite": "Abdominal examination",
+   "concept": "Hernia",
+   "strength": "essential",
+   "reason": "Hernias are found by examining the groin and abdominal wall"
+  },
+  {
+   "prerequisite": "Abdominal examination",
+   "concept": "Liver",
+   "strength": "helpful",
+   "reason": "Liver size and surface are assessed by abdominal examination"
+  },
+  {
+   "prerequisite": "Abdominal examination",
+   "concept": "Spleen",
+   "strength": "helpful",
+   "reason": "Splenomegaly is detected by abdominal examination"
+  },
+  {
+   "prerequisite": "Liver",
+   "concept": "Biliary tract disease",
+   "strength": "helpful",
+   "reason": "Biliary disease affects bile flow from the liver"
+  },
+  {
+   "prerequisite": "Abdominal examination",
+   "concept": "Peritonitis",
+   "strength": "essential",
+   "reason": "Guarding and rebound on examination point to peritonitis"
+  },
+  {
+   "prerequisite": "Appendicitis",
+   "concept": "Peritonitis",
+   "strength": "helpful",
+   "reason": "Perforated appendicitis is a common cause of peritonitis"
+  },
+  {
+   "prerequisite": "Abdominal examination",
+   "concept": "Retroperitoneal and mesenteric lesions",
+   "strength": "helpful",
+   "reason": "These lesions present as deep abdominal masses on examination"
+  },
+  {
+   "prerequisite": "Abdominal examination",
+   "concept": "Appendicitis",
+   "strength": "essential",
+   "reason": "Appendicitis is diagnosed by clinical examination (McBurney tenderness, Rovsing sign)"
+  },
+  {
+   "prerequisite": "Abdominal examination",
+   "concept": "Biliary tract disease",
+   "strength": "essential",
+   "reason": "Murphy sign and right upper quadrant tenderness are found on examination"
+  },
+  {
+   "prerequisite": "Investigations in surgical patients",
+   "concept": "Haematuria",
+   "strength": "helpful",
+   "reason": "Haematuria needs urinalysis, imaging and cystoscopy"
+  },
+  {
+   "prerequisite": "Haematuria",
+   "concept": "Urothelial carcinoma",
+   "strength": "essential",
+   "reason": "Painless haematuria is the key presentation of urothelial carcinoma"
+  },
+  {
+   "prerequisite": "Haematuria",
+   "concept": "Renal tumours",
+   "strength": "helpful",
+   "reason": "Haematuria is a common presentation of renal cell carcinoma"
+  },
+  {
+   "prerequisite": "Congenital urinary tract anomalies",
+   "concept": "Hydronephrosis",
+   "strength": "helpful",
+   "reason": "PUJ obstruction and posterior urethral valves cause hydronephrosis"
+  },
+  {
+   "prerequisite": "Urinary tract infection",
+   "concept": "Urethral stricture",
+   "strength": "helpful",
+   "reason": "Infection is one cause of urethral stricture"
+  },
+  {
+   "prerequisite": "Urethral stricture",
+   "concept": "Urinary retention",
+   "strength": "helpful",
+   "reason": "Stricture causes obstruction and retention"
+  },
+  {
+   "prerequisite": "Digital rectal examination",
+   "concept": "Prostate cancer",
+   "strength": "essential",
+   "reason": "A hard, nodular prostate on DRE suggests cancer"
+  },
+  {
+   "prerequisite": "Benign prostatic hyperplasia",
+   "concept": "Prostate cancer",
+   "strength": "helpful",
+   "reason": "Both enlarge the prostate and cause lower urinary symptoms; PSA and DRE separate them"
+  },
+  {
+   "prerequisite": "Phimosis and paraphimosis",
+   "concept": "Penile carcinoma",
+   "strength": "helpful",
+   "reason": "Phimosis with poor hygiene is a risk factor for penile carcinoma"
+  },
+  {
+   "prerequisite": "Examination of a swelling",
+   "concept": "Hydrocele",
+   "strength": "essential",
+   "reason": "Scrotal swellings are assessed by examination (transillumination, getting above it)"
+  },
+  {
+   "prerequisite": "Examination of a swelling",
+   "concept": "Varicocele",
+   "strength": "helpful",
+   "reason": "Varicocele feels like a bag of worms on examination"
+  },
+  {
+   "prerequisite": "Examination of a swelling",
+   "concept": "Testicular tumours",
+   "strength": "essential",
+   "reason": "A hard painless testicular lump on examination suggests tumour"
+  },
+  {
+   "prerequisite": "Undescended testis",
+   "concept": "Testicular tumours",
+   "strength": "essential",
+   "reason": "Undescended testis raises testicular cancer risk"
+  },
+  {
+   "prerequisite": "Undescended testis",
+   "concept": "Acute scrotum",
+   "strength": "helpful",
+   "reason": "An undescended testis is prone to torsion"
+  },
+  {
+   "prerequisite": "Hydrocele",
+   "concept": "Testicular tumours",
+   "strength": "helpful",
+   "reason": "A secondary hydrocele can hide a testicular tumour"
+  },
+  {
+   "prerequisite": "Hernia",
+   "concept": "Hydrocele",
+   "strength": "helpful",
+   "reason": "Inguinal hernia and hydrocele are separated by getting above the swelling"
+  },
+  {
+   "prerequisite": "Varicocele",
+   "concept": "Renal tumours",
+   "strength": "helpful",
+   "reason": "A new left varicocele in an older man may be from a renal tumour"
+  }
+ ]
+}

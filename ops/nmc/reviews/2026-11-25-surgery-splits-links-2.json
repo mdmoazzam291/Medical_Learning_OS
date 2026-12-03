@@ -1,0 +1,57 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-surgery-splits-links-2-2026-11-25",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "In-subject links so every accepted Surgery split concept links inside General Surgery.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Head and neck cancer",
+   "concept": "Oral premalignant lesions",
+   "strength": "helpful",
+   "reason": "Oral premalignant lesions are the precursors of oral cavity cancer"
+  },
+  {
+   "prerequisite": "Gangrene",
+   "concept": "Gas gangrene",
+   "strength": "essential",
+   "reason": "Gas gangrene is the clostridial form of wet gangrene"
+  },
+  {
+   "prerequisite": "Hernia",
+   "concept": "Inguinal hernia",
+   "strength": "essential",
+   "reason": "Inguinal hernia is the commonest hernia"
+  },
+  {
+   "prerequisite": "Hernia",
+   "concept": "Femoral hernia",
+   "strength": "essential",
+   "reason": "Femoral hernia follows general hernia principles"
+  },
+  {
+   "prerequisite": "Surgical disorders of the stomach",
+   "concept": "Gastric outlet obstruction",
+   "strength": "essential",
+   "reason": "Outlet obstruction is a key surgical stomach disorder"
+  },
+  {
+   "prerequisite": "Undescended testis",
+   "concept": "Testicular torsion",
+   "strength": "helpful",
+   "reason": "An undescended testis is prone to torsion"
+  },
+  {
+   "prerequisite": "Urinary tract infection",
+   "concept": "Epididymo-orchitis",
+   "strength": "helpful",
+   "reason": "Urinary organisms cause epididymo-orchitis in older men"
+  },
+  {
+   "prerequisite": "Oesophagus",
+   "concept": "Oesophageal cancer",
+   "strength": "essential",
+   "reason": "Oesophageal anatomy and lymph drainage decide spread and resection"
+  }
+ ]
+}

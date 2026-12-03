@@ -1,0 +1,721 @@
+{
+ "schemaVersion": 1,
+ "batchId": "nmc-microbiology-concepts-splits-v1-20261126",
+ "subjectId": "microbiology",
+ "subjectIds": [
+  "microbiology"
+ ],
+ "scopeCodes": [
+  "MI 5.3",
+  "MI 3.4",
+  "MI 7.1",
+  "MI 8.2",
+  "MI 6.1",
+  "MI 9.2",
+  "MI 9.4",
+  "MI 4.7",
+  "MI 4.8"
+ ],
+ "sourceEdition": "nmc-cbme-2024-09-12",
+ "sourceSha256": "aa601690b9e92b74f7412973a70969539e93210b41829018f052059bbf5ae23c",
+ "status": "draft-batch-awaiting-admin-acceptance",
+ "attestation": "identity-and-classification-reviewed-not-medical-or-learner-release",
+ "counts": {
+  "concepts": 10,
+  "newConcepts": 10,
+  "reusedAcceptedIdentities": 0,
+  "objectives": 15,
+  "sourceRows": 9,
+  "umbrellas": 0,
+  "flagged": 10
+ },
+ "learnerActivation": false,
+ "clinicalApproval": false,
+ "conceptTypes": [
+  "structure",
+  "function",
+  "disorder",
+  "clinical-finding",
+  "investigation",
+  "clinical-skill",
+  "intervention",
+  "field"
+ ],
+ "concepts": [
+  {
+   "conceptKey": "nmc-concept:70ac4cce56638833",
+   "existingConceptId": null,
+   "document": {
+    "label": "Staphylococcal infections",
+    "aliases": [
+     "Staphylococcus aureus infections",
+     "Staphylococcal disease"
+    ],
+    "classification": {
+     "subjects": [
+      "microbiology"
+     ],
+     "systems": [
+      "immune"
+     ],
+     "organs": [
+      "skin",
+      "heart"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): MI 5.3 p.211 nmc-2024-ref:ffc42179964594b974f47d10585b68ba82cbc6f8ea3c53743a8eca0e8137f534; MI 3.4 p.208 nmc-2024-ref:a9cbfb625d18c7f33d7eca7c4fd126ce20480a08b92415fbbb5a76575b744e20",
+    "changeReason": "Microbiology concept batch splits-v1: canonical concept for NMC Microbiology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "MI 5.3",
+    "MI 3.4"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:17e961dd9e778d6a",
+   "existingConceptId": null,
+   "document": {
+    "label": "Streptococcal infections",
+    "aliases": [
+     "Streptococcus pyogenes infections",
+     "Group A streptococcal infections"
+    ],
+    "classification": {
+     "subjects": [
+      "microbiology"
+     ],
+     "systems": [
+      "immune"
+     ],
+     "organs": [
+      "skin",
+      "pharynx"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): MI 5.3 p.211 nmc-2024-ref:ffc42179964594b974f47d10585b68ba82cbc6f8ea3c53743a8eca0e8137f534; MI 7.1 p.211 nmc-2024-ref:dbb0ed68638624fad3b303b43f359d675ba671696eab145c8204ac4032f41407",
+    "changeReason": "Microbiology concept batch splits-v1: canonical concept for NMC Microbiology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "MI 5.3",
+    "MI 7.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:9c1a73a96fc027bd",
+   "existingConceptId": null,
+   "document": {
+    "label": "Gonorrhoea",
+    "aliases": [
+     "Gonococcal infection",
+     "Neisseria gonorrhoeae infection"
+    ],
+    "classification": {
+     "subjects": [
+      "microbiology"
+     ],
+     "systems": [
+      "immune"
+     ],
+     "organs": [
+      "urethra",
+      "cervix"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): MI 8.2 p.212 nmc-2024-ref:e9af4329a314e4bade8c00066a88cf66d43825c9d2519e1c61008a2ba2a23cc1",
+    "changeReason": "Microbiology concept batch splits-v1: canonical concept for NMC Microbiology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "MI 8.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:e6ea1b465388cfd0",
+   "existingConceptId": null,
+   "document": {
+    "label": "Chlamydial infections",
+    "aliases": [
+     "Chlamydia trachomatis infection",
+     "Genital chlamydia"
+    ],
+    "classification": {
+     "subjects": [
+      "microbiology"
+     ],
+     "systems": [
+      "immune"
+     ],
+     "organs": [
+      "urethra",
+      "cervix"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): MI 8.2 p.212 nmc-2024-ref:e9af4329a314e4bade8c00066a88cf66d43825c9d2519e1c61008a2ba2a23cc1",
+    "changeReason": "Microbiology concept batch splits-v1: canonical concept for NMC Microbiology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "MI 8.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:ef0ee7fc0399ad69",
+   "existingConceptId": null,
+   "document": {
+    "label": "Meningococcal disease",
+    "aliases": [
+     "Meningococcal infection",
+     "Meningococcaemia"
+    ],
+    "classification": {
+     "subjects": [
+      "microbiology"
+     ],
+     "systems": [
+      "immune"
+     ],
+     "organs": [
+      "meninges",
+      "blood"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): MI 6.1 p.211 nmc-2024-ref:2192f181c5ffa328da3475110bbd81386e5a7e032c27763d1555b3717732ddac",
+    "changeReason": "Microbiology concept batch splits-v1: canonical concept for NMC Microbiology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "MI 6.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:7981c3f642c680e1",
+   "existingConceptId": null,
+   "document": {
+    "label": "Cryptococcosis",
+    "aliases": [
+     "Cryptococcal meningitis"
+    ],
+    "classification": {
+     "subjects": [
+      "microbiology"
+     ],
+     "systems": [
+      "immune"
+     ],
+     "organs": [
+      "meninges",
+      "lung"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): MI 6.1 p.211 nmc-2024-ref:2192f181c5ffa328da3475110bbd81386e5a7e032c27763d1555b3717732ddac; MI 9.2 p.212 nmc-2024-ref:024164cd3026557ed677a87ea680580cd18d12f2861a3109430faee4f8a550fa",
+    "changeReason": "Microbiology concept batch splits-v1: canonical concept for NMC Microbiology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "MI 6.1",
+    "MI 9.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:64092de8905ada83",
+   "existingConceptId": null,
+   "document": {
+    "label": "Mucormycosis",
+    "aliases": [
+     "Zygomycosis",
+     "Black fungus"
+    ],
+    "classification": {
+     "subjects": [
+      "microbiology"
+     ],
+     "systems": [
+      "immune"
+     ],
+     "organs": [
+      "nose",
+      "paranasal-sinuses",
+      "brain"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): MI 9.2 p.212 nmc-2024-ref:024164cd3026557ed677a87ea680580cd18d12f2861a3109430faee4f8a550fa",
+    "changeReason": "Microbiology concept batch splits-v1: canonical concept for NMC Microbiology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "MI 9.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:bcabbeb0537cc0f6",
+   "existingConceptId": null,
+   "document": {
+    "label": "Toxoplasmosis",
+    "aliases": [
+     "Toxoplasma infection"
+    ],
+    "classification": {
+     "subjects": [
+      "microbiology"
+     ],
+     "systems": [
+      "immune"
+     ],
+     "organs": [
+      "brain",
+      "placenta"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): MI 9.2 p.212 nmc-2024-ref:024164cd3026557ed677a87ea680580cd18d12f2861a3109430faee4f8a550fa",
+    "changeReason": "Microbiology concept batch splits-v1: canonical concept for NMC Microbiology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "MI 9.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:b02afa8c5721fb39",
+   "existingConceptId": null,
+   "document": {
+    "label": "Epstein-Barr virus infection",
+    "aliases": [
+     "Infectious mononucleosis",
+     "EBV infection",
+     "Glandular fever"
+    ],
+    "classification": {
+     "subjects": [
+      "microbiology"
+     ],
+     "systems": [
+      "immune"
+     ],
+     "organs": [
+      "pharynx",
+      "lymph-nodes"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): MI 7.1 p.211 nmc-2024-ref:dbb0ed68638624fad3b303b43f359d675ba671696eab145c8204ac4032f41407; MI 9.4 p.212 nmc-2024-ref:0224b2af1abd9f1cd39ac315581dec0eb0866efd6c4a8731c74e04f21537f97f",
+    "changeReason": "Microbiology concept batch splits-v1: canonical concept for NMC Microbiology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "MI 7.1",
+    "MI 9.4"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:7752761e4396d692",
+   "existingConceptId": null,
+   "document": {
+    "label": "Hepatitis B",
+    "aliases": [
+     "HBV infection",
+     "Hepatitis B virus infection"
+    ],
+    "classification": {
+     "subjects": [
+      "microbiology"
+     ],
+     "systems": [
+      "immune"
+     ],
+     "organs": [
+      "liver"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): MI 4.7 p.210 nmc-2024-ref:8300025d3e128965441a07cfc240a452b50a326da178593e6b405ba1725509cd; MI 4.8 p.210 nmc-2024-ref:a98daa2a27060984baba8ae5fadaf238e6d02e95486c73e9fc4945d63444868f",
+    "changeReason": "Microbiology concept batch splits-v1: canonical concept for NMC Microbiology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "MI 4.7",
+    "MI 4.8"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  }
+ ],
+ "objectives": [
+  {
+   "objectiveVersionId": "lo:70ac4cce56638833:mechanism:a3ae1a85@1",
+   "conceptKey": "nmc-concept:70ac4cce56638833",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:ffc42179964594b974f47d10585b68ba82cbc6f8ea3c53743a8eca0e8137f534",
+   "code": "MI 5.3",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe Staphylococcus aureus skin and soft tissue infections, toxin-mediated disease and MRSA.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 211,
+   "sourceBodySha256": "6cb9d81ba8b6c456677c5923867f5b23cf8196220faa4e12f20cd71f72515f2e",
+   "descriptionSha256": "43d4dcf976a1ff19985f00933d3c09ceb25794b2e11719e2956dda7b1eda85c0",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:70ac4cce56638833:mechanism:5fbfe453@1",
+   "conceptKey": "nmc-concept:70ac4cce56638833",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:a9cbfb625d18c7f33d7eca7c4fd126ce20480a08b92415fbbb5a76575b744e20",
+   "code": "MI 3.4",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe Staphylococcus aureus as a cause of acute infective endocarditis and its laboratory identification.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 208,
+   "sourceBodySha256": "1fd828f8e4c1be41ac22136fab027027b7afd57a56827b3a66383e8af9302a18",
+   "descriptionSha256": "ce377db385886c41e0f54d9227bb9f2d8c6fd096c7cba7689df016062158338d",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:17e961dd9e778d6a:mechanism:46d0a10a@1",
+   "conceptKey": "nmc-concept:17e961dd9e778d6a",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:ffc42179964594b974f47d10585b68ba82cbc6f8ea3c53743a8eca0e8137f534",
+   "code": "MI 5.3",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe group A streptococcal skin infections (impetigo, erysipelas, cellulitis) and their laboratory diagnosis.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 211,
+   "sourceBodySha256": "6cb9d81ba8b6c456677c5923867f5b23cf8196220faa4e12f20cd71f72515f2e",
+   "descriptionSha256": "43d4dcf976a1ff19985f00933d3c09ceb25794b2e11719e2956dda7b1eda85c0",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:17e961dd9e778d6a:mechanism:8e5d422c@1",
+   "conceptKey": "nmc-concept:17e961dd9e778d6a",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:dbb0ed68638624fad3b303b43f359d675ba671696eab145c8204ac4032f41407",
+   "code": "MI 7.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe streptococcal pharyngitis, its post-streptococcal sequelae and diagnosis.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 211,
+   "sourceBodySha256": "69ebbc2e01d3b16dab6eb3979a2c724ff74ca7ff659c49d284d73f71f6a824af",
+   "descriptionSha256": "66088dd29d2ce35798484afe00d976381f79d50697ca2a94b57dcfd710371985",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:9c1a73a96fc027bd:mechanism:6ed2c093@1",
+   "conceptKey": "nmc-concept:9c1a73a96fc027bd",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:e9af4329a314e4bade8c00066a88cf66d43825c9d2519e1c61008a2ba2a23cc1",
+   "code": "MI 8.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe Neisseria gonorrhoeae infection, Gram-negative intracellular diplococci on smear, culture and treatment.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 212,
+   "sourceBodySha256": "6afbb8d52cecde58f6a5a3763b13d64e3a6c46072b135b838bf78bbfc554a378",
+   "descriptionSha256": "6db2d958aa8d4003146ea70f2852413fea424453ef0245f7a21019b8eb503d90",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:e6ea1b465388cfd0:mechanism:cb4b5c9a@1",
+   "conceptKey": "nmc-concept:e6ea1b465388cfd0",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:e9af4329a314e4bade8c00066a88cf66d43825c9d2519e1c61008a2ba2a23cc1",
+   "code": "MI 8.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe Chlamydia trachomatis genital infection, its complications and nucleic acid amplification testing.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 212,
+   "sourceBodySha256": "6afbb8d52cecde58f6a5a3763b13d64e3a6c46072b135b838bf78bbfc554a378",
+   "descriptionSha256": "6db2d958aa8d4003146ea70f2852413fea424453ef0245f7a21019b8eb503d90",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:ef0ee7fc0399ad69:mechanism:1b52d680@1",
+   "conceptKey": "nmc-concept:ef0ee7fc0399ad69",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:2192f181c5ffa328da3475110bbd81386e5a7e032c27763d1555b3717732ddac",
+   "code": "MI 6.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe Neisseria meningitidis meningitis and septicaemia, purpuric rash, laboratory diagnosis and chemoprophylaxis of contacts.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 211,
+   "sourceBodySha256": "5aa9398a2436b5870470adbb6c0d642641f012c2cafa2b6f7f54f9ac6c5cc4d3",
+   "descriptionSha256": "8351f4391dc159e942a60086a86a83f4a1bf6d85cb73ab80a053a52c3044387d",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:7981c3f642c680e1:mechanism:501aa290@1",
+   "conceptKey": "nmc-concept:7981c3f642c680e1",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:2192f181c5ffa328da3475110bbd81386e5a7e032c27763d1555b3717732ddac",
+   "code": "MI 6.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe cryptococcal meningitis, India ink staining and cryptococcal antigen testing.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 211,
+   "sourceBodySha256": "5aa9398a2436b5870470adbb6c0d642641f012c2cafa2b6f7f54f9ac6c5cc4d3",
+   "descriptionSha256": "8351f4391dc159e942a60086a86a83f4a1bf6d85cb73ab80a053a52c3044387d",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:7981c3f642c680e1:mechanism:14e2fdbf@1",
+   "conceptKey": "nmc-concept:7981c3f642c680e1",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:024164cd3026557ed677a87ea680580cd18d12f2861a3109430faee4f8a550fa",
+   "code": "MI 9.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe cryptococcosis as an opportunistic infection in advanced HIV.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 212,
+   "sourceBodySha256": "3015ee98fd70c60c5eceadcc68c00a4bb2f797ac48a8055bf8f824c5c1212ee5",
+   "descriptionSha256": "95f559f5f777606dd4fe760b59bd95c1b52e8486f0fe4929c08b6d37988a318f",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:64092de8905ada83:mechanism:bcf37e4f@1",
+   "conceptKey": "nmc-concept:64092de8905ada83",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:024164cd3026557ed677a87ea680580cd18d12f2861a3109430faee4f8a550fa",
+   "code": "MI 9.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe rhino-orbito-cerebral mucormycosis in uncontrolled diabetes and steroid use, broad aseptate hyphae on KOH, and urgent treatment.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 212,
+   "sourceBodySha256": "3015ee98fd70c60c5eceadcc68c00a4bb2f797ac48a8055bf8f824c5c1212ee5",
+   "descriptionSha256": "95f559f5f777606dd4fe760b59bd95c1b52e8486f0fe4929c08b6d37988a318f",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:bcabbeb0537cc0f6:mechanism:cbe2eeea@1",
+   "conceptKey": "nmc-concept:bcabbeb0537cc0f6",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:024164cd3026557ed677a87ea680580cd18d12f2861a3109430faee4f8a550fa",
+   "code": "MI 9.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe toxoplasmosis in pregnancy and in HIV (ring-enhancing brain lesions), its transmission and serology.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 212,
+   "sourceBodySha256": "3015ee98fd70c60c5eceadcc68c00a4bb2f797ac48a8055bf8f824c5c1212ee5",
+   "descriptionSha256": "95f559f5f777606dd4fe760b59bd95c1b52e8486f0fe4929c08b6d37988a318f",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:b02afa8c5721fb39:mechanism:02696123@1",
+   "conceptKey": "nmc-concept:b02afa8c5721fb39",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:dbb0ed68638624fad3b303b43f359d675ba671696eab145c8204ac4032f41407",
+   "code": "MI 7.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe infectious mononucleosis: pharyngitis, lymphadenopathy, atypical lymphocytes and heterophile antibody test.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 211,
+   "sourceBodySha256": "69ebbc2e01d3b16dab6eb3979a2c724ff74ca7ff659c49d284d73f71f6a824af",
+   "descriptionSha256": "66088dd29d2ce35798484afe00d976381f79d50697ca2a94b57dcfd710371985",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:b02afa8c5721fb39:mechanism:4f003141@1",
+   "conceptKey": "nmc-concept:b02afa8c5721fb39",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:0224b2af1abd9f1cd39ac315581dec0eb0866efd6c4a8731c74e04f21537f97f",
+   "code": "MI 9.4",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe Epstein-Barr virus as an oncogenic virus (Burkitt lymphoma, nasopharyngeal carcinoma).",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 212,
+   "sourceBodySha256": "bcd2aa6ad21ab0c3b7f035d28b689a64efb86ad5bef47c6af03fa6496b33b28d",
+   "descriptionSha256": "df235bd76a5791ffb775ce50670f76d4dd4f3ed6f2094b4d785cda445ede6308",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:7752761e4396d692:mechanism:9d7ac43f@1",
+   "conceptKey": "nmc-concept:7752761e4396d692",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:8300025d3e128965441a07cfc240a452b50a326da178593e6b405ba1725509cd",
+   "code": "MI 4.7",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe hepatitis B transmission, acute and chronic infection and its complications.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 210,
+   "sourceBodySha256": "c9607eba14f1dbdc35fc5c9b05a3eccb8dc2fe85377a5dc580ae7b079a27eec4",
+   "descriptionSha256": "fc24d94d2dadd0903513f46c3202030ca5fa4c7c845fea479ec05fc12585787a",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:7752761e4396d692:mechanism:0f96f171@1",
+   "conceptKey": "nmc-concept:7752761e4396d692",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:a98daa2a27060984baba8ae5fadaf238e6d02e95486c73e9fc4945d63444868f",
+   "code": "MI 4.8",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Interpret hepatitis B serological markers (HBsAg, anti-HBc IgM, HBeAg, anti-HBs) and describe vaccination.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 210,
+   "sourceBodySha256": "f5bd955a01dbba93aed7d5913c52c33aca0417b56bc4f1c05bed0a80a6815531",
+   "descriptionSha256": "81c4c9d32b671aeb6309e77caaa2eeb207712a589071d33aee59d1566f0ce0a0",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  }
+ ]
+}

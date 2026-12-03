@@ -1,0 +1,387 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-pharmacology-links-2026-11-25",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "Subject linkage review of Pharmacology: concepts with no prerequisite or confusion link inside the subject. Links added between existing concepts only.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Pharmacodynamics",
+   "concept": "Skeletal muscle relaxants",
+   "strength": "helpful",
+   "reason": "Neuromuscular blockers act on nicotinic receptors at the motor end plate"
+  },
+  {
+   "prerequisite": "Cholinergic drugs",
+   "concept": "Skeletal muscle relaxants",
+   "strength": "helpful",
+   "reason": "Anticholinesterases reverse non-depolarising neuromuscular block"
+  },
+  {
+   "prerequisite": "Pharmacodynamics",
+   "concept": "Local anaesthetics",
+   "strength": "helpful",
+   "reason": "Local anaesthetics block voltage-gated sodium channels"
+  },
+  {
+   "prerequisite": "Non-opioid analgesics",
+   "concept": "Antigout drugs",
+   "strength": "helpful",
+   "reason": "NSAIDs and colchicine treat acute gout"
+  },
+  {
+   "prerequisite": "Non-opioid analgesics",
+   "concept": "Antimigraine drugs",
+   "strength": "helpful",
+   "reason": "NSAIDs and paracetamol are first-line for migraine attacks"
+  },
+  {
+   "prerequisite": "Opioid analgesics",
+   "concept": "Substance use disorders",
+   "strength": "helpful",
+   "reason": "Opioid dependence is a key substance use disorder"
+  },
+  {
+   "prerequisite": "Pharmacokinetics",
+   "concept": "Pharmacogenomics",
+   "strength": "essential",
+   "reason": "Genetic variants in drug-metabolising enzymes change kinetics"
+  },
+  {
+   "prerequisite": "Adverse drug reactions",
+   "concept": "Pharmacogenomics",
+   "strength": "helpful",
+   "reason": "Some ADRs are genetically determined (HLA-B*1502 and carbamazepine)"
+  },
+  {
+   "prerequisite": "Pharmacokinetics",
+   "concept": "Antiseizure medicines",
+   "strength": "helpful",
+   "reason": "Enzyme induction and narrow therapeutic range matter for antiseizure drugs"
+  },
+  {
+   "prerequisite": "Therapeutic drug monitoring",
+   "concept": "Antiseizure medicines",
+   "strength": "helpful",
+   "reason": "Phenytoin and other antiseizure drugs need level monitoring"
+  },
+  {
+   "prerequisite": "Cholinergic drugs",
+   "concept": "Antiparkinsonian drugs",
+   "strength": "helpful",
+   "reason": "Anticholinergics are used for tremor; drug-induced parkinsonism links to antipsychotics"
+  },
+  {
+   "prerequisite": "Antipsychotics",
+   "concept": "Antiparkinsonian drugs",
+   "strength": "helpful",
+   "reason": "Antipsychotics cause drug-induced parkinsonism treated with anticholinergics"
+  },
+  {
+   "prerequisite": "Pharmacokinetics",
+   "concept": "Alcohol metabolism",
+   "strength": "essential",
+   "reason": "Alcohol follows zero-order kinetics at usual levels"
+  },
+  {
+   "prerequisite": "Alcohol metabolism",
+   "concept": "Methanol poisoning",
+   "strength": "essential",
+   "reason": "Alcohol dehydrogenase converts methanol to toxic formate; ethanol and fomepizole block it"
+  },
+  {
+   "prerequisite": "Poisoning",
+   "concept": "Methanol poisoning",
+   "strength": "helpful",
+   "reason": "Methanol is an important poisoning"
+  },
+  {
+   "prerequisite": "Pharmacology",
+   "concept": "Haematinics",
+   "strength": "helpful",
+   "reason": "Haematinics are drugs used for deficiency anaemias"
+  },
+  {
+   "prerequisite": "Pharmacodynamics",
+   "concept": "Diuretics",
+   "strength": "helpful",
+   "reason": "Diuretics act on specific nephron transporters"
+  },
+  {
+   "prerequisite": "Diuretics",
+   "concept": "Antihypertensive drugs",
+   "strength": "essential",
+   "reason": "Thiazides are first-line antihypertensives"
+  },
+  {
+   "prerequisite": "Renin-angiotensin system inhibitors",
+   "concept": "Antihypertensive drugs",
+   "strength": "essential",
+   "reason": "ACE inhibitors and ARBs are first-line antihypertensives"
+  },
+  {
+   "prerequisite": "Renin-angiotensin system inhibitors",
+   "concept": "Drugs used in heart failure",
+   "strength": "essential",
+   "reason": "RAS inhibitors improve survival in heart failure"
+  },
+  {
+   "prerequisite": "Diuretics",
+   "concept": "Drugs used in heart failure",
+   "strength": "essential",
+   "reason": "Loop diuretics relieve congestion in heart failure"
+  },
+  {
+   "prerequisite": "Adrenergic drugs",
+   "concept": "Antianginal drugs",
+   "strength": "helpful",
+   "reason": "Beta-blockers are antianginal"
+  },
+  {
+   "prerequisite": "Antihypertensive drugs",
+   "concept": "Antianginal drugs",
+   "strength": "helpful",
+   "reason": "Calcium channel blockers and beta-blockers treat both"
+  },
+  {
+   "prerequisite": "Adrenergic drugs",
+   "concept": "Antiarrhythmic drugs",
+   "strength": "helpful",
+   "reason": "Beta-blockers are class II antiarrhythmics"
+  },
+  {
+   "prerequisite": "Pharmacokinetics",
+   "concept": "Lipid-lowering drugs",
+   "strength": "helpful",
+   "reason": "Statins interact via CYP3A4"
+  },
+  {
+   "prerequisite": "Antihistamines",
+   "concept": "Antitussives",
+   "strength": "helpful",
+   "reason": "Sedating antihistamines are used in cough mixtures"
+  },
+  {
+   "prerequisite": "Opioid analgesics",
+   "concept": "Antitussives",
+   "strength": "helpful",
+   "reason": "Codeine and dextromethorphan act as central antitussives"
+  },
+  {
+   "prerequisite": "Antihistamines",
+   "concept": "Antiulcer drugs",
+   "strength": "helpful",
+   "reason": "H2 blockers act on histamine receptors of parietal cells"
+  },
+  {
+   "prerequisite": "Antihistamines",
+   "concept": "Antiemetics",
+   "strength": "helpful",
+   "reason": "H1 antihistamines treat motion sickness"
+  },
+  {
+   "prerequisite": "Cholinergic drugs",
+   "concept": "Antiemetics",
+   "strength": "helpful",
+   "reason": "Anticholinergics (hyoscine) prevent motion sickness"
+  },
+  {
+   "prerequisite": "Opioid analgesics",
+   "concept": "Antidiarrhoeal drugs",
+   "strength": "helpful",
+   "reason": "Loperamide is an opioid antidiarrhoeal"
+  },
+  {
+   "prerequisite": "Antidiarrhoeal drugs",
+   "concept": "Laxatives",
+   "strength": "helpful",
+   "reason": "Drugs that slow or speed bowel transit are compared"
+  },
+  {
+   "prerequisite": "Corticosteroids",
+   "concept": "Drugs for inflammatory bowel disease",
+   "strength": "essential",
+   "reason": "Steroids induce remission in IBD"
+  },
+  {
+   "prerequisite": "Immunomodulators",
+   "concept": "Drugs for inflammatory bowel disease",
+   "strength": "helpful",
+   "reason": "Thiopurines and biologics maintain IBD remission"
+  },
+  {
+   "prerequisite": "Pharmacokinetics",
+   "concept": "Antidiabetic drugs",
+   "strength": "helpful",
+   "reason": "Renal clearance affects metformin and sulphonylurea safety"
+  },
+  {
+   "prerequisite": "Female sex hormones",
+   "concept": "Antiosteoporotic drugs",
+   "strength": "helpful",
+   "reason": "Oestrogen and SERMs prevent bone loss"
+  },
+  {
+   "prerequisite": "Corticosteroids",
+   "concept": "Antiosteoporotic drugs",
+   "strength": "helpful",
+   "reason": "Long-term steroids cause osteoporosis needing prophylaxis"
+  },
+  {
+   "prerequisite": "Pharmacodynamics",
+   "concept": "Pituitary hormone drugs",
+   "strength": "helpful",
+   "reason": "Hormone analogues act on specific receptors"
+  },
+  {
+   "prerequisite": "Pituitary hormone drugs",
+   "concept": "Corticosteroids",
+   "strength": "helpful",
+   "reason": "ACTH and the HPA axis regulate cortisol"
+  },
+  {
+   "prerequisite": "Pituitary hormone drugs",
+   "concept": "Androgens",
+   "strength": "helpful",
+   "reason": "Gonadotropins regulate testosterone production"
+  },
+  {
+   "prerequisite": "Androgens",
+   "concept": "Drugs for erectile dysfunction",
+   "strength": "helpful",
+   "reason": "Hypogonadism is one cause of erectile dysfunction"
+  },
+  {
+   "prerequisite": "Female sex hormones",
+   "concept": "Contraception",
+   "strength": "essential",
+   "reason": "Hormonal contraceptives use oestrogen and progestogens"
+  },
+  {
+   "prerequisite": "Pituitary hormone drugs",
+   "concept": "Female sex hormones",
+   "strength": "helpful",
+   "reason": "FSH and LH control ovarian hormone production"
+  },
+  {
+   "prerequisite": "Adrenergic drugs",
+   "concept": "Tocolytics",
+   "strength": "helpful",
+   "reason": "Beta-2 agonists were used as tocolytics"
+  },
+  {
+   "prerequisite": "Pituitary hormone drugs",
+   "concept": "Uterotonics",
+   "strength": "essential",
+   "reason": "Oxytocin is a posterior pituitary hormone used as a uterotonic"
+  },
+  {
+   "prerequisite": "Pituitary hormone drugs",
+   "concept": "Drugs for infertility",
+   "strength": "essential",
+   "reason": "Gonadotropins and GnRH analogues are infertility drugs"
+  },
+  {
+   "prerequisite": "Female sex hormones",
+   "concept": "Drugs for infertility",
+   "strength": "helpful",
+   "reason": "Clomiphene and letrozole act on oestrogen pathways"
+  },
+  {
+   "prerequisite": "Antimicrobial chemotherapy",
+   "concept": "Antimicrobial stewardship",
+   "strength": "essential",
+   "reason": "Stewardship guides antimicrobial use to limit resistance"
+  },
+  {
+   "prerequisite": "Antibacterial drugs",
+   "concept": "Sexually transmitted infections",
+   "strength": "helpful",
+   "reason": "STIs are treated with specific antibiotic regimens"
+  },
+  {
+   "prerequisite": "Antibacterial drugs",
+   "concept": "Urinary tract infection",
+   "strength": "helpful",
+   "reason": "UTI treatment uses antibiotics by local resistance"
+  },
+  {
+   "prerequisite": "Antimicrobial chemotherapy",
+   "concept": "Antileprosy drugs",
+   "strength": "essential",
+   "reason": "Multidrug therapy for leprosy prevents resistance"
+  },
+  {
+   "prerequisite": "Antiprotozoal drugs",
+   "concept": "Antifilarial drugs",
+   "strength": "helpful",
+   "reason": "Both are antiparasitic drugs"
+  },
+  {
+   "prerequisite": "Anthelmintics",
+   "concept": "Antifilarial drugs",
+   "strength": "essential",
+   "reason": "Antifilarials (DEC, ivermectin, albendazole) are anthelmintics"
+  },
+  {
+   "prerequisite": "Pharmacodynamics",
+   "concept": "Anticancer drugs",
+   "strength": "helpful",
+   "reason": "Anticancer drugs act on cell cycle phases and molecular targets"
+  },
+  {
+   "prerequisite": "Adverse drug reactions",
+   "concept": "Anticancer drugs",
+   "strength": "helpful",
+   "reason": "Myelosuppression and mucositis are dose-limiting ADRs"
+  },
+  {
+   "prerequisite": "Corticosteroids",
+   "concept": "Immunomodulators",
+   "strength": "helpful",
+   "reason": "Steroids are the commonest immunosuppressants"
+  },
+  {
+   "prerequisite": "Poisoning",
+   "concept": "Snakebite",
+   "strength": "helpful",
+   "reason": "Envenomation is managed within poisoning and toxicology"
+  },
+  {
+   "prerequisite": "Poisoning",
+   "concept": "Chelating agents",
+   "strength": "essential",
+   "reason": "Chelators treat heavy metal poisoning"
+  },
+  {
+   "prerequisite": "Immunomodulators",
+   "concept": "Vaccines",
+   "strength": "helpful",
+   "reason": "Vaccines are active immunising agents"
+  },
+  {
+   "prerequisite": "Antimicrobial chemotherapy",
+   "concept": "Disinfection",
+   "strength": "helpful",
+   "reason": "Disinfectants and antiseptics act on microbes outside the body"
+  },
+  {
+   "prerequisite": "Routes of drug administration",
+   "concept": "Dermatological drugs",
+   "strength": "essential",
+   "reason": "Topical delivery depends on vehicle and skin absorption"
+  },
+  {
+   "prerequisite": "Routes of drug administration",
+   "concept": "Ocular drugs",
+   "strength": "essential",
+   "reason": "Ocular drugs are given topically with systemic absorption via the nasolacrimal duct"
+  },
+  {
+   "prerequisite": "Cholinergic drugs",
+   "concept": "Ocular drugs",
+   "strength": "helpful",
+   "reason": "Miotics and mydriatics act on autonomic receptors of the eye"
+  }
+ ]
+}

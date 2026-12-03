@@ -1,0 +1,16 @@
+[
+{"c":"Microbiology","m":"All microbes cause disease.","fix":"Most microbes are harmless or helpful (normal flora); only some are pathogens, and many are opportunistic.","k":"overgeneralisation"},
+{"c":"Laboratory diagnosis of infection","m":"A positive culture always means infection.","fix":"Cultures may grow contaminants or colonisers; interpret with site, quantity and clinical picture.","k":"test-interpretation"},
+{"c":"Complement system","m":"The complement system works only with antibodies.","fix":"The classical pathway needs antibody; the alternative and lectin pathways act without antibody.","k":"overgeneralisation"},
+{"c":"Anaerobic infections","m":"Anaerobic infections are rare in routine practice.","fix":"Anaerobes are common in abscesses, aspiration pneumonia, gut and pelvic infections; foul smell and gas suggest them.","k":"concept"},
+{"c":"Infectious rashes","m":"All fever with rash in children is measles.","fix":"Consider rubella, roseola, varicella, scarlet fever, dengue, meningococcaemia and drug rash; the pattern and timing differ.","k":"overgeneralisation"},
+{"c":"Cutaneous tuberculosis","m":"Lupus vulgaris always shows many bacilli on smear.","fix":"Lupus vulgaris is paucibacillary; diagnosis rests on biopsy, culture and response to treatment.","k":"test-interpretation"},
+{"c":"Upper respiratory tract infections","m":"Most sore throats need antibiotics.","fix":"Most are viral; antibiotics are for suspected group A streptococcal pharyngitis (Centor criteria, testing).","k":"management"},
+{"c":"Lower respiratory tract infections","m":"Green sputum proves bacterial infection.","fix":"Sputum colour reflects neutrophils and occurs in viral infection too; use clinical features and tests.","k":"test-interpretation"},
+{"c":"Oncogenic infections","m":"Only viruses can cause cancer.","fix":"H. pylori (bacterium), Schistosoma haematobium and liver flukes (parasites) are also oncogenic.","k":"overgeneralisation"},
+{"c":"Healthcare-associated infections","m":"Healthcare-associated infections are unavoidable.","fix":"Many are preventable with hand hygiene, device bundles, asepsis and antimicrobial stewardship.","k":"concept"},
+{"c":"Personal protective equipment","m":"Gloves replace hand hygiene.","fix":"Hand hygiene is still needed before putting on and after removing gloves; gloves can be contaminated.","k":"management"},
+{"c":"Environmental microbiological surveillance","m":"Routine swabbing of all hospital surfaces is useful.","fix":"Surveillance is targeted (operating theatres, water, outbreaks); random routine swabbing has little value.","k":"overgeneralisation"},
+{"c":"Antimicrobial susceptibility testing","m":"A large inhibition zone always means the drug will work.","fix":"Zones are read against breakpoints for each drug and organism; clinical response also depends on site and dosing.","k":"test-interpretation"},
+{"c":"Emerging infectious diseases","m":"Emerging infections arise only from new microbes.","fix":"They also include re-emerging old infections and known microbes spreading to new areas or developing resistance.","k":"overgeneralisation"}
+]

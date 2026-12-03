@@ -1,0 +1,477 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-medicine-links-2026-11-25",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "Subject linkage review of General Medicine: concepts with no prerequisite or confusion link inside the subject. Links added between existing concepts only, anchored on the IM topic each concept sits in.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Cardiovascular examination",
+   "concept": "Congenital heart disease",
+   "strength": "helpful",
+   "reason": "Murmurs and signs of shunt lesions are found on cardiovascular examination"
+  },
+  {
+   "prerequisite": "Heart murmurs",
+   "concept": "Congenital heart disease",
+   "strength": "helpful",
+   "reason": "Shunt and obstructive lesions present with characteristic murmurs"
+  },
+  {
+   "prerequisite": "Drugs used in heart failure",
+   "concept": "Intramuscular injection",
+   "strength": "helpful",
+   "reason": "IM benzathine penicillin for rheumatic prophylaxis sits in the heart failure topic"
+  },
+  {
+   "prerequisite": "Atherosclerosis",
+   "concept": "Lipid profile",
+   "strength": "helpful",
+   "reason": "Lipid testing assesses atherosclerotic risk"
+  },
+  {
+   "prerequisite": "Lipid profile",
+   "concept": "Lipid-lowering drugs",
+   "strength": "essential",
+   "reason": "Drug choice and targets follow the lipid profile"
+  },
+  {
+   "prerequisite": "Lipid-lowering drugs",
+   "concept": "Ischaemic heart disease",
+   "strength": "helpful",
+   "reason": "Statins are core secondary prevention in IHD"
+  },
+  {
+   "prerequisite": "Atherosclerosis",
+   "concept": "Lifestyle counselling",
+   "strength": "helpful",
+   "reason": "Lifestyle change targets atherosclerotic risk factors"
+  },
+  {
+   "prerequisite": "Lifestyle counselling",
+   "concept": "Hypertension",
+   "strength": "helpful",
+   "reason": "Lifestyle measures are first-line in hypertension management"
+  },
+  {
+   "prerequisite": "Respiratory examination",
+   "concept": "Pneumonia",
+   "strength": "essential",
+   "reason": "Consolidation signs are found on respiratory examination"
+  },
+  {
+   "prerequisite": "Pleural aspiration",
+   "concept": "Pleural fluid analysis",
+   "strength": "essential",
+   "reason": "Aspiration provides the fluid that is analysed"
+  },
+  {
+   "prerequisite": "Pneumonia",
+   "concept": "Pleural aspiration",
+   "strength": "helpful",
+   "reason": "Parapneumonic effusion is a common indication for aspiration"
+  },
+  {
+   "prerequisite": "Blood gas analysis",
+   "concept": "Oxygen therapy",
+   "strength": "essential",
+   "reason": "Oxygen is titrated to measured oxygenation"
+  },
+  {
+   "prerequisite": "Pneumonia",
+   "concept": "Oxygen therapy",
+   "strength": "helpful",
+   "reason": "Hypoxaemic pneumonia needs supplemental oxygen"
+  },
+  {
+   "prerequisite": "Pneumonia",
+   "concept": "Vaccines",
+   "strength": "helpful",
+   "reason": "Pneumococcal and influenza vaccines prevent pneumonia"
+  },
+  {
+   "prerequisite": "Antibacterial drugs",
+   "concept": "Pneumonia",
+   "strength": "essential",
+   "reason": "Empirical antibiotic choice is core to pneumonia management"
+  },
+  {
+   "prerequisite": "Fever",
+   "concept": "Heat stroke",
+   "strength": "helpful",
+   "reason": "Heat stroke is distinguished from fever: thermoregulatory failure, not a raised set point"
+  },
+  {
+   "prerequisite": "Pyrexia of unknown origin",
+   "concept": "Bone marrow examination",
+   "strength": "helpful",
+   "reason": "Marrow examination is a later step in pyrexia of unknown origin"
+  },
+  {
+   "prerequisite": "Tuberculin skin test",
+   "concept": "Pulmonary tuberculosis",
+   "strength": "helpful",
+   "reason": "The test shows TB infection but does not diagnose active disease"
+  },
+  {
+   "prerequisite": "Liver disease",
+   "concept": "Cirrhosis",
+   "strength": "essential",
+   "reason": "The general approach to liver disease frames cirrhosis"
+  },
+  {
+   "prerequisite": "Liver disease",
+   "concept": "Drug-induced liver injury",
+   "strength": "helpful",
+   "reason": "DILI is a cause in the liver disease work-up"
+  },
+  {
+   "prerequisite": "Gallstones",
+   "concept": "Jaundice",
+   "strength": "helpful",
+   "reason": "Choledocholithiasis is a common cause of obstructive jaundice"
+  },
+  {
+   "prerequisite": "Hepatobiliary imaging",
+   "concept": "Gallstones",
+   "strength": "helpful",
+   "reason": "Ultrasound is the first test for gallstones"
+  },
+  {
+   "prerequisite": "Joint pain",
+   "concept": "Gout",
+   "strength": "helpful",
+   "reason": "Acute monoarthritis is the presenting problem in gout"
+  },
+  {
+   "prerequisite": "Joint pain",
+   "concept": "Arthrocentesis",
+   "strength": "helpful",
+   "reason": "Aspiration is indicated in an acute hot joint"
+  },
+  {
+   "prerequisite": "Arthrocentesis",
+   "concept": "Gout",
+   "strength": "essential",
+   "reason": "Crystal identification in joint fluid confirms gout"
+  },
+  {
+   "prerequisite": "Radiograph interpretation",
+   "concept": "Joint pain",
+   "strength": "helpful",
+   "reason": "Joint radiographs separate erosive, degenerative and crystal arthritis"
+  },
+  {
+   "prerequisite": "Autoimmunity",
+   "concept": "Antirheumatic drugs",
+   "strength": "helpful",
+   "reason": "DMARDs act on autoimmune inflammation"
+  },
+  {
+   "prerequisite": "Complete blood count",
+   "concept": "Anaemia",
+   "strength": "essential",
+   "reason": "Haemoglobin and indices define and classify anaemia"
+  },
+  {
+   "prerequisite": "Anaemia",
+   "concept": "Blood transfusion",
+   "strength": "helpful",
+   "reason": "Severe or symptomatic anaemia may need transfusion"
+  },
+  {
+   "prerequisite": "Anaemia",
+   "concept": "Bone marrow examination",
+   "strength": "helpful",
+   "reason": "Marrow examination for unexplained anaemia or cytopenias"
+  },
+  {
+   "prerequisite": "Chronic kidney disease",
+   "concept": "Vascular access",
+   "strength": "helpful",
+   "reason": "Haemodialysis needs vascular access (fistula or catheter)"
+  },
+  {
+   "prerequisite": "Chronic kidney disease",
+   "concept": "Dietary counselling",
+   "strength": "helpful",
+   "reason": "Protein, potassium, phosphate and salt advice in CKD"
+  },
+  {
+   "prerequisite": "Capillary blood glucose monitoring",
+   "concept": "Diabetes mellitus",
+   "strength": "helpful",
+   "reason": "Self-monitoring guides glycaemic management"
+  },
+  {
+   "prerequisite": "Thyroid function tests",
+   "concept": "Thyroid disorders",
+   "strength": "essential",
+   "reason": "TSH and free T4 classify thyroid dysfunction"
+  },
+  {
+   "prerequisite": "Thyroid disorders",
+   "concept": "Thyrotoxicosis",
+   "strength": "essential",
+   "reason": "Thyrotoxicosis is one class of thyroid disorder"
+  },
+  {
+   "prerequisite": "Thyrotoxicosis",
+   "concept": "Radioactive iodine uptake",
+   "strength": "helpful",
+   "reason": "Uptake scan separates Graves disease from thyroiditis"
+  },
+  {
+   "prerequisite": "Carcinogenesis",
+   "concept": "Cancer",
+   "strength": "essential",
+   "reason": "Mechanisms of carcinogenesis underlie cancer biology"
+  },
+  {
+   "prerequisite": "Cancer",
+   "concept": "Tumour markers",
+   "strength": "helpful",
+   "reason": "Markers support diagnosis and follow-up of some cancers"
+  },
+  {
+   "prerequisite": "Gastrointestinal bleeding",
+   "concept": "Upper gastrointestinal endoscopy",
+   "strength": "helpful",
+   "reason": "Endoscopy localises and treats upper GI bleeding"
+  },
+  {
+   "prerequisite": "Gastrointestinal bleeding",
+   "concept": "Blood transfusion",
+   "strength": "helpful",
+   "reason": "Major GI bleeding often needs transfusion"
+  },
+  {
+   "prerequisite": "Antiulcer drugs",
+   "concept": "Gastrointestinal bleeding",
+   "strength": "helpful",
+   "reason": "PPIs are part of peptic ulcer bleed management"
+  },
+  {
+   "prerequisite": "Digital rectal examination",
+   "concept": "Gastrointestinal bleeding",
+   "strength": "helpful",
+   "reason": "Rectal examination shows melaena or fresh blood"
+  },
+  {
+   "prerequisite": "Stool examination",
+   "concept": "Dysentery",
+   "strength": "essential",
+   "reason": "Stool microscopy separates amoebic from bacillary dysentery"
+  },
+  {
+   "prerequisite": "Stroke",
+   "concept": "Speech",
+   "strength": "helpful",
+   "reason": "Aphasia and dysarthria localise stroke"
+  },
+  {
+   "prerequisite": "Stroke",
+   "concept": "Neurogenic bladder",
+   "strength": "helpful",
+   "reason": "Bladder dysfunction follows stroke"
+  },
+  {
+   "prerequisite": "Antiplatelet drugs",
+   "concept": "Stroke",
+   "strength": "helpful",
+   "reason": "Antiplatelets are secondary prevention after ischaemic stroke"
+  },
+  {
+   "prerequisite": "Movement disorders",
+   "concept": "Antiparkinsonian drugs",
+   "strength": "essential",
+   "reason": "Drug choice follows the movement disorder diagnosed"
+  },
+  {
+   "prerequisite": "Hyperparathyroidism",
+   "concept": "Hypercalcaemia",
+   "strength": "essential",
+   "reason": "Primary hyperparathyroidism is a leading cause of hypercalcaemia"
+  },
+  {
+   "prerequisite": "Nutritional assessment",
+   "concept": "Dietary counselling",
+   "strength": "essential",
+   "reason": "Counselling follows from nutritional assessment"
+  },
+  {
+   "prerequisite": "Ageing",
+   "concept": "Degenerative joint disease in older adults",
+   "strength": "helpful",
+   "reason": "Age-related joint change underlies degenerative disease"
+  },
+  {
+   "prerequisite": "Ageing",
+   "concept": "Visual impairment in older adults",
+   "strength": "helpful",
+   "reason": "Age-related eye disease causes visual impairment"
+  },
+  {
+   "prerequisite": "Ageing",
+   "concept": "Hearing loss in older adults",
+   "strength": "helpful",
+   "reason": "Presbycusis is age-related hearing loss"
+  },
+  {
+   "prerequisite": "Dementia",
+   "concept": "Personality change in older adults",
+   "strength": "helpful",
+   "reason": "Personality change is often an early feature of dementia"
+  },
+  {
+   "prerequisite": "Geriatric assessment",
+   "concept": "Social determinants of health in older adults",
+   "strength": "helpful",
+   "reason": "Comprehensive assessment includes social circumstances"
+  },
+  {
+   "prerequisite": "Geriatric assessment",
+   "concept": "Long-term care services",
+   "strength": "helpful",
+   "reason": "Need for long-term care is identified by geriatric assessment"
+  },
+  {
+   "prerequisite": "Falls in older adults",
+   "concept": "Visual impairment in older adults",
+   "strength": "helpful",
+   "reason": "Poor vision is a modifiable falls risk factor"
+  },
+  {
+   "prerequisite": "Host response to infection",
+   "concept": "Approach to infectious disease",
+   "strength": "helpful",
+   "reason": "Host response frames the clinical approach to infection"
+  },
+  {
+   "prerequisite": "Approach to infectious disease",
+   "concept": "Newer diagnostic techniques in infection",
+   "strength": "helpful",
+   "reason": "Test choice follows the clinical approach"
+  },
+  {
+   "prerequisite": "Approach to infectious disease",
+   "concept": "Skin and soft tissue infections",
+   "strength": "helpful",
+   "reason": "Syndromic approach applied to skin infection"
+  },
+  {
+   "prerequisite": "Approach to infectious disease",
+   "concept": "Visceral abscesses",
+   "strength": "helpful",
+   "reason": "Syndromic approach applied to deep abscesses"
+  },
+  {
+   "prerequisite": "Approach to infectious disease",
+   "concept": "Gram-negative bacillary infections",
+   "strength": "helpful",
+   "reason": "Organism-group approach to infection"
+  },
+  {
+   "prerequisite": "Approach to infectious disease",
+   "concept": "Respiratory viral infections",
+   "strength": "helpful",
+   "reason": "Syndromic approach applied to respiratory viruses"
+  },
+  {
+   "prerequisite": "Approach to infectious disease",
+   "concept": "Arboviral infections",
+   "strength": "helpful",
+   "reason": "Acute febrile illness approach includes arboviruses"
+  },
+  {
+   "prerequisite": "Approach to infectious disease",
+   "concept": "Actinomycosis and nocardiosis",
+   "strength": "helpful",
+   "reason": "Chronic suppurative infection in the infection approach"
+  },
+  {
+   "prerequisite": "Approach to infectious disease",
+   "concept": "Clostridial infections",
+   "strength": "helpful",
+   "reason": "Toxin-mediated infections in the infection approach"
+  },
+  {
+   "prerequisite": "Helicobacter pylori infection",
+   "concept": "Gastrointestinal bleeding",
+   "strength": "helpful",
+   "reason": "H. pylori ulcers are a common bleeding source"
+  },
+  {
+   "prerequisite": "Visceral abscesses",
+   "concept": "Amoebiasis",
+   "strength": "helpful",
+   "reason": "Amoebic liver abscess is a key visceral abscess"
+  },
+  {
+   "prerequisite": "Lymphatic filariasis",
+   "concept": "Zoonoses",
+   "strength": "helpful",
+   "reason": "Vector-borne parasitic disease grouped with zoonotic infections"
+  },
+  {
+   "prerequisite": "Cysticercosis",
+   "concept": "Epilepsy",
+   "strength": "helpful",
+   "reason": "Neurocysticercosis is a leading cause of seizures in India"
+  },
+  {
+   "prerequisite": "Arboviral infections",
+   "concept": "Acute febrile illness",
+   "strength": "helpful",
+   "reason": "Dengue and chikungunya are common causes of acute febrile illness"
+  },
+  {
+   "prerequisite": "BCG vaccine",
+   "concept": "Pulmonary tuberculosis",
+   "strength": "helpful",
+   "reason": "BCG prevents severe childhood TB, with limited protection against adult pulmonary TB"
+  },
+  {
+   "prerequisite": "Pulmonary tuberculosis",
+   "concept": "National programmes for infectious diseases",
+   "strength": "helpful",
+   "reason": "TB care follows the national TB elimination programme"
+  },
+  {
+   "prerequisite": "Peak expiratory flow measurement",
+   "concept": "Asthma",
+   "strength": "helpful",
+   "reason": "PEF variability supports asthma diagnosis and monitoring"
+  },
+  {
+   "prerequisite": "Chronic obstructive pulmonary disease",
+   "concept": "Oxygen therapy",
+   "strength": "helpful",
+   "reason": "Controlled oxygen in COPD with hypercapnia risk"
+  },
+  {
+   "prerequisite": "Occupational lung disease prevention",
+   "concept": "Obstructive airway disease",
+   "strength": "helpful",
+   "reason": "Occupational exposures cause airway disease"
+  },
+  {
+   "prerequisite": "Medical ethics",
+   "concept": "Medical records",
+   "strength": "helpful",
+   "reason": "Accurate records are an ethical and legal duty"
+  },
+  {
+   "prerequisite": "Professional conduct",
+   "concept": "Patient safety",
+   "strength": "helpful",
+   "reason": "Safety culture is part of professional conduct"
+  },
+  {
+   "prerequisite": "Self-directed learning",
+   "concept": "Professional conduct",
+   "strength": "helpful",
+   "reason": "Lifelong learning is part of professional practice"
+  }
+ ]
+}

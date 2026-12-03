@@ -1,0 +1,165 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-anaesthesiology-links-2026-11-25",
+ "status": "AI-drafted review; not faculty reviewed",
+ "method": "Subject linkage review of Anaesthesiology: 13 of 26 concepts had no prerequisite or confusion link inside the subject. Links added between existing concepts only, anchored on the AS row wording.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Informed consent",
+   "concept": "Preoperative assessment",
+   "strength": "helpful",
+   "reason": "Consent for anaesthesia is obtained during the preoperative visit (AS1.3, AS3)"
+  },
+  {
+   "prerequisite": "Preoperative assessment",
+   "concept": "General anaesthesia",
+   "strength": "essential",
+   "reason": "Readiness for anaesthesia is decided from the preoperative evaluation (AS3.5)"
+  },
+  {
+   "prerequisite": "Preoperative assessment",
+   "concept": "Regional anaesthesia",
+   "strength": "helpful",
+   "reason": "Choice of regional technique depends on the preoperative evaluation"
+  },
+  {
+   "prerequisite": "Sedative-hypnotics",
+   "concept": "Premedication",
+   "strength": "essential",
+   "reason": "Benzodiazepines are the commonest premedicants (AS3.6)"
+  },
+  {
+   "prerequisite": "Premedication",
+   "concept": "General anaesthesia",
+   "strength": "helpful",
+   "reason": "Premedication is given before induction"
+  },
+  {
+   "prerequisite": "Vertebral canal",
+   "concept": "Regional anaesthesia",
+   "strength": "essential",
+   "reason": "Subarachnoid and epidural spaces are the sites of neuraxial blocks (AS5.2)"
+  },
+  {
+   "prerequisite": "Spinal nerves",
+   "concept": "Regional anaesthesia",
+   "strength": "essential",
+   "reason": "Dermatomal levels define the extent of a block"
+  },
+  {
+   "prerequisite": "Brachial plexus",
+   "concept": "Regional anaesthesia",
+   "strength": "essential",
+   "reason": "Brachial plexus blocks need its correlative anatomy (AS5.2, AS5.6)"
+  },
+  {
+   "prerequisite": "Pain",
+   "concept": "Regional anaesthesia",
+   "strength": "helpful",
+   "reason": "Regional techniques are used for acute and labour analgesia (AS1.2)"
+  },
+  {
+   "prerequisite": "Airway anatomy",
+   "concept": "Airway management",
+   "strength": "essential",
+   "reason": "Airway opening and intubation depend on airway anatomy (AS4.2, AS11)"
+  },
+  {
+   "prerequisite": "Airway management",
+   "concept": "Basic life support",
+   "strength": "essential",
+   "reason": "Opening the airway is a core BLS step (AS2.1, AS11.3)"
+  },
+  {
+   "prerequisite": "Airway management",
+   "concept": "Post-anaesthesia care",
+   "strength": "helpful",
+   "reason": "Airway obstruction is a common recovery-room complication (AS6.3)"
+  },
+  {
+   "prerequisite": "Unconscious patient",
+   "concept": "Airway management",
+   "strength": "helpful",
+   "reason": "Loss of airway reflexes in the unconscious patient needs airway protection (AS7.3)"
+  },
+  {
+   "prerequisite": "Oxygen therapy",
+   "concept": "Mechanical ventilation",
+   "strength": "helpful",
+   "reason": "FiO2 and oxygenation targets carry over to ventilator settings (AS11.2, AS11.6)"
+  },
+  {
+   "prerequisite": "Blood gas analysis",
+   "concept": "Mechanical ventilation",
+   "strength": "essential",
+   "reason": "Ventilator settings are adjusted from arterial blood gases"
+  },
+  {
+   "prerequisite": "Acid-base disorders",
+   "concept": "Mechanical ventilation",
+   "strength": "helpful",
+   "reason": "Ventilation changes PaCO2 and respiratory acid-base state"
+  },
+  {
+   "prerequisite": "Intraoperative monitoring",
+   "concept": "Intensive care unit",
+   "strength": "helpful",
+   "reason": "ICU monitoring extends intraoperative monitoring principles (AS7.5)"
+  },
+  {
+   "prerequisite": "Intensive care unit",
+   "concept": "Brain death",
+   "strength": "helpful",
+   "reason": "Brain death is certified in ventilated ICU patients"
+  },
+  {
+   "prerequisite": "Vascular access",
+   "concept": "Perioperative fluid therapy",
+   "strength": "essential",
+   "reason": "Fluids need intravenous or central access (AS9.1–9.3)"
+  },
+  {
+   "prerequisite": "Shock",
+   "concept": "Perioperative fluid therapy",
+   "strength": "helpful",
+   "reason": "Fluid resuscitation targets hypovolaemic shock"
+  },
+  {
+   "prerequisite": "Blood products",
+   "concept": "Transfusion reactions",
+   "strength": "helpful",
+   "reason": "Reactions depend on the product given (AS9.4)"
+  },
+  {
+   "prerequisite": "Patient safety in anaesthesia",
+   "concept": "Post-anaesthesia care",
+   "strength": "helpful",
+   "reason": "Perioperative hazards and errors continue into recovery (AS10.2)"
+  },
+  {
+   "prerequisite": "Anaesthesiology",
+   "concept": "Preoperative assessment",
+   "strength": "helpful",
+   "reason": "The anaesthesiologist's perioperative role frames the preoperative visit (AS1.2)"
+  },
+  {
+   "prerequisite": "Preoperative assessment",
+   "concept": "Day-care anaesthesia",
+   "strength": "essential",
+   "reason": "Patient selection for day care rests on preoperative assessment (AS4.6)"
+  },
+  {
+   "prerequisite": "Pain management",
+   "concept": "Palliative care",
+   "strength": "essential",
+   "reason": "Pain control is the core of palliative care (AS8.4, AS8.5)"
+  },
+  {
+   "prerequisite": "Perioperative fluid therapy",
+   "concept": "Blood products",
+   "strength": "helpful",
+   "reason": "Blood products are used when fluid replacement is not enough (AS9.3, AS9.4)"
+  }
+ ]
+}

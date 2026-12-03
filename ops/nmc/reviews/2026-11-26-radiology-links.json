@@ -1,0 +1,69 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-radiology-links-2026-11-26",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "Subject linkage review of Radiology: concepts with no prerequisite link inside the subject. Links added between existing concepts only.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Imaging modalities",
+   "concept": "Obstetric and gynaecological imaging",
+   "strength": "essential",
+   "reason": "Ultrasound is the main obstetric and gynaecological modality"
+  },
+  {
+   "prerequisite": "Obstetric and gynaecological imaging",
+   "concept": "PCPNDT Act",
+   "strength": "essential",
+   "reason": "Fetal sex determination by ultrasound is banned under PCPNDT"
+  },
+  {
+   "prerequisite": "Imaging safety",
+   "concept": "Critical care patient transport",
+   "strength": "helpful",
+   "reason": "Moving unstable patients to scanners needs monitoring and safety"
+  },
+  {
+   "prerequisite": "Imaging in medical emergencies",
+   "concept": "Critical care patient transport",
+   "strength": "helpful",
+   "reason": "Emergency imaging often requires transfer of critically ill patients"
+  },
+  {
+   "prerequisite": "Radiograph interpretation",
+   "concept": "Radiological-pathological correlation",
+   "strength": "essential",
+   "reason": "Image findings are matched with pathology"
+  },
+  {
+   "prerequisite": "Radiograph interpretation",
+   "concept": "Age estimation",
+   "strength": "helpful",
+   "reason": "Ossification centres and epiphyseal fusion on X-ray estimate age"
+  },
+  {
+   "prerequisite": "Radiograph interpretation",
+   "concept": "ICU chest radiographs",
+   "strength": "essential",
+   "reason": "Systematic reading applies to portable chest films"
+  },
+  {
+   "prerequisite": "Imaging modalities",
+   "concept": "ENT imaging",
+   "strength": "essential",
+   "reason": "CT and MRI are the main ENT modalities"
+  },
+  {
+   "prerequisite": "Imaging modalities",
+   "concept": "Breast imaging",
+   "strength": "essential",
+   "reason": "Mammography and ultrasound image the breast"
+  },
+  {
+   "prerequisite": "Imaging selection",
+   "concept": "Breast imaging",
+   "strength": "helpful",
+   "reason": "Ultrasound under 35–40 years, mammography above"
+  }
+ ]
+}

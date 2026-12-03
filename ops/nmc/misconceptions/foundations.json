@@ -1,0 +1,762 @@
+[
+ {
+  "c": "Cell",
+  "m": "Mitochondria are the only organelle that contains DNA in a human cell.",
+  "fix": "The nucleus holds most DNA; mitochondria carry a small, maternally inherited genome of their own, which is why mitochondrial disorders follow maternal inheritance.",
+  "k": "fact"
+ },
+ {
+  "c": "Endocrine system",
+  "m": "A high hormone level always means the gland that makes it is overactive.",
+  "fix": "Levels must be read with their feedback signal: high TSH with low T4 is primary hypothyroidism, not a thyroid-stimulating disorder of the pituitary.",
+  "k": "reasoning"
+ },
+ {
+  "c": "Immune system",
+  "m": "Innate immunity has no memory and no specificity at all, so it plays no part in vaccine responses.",
+  "fix": "Innate cells recognise conserved patterns (PAMPs via Toll-like receptors) and their activation is what primes the adaptive response that vaccines rely on.",
+  "k": "overgeneralisation"
+ },
+ {
+  "c": "Pituitary gland",
+  "m": "The posterior pituitary makes ADH and oxytocin.",
+  "fix": "They are synthesised in hypothalamic supraoptic and paraventricular nuclei and only stored and released by the posterior pituitary.",
+  "k": "fact"
+ },
+ {
+  "c": "Apoptosis",
+  "m": "Apoptosis always causes inflammation, like necrosis.",
+  "fix": "Apoptosis keeps the membrane intact and fragments are phagocytosed without inflammation; necrosis leaks contents and provokes inflammation.",
+  "k": "confusion"
+ },
+ {
+  "c": "Cell injury",
+  "m": "Any cell injury that changes the cell's appearance is irreversible.",
+  "fix": "Cellular swelling and fatty change are reversible; irreversibility is marked by mitochondrial dysfunction and membrane damage (nuclear pyknosis, karyorrhexis, karyolysis).",
+  "k": "overgeneralisation"
+ },
+ {
+  "c": "Stem cells",
+  "m": "Every adult tissue regenerates from its own stem cells, so all organs can regrow after injury.",
+  "fix": "Labile tissues (epithelia, marrow) divide continuously, stable tissues (liver) can re-enter the cycle, but permanent tissues (neurons, cardiac muscle) heal by scarring.",
+  "k": "overgeneralisation"
+ },
+ {
+  "c": "Haematopoiesis",
+  "m": "Blood is made in the bone marrow from birth onwards only.",
+  "fix": "Haematopoiesis starts in the yolk sac, moves to liver and spleen in the fetus, and reaches marrow later; in adults extramedullary haematopoiesis can return in marrow failure.",
+  "k": "timing"
+ },
+ {
+  "c": "Microorganisms",
+  "m": "All bacteria that stain Gram-positive have no outer membrane and so are always sensitive to penicillin.",
+  "fix": "Gram staining reflects wall structure, not drug sensitivity; many Gram-positive organisms (MRSA, enterococci) resist penicillins by other mechanisms.",
+  "k": "overgeneralisation"
+ },
+ {
+  "c": "Inflammation",
+  "m": "Inflammation is always harmful and should be suppressed.",
+  "fix": "Acute inflammation is a protective response that removes the cause and starts repair; harm comes when it is excessive, misdirected or persistent.",
+  "k": "concept"
+ },
+ {
+  "c": "Neuron",
+  "m": "A stronger stimulus produces a bigger action potential.",
+  "fix": "Action potentials are all-or-none; stimulus strength is coded by firing frequency and the number of fibres recruited.",
+  "k": "mechanism"
+ },
+ {
+  "c": "Cell membrane",
+  "m": "The cell membrane is a rigid barrier that lets nothing through without a channel.",
+  "fix": "It is a fluid lipid bilayer: small non-polar molecules (O2, CO2, steroids) diffuse straight through; ions and polar molecules need channels or carriers.",
+  "k": "mechanism"
+ },
+ {
+  "c": "Membrane transport",
+  "m": "Facilitated diffusion uses ATP because it needs a carrier protein.",
+  "fix": "Facilitated diffusion moves solutes down their gradient without energy; only active transport (primary like Na+/K+ ATPase, or secondary) uses energy.",
+  "k": "confusion"
+ },
+ {
+  "c": "Female reproductive system",
+  "m": "Ovulation always happens on day 14 of every menstrual cycle.",
+  "fix": "The luteal phase is fairly constant at about 14 days, so ovulation occurs about 14 days before the next period; in a 35-day cycle that is around day 21.",
+  "k": "overgeneralisation"
+ },
+ {
+  "c": "Transmission of infection",
+  "m": "An infection can only spread from people who have symptoms.",
+  "fix": "Carriers and people in the incubation or subclinical stage transmit many infections (typhoid, polio, COVID-19, hepatitis B).",
+  "k": "transmission"
+ },
+ {
+  "c": "Respiratory system",
+  "m": "The right and left lungs are mirror images.",
+  "fix": "The right lung has three lobes and a wider, more vertical main bronchus (so aspirated objects usually go right); the left has two lobes and the cardiac notch.",
+  "k": "fact"
+ },
+ {
+  "c": "Mechanics of breathing",
+  "m": "Expiration at rest is an active process that needs the abdominal muscles.",
+  "fix": "Quiet expiration is passive elastic recoil of lungs and chest wall; expiratory muscles are recruited only in forced expiration or exercise.",
+  "k": "mechanism"
+ },
+ {
+  "c": "Cell cycle",
+  "m": "DNA is copied during mitosis.",
+  "fix": "DNA replication happens in S phase of interphase; mitosis separates the already duplicated chromosomes.",
+  "k": "sequence"
+ },
+ {
+  "c": "Synapse",
+  "m": "Neurotransmitter release at a synapse is triggered by sodium entering the nerve terminal.",
+  "fix": "Depolarisation opens voltage-gated calcium channels and calcium entry triggers vesicle fusion; this is why hypocalcaemia and magnesium alter transmission.",
+  "k": "mechanism"
+ },
+ {
+  "c": "Amino acids",
+  "m": "Essential amino acids are the ones the body needs most.",
+  "fix": "Essential means the body cannot synthesise them and must get them from diet; non-essential amino acids are just as needed but can be made.",
+  "k": "definition"
+ },
+ {
+  "c": "Carbohydrates",
+  "m": "All sugars are reducing sugars.",
+  "fix": "Sucrose is non-reducing because both anomeric carbons are joined in the glycosidic bond; glucose, fructose, lactose and maltose are reducing.",
+  "k": "overgeneralisation"
+ },
+ {
+  "c": "Eyeball",
+  "m": "The lens does most of the focusing of light in the eye.",
+  "fix": "The cornea provides about two-thirds of the eye's refractive power (about 43 D); the lens adds about 20 D and is adjustable for accommodation.",
+  "k": "fact"
+ },
+ {
+  "c": "Bony pelvis",
+  "m": "The obstetric conjugate is the diameter measured on vaginal examination.",
+  "fix": "The diagonal conjugate is measured clinically; the obstetric conjugate (the narrowest AP diameter of the inlet) is estimated as about 1.5–2 cm less.",
+  "k": "confusion"
+ },
+ {
+  "c": "Lipids",
+  "m": "All dietary fats raise blood cholesterol and are harmful.",
+  "fix": "Saturated and trans fats raise LDL; mono- and polyunsaturated fats (including omega-3) do not, and essential fatty acids must come from diet.",
+  "k": "overgeneralisation"
+ },
+ {
+  "c": "Erythropoiesis",
+  "m": "Erythropoietin is mainly made by the bone marrow.",
+  "fix": "It is made mainly by peritubular interstitial cells of the kidney in response to hypoxia, which is why chronic kidney disease causes anaemia.",
+  "k": "fact"
+ },
+ {
+  "c": "Gametogenesis",
+  "m": "Oocytes, like sperm, are produced continuously from puberty onwards.",
+  "fix": "All primary oocytes form before birth and stay arrested in prophase I until ovulation; spermatogenesis is continuous from puberty.",
+  "k": "confusion"
+ },
+ {
+  "c": "Kidney",
+  "m": "Most water and sodium are reabsorbed in the collecting duct under hormonal control.",
+  "fix": "About two-thirds is reabsorbed in the proximal tubule regardless of hormones; ADH and aldosterone fine-tune the smaller distal fraction.",
+  "k": "mechanism"
+ },
+ {
+  "c": "Platelets",
+  "m": "A normal platelet count rules out a platelet problem in a bleeding patient.",
+  "fix": "Function can be abnormal with a normal count (aspirin, uraemia, von Willebrand disease); bleeding time or function tests are needed.",
+  "k": "investigation"
+ },
+ {
+  "c": "Pulmonary compliance and gas exchange",
+  "m": "Carbon dioxide diffuses more slowly than oxygen, so it is retained first in lung disease.",
+  "fix": "CO2 is about 20 times more soluble and diffuses faster; diffusion defects cause hypoxaemia first, and CO2 rises mainly with hypoventilation.",
+  "k": "reversed"
+ },
+ {
+  "c": "Fertilisation",
+  "m": "Fertilisation normally takes place in the uterus.",
+  "fix": "It normally occurs in the ampulla of the uterine tube; the zygote reaches the uterus as a blastocyst about 4–5 days later.",
+  "k": "fact"
+ },
+ {
+  "c": "Neoplasia",
+  "m": "Any tumour that grows quickly is malignant.",
+  "fix": "Malignancy is defined by invasion and metastasis, not growth rate; some benign tumours grow fast and some cancers grow slowly.",
+  "k": "overgeneralisation"
+ },
+ {
+  "c": "Heart",
+  "m": "The left ventricle pumps more blood each beat than the right ventricle.",
+  "fix": "Both ventricles eject the same stroke volume over time; the left generates higher pressure because systemic resistance is higher.",
+  "k": "reversed"
+ },
+ {
+  "c": "Nucleic acids",
+  "m": "RNA contains thymine like DNA.",
+  "fix": "RNA uses uracil instead of thymine and has ribose rather than deoxyribose; it is usually single-stranded.",
+  "k": "fact"
+ },
+ {
+  "c": "Pregnancy",
+  "m": "Breathlessness, tachycardia and a soft systolic murmur in pregnancy always mean heart disease.",
+  "fix": "Plasma volume and cardiac output rise about 40–50%, so a soft flow murmur and mild breathlessness are physiological; diastolic murmurs are never normal.",
+  "k": "red-flag"
+ },
+ {
+  "c": "Spinal cord sectional anatomy",
+  "m": "The spinal cord ends at the lower border of L4 in adults, so lumbar puncture there risks the cord.",
+  "fix": "In adults the cord ends at about L1–L2 (lower in infants, about L3), so lumbar puncture is done at L3–L4 or L4–L5.",
+  "k": "fact"
+ },
+ {
+  "c": "Cardiac conduction system",
+  "m": "The AV node conducts impulses quickly to keep the heart rate up.",
+  "fix": "The AV node delays conduction (about 0.1 s) so the atria finish emptying before ventricular contraction; this delay is the PR interval.",
+  "k": "reversed"
+ },
+ {
+  "c": "Spinal cord pathways",
+  "m": "Pain and temperature fibres ascend on the same side as they enter the cord.",
+  "fix": "Spinothalamic fibres cross within one or two segments and ascend contralaterally; dorsal column fibres ascend ipsilaterally and cross in the medulla (basis of Brown-Séquard syndrome).",
+  "k": "reversed"
+ },
+ {
+  "c": "Triglyceride metabolism",
+  "m": "Fatty acids can be converted to glucose when blood sugar is low.",
+  "fix": "Acetyl-CoA from even-chain fatty acids cannot make net glucose in humans; only the glycerol backbone (and odd-chain propionyl-CoA) is gluconeogenic.",
+  "k": "mechanism"
+ },
+ {
+  "c": "Ear",
+  "m": "In conductive deafness Rinne's test is positive.",
+  "fix": "In conductive loss bone conduction is better than air conduction, so Rinne is negative; Weber lateralises to the affected ear.",
+  "k": "investigation"
+ },
+ {
+  "c": "Proteins",
+  "m": "Denaturing a protein breaks its peptide bonds.",
+  "fix": "Denaturation disrupts secondary, tertiary and quaternary structure (hydrogen, ionic and hydrophobic bonds); the primary sequence of peptide bonds stays intact.",
+  "k": "mechanism"
+ },
+ {
+  "c": "Humoral immunity",
+  "m": "IgM is the antibody that crosses the placenta to protect the newborn.",
+  "fix": "Only IgG crosses the placenta; IgM is too large, so IgM in cord blood indicates fetal infection.",
+  "k": "confusion"
+ },
+ {
+  "c": "Pharmacology",
+  "m": "A drug's generic and brand forms differ in active ingredient, so brands work better.",
+  "fix": "Generic and brand products contain the same active drug; approved generics must show bioequivalence, and differences lie only in excipients and price.",
+  "k": "fact"
+ },
+ {
+  "c": "Cardiovascular regulation",
+  "m": "The baroreceptor reflex sets long-term blood pressure.",
+  "fix": "Baroreceptors buffer moment-to-moment changes and reset within days; long-term pressure is set by renal sodium and fluid handling (pressure natriuresis, RAAS).",
+  "k": "mechanism"
+ },
+ {
+  "c": "DNA replication",
+  "m": "Both DNA strands are copied continuously in the same direction.",
+  "fix": "Polymerase adds only 5'→3', so the leading strand is continuous and the lagging strand is made in Okazaki fragments joined by ligase.",
+  "k": "mechanism"
+ },
+ {
+  "c": "Glycolysis",
+  "m": "Glycolysis needs oxygen.",
+  "fix": "Glycolysis is anaerobic and occurs in the cytoplasm; without oxygen pyruvate becomes lactate to regenerate NAD+, which is why red cells (no mitochondria) depend on it.",
+  "k": "mechanism"
+ },
+ {
+  "c": "Digestive system",
+  "m": "Most digestion and absorption happen in the stomach.",
+  "fix": "The stomach starts protein digestion and stores food; most digestion and nearly all absorption occur in the small intestine.",
+  "k": "fact"
+ },
+ {
+  "c": "Liver",
+  "m": "Normal liver enzymes mean normal liver function.",
+  "fix": "Transaminases reflect injury, not function; synthetic function is judged by albumin, INR and bilirubin, and enzymes can be normal in end-stage cirrhosis.",
+  "k": "investigation"
+ },
+ {
+  "c": "Implantation",
+  "m": "Implantation occurs immediately after fertilisation.",
+  "fix": "The blastocyst implants about 6–7 days after fertilisation, usually in the posterior upper uterine wall; hCG becomes detectable soon after.",
+  "k": "timing"
+ },
+ {
+  "c": "Nutrients",
+  "m": "Vitamins provide energy.",
+  "fix": "Vitamins are micronutrients that act as cofactors; energy comes only from carbohydrates, fats, proteins and alcohol.",
+  "k": "concept"
+ },
+ {
+  "c": "Autoimmunity",
+  "m": "A positive autoantibody test means the person has an autoimmune disease.",
+  "fix": "Low-titre autoantibodies (for example ANA) occur in healthy people, especially older women; diagnosis needs matching clinical features.",
+  "k": "investigation"
+ },
+ {
+  "c": "Gastrointestinal hormones",
+  "m": "Secretin stimulates gastric acid secretion.",
+  "fix": "Gastrin stimulates acid; secretin, released by acid in the duodenum, stimulates pancreatic bicarbonate and inhibits gastric acid.",
+  "k": "reversed"
+ },
+ {
+  "c": "Larynx",
+  "m": "All intrinsic muscles of the larynx are supplied by the recurrent laryngeal nerve.",
+  "fix": "Cricothyroid is supplied by the external laryngeal nerve; the recurrent laryngeal nerve supplies the rest, and posterior cricoarytenoid is the only abductor.",
+  "k": "overgeneralisation"
+ },
+ {
+  "c": "Chromosomes",
+  "m": "Down syndrome is always caused by maternal non-disjunction, so it never recurs in families.",
+  "fix": "About 95% is non-disjunction trisomy, but about 4% is Robertsonian translocation, which can be inherited and carries a real recurrence risk.",
+  "k": "overgeneralisation"
+ },
+ {
+  "c": "Enzymes",
+  "m": "A competitive inhibitor lowers the Vmax of an enzyme.",
+  "fix": "Competitive inhibitors raise the apparent Km with Vmax unchanged (overcome by more substrate); non-competitive inhibitors lower Vmax.",
+  "k": "confusion"
+ },
+ {
+  "c": "Cholesterol metabolism",
+  "m": "Most blood cholesterol comes from the diet.",
+  "fix": "Most cholesterol is synthesised in the body (mainly liver) via HMG-CoA reductase, the step statins inhibit; dietary intake has a smaller effect.",
+  "k": "fact"
+ },
+ {
+  "c": "Cell-mediated immunity",
+  "m": "CD8 T cells recognise antigen presented on MHC class II.",
+  "fix": "CD8 cytotoxic cells recognise MHC class I (on all nucleated cells); CD4 helper cells recognise MHC class II on antigen-presenting cells.",
+  "k": "reversed"
+ },
+ {
+  "c": "Cardiac muscle properties",
+  "m": "Cardiac muscle can be tetanised like skeletal muscle.",
+  "fix": "Its long refractory period (lasting through most of contraction) prevents tetanus, allowing the heart to relax and refill.",
+  "k": "confusion"
+ },
+ {
+  "c": "Central nervous system",
+  "m": "Upper motor neuron lesions cause flaccid weakness with wasting.",
+  "fix": "UMN lesions give spasticity, brisk reflexes and an extensor plantar (after an initial shock phase); flaccidity, wasting and fasciculation point to a lower motor neuron lesion.",
+  "k": "confusion"
+ },
+ {
+  "c": "Parturition",
+  "m": "Labour is started by maternal oxytocin.",
+  "fix": "The trigger involves the fetal hypothalamic–pituitary–adrenal axis, placental CRH and prostaglandins; oxytocin rises and maintains contractions once labour is under way.",
+  "k": "mechanism"
+ },
+ {
+  "c": "Blood vessels",
+  "m": "Arteries hold most of the blood volume because they carry blood under the highest pressure.",
+  "fix": "Veins are capacitance vessels holding about two-thirds of blood volume; arterioles provide most of the resistance.",
+  "k": "confusion"
+ },
+ {
+  "c": "Human development",
+  "m": "The fetus is most vulnerable to teratogens in the third trimester, when it grows fastest.",
+  "fix": "The embryonic period (weeks 3–8, organogenesis) is most sensitive to major malformations; the first two weeks are all-or-none.",
+  "k": "timing"
+ },
+ {
+  "c": "Maternal pelvis and fetal skull",
+  "m": "A well-flexed vertex presents the occipitofrontal diameter.",
+  "fix": "Full flexion presents the smallest diameter, suboccipitobregmatic (9.5 cm); deflexion gives occipitofrontal and brow gives mentovertical, the largest.",
+  "k": "confusion"
+ },
+ {
+  "c": "Chronic inflammation",
+  "m": "Chronic inflammation is simply acute inflammation that has lasted longer.",
+  "fix": "It is a different process dominated by macrophages, lymphocytes and plasma cells with simultaneous tissue destruction and repair (fibrosis, angiogenesis), and can begin without an acute phase.",
+  "k": "concept"
+ },
+ {
+  "c": "Blood composition",
+  "m": "Haematocrit and haemoglobin give the total red cell mass, so they are accurate in acute haemorrhage.",
+  "fix": "They are concentrations; in acute bleeding they stay near normal until fluid shifts or fluids dilute the blood hours later.",
+  "k": "investigation"
+ },
+ {
+  "c": "Gastric secretion",
+  "m": "Intrinsic factor is secreted by chief cells.",
+  "fix": "Parietal cells secrete both acid and intrinsic factor, so their loss (atrophic gastritis) causes B12 deficiency; chief cells secrete pepsinogen.",
+  "k": "confusion"
+ },
+ {
+  "c": "Hypothalamus and limbic system",
+  "m": "Thirst and ADH release are controlled by the pituitary.",
+  "fix": "Osmoreceptors in the hypothalamus drive both thirst and ADH release; the posterior pituitary only releases the stored ADH.",
+  "k": "confusion"
+ },
+ {
+  "c": "Epithelium",
+  "m": "The trachea is lined by stratified squamous epithelium to resist friction.",
+  "fix": "It is pseudostratified ciliated columnar epithelium with goblet cells (mucociliary clearance); in smokers it can undergo squamous metaplasia.",
+  "k": "fact"
+ },
+ {
+  "c": "Mechanism of labour",
+  "m": "In occipito-anterior position the head enters the pelvis with the occiput facing directly forward.",
+  "fix": "The head usually engages in a transverse or oblique diameter and undergoes internal rotation of the occiput anteriorly at the pelvic floor.",
+  "k": "sequence"
+ },
+ {
+  "c": "Neurotransmitters",
+  "m": "Acetylcholine is only excitatory.",
+  "fix": "Its effect depends on the receptor: nicotinic receptors excite skeletal muscle, while muscarinic M2 receptors slow the heart.",
+  "k": "overgeneralisation"
+ },
+ {
+  "c": "Glycaemic tests",
+  "m": "A normal HbA1c rules out diabetes in every patient.",
+  "fix": "HbA1c reflects about 3 months of glycaemia and is unreliable with altered red-cell lifespan (haemolysis, recent bleeding, iron deficiency, pregnancy, haemoglobinopathies); plasma glucose or OGTT is needed then.",
+  "k": "investigation",
+  "gs": true
+ },
+ {
+  "c": "Normal labour",
+  "m": "The first stage of labour begins with the first painful contraction.",
+  "fix": "The active first stage is defined by regular contractions with progressive cervical dilatation (from about 5 cm in WHO labour care guidance); earlier contractions are the latent phase.",
+  "k": "definition",
+  "gs": true
+ },
+ {
+  "c": "Wound healing",
+  "m": "A sutured wound regains its full original strength once it has healed.",
+  "fix": "Scar tissue reaches only about 70–80% of original strength after about 3 months and never fully recovers.",
+  "k": "fact"
+ },
+ {
+  "c": "Growth and development",
+  "m": "Children grow at a steady rate from birth to adulthood.",
+  "fix": "Growth is fastest in infancy, slows in childhood and spurts again at puberty; each period has its own normal velocity on growth charts.",
+  "k": "overgeneralisation"
+ },
+ {
+  "c": "Orbit",
+  "m": "The thickest orbital wall is the one most likely to fracture after a blunt blow.",
+  "fix": "The thin orbital floor (and medial wall) fractures in a blow-out injury, which can trap the inferior rectus and limit upward gaze.",
+  "k": "reversed"
+ },
+ {
+  "c": "Pharynx",
+  "m": "The piriform fossa is part of the larynx.",
+  "fix": "It is a recess of the laryngopharynx on each side of the laryngeal inlet; foreign bodies such as fish bones lodge there.",
+  "k": "fact"
+ },
+ {
+  "c": "Skin histology",
+  "m": "Melanocytes are more numerous in dark skin than in fair skin.",
+  "fix": "Melanocyte numbers are similar across skin types; pigmentation differs in the amount and type of melanin and how melanosomes are distributed.",
+  "k": "fact"
+ },
+ {
+  "c": "Xenobiotic metabolism",
+  "m": "Drug metabolism always makes drugs less active.",
+  "fix": "Metabolism usually inactivates, but prodrugs are activated (for example enalapril, clopidogrel) and some metabolites are toxic (paracetamol's NAPQI).",
+  "k": "overgeneralisation"
+ },
+ {
+  "c": "Medical ethics",
+  "m": "Relatives can give consent on behalf of any adult patient.",
+  "fix": "A competent adult consents for themselves; relatives cannot consent or refuse for them, and in emergencies treatment proceeds in the patient's best interest.",
+  "k": "law"
+ },
+ {
+  "c": "Antimicrobial chemotherapy",
+  "m": "A broader-spectrum antibiotic is always the safer choice.",
+  "fix": "Broad-spectrum use drives resistance and C. difficile infection; choose the narrowest effective drug and de-escalate once cultures return.",
+  "k": "management"
+ },
+ {
+  "c": "Sensory receptors",
+  "m": "All sensory receptors keep firing at the same rate while a stimulus lasts.",
+  "fix": "Phasic receptors (such as Pacinian corpuscles) adapt rapidly; tonic receptors (such as muscle spindles and nociceptors) adapt slowly.",
+  "k": "overgeneralisation"
+ },
+ {
+  "c": "Peritoneum",
+  "m": "The peritoneal cavity contains the abdominal organs.",
+  "fix": "Organs lie outside the peritoneal cavity, covered by visceral peritoneum; the cavity itself is a potential space with a thin film of fluid.",
+  "k": "concept"
+ },
+ {
+  "c": "Placenta and fetal development",
+  "m": "Maternal and fetal blood mix in the placenta.",
+  "fix": "They are separated by the placental barrier; exchange occurs across it, and only small fetomaternal haemorrhages (for example at delivery) let fetal cells cross.",
+  "k": "fact"
+ },
+ {
+  "c": "Gluconeogenesis",
+  "m": "Gluconeogenesis is simply glycolysis running in reverse.",
+  "fix": "Three irreversible glycolytic steps are bypassed by different enzymes (pyruvate carboxylase, PEPCK, fructose-1,6-bisphosphatase, glucose-6-phosphatase).",
+  "k": "mechanism"
+ },
+ {
+  "c": "Glycogen metabolism",
+  "m": "Muscle glycogen can maintain blood glucose during fasting.",
+  "fix": "Muscle lacks glucose-6-phosphatase, so its glycogen fuels only the muscle; liver glycogen maintains blood glucose.",
+  "k": "reversed"
+ },
+ {
+  "c": "Calcium metabolism",
+  "m": "Parathyroid hormone lowers blood calcium.",
+  "fix": "PTH raises calcium (bone resorption, renal reabsorption, activation of vitamin D); calcitonin has a minor lowering effect.",
+  "k": "reversed"
+ },
+ {
+  "c": "Concept of health",
+  "m": "Health means the absence of disease.",
+  "fix": "WHO defines health as a state of complete physical, mental and social well-being, not merely the absence of disease or infirmity.",
+  "k": "definition"
+ },
+ {
+  "c": "Microbiological specimen collection",
+  "m": "Blood cultures can be taken any time, even after antibiotics have started.",
+  "fix": "Take cultures before the first antibiotic dose whenever possible; prior antibiotics greatly reduce yield.",
+  "k": "sequence"
+ },
+ {
+  "c": "Bone",
+  "m": "Bone is a static tissue once growth stops.",
+  "fix": "Bone is remodelled throughout life by osteoclasts and osteoblasts, responding to load, hormones (PTH, oestrogen) and calcium needs.",
+  "k": "concept"
+ },
+ {
+  "c": "Fed-fast cycle",
+  "m": "In prolonged starvation the brain keeps using only glucose.",
+  "fix": "After several days the brain adapts to use ketone bodies for much of its energy, which spares muscle protein from gluconeogenesis.",
+  "k": "timing"
+ },
+ {
+  "c": "Gene mutations",
+  "m": "Every mutation changes the protein and causes disease.",
+  "fix": "Many mutations are silent (synonymous) or neutral; effects depend on type (missense, nonsense, frameshift) and location.",
+  "k": "overgeneralisation"
+ },
+ {
+  "c": "Alcohol metabolism",
+  "m": "Fatty liver in alcohol use is mainly caused by the calories in alcohol.",
+  "fix": "Alcohol oxidation raises the NADH/NAD+ ratio, which blocks fatty-acid oxidation and favours triglyceride synthesis; it also causes lactic acidosis and fasting hypoglycaemia.",
+  "k": "mechanism"
+ },
+ {
+  "c": "Social determinants of health",
+  "m": "Health outcomes depend mainly on access to hospitals and doctors.",
+  "fix": "Income, education, housing, water, sanitation and nutrition shape health more than medical care does.",
+  "k": "concept"
+ },
+ {
+  "c": "Atherosclerosis",
+  "m": "Atherosclerosis is just cholesterol building up in vessel walls like grease in a pipe.",
+  "fix": "It is a chronic inflammatory response to endothelial injury, involving macrophages, smooth-muscle proliferation and fibrous caps; plaque rupture rather than size causes most acute events.",
+  "k": "mechanism"
+ },
+ {
+  "c": "Pharmacodynamics",
+  "m": "A more potent drug is always more effective.",
+  "fix": "Potency is the dose needed for an effect; efficacy is the maximum effect. A less potent drug can have higher efficacy (for example furosemide versus thiazides).",
+  "k": "confusion"
+ },
+ {
+  "c": "Pancreatic exocrine secretion",
+  "m": "Trypsinogen is activated inside the pancreas.",
+  "fix": "It is activated in the duodenum by enterokinase; premature activation inside the pancreas causes acute pancreatitis.",
+  "k": "fact"
+ },
+ {
+  "c": "Abdominal viscera",
+  "m": "Pain from an abdominal organ is always felt over that organ.",
+  "fix": "Visceral pain is felt in the midline by embryological origin (foregut epigastric, midgut periumbilical, hindgut suprapubic) and becomes localised only when the parietal peritoneum is involved, as in appendicitis.",
+  "k": "reasoning"
+ },
+ {
+  "c": "Pelvic viscera",
+  "m": "The rectum is covered by peritoneum along its whole length.",
+  "fix": "Peritoneum covers the upper third front and sides, the middle third front only, and the lower third not at all.",
+  "k": "fact"
+ },
+ {
+  "c": "Trace elements",
+  "m": "Iron is absorbed equally well from all foods.",
+  "fix": "Haem iron (meat) is absorbed much better than non-haem iron; vitamin C helps absorption while tea, phytates and calcium reduce it.",
+  "k": "overgeneralisation"
+ },
+ {
+  "c": "Epidemiology",
+  "m": "Incidence and prevalence measure the same thing.",
+  "fix": "Incidence counts new cases over a period; prevalence counts all existing cases at a time. Prevalence ≈ incidence × duration, so chronic diseases have high prevalence.",
+  "k": "confusion"
+ },
+ {
+  "c": "Immunisation",
+  "m": "Live vaccines can be given safely to anyone.",
+  "fix": "Live attenuated vaccines (such as MMR, BCG and oral polio) are generally avoided in pregnancy and severe immunodeficiency because the vaccine strain can cause disease.",
+  "k": "safety",
+  "gs": true
+ },
+ {
+  "c": "Host response to infection",
+  "m": "Fever is always harmful and must always be brought down.",
+  "fix": "Fever is part of the host defence; treat it for comfort or in at-risk patients, and look for the cause rather than chasing the temperature.",
+  "k": "management"
+ },
+ {
+  "c": "Optics of the eye",
+  "m": "Myopia is corrected with convex lenses.",
+  "fix": "In myopia light focuses in front of the retina and needs concave (minus) lenses; hypermetropia needs convex (plus) lenses.",
+  "k": "reversed"
+ },
+ {
+  "c": "Granulomatous inflammation",
+  "m": "Every granuloma means tuberculosis.",
+  "fix": "Granulomas also occur in sarcoidosis, leprosy, fungal infections, Crohn disease and foreign-body reactions; caseation favours but does not prove TB.",
+  "k": "overgeneralisation"
+ },
+ {
+  "c": "Heart rate",
+  "m": "A heart rate above 100 always needs treatment.",
+  "fix": "Sinus tachycardia is usually a response to fever, pain, anaemia, hypovolaemia or anxiety; treat the cause rather than the rate.",
+  "k": "reasoning"
+ },
+ {
+  "c": "Somatic sensation",
+  "m": "Loss of joint-position sense with a positive Romberg test points to a cerebellar lesion.",
+  "fix": "Romberg positivity means sensory (dorsal column or peripheral) ataxia; cerebellar ataxia is present with eyes open too.",
+  "k": "confusion"
+ },
+ {
+  "c": "Thermoregulation",
+  "m": "Fever and heat stroke are the same process.",
+  "fix": "In fever the hypothalamic set point is raised by pyrogens; in heat stroke the set point is normal but heat gain overwhelms loss, so antipyretics do not help and active cooling is needed.",
+  "k": "confusion"
+ },
+ {
+  "c": "Pathology",
+  "m": "Pathology is only about examining dead tissue at autopsy.",
+  "fix": "Most pathology is diagnostic work on living patients: biopsies, cytology, blood and body-fluid tests that guide treatment.",
+  "k": "concept"
+ },
+ {
+  "c": "Diaphragm",
+  "m": "The phrenic nerve supplies only motor fibres to the diaphragm, so diaphragmatic irritation cannot cause shoulder pain.",
+  "fix": "The phrenic nerve (C3–C5) also carries sensory fibres from the central diaphragm, so irritation refers pain to the shoulder tip (C4 dermatome).",
+  "k": "mechanism"
+ },
+ {
+  "c": "Drug nomenclature",
+  "m": "Brand names are the official names used in prescriptions and textbooks.",
+  "fix": "The non-proprietary (generic) name is the official name; prescribing by generic name is encouraged and brand names vary between companies and countries.",
+  "k": "fact"
+ },
+ {
+  "c": "Digestive system histology",
+  "m": "The muscularis externa of the whole gut has the same two smooth-muscle layers.",
+  "fix": "The upper oesophagus has skeletal muscle and the stomach adds an inner oblique layer; the colon's outer layer forms taeniae coli.",
+  "k": "overgeneralisation"
+ },
+ {
+  "c": "Dietary fibre",
+  "m": "Dietary fibre has no nutritional value, so it can be left out of the diet.",
+  "fix": "Fibre adds bulk, lowers LDL and post-meal glucose, and is fermented to short-chain fatty acids that nourish colonocytes.",
+  "k": "concept"
+ },
+ {
+  "c": "Diencephalon",
+  "m": "The thalamus only relays sensations and plays no role in motor control.",
+  "fix": "Thalamic nuclei (VA, VL) relay basal ganglia and cerebellar output to the motor cortex, and the thalamus also takes part in arousal and memory.",
+  "k": "overgeneralisation"
+ },
+ {
+  "c": "Respectful maternity care",
+  "m": "Respectful maternity care is a courtesy that matters less than clinical safety.",
+  "fix": "Disrespect and abuse deter women from facility births; WHO treats respectful, consented, dignified care as part of the quality of care itself.",
+  "k": "concept"
+ },
+ {
+  "c": "Medical regulation",
+  "m": "Once registered, a doctor can practise any speciality without further oversight.",
+  "fix": "Registration is subject to the regulator's code of ethics; misconduct can lead to warnings, suspension or erasure, and specialist practice needs recognised qualifications.",
+  "k": "law"
+ },
+ {
+  "c": "Parathyroid glands",
+  "m": "There are always exactly four parathyroid glands in fixed positions.",
+  "fix": "Most people have four, but numbers vary and inferior glands (from the third pouch) can be ectopic, even in the thymus or mediastinum, which matters in neck surgery.",
+  "k": "overgeneralisation"
+ },
+ {
+  "c": "Laboratory equipment and biosafety",
+  "m": "Gloves alone protect against all laboratory infection risks.",
+  "fix": "Biosafety relies on combined measures: biosafety cabinets for aerosols, sharps safety, hand hygiene, decontamination and correct waste disposal.",
+  "k": "safety"
+ },
+ {
+  "c": "Gender and health",
+  "m": "Sex and gender mean the same thing in health.",
+  "fix": "Sex is biological; gender is the socially constructed roles and norms that shape exposure, access to care and health outcomes.",
+  "k": "definition"
+ },
+ {
+  "c": "Anterior triangle of the neck",
+  "m": "The carotid sheath contains the vagus, the internal jugular vein and the external carotid artery.",
+  "fix": "It contains the common and internal carotid arteries, internal jugular vein and vagus nerve; the external carotid lies outside the sheath.",
+  "k": "fact"
+ },
+ {
+  "c": "Genetic variation",
+  "m": "All genetic variation comes from new mutations.",
+  "fix": "Most variation in a person comes from meiotic recombination and independent assortment of existing alleles; new mutations add a small amount each generation.",
+  "k": "mechanism"
+ },
+ {
+  "c": "Abdominal autonomic plexuses",
+  "m": "Coeliac plexus block relieves pain from all abdominal and pelvic organs.",
+  "fix": "It relieves pain from foregut-derived organs (pancreas, stomach, liver); pelvic organ pain needs a superior hypogastric plexus block.",
+  "k": "overgeneralisation"
+ },
+ {
+  "c": "Abdominal aorta and its branches",
+  "m": "The superior mesenteric artery supplies the whole small and large intestine.",
+  "fix": "The SMA supplies the midgut to two-thirds of the transverse colon; the inferior mesenteric artery supplies the rest of the hindgut.",
+  "k": "overgeneralisation"
+ },
+ {
+  "c": "Internal iliac artery",
+  "m": "Ligating the internal iliac artery stops the uterus receiving blood, causing necrosis.",
+  "fix": "Rich collaterals (lumbar, median sacral, superior rectal) keep the pelvic organs perfused, which is why bilateral ligation is used to control postpartum haemorrhage.",
+  "k": "mechanism"
+ },
+ {
+  "c": "Red cell count",
+  "m": "A normal red cell count excludes anaemia.",
+  "fix": "Anaemia is defined by haemoglobin; in thalassaemia trait the red cell count can be normal or high with low haemoglobin and microcytosis.",
+  "k": "investigation"
+ },
+ {
+  "c": "Haematocrit",
+  "m": "A rising haematocrit in dengue means the patient is recovering.",
+  "fix": "A rising haematocrit with falling platelets signals plasma leakage, a warning sign of severe dengue.",
+  "k": "red-flag",
+  "gs": true
+ },
+ {
+  "c": "Digestion and absorption",
+  "m": "Carbohydrates are absorbed as disaccharides such as sucrose and lactose.",
+  "fix": "Only monosaccharides are absorbed; brush-border enzymes break disaccharides, and lactase deficiency leaves lactose to cause osmotic diarrhoea.",
+  "k": "mechanism"
+ },
+ {
+  "c": "Red cell indices",
+  "m": "Low MCV always means iron deficiency.",
+  "fix": "Microcytosis also occurs in thalassaemia trait, anaemia of chronic disease and sideroblastic anaemia; iron studies and Mentzer index help separate them.",
+  "k": "overgeneralisation"
+ }
+]

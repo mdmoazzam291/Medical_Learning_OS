@@ -1,0 +1,451 @@
+{
+ "schemaVersion": 1,
+ "bindingId": "nmc-medicine-concepts-splits-v1-20261126:objective-bindings@1",
+ "batchId": "nmc-medicine-concepts-splits-v1-20261126",
+ "batchSha256": "c26fb9df38ed92f787e9a892b58c33ebb72b1ba5d5491089e6954da3529014a6",
+ "acceptance": {
+  "table": "content_concept_batch_acceptances",
+  "acceptedAt": "2026-11-25T23:33:24.484474Z",
+  "itemCount": 20,
+  "receiptPairsSha256": "eb5e32f4ea7f89fbf2564a18a685c29617fc3fcc89544c45f8ed3d4031a7ad67"
+ },
+ "status": "bound-draft-not-in-objective-registry",
+ "learnerActivation": false,
+ "clinicalApproval": false,
+ "counts": {
+  "concepts": 20,
+  "objectives": 28
+ },
+ "concepts": [
+  {
+   "conceptKey": "nmc-concept:796e70f6e76ae560",
+   "conceptId": "C-9d32a32e-3288-4561-aa0c-21de82cf66af",
+   "label": "Ischaemic stroke",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:929703c1fb19146a",
+   "conceptId": "C-dfe75c5b-7674-4de4-83b3-cca1561bbe53",
+   "label": "Intracerebral haemorrhage",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:baff56587f5de425",
+   "conceptId": "C-e727dd9d-d7bc-485d-a794-b4f8759678da",
+   "label": "Subarachnoid haemorrhage",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:6f2566e387dfd4be",
+   "conceptId": "C-499250d8-f4c9-4e99-a20e-c98b13757d8c",
+   "label": "Transient ischaemic attack",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:f64e2ef71d0a650f",
+   "conceptId": "C-d1f4073a-7f12-4a25-9a5f-c4d416dc79be",
+   "label": "Atrial fibrillation",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:97e8f2dda48fdce1",
+   "conceptId": "C-94d83d2d-4d57-493e-8065-5b71ceb0ac6a",
+   "label": "Mitral stenosis",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:dcc0ebb4ecddba96",
+   "conceptId": "C-0f7d8ef7-1053-4cb3-b740-6f2bf7c60843",
+   "label": "Mitral regurgitation",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:85fd35069f71ab58",
+   "conceptId": "C-70a69ce4-8a31-46bf-b7d0-4c1b8fc4e588",
+   "label": "Aortic stenosis",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:6b6aed5c7ef38af0",
+   "conceptId": "C-f933489c-f7ce-443d-8806-36972957a29e",
+   "label": "Aortic regurgitation",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:1aee7a49579aadb7",
+   "conceptId": "C-f13e4902-4ab0-4fea-956f-d0bdb97c0b0b",
+   "label": "Parkinson disease",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:e8d7410fd1df4976",
+   "conceptId": "C-7559ea7e-b870-4520-b20f-123cfafc9640",
+   "label": "Essential tremor",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:8700d9e973eb22ee",
+   "conceptId": "C-7528eab5-e6a2-4998-be6b-338cad67d5da",
+   "label": "Tension-type headache",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:b018550ed8397900",
+   "conceptId": "C-ec03556f-954b-4513-991d-8b80f91379d0",
+   "label": "Cluster headache",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:f120e52f75260a87",
+   "conceptId": "C-0e4ff8ec-2a40-4914-8c34-a1fef2264854",
+   "label": "Dengue",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:8552829928768f8e",
+   "conceptId": "C-9768f386-b7f1-4457-9682-a771289bef27",
+   "label": "Leptospirosis",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:ea42bd391ea8ca50",
+   "conceptId": "C-479b74c3-527b-4f2f-867b-1be7c1473323",
+   "label": "Brucellosis",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:bf1684c04fb8c79d",
+   "conceptId": "C-1e8bc2a7-9c3f-4b58-b7c2-c8993b2c07a2",
+   "label": "Plague",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:a20730a33124525e",
+   "conceptId": "C-43399912-7767-4d12-8be6-7b38be868fee",
+   "label": "Anthrax",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:10621945a6a603fe",
+   "conceptId": "C-23ec4815-173d-49b3-bb21-defdcbfc1c2e",
+   "label": "Influenza",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:d265a952ff27a989",
+   "conceptId": "C-483260e7-a7a9-46c5-857e-21ff13395f3e",
+   "label": "Secondary hypertension",
+   "identitySource": "batch-acceptance-receipt"
+  }
+ ],
+ "objectives": [
+  {
+   "objectiveVersionId": "lo:796e70f6e76ae560:mechanism:3cc4e11a@1",
+   "conceptId": "C-9d32a32e-3288-4561-aa0c-21de82cf66af",
+   "conceptKey": "nmc-concept:796e70f6e76ae560",
+   "referenceId": "nmc-2024-ref:5f21e84be680313d3944d10c91106a6728623fb39581123ea1f870f8428f54af",
+   "code": "GM 18.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:796e70f6e76ae560:procedural-skill:4e972422@1",
+   "conceptId": "C-9d32a32e-3288-4561-aa0c-21de82cf66af",
+   "conceptKey": "nmc-concept:796e70f6e76ae560",
+   "referenceId": "nmc-2024-ref:b57fbf369e42bdb0d9e03aef736c90681c9d60d1e6224d04709d3424ac267ca5",
+   "code": "GM18.8",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:796e70f6e76ae560:mechanism:3a9d0619@1",
+   "conceptId": "C-9d32a32e-3288-4561-aa0c-21de82cf66af",
+   "conceptKey": "nmc-concept:796e70f6e76ae560",
+   "referenceId": "nmc-2024-ref:cb4d0b3893e63b807ff82bb9d1ddadd233e790ac69bc35c1b8973e0686a9611a",
+   "code": "GM 18.11",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:929703c1fb19146a:mechanism:bdf4c6e0@1",
+   "conceptId": "C-dfe75c5b-7674-4de4-83b3-cca1561bbe53",
+   "conceptKey": "nmc-concept:929703c1fb19146a",
+   "referenceId": "nmc-2024-ref:5f21e84be680313d3944d10c91106a6728623fb39581123ea1f870f8428f54af",
+   "code": "GM 18.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:929703c1fb19146a:mechanism:e0c5dcd8@1",
+   "conceptId": "C-dfe75c5b-7674-4de4-83b3-cca1561bbe53",
+   "conceptKey": "nmc-concept:929703c1fb19146a",
+   "referenceId": "nmc-2024-ref:685980fa795ecbd73510a760172dab25afc191eda30e6d0deef55f2315e373c5",
+   "code": "GM 18.14",
+   "task": "mechanism",
+   "depth": "knows",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:baff56587f5de425:mechanism:1c151d6b@1",
+   "conceptId": "C-e727dd9d-d7bc-485d-a794-b4f8759678da",
+   "conceptKey": "nmc-concept:baff56587f5de425",
+   "referenceId": "nmc-2024-ref:5f21e84be680313d3944d10c91106a6728623fb39581123ea1f870f8428f54af",
+   "code": "GM 18.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:baff56587f5de425:procedural-skill:4b7bbc8c@1",
+   "conceptId": "C-e727dd9d-d7bc-485d-a794-b4f8759678da",
+   "conceptKey": "nmc-concept:baff56587f5de425",
+   "referenceId": "nmc-2024-ref:b57fbf369e42bdb0d9e03aef736c90681c9d60d1e6224d04709d3424ac267ca5",
+   "code": "GM18.8",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:6f2566e387dfd4be:procedural-skill:2045f9be@1",
+   "conceptId": "C-499250d8-f4c9-4e99-a20e-c98b13757d8c",
+   "conceptKey": "nmc-concept:6f2566e387dfd4be",
+   "referenceId": "nmc-2024-ref:937bba4b457c9dd463efa5501337beb0d08523e7ad4dd8f4dc52df0d54cd7f8f",
+   "code": "GM18.9",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:f64e2ef71d0a650f:mechanism:ae75f8b2@1",
+   "conceptId": "C-d1f4073a-7f12-4a25-9a5f-c4d416dc79be",
+   "conceptKey": "nmc-concept:f64e2ef71d0a650f",
+   "referenceId": "nmc-2024-ref:edf5b88c879dcd78165f71b1e6adfa33cb8c24d03ba277a3f7e4e8a5d24ee637",
+   "code": "GM 1.7",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:97e8f2dda48fdce1:procedural-skill:eb6e1b55@1",
+   "conceptId": "C-94d83d2d-4d57-493e-8065-5b71ceb0ac6a",
+   "conceptKey": "nmc-concept:97e8f2dda48fdce1",
+   "referenceId": "nmc-2024-ref:caa4b236e582d2f9f2f32497e97834d183c381efe6ac3a59d6e7672156ce1e96",
+   "code": "GM 1.18",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:dcc0ebb4ecddba96:procedural-skill:806c5907@1",
+   "conceptId": "C-0f7d8ef7-1053-4cb3-b740-6f2bf7c60843",
+   "conceptKey": "nmc-concept:dcc0ebb4ecddba96",
+   "referenceId": "nmc-2024-ref:caa4b236e582d2f9f2f32497e97834d183c381efe6ac3a59d6e7672156ce1e96",
+   "code": "GM 1.18",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:85fd35069f71ab58:procedural-skill:2a516b91@1",
+   "conceptId": "C-70a69ce4-8a31-46bf-b7d0-4c1b8fc4e588",
+   "conceptKey": "nmc-concept:85fd35069f71ab58",
+   "referenceId": "nmc-2024-ref:caa4b236e582d2f9f2f32497e97834d183c381efe6ac3a59d6e7672156ce1e96",
+   "code": "GM 1.18",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:6b6aed5c7ef38af0:procedural-skill:7dbf4b5e@1",
+   "conceptId": "C-f933489c-f7ce-443d-8806-36972957a29e",
+   "conceptKey": "nmc-concept:6b6aed5c7ef38af0",
+   "referenceId": "nmc-2024-ref:caa4b236e582d2f9f2f32497e97834d183c381efe6ac3a59d6e7672156ce1e96",
+   "code": "GM 1.18",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:1aee7a49579aadb7:mechanism:21154a4a@1",
+   "conceptId": "C-f13e4902-4ab0-4fea-956f-d0bdb97c0b0b",
+   "conceptKey": "nmc-concept:1aee7a49579aadb7",
+   "referenceId": "nmc-2024-ref:bc542b2d6709a04485d74cd01a5d258cd699638362f2a8ac4df1bf9d034ae76d",
+   "code": "GM 19.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:1aee7a49579aadb7:procedural-skill:a6537b94@1",
+   "conceptId": "C-f13e4902-4ab0-4fea-956f-d0bdb97c0b0b",
+   "conceptKey": "nmc-concept:1aee7a49579aadb7",
+   "referenceId": "nmc-2024-ref:abfd4bd23dea591d46dd318afdebea5baa1ac20d41be15e80292e2fa8e2f2302",
+   "code": "GM 19.5",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:e8d7410fd1df4976:mechanism:b32fb7f4@1",
+   "conceptId": "C-7559ea7e-b870-4520-b20f-123cfafc9640",
+   "conceptKey": "nmc-concept:e8d7410fd1df4976",
+   "referenceId": "nmc-2024-ref:bc542b2d6709a04485d74cd01a5d258cd699638362f2a8ac4df1bf9d034ae76d",
+   "code": "GM 19.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:8700d9e973eb22ee:mechanism:6364107a@1",
+   "conceptId": "C-7528eab5-e6a2-4998-be6b-338cad67d5da",
+   "conceptKey": "nmc-concept:8700d9e973eb22ee",
+   "referenceId": "nmc-2024-ref:0b3ed2137d664224c714396dfc1e4ead86cd649b6d1bbaa053468e161f1bfe6e",
+   "code": "GM 17.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:8700d9e973eb22ee:procedural-skill:789160a4@1",
+   "conceptId": "C-7528eab5-e6a2-4998-be6b-338cad67d5da",
+   "conceptKey": "nmc-concept:8700d9e973eb22ee",
+   "referenceId": "nmc-2024-ref:0741c87b004a789688878a53a80101935a46fbc1465dca260f6b904c800457c2",
+   "code": "GM17.14",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:b018550ed8397900:mechanism:1e3cd84d@1",
+   "conceptId": "C-ec03556f-954b-4513-991d-8b80f91379d0",
+   "conceptKey": "nmc-concept:b018550ed8397900",
+   "referenceId": "nmc-2024-ref:0b3ed2137d664224c714396dfc1e4ead86cd649b6d1bbaa053468e161f1bfe6e",
+   "code": "GM 17.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:f120e52f75260a87:mechanism:e7f45dae@1",
+   "conceptId": "C-0e4ff8ec-2a40-4914-8c34-a1fef2264854",
+   "conceptKey": "nmc-concept:f120e52f75260a87",
+   "referenceId": "nmc-2024-ref:e911855673dc645dafc7b35cdb8e7c6e72ae2099e9fd8e6e8b5b12be601c01c6",
+   "code": "GM26.25",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:8552829928768f8e:mechanism:e583160a@1",
+   "conceptId": "C-9768f386-b7f1-4457-9682-a771289bef27",
+   "conceptKey": "nmc-concept:8552829928768f8e",
+   "referenceId": "nmc-2024-ref:65ddc026f1c37c6e4aa05c820aaef024429deac9b4c05bc1619897a453f44ed9",
+   "code": "GM26.18",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:ea42bd391ea8ca50:mechanism:f9f88c16@1",
+   "conceptId": "C-479b74c3-527b-4f2f-867b-1be7c1473323",
+   "conceptKey": "nmc-concept:ea42bd391ea8ca50",
+   "referenceId": "nmc-2024-ref:65ddc026f1c37c6e4aa05c820aaef024429deac9b4c05bc1619897a453f44ed9",
+   "code": "GM26.18",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:bf1684c04fb8c79d:mechanism:7f3cf176@1",
+   "conceptId": "C-1e8bc2a7-9c3f-4b58-b7c2-c8993b2c07a2",
+   "conceptKey": "nmc-concept:bf1684c04fb8c79d",
+   "referenceId": "nmc-2024-ref:65ddc026f1c37c6e4aa05c820aaef024429deac9b4c05bc1619897a453f44ed9",
+   "code": "GM26.18",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:a20730a33124525e:mechanism:1a0a50b7@1",
+   "conceptId": "C-43399912-7767-4d12-8be6-7b38be868fee",
+   "conceptKey": "nmc-concept:a20730a33124525e",
+   "referenceId": "nmc-2024-ref:65ddc026f1c37c6e4aa05c820aaef024429deac9b4c05bc1619897a453f44ed9",
+   "code": "GM26.18",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:10621945a6a603fe:mechanism:41ee9d7a@1",
+   "conceptId": "C-23ec4815-173d-49b3-bb21-defdcbfc1c2e",
+   "conceptKey": "nmc-concept:10621945a6a603fe",
+   "referenceId": "nmc-2024-ref:3911ada05ca60c59ae1df00b7b69830207cb880c2a705f6eb1715dee56f11a28",
+   "code": "GM26.23",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:d265a952ff27a989:mechanism:b315d65c@1",
+   "conceptId": "C-483260e7-a7a9-46c5-857e-21ff13395f3e",
+   "conceptKey": "nmc-concept:d265a952ff27a989",
+   "referenceId": "nmc-2024-ref:513df3dd09ff14f5003213bfe51ae200e10289340500abf46fadc4587465d418",
+   "code": "GM 8.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:d265a952ff27a989:mechanism:a42e6c24@1",
+   "conceptId": "C-483260e7-a7a9-46c5-857e-21ff13395f3e",
+   "conceptKey": "nmc-concept:d265a952ff27a989",
+   "referenceId": "nmc-2024-ref:3d51140c3bd6a7fe43d683c36a37d19a435f1bf97392f018572c60a9dfdc01cd",
+   "code": "GM 8.4",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:d265a952ff27a989:mechanism:244c0504@1",
+   "conceptId": "C-483260e7-a7a9-46c5-857e-21ff13395f3e",
+   "conceptKey": "nmc-concept:d265a952ff27a989",
+   "referenceId": "nmc-2024-ref:75e27e6b01e3d4f2637dad9cb6aeeecc0146329e1139371e844d72ebeb4690f8",
+   "code": "GM 8.6",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  }
+ ]
+}

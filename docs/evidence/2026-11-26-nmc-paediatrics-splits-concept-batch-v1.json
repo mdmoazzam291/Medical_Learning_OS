@@ -1,0 +1,1804 @@
+{
+ "schemaVersion": 1,
+ "batchId": "nmc-pediatrics-concepts-splits-v1-20261125",
+ "subjectId": "pediatrics",
+ "subjectIds": [
+  "pediatrics"
+ ],
+ "scopeCodes": [
+  "PE19.5",
+  "PE19.8",
+  "PE19.15",
+  "PE19.16",
+  "PE19.17",
+  "PE22.1",
+  "PE22.2",
+  "PE23.12",
+  "PE23.15",
+  "PE25.6",
+  "PE26.4",
+  "PE27.11",
+  "PE30.1",
+  "PE30.2",
+  "PE30.5",
+  "PE31.10",
+  "PE31.11"
+ ],
+ "sourceEdition": "nmc-cbme-2024-09-12",
+ "sourceSha256": "aa601690b9e92b74f7412973a70969539e93210b41829018f052059bbf5ae23c",
+ "status": "draft-batch-awaiting-admin-acceptance",
+ "attestation": "identity-and-classification-reviewed-not-medical-or-learner-release",
+ "counts": {
+  "concepts": 30,
+  "newConcepts": 30,
+  "reusedAcceptedIdentities": 0,
+  "objectives": 32,
+  "sourceRows": 17,
+  "umbrellas": 0,
+  "flagged": 26
+ },
+ "learnerActivation": false,
+ "clinicalApproval": false,
+ "conceptTypes": [
+  "structure",
+  "function",
+  "disorder",
+  "clinical-finding",
+  "investigation",
+  "clinical-skill",
+  "intervention",
+  "field"
+ ],
+ "concepts": [
+  {
+   "conceptKey": "nmc-concept:6d324fbade22748d",
+   "existingConceptId": null,
+   "document": {
+    "label": "Bilirubin encephalopathy",
+    "aliases": [
+     "Kernicterus",
+     "Acute bilirubin encephalopathy"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [
+      "brain"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE19.15 p.338 nmc-2024-ref:4487c9512d47216b9ac7d5c1c752ac22e3bbfb58b53ae97736f0c55d67a9ee76",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE19.15"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:d955cdcced2995ca",
+   "existingConceptId": null,
+   "document": {
+    "label": "Biliary atresia",
+    "aliases": [
+     "Extrahepatic biliary atresia"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "liver",
+      "gallbladder"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE19.15 p.338 nmc-2024-ref:4487c9512d47216b9ac7d5c1c752ac22e3bbfb58b53ae97736f0c55d67a9ee76; PE23.15 p.342 nmc-2024-ref:3541dfe12898776f3e81f507da8cb3822e8682c1366b6d61121d5a0c66f604ce",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE19.15",
+    "PE23.15"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:78b5d35423566bfb",
+   "existingConceptId": null,
+   "document": {
+    "label": "Hyaline membrane disease",
+    "aliases": [
+     "Respiratory distress syndrome of the newborn",
+     "Surfactant deficiency",
+     "Neonatal respiratory distress syndrome"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "respiratory"
+     ],
+     "organs": [
+      "lung"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE19.5 p.338 nmc-2024-ref:296f059df00514e325047decc4abd5a4f3e8d328f7fb35f3625882eea3d87ef5",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE19.5"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:af99ee122c85b94f",
+   "existingConceptId": null,
+   "document": {
+    "label": "Transient tachypnoea of the newborn",
+    "aliases": [
+     "Wet lung",
+     "TTN"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "respiratory"
+     ],
+     "organs": [
+      "lung"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE19.5 p.338 nmc-2024-ref:296f059df00514e325047decc4abd5a4f3e8d328f7fb35f3625882eea3d87ef5",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE19.5"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:a131b87e6b5e57a2",
+   "existingConceptId": null,
+   "document": {
+    "label": "Meconium aspiration syndrome",
+    "aliases": [
+     "Meconium aspiration"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "respiratory"
+     ],
+     "organs": [
+      "lung"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE19.5 p.338 nmc-2024-ref:296f059df00514e325047decc4abd5a4f3e8d328f7fb35f3625882eea3d87ef5",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE19.5"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:89ae8948244dde6a",
+   "existingConceptId": null,
+   "document": {
+    "label": "Necrotising enterocolitis",
+    "aliases": [
+     "NEC"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "small-intestine",
+      "colon"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE19.8 p.338 nmc-2024-ref:e669fc1aaa849920cbc97aead10bf1ae5ffac236593b415ac279842f89c88b65",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE19.8"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:17aa21f09f43197a",
+   "existingConceptId": null,
+   "document": {
+    "label": "Retinopathy of prematurity",
+    "aliases": [
+     "ROP"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "special-senses"
+     ],
+     "organs": [
+      "retina",
+      "eye"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE19.17 p.339 nmc-2024-ref:84c4af836b619c87e91ba89ca71f6e9014f4b85e70fecd12b5a4d1a7c2dfba38",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE19.17"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:f1b0feb3fdb27c20",
+   "existingConceptId": null,
+   "document": {
+    "label": "Congenital diaphragmatic hernia",
+    "aliases": [
+     "Bochdalek hernia",
+     "CDH"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "respiratory"
+     ],
+     "organs": [
+      "diaphragm",
+      "lung"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE19.16 p.338 nmc-2024-ref:be1f46aab2f1dea65ff5aaa13b61be515efb23e4733f6cabccc05b35405faf9c",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE19.16"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:5d77481d2319fe46",
+   "existingConceptId": null,
+   "document": {
+    "label": "Abdominal wall defects",
+    "aliases": [
+     "Gastroschisis",
+     "Omphalocele",
+     "Exomphalos"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "abdominal-wall"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE19.16 p.338 nmc-2024-ref:be1f46aab2f1dea65ff5aaa13b61be515efb23e4733f6cabccc05b35405faf9c",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE19.16"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:392c110638259add",
+   "existingConceptId": null,
+   "document": {
+    "label": "Ventricular septal defect",
+    "aliases": [
+     "VSD"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "cardiovascular"
+     ],
+     "organs": [
+      "heart"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE22.1 p.340 nmc-2024-ref:1b0db850192a50b56ac33c9f1e486e0e97d7f8ca49c9df9133299a1df89bbc51",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE22.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:a0d1f8e4f66dfbd8",
+   "existingConceptId": null,
+   "document": {
+    "label": "Atrial septal defect",
+    "aliases": [
+     "Ostium secundum defect"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "cardiovascular"
+     ],
+     "organs": [
+      "heart"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE22.1 p.340 nmc-2024-ref:1b0db850192a50b56ac33c9f1e486e0e97d7f8ca49c9df9133299a1df89bbc51",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE22.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:f522bb6a3fe12f3e",
+   "existingConceptId": null,
+   "document": {
+    "label": "Patent ductus arteriosus",
+    "aliases": [
+     "PDA",
+     "Persistent ductus arteriosus"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "cardiovascular"
+     ],
+     "organs": [
+      "heart",
+      "arteries"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE22.1 p.340 nmc-2024-ref:1b0db850192a50b56ac33c9f1e486e0e97d7f8ca49c9df9133299a1df89bbc51",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE22.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:214d4370b1cc4b17",
+   "existingConceptId": null,
+   "document": {
+    "label": "Coarctation of the aorta",
+    "aliases": [
+     "Aortic coarctation"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "cardiovascular"
+     ],
+     "organs": [
+      "arteries",
+      "heart"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE22.1 p.340 nmc-2024-ref:1b0db850192a50b56ac33c9f1e486e0e97d7f8ca49c9df9133299a1df89bbc51",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE22.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:3e08823a0204f33a",
+   "existingConceptId": null,
+   "document": {
+    "label": "Tetralogy of Fallot",
+    "aliases": [
+     "TOF (tetralogy)",
+     "Fallot tetralogy",
+     "Hypercyanotic spells"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "cardiovascular"
+     ],
+     "organs": [
+      "heart"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE22.2 p.340 nmc-2024-ref:b26d91415406d582a552b8c4e5de0954f32f3faa922c276263061d748cff18a2",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE22.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:77ebdd1fe25cef55",
+   "existingConceptId": null,
+   "document": {
+    "label": "Transposition of the great arteries",
+    "aliases": [
+     "TGA",
+     "D-transposition"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "cardiovascular"
+     ],
+     "organs": [
+      "heart",
+      "arteries"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE22.2 p.340 nmc-2024-ref:b26d91415406d582a552b8c4e5de0954f32f3faa922c276263061d748cff18a2",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE22.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:0741a20f4c9d279b",
+   "existingConceptId": null,
+   "document": {
+    "label": "Bronchiolitis",
+    "aliases": [
+     "Acute bronchiolitis",
+     "RSV bronchiolitis"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "respiratory"
+     ],
+     "organs": [
+      "lung"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE25.6 p.345 nmc-2024-ref:d281742f40297c83d2f5e09cef88d2ccddb76b72761dcfd9dffec61d89569d7f",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE25.6"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:9d99d231ffeb658f",
+   "existingConceptId": null,
+   "document": {
+    "label": "Empyema thoracis",
+    "aliases": [
+     "Empyema",
+     "Pleural empyema"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "respiratory"
+     ],
+     "organs": [
+      "pleura",
+      "lung"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE25.6 p.345 nmc-2024-ref:d281742f40297c83d2f5e09cef88d2ccddb76b72761dcfd9dffec61d89569d7f",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE25.6"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": [
+    "surgery"
+   ]
+  },
+  {
+   "conceptKey": "nmc-concept:c97d32163acc39ea",
+   "existingConceptId": null,
+   "document": {
+    "label": "Measles",
+    "aliases": [
+     "Rubeola"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "immune"
+     ],
+     "organs": [
+      "skin",
+      "lung"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE31.10 p.350 nmc-2024-ref:b5f52f5fcef7241964f67ee663143135891a4ac76ee58bdd62155fb9d8728eac",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE31.10"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:0662202f7befb3bc",
+   "existingConceptId": null,
+   "document": {
+    "label": "Mumps",
+    "aliases": [
+     "Epidemic parotitis"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "immune"
+     ],
+     "organs": [
+      "salivary-gland",
+      "testis"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE31.10 p.350 nmc-2024-ref:b5f52f5fcef7241964f67ee663143135891a4ac76ee58bdd62155fb9d8728eac",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE31.10"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:8cb945c3d4df7bc1",
+   "existingConceptId": null,
+   "document": {
+    "label": "Rubella",
+    "aliases": [
+     "German measles"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "immune"
+     ],
+     "organs": [
+      "skin",
+      "lymph-nodes"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE31.10 p.350 nmc-2024-ref:b5f52f5fcef7241964f67ee663143135891a4ac76ee58bdd62155fb9d8728eac",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE31.10"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:99781ad23c0dcf8f",
+   "existingConceptId": null,
+   "document": {
+    "label": "Pertussis",
+    "aliases": [
+     "Whooping cough"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "respiratory"
+     ],
+     "organs": [
+      "lung",
+      "trachea"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE31.11 p.350 nmc-2024-ref:4df168b01a7036fc03ecde67e90a36bead3a80da3f8b9f18f8d433416a14afdb",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE31.11"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:bf339bcf5c15cfb7",
+   "existingConceptId": null,
+   "document": {
+    "label": "Diphtheria",
+    "aliases": [
+     "Faucial diphtheria"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "respiratory"
+     ],
+     "organs": [
+      "pharynx",
+      "larynx",
+      "heart"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE31.11 p.350 nmc-2024-ref:4df168b01a7036fc03ecde67e90a36bead3a80da3f8b9f18f8d433416a14afdb",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE31.11"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:ccb8af17ab853244",
+   "existingConceptId": null,
+   "document": {
+    "label": "Tetanus",
+    "aliases": [
+     "Neonatal tetanus",
+     "Lockjaw"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [
+      "muscle"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE31.11 p.350 nmc-2024-ref:4df168b01a7036fc03ecde67e90a36bead3a80da3f8b9f18f8d433416a14afdb",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE31.11"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:ca35cf34b928073f",
+   "existingConceptId": null,
+   "document": {
+    "label": "Hereditary spherocytosis",
+    "aliases": [
+     "Spherocytosis"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "haematological"
+     ],
+     "organs": [
+      "blood",
+      "spleen"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE26.4 p.345 nmc-2024-ref:34a88c3dfcbc19dbd01d16f602393735145c7a14d95887aa91143dc1e2ded5a6",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE26.4"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:ff745e8057588a26",
+   "existingConceptId": null,
+   "document": {
+    "label": "G6PD deficiency",
+    "aliases": [
+     "Glucose-6-phosphate dehydrogenase deficiency",
+     "Favism"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "haematological"
+     ],
+     "organs": [
+      "blood"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE26.4 p.345 nmc-2024-ref:34a88c3dfcbc19dbd01d16f602393735145c7a14d95887aa91143dc1e2ded5a6",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE26.4"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:bac94e2ae8f41a84",
+   "existingConceptId": null,
+   "document": {
+    "label": "Spinal muscular atrophy",
+    "aliases": [
+     "SMA",
+     "Werdnig-Hoffmann disease"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [
+      "spinal-cord",
+      "muscle"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE27.11 p.347 nmc-2024-ref:b409558a55832fef008e68b46f71bcc20b8b98e43f470218293cab988d636c8a",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE27.11"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:2679c28d2a93b2c1",
+   "existingConceptId": null,
+   "document": {
+    "label": "Congenital hypothyroidism",
+    "aliases": [
+     "Cretinism",
+     "Neonatal hypothyroidism"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "endocrine"
+     ],
+     "organs": [
+      "thyroid"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism",
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE30.1 p.349 nmc-2024-ref:f93bdb17e78ae9729483b05772053e650005c6f9d3e2ccf88d7759af1678ce4e; PE30.2 p.349 nmc-2024-ref:367c51ec801ff8b6cd4603811f3dcc088c77ccccf943d346184322f3caaa640a",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE30.1",
+    "PE30.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:59f6fa13cb4893a1",
+   "existingConceptId": null,
+   "document": {
+    "label": "Congenital adrenal hyperplasia",
+    "aliases": [
+     "CAH",
+     "21-hydroxylase deficiency"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "endocrine"
+     ],
+     "organs": [
+      "adrenal"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE30.5 p.349 nmc-2024-ref:1af66a44e50ab1f6a35c0e7c06a0915c2eaf2f350279e7d04c6af30b4da6c4b4",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE30.5"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:e12b9bd2d5648666",
+   "existingConceptId": null,
+   "document": {
+    "label": "Coeliac disease",
+    "aliases": [
+     "Gluten-sensitive enteropathy",
+     "Celiac disease"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "small-intestine"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE23.12 p.342 nmc-2024-ref:0258fc0d522a8820c3a40da696208a5811784250b7cb8938897cce08d6066ce4",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE23.12"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:bb91d9fe38ab41dd",
+   "existingConceptId": null,
+   "document": {
+    "label": "Cystic fibrosis",
+    "aliases": [
+     "Mucoviscidosis"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "respiratory"
+     ],
+     "organs": [
+      "lung",
+      "pancreas"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE23.12 p.342 nmc-2024-ref:0258fc0d522a8820c3a40da696208a5811784250b7cb8938897cce08d6066ce4",
+    "changeReason": "Paediatrics concept batch splits-v1: canonical concept for NMC Paediatrics source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE23.12"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  }
+ ],
+ "objectives": [
+  {
+   "objectiveVersionId": "lo:6d324fbade22748d:mechanism:f01bcdc2@1",
+   "conceptKey": "nmc-concept:6d324fbade22748d",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:4487c9512d47216b9ac7d5c1c752ac22e3bbfb58b53ae97736f0c55d67a9ee76",
+   "code": "PE19.15",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe acute bilirubin encephalopathy and kernicterus, their risk factors and prevention by timely phototherapy and exchange transfusion.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 338,
+   "sourceBodySha256": "0e85671798b7b398b0545a7911e93a3fafe956885a68e85c1e29efbf48d5d773",
+   "descriptionSha256": "d4bab578e4894b19e2c0cf1b3d991a9510d0d2bb7ebb5860195c06087edf956c",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:d955cdcced2995ca:mechanism:71d87860@1",
+   "conceptKey": "nmc-concept:d955cdcced2995ca",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:4487c9512d47216b9ac7d5c1c752ac22e3bbfb58b53ae97736f0c55d67a9ee76",
+   "code": "PE19.15",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Recognise conjugated jaundice with pale stools in an infant as possible biliary atresia and explain urgent referral.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 338,
+   "sourceBodySha256": "0e85671798b7b398b0545a7911e93a3fafe956885a68e85c1e29efbf48d5d773",
+   "descriptionSha256": "d4bab578e4894b19e2c0cf1b3d991a9510d0d2bb7ebb5860195c06087edf956c",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:d955cdcced2995ca:mechanism:d7688880@1",
+   "conceptKey": "nmc-concept:d955cdcced2995ca",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:3541dfe12898776f3e81f507da8cb3822e8682c1366b6d61121d5a0c66f604ce",
+   "code": "PE23.15",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe biliary atresia as a cause of chronic liver disease and the timing of Kasai portoenterostomy.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 342,
+   "sourceBodySha256": "be8087d4b8ee5eff91c6cd3e045032af50e13274548be363f8f97f2232a2d5ab",
+   "descriptionSha256": "1e1dfc2d7bde08d0bea8cbb60ff49f4e595aa05a515dac4bd4ac12b09921fe21",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:78b5d35423566bfb:mechanism:b3b24a78@1",
+   "conceptKey": "nmc-concept:78b5d35423566bfb",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:296f059df00514e325047decc4abd5a4f3e8d328f7fb35f3625882eea3d87ef5",
+   "code": "PE19.5",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe surfactant deficiency in preterm babies, its presentation, chest X-ray and management with antenatal steroids, CPAP and surfactant.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 338,
+   "sourceBodySha256": "d7ad67b94a610d2cc6f17065f834bfd7e40e6ccf1e005d5a25333817a4bcb430",
+   "descriptionSha256": "ae518f61fa5eece205f7280c743256fa5852c70c19586de0b2de1ec1269249a3",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:af99ee122c85b94f:mechanism:c83c6f2a@1",
+   "conceptKey": "nmc-concept:af99ee122c85b94f",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:296f059df00514e325047decc4abd5a4f3e8d328f7fb35f3625882eea3d87ef5",
+   "code": "PE19.5",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe transient tachypnoea of the newborn, its risk factors (caesarean birth), course and supportive care.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 338,
+   "sourceBodySha256": "d7ad67b94a610d2cc6f17065f834bfd7e40e6ccf1e005d5a25333817a4bcb430",
+   "descriptionSha256": "ae518f61fa5eece205f7280c743256fa5852c70c19586de0b2de1ec1269249a3",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:a131b87e6b5e57a2:mechanism:39647b44@1",
+   "conceptKey": "nmc-concept:a131b87e6b5e57a2",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:296f059df00514e325047decc4abd5a4f3e8d328f7fb35f3625882eea3d87ef5",
+   "code": "PE19.5",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe meconium aspiration syndrome, its complications (pneumothorax, pulmonary hypertension) and management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 338,
+   "sourceBodySha256": "d7ad67b94a610d2cc6f17065f834bfd7e40e6ccf1e005d5a25333817a4bcb430",
+   "descriptionSha256": "ae518f61fa5eece205f7280c743256fa5852c70c19586de0b2de1ec1269249a3",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:89ae8948244dde6a:mechanism:6e52f53c@1",
+   "conceptKey": "nmc-concept:89ae8948244dde6a",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:e669fc1aaa849920cbc97aead10bf1ae5ffac236593b415ac279842f89c88b65",
+   "code": "PE19.8",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe necrotising enterocolitis in preterm babies, its signs, staging, X-ray findings and management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 338,
+   "sourceBodySha256": "c6b7d1aab04aa16133f43cfbdad43da1890e220cea25e2710706912683296530",
+   "descriptionSha256": "179b95c09fa819de000a1d597d9f900807255c83f42d967cbe259d3f96089843",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:17aa21f09f43197a:mechanism:45e43bbb@1",
+   "conceptKey": "nmc-concept:17aa21f09f43197a",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:84c4af836b619c87e91ba89ca71f6e9014f4b85e70fecd12b5a4d1a7c2dfba38",
+   "code": "PE19.17",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the risk factors, screening schedule and treatment of retinopathy of prematurity.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 339,
+   "sourceBodySha256": "4c5736be3cefe3f6f3e6e0206fbbca5afcbc5301393d2e0e7dd5cbcc71009e18",
+   "descriptionSha256": "1000d8074a08e8a95aff7a60d7e6f9664ae8fc2d3e2684627a76be76a43a28e6",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:f1b0feb3fdb27c20:mechanism:dc522748@1",
+   "conceptKey": "nmc-concept:f1b0feb3fdb27c20",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:be1f46aab2f1dea65ff5aaa13b61be515efb23e4733f6cabccc05b35405faf9c",
+   "code": "PE19.16",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Recognise congenital diaphragmatic hernia at birth and describe initial stabilisation and referral.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 338,
+   "sourceBodySha256": "077dd9d20b756b316602e9e5ee48c9796fe198d7cf3d5353cb4f72e6d4c94027",
+   "descriptionSha256": "8ab8516edb7522c1089c879210785a098ce4e7a08a473773d1f3127dcec4bdad",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:5d77481d2319fe46:mechanism:f7bf273c@1",
+   "conceptKey": "nmc-concept:5d77481d2319fe46",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:be1f46aab2f1dea65ff5aaa13b61be515efb23e4733f6cabccc05b35405faf9c",
+   "code": "PE19.16",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Compare gastroschisis and omphalocele by appearance, associations and initial care.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 338,
+   "sourceBodySha256": "077dd9d20b756b316602e9e5ee48c9796fe198d7cf3d5353cb4f72e6d4c94027",
+   "descriptionSha256": "8ab8516edb7522c1089c879210785a098ce4e7a08a473773d1f3127dcec4bdad",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:392c110638259add:mechanism:5ab38ea6@1",
+   "conceptKey": "nmc-concept:392c110638259add",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:1b0db850192a50b56ac33c9f1e486e0e97d7f8ca49c9df9133299a1df89bbc51",
+   "code": "PE22.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the haemodynamics, murmur, complications and management of ventricular septal defect.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 340,
+   "sourceBodySha256": "5a9b22f793ba0fbd407003c2c006b284bac0862d74fe8ffb217bd9638f3e923e",
+   "descriptionSha256": "3d6822acc3e3b4ef9391335f2824ed065cc3a3ff6aaac1b01b3e5ac4433580aa",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:a0d1f8e4f66dfbd8:mechanism:298cf9ec@1",
+   "conceptKey": "nmc-concept:a0d1f8e4f66dfbd8",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:1b0db850192a50b56ac33c9f1e486e0e97d7f8ca49c9df9133299a1df89bbc51",
+   "code": "PE22.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the haemodynamics, fixed split second heart sound and management of atrial septal defect.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 340,
+   "sourceBodySha256": "5a9b22f793ba0fbd407003c2c006b284bac0862d74fe8ffb217bd9638f3e923e",
+   "descriptionSha256": "3d6822acc3e3b4ef9391335f2824ed065cc3a3ff6aaac1b01b3e5ac4433580aa",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:f522bb6a3fe12f3e:mechanism:553458a0@1",
+   "conceptKey": "nmc-concept:f522bb6a3fe12f3e",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:1b0db850192a50b56ac33c9f1e486e0e97d7f8ca49c9df9133299a1df89bbc51",
+   "code": "PE22.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the continuous murmur, bounding pulses, preterm association and closure options of patent ductus arteriosus.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 340,
+   "sourceBodySha256": "5a9b22f793ba0fbd407003c2c006b284bac0862d74fe8ffb217bd9638f3e923e",
+   "descriptionSha256": "3d6822acc3e3b4ef9391335f2824ed065cc3a3ff6aaac1b01b3e5ac4433580aa",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:214d4370b1cc4b17:mechanism:17fb927d@1",
+   "conceptKey": "nmc-concept:214d4370b1cc4b17",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:1b0db850192a50b56ac33c9f1e486e0e97d7f8ca49c9df9133299a1df89bbc51",
+   "code": "PE22.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the presentation (absent femoral pulses, upper limb hypertension), associations and treatment of coarctation of the aorta.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 340,
+   "sourceBodySha256": "5a9b22f793ba0fbd407003c2c006b284bac0862d74fe8ffb217bd9638f3e923e",
+   "descriptionSha256": "3d6822acc3e3b4ef9391335f2824ed065cc3a3ff6aaac1b01b3e5ac4433580aa",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:3e08823a0204f33a:mechanism:9bd12851@1",
+   "conceptKey": "nmc-concept:3e08823a0204f33a",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:b26d91415406d582a552b8c4e5de0954f32f3faa922c276263061d748cff18a2",
+   "code": "PE22.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the four components, cyanotic spells, chest X-ray and management of tetralogy of Fallot.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 340,
+   "sourceBodySha256": "5fbfe18584b01aed7a5c1c7371641e6e47dbbe76e65b957a5fda19aa7f04847a",
+   "descriptionSha256": "f86b2f6dc99e979b153202d0efc683ff9fa1aa34072600380b221d74aeb38d5b",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:77ebdd1fe25cef55:mechanism:6e026f9d@1",
+   "conceptKey": "nmc-concept:77ebdd1fe25cef55",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:b26d91415406d582a552b8c4e5de0954f32f3faa922c276263061d748cff18a2",
+   "code": "PE22.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe transposition of the great arteries as a cause of severe neonatal cyanosis and its emergency management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 340,
+   "sourceBodySha256": "5fbfe18584b01aed7a5c1c7371641e6e47dbbe76e65b957a5fda19aa7f04847a",
+   "descriptionSha256": "f86b2f6dc99e979b153202d0efc683ff9fa1aa34072600380b221d74aeb38d5b",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:0741a20f4c9d279b:procedural-skill:893ae108@1",
+   "conceptKey": "nmc-concept:0741a20f4c9d279b",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:d281742f40297c83d2f5e09cef88d2ccddb76b72761dcfd9dffec61d89569d7f",
+   "code": "PE25.6",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Describe the cause (RSV), presentation and supportive management of bronchiolitis in infants.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 345,
+   "sourceBodySha256": "aaaef170d643535d1e30510de2a8b8038df961850c1625982740eb643307c369",
+   "descriptionSha256": "ac2b831ee5f8176a7a5693c8297181d4300e67f195c2fc93ae21bc05956ead97",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:9d99d231ffeb658f:procedural-skill:1b5c8374@1",
+   "conceptKey": "nmc-concept:9d99d231ffeb658f",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:d281742f40297c83d2f5e09cef88d2ccddb76b72761dcfd9dffec61d89569d7f",
+   "code": "PE25.6",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Describe empyema complicating pneumonia in children, its diagnosis and drainage.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 345,
+   "sourceBodySha256": "aaaef170d643535d1e30510de2a8b8038df961850c1625982740eb643307c369",
+   "descriptionSha256": "ac2b831ee5f8176a7a5693c8297181d4300e67f195c2fc93ae21bc05956ead97",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:c97d32163acc39ea:mechanism:2291fae6@1",
+   "conceptKey": "nmc-concept:c97d32163acc39ea",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:b5f52f5fcef7241964f67ee663143135891a4ac76ee58bdd62155fb9d8728eac",
+   "code": "PE31.10",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the prodrome, Koplik spots, rash, complications and vitamin A treatment of measles.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 350,
+   "sourceBodySha256": "1589f0bdf7cbffbf88fed79b53789cef948d5057e68b75f074ddd0c03ff7f7a0",
+   "descriptionSha256": "6ad160d547457119d2207624d71f346711f3aede476b13208c5428b8ff7d87cf",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:0662202f7befb3bc:mechanism:f5250434@1",
+   "conceptKey": "nmc-concept:0662202f7befb3bc",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:b5f52f5fcef7241964f67ee663143135891a4ac76ee58bdd62155fb9d8728eac",
+   "code": "PE31.10",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe parotitis and the complications (orchitis, meningitis, pancreatitis) of mumps.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 350,
+   "sourceBodySha256": "1589f0bdf7cbffbf88fed79b53789cef948d5057e68b75f074ddd0c03ff7f7a0",
+   "descriptionSha256": "6ad160d547457119d2207624d71f346711f3aede476b13208c5428b8ff7d87cf",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:8cb945c3d4df7bc1:mechanism:a99273bb@1",
+   "conceptKey": "nmc-concept:8cb945c3d4df7bc1",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:b5f52f5fcef7241964f67ee663143135891a4ac76ee58bdd62155fb9d8728eac",
+   "code": "PE31.10",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe postnatal rubella and the importance of preventing congenital rubella syndrome by vaccination.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 350,
+   "sourceBodySha256": "1589f0bdf7cbffbf88fed79b53789cef948d5057e68b75f074ddd0c03ff7f7a0",
+   "descriptionSha256": "6ad160d547457119d2207624d71f346711f3aede476b13208c5428b8ff7d87cf",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:99781ad23c0dcf8f:mechanism:34bfaa02@1",
+   "conceptKey": "nmc-concept:99781ad23c0dcf8f",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:4df168b01a7036fc03ecde67e90a36bead3a80da3f8b9f18f8d433416a14afdb",
+   "code": "PE31.11",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the stages, complications and treatment of pertussis in infants.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 350,
+   "sourceBodySha256": "5a10362e03e0ca0c031c8f92553cc624507b4236a05706b012bda967fa109b0b",
+   "descriptionSha256": "44f960a1829c462ee70759aac5fc34a2b0a4a47cc45919e0560293cefedae1e1",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:bf339bcf5c15cfb7:mechanism:1819572a@1",
+   "conceptKey": "nmc-concept:bf339bcf5c15cfb7",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:4df168b01a7036fc03ecde67e90a36bead3a80da3f8b9f18f8d433416a14afdb",
+   "code": "PE31.11",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the membrane, toxin complications (myocarditis, neuritis) and antitoxin treatment of diphtheria.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 350,
+   "sourceBodySha256": "5a10362e03e0ca0c031c8f92553cc624507b4236a05706b012bda967fa109b0b",
+   "descriptionSha256": "44f960a1829c462ee70759aac5fc34a2b0a4a47cc45919e0560293cefedae1e1",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:ccb8af17ab853244:mechanism:6ba1241a@1",
+   "conceptKey": "nmc-concept:ccb8af17ab853244",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:4df168b01a7036fc03ecde67e90a36bead3a80da3f8b9f18f8d433416a14afdb",
+   "code": "PE31.11",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe neonatal and childhood tetanus, its prevention by immunisation and clean delivery, and its management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 350,
+   "sourceBodySha256": "5a10362e03e0ca0c031c8f92553cc624507b4236a05706b012bda967fa109b0b",
+   "descriptionSha256": "44f960a1829c462ee70759aac5fc34a2b0a4a47cc45919e0560293cefedae1e1",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:ca35cf34b928073f:mechanism:8f500537@1",
+   "conceptKey": "nmc-concept:ca35cf34b928073f",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:34a88c3dfcbc19dbd01d16f602393735145c7a14d95887aa91143dc1e2ded5a6",
+   "code": "PE26.4",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the inheritance, features (jaundice, splenomegaly, spherocytes), tests and management of hereditary spherocytosis.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 345,
+   "sourceBodySha256": "1efbc75d14f6b56ed2de535e9583b9df5dbd70c791b0f23d398ec604d789e53d",
+   "descriptionSha256": "f0dd895aef41cead1421ac409e5e366b7b745b184ae8128a4489bddaa8edfd5f",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:ff745e8057588a26:mechanism:eab349dc@1",
+   "conceptKey": "nmc-concept:ff745e8057588a26",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:34a88c3dfcbc19dbd01d16f602393735145c7a14d95887aa91143dc1e2ded5a6",
+   "code": "PE26.4",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe G6PD deficiency, its triggers of acute haemolysis and their avoidance.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 345,
+   "sourceBodySha256": "1efbc75d14f6b56ed2de535e9583b9df5dbd70c791b0f23d398ec604d789e53d",
+   "descriptionSha256": "f0dd895aef41cead1421ac409e5e366b7b745b184ae8128a4489bddaa8edfd5f",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:bac94e2ae8f41a84:mechanism:53c1d44e@1",
+   "conceptKey": "nmc-concept:bac94e2ae8f41a84",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:b409558a55832fef008e68b46f71bcc20b8b98e43f470218293cab988d636c8a",
+   "code": "PE27.11",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe spinal muscular atrophy as a cause of the floppy weak infant with absent reflexes and fasciculations.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 347,
+   "sourceBodySha256": "41e734db2892d9d3adcd35599edfe915f895752c6324c64a8d11902c45c2cbf6",
+   "descriptionSha256": "35f58a4e6452a348824d982432c308177dfc6db78b17239024d38e6016923913",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:2679c28d2a93b2c1:mechanism:f94de797@1",
+   "conceptKey": "nmc-concept:2679c28d2a93b2c1",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:f93bdb17e78ae9729483b05772053e650005c6f9d3e2ccf88d7759af1678ce4e",
+   "code": "PE30.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the causes, features and early levothyroxine treatment of congenital hypothyroidism.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 349,
+   "sourceBodySha256": "188bc6a0940c6f31ff597147421392d614858be6db9d9f5d29131f4a99b469c0",
+   "descriptionSha256": "aecfb5313b6ae44e52cfd71ece1f561baf809e17282ad49012e9e9001b6dcc3e",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:2679c28d2a93b2c1:procedural-skill:93de0455@1",
+   "conceptKey": "nmc-concept:2679c28d2a93b2c1",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:367c51ec801ff8b6cd4603811f3dcc088c77ccccf943d346184322f3caaa640a",
+   "code": "PE30.2",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Interpret newborn screening TSH results and plan confirmatory tests.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 349,
+   "sourceBodySha256": "e41572ba03dd06a4cd507079e10aef820f8ebf77b151a0d3b932faedf6021d38",
+   "descriptionSha256": "b8cff7a317c883c06b56e9ec712f865703d4e9607e36aa2eff441baeb0155e35",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:59f6fa13cb4893a1:procedural-skill:a0bfb12a@1",
+   "conceptKey": "nmc-concept:59f6fa13cb4893a1",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:1af66a44e50ab1f6a35c0e7c06a0915c2eaf2f350279e7d04c6af30b4da6c4b4",
+   "code": "PE30.5",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Describe 21-hydroxylase deficiency as a cause of ambiguous genitalia and salt-wasting crisis and its management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 349,
+   "sourceBodySha256": "318a27a8cde64321c8f1bcca059b29afad3b6f0b0867898e16e00c444699dde1",
+   "descriptionSha256": "d1d4e232ab0d992facc0bdbaf782842ffb46a05225927d69ac86028c5ad95923",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:e12b9bd2d5648666:mechanism:d2230837@1",
+   "conceptKey": "nmc-concept:e12b9bd2d5648666",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:0258fc0d522a8820c3a40da696208a5811784250b7cb8938897cce08d6066ce4",
+   "code": "PE23.12",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the presentation, serology, biopsy and gluten-free treatment of coeliac disease in children.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 342,
+   "sourceBodySha256": "1e7697b32359e3fbfc7a2cf072a7ae0f3c3aab44b698d13e0c1b75ed3e1370d0",
+   "descriptionSha256": "9e40165718fb54ecbf9156c08ce886dc3bf47c735860b12ac876b8c535f5a6d8",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:bb91d9fe38ab41dd:mechanism:254a26c0@1",
+   "conceptKey": "nmc-concept:bb91d9fe38ab41dd",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:0258fc0d522a8820c3a40da696208a5811784250b7cb8938897cce08d6066ce4",
+   "code": "PE23.12",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe cystic fibrosis as a cause of malabsorption and recurrent chest infection, the sweat test and management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 342,
+   "sourceBodySha256": "1e7697b32359e3fbfc7a2cf072a7ae0f3c3aab44b698d13e0c1b75ed3e1370d0",
+   "descriptionSha256": "9e40165718fb54ecbf9156c08ce886dc3bf47c735860b12ac876b8c535f5a6d8",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  }
+ ]
+}

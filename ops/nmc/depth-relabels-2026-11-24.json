@@ -1,0 +1,120 @@
+{
+ "schemaVersion": 1,
+ "registry": "@29",
+ "date": "2026-11-24",
+ "reason": "Legacy depth label 'applied' replaced by the printed NMC level (K/KH/SH/P) of each objective's bound row. Objective IDs and wording unchanged.",
+ "changes": [
+  {
+   "objectiveVersionId": "lo:C-101d60e987915f6fa8175c469a265f79:localization@1",
+   "from": "applied",
+   "to": "knows-how",
+   "assessability": "in-app",
+   "basis": "printed NMC level of the bound row"
+  },
+  {
+   "objectiveVersionId": "lo:C-08a4114f-30af-45d9-a329-a0b0c82ea87f:an57.1:1@1",
+   "from": "applied",
+   "to": "shows-how",
+   "assessability": "in-app-partial",
+   "basis": "printed NMC level of the bound row"
+  },
+  {
+   "objectiveVersionId": "lo:C-01e6f2e6-b01e-418d-9e72-93bdb1989770:an57.2:2@1",
+   "from": "applied",
+   "to": "knows-how",
+   "assessability": "in-app",
+   "basis": "printed NMC level of the bound row"
+  },
+  {
+   "objectiveVersionId": "lo:C-1f869f0c-e20d-43b1-94cf-c21dab94e88c:an57.3:3@1",
+   "from": "applied",
+   "to": "knows-how",
+   "assessability": "in-app",
+   "basis": "printed NMC level of the bound row"
+  },
+  {
+   "objectiveVersionId": "lo:C-9d978c84-6555-496d-943f-16e358baa9fb:an57.4:4@1",
+   "from": "applied",
+   "to": "knows-how",
+   "assessability": "in-app",
+   "basis": "printed NMC level of the bound row"
+  },
+  {
+   "objectiveVersionId": "lo:C-1b73cb40-2310-41e9-a2f8-61387d0a323f:an57.5:5@1",
+   "from": "applied",
+   "to": "knows-how",
+   "assessability": "in-app",
+   "basis": "printed NMC level of the bound row"
+  },
+  {
+   "objectiveVersionId": "lo:C-09b479ba-d318-4c69-8d1b-062fc187e503:an57.5:6@1",
+   "from": "applied",
+   "to": "knows-how",
+   "assessability": "in-app",
+   "basis": "printed NMC level of the bound row"
+  },
+  {
+   "objectiveVersionId": "lo:C-cd73c008-c42d-4822-849a-60d222e2433e:an57.5:7@1",
+   "from": "applied",
+   "to": "knows-how",
+   "assessability": "in-app",
+   "basis": "printed NMC level of the bound row"
+  },
+  {
+   "objectiveVersionId": "lo:C-bb568e1b-2969-4c29-92f2-1b409eeb7847:an57.5:8@1",
+   "from": "applied",
+   "to": "knows-how",
+   "assessability": "in-app",
+   "basis": "printed NMC level of the bound row"
+  },
+  {
+   "objectiveVersionId": "lo:C-f476b8cc-e04c-425d-88b3-7657e9a22c39:an57.5:9@1",
+   "from": "applied",
+   "to": "knows-how",
+   "assessability": "in-app",
+   "basis": "printed NMC level of the bound row"
+  },
+  {
+   "objectiveVersionId": "lo:C-c3983ac7-58aa-4ec4-bbc6-3faacfa679d3:an57.5:10@1",
+   "from": "applied",
+   "to": "knows-how",
+   "assessability": "in-app",
+   "basis": "printed NMC level of the bound row"
+  },
+  {
+   "objectiveVersionId": "lo:C-4facafc6-c8ef-4a4d-bf03-5d1d6af53375:an57.5:11@1",
+   "from": "applied",
+   "to": "knows-how",
+   "assessability": "in-app",
+   "basis": "printed NMC level of the bound row"
+  },
+  {
+   "objectiveVersionId": "lo:C-eb49cd44-f6b5-4a65-903a-65bebcefc7e3:py10.10:12@1",
+   "from": "applied",
+   "to": "knows-how",
+   "assessability": "in-app",
+   "basis": "printed NMC level of the bound row"
+  },
+  {
+   "objectiveVersionId": "lo:C-eb49cd44-f6b5-4a65-903a-65bebcefc7e3:py10.10:13@1",
+   "from": "applied",
+   "to": "knows-how",
+   "assessability": "in-app",
+   "basis": "printed NMC level of the bound row"
+  },
+  {
+   "objectiveVersionId": "lo:C-9d978c84-6555-496d-943f-16e358baa9fb:py10.7:14@1",
+   "from": "applied",
+   "to": "knows-how",
+   "assessability": "in-app",
+   "basis": "printed NMC level of the bound row"
+  },
+  {
+   "objectiveVersionId": "lo:C-9d978c84-6555-496d-943f-16e358baa9fb:py10.9:15@1",
+   "from": "applied",
+   "to": "knows-how",
+   "assessability": "in-app",
+   "basis": "printed NMC level of the bound row"
+  }
+ ]
+}

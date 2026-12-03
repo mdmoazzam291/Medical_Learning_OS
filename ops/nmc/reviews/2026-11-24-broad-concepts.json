@@ -1,0 +1,11 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-broad-concepts-2026-11-24",
+ "status": "AI review on owner instruction 'Complete this' (24 Nov 20:18 IST); not faculty reviewed",
+ "check": "concept bound to more than 15 NMC competency rows",
+ "decisions": [
+  {"concept": "Obesity", "rows": 23, "decision": "keep", "reason": "All rows belong to one NMC topic (GM 14 obesity, with PE 11 childhood obesity) plus its basic-science roots (BC 4.7, BC 8.5, PY 12.4, PA 12.3). Mastery is measured per objective (one per row), so splitting the concept identity adds no measurement precision while changing concept and objective IDs."},
+  {"concept": "HIV infection", "rows": 16, "decision": "keep", "reason": "Rows form the NMC HIV topic (GM 6) plus single cross-subject rows (MI, PA, DR, EN, OG, FM, BC). Same reasoning: objectives already carry the granularity."}
+ ],
+ "revisit": "Split only if learner data shows mastery estimates for these concepts are unstable or misleading."
+}

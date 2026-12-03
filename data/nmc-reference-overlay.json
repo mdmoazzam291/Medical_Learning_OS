@@ -6,19 +6,19 @@
       "referenceId": "nmc-2024-ref:7d2a706c29651248b0969c62397ce58085b93028bc5cc506bb05880fa47ce87d",
       "kind": "search-alias",
       "value": "BC14.1",
-      "evidence": "The Biochemistry Topic 14 row lacks its subject prefix and precedes BC14.2."
+      "evidence": "The Biochemistry Topic 14 row lacks its subject prefix and precedes BC14.2. Corroborated 2026-11-26 by a secondary spreadsheet export (\"Updated New MBBS Curriculum Competency Codes\", 13 Oct 2025, SHA-256 7e02cb49…2af2312), which lists this row as BC14.1; see docs/evidence/2026-11-26-nmc-competency-codes-sheet-crosscheck.md."
     },
     {
       "referenceId": "nmc-2024-ref:9de3e1ec33225578059e682461dfb57af836448a7c3094162d33c1304b745a0c",
       "kind": "search-alias",
       "value": "PA29.1",
-      "evidence": "The first row of Pathology Topic 29 has an extra separator."
+      "evidence": "The first row of Pathology Topic 29 has an extra separator. Corroborated 2026-11-26 by a secondary spreadsheet export (\"Updated New MBBS Curriculum Competency Codes\", 13 Oct 2025, SHA-256 7e02cb49…2af2312), which lists this row as PA29.1; see docs/evidence/2026-11-26-nmc-competency-codes-sheet-crosscheck.md."
     },
     {
       "referenceId": "nmc-2024-ref:7c3da9599fe21ecdf3f44ebf749d07a7b141114ac3870725edf6cd648f11431d",
       "kind": "search-alias",
       "value": "MI8.3",
-      "evidence": "The syndromic STI management row appears between MI8.2 and MI8.4. The missing digit is inferred."
+      "evidence": "The syndromic STI management row appears between MI8.2 and MI8.4. The missing digit is inferred. Corroborated 2026-11-26 by a secondary spreadsheet export (\"Updated New MBBS Curriculum Competency Codes\", 13 Oct 2025, SHA-256 7e02cb49…2af2312), which lists this row as MI8.3; see docs/evidence/2026-11-26-nmc-competency-codes-sheet-crosscheck.md."
     },
     {
       "referenceId": "nmc-2024-ref:a633e0e38517ce646a2585414fc6ca07db22feb87d5ca656d7f64f0a13b59d1b",
@@ -102,7 +102,7 @@
       "referenceId": "nmc-2024-ref:172395b810d311752ac505364212c1b4cf33366933dce90dbf07cec098e5cbf9",
       "kind": "search-alias",
       "value": "OR2.9",
-      "evidence": "The printed row contains an extra segment and precedes OR2.10. The correction is inferred."
+      "evidence": "The printed row contains an extra segment and precedes OR2.10. The correction is inferred. Corroborated 2026-11-26 by a secondary spreadsheet export (\"Updated New MBBS Curriculum Competency Codes\", 13 Oct 2025, SHA-256 7e02cb49…2af2312), which lists this row as OR2.9; see docs/evidence/2026-11-26-nmc-competency-codes-sheet-crosscheck.md."
     },
     {
       "referenceId": "nmc-2024-ref:26cf4470eeb4d6f2e04a07bdb89f4509fc6cca6aef0aef7a045616984406364e",

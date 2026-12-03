@@ -1,0 +1,141 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-surgery-cross-links-2-2026-11-25",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "Second pass of cross-subject links from General Surgery concepts to existing concepts in other subjects that Surgery rows cover. Portal hypertension -> Liver was dropped (Liver is already a prerequisite of portal hypertension).",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Surgical bowel disorders",
+   "concept": "Inflammatory bowel disease",
+   "strength": "helpful",
+   "reason": "Surgery treats IBD complications (stricture, fistula, failed medical therapy, toxic megacolon)"
+  },
+  {
+   "prerequisite": "Cirrhosis",
+   "concept": "Liver transplantation",
+   "strength": "helpful",
+   "reason": "End-stage cirrhosis is the main indication for liver transplantation"
+  },
+  {
+   "prerequisite": "Gallstones",
+   "concept": "Biliary tract disease",
+   "strength": "essential",
+   "reason": "Gallstones cause most surgical biliary disease"
+  },
+  {
+   "prerequisite": "Inguinal canal",
+   "concept": "Hernia",
+   "strength": "essential",
+   "reason": "Inguinal hernias are understood through the anatomy of the inguinal canal"
+  },
+  {
+   "prerequisite": "Femoral triangle",
+   "concept": "Hernia",
+   "strength": "helpful",
+   "reason": "Femoral hernia passes below the inguinal ligament through the femoral canal"
+  },
+  {
+   "prerequisite": "Breast",
+   "concept": "Gynaecomastia",
+   "strength": "helpful",
+   "reason": "Gynaecomastia is male breast enlargement assessed like a breast swelling"
+  },
+  {
+   "prerequisite": "Lymphadenopathy",
+   "concept": "Hodgkin lymphoma",
+   "strength": "helpful",
+   "reason": "Painless nodal enlargement is the usual presentation; excision biopsy gives the diagnosis"
+  },
+  {
+   "prerequisite": "Lymphadenopathy",
+   "concept": "Non-Hodgkin lymphoma",
+   "strength": "helpful",
+   "reason": "Nodal enlargement needs excision biopsy for lymphoma typing"
+  },
+  {
+   "prerequisite": "Skin tumours",
+   "concept": "Melanoma",
+   "strength": "helpful",
+   "reason": "Melanoma is the most dangerous of the skin tumours surgeons excise"
+  },
+  {
+   "prerequisite": "Skin tumours",
+   "concept": "Basal cell carcinoma",
+   "strength": "helpful",
+   "reason": "BCC is the commonest skin cancer managed by excision"
+  },
+  {
+   "prerequisite": "Skin tumours",
+   "concept": "Cutaneous squamous cell carcinoma",
+   "strength": "helpful",
+   "reason": "SCC is excised with margins and nodes assessed"
+  },
+  {
+   "prerequisite": "Adrenal tumours",
+   "concept": "Cushing syndrome",
+   "strength": "helpful",
+   "reason": "Adrenal adenoma is a cause of ACTH-independent Cushing syndrome treated by adrenalectomy"
+  },
+  {
+   "prerequisite": "Retroperitoneal and mesenteric lesions",
+   "concept": "Psoas abscess",
+   "strength": "helpful",
+   "reason": "Psoas abscess is a retroperitoneal abscess presenting with flexed hip"
+  },
+  {
+   "prerequisite": "Peritonitis",
+   "concept": "Visceral abscesses",
+   "strength": "helpful",
+   "reason": "Intra-abdominal abscess follows localised peritonitis"
+  },
+  {
+   "prerequisite": "Burns",
+   "concept": "Electrical injuries",
+   "strength": "helpful",
+   "reason": "Electrical burns cause deep tissue damage beyond the visible skin burn"
+  },
+  {
+   "prerequisite": "Soft tissue injuries",
+   "concept": "Snakebite",
+   "strength": "helpful",
+   "reason": "Snakebite wounds need local wound care and watch for compartment syndrome"
+  },
+  {
+   "prerequisite": "Airway management",
+   "concept": "Tracheostomy",
+   "strength": "helpful",
+   "reason": "Tracheostomy is a surgical airway for prolonged ventilation or obstruction"
+  },
+  {
+   "prerequisite": "Congenital urinary tract anomalies",
+   "concept": "Cystic kidney disease",
+   "strength": "helpful",
+   "reason": "Cystic kidney disease is a congenital or inherited renal anomaly in the differential of a renal mass"
+  },
+  {
+   "prerequisite": "Retroperitoneal and mesenteric lesions",
+   "concept": "Leiomyosarcoma",
+   "strength": "helpful",
+   "reason": "Leiomyosarcoma is a retroperitoneal sarcoma"
+  },
+  {
+   "prerequisite": "Oesophageal disorders",
+   "concept": "Gastro-oesophageal reflux disease",
+   "strength": "helpful",
+   "reason": "Severe or complicated reflux may need fundoplication"
+  },
+  {
+   "prerequisite": "Peptic ulcer disease",
+   "concept": "Surgical disorders of the stomach",
+   "strength": "helpful",
+   "reason": "Complicated peptic ulcer disease is a surgical stomach disorder"
+  },
+  {
+   "prerequisite": "Lung abscess",
+   "concept": "Mediastinal disorders",
+   "strength": "helpful",
+   "reason": "Lung abscess and empyema may need thoracic surgery"
+  }
+ ]
+}

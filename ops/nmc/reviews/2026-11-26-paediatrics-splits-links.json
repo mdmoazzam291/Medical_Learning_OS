@@ -1,0 +1,381 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-paediatrics-splits-links-2026-11-26",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed); applied after owner-approved acceptance of the Paediatrics splits",
+ "method": "Links for the 30 accepted Paediatrics split concepts, from the 2026-11-25 enrichment proposal.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Neonatal hyperbilirubinaemia",
+   "concept": "Bilirubin encephalopathy",
+   "strength": "essential",
+   "reason": "Bilirubin encephalopathy is a specific form within neonatal hyperbilirubinaemia"
+  },
+  {
+   "prerequisite": "Neonatal hyperbilirubinaemia",
+   "concept": "Biliary atresia",
+   "strength": "essential",
+   "reason": "Biliary atresia is a specific form within neonatal hyperbilirubinaemia"
+  },
+  {
+   "prerequisite": "Neonatal respiratory distress",
+   "concept": "Hyaline membrane disease",
+   "strength": "essential",
+   "reason": "Hyaline membrane disease is a specific form within neonatal respiratory distress"
+  },
+  {
+   "prerequisite": "Neonatal respiratory distress",
+   "concept": "Transient tachypnoea of the newborn",
+   "strength": "essential",
+   "reason": "Transient tachypnoea of the newborn is a specific form within neonatal respiratory distress"
+  },
+  {
+   "prerequisite": "Neonatal respiratory distress",
+   "concept": "Meconium aspiration syndrome",
+   "strength": "essential",
+   "reason": "Meconium aspiration syndrome is a specific form within neonatal respiratory distress"
+  },
+  {
+   "prerequisite": "Low birth weight",
+   "concept": "Necrotising enterocolitis",
+   "strength": "essential",
+   "reason": "Necrotising enterocolitis is a specific form within low birth weight"
+  },
+  {
+   "prerequisite": "Oxygen toxicity",
+   "concept": "Retinopathy of prematurity",
+   "strength": "essential",
+   "reason": "Retinopathy of prematurity is a specific form within oxygen toxicity"
+  },
+  {
+   "prerequisite": "Neonatal surgical conditions",
+   "concept": "Congenital diaphragmatic hernia",
+   "strength": "essential",
+   "reason": "Congenital diaphragmatic hernia is a specific form within neonatal surgical conditions"
+  },
+  {
+   "prerequisite": "Neonatal surgical conditions",
+   "concept": "Abdominal wall defects",
+   "strength": "essential",
+   "reason": "Abdominal wall defects is a specific form within neonatal surgical conditions"
+  },
+  {
+   "prerequisite": "Congenital heart disease",
+   "concept": "Ventricular septal defect",
+   "strength": "essential",
+   "reason": "Ventricular septal defect is a specific form within congenital heart disease"
+  },
+  {
+   "prerequisite": "Congenital heart disease",
+   "concept": "Atrial septal defect",
+   "strength": "essential",
+   "reason": "Atrial septal defect is a specific form within congenital heart disease"
+  },
+  {
+   "prerequisite": "Congenital heart disease",
+   "concept": "Patent ductus arteriosus",
+   "strength": "essential",
+   "reason": "Patent ductus arteriosus is a specific form within congenital heart disease"
+  },
+  {
+   "prerequisite": "Congenital heart disease",
+   "concept": "Coarctation of the aorta",
+   "strength": "essential",
+   "reason": "Coarctation of the aorta is a specific form within congenital heart disease"
+  },
+  {
+   "prerequisite": "Congenital heart disease",
+   "concept": "Tetralogy of Fallot",
+   "strength": "essential",
+   "reason": "Tetralogy of Fallot is a specific form within congenital heart disease"
+  },
+  {
+   "prerequisite": "Congenital heart disease",
+   "concept": "Transposition of the great arteries",
+   "strength": "essential",
+   "reason": "Transposition of the great arteries is a specific form within congenital heart disease"
+  },
+  {
+   "prerequisite": "Lower respiratory tract infections in children",
+   "concept": "Bronchiolitis",
+   "strength": "essential",
+   "reason": "Bronchiolitis is a specific form within lower respiratory tract infections in children"
+  },
+  {
+   "prerequisite": "Lower respiratory tract infections in children",
+   "concept": "Empyema thoracis",
+   "strength": "essential",
+   "reason": "Empyema thoracis is a specific form within lower respiratory tract infections in children"
+  },
+  {
+   "prerequisite": "Viral exanthematous illnesses",
+   "concept": "Measles",
+   "strength": "essential",
+   "reason": "Measles is a specific form within viral exanthematous illnesses"
+  },
+  {
+   "prerequisite": "Viral exanthematous illnesses",
+   "concept": "Mumps",
+   "strength": "essential",
+   "reason": "Mumps is a specific form within viral exanthematous illnesses"
+  },
+  {
+   "prerequisite": "Viral exanthematous illnesses",
+   "concept": "Rubella",
+   "strength": "essential",
+   "reason": "Rubella is a specific form within viral exanthematous illnesses"
+  },
+  {
+   "prerequisite": "Diphtheria, pertussis and tetanus",
+   "concept": "Pertussis",
+   "strength": "essential",
+   "reason": "Pertussis is a specific form within diphtheria, pertussis and tetanus"
+  },
+  {
+   "prerequisite": "Diphtheria, pertussis and tetanus",
+   "concept": "Diphtheria",
+   "strength": "essential",
+   "reason": "Diphtheria is a specific form within diphtheria, pertussis and tetanus"
+  },
+  {
+   "prerequisite": "Diphtheria, pertussis and tetanus",
+   "concept": "Tetanus",
+   "strength": "essential",
+   "reason": "Tetanus is a specific form within diphtheria, pertussis and tetanus"
+  },
+  {
+   "prerequisite": "Haemolytic anaemia",
+   "concept": "Hereditary spherocytosis",
+   "strength": "essential",
+   "reason": "Hereditary spherocytosis is a specific form within haemolytic anaemia"
+  },
+  {
+   "prerequisite": "Haemolytic anaemia",
+   "concept": "G6PD deficiency",
+   "strength": "essential",
+   "reason": "G6PD deficiency is a specific form within haemolytic anaemia"
+  },
+  {
+   "prerequisite": "Floppy infant",
+   "concept": "Spinal muscular atrophy",
+   "strength": "essential",
+   "reason": "Spinal muscular atrophy is a specific form within floppy infant"
+  },
+  {
+   "prerequisite": "Hypothyroidism",
+   "concept": "Congenital hypothyroidism",
+   "strength": "essential",
+   "reason": "Congenital hypothyroidism is a specific form within hypothyroidism"
+  },
+  {
+   "prerequisite": "Disorders of sex development",
+   "concept": "Congenital adrenal hyperplasia",
+   "strength": "essential",
+   "reason": "Congenital adrenal hyperplasia is a specific form within disorders of sex development"
+  },
+  {
+   "prerequisite": "Malabsorption syndrome",
+   "concept": "Coeliac disease",
+   "strength": "essential",
+   "reason": "Coeliac disease is a specific form within malabsorption syndrome"
+  },
+  {
+   "prerequisite": "Malabsorption syndrome",
+   "concept": "Cystic fibrosis",
+   "strength": "essential",
+   "reason": "Cystic fibrosis is a specific form within malabsorption syndrome"
+  },
+  {
+   "prerequisite": "Bilirubin metabolism",
+   "concept": "Bilirubin encephalopathy",
+   "strength": "helpful",
+   "reason": "Unconjugated bilirubin crosses the blood-brain barrier when it exceeds albumin binding"
+  },
+  {
+   "prerequisite": "Bilirubin metabolism",
+   "concept": "Biliary atresia",
+   "strength": "helpful",
+   "reason": "Biliary atresia blocks excretion of conjugated bilirubin"
+  },
+  {
+   "prerequisite": "Low birth weight",
+   "concept": "Hyaline membrane disease",
+   "strength": "helpful",
+   "reason": "Prematurity is the main risk for surfactant deficiency"
+  },
+  {
+   "prerequisite": "Hyaline membrane disease",
+   "concept": "Patent ductus arteriosus",
+   "strength": "helpful",
+   "reason": "PDA often complicates preterm respiratory distress"
+  },
+  {
+   "prerequisite": "Low birth weight",
+   "concept": "Retinopathy of prematurity",
+   "strength": "essential",
+   "reason": "ROP affects preterm low birth weight babies"
+  },
+  {
+   "prerequisite": "Breastfeeding",
+   "concept": "Necrotising enterocolitis",
+   "strength": "helpful",
+   "reason": "Human milk lowers the risk of NEC"
+  },
+  {
+   "prerequisite": "Newborn assessment",
+   "concept": "Congenital diaphragmatic hernia",
+   "strength": "helpful",
+   "reason": "A scaphoid abdomen and respiratory distress at birth suggest CDH"
+  },
+  {
+   "prerequisite": "Cardiovascular examination",
+   "concept": "Ventricular septal defect",
+   "strength": "helpful",
+   "reason": "A pansystolic murmur at the left lower sternal edge suggests VSD"
+  },
+  {
+   "prerequisite": "Cardiovascular examination",
+   "concept": "Coarctation of the aorta",
+   "strength": "essential",
+   "reason": "Weak or delayed femoral pulses are found on examination"
+  },
+  {
+   "prerequisite": "Paediatric hypertension",
+   "concept": "Coarctation of the aorta",
+   "strength": "helpful",
+   "reason": "Coarctation is a cause of upper limb hypertension in children"
+  },
+  {
+   "prerequisite": "Ventricular septal defect",
+   "concept": "Tetralogy of Fallot",
+   "strength": "helpful",
+   "reason": "A large VSD is one of the four components of tetralogy"
+  },
+  {
+   "prerequisite": "Chest radiograph",
+   "concept": "Tetralogy of Fallot",
+   "strength": "helpful",
+   "reason": "The boot-shaped heart with oligaemic lungs is typical"
+  },
+  {
+   "prerequisite": "Chest radiograph",
+   "concept": "Transposition of the great arteries",
+   "strength": "helpful",
+   "reason": "The egg-on-side heart with plethoric lungs is typical"
+  },
+  {
+   "prerequisite": "Respiratory distress in children",
+   "concept": "Bronchiolitis",
+   "strength": "helpful",
+   "reason": "Bronchiolitis is a common cause of respiratory distress in infants"
+  },
+  {
+   "prerequisite": "Pneumonia",
+   "concept": "Empyema thoracis",
+   "strength": "essential",
+   "reason": "Empyema is a complication of pneumonia"
+  },
+  {
+   "prerequisite": "Viral exanthematous illnesses",
+   "concept": "Measles",
+   "strength": "essential",
+   "reason": "Measles is the classic viral exanthem"
+  },
+  {
+   "prerequisite": "Vitamin A deficiency",
+   "concept": "Measles",
+   "strength": "helpful",
+   "reason": "Vitamin A deficiency worsens measles; vitamin A is part of treatment"
+  },
+  {
+   "prerequisite": "Vaccine-preventable diseases",
+   "concept": "Mumps",
+   "strength": "helpful",
+   "reason": "Mumps is prevented by the MMR vaccine"
+  },
+  {
+   "prerequisite": "Vaccine-preventable diseases",
+   "concept": "Rubella",
+   "strength": "helpful",
+   "reason": "Rubella is prevented by the MR vaccine"
+  },
+  {
+   "prerequisite": "Perinatal infections",
+   "concept": "Rubella",
+   "strength": "helpful",
+   "reason": "Maternal rubella causes congenital rubella syndrome"
+  },
+  {
+   "prerequisite": "Vaccine-preventable diseases",
+   "concept": "Pertussis",
+   "strength": "helpful",
+   "reason": "Pertussis is prevented by DTP vaccines"
+  },
+  {
+   "prerequisite": "Vaccine-preventable diseases",
+   "concept": "Diphtheria",
+   "strength": "helpful",
+   "reason": "Diphtheria is prevented by DTP vaccines"
+  },
+  {
+   "prerequisite": "Vaccine-preventable diseases",
+   "concept": "Tetanus",
+   "strength": "helpful",
+   "reason": "Tetanus is prevented by immunisation and clean delivery"
+  },
+  {
+   "prerequisite": "Peripheral blood smear",
+   "concept": "Hereditary spherocytosis",
+   "strength": "essential",
+   "reason": "Spherocytes on the smear suggest the diagnosis"
+  },
+  {
+   "prerequisite": "Hereditary spherocytosis",
+   "concept": "Splenectomy",
+   "strength": "helpful",
+   "reason": "Splenectomy is used for severe spherocytosis"
+  },
+  {
+   "prerequisite": "Neonatal hyperbilirubinaemia",
+   "concept": "G6PD deficiency",
+   "strength": "helpful",
+   "reason": "G6PD deficiency causes neonatal jaundice"
+  },
+  {
+   "prerequisite": "Developmental milestones",
+   "concept": "Spinal muscular atrophy",
+   "strength": "helpful",
+   "reason": "SMA presents with motor delay and loss of milestones"
+  },
+  {
+   "prerequisite": "Growth monitoring",
+   "concept": "Congenital hypothyroidism",
+   "strength": "helpful",
+   "reason": "Untreated hypothyroidism causes growth and developmental delay"
+  },
+  {
+   "prerequisite": "Newborn assessment",
+   "concept": "Congenital adrenal hyperplasia",
+   "strength": "helpful",
+   "reason": "Ambiguous genitalia in a girl at birth suggests CAH"
+  },
+  {
+   "prerequisite": "Sodium and potassium disorders",
+   "concept": "Congenital adrenal hyperplasia",
+   "strength": "helpful",
+   "reason": "Salt-wasting CAH causes hyponatraemia and hyperkalaemia"
+  },
+  {
+   "prerequisite": "Growth faltering",
+   "concept": "Coeliac disease",
+   "strength": "helpful",
+   "reason": "Coeliac disease presents with growth faltering"
+  },
+  {
+   "prerequisite": "Lower respiratory tract infections in children",
+   "concept": "Cystic fibrosis",
+   "strength": "helpful",
+   "reason": "Recurrent chest infections suggest cystic fibrosis"
+  }
+ ]
+}

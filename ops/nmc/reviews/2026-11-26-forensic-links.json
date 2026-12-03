@@ -1,0 +1,207 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-forensic-links-2026-11-26",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "Subject linkage review of Forensic Medicine: concepts with no prerequisite link inside the subject. Links added between existing concepts only.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Modes of death",
+   "concept": "Heat stroke",
+   "strength": "helpful",
+   "reason": "Death from heat stroke is a forensic question"
+  },
+  {
+   "prerequisite": "Burns",
+   "concept": "Heat stroke",
+   "strength": "helpful",
+   "reason": "Both are thermal injuries; heat stroke is systemic"
+  },
+  {
+   "prerequisite": "Modes of death",
+   "concept": "Cold injury",
+   "strength": "helpful",
+   "reason": "Hypothermia deaths need forensic assessment"
+  },
+  {
+   "prerequisite": "Modes of death",
+   "concept": "Starvation",
+   "strength": "helpful",
+   "reason": "Starvation deaths occur in neglect and custody"
+  },
+  {
+   "prerequisite": "Child abuse",
+   "concept": "Starvation",
+   "strength": "helpful",
+   "reason": "Deliberate starvation is a form of child neglect"
+  },
+  {
+   "prerequisite": "Personal identification",
+   "concept": "Mass disaster management",
+   "strength": "essential",
+   "reason": "Disaster victim identification is central"
+  },
+  {
+   "prerequisite": "DNA profiling",
+   "concept": "Mass disaster management",
+   "strength": "helpful",
+   "reason": "DNA identifies fragmented remains"
+  },
+  {
+   "prerequisite": "Forensic odontology",
+   "concept": "Mass disaster management",
+   "strength": "helpful",
+   "reason": "Dental records identify victims"
+  },
+  {
+   "prerequisite": "Sexual offences",
+   "concept": "Sexual dysfunction",
+   "strength": "helpful",
+   "reason": "Impotence is examined when alleged in sexual offences and nullity"
+  },
+  {
+   "prerequisite": "Infertility",
+   "concept": "Sexual dysfunction",
+   "strength": "helpful",
+   "reason": "Sexual dysfunction is a cause of infertility"
+  },
+  {
+   "prerequisite": "Age estimation",
+   "concept": "Fetal age estimation",
+   "strength": "helpful",
+   "reason": "Fetal age uses length, weight and ossification centres"
+  },
+  {
+   "prerequisite": "Fetal age estimation",
+   "concept": "Infanticide",
+   "strength": "essential",
+   "reason": "Viability depends on fetal age"
+  },
+  {
+   "prerequisite": "Fetal age estimation",
+   "concept": "Abortion",
+   "strength": "helpful",
+   "reason": "Legal limits depend on gestational age"
+  },
+  {
+   "prerequisite": "Pregnancy",
+   "concept": "Abortion",
+   "strength": "essential",
+   "reason": "Abortion is termination of pregnancy"
+  },
+  {
+   "prerequisite": "Pregnancy",
+   "concept": "Signs of live birth",
+   "strength": "helpful",
+   "reason": "Signs of pregnancy and delivery are examined"
+  },
+  {
+   "prerequisite": "Pregnancy",
+   "concept": "Legitimacy",
+   "strength": "helpful",
+   "reason": "Duration of pregnancy matters in legitimacy disputes"
+  },
+  {
+   "prerequisite": "Contraception",
+   "concept": "Abortion",
+   "strength": "helpful",
+   "reason": "Contraception failure is a ground under the MTP Act"
+  },
+  {
+   "prerequisite": "Medical ethics",
+   "concept": "Contraception",
+   "strength": "helpful",
+   "reason": "Consent and autonomy apply to contraception"
+  },
+  {
+   "prerequisite": "Medical ethics",
+   "concept": "Stem cells",
+   "strength": "essential",
+   "reason": "Stem cell use raises ethical issues"
+  },
+  {
+   "prerequisite": "Research ethics",
+   "concept": "Stem cells",
+   "strength": "essential",
+   "reason": "Stem cell research needs ethics approval"
+  },
+  {
+   "prerequisite": "Patient confidentiality",
+   "concept": "HIV infection",
+   "strength": "essential",
+   "reason": "HIV status is confidential with limited disclosure"
+  },
+  {
+   "prerequisite": "Informed consent",
+   "concept": "HIV infection",
+   "strength": "helpful",
+   "reason": "HIV testing needs informed consent"
+  },
+  {
+   "prerequisite": "Medical ethics",
+   "concept": "Medical oaths",
+   "strength": "essential",
+   "reason": "Oaths express core ethical principles"
+  },
+  {
+   "prerequisite": "Medical oaths",
+   "concept": "Professional conduct",
+   "strength": "helpful",
+   "reason": "Oath commitments guide professional conduct"
+  },
+  {
+   "prerequisite": "Poisoning",
+   "concept": "Cyanide poisoning",
+   "strength": "essential",
+   "reason": "Cyanide is an asphyxiant poison"
+  },
+  {
+   "prerequisite": "Toxic gas inhalation",
+   "concept": "Cyanide poisoning",
+   "strength": "helpful",
+   "reason": "Hydrogen cyanide is inhaled in fires"
+  },
+  {
+   "prerequisite": "Poisoning",
+   "concept": "Carbon monoxide poisoning",
+   "strength": "essential",
+   "reason": "CO is a common asphyxiant poison"
+  },
+  {
+   "prerequisite": "Toxic gas inhalation",
+   "concept": "Carbon monoxide poisoning",
+   "strength": "essential",
+   "reason": "CO is an inhaled toxic gas"
+  },
+  {
+   "prerequisite": "Poisoning",
+   "concept": "Scorpion sting",
+   "strength": "helpful",
+   "reason": "Animal envenomation is managed with poisoning"
+  },
+  {
+   "prerequisite": "Snakebite",
+   "concept": "Scorpion sting",
+   "strength": "helpful",
+   "reason": "Both are common envenomations in rural India"
+  },
+  {
+   "prerequisite": "Poisoning",
+   "concept": "Food poisoning",
+   "strength": "essential",
+   "reason": "Food poisoning has toxic and infective causes"
+  },
+  {
+   "prerequisite": "Toxicology",
+   "concept": "Occupational toxicology",
+   "strength": "essential",
+   "reason": "Occupational exposure is a branch of toxicology"
+  },
+  {
+   "prerequisite": "Heavy metal poisoning",
+   "concept": "Occupational toxicology",
+   "strength": "helpful",
+   "reason": "Lead and mercury are occupational poisons"
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-dermatology-links-2026-11-26",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "Subject linkage review of Dermatology: concepts with no prerequisite link inside the subject. Links added between existing concepts only.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Psoriasis",
+   "concept": "Lichen planus",
+   "strength": "helpful",
+   "reason": "Both are papulosquamous disorders with Koebner phenomenon"
+  },
+  {
+   "prerequisite": "Vitiligo",
+   "concept": "Leprosy",
+   "strength": "helpful",
+   "reason": "Hypopigmented and depigmented patches must be told apart"
+  },
+  {
+   "prerequisite": "Psoriasis",
+   "concept": "Erythroderma",
+   "strength": "essential",
+   "reason": "Psoriasis is a leading cause of erythroderma"
+  },
+  {
+   "prerequisite": "Eczema",
+   "concept": "Erythroderma",
+   "strength": "essential",
+   "reason": "Eczema can generalise to erythroderma"
+  },
+  {
+   "prerequisite": "Cutaneous drug reactions",
+   "concept": "Erythroderma",
+   "strength": "helpful",
+   "reason": "Drugs are a common cause of erythroderma"
+  },
+  {
+   "prerequisite": "Antibacterial drugs",
+   "concept": "Cutaneous drug reactions",
+   "strength": "helpful",
+   "reason": "Antibiotics are common causes of drug rashes"
+  },
+  {
+   "prerequisite": "Antiretroviral drugs",
+   "concept": "Cutaneous drug reactions",
+   "strength": "helpful",
+   "reason": "Nevirapine can cause SJS/TEN"
+  },
+  {
+   "prerequisite": "Cutaneous drug reactions",
+   "concept": "Autoimmune blistering diseases",
+   "strength": "helpful",
+   "reason": "Blistering drug reactions must be distinguished from pemphigus and pemphigoid"
+  },
+  {
+   "prerequisite": "Skin and soft tissue infections",
+   "concept": "Acne vulgaris",
+   "strength": "helpful",
+   "reason": "Acne involves follicular bacteria and inflammation"
+  },
+  {
+   "prerequisite": "Antibacterial drugs",
+   "concept": "Acne vulgaris",
+   "strength": "helpful",
+   "reason": "Topical and oral antibiotics treat acne"
+  },
+  {
+   "prerequisite": "Skin and soft tissue infections",
+   "concept": "Scabies",
+   "strength": "helpful",
+   "reason": "Scabies is often secondarily infected"
+  },
+  {
+   "prerequisite": "Scabies",
+   "concept": "Pediculosis",
+   "strength": "helpful",
+   "reason": "Both are ectoparasitic infestations treated with permethrin"
+  },
+  {
+   "prerequisite": "Viral skin infections",
+   "concept": "Varicella zoster infection",
+   "strength": "essential",
+   "reason": "Varicella zoster is a viral skin infection"
+  },
+  {
+   "prerequisite": "Herpes simplex infection",
+   "concept": "Varicella zoster infection",
+   "strength": "helpful",
+   "reason": "Both are herpesviruses with vesicles and latency"
+  },
+  {
+   "prerequisite": "Sexually transmitted infections",
+   "concept": "Vaginal discharge",
+   "strength": "essential",
+   "reason": "STIs are a common cause of vaginal discharge"
+  },
+  {
+   "prerequisite": "Sexually transmitted infections",
+   "concept": "Urethritis",
+   "strength": "essential",
+   "reason": "Gonococcal and chlamydial urethritis are STIs"
+  },
+  {
+   "prerequisite": "Sexually transmitted infections",
+   "concept": "Genital warts",
+   "strength": "essential",
+   "reason": "Genital warts are HPV STIs"
+  },
+  {
+   "prerequisite": "Viral warts",
+   "concept": "Genital warts",
+   "strength": "helpful",
+   "reason": "Genital warts are HPV warts on anogenital skin"
+  },
+  {
+   "prerequisite": "Viral skin infections",
+   "concept": "Viral warts",
+   "strength": "essential",
+   "reason": "Warts are viral skin infections"
+  },
+  {
+   "prerequisite": "Viral skin infections",
+   "concept": "Molluscum contagiosum",
+   "strength": "essential",
+   "reason": "Molluscum is a poxvirus skin infection"
+  },
+  {
+   "prerequisite": "Genital ulcer disease",
+   "concept": "Lymphogranuloma venereum and donovanosis",
+   "strength": "essential",
+   "reason": "LGV and donovanosis cause genital ulcers"
+  },
+  {
+   "prerequisite": "Leprosy",
+   "concept": "Slit-skin smear",
+   "strength": "essential",
+   "reason": "Slit-skin smear shows lepra bacilli"
+  },
+  {
+   "prerequisite": "Leprosy",
+   "concept": "Lepra reactions",
+   "strength": "essential",
+   "reason": "Reactions occur in leprosy"
+  },
+  {
+   "prerequisite": "Urticaria",
+   "concept": "Dermographism",
+   "strength": "essential",
+   "reason": "Dermographism is a physical urticaria"
+  },
+  {
+   "prerequisite": "HIV infection",
+   "concept": "Molluscum contagiosum",
+   "strength": "helpful",
+   "reason": "Extensive molluscum suggests immunosuppression"
+  }
+ ]
+}

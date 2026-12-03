@@ -1,0 +1,91 @@
+{
+ "schemaVersion": 1,
+ "bindingId": "nmc-community-medicine-concepts-splits-v1-20261126:objective-bindings@1",
+ "batchId": "nmc-community-medicine-concepts-splits-v1-20261126",
+ "batchSha256": "fed700d7586ecfacdf32b5d314a9b403534baa5e1a2ebc36c69fe2b3aa6335df",
+ "acceptance": {
+  "table": "content_concept_batch_acceptances",
+  "acceptedAt": "2026-11-25T23:31:18.666942Z",
+  "itemCount": 4,
+  "receiptPairsSha256": "7568643cf459a0031a61f19d36b45a4ee9b62e46269287f232913cc6c74f89d5"
+ },
+ "status": "bound-draft-not-in-objective-registry",
+ "learnerActivation": false,
+ "clinicalApproval": false,
+ "counts": {
+  "concepts": 4,
+  "objectives": 4
+ },
+ "concepts": [
+  {
+   "conceptKey": "nmc-concept:56491bd1c0f8740f",
+   "conceptId": "C-b26ffb58-0b88-4bb5-8286-61b04efeab42",
+   "label": "National Tuberculosis Elimination Programme",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:572d47c4332f4778",
+   "conceptId": "C-1eb67e25-573e-4831-9267-14d3cd0fdd43",
+   "label": "National Vector Borne Disease Control Programme",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:87c8341848ea4d7e",
+   "conceptId": "C-b7254a79-aab6-4a5a-9de1-42ef75d58ceb",
+   "label": "National AIDS Control Programme",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:4955594d204eac5a",
+   "conceptId": "C-95f9fc7d-4f64-4077-a9e8-c49fffef3eb2",
+   "label": "National Leprosy Eradication Programme",
+   "identitySource": "batch-acceptance-receipt"
+  }
+ ],
+ "objectives": [
+  {
+   "objectiveVersionId": "lo:56491bd1c0f8740f:mechanism:920cfd6e@1",
+   "conceptId": "C-b26ffb58-0b88-4bb5-8286-61b04efeab42",
+   "conceptKey": "nmc-concept:56491bd1c0f8740f",
+   "referenceId": "nmc-2024-ref:cf86abc313af9efbb4b7709b0cd5d361942614cd2be0e5558c3f546d647a80b1",
+   "code": "CM8.3",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:572d47c4332f4778:mechanism:a3f78cd2@1",
+   "conceptId": "C-1eb67e25-573e-4831-9267-14d3cd0fdd43",
+   "conceptKey": "nmc-concept:572d47c4332f4778",
+   "referenceId": "nmc-2024-ref:cf86abc313af9efbb4b7709b0cd5d361942614cd2be0e5558c3f546d647a80b1",
+   "code": "CM8.3",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:87c8341848ea4d7e:mechanism:c5131215@1",
+   "conceptId": "C-b7254a79-aab6-4a5a-9de1-42ef75d58ceb",
+   "conceptKey": "nmc-concept:87c8341848ea4d7e",
+   "referenceId": "nmc-2024-ref:cf86abc313af9efbb4b7709b0cd5d361942614cd2be0e5558c3f546d647a80b1",
+   "code": "CM8.3",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:4955594d204eac5a:mechanism:d0afc99b@1",
+   "conceptId": "C-95f9fc7d-4f64-4077-a9e8-c49fffef3eb2",
+   "conceptKey": "nmc-concept:4955594d204eac5a",
+   "referenceId": "nmc-2024-ref:cf86abc313af9efbb4b7709b0cd5d361942614cd2be0e5558c3f546d647a80b1",
+   "code": "CM8.3",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  }
+ ]
+}

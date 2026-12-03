@@ -5,8 +5,8 @@
 import { validatePreviewData, parsePreviewFilters, previewPage } from "../../../../src/domain/nmc-admin-learner-preview.js";
 import { validateBatch, batchSummary, parseAcceptRequest, batchAcceptInput, validateRevisionBatch, revisionSummary, revisionAcceptInput } from "../../../../src/domain/nmc-concept-batch.js";
 
-export const DATA_URL = "https://raw.githubusercontent.com/mdmoazzam291/Medical_Learning_OS/dad4cbd99e959d999263d49f8d8b256dcc433881/data/nmc-admin-learner-preview.json";
-export const DATA_SHA256 = "2d056482b204c61800708c65e0f0d18ec09a7d791d1fc0fe6979da8bf3050787";
+export const DATA_URL = "https://raw.githubusercontent.com/mdmoazzam291/Medical_Learning_OS/54cb4ebaf9d47a5e7a2ee661ba743bf9049a85b9/data/nmc-admin-learner-preview.json";
+export const DATA_SHA256 = "7b3da6798637a5d9893284a7cb1c81de1d2884d568640d8fec83f2e6c9317af4";
 
 export const BATCH_URL = "https://raw.githubusercontent.com/mdmoazzam291/Medical_Learning_OS/235dd578377582fe2a9111d101db2704233151ee/docs/evidence/2026-11-17-nmc-concept-subject-revisions-batch-v1.json";
 export const BATCH_SHA256 = "1172a375ab96c47ca238b971b2b1340bb54b4890ae3d90e447af20bba78a8d5d";

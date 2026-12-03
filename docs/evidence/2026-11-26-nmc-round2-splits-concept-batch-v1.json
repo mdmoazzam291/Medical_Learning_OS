@@ -1,0 +1,1968 @@
+{
+ "schemaVersion": 1,
+ "batchId": "nmc-cross-subject-concepts-round2-splits-v1-20261126",
+ "subjectId": "cross-subject",
+ "subjectIds": [
+  "pathology",
+  "orthopaedics",
+  "anatomy",
+  "medicine",
+  "pediatrics",
+  "forensic-medicine",
+  "biochemistry",
+  "ophthalmology",
+  "psychiatry"
+ ],
+ "scopeCodes": [
+  "PA 18.2",
+  "PA32.2",
+  "OR10.1",
+  "OR12.1",
+  "AN19.6",
+  "OR5.1",
+  "OR6.1",
+  "GM26.20",
+  "PE31.13",
+  "GM22.6",
+  "GM22.7",
+  "PE14.2",
+  "PE14.3",
+  "FM13.15",
+  "FM13.17",
+  "FM13.18",
+  "BC9.1",
+  "PA24.5",
+  "GM 5.5",
+  "AN47.11",
+  "GM 5.15",
+  "OP9.4",
+  "PE31.14",
+  "PS 3.1",
+  "FM13.20"
+ ],
+ "sourceEdition": "nmc-cbme-2024-09-12",
+ "sourceSha256": "aa601690b9e92b74f7412973a70969539e93210b41829018f052059bbf5ae23c",
+ "status": "draft-batch-awaiting-admin-acceptance",
+ "attestation": "identity-and-classification-reviewed-not-medical-or-learner-release",
+ "counts": {
+  "concepts": 29,
+  "newConcepts": 29,
+  "reusedAcceptedIdentities": 0,
+  "objectives": 42,
+  "sourceRows": 25,
+  "umbrellas": 0,
+  "flagged": 25
+ },
+ "learnerActivation": false,
+ "clinicalApproval": false,
+ "conceptTypes": [
+  "structure",
+  "function",
+  "disorder",
+  "clinical-finding",
+  "investigation",
+  "clinical-skill",
+  "intervention",
+  "field"
+ ],
+ "concepts": [
+  {
+   "conceptKey": "nmc-concept:01c6909bd830390a",
+   "existingConceptId": null,
+   "document": {
+    "label": "Acute myeloid leukaemia",
+    "aliases": [
+     "AML",
+     "Acute myelogenous leukaemia"
+    ],
+    "classification": {
+     "subjects": [
+      "pathology"
+     ],
+     "systems": [
+      "haematological"
+     ],
+     "organs": [
+      "blood"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PA 18.2 p.192 nmc-2024-ref:17119448ee435627d8b9ee056ef5b3860dc78bdae945256883856ec66bf5b473",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PA 18.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:f7bee84ffc8425fc",
+   "existingConceptId": null,
+   "document": {
+    "label": "Chronic myeloid leukaemia",
+    "aliases": [
+     "CML",
+     "Chronic myelogenous leukaemia"
+    ],
+    "classification": {
+     "subjects": [
+      "pathology"
+     ],
+     "systems": [
+      "haematological"
+     ],
+     "organs": [
+      "blood",
+      "spleen"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PA 18.2 p.192 nmc-2024-ref:17119448ee435627d8b9ee056ef5b3860dc78bdae945256883856ec66bf5b473",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PA 18.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:b655060a8f850667",
+   "existingConceptId": null,
+   "document": {
+    "label": "Chronic lymphocytic leukaemia",
+    "aliases": [
+     "CLL"
+    ],
+    "classification": {
+     "subjects": [
+      "pathology"
+     ],
+     "systems": [
+      "haematological"
+     ],
+     "organs": [
+      "blood",
+      "lymph-nodes"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PA 18.2 p.192 nmc-2024-ref:17119448ee435627d8b9ee056ef5b3860dc78bdae945256883856ec66bf5b473",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PA 18.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:81b4b6991096016c",
+   "existingConceptId": null,
+   "document": {
+    "label": "Osteosarcoma",
+    "aliases": [
+     "Osteogenic sarcoma"
+    ],
+    "classification": {
+     "subjects": [
+      "pathology",
+      "orthopaedics"
+     ],
+     "systems": [
+      "musculoskeletal"
+     ],
+     "organs": [
+      "bone"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PA32.2 p.202 nmc-2024-ref:2403a080fbcec03e586f8d8bbd0d2056acfa21e101867b3fd821aa11ecbc11da; OR10.1 p.448 nmc-2024-ref:5f5eea5cb3ffa420b60b59a271a81199622337fd28095a1b28a8e3e9ed734bd4",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PA32.2",
+    "OR10.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:3577233d06b5781c",
+   "existingConceptId": null,
+   "document": {
+    "label": "Ewing sarcoma",
+    "aliases": [],
+    "classification": {
+     "subjects": [
+      "pathology",
+      "orthopaedics"
+     ],
+     "systems": [
+      "musculoskeletal"
+     ],
+     "organs": [
+      "bone"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PA32.2 p.202 nmc-2024-ref:2403a080fbcec03e586f8d8bbd0d2056acfa21e101867b3fd821aa11ecbc11da; OR10.1 p.448 nmc-2024-ref:5f5eea5cb3ffa420b60b59a271a81199622337fd28095a1b28a8e3e9ed734bd4",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PA32.2",
+    "OR10.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:2c9baabcb7e4642f",
+   "existingConceptId": null,
+   "document": {
+    "label": "Giant cell tumour of bone",
+    "aliases": [
+     "Osteoclastoma",
+     "GCT of bone"
+    ],
+    "classification": {
+     "subjects": [
+      "pathology",
+      "orthopaedics"
+     ],
+     "systems": [
+      "musculoskeletal"
+     ],
+     "organs": [
+      "bone"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PA32.2 p.202 nmc-2024-ref:2403a080fbcec03e586f8d8bbd0d2056acfa21e101867b3fd821aa11ecbc11da; OR10.1 p.448 nmc-2024-ref:5f5eea5cb3ffa420b60b59a271a81199622337fd28095a1b28a8e3e9ed734bd4",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PA32.2",
+    "OR10.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:d7574fefca59af93",
+   "existingConceptId": null,
+   "document": {
+    "label": "Osteochondroma",
+    "aliases": [
+     "Exostosis"
+    ],
+    "classification": {
+     "subjects": [
+      "pathology",
+      "orthopaedics"
+     ],
+     "systems": [
+      "musculoskeletal"
+     ],
+     "organs": [
+      "bone"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PA32.2 p.202 nmc-2024-ref:2403a080fbcec03e586f8d8bbd0d2056acfa21e101867b3fd821aa11ecbc11da; OR10.1 p.448 nmc-2024-ref:5f5eea5cb3ffa420b60b59a271a81199622337fd28095a1b28a8e3e9ed734bd4",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PA32.2",
+    "OR10.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:44502a7386bbff86",
+   "existingConceptId": null,
+   "document": {
+    "label": "Congenital talipes equinovarus",
+    "aliases": [
+     "Club foot",
+     "Clubfoot",
+     "CTEV"
+    ],
+    "classification": {
+     "subjects": [
+      "orthopaedics",
+      "anatomy"
+     ],
+     "systems": [
+      "musculoskeletal"
+     ],
+     "organs": [
+      "lower-limb",
+      "bone"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): OR12.1 p.449 nmc-2024-ref:cb23adb55332f7b709f4664459cb7924281ee4f761747de8103313d5f7c9695d; AN19.6 p.119 nmc-2024-ref:3e5c836520f5511a2127ce9c42276035f5ceab2c6ac57152b6625928670ad7b7",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "OR12.1",
+    "AN19.6"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:20148f3d65e5e2c0",
+   "existingConceptId": null,
+   "document": {
+    "label": "Developmental dysplasia of the hip",
+    "aliases": [
+     "DDH",
+     "Congenital dislocation of the hip"
+    ],
+    "classification": {
+     "subjects": [
+      "orthopaedics"
+     ],
+     "systems": [
+      "musculoskeletal"
+     ],
+     "organs": [
+      "lower-limb",
+      "joint"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): OR12.1 p.449 nmc-2024-ref:cb23adb55332f7b709f4664459cb7924281ee4f761747de8103313d5f7c9695d",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "OR12.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:2d8a9f61e890096f",
+   "existingConceptId": null,
+   "document": {
+    "label": "Scoliosis",
+    "aliases": [
+     "Adolescent idiopathic scoliosis"
+    ],
+    "classification": {
+     "subjects": [
+      "orthopaedics"
+     ],
+     "systems": [
+      "musculoskeletal"
+     ],
+     "organs": [
+      "spine"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): OR12.1 p.449 nmc-2024-ref:cb23adb55332f7b709f4664459cb7924281ee4f761747de8103313d5f7c9695d",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "OR12.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:dc68ce2e532ad391",
+   "existingConceptId": null,
+   "document": {
+    "label": "Axial spondyloarthritis",
+    "aliases": [
+     "Ankylosing spondylitis",
+     "Radiographic axial spondyloarthritis"
+    ],
+    "classification": {
+     "subjects": [
+      "orthopaedics"
+     ],
+     "systems": [
+      "musculoskeletal"
+     ],
+     "organs": [
+      "spine",
+      "joint"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): OR5.1 p.447 nmc-2024-ref:5366038f35bd89f42416c0377bc062a613de7cedc8e51b41dcee9a917d1e0b2a",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "OR5.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:0b8e33a995c8933f",
+   "existingConceptId": null,
+   "document": {
+    "label": "Lumbar disc prolapse",
+    "aliases": [
+     "Prolapsed intervertebral disc",
+     "PIVD",
+     "Slipped disc"
+    ],
+    "classification": {
+     "subjects": [
+      "orthopaedics"
+     ],
+     "systems": [
+      "musculoskeletal"
+     ],
+     "organs": [
+      "spine",
+      "peripheral-nerves"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): OR6.1 p.448 nmc-2024-ref:2caecfd3b78f618cd360b50a03b7cf24b2427c4f0f01f153516ce2d21080cca6",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "OR6.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:ef604b8c29f3f70c",
+   "existingConceptId": null,
+   "document": {
+    "label": "Cervical spondylosis",
+    "aliases": [
+     "Cervical spondylotic myelopathy"
+    ],
+    "classification": {
+     "subjects": [
+      "orthopaedics"
+     ],
+     "systems": [
+      "musculoskeletal"
+     ],
+     "organs": [
+      "spine",
+      "spinal-cord"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): OR6.1 p.448 nmc-2024-ref:2caecfd3b78f618cd360b50a03b7cf24b2427c4f0f01f153516ce2d21080cca6",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "OR6.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:5ca525729a48fad4",
+   "existingConceptId": null,
+   "document": {
+    "label": "Scrub typhus",
+    "aliases": [
+     "Tsutsugamushi disease"
+    ],
+    "classification": {
+     "subjects": [
+      "medicine"
+     ],
+     "systems": [
+      "immune"
+     ],
+     "organs": [
+      "skin",
+      "arteries"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): GM26.20 p.320 nmc-2024-ref:fbda9f2323867ef8d1588b18d15ac065fb47582c26239291e835f1e13c07e7a7",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "GM26.20"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:cb3cd48f63d86288",
+   "existingConceptId": null,
+   "document": {
+    "label": "Chikungunya",
+    "aliases": [
+     "Chikungunya fever"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "immune"
+     ],
+     "organs": [
+      "joint"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE31.13 p.350 nmc-2024-ref:0f85cd548b357a706c90452c78b61f86cd1f0a2b81c55f4eebab59105bbc32a4",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE31.13"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:f85a768875e07cd2",
+   "existingConceptId": null,
+   "document": {
+    "label": "Organophosphate poisoning",
+    "aliases": [
+     "OP poisoning",
+     "Organophosphorus poisoning"
+    ],
+    "classification": {
+     "subjects": [
+      "medicine",
+      "pediatrics",
+      "forensic-medicine"
+     ],
+     "systems": [
+      "general"
+     ],
+     "organs": [
+      "peripheral-nerves",
+      "lung"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): GM22.6 p.314 nmc-2024-ref:73cabee5d352f6d0ab6dfe665084afbad429db4c7f2c53ae365251e27960a7c7; PE14.2 p.335 nmc-2024-ref:a4a0dfb3d2da2a2e63ca3eb2ea7031325c084e78ec07e3567a9f6262c64eedb5; FM13.15 p.230 nmc-2024-ref:fee05f20d53859195c482869c9e88362bae4e399ffcf790e7a3c9b51c6bcc0bd",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "GM22.6",
+    "PE14.2",
+    "FM13.15"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:571d019aace3737d",
+   "existingConceptId": null,
+   "document": {
+    "label": "Aluminium phosphide poisoning",
+    "aliases": [
+     "Celphos poisoning",
+     "Phosphide poisoning"
+    ],
+    "classification": {
+     "subjects": [
+      "medicine",
+      "forensic-medicine"
+     ],
+     "systems": [
+      "general"
+     ],
+     "organs": [
+      "heart"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): GM22.7 p.314 nmc-2024-ref:29cd80a963c1182d34d66f1abc6a4a920b36d4a3f01c704a47cae225b0eacb14; FM13.15 p.230 nmc-2024-ref:fee05f20d53859195c482869c9e88362bae4e399ffcf790e7a3c9b51c6bcc0bd",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "GM22.7",
+    "FM13.15"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:f2c6c04855ff6cd5",
+   "existingConceptId": null,
+   "document": {
+    "label": "Paracetamol poisoning",
+    "aliases": [
+     "Acetaminophen poisoning",
+     "Paracetamol overdose"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics",
+      "forensic-medicine"
+     ],
+     "systems": [
+      "general"
+     ],
+     "organs": [
+      "liver"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE14.3 p.335 nmc-2024-ref:bda540cd7cef034351226d8f0e79429ec9b3ad92c07538bf42d492621e5d00b7; FM13.17 p.231 nmc-2024-ref:88d717bbed8e5d6f1ddace536ca66f402b5551f07edf9c4ac71f4b5de8ecc22c",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE14.3",
+    "FM13.17"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:a1c819d22f88caea",
+   "existingConceptId": null,
+   "document": {
+    "label": "Opioid poisoning",
+    "aliases": [
+     "Opioid overdose",
+     "Morphine poisoning"
+    ],
+    "classification": {
+     "subjects": [
+      "forensic-medicine"
+     ],
+     "systems": [
+      "general"
+     ],
+     "organs": [
+      "brain",
+      "lung"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): FM13.18 p.231 nmc-2024-ref:7f2b497ff32a802d6fb0953fd2ad43bdb116dc8b9d442e3ab70e2a5e98b0f504",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "FM13.18"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:d9ef9b87316928df",
+   "existingConceptId": null,
+   "document": {
+    "label": "Wilson disease",
+    "aliases": [
+     "Hepatolenticular degeneration"
+    ],
+    "classification": {
+     "subjects": [
+      "biochemistry"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "liver",
+      "brain"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): BC9.1 p.166 nmc-2024-ref:bdaadf604f9668cbedcd76c4099c4a46dce5d94481c05f33077845d6db08b628",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "BC9.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:4e8173f28612d23e",
+   "existingConceptId": null,
+   "document": {
+    "label": "Menkes disease",
+    "aliases": [
+     "Kinky hair disease"
+    ],
+    "classification": {
+     "subjects": [
+      "biochemistry"
+     ],
+     "systems": [
+      "general"
+     ],
+     "organs": [
+      "brain",
+      "skin"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): BC9.1 p.166 nmc-2024-ref:bdaadf604f9668cbedcd76c4099c4a46dce5d94481c05f33077845d6db08b628",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "BC9.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:6331d7ffa368cbdd",
+   "existingConceptId": null,
+   "document": {
+    "label": "Ascites",
+    "aliases": [],
+    "classification": {
+     "subjects": [
+      "pathology",
+      "medicine"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "peritoneum"
+     ],
+     "domains": [
+      "clinical-finding"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PA24.5 p.195 nmc-2024-ref:55fb66ee35faa87961af9899f33c46dfd8e667979ee16bb995111236d28eeb19; GM 5.5 p.290 nmc-2024-ref:27c72b481b5e53267ef8140c9d90f8dbe350dcd4845c42764b8c9c9cdd0495c4",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PA24.5",
+    "GM 5.5"
+   ],
+   "conceptType": "clinical-finding",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:8aba1a9a746cde99",
+   "existingConceptId": null,
+   "document": {
+    "label": "Oesophageal varices",
+    "aliases": [
+     "Esophageal varices",
+     "Variceal bleeding"
+    ],
+    "classification": {
+     "subjects": [
+      "pathology",
+      "anatomy",
+      "medicine"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "oesophagus"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PA24.5 p.195 nmc-2024-ref:55fb66ee35faa87961af9899f33c46dfd8e667979ee16bb995111236d28eeb19; AN47.11 p.136 nmc-2024-ref:813d4109f06edf2d0077b1a04d263ec6d4f02289269649fc68640d25327cd93d; GM 5.15 p.291 nmc-2024-ref:d754ca73a89423e86e40ff8446cca5a0fe5b11155deca4c8a83427220b1ceab9",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PA24.5",
+    "AN47.11",
+    "GM 5.15"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:650559871fe11cae",
+   "existingConceptId": null,
+   "document": {
+    "label": "Retinal detachment",
+    "aliases": [
+     "Rhegmatogenous retinal detachment"
+    ],
+    "classification": {
+     "subjects": [
+      "ophthalmology"
+     ],
+     "systems": [
+      "special-senses"
+     ],
+     "organs": [
+      "retina"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): OP9.4 p.418 nmc-2024-ref:ee91b49745bfbc3d66214cd37be4fdc01391050b5d35ff78481e3d763b828ebe",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "OP9.4"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:2b2b2b98ec40fe86",
+   "existingConceptId": null,
+   "document": {
+    "label": "Hypertensive retinopathy",
+    "aliases": [],
+    "classification": {
+     "subjects": [
+      "ophthalmology"
+     ],
+     "systems": [
+      "special-senses"
+     ],
+     "organs": [
+      "retina"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): OP9.4 p.418 nmc-2024-ref:ee91b49745bfbc3d66214cd37be4fdc01391050b5d35ff78481e3d763b828ebe",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "OP9.4"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:ac719245426a236c",
+   "existingConceptId": null,
+   "document": {
+    "label": "Soil-transmitted helminthiasis",
+    "aliases": [
+     "Ascariasis",
+     "Intestinal worms"
+    ],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "immune"
+     ],
+     "organs": [
+      "small-intestine"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE31.14 p.350 nmc-2024-ref:9b3151cb17d0702559c118bb3bc4ce7be0461c3004ebdb77a1e835d81e1adc91",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE31.14"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:55e8286139e22bb9",
+   "existingConceptId": null,
+   "document": {
+    "label": "Giardiasis",
+    "aliases": [],
+    "classification": {
+     "subjects": [
+      "pediatrics"
+     ],
+     "systems": [
+      "immune"
+     ],
+     "organs": [
+      "small-intestine"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PE31.14 p.350 nmc-2024-ref:9b3151cb17d0702559c118bb3bc4ce7be0461c3004ebdb77a1e835d81e1adc91",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PE31.14"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:53f3180a10b699c7",
+   "existingConceptId": null,
+   "document": {
+    "label": "Alcohol use disorder",
+    "aliases": [
+     "Alcohol dependence",
+     "Alcoholism"
+    ],
+    "classification": {
+     "subjects": [
+      "psychiatry"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [
+      "brain",
+      "liver"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PS 3.1 p.352 nmc-2024-ref:e9e2ac01b1f3df9fdf64d2b38028b49d02c8d9c12e7abc8a7c0aabced8971c55",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PS 3.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:97f34f87d586d9d5",
+   "existingConceptId": null,
+   "document": {
+    "label": "Tobacco use disorder",
+    "aliases": [
+     "Nicotine dependence"
+    ],
+    "classification": {
+     "subjects": [
+      "psychiatry",
+      "forensic-medicine"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [
+      "brain",
+      "lung"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism",
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PS 3.1 p.352 nmc-2024-ref:e9e2ac01b1f3df9fdf64d2b38028b49d02c8d9c12e7abc8a7c0aabced8971c55; FM13.20 p.231 nmc-2024-ref:432db9ea744dda6acc779109bfef91e9ea7ef345f23bcf315c75b99a1c728986",
+    "changeReason": "Cross-subject concept batch round2-splits-v1: canonical concept for NMC Cross-subject source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PS 3.1",
+    "FM13.20"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  }
+ ],
+ "objectives": [
+  {
+   "objectiveVersionId": "lo:01c6909bd830390a:mechanism:5080471c@1",
+   "conceptKey": "nmc-concept:01c6909bd830390a",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:17119448ee435627d8b9ee056ef5b3860dc78bdae945256883856ec66bf5b473",
+   "code": "PA 18.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe acute myeloid leukaemia: myeloblasts with Auer rods, representative genetic changes such as t(15;17) in acute promyelocytic leukaemia, and the blood and marrow findings.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 192,
+   "sourceBodySha256": "dc07c11fbcf6ec40b97403000e5c5432f349c5e0f0e44f633ddfd3fe96d7bc17",
+   "descriptionSha256": "b6770fa5e61b8bb853a42e642655ab562c2aadc133ee5d419cebf2cc871e4f3c",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:f7bee84ffc8425fc:mechanism:d05685bf@1",
+   "conceptKey": "nmc-concept:f7bee84ffc8425fc",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:17119448ee435627d8b9ee056ef5b3860dc78bdae945256883856ec66bf5b473",
+   "code": "PA 18.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe chronic myeloid leukaemia: the Philadelphia chromosome t(9;22) and BCR-ABL1, marked leucocytosis with a left shift and basophilia, splenomegaly and its phases.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 192,
+   "sourceBodySha256": "dc07c11fbcf6ec40b97403000e5c5432f349c5e0f0e44f633ddfd3fe96d7bc17",
+   "descriptionSha256": "b6770fa5e61b8bb853a42e642655ab562c2aadc133ee5d419cebf2cc871e4f3c",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:b655060a8f850667:mechanism:8567c289@1",
+   "conceptKey": "nmc-concept:b655060a8f850667",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:17119448ee435627d8b9ee056ef5b3860dc78bdae945256883856ec66bf5b473",
+   "code": "PA 18.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe chronic lymphocytic leukaemia: an older-adult disease of mature B lymphocytes with smudge cells, lymphadenopathy and immune complications.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 192,
+   "sourceBodySha256": "dc07c11fbcf6ec40b97403000e5c5432f349c5e0f0e44f633ddfd3fe96d7bc17",
+   "descriptionSha256": "b6770fa5e61b8bb853a42e642655ab562c2aadc133ee5d419cebf2cc871e4f3c",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:81b4b6991096016c:mechanism:f4bf0fe7@1",
+   "conceptKey": "nmc-concept:81b4b6991096016c",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:2403a080fbcec03e586f8d8bbd0d2056acfa21e101867b3fd821aa11ecbc11da",
+   "code": "PA32.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe osteosarcoma: adolescent metaphyseal tumour around the knee, malignant osteoid, sunburst and Codman triangle on imaging, and lung metastasis.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 202,
+   "sourceBodySha256": "18eb562b5c78f823ccecf23fa9208204e0c8f51a753f4e65519becbd84418948",
+   "descriptionSha256": "6641ee12448f1548ce34fa9809d04f63b5417dbd00868f4378964fd9d09c9edb",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:81b4b6991096016c:mechanism:85d396e9@1",
+   "conceptKey": "nmc-concept:81b4b6991096016c",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:5f5eea5cb3ffa420b60b59a271a81199622337fd28095a1b28a8e3e9ed734bd4",
+   "code": "OR10.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Outline the presentation, imaging, biopsy and referral of a suspected osteosarcoma.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 448,
+   "sourceBodySha256": "63c43735f06c645a573a8ee3cfcebd9b1e417b6442bef2f3f454200ec045f22d",
+   "descriptionSha256": "4c8bfd24799f654c853de62841f64f493b4c553ddb3c7fc875cfe02a96c5098a",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:3577233d06b5781c:mechanism:994a9c51@1",
+   "conceptKey": "nmc-concept:3577233d06b5781c",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:2403a080fbcec03e586f8d8bbd0d2056acfa21e101867b3fd821aa11ecbc11da",
+   "code": "PA32.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe Ewing sarcoma: a small round blue cell tumour of the diaphysis in children with t(11;22), onion-peel periosteal reaction and fever that mimics infection.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 202,
+   "sourceBodySha256": "18eb562b5c78f823ccecf23fa9208204e0c8f51a753f4e65519becbd84418948",
+   "descriptionSha256": "6641ee12448f1548ce34fa9809d04f63b5417dbd00868f4378964fd9d09c9edb",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:3577233d06b5781c:mechanism:a099577c@1",
+   "conceptKey": "nmc-concept:3577233d06b5781c",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:5f5eea5cb3ffa420b60b59a271a81199622337fd28095a1b28a8e3e9ed734bd4",
+   "code": "OR10.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Outline how Ewing sarcoma is distinguished from osteomyelitis and referred.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 448,
+   "sourceBodySha256": "63c43735f06c645a573a8ee3cfcebd9b1e417b6442bef2f3f454200ec045f22d",
+   "descriptionSha256": "4c8bfd24799f654c853de62841f64f493b4c553ddb3c7fc875cfe02a96c5098a",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:2c9baabcb7e4642f:mechanism:62dfaf29@1",
+   "conceptKey": "nmc-concept:2c9baabcb7e4642f",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:2403a080fbcec03e586f8d8bbd0d2056acfa21e101867b3fd821aa11ecbc11da",
+   "code": "PA32.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe giant cell tumour of bone: an epiphyseal tumour of young adults after physeal closure with osteoclast-like giant cells and a soap-bubble appearance.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 202,
+   "sourceBodySha256": "18eb562b5c78f823ccecf23fa9208204e0c8f51a753f4e65519becbd84418948",
+   "descriptionSha256": "6641ee12448f1548ce34fa9809d04f63b5417dbd00868f4378964fd9d09c9edb",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:2c9baabcb7e4642f:mechanism:9ae03653@1",
+   "conceptKey": "nmc-concept:2c9baabcb7e4642f",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:5f5eea5cb3ffa420b60b59a271a81199622337fd28095a1b28a8e3e9ed734bd4",
+   "code": "OR10.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Outline the presentation, imaging and management principles of giant cell tumour of bone.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 448,
+   "sourceBodySha256": "63c43735f06c645a573a8ee3cfcebd9b1e417b6442bef2f3f454200ec045f22d",
+   "descriptionSha256": "4c8bfd24799f654c853de62841f64f493b4c553ddb3c7fc875cfe02a96c5098a",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:d7574fefca59af93:mechanism:a45ec091@1",
+   "conceptKey": "nmc-concept:d7574fefca59af93",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:2403a080fbcec03e586f8d8bbd0d2056acfa21e101867b3fd821aa11ecbc11da",
+   "code": "PA32.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe osteochondroma: the commonest benign bone tumour, a cartilage-capped metaphyseal outgrowth, and the warning signs of malignant change.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 202,
+   "sourceBodySha256": "18eb562b5c78f823ccecf23fa9208204e0c8f51a753f4e65519becbd84418948",
+   "descriptionSha256": "6641ee12448f1548ce34fa9809d04f63b5417dbd00868f4378964fd9d09c9edb",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:d7574fefca59af93:mechanism:41a59c3f@1",
+   "conceptKey": "nmc-concept:d7574fefca59af93",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:5f5eea5cb3ffa420b60b59a271a81199622337fd28095a1b28a8e3e9ed734bd4",
+   "code": "OR10.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Outline the presentation and indications for removal of an osteochondroma.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 448,
+   "sourceBodySha256": "63c43735f06c645a573a8ee3cfcebd9b1e417b6442bef2f3f454200ec045f22d",
+   "descriptionSha256": "4c8bfd24799f654c853de62841f64f493b4c553ddb3c7fc875cfe02a96c5098a",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:44502a7386bbff86:mechanism:6bf279be@1",
+   "conceptKey": "nmc-concept:44502a7386bbff86",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:cb23adb55332f7b709f4664459cb7924281ee4f761747de8103313d5f7c9695d",
+   "code": "OR12.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the deformity, assessment and Ponseti management of congenital talipes equinovarus.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 449,
+   "sourceBodySha256": "5f2828f4fd8efadeed03bd422b8b6c64d558efc3c2bb7b18881caa48650bf1ab",
+   "descriptionSha256": "2e5f10b702ee705460535deaed757a021e5c13ad9f0c847f48a7e61744df0da8",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:44502a7386bbff86:mechanism:41f43846@1",
+   "conceptKey": "nmc-concept:44502a7386bbff86",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:3e5c836520f5511a2127ce9c42276035f5ceab2c6ac57152b6625928670ad7b7",
+   "code": "AN19.6",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Explain the anatomical basis of the deformity in clubfoot.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 119,
+   "sourceBodySha256": "2497a328e66b0b1791184f543c462f6da39439a0d69dcaa073eabba688ab34bc",
+   "descriptionSha256": "8e11affa954da826215b3af80b2a86f458e178f40cb3777289397d730c5125ee",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:20148f3d65e5e2c0:mechanism:943ca920@1",
+   "conceptKey": "nmc-concept:20148f3d65e5e2c0",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:cb23adb55332f7b709f4664459cb7924281ee4f761747de8103313d5f7c9695d",
+   "code": "OR12.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the risk factors, Ortolani and Barlow tests, ultrasound screening and age-based treatment of developmental dysplasia of the hip.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 449,
+   "sourceBodySha256": "5f2828f4fd8efadeed03bd422b8b6c64d558efc3c2bb7b18881caa48650bf1ab",
+   "descriptionSha256": "2e5f10b702ee705460535deaed757a021e5c13ad9f0c847f48a7e61744df0da8",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:2d8a9f61e890096f:mechanism:ddf2ba12@1",
+   "conceptKey": "nmc-concept:2d8a9f61e890096f",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:cb23adb55332f7b709f4664459cb7924281ee4f761747de8103313d5f7c9695d",
+   "code": "OR12.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the types of scoliosis, the forward bend test, Cobb angle measurement and indications for bracing and surgery.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 449,
+   "sourceBodySha256": "5f2828f4fd8efadeed03bd422b8b6c64d558efc3c2bb7b18881caa48650bf1ab",
+   "descriptionSha256": "2e5f10b702ee705460535deaed757a021e5c13ad9f0c847f48a7e61744df0da8",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:dc68ce2e532ad391:mechanism:62634284@1",
+   "conceptKey": "nmc-concept:dc68ce2e532ad391",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:5366038f35bd89f42416c0377bc062a613de7cedc8e51b41dcee9a917d1e0b2a",
+   "code": "OR5.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe inflammatory back pain, sacroiliitis, HLA-B27, extra-articular features and imaging in axial spondyloarthritis.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 447,
+   "sourceBodySha256": "a6e2f02c568b27c3290762ab4ce61e0cf52be7d4e1896650272342f25fa56631",
+   "descriptionSha256": "414c2b3985bd00849a91f5e57415d86aec57f0ab6bc247a143de176865eb1e9a",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:0b8e33a995c8933f:mechanism:488b4be8@1",
+   "conceptKey": "nmc-concept:0b8e33a995c8933f",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:2caecfd3b78f618cd360b50a03b7cf24b2427c4f0f01f153516ce2d21080cca6",
+   "code": "OR6.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe lumbar disc prolapse: radicular leg pain, straight leg raising, root-level signs, cauda equina red flags, MRI and management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 448,
+   "sourceBodySha256": "d46bf82ef6f37d9f3259bf434a20728d8dd5fd7a8569d4e3fa92ae2e4b78f3ed",
+   "descriptionSha256": "2f8bd7cbe361615c3f1f73f43101c9eeb56abc6d64d01a49aa2261f17ed18906",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:ef604b8c29f3f70c:mechanism:196337e9@1",
+   "conceptKey": "nmc-concept:ef604b8c29f3f70c",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:2caecfd3b78f618cd360b50a03b7cf24b2427c4f0f01f153516ce2d21080cca6",
+   "code": "OR6.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe cervical spondylosis with radiculopathy and myelopathy, their findings, imaging and management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 448,
+   "sourceBodySha256": "d46bf82ef6f37d9f3259bf434a20728d8dd5fd7a8569d4e3fa92ae2e4b78f3ed",
+   "descriptionSha256": "2f8bd7cbe361615c3f1f73f43101c9eeb56abc6d64d01a49aa2261f17ed18906",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:5ca525729a48fad4:mechanism:0fe14757@1",
+   "conceptKey": "nmc-concept:5ca525729a48fad4",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:fbda9f2323867ef8d1588b18d15ac065fb47582c26239291e835f1e13c07e7a7",
+   "code": "GM26.20",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe scrub typhus: Orientia tsutsugamushi spread by chigger mites, eschar, fever with rash, complications and doxycycline treatment.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 320,
+   "sourceBodySha256": "d90330a351b4fb4cf378bf5961b04659d6ea14bba71dee6142afaefe044178c9",
+   "descriptionSha256": "8a52b4acbabaae851a4c30e01bfe00e6fb3c2b4e71e261881e636fa704c6eb42",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:cb3cd48f63d86288:mechanism:4e7f75b0@1",
+   "conceptKey": "nmc-concept:cb3cd48f63d86288",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:0f85cd548b357a706c90452c78b61f86cd1f0a2b81c55f4eebab59105bbc32a4",
+   "code": "PE31.13",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe chikungunya: Aedes-borne fever with severe polyarthralgia, rash and prolonged joint pain, and how it differs from dengue.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 350,
+   "sourceBodySha256": "03c37bee0ada1cd04e34e4b4c12e3cb7c09cb32db7e7bc92a7a62fcbc101f73b",
+   "descriptionSha256": "5b53e58bd1afc5e440c5251f21e36a16c0b8524bf92d93888cbcdc09a7aa7a1d",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:f85a768875e07cd2:mechanism:2fa6ee0e@1",
+   "conceptKey": "nmc-concept:f85a768875e07cd2",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:73cabee5d352f6d0ab6dfe665084afbad429db4c7f2c53ae365251e27960a7c7",
+   "code": "GM22.6",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the cholinergic crisis of organophosphate poisoning, the intermediate syndrome and treatment with atropine and oximes.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 314,
+   "sourceBodySha256": "0afbddfc96e18cc0c9e114bc776be3b6f96f75f23995f6a3e72616363e961b01",
+   "descriptionSha256": "f33a8bef12097774cd2b3c84b191cc006d4582781dff4fc53ac2990b46858e60",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:f85a768875e07cd2:mechanism:38522f89@1",
+   "conceptKey": "nmc-concept:f85a768875e07cd2",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:a4a0dfb3d2da2a2e63ca3eb2ea7031325c084e78ec07e3567a9f6262c64eedb5",
+   "code": "PE14.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the recognition, stabilisation and management of organophosphate poisoning in children.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 335,
+   "sourceBodySha256": "868ab7e86926ef4477c03c2fc44a6242544d243d39e64d018e67cf1ea9661f75",
+   "descriptionSha256": "c8680237fd2ce76206ede295d0c9b5b8e8794a8a68526429ed64f0ad868d72dc",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:f85a768875e07cd2:mechanism:7c317b47@1",
+   "conceptKey": "nmc-concept:f85a768875e07cd2",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:fee05f20d53859195c482869c9e88362bae4e399ffcf790e7a3c9b51c6bcc0bd",
+   "code": "FM13.15",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the mechanism, signs and medicolegal aspects of organophosphate poisoning.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 230,
+   "sourceBodySha256": "9649557bb4c90a8b95dd016677c8e9e6e9aa9ebf7a5db7e22eed801b13a9be7a",
+   "descriptionSha256": "9d010c2c8fb61de97e5079d55cd0995b03342b8c9c5de59f985575a85b5f5295",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:571d019aace3737d:mechanism:e239055e@1",
+   "conceptKey": "nmc-concept:571d019aace3737d",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:29cd80a963c1182d34d66f1abc6a4a920b36d4a3f01c704a47cae225b0eacb14",
+   "code": "GM22.7",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe aluminium phosphide poisoning: phosphine release, refractory shock and arrhythmias, and supportive care.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 314,
+   "sourceBodySha256": "9f5becaebaf9ab3987c2633d6167ba92e5a1667e6535b3a244f325b9089ce64a",
+   "descriptionSha256": "f2bf412d3d8bf5b39136ec19794047f49f60e91e6a3fa5465d808cf7b58f2088",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:571d019aace3737d:mechanism:c497fc5f@1",
+   "conceptKey": "nmc-concept:571d019aace3737d",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:fee05f20d53859195c482869c9e88362bae4e399ffcf790e7a3c9b51c6bcc0bd",
+   "code": "FM13.15",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the mechanism, fatal dose, signs and post-mortem findings of aluminium phosphide poisoning.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 230,
+   "sourceBodySha256": "9649557bb4c90a8b95dd016677c8e9e6e9aa9ebf7a5db7e22eed801b13a9be7a",
+   "descriptionSha256": "9d010c2c8fb61de97e5079d55cd0995b03342b8c9c5de59f985575a85b5f5295",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:f2c6c04855ff6cd5:mechanism:f903e695@1",
+   "conceptKey": "nmc-concept:f2c6c04855ff6cd5",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:bda540cd7cef034351226d8f0e79429ec9b3ad92c07538bf42d492621e5d00b7",
+   "code": "PE14.3",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the clinical course, treatment nomogram and N-acetylcysteine treatment of paracetamol poisoning in children.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 335,
+   "sourceBodySha256": "ef492c58097d91470ca6366841b6758e4e5c520bea2f6c430af123116413b912",
+   "descriptionSha256": "07a3c836c535bbc37294932dbcfc717be4ebbae2666b394df9100b1c2b053051",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:f2c6c04855ff6cd5:mechanism:2e1e73f3@1",
+   "conceptKey": "nmc-concept:f2c6c04855ff6cd5",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:88d717bbed8e5d6f1ddace536ca66f402b5551f07edf9c4ac71f4b5de8ecc22c",
+   "code": "FM13.17",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the toxic metabolite, phases of liver injury and treatment of paracetamol poisoning.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 231,
+   "sourceBodySha256": "79bfb7620f20ca62a23af1c734fcb60a7b513e13bd9aa016ca551409d0599da8",
+   "descriptionSha256": "091b1b7c8331be1363af14052a8745754f0dd87cc22012d13d2780fbedfd1c34",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:a1c819d22f88caea:mechanism:4e6c36ce@1",
+   "conceptKey": "nmc-concept:a1c819d22f88caea",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:7f2b497ff32a802d6fb0953fd2ad43bdb116dc8b9d442e3ab70e2a5e98b0f504",
+   "code": "FM13.18",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the triad of coma, pinpoint pupils and respiratory depression in opioid poisoning and its reversal with naloxone.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 231,
+   "sourceBodySha256": "9f2c7913664dbbb7d2901c61a77da1e7994d8e2c1839c5675eeee01390ec94f4",
+   "descriptionSha256": "0ef4d4be8a6a3a718d144d0b4d84450be64462d96bfe1bd37e61514fc8606328",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:d9ef9b87316928df:mechanism:baf299c1@1",
+   "conceptKey": "nmc-concept:d9ef9b87316928df",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:bdaadf604f9668cbedcd76c4099c4a46dce5d94481c05f33077845d6db08b628",
+   "code": "BC9.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Explain the ATP7B defect in Wilson disease, low ceruloplasmin, copper accumulation in the liver and brain, and Kayser-Fleischer rings.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 166,
+   "sourceBodySha256": "1f430675fb528ab892b4d811e84883eeb3b1890fa3aba12c0811fbdecf70ac57",
+   "descriptionSha256": "bfc2eb76bc055e26b44e1171d7589b84d8956f2b8c4f2f64409203346ded2e73",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:4e8173f28612d23e:mechanism:9a927118@1",
+   "conceptKey": "nmc-concept:4e8173f28612d23e",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:bdaadf604f9668cbedcd76c4099c4a46dce5d94481c05f33077845d6db08b628",
+   "code": "BC9.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Explain the ATP7A defect in Menkes disease, copper deficiency in tissues, kinky hair and neurodegeneration.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 166,
+   "sourceBodySha256": "1f430675fb528ab892b4d811e84883eeb3b1890fa3aba12c0811fbdecf70ac57",
+   "descriptionSha256": "bfc2eb76bc055e26b44e1171d7589b84d8956f2b8c4f2f64409203346ded2e73",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:6331d7ffa368cbdd:mechanism:ae9d393d@1",
+   "conceptKey": "nmc-concept:6331d7ffa368cbdd",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:55fb66ee35faa87961af9899f33c46dfd8e667979ee16bb995111236d28eeb19",
+   "code": "PA24.5",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Explain how portal hypertension, low albumin and sodium retention produce ascites.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 195,
+   "sourceBodySha256": "a951e891753606ceed1cb1264c36bc2bdc4bbec45fac33fc07705b14aa8ec386",
+   "descriptionSha256": "b036b6e59a2a6f5d03f8631b89d56db80776d002c70b4ffc764ee26fad628b87",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:6331d7ffa368cbdd:mechanism:63884e20@1",
+   "conceptKey": "nmc-concept:6331d7ffa368cbdd",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:27c72b481b5e53267ef8140c9d90f8dbe350dcd4845c42764b8c9c9cdd0495c4",
+   "code": "GM 5.5",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the assessment of ascites, the serum-ascites albumin gradient, spontaneous bacterial peritonitis and management with salt restriction, diuretics and paracentesis.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 290,
+   "sourceBodySha256": "d57c5aec15b94ee1091141aba1f524826d8e77e031a7c62abdff4c102991a2ae",
+   "descriptionSha256": "e10b00b63ff23d3f3f84c85b6886a3a45f4c086bc5e3598f64ea87f782f72d97",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:8aba1a9a746cde99:mechanism:9e7d2ac0@1",
+   "conceptKey": "nmc-concept:8aba1a9a746cde99",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:55fb66ee35faa87961af9899f33c46dfd8e667979ee16bb995111236d28eeb19",
+   "code": "PA24.5",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Explain how portosystemic collaterals at the gastro-oesophageal junction form varices.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 195,
+   "sourceBodySha256": "a951e891753606ceed1cb1264c36bc2bdc4bbec45fac33fc07705b14aa8ec386",
+   "descriptionSha256": "b036b6e59a2a6f5d03f8631b89d56db80776d002c70b4ffc764ee26fad628b87",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:8aba1a9a746cde99:mechanism:34f5b458@1",
+   "conceptKey": "nmc-concept:8aba1a9a746cde99",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:813d4109f06edf2d0077b1a04d263ec6d4f02289269649fc68640d25327cd93d",
+   "code": "AN47.11",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Explain the anatomical basis of haematemesis from oesophageal varices.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 136,
+   "sourceBodySha256": "a711b3c0405a8584f75718aecdd7cb23e239416f04d8fcac3bf464d0f62c0677",
+   "descriptionSha256": "b8b2558664789abe5c2b7a6a6798b44b709bb4d274b8e9ce8b7956822b8cc658",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:8aba1a9a746cde99:mechanism:0e9dbeba@1",
+   "conceptKey": "nmc-concept:8aba1a9a746cde99",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:d754ca73a89423e86e40ff8446cca5a0fe5b11155deca4c8a83427220b1ceab9",
+   "code": "GM 5.15",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the resuscitation, vasoactive drugs, antibiotics and endoscopic banding for variceal bleeding, and prevention with beta-blockers.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 291,
+   "sourceBodySha256": "ccad6dc8759f0d6a80b74f5fca87f31d62e48461dd2ce59363a2a174e91f656c",
+   "descriptionSha256": "83cdc7bc3a7b79a9801c268fdec384020632be2d4570524b4e9891d4ce534dce",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:650559871fe11cae:mechanism:ecfee73e@1",
+   "conceptKey": "nmc-concept:650559871fe11cae",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:ee91b49745bfbc3d66214cd37be4fdc01391050b5d35ff78481e3d763b828ebe",
+   "code": "OP9.4",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the types of retinal detachment, its warning symptoms of floaters, flashes and a curtain, and the urgency of referral.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 418,
+   "sourceBodySha256": "f54aad7e070bc83abcef99b109486c38eab519372c8defff7338da357178860b",
+   "descriptionSha256": "1fc0f0b795f1e2609fb2e5398e34050f8c97b9e8d817c796054c4e5fafdd46e5",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:2b2b2b98ec40fe86:mechanism:c86bd353@1",
+   "conceptKey": "nmc-concept:2b2b2b98ec40fe86",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:ee91b49745bfbc3d66214cd37be4fdc01391050b5d35ff78481e3d763b828ebe",
+   "code": "OP9.4",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the fundus changes and grading of hypertensive retinopathy and their meaning for blood pressure control.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 418,
+   "sourceBodySha256": "f54aad7e070bc83abcef99b109486c38eab519372c8defff7338da357178860b",
+   "descriptionSha256": "1fc0f0b795f1e2609fb2e5398e34050f8c97b9e8d817c796054c4e5fafdd46e5",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:ac719245426a236c:mechanism:47d168d8@1",
+   "conceptKey": "nmc-concept:ac719245426a236c",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:9b3151cb17d0702559c118bb3bc4ce7be0461c3004ebdb77a1e835d81e1adc91",
+   "code": "PE31.14",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe ascariasis, hookworm and whipworm infection in children, anaemia and growth effects, and deworming.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 350,
+   "sourceBodySha256": "d18c580978c92db98e98bff417becc28fc8ed0c522de16f4af34fc89ad2c5b69",
+   "descriptionSha256": "86a8e2113d8c23d9190a068723ed20a02259c8287c44e4eea6c6d71810cbe8b4",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:55e8286139e22bb9:mechanism:791474b5@1",
+   "conceptKey": "nmc-concept:55e8286139e22bb9",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:9b3151cb17d0702559c118bb3bc4ce7be0461c3004ebdb77a1e835d81e1adc91",
+   "code": "PE31.14",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe giardiasis in children: chronic diarrhoea and malabsorption, stool diagnosis and treatment.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 350,
+   "sourceBodySha256": "d18c580978c92db98e98bff417becc28fc8ed0c522de16f4af34fc89ad2c5b69",
+   "descriptionSha256": "86a8e2113d8c23d9190a068723ed20a02259c8287c44e4eea6c6d71810cbe8b4",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:53f3180a10b699c7:procedural-skill:79478c69@1",
+   "conceptKey": "nmc-concept:53f3180a10b699c7",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:e9e2ac01b1f3df9fdf64d2b38028b49d02c8d9c12e7abc8a7c0aabced8971c55",
+   "code": "PS 3.1",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Recognise harmful alcohol use and dependence, withdrawal and delirium tremens, screening, detoxification and relapse prevention.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 352,
+   "sourceBodySha256": "520a6c7bfda4e0bcb3f3befe23d1a007e17ccd12941bc48bf18a9d779278dc4f",
+   "descriptionSha256": "bd78d3331f26ffc3e71b761c8dc0b8b67fbd1d9f33e3d2116fb78208ea5b7eac",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:97f34f87d586d9d5:procedural-skill:7161e979@1",
+   "conceptKey": "nmc-concept:97f34f87d586d9d5",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:e9e2ac01b1f3df9fdf64d2b38028b49d02c8d9c12e7abc8a7c0aabced8971c55",
+   "code": "PS 3.1",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Recognise nicotine dependence and outline brief advice, nicotine replacement and other cessation treatment.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 352,
+   "sourceBodySha256": "520a6c7bfda4e0bcb3f3befe23d1a007e17ccd12941bc48bf18a9d779278dc4f",
+   "descriptionSha256": "bd78d3331f26ffc3e71b761c8dc0b8b67fbd1d9f33e3d2116fb78208ea5b7eac",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:97f34f87d586d9d5:mechanism:2df82c36@1",
+   "conceptKey": "nmc-concept:97f34f87d586d9d5",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:432db9ea744dda6acc779109bfef91e9ea7ef345f23bcf315c75b99a1c728986",
+   "code": "FM13.20",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the toxicology of nicotine and the health effects of tobacco use.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 231,
+   "sourceBodySha256": "032ff238fd620d793b21073bd95f446580446b0b0d1e7ce5072d605a5587e9a8",
+   "descriptionSha256": "edcbbffd83bc619727571759d6e8614e78468262ed675b535983f07ec92af295",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  }
+ ]
+}
