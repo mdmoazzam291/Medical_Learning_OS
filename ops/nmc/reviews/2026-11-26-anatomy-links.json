@@ -1,0 +1,339 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-anatomy-links-2026-11-26",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "Subject linkage review of Anatomy: concepts with no prerequisite or confusion link inside the subject. Links added between existing concepts only.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Skin histology",
+   "concept": "Skin",
+   "strength": "essential",
+   "reason": "Skin structure is understood from its layers"
+  },
+  {
+   "prerequisite": "Fascia",
+   "concept": "Skin",
+   "strength": "helpful",
+   "reason": "Superficial fascia lies beneath the skin"
+  },
+  {
+   "prerequisite": "Pectoral region",
+   "concept": "Breast",
+   "strength": "essential",
+   "reason": "The breast lies on pectoral fascia; its drainage follows the pectoral region"
+  },
+  {
+   "prerequisite": "Axilla",
+   "concept": "Breast",
+   "strength": "helpful",
+   "reason": "Most breast lymph drains to axillary nodes"
+  },
+  {
+   "prerequisite": "Arm",
+   "concept": "Forearm",
+   "strength": "helpful",
+   "reason": "Forearm muscles and nerves continue from the arm"
+  },
+  {
+   "prerequisite": "Cubital fossa",
+   "concept": "Forearm",
+   "strength": "helpful",
+   "reason": "Structures pass from the cubital fossa into the forearm"
+  },
+  {
+   "prerequisite": "Bone",
+   "concept": "Bones of the lower limb",
+   "strength": "essential",
+   "reason": "Individual bones follow general bone features"
+  },
+  {
+   "prerequisite": "Gluteal region",
+   "concept": "Bones of the lower limb",
+   "strength": "helpful",
+   "reason": "The hip bone and femur give attachments in the gluteal region"
+  },
+  {
+   "prerequisite": "Abdominal viscera",
+   "concept": "Gallbladder",
+   "strength": "essential",
+   "reason": "The gallbladder is an abdominal viscus under the liver"
+  },
+  {
+   "prerequisite": "Portal venous system",
+   "concept": "Portal hypertension",
+   "strength": "essential",
+   "reason": "Portal hypertension raises pressure in the portal venous system"
+  },
+  {
+   "prerequisite": "Mediastinum",
+   "concept": "Thoracic autonomic nerves",
+   "strength": "essential",
+   "reason": "Sympathetic trunks and vagi run through the mediastinum"
+  },
+  {
+   "prerequisite": "Mediastinum",
+   "concept": "Trachea",
+   "strength": "helpful",
+   "reason": "The trachea lies in the superior mediastinum"
+  },
+  {
+   "prerequisite": "Lungs",
+   "concept": "Trachea",
+   "strength": "helpful",
+   "reason": "The trachea divides into main bronchi to the lungs"
+  },
+  {
+   "prerequisite": "Thoracic skeleton",
+   "concept": "Chest radiograph",
+   "strength": "helpful",
+   "reason": "Ribs and vertebrae are landmarks on a chest X-ray"
+  },
+  {
+   "prerequisite": "Heart",
+   "concept": "Chest radiograph",
+   "strength": "helpful",
+   "reason": "Heart borders are identified on a chest X-ray"
+  },
+  {
+   "prerequisite": "Bone",
+   "concept": "Skull",
+   "strength": "essential",
+   "reason": "Skull bones follow general bone features"
+  },
+  {
+   "prerequisite": "Ossification",
+   "concept": "Skull",
+   "strength": "helpful",
+   "reason": "Skull bones ossify in membrane and cartilage"
+  },
+  {
+   "prerequisite": "Skull",
+   "concept": "Dural venous sinuses",
+   "strength": "essential",
+   "reason": "Dural sinuses lie in grooves on the skull"
+  },
+  {
+   "prerequisite": "Meninges",
+   "concept": "Dural venous sinuses",
+   "strength": "essential",
+   "reason": "Sinuses lie between layers of dura"
+  },
+  {
+   "prerequisite": "Skin",
+   "concept": "Scalp",
+   "strength": "helpful",
+   "reason": "The scalp's outer layers are skin and dense connective tissue"
+  },
+  {
+   "prerequisite": "Lymphatic system",
+   "concept": "Head and neck lymphatics",
+   "strength": "essential",
+   "reason": "Head and neck nodes follow general lymphatic drainage"
+  },
+  {
+   "prerequisite": "Fascia",
+   "concept": "Deep cervical fascia",
+   "strength": "essential",
+   "reason": "Deep cervical fascia is a regional example of deep fascia"
+  },
+  {
+   "prerequisite": "Great veins of the thorax",
+   "concept": "Veins of the neck",
+   "strength": "helpful",
+   "reason": "Neck veins drain into the brachiocephalic veins"
+  },
+  {
+   "prerequisite": "Anterior triangle of the neck",
+   "concept": "Submandibular region",
+   "strength": "helpful",
+   "reason": "The submandibular triangle is part of the anterior triangle"
+  },
+  {
+   "prerequisite": "Face",
+   "concept": "Oral cavity",
+   "strength": "helpful",
+   "reason": "The oral cavity opens on the face"
+  },
+  {
+   "prerequisite": "Oral cavity",
+   "concept": "Pharynx",
+   "strength": "helpful",
+   "reason": "The oropharynx continues from the oral cavity"
+  },
+  {
+   "prerequisite": "Palatine tonsil and soft palate",
+   "concept": "Pharynx",
+   "strength": "helpful",
+   "reason": "The tonsil lies in the oropharynx"
+  },
+  {
+   "prerequisite": "Face",
+   "concept": "Nasal cavity",
+   "strength": "helpful",
+   "reason": "The external nose leads into the nasal cavity"
+  },
+  {
+   "prerequisite": "Nasal cavity",
+   "concept": "Paranasal sinuses",
+   "strength": "helpful",
+   "reason": "Sinuses drain into the lateral wall of the nasal cavity"
+  },
+  {
+   "prerequisite": "Eyeball",
+   "concept": "Cataract",
+   "strength": "essential",
+   "reason": "Cataract is opacity of the lens"
+  },
+  {
+   "prerequisite": "Eyeball",
+   "concept": "Retinal vascular occlusion",
+   "strength": "essential",
+   "reason": "The central retinal artery and vein supply the retina"
+  },
+  {
+   "prerequisite": "Head and neck radiographic anatomy",
+   "concept": "Head and neck histology",
+   "strength": "helpful",
+   "reason": "Structures seen on imaging are understood with their histology"
+  },
+  {
+   "prerequisite": "Epithelium",
+   "concept": "Head and neck histology",
+   "strength": "helpful",
+   "reason": "Head and neck tissues are lined by specific epithelia"
+  },
+  {
+   "prerequisite": "Face",
+   "concept": "Surface anatomy of the head and neck",
+   "strength": "helpful",
+   "reason": "Surface landmarks of the face guide examination"
+  },
+  {
+   "prerequisite": "Anterior abdominal wall",
+   "concept": "Surface anatomy of the abdomen",
+   "strength": "essential",
+   "reason": "Abdominal regions and planes are marked on the wall"
+  },
+  {
+   "prerequisite": "Pelvic floor",
+   "concept": "Neurogenic bladder",
+   "strength": "helpful",
+   "reason": "Pelvic nerves control bladder and sphincter"
+  },
+  {
+   "prerequisite": "Sacral plexus",
+   "concept": "Neurogenic bladder",
+   "strength": "helpful",
+   "reason": "S2–S4 parasympathetic fibres control the detrusor"
+  },
+  {
+   "prerequisite": "Bone",
+   "concept": "Vertebral column",
+   "strength": "essential",
+   "reason": "Vertebrae follow general bone features"
+  },
+  {
+   "prerequisite": "Vertebral column",
+   "concept": "Cervical vertebrae",
+   "strength": "helpful",
+   "reason": "Cervical vertebrae are a region of the vertebral column"
+  },
+  {
+   "prerequisite": "Epithelium",
+   "concept": "Digestive system histology",
+   "strength": "essential",
+   "reason": "Gut lining epithelia vary by region"
+  },
+  {
+   "prerequisite": "Epithelium",
+   "concept": "Urogenital system histology",
+   "strength": "essential",
+   "reason": "Urothelium and other epithelia line the urogenital tract"
+  },
+  {
+   "prerequisite": "Bone",
+   "concept": "Imaging modalities",
+   "strength": "helpful",
+   "reason": "Bone is seen best on X-ray and CT"
+  },
+  {
+   "prerequisite": "Nervous system organisation",
+   "concept": "Meninges",
+   "strength": "helpful",
+   "reason": "The meninges cover the brain and spinal cord"
+  },
+  {
+   "prerequisite": "Cranial nerve nuclei",
+   "concept": "Special sensory pathways",
+   "strength": "helpful",
+   "reason": "Special sensory pathways start at cranial nerve nuclei"
+  },
+  {
+   "prerequisite": "Brainstem lesion syndromes",
+   "concept": "Midbrain",
+   "strength": "helpful",
+   "reason": "Midbrain lesions give Weber and Benedikt syndromes"
+  },
+  {
+   "prerequisite": "Cranial nerve nuclei",
+   "concept": "Midbrain",
+   "strength": "helpful",
+   "reason": "Oculomotor and trochlear nuclei lie in the midbrain"
+  },
+  {
+   "prerequisite": "Cranial nerve nuclei",
+   "concept": "Pons",
+   "strength": "helpful",
+   "reason": "Abducens, facial and trigeminal motor nuclei lie in the pons"
+  },
+  {
+   "prerequisite": "Brainstem lesion syndromes",
+   "concept": "Pons",
+   "strength": "helpful",
+   "reason": "Pontine lesions give Millard-Gubler syndrome"
+  },
+  {
+   "prerequisite": "Nervous tissue histology",
+   "concept": "Cerebral cortex",
+   "strength": "helpful",
+   "reason": "The cortex has six neuronal layers"
+  },
+  {
+   "prerequisite": "Cerebral cortex",
+   "concept": "Cerebral white matter",
+   "strength": "helpful",
+   "reason": "White matter fibres connect cortical areas"
+  },
+  {
+   "prerequisite": "Lymphatic system",
+   "concept": "Lymphoid organs",
+   "strength": "essential",
+   "reason": "Lymphoid organs are part of the lymphatic system"
+  },
+  {
+   "prerequisite": "Chromosomes",
+   "concept": "Genetic variation",
+   "strength": "helpful",
+   "reason": "Variation arises in chromosomes and genes"
+  },
+  {
+   "prerequisite": "Single-gene disorders",
+   "concept": "Genetic variation",
+   "strength": "helpful",
+   "reason": "Single-gene disorders result from genetic variants"
+  },
+  {
+   "prerequisite": "Human development",
+   "concept": "Respectful handling of human remains",
+   "strength": "helpful",
+   "reason": "Dissection and embryology specimens are handled with respect"
+  },
+  {
+   "prerequisite": "Sectional anatomy",
+   "concept": "Respectful handling of human remains",
+   "strength": "helpful",
+   "reason": "Cadaveric study requires respectful handling"
+  }
+ ]
+}

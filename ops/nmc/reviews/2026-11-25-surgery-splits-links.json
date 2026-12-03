@@ -1,0 +1,585 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-surgery-splits-links-2026-11-25",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "Links for the 74 accepted General Surgery split concepts (and Oesophageal cancer), from the enrichment proposal.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Oesophagus",
+   "concept": "Oesophageal cancer",
+   "strength": "essential",
+   "reason": "Oesophageal anatomy and lymph drainage decide spread and resection"
+  },
+  {
+   "prerequisite": "Stomach",
+   "concept": "Infantile hypertrophic pyloric stenosis",
+   "strength": "helpful",
+   "reason": "Pyloric anatomy explains the obstruction"
+  },
+  {
+   "prerequisite": "Acid-base disorders",
+   "concept": "Infantile hypertrophic pyloric stenosis",
+   "strength": "helpful",
+   "reason": "Hypochloraemic alkalosis must be corrected before pyloromyotomy"
+  },
+  {
+   "prerequisite": "Small and large intestine",
+   "concept": "Intestinal obstruction",
+   "strength": "essential",
+   "reason": "The level of obstruction is identified from bowel anatomy and X-ray pattern"
+  },
+  {
+   "prerequisite": "Intestinal obstruction",
+   "concept": "Intussusception",
+   "strength": "helpful",
+   "reason": "Intussusception is a cause of obstruction in infants"
+  },
+  {
+   "prerequisite": "Intestinal obstruction",
+   "concept": "Volvulus",
+   "strength": "helpful",
+   "reason": "Volvulus is a closed-loop cause of obstruction"
+  },
+  {
+   "prerequisite": "Hernia",
+   "concept": "Intestinal obstruction",
+   "strength": "helpful",
+   "reason": "Obstructed hernia is a common cause of small bowel obstruction"
+  },
+  {
+   "prerequisite": "Rectum and anal canal",
+   "concept": "Haemorrhoids",
+   "strength": "essential",
+   "reason": "Internal vs external haemorrhoids are defined by the dentate line"
+  },
+  {
+   "prerequisite": "Rectum and anal canal",
+   "concept": "Anal fissure",
+   "strength": "essential",
+   "reason": "Fissures lie below the dentate line, explaining the pain"
+  },
+  {
+   "prerequisite": "Rectum and anal canal",
+   "concept": "Fistula-in-ano",
+   "strength": "essential",
+   "reason": "Fistulas are classified by their course relative to the sphincters"
+  },
+  {
+   "prerequisite": "Skin and soft tissue infections",
+   "concept": "Pilonidal sinus",
+   "strength": "helpful",
+   "reason": "Pilonidal abscess is a skin and soft tissue infection of the natal cleft"
+  },
+  {
+   "prerequisite": "Liver",
+   "concept": "Liver abscess",
+   "strength": "essential",
+   "reason": "Liver anatomy guides drainage of an abscess"
+  },
+  {
+   "prerequisite": "Amoebiasis",
+   "concept": "Liver abscess",
+   "strength": "helpful",
+   "reason": "Amoebic liver abscess follows intestinal amoebiasis"
+  },
+  {
+   "prerequisite": "Liver",
+   "concept": "Hydatid disease",
+   "strength": "essential",
+   "reason": "The liver is the commonest site of hydatid cysts"
+  },
+  {
+   "prerequisite": "Biliary tract disease",
+   "concept": "Cholangiocarcinoma",
+   "strength": "essential",
+   "reason": "Cholangiocarcinoma presents as malignant biliary obstruction"
+  },
+  {
+   "prerequisite": "Diabetic complications",
+   "concept": "Diabetic foot",
+   "strength": "essential",
+   "reason": "Neuropathy and vasculopathy cause diabetic foot"
+  },
+  {
+   "prerequisite": "Peripheral arterial disease",
+   "concept": "Diabetic foot",
+   "strength": "helpful",
+   "reason": "Ischaemia is a key component of diabetic foot"
+  },
+  {
+   "prerequisite": "Diabetic foot",
+   "concept": "Amputation",
+   "strength": "helpful",
+   "reason": "Diabetic foot is a leading cause of lower limb amputation"
+  },
+  {
+   "prerequisite": "Prehospital trauma care",
+   "concept": "Abdominal trauma",
+   "strength": "essential",
+   "reason": "Abdominal injury is assessed within the primary survey (circulation)"
+  },
+  {
+   "prerequisite": "Abdominal trauma",
+   "concept": "Peritonitis",
+   "strength": "helpful",
+   "reason": "Hollow viscus injury causes peritonitis"
+  },
+  {
+   "prerequisite": "Wound healing",
+   "concept": "Skin grafts and flaps",
+   "strength": "essential",
+   "reason": "Graft take depends on wound bed and healing"
+  },
+  {
+   "prerequisite": "Skin grafts and flaps",
+   "concept": "Burns",
+   "strength": "helpful",
+   "reason": "Deep burns are closed with skin grafts"
+  },
+  {
+   "prerequisite": "Wound healing",
+   "concept": "Hypertrophic scars and keloids",
+   "strength": "essential",
+   "reason": "Abnormal scars come from excess collagen in the remodelling phase"
+  },
+  {
+   "prerequisite": "Examination of a swelling",
+   "concept": "Lipoma",
+   "strength": "essential",
+   "reason": "Lipoma is recognised by examination (soft, lobulated, slip sign)"
+  },
+  {
+   "prerequisite": "Examination of a swelling",
+   "concept": "Epidermoid cyst",
+   "strength": "essential",
+   "reason": "A punctum and attachment to skin are found on examination"
+  },
+  {
+   "prerequisite": "Examination of a swelling",
+   "concept": "Dermoid cyst",
+   "strength": "essential",
+   "reason": "A dermoid is a deep, non-tender cystic swelling at a line of fusion, found on examination"
+  },
+  {
+   "prerequisite": "Wound healing",
+   "concept": "Chronic ulcers",
+   "strength": "essential",
+   "reason": "Chronic ulcers are wounds that fail to heal"
+  },
+  {
+   "prerequisite": "Lower limb venous system",
+   "concept": "Chronic ulcers",
+   "strength": "helpful",
+   "reason": "Venous hypertension causes the commonest leg ulcers"
+  },
+  {
+   "prerequisite": "Skin and soft tissue infections",
+   "concept": "Necrotising fasciitis",
+   "strength": "essential",
+   "reason": "Necrotising fasciitis is the most severe soft tissue infection"
+  },
+  {
+   "prerequisite": "Clostridial infections",
+   "concept": "Gas gangrene",
+   "strength": "essential",
+   "reason": "Gas gangrene is clostridial myonecrosis"
+  },
+  {
+   "prerequisite": "Inguinal canal",
+   "concept": "Inguinal hernia",
+   "strength": "essential",
+   "reason": "Direct and indirect hernias are defined by the inguinal canal and inferior epigastric vessels"
+  },
+  {
+   "prerequisite": "Femoral triangle",
+   "concept": "Femoral hernia",
+   "strength": "essential",
+   "reason": "Femoral hernia passes through the femoral canal in the femoral triangle"
+  },
+  {
+   "prerequisite": "Hernia",
+   "concept": "Ventral hernias",
+   "strength": "helpful",
+   "reason": "Ventral hernias share hernia principles (sac, neck, contents, complications)"
+  },
+  {
+   "prerequisite": "Peptic ulcer disease",
+   "concept": "Perforated peptic ulcer",
+   "strength": "essential",
+   "reason": "Perforation is a complication of peptic ulcer disease"
+  },
+  {
+   "prerequisite": "Perforated peptic ulcer",
+   "concept": "Peritonitis",
+   "strength": "helpful",
+   "reason": "Perforation causes chemical then bacterial peritonitis"
+  },
+  {
+   "prerequisite": "Oesophagus",
+   "concept": "Achalasia cardia",
+   "strength": "essential",
+   "reason": "Achalasia is failure of lower oesophageal sphincter relaxation and peristalsis"
+  },
+  {
+   "prerequisite": "Gallstones",
+   "concept": "Choledocholithiasis",
+   "strength": "essential",
+   "reason": "Most CBD stones pass from the gallbladder"
+  },
+  {
+   "prerequisite": "Choledocholithiasis",
+   "concept": "Pancreatitis",
+   "strength": "helpful",
+   "reason": "Stones in the CBD cause gallstone pancreatitis"
+  },
+  {
+   "prerequisite": "Pancreatitis",
+   "concept": "Pancreatic pseudocyst",
+   "strength": "essential",
+   "reason": "A pseudocyst forms after acute pancreatitis (after about 4 weeks)"
+  },
+  {
+   "prerequisite": "Small and large intestine",
+   "concept": "Meckel diverticulum",
+   "strength": "helpful",
+   "reason": "Meckel diverticulum is on the antimesenteric ileum about 60 cm from the ileocaecal valve"
+  },
+  {
+   "prerequisite": "Small and large intestine",
+   "concept": "Diverticular disease",
+   "strength": "helpful",
+   "reason": "Diverticula form at weak points where vessels enter the colonic wall, mostly sigmoid"
+  },
+  {
+   "prerequisite": "Rectum and anal canal",
+   "concept": "Rectal prolapse",
+   "strength": "essential",
+   "reason": "Prolapse involves rectal wall layers and pelvic floor support"
+  },
+  {
+   "prerequisite": "Rectum and anal canal",
+   "concept": "Anorectal malformations",
+   "strength": "essential",
+   "reason": "High vs low malformations are defined by the levator ani"
+  },
+  {
+   "prerequisite": "Oesophagus",
+   "concept": "Tracheo-oesophageal fistula",
+   "strength": "helpful",
+   "reason": "TOF results from failed separation of the foregut into trachea and oesophagus"
+  },
+  {
+   "prerequisite": "Peripheral arterial disease",
+   "concept": "Thromboangiitis obliterans",
+   "strength": "helpful",
+   "reason": "Buerger disease is a non-atherosclerotic cause of limb ischaemia in young smokers"
+  },
+  {
+   "prerequisite": "Small and large intestine",
+   "concept": "Acute mesenteric ischaemia",
+   "strength": "essential",
+   "reason": "Bowel blood supply (SMA territory) explains the ischaemic segment"
+  },
+  {
+   "prerequisite": "Thyroid gland",
+   "concept": "Thyroglossal cyst",
+   "strength": "essential",
+   "reason": "The cyst lies along the thyroid's path of descent from the foramen caecum"
+  },
+  {
+   "prerequisite": "Examination of a swelling",
+   "concept": "Branchial cyst",
+   "strength": "essential",
+   "reason": "A branchial cyst lies at the anterior border of sternocleidomastoid, upper third"
+  },
+  {
+   "prerequisite": "Examination of a swelling",
+   "concept": "Cystic hygroma",
+   "strength": "essential",
+   "reason": "Cystic hygroma is a soft, brilliantly transilluminant neck swelling"
+  },
+  {
+   "prerequisite": "Thyroid gland",
+   "concept": "Thyroidectomy",
+   "strength": "essential",
+   "reason": "Recurrent laryngeal nerve and parathyroid relations decide safe thyroidectomy"
+  },
+  {
+   "prerequisite": "Thyroidectomy",
+   "concept": "Hypoparathyroidism",
+   "strength": "helpful",
+   "reason": "Thyroidectomy is the commonest cause of hypoparathyroidism"
+  },
+  {
+   "prerequisite": "Adrenal gland",
+   "concept": "Phaeochromocytoma",
+   "strength": "essential",
+   "reason": "Phaeochromocytoma is a tumour of the adrenal medulla"
+  },
+  {
+   "prerequisite": "Breast",
+   "concept": "Breast abscess",
+   "strength": "helpful",
+   "reason": "Breast anatomy guides drainage of an abscess"
+  },
+  {
+   "prerequisite": "Congenital urinary tract anomalies",
+   "concept": "Hypospadias",
+   "strength": "helpful",
+   "reason": "Hypospadias is a congenital anomaly of the urethra"
+  },
+  {
+   "prerequisite": "Congenital urinary tract anomalies",
+   "concept": "Posterior urethral valves",
+   "strength": "helpful",
+   "reason": "Valves are a congenital cause of bladder outlet obstruction in boys"
+  },
+  {
+   "prerequisite": "Posterior urethral valves",
+   "concept": "Hydronephrosis",
+   "strength": "helpful",
+   "reason": "Valves cause bilateral hydronephrosis"
+  },
+  {
+   "prerequisite": "Chest trauma",
+   "concept": "Pneumothorax",
+   "strength": "essential",
+   "reason": "Pneumothorax is a key chest injury in the primary survey"
+  },
+  {
+   "prerequisite": "Chest trauma",
+   "concept": "Haemothorax",
+   "strength": "essential",
+   "reason": "Haemothorax is a key chest injury in the primary survey"
+  },
+  {
+   "prerequisite": "Chest trauma",
+   "concept": "Flail chest",
+   "strength": "essential",
+   "reason": "Flail chest follows multiple rib fractures"
+  },
+  {
+   "prerequisite": "Head injury",
+   "concept": "Extradural haematoma",
+   "strength": "essential",
+   "reason": "Extradural haematoma is a key traumatic brain injury"
+  },
+  {
+   "prerequisite": "Head injury",
+   "concept": "Subdural haematoma",
+   "strength": "essential",
+   "reason": "Subdural haematoma is a key traumatic brain injury"
+  },
+  {
+   "prerequisite": "Glasgow Coma Scale",
+   "concept": "Extradural haematoma",
+   "strength": "helpful",
+   "reason": "A falling GCS after a lucid interval signals expanding haematoma"
+  },
+  {
+   "prerequisite": "Soft tissue injuries",
+   "concept": "Compartment syndrome",
+   "strength": "helpful",
+   "reason": "Crush and fractures raise compartment pressure"
+  },
+  {
+   "prerequisite": "Peripheral vascular examination",
+   "concept": "Acute limb ischaemia",
+   "strength": "essential",
+   "reason": "Pulses and the six Ps diagnose acute ischaemia"
+  },
+  {
+   "prerequisite": "Cardiac arrhythmias",
+   "concept": "Acute limb ischaemia",
+   "strength": "helpful",
+   "reason": "Atrial fibrillation is the commonest source of limb emboli"
+  },
+  {
+   "prerequisite": "Burns",
+   "concept": "Inhalation injury",
+   "strength": "essential",
+   "reason": "Inhalation injury is assessed in every burn in a closed space"
+  },
+  {
+   "prerequisite": "Airway management",
+   "concept": "Inhalation injury",
+   "strength": "helpful",
+   "reason": "Airway burns may need early intubation before swelling"
+  },
+  {
+   "prerequisite": "Haematuria",
+   "concept": "Urological trauma",
+   "strength": "helpful",
+   "reason": "Haematuria after trauma points to renal or bladder injury"
+  },
+  {
+   "prerequisite": "Examination of a swelling",
+   "concept": "Haemangioma and vascular malformations",
+   "strength": "essential",
+   "reason": "Compressibility and colour are found on examination"
+  },
+  {
+   "prerequisite": "Examination of a swelling",
+   "concept": "Neurofibroma",
+   "strength": "essential",
+   "reason": "Neurofibromas move across but not along the nerve"
+  },
+  {
+   "prerequisite": "Examination of a swelling",
+   "concept": "Ganglion",
+   "strength": "essential",
+   "reason": "A ganglion is a tense cystic swelling near a joint or tendon sheath"
+  },
+  {
+   "prerequisite": "Skin and soft tissue infections",
+   "concept": "Furuncle and carbuncle",
+   "strength": "essential",
+   "reason": "Boils and carbuncles are staphylococcal skin infections"
+  },
+  {
+   "prerequisite": "Oral premalignant lesions",
+   "concept": "Oral cancer",
+   "strength": "essential",
+   "reason": "Leukoplakia, erythroplakia and submucous fibrosis can progress to oral cancer"
+  },
+  {
+   "prerequisite": "Salivary gland disorders",
+   "concept": "Pleomorphic adenoma",
+   "strength": "essential",
+   "reason": "Pleomorphic adenoma is the commonest salivary tumour"
+  },
+  {
+   "prerequisite": "Salivary gland disorders",
+   "concept": "Sialolithiasis",
+   "strength": "essential",
+   "reason": "Stones are the commonest cause of salivary obstruction"
+  },
+  {
+   "prerequisite": "Thyroid gland",
+   "concept": "Solitary thyroid nodule",
+   "strength": "essential",
+   "reason": "Nodule work-up uses thyroid function and anatomy"
+  },
+  {
+   "prerequisite": "Solitary thyroid nodule",
+   "concept": "Thyroid neoplasms",
+   "strength": "helpful",
+   "reason": "A nodule is evaluated to find or exclude thyroid cancer"
+  },
+  {
+   "prerequisite": "Breast examination",
+   "concept": "Fibroadenoma",
+   "strength": "essential",
+   "reason": "A fibroadenoma is found as a mobile breast lump"
+  },
+  {
+   "prerequisite": "Breast",
+   "concept": "Fibrocystic change of the breast",
+   "strength": "helpful",
+   "reason": "Cyclical hormonal changes in breast tissue explain fibrocystic change"
+  },
+  {
+   "prerequisite": "Breast",
+   "concept": "Nipple discharge",
+   "strength": "essential",
+   "reason": "Duct anatomy explains single- vs multiple-duct discharge"
+  },
+  {
+   "prerequisite": "Breast examination",
+   "concept": "Paget disease of the nipple",
+   "strength": "helpful",
+   "reason": "Nipple changes are found on breast examination"
+  },
+  {
+   "prerequisite": "Paget disease of the nipple",
+   "concept": "Breast cancer",
+   "strength": "helpful",
+   "reason": "Paget disease of the nipple signals underlying carcinoma"
+  },
+  {
+   "prerequisite": "Peptic ulcer disease",
+   "concept": "Gastric outlet obstruction",
+   "strength": "helpful",
+   "reason": "Chronic duodenal ulcer scarring causes outlet obstruction"
+  },
+  {
+   "prerequisite": "Gastric carcinoma",
+   "concept": "Gastric outlet obstruction",
+   "strength": "helpful",
+   "reason": "Antral cancer is the commonest adult cause of outlet obstruction"
+  },
+  {
+   "prerequisite": "Oesophagus",
+   "concept": "Hiatus hernia",
+   "strength": "essential",
+   "reason": "The oesophageal hiatus anatomy explains sliding and rolling hernias"
+  },
+  {
+   "prerequisite": "Hiatus hernia",
+   "concept": "Gastro-oesophageal reflux disease",
+   "strength": "helpful",
+   "reason": "Sliding hiatus hernia promotes reflux"
+  },
+  {
+   "prerequisite": "Small and large intestine",
+   "concept": "Short bowel syndrome",
+   "strength": "essential",
+   "reason": "Remaining length and ileocaecal valve decide adaptation"
+  },
+  {
+   "prerequisite": "Nutritional support",
+   "concept": "Short bowel syndrome",
+   "strength": "helpful",
+   "reason": "Short bowel syndrome needs parenteral then enteral nutrition"
+  },
+  {
+   "prerequisite": "Appendicitis",
+   "concept": "Appendicular mass and abscess",
+   "strength": "essential",
+   "reason": "An appendicular mass follows walled-off appendicitis"
+  },
+  {
+   "prerequisite": "Rectum and anal canal",
+   "concept": "Anal canal carcinoma",
+   "strength": "essential",
+   "reason": "Below the dentate line cancers are squamous and drain to inguinal nodes"
+  },
+  {
+   "prerequisite": "Biliary tract disease",
+   "concept": "Choledochal cyst",
+   "strength": "helpful",
+   "reason": "Choledochal cyst is a congenital biliary dilatation"
+  },
+  {
+   "prerequisite": "Biliary tract disease",
+   "concept": "Acute cholangitis",
+   "strength": "essential",
+   "reason": "Cholangitis is infection behind biliary obstruction"
+  },
+  {
+   "prerequisite": "Biliary tract disease",
+   "concept": "Obstructive jaundice",
+   "strength": "essential",
+   "reason": "Obstructive jaundice comes from blocked bile flow"
+  },
+  {
+   "prerequisite": "Obstructive jaundice",
+   "concept": "Acute cholangitis",
+   "strength": "helpful",
+   "reason": "Infected obstructed bile causes cholangitis"
+  },
+  {
+   "prerequisite": "Testis and epididymis",
+   "concept": "Testicular torsion",
+   "strength": "essential",
+   "reason": "The bell-clapper deformity allows the testis to twist"
+  },
+  {
+   "prerequisite": "Testis and epididymis",
+   "concept": "Epididymo-orchitis",
+   "strength": "helpful",
+   "reason": "Infection spreads along the vas to the epididymis"
+  }
+ ]
+}

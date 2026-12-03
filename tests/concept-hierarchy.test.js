@@ -52,8 +52,13 @@ test('add, index, roll up and remove',()=>{
 });
 
 test('preview shows breadcrumb and sub-topics only when links exist',()=>{
- const data=read('data/nmc-admin-learner-preview.json');
- assert.equal(data.hierarchy,undefined);
+ const shipped=read('data/nmc-admin-learner-preview.json');
+ assert.equal(shipped.hierarchy.links.length,232);
+ validatePreviewData(shipped);
+ const leuk=shipped.items.find(i=>i.conceptLabel==='Leukaemias').conceptId;
+ assert.deepEqual(previewPage(shipped,{view:'concept',concept:leuk}).concept.hierarchy.children.map(n=>n.label).sort(),
+  ['Acute lymphoblastic leukaemia','Acute myeloid leukaemia','Chronic lymphocytic leukaemia','Chronic myeloid leukaemia']);
+ const {hierarchy:_h,...data}=shipped;
  const [a,b]=[...new Set(data.items.map(i=>i.conceptId))];
  const topic=data.items.find(i=>i.topicLabelKind==='source-topic');
  const withH={...data,hierarchy:{status:'test',nodes:{[a]:'Parent A',[b]:'Child B',[topic.topicId]:topic.topicLabel},links:[{childId:a,parentId:topic.topicId},{childId:b,parentId:a}]}};

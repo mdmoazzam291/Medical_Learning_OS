@@ -1,0 +1,659 @@
+{
+ "schemaVersion": 1,
+ "bindingId": "nmc-cross-subject-concepts-round2-splits-v1-20261126:objective-bindings@1",
+ "batchId": "nmc-cross-subject-concepts-round2-splits-v1-20261126",
+ "batchSha256": "82d32f3e979e60900bebff2aef6b3c2e2ef4c56e9a5133cb8bb31f6939a3079b",
+ "acceptance": {
+  "table": "content_concept_batch_acceptances",
+  "acceptedAt": "2026-11-25T23:50:51.994278Z",
+  "itemCount": 29,
+  "receiptPairsSha256": "38f429b1fd716b268fba12ff3c742320ab39cb638112f4fd520d849254ea1ec4"
+ },
+ "status": "bound-draft-not-in-objective-registry",
+ "learnerActivation": false,
+ "clinicalApproval": false,
+ "counts": {
+  "concepts": 29,
+  "objectives": 42
+ },
+ "concepts": [
+  {
+   "conceptKey": "nmc-concept:01c6909bd830390a",
+   "conceptId": "C-5abc3e9f-54c6-4f56-8c4e-7b06dc019b87",
+   "label": "Acute myeloid leukaemia",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:f7bee84ffc8425fc",
+   "conceptId": "C-e0e81cc3-4526-40a9-a16c-9d3a274494cd",
+   "label": "Chronic myeloid leukaemia",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:b655060a8f850667",
+   "conceptId": "C-1ad33aa4-b8d2-43cf-8031-9ee15b7bac1f",
+   "label": "Chronic lymphocytic leukaemia",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:81b4b6991096016c",
+   "conceptId": "C-1970501a-aaca-4285-a3a1-7637e8d33f85",
+   "label": "Osteosarcoma",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:3577233d06b5781c",
+   "conceptId": "C-f864f30d-cf02-4ed3-8d31-c8d5cf489394",
+   "label": "Ewing sarcoma",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:2c9baabcb7e4642f",
+   "conceptId": "C-7e08395b-8724-4d78-baaf-790a4f7a68e3",
+   "label": "Giant cell tumour of bone",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:d7574fefca59af93",
+   "conceptId": "C-22644116-338b-4b20-a377-8294d3f2ec13",
+   "label": "Osteochondroma",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:44502a7386bbff86",
+   "conceptId": "C-c85e06c8-f84f-4cdc-8ec9-dfe937a51133",
+   "label": "Congenital talipes equinovarus",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:20148f3d65e5e2c0",
+   "conceptId": "C-539578ea-8190-4079-88d7-25ab45a720a0",
+   "label": "Developmental dysplasia of the hip",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:2d8a9f61e890096f",
+   "conceptId": "C-cd9c4b24-821f-4d08-92d2-e92a533eed66",
+   "label": "Scoliosis",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:dc68ce2e532ad391",
+   "conceptId": "C-035f58df-72d8-4142-8c4a-f8cf33ed23a4",
+   "label": "Axial spondyloarthritis",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:0b8e33a995c8933f",
+   "conceptId": "C-66fcb1a2-ca71-4c46-85fd-f443f420bec7",
+   "label": "Lumbar disc prolapse",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:ef604b8c29f3f70c",
+   "conceptId": "C-2fd0f5db-cb32-4d05-9a2f-7b3241f56e08",
+   "label": "Cervical spondylosis",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:5ca525729a48fad4",
+   "conceptId": "C-5e3c4bac-13ee-4577-92de-609861e6b6dc",
+   "label": "Scrub typhus",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:cb3cd48f63d86288",
+   "conceptId": "C-f6ce9c0f-3be4-4f0c-9744-7b450fa64b7f",
+   "label": "Chikungunya",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:f85a768875e07cd2",
+   "conceptId": "C-c747bb84-b39c-4b49-aa43-829f44152eb4",
+   "label": "Organophosphate poisoning",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:571d019aace3737d",
+   "conceptId": "C-67c3664f-6f9a-4c5b-a56d-39b4db40b6b6",
+   "label": "Aluminium phosphide poisoning",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:f2c6c04855ff6cd5",
+   "conceptId": "C-70e3cbdd-4f9c-46b3-a852-4d7a81915339",
+   "label": "Paracetamol poisoning",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:a1c819d22f88caea",
+   "conceptId": "C-ff723187-35a0-4f40-a8de-40d5037aa419",
+   "label": "Opioid poisoning",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:d9ef9b87316928df",
+   "conceptId": "C-ac40dd89-33a6-4f4f-b9e6-7c88b1334cc2",
+   "label": "Wilson disease",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:4e8173f28612d23e",
+   "conceptId": "C-90e47a98-8bb1-4cc3-a616-531be3343431",
+   "label": "Menkes disease",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:6331d7ffa368cbdd",
+   "conceptId": "C-456bf568-6c73-40a9-8a38-947d6170f003",
+   "label": "Ascites",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:8aba1a9a746cde99",
+   "conceptId": "C-e26c8890-e99d-4d6c-a6a6-a7af1ac68ae4",
+   "label": "Oesophageal varices",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:650559871fe11cae",
+   "conceptId": "C-9fed4371-4344-48ff-b035-bcbd61a22df1",
+   "label": "Retinal detachment",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:2b2b2b98ec40fe86",
+   "conceptId": "C-a896ba7e-b278-44c6-95da-62ed4b075e96",
+   "label": "Hypertensive retinopathy",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:ac719245426a236c",
+   "conceptId": "C-0dda8502-2cab-4e35-9326-b2c42e791d22",
+   "label": "Soil-transmitted helminthiasis",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:55e8286139e22bb9",
+   "conceptId": "C-eab390b8-26af-4e12-a4b4-b89ec416eacb",
+   "label": "Giardiasis",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:53f3180a10b699c7",
+   "conceptId": "C-c65604de-0ece-411d-9102-e410d868105f",
+   "label": "Alcohol use disorder",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:97f34f87d586d9d5",
+   "conceptId": "C-e558ae25-7aa6-404a-8585-6c48f5e5cb4c",
+   "label": "Tobacco use disorder",
+   "identitySource": "batch-acceptance-receipt"
+  }
+ ],
+ "objectives": [
+  {
+   "objectiveVersionId": "lo:01c6909bd830390a:mechanism:5080471c@1",
+   "conceptId": "C-5abc3e9f-54c6-4f56-8c4e-7b06dc019b87",
+   "conceptKey": "nmc-concept:01c6909bd830390a",
+   "referenceId": "nmc-2024-ref:17119448ee435627d8b9ee056ef5b3860dc78bdae945256883856ec66bf5b473",
+   "code": "PA 18.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:f7bee84ffc8425fc:mechanism:d05685bf@1",
+   "conceptId": "C-e0e81cc3-4526-40a9-a16c-9d3a274494cd",
+   "conceptKey": "nmc-concept:f7bee84ffc8425fc",
+   "referenceId": "nmc-2024-ref:17119448ee435627d8b9ee056ef5b3860dc78bdae945256883856ec66bf5b473",
+   "code": "PA 18.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:b655060a8f850667:mechanism:8567c289@1",
+   "conceptId": "C-1ad33aa4-b8d2-43cf-8031-9ee15b7bac1f",
+   "conceptKey": "nmc-concept:b655060a8f850667",
+   "referenceId": "nmc-2024-ref:17119448ee435627d8b9ee056ef5b3860dc78bdae945256883856ec66bf5b473",
+   "code": "PA 18.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:81b4b6991096016c:mechanism:f4bf0fe7@1",
+   "conceptId": "C-1970501a-aaca-4285-a3a1-7637e8d33f85",
+   "conceptKey": "nmc-concept:81b4b6991096016c",
+   "referenceId": "nmc-2024-ref:2403a080fbcec03e586f8d8bbd0d2056acfa21e101867b3fd821aa11ecbc11da",
+   "code": "PA32.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:81b4b6991096016c:mechanism:85d396e9@1",
+   "conceptId": "C-1970501a-aaca-4285-a3a1-7637e8d33f85",
+   "conceptKey": "nmc-concept:81b4b6991096016c",
+   "referenceId": "nmc-2024-ref:5f5eea5cb3ffa420b60b59a271a81199622337fd28095a1b28a8e3e9ed734bd4",
+   "code": "OR10.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:3577233d06b5781c:mechanism:994a9c51@1",
+   "conceptId": "C-f864f30d-cf02-4ed3-8d31-c8d5cf489394",
+   "conceptKey": "nmc-concept:3577233d06b5781c",
+   "referenceId": "nmc-2024-ref:2403a080fbcec03e586f8d8bbd0d2056acfa21e101867b3fd821aa11ecbc11da",
+   "code": "PA32.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:3577233d06b5781c:mechanism:a099577c@1",
+   "conceptId": "C-f864f30d-cf02-4ed3-8d31-c8d5cf489394",
+   "conceptKey": "nmc-concept:3577233d06b5781c",
+   "referenceId": "nmc-2024-ref:5f5eea5cb3ffa420b60b59a271a81199622337fd28095a1b28a8e3e9ed734bd4",
+   "code": "OR10.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:2c9baabcb7e4642f:mechanism:62dfaf29@1",
+   "conceptId": "C-7e08395b-8724-4d78-baaf-790a4f7a68e3",
+   "conceptKey": "nmc-concept:2c9baabcb7e4642f",
+   "referenceId": "nmc-2024-ref:2403a080fbcec03e586f8d8bbd0d2056acfa21e101867b3fd821aa11ecbc11da",
+   "code": "PA32.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:2c9baabcb7e4642f:mechanism:9ae03653@1",
+   "conceptId": "C-7e08395b-8724-4d78-baaf-790a4f7a68e3",
+   "conceptKey": "nmc-concept:2c9baabcb7e4642f",
+   "referenceId": "nmc-2024-ref:5f5eea5cb3ffa420b60b59a271a81199622337fd28095a1b28a8e3e9ed734bd4",
+   "code": "OR10.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:d7574fefca59af93:mechanism:a45ec091@1",
+   "conceptId": "C-22644116-338b-4b20-a377-8294d3f2ec13",
+   "conceptKey": "nmc-concept:d7574fefca59af93",
+   "referenceId": "nmc-2024-ref:2403a080fbcec03e586f8d8bbd0d2056acfa21e101867b3fd821aa11ecbc11da",
+   "code": "PA32.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:d7574fefca59af93:mechanism:41a59c3f@1",
+   "conceptId": "C-22644116-338b-4b20-a377-8294d3f2ec13",
+   "conceptKey": "nmc-concept:d7574fefca59af93",
+   "referenceId": "nmc-2024-ref:5f5eea5cb3ffa420b60b59a271a81199622337fd28095a1b28a8e3e9ed734bd4",
+   "code": "OR10.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:44502a7386bbff86:mechanism:6bf279be@1",
+   "conceptId": "C-c85e06c8-f84f-4cdc-8ec9-dfe937a51133",
+   "conceptKey": "nmc-concept:44502a7386bbff86",
+   "referenceId": "nmc-2024-ref:cb23adb55332f7b709f4664459cb7924281ee4f761747de8103313d5f7c9695d",
+   "code": "OR12.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:44502a7386bbff86:mechanism:41f43846@1",
+   "conceptId": "C-c85e06c8-f84f-4cdc-8ec9-dfe937a51133",
+   "conceptKey": "nmc-concept:44502a7386bbff86",
+   "referenceId": "nmc-2024-ref:3e5c836520f5511a2127ce9c42276035f5ceab2c6ac57152b6625928670ad7b7",
+   "code": "AN19.6",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:20148f3d65e5e2c0:mechanism:943ca920@1",
+   "conceptId": "C-539578ea-8190-4079-88d7-25ab45a720a0",
+   "conceptKey": "nmc-concept:20148f3d65e5e2c0",
+   "referenceId": "nmc-2024-ref:cb23adb55332f7b709f4664459cb7924281ee4f761747de8103313d5f7c9695d",
+   "code": "OR12.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:2d8a9f61e890096f:mechanism:ddf2ba12@1",
+   "conceptId": "C-cd9c4b24-821f-4d08-92d2-e92a533eed66",
+   "conceptKey": "nmc-concept:2d8a9f61e890096f",
+   "referenceId": "nmc-2024-ref:cb23adb55332f7b709f4664459cb7924281ee4f761747de8103313d5f7c9695d",
+   "code": "OR12.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:dc68ce2e532ad391:mechanism:62634284@1",
+   "conceptId": "C-035f58df-72d8-4142-8c4a-f8cf33ed23a4",
+   "conceptKey": "nmc-concept:dc68ce2e532ad391",
+   "referenceId": "nmc-2024-ref:5366038f35bd89f42416c0377bc062a613de7cedc8e51b41dcee9a917d1e0b2a",
+   "code": "OR5.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:0b8e33a995c8933f:mechanism:488b4be8@1",
+   "conceptId": "C-66fcb1a2-ca71-4c46-85fd-f443f420bec7",
+   "conceptKey": "nmc-concept:0b8e33a995c8933f",
+   "referenceId": "nmc-2024-ref:2caecfd3b78f618cd360b50a03b7cf24b2427c4f0f01f153516ce2d21080cca6",
+   "code": "OR6.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:ef604b8c29f3f70c:mechanism:196337e9@1",
+   "conceptId": "C-2fd0f5db-cb32-4d05-9a2f-7b3241f56e08",
+   "conceptKey": "nmc-concept:ef604b8c29f3f70c",
+   "referenceId": "nmc-2024-ref:2caecfd3b78f618cd360b50a03b7cf24b2427c4f0f01f153516ce2d21080cca6",
+   "code": "OR6.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:5ca525729a48fad4:mechanism:0fe14757@1",
+   "conceptId": "C-5e3c4bac-13ee-4577-92de-609861e6b6dc",
+   "conceptKey": "nmc-concept:5ca525729a48fad4",
+   "referenceId": "nmc-2024-ref:fbda9f2323867ef8d1588b18d15ac065fb47582c26239291e835f1e13c07e7a7",
+   "code": "GM26.20",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:cb3cd48f63d86288:mechanism:4e7f75b0@1",
+   "conceptId": "C-f6ce9c0f-3be4-4f0c-9744-7b450fa64b7f",
+   "conceptKey": "nmc-concept:cb3cd48f63d86288",
+   "referenceId": "nmc-2024-ref:0f85cd548b357a706c90452c78b61f86cd1f0a2b81c55f4eebab59105bbc32a4",
+   "code": "PE31.13",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:f85a768875e07cd2:mechanism:2fa6ee0e@1",
+   "conceptId": "C-c747bb84-b39c-4b49-aa43-829f44152eb4",
+   "conceptKey": "nmc-concept:f85a768875e07cd2",
+   "referenceId": "nmc-2024-ref:73cabee5d352f6d0ab6dfe665084afbad429db4c7f2c53ae365251e27960a7c7",
+   "code": "GM22.6",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:f85a768875e07cd2:mechanism:38522f89@1",
+   "conceptId": "C-c747bb84-b39c-4b49-aa43-829f44152eb4",
+   "conceptKey": "nmc-concept:f85a768875e07cd2",
+   "referenceId": "nmc-2024-ref:a4a0dfb3d2da2a2e63ca3eb2ea7031325c084e78ec07e3567a9f6262c64eedb5",
+   "code": "PE14.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:f85a768875e07cd2:mechanism:7c317b47@1",
+   "conceptId": "C-c747bb84-b39c-4b49-aa43-829f44152eb4",
+   "conceptKey": "nmc-concept:f85a768875e07cd2",
+   "referenceId": "nmc-2024-ref:fee05f20d53859195c482869c9e88362bae4e399ffcf790e7a3c9b51c6bcc0bd",
+   "code": "FM13.15",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:571d019aace3737d:mechanism:e239055e@1",
+   "conceptId": "C-67c3664f-6f9a-4c5b-a56d-39b4db40b6b6",
+   "conceptKey": "nmc-concept:571d019aace3737d",
+   "referenceId": "nmc-2024-ref:29cd80a963c1182d34d66f1abc6a4a920b36d4a3f01c704a47cae225b0eacb14",
+   "code": "GM22.7",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:571d019aace3737d:mechanism:c497fc5f@1",
+   "conceptId": "C-67c3664f-6f9a-4c5b-a56d-39b4db40b6b6",
+   "conceptKey": "nmc-concept:571d019aace3737d",
+   "referenceId": "nmc-2024-ref:fee05f20d53859195c482869c9e88362bae4e399ffcf790e7a3c9b51c6bcc0bd",
+   "code": "FM13.15",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:f2c6c04855ff6cd5:mechanism:f903e695@1",
+   "conceptId": "C-70e3cbdd-4f9c-46b3-a852-4d7a81915339",
+   "conceptKey": "nmc-concept:f2c6c04855ff6cd5",
+   "referenceId": "nmc-2024-ref:bda540cd7cef034351226d8f0e79429ec9b3ad92c07538bf42d492621e5d00b7",
+   "code": "PE14.3",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:f2c6c04855ff6cd5:mechanism:2e1e73f3@1",
+   "conceptId": "C-70e3cbdd-4f9c-46b3-a852-4d7a81915339",
+   "conceptKey": "nmc-concept:f2c6c04855ff6cd5",
+   "referenceId": "nmc-2024-ref:88d717bbed8e5d6f1ddace536ca66f402b5551f07edf9c4ac71f4b5de8ecc22c",
+   "code": "FM13.17",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:a1c819d22f88caea:mechanism:4e6c36ce@1",
+   "conceptId": "C-ff723187-35a0-4f40-a8de-40d5037aa419",
+   "conceptKey": "nmc-concept:a1c819d22f88caea",
+   "referenceId": "nmc-2024-ref:7f2b497ff32a802d6fb0953fd2ad43bdb116dc8b9d442e3ab70e2a5e98b0f504",
+   "code": "FM13.18",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:d9ef9b87316928df:mechanism:baf299c1@1",
+   "conceptId": "C-ac40dd89-33a6-4f4f-b9e6-7c88b1334cc2",
+   "conceptKey": "nmc-concept:d9ef9b87316928df",
+   "referenceId": "nmc-2024-ref:bdaadf604f9668cbedcd76c4099c4a46dce5d94481c05f33077845d6db08b628",
+   "code": "BC9.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:4e8173f28612d23e:mechanism:9a927118@1",
+   "conceptId": "C-90e47a98-8bb1-4cc3-a616-531be3343431",
+   "conceptKey": "nmc-concept:4e8173f28612d23e",
+   "referenceId": "nmc-2024-ref:bdaadf604f9668cbedcd76c4099c4a46dce5d94481c05f33077845d6db08b628",
+   "code": "BC9.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:6331d7ffa368cbdd:mechanism:ae9d393d@1",
+   "conceptId": "C-456bf568-6c73-40a9-8a38-947d6170f003",
+   "conceptKey": "nmc-concept:6331d7ffa368cbdd",
+   "referenceId": "nmc-2024-ref:55fb66ee35faa87961af9899f33c46dfd8e667979ee16bb995111236d28eeb19",
+   "code": "PA24.5",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:6331d7ffa368cbdd:mechanism:63884e20@1",
+   "conceptId": "C-456bf568-6c73-40a9-8a38-947d6170f003",
+   "conceptKey": "nmc-concept:6331d7ffa368cbdd",
+   "referenceId": "nmc-2024-ref:27c72b481b5e53267ef8140c9d90f8dbe350dcd4845c42764b8c9c9cdd0495c4",
+   "code": "GM 5.5",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:8aba1a9a746cde99:mechanism:9e7d2ac0@1",
+   "conceptId": "C-e26c8890-e99d-4d6c-a6a6-a7af1ac68ae4",
+   "conceptKey": "nmc-concept:8aba1a9a746cde99",
+   "referenceId": "nmc-2024-ref:55fb66ee35faa87961af9899f33c46dfd8e667979ee16bb995111236d28eeb19",
+   "code": "PA24.5",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:8aba1a9a746cde99:mechanism:34f5b458@1",
+   "conceptId": "C-e26c8890-e99d-4d6c-a6a6-a7af1ac68ae4",
+   "conceptKey": "nmc-concept:8aba1a9a746cde99",
+   "referenceId": "nmc-2024-ref:813d4109f06edf2d0077b1a04d263ec6d4f02289269649fc68640d25327cd93d",
+   "code": "AN47.11",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:8aba1a9a746cde99:mechanism:0e9dbeba@1",
+   "conceptId": "C-e26c8890-e99d-4d6c-a6a6-a7af1ac68ae4",
+   "conceptKey": "nmc-concept:8aba1a9a746cde99",
+   "referenceId": "nmc-2024-ref:d754ca73a89423e86e40ff8446cca5a0fe5b11155deca4c8a83427220b1ceab9",
+   "code": "GM 5.15",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:650559871fe11cae:mechanism:ecfee73e@1",
+   "conceptId": "C-9fed4371-4344-48ff-b035-bcbd61a22df1",
+   "conceptKey": "nmc-concept:650559871fe11cae",
+   "referenceId": "nmc-2024-ref:ee91b49745bfbc3d66214cd37be4fdc01391050b5d35ff78481e3d763b828ebe",
+   "code": "OP9.4",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:2b2b2b98ec40fe86:mechanism:c86bd353@1",
+   "conceptId": "C-a896ba7e-b278-44c6-95da-62ed4b075e96",
+   "conceptKey": "nmc-concept:2b2b2b98ec40fe86",
+   "referenceId": "nmc-2024-ref:ee91b49745bfbc3d66214cd37be4fdc01391050b5d35ff78481e3d763b828ebe",
+   "code": "OP9.4",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:ac719245426a236c:mechanism:47d168d8@1",
+   "conceptId": "C-0dda8502-2cab-4e35-9326-b2c42e791d22",
+   "conceptKey": "nmc-concept:ac719245426a236c",
+   "referenceId": "nmc-2024-ref:9b3151cb17d0702559c118bb3bc4ce7be0461c3004ebdb77a1e835d81e1adc91",
+   "code": "PE31.14",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:55e8286139e22bb9:mechanism:791474b5@1",
+   "conceptId": "C-eab390b8-26af-4e12-a4b4-b89ec416eacb",
+   "conceptKey": "nmc-concept:55e8286139e22bb9",
+   "referenceId": "nmc-2024-ref:9b3151cb17d0702559c118bb3bc4ce7be0461c3004ebdb77a1e835d81e1adc91",
+   "code": "PE31.14",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:53f3180a10b699c7:procedural-skill:79478c69@1",
+   "conceptId": "C-c65604de-0ece-411d-9102-e410d868105f",
+   "conceptKey": "nmc-concept:53f3180a10b699c7",
+   "referenceId": "nmc-2024-ref:e9e2ac01b1f3df9fdf64d2b38028b49d02c8d9c12e7abc8a7c0aabced8971c55",
+   "code": "PS 3.1",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:97f34f87d586d9d5:procedural-skill:7161e979@1",
+   "conceptId": "C-e558ae25-7aa6-404a-8585-6c48f5e5cb4c",
+   "conceptKey": "nmc-concept:97f34f87d586d9d5",
+   "referenceId": "nmc-2024-ref:e9e2ac01b1f3df9fdf64d2b38028b49d02c8d9c12e7abc8a7c0aabced8971c55",
+   "code": "PS 3.1",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:97f34f87d586d9d5:mechanism:2df82c36@1",
+   "conceptId": "C-e558ae25-7aa6-404a-8585-6c48f5e5cb4c",
+   "conceptKey": "nmc-concept:97f34f87d586d9d5",
+   "referenceId": "nmc-2024-ref:432db9ea744dda6acc779109bfef91e9ea7ef345f23bcf315c75b99a1c728986",
+   "code": "FM13.20",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  }
+ ]
+}

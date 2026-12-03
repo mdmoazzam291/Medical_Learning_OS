@@ -1,0 +1,581 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-prerequisite-off-path-2026-11-24",
+ "status": "AI-drafted links; not faculty reviewed",
+ "categories": {
+  "add": "new link placing an isolated concept on a learning path"
+ },
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Muscle tissue histology",
+   "concept": "Skeletal muscle",
+   "strength": "essential",
+   "reason": "Skeletal muscle structure builds on muscle tissue histology"
+  },
+  {
+   "prerequisite": "Skeletal muscle",
+   "concept": "Muscles of the back",
+   "strength": "helpful",
+   "reason": "Back muscles are skeletal muscles"
+  },
+  {
+   "prerequisite": "Fascia",
+   "concept": "Axilla",
+   "strength": "helpful",
+   "reason": "Axillary boundaries and sheath are fascial"
+  },
+  {
+   "prerequisite": "Pectoral region",
+   "concept": "Axilla",
+   "strength": "essential",
+   "reason": "The axilla is bounded by pectoral muscles"
+  },
+  {
+   "prerequisite": "Axilla",
+   "concept": "Back and scapular region",
+   "strength": "helpful",
+   "reason": "Scapular muscles and vessels continue from the axilla"
+  },
+  {
+   "prerequisite": "Cubital fossa",
+   "concept": "Upper limb regional anatomy",
+   "strength": "helpful",
+   "reason": "Cubital fossa is part of upper limb regional anatomy"
+  },
+  {
+   "prerequisite": "Popliteal fossa",
+   "concept": "Lower limb regional anatomy",
+   "strength": "helpful",
+   "reason": "Popliteal fossa is part of lower limb regional anatomy"
+  },
+  {
+   "prerequisite": "Cervical vertebrae",
+   "concept": "Craniovertebral joints",
+   "strength": "essential",
+   "reason": "Atlas and axis form the craniovertebral joints"
+  },
+  {
+   "prerequisite": "Scalp",
+   "concept": "Head injury",
+   "strength": "helpful",
+   "reason": "Scalp layers explain scalp wounds and haematomas"
+  },
+  {
+   "prerequisite": "Face",
+   "concept": "Facial nerve palsy",
+   "strength": "helpful",
+   "reason": "Facial muscles are supplied by the facial nerve"
+  },
+  {
+   "prerequisite": "Anterior triangle of the neck",
+   "concept": "Thyroid gland",
+   "strength": "helpful",
+   "reason": "The thyroid lies in the anterior neck"
+  },
+  {
+   "prerequisite": "Submandibular region",
+   "concept": "Salivary gland disorders",
+   "strength": "helpful",
+   "reason": "Submandibular gland lies in this region"
+  },
+  {
+   "prerequisite": "Parathyroid glands",
+   "concept": "Calcium metabolism",
+   "strength": "essential",
+   "reason": "PTH regulates calcium"
+  },
+  {
+   "prerequisite": "Veins of the neck",
+   "concept": "Jugular venous pressure",
+   "strength": "essential",
+   "reason": "JVP is read from the internal jugular vein"
+  },
+  {
+   "prerequisite": "Oral cavity",
+   "concept": "Oral cancer",
+   "strength": "helpful",
+   "reason": "Oral cancer arises in the oral cavity"
+  },
+  {
+   "prerequisite": "Vertebral canal",
+   "concept": "Lumbar puncture",
+   "strength": "essential",
+   "reason": "Lumbar puncture enters the vertebral canal"
+  },
+  {
+   "prerequisite": "Back of the neck",
+   "concept": "Craniovertebral joints",
+   "strength": "helpful",
+   "reason": "Suboccipital region overlies these joints"
+  },
+  {
+   "prerequisite": "Head and neck histology",
+   "concept": "Salivary gland disorders",
+   "strength": "helpful",
+   "reason": "Salivary gland histology"
+  },
+  {
+   "prerequisite": "Head and neck radiographic anatomy",
+   "concept": "Head injury",
+   "strength": "helpful",
+   "reason": "Skull radiograph anatomy is needed to read skull fractures"
+  },
+  {
+   "prerequisite": "Abdominal autonomic plexuses",
+   "concept": "Abdominal viscera",
+   "strength": "helpful",
+   "reason": "Visceral innervation explains referred pain"
+  },
+  {
+   "prerequisite": "Diaphragm",
+   "concept": "Mechanics of breathing",
+   "strength": "essential",
+   "reason": "The diaphragm is the main inspiratory muscle"
+  },
+  {
+   "prerequisite": "Abdominal aorta and its branches",
+   "concept": "Abdominal viscera",
+   "strength": "helpful",
+   "reason": "Visceral blood supply"
+  },
+  {
+   "prerequisite": "Internal iliac artery",
+   "concept": "Pelvic viscera",
+   "strength": "essential",
+   "reason": "Supplies the pelvic viscera"
+  },
+  {
+   "prerequisite": "Sectional anatomy",
+   "concept": "Head and neck radiographic anatomy",
+   "strength": "helpful",
+   "reason": "Sectional anatomy underlies CT and MRI reading"
+  },
+  {
+   "prerequisite": "Digestive system histology",
+   "concept": "Digestive system",
+   "strength": "helpful",
+   "reason": "GI wall layers"
+  },
+  {
+   "prerequisite": "Pons",
+   "concept": "Cranial nerve examination",
+   "strength": "helpful",
+   "reason": "Cranial nerve nuclei V\u2013VIII lie in the pons"
+  },
+  {
+   "prerequisite": "Midbrain",
+   "concept": "Cranial nerve examination",
+   "strength": "helpful",
+   "reason": "Nuclei III and IV lie in the midbrain"
+  },
+  {
+   "prerequisite": "Cerebral white matter",
+   "concept": "Stroke",
+   "strength": "helpful",
+   "reason": "Internal capsule lesions explain stroke patterns"
+  },
+  {
+   "prerequisite": "Diencephalon",
+   "concept": "Hypothalamus and limbic system",
+   "strength": "essential",
+   "reason": "The hypothalamus is part of the diencephalon"
+  },
+  {
+   "prerequisite": "Genetic variation",
+   "concept": "Gene mutations",
+   "strength": "helpful",
+   "reason": "Variation arises from mutation and recombination"
+  },
+  {
+   "prerequisite": "Dietary fibre",
+   "concept": "Nutrients",
+   "strength": "helpful",
+   "reason": "Fibre is a dietary component"
+  },
+  {
+   "prerequisite": "Laboratory equipment and biosafety",
+   "concept": "Microbiological specimen collection",
+   "strength": "helpful",
+   "reason": "Safe handling of specimens"
+  },
+  {
+   "prerequisite": "Food adulteration",
+   "concept": "Nutritional assessment",
+   "strength": "helpful",
+   "reason": "Adulteration affects nutrition and safety"
+  },
+  {
+   "prerequisite": "Food labelling",
+   "concept": "Nutritional assessment",
+   "strength": "helpful",
+   "reason": "Labels inform diet choices"
+  },
+  {
+   "prerequisite": "Family welfare programme",
+   "concept": "Contraception",
+   "strength": "essential",
+   "reason": "Contraception is the core of family welfare"
+  },
+  {
+   "prerequisite": "Gender and health",
+   "concept": "Social determinants of health",
+   "strength": "essential",
+   "reason": "Gender is a social determinant of health"
+  },
+  {
+   "prerequisite": "Mass disaster management",
+   "concept": "Prehospital trauma care",
+   "strength": "essential",
+   "reason": "Triage is central to disaster management"
+  },
+  {
+   "prerequisite": "ENT history taking",
+   "concept": "ENT examination",
+   "strength": "essential",
+   "reason": "History guides examination"
+  },
+  {
+   "prerequisite": "ENT examination",
+   "concept": "ENT investigations",
+   "strength": "essential",
+   "reason": "Examination guides investigations"
+  },
+  {
+   "prerequisite": "Ear",
+   "concept": "ENT examination",
+   "strength": "essential",
+   "reason": "Ear anatomy underlies otoscopy"
+  },
+  {
+   "prerequisite": "ENT examination",
+   "concept": "ENT emergencies",
+   "strength": "helpful",
+   "reason": "Recognition of ENT emergencies"
+  },
+  {
+   "prerequisite": "ENT surgical instruments",
+   "concept": "Tracheostomy",
+   "strength": "helpful",
+   "reason": "Tracheostomy instruments"
+  },
+  {
+   "prerequisite": "Topical ENT medicines",
+   "concept": "Acute suppurative otitis media",
+   "strength": "helpful",
+   "reason": "Topical drops in otitis externa"
+  },
+  {
+   "prerequisite": "Vasomotor rhinitis",
+   "concept": "Allergic rhinitis",
+   "strength": "helpful",
+   "reason": "Distinguish non-allergic from allergic rhinitis"
+  },
+  {
+   "prerequisite": "Forensic medicine",
+   "concept": "Autopsy",
+   "strength": "essential",
+   "reason": "Forensic medicine frames autopsy"
+  },
+  {
+   "prerequisite": "Medical records",
+   "concept": "Medico-legal communication",
+   "strength": "helpful",
+   "reason": "Records support medico-legal reports"
+  },
+  {
+   "prerequisite": "Mortuary and embalming",
+   "concept": "Autopsy",
+   "strength": "helpful",
+   "reason": "Autopsy is done in the mortuary"
+  },
+  {
+   "prerequisite": "Sudden natural death",
+   "concept": "Autopsy",
+   "strength": "helpful",
+   "reason": "Sudden deaths need autopsy"
+  },
+  {
+   "prerequisite": "Custodial death",
+   "concept": "Autopsy",
+   "strength": "helpful",
+   "reason": "Custodial deaths need autopsy under NHRC rules"
+  },
+  {
+   "prerequisite": "Perioperative deaths",
+   "concept": "Autopsy",
+   "strength": "helpful",
+   "reason": "Anaesthetic and operative deaths need special autopsy"
+  },
+  {
+   "prerequisite": "Blast injuries",
+   "concept": "Mechanical injuries",
+   "strength": "helpful",
+   "reason": "Blast injury includes mechanical trauma"
+  },
+  {
+   "prerequisite": "Paraphilic disorders",
+   "concept": "Sexual offences",
+   "strength": "helpful",
+   "reason": "Paraphilias in sexual offence cases"
+  },
+  {
+   "prerequisite": "Legitimacy",
+   "concept": "Surrogacy",
+   "strength": "helpful",
+   "reason": "Legitimacy issues in surrogacy"
+  },
+  {
+   "prerequisite": "Artificial insemination",
+   "concept": "Surrogacy",
+   "strength": "helpful",
+   "reason": "Assisted reproduction underlies surrogacy"
+  },
+  {
+   "prerequisite": "Torture",
+   "concept": "Custodial death",
+   "strength": "helpful",
+   "reason": "Torture can cause custodial death"
+  },
+  {
+   "prerequisite": "Medical regulation",
+   "concept": "Medical ethics",
+   "strength": "helpful",
+   "reason": "Regulation enforces ethics"
+  },
+  {
+   "prerequisite": "Medical ethics",
+   "concept": "Conflict resolution",
+   "strength": "helpful",
+   "reason": "Ethics guides conflict resolution"
+  },
+  {
+   "prerequisite": "Digital evidence",
+   "concept": "Forensic investigative technologies",
+   "strength": "helpful",
+   "reason": "Digital forensics"
+  },
+  {
+   "prerequisite": "Pleura",
+   "concept": "Pleural aspiration",
+   "strength": "essential",
+   "reason": "Aspiration diagnoses and treats effusion"
+  },
+  {
+   "prerequisite": "Liver",
+   "concept": "Hepatobiliary imaging",
+   "strength": "helpful",
+   "reason": "Hepatobiliary imaging anatomy"
+  },
+  {
+   "prerequisite": "Joint pain",
+   "concept": "Rheumatoid arthritis",
+   "strength": "helpful",
+   "reason": "Joint pain approach leads to arthritis diagnosis"
+  },
+  {
+   "prerequisite": "Upper gastrointestinal endoscopy",
+   "concept": "Peptic ulcer disease",
+   "strength": "helpful",
+   "reason": "Endoscopy diagnoses peptic ulcer"
+  },
+  {
+   "prerequisite": "Social determinants of health",
+   "concept": "Social determinants of health in older adults",
+   "strength": "essential",
+   "reason": "Applied to older adults"
+  },
+  {
+   "prerequisite": "Long-term care services",
+   "concept": "Geriatric health services",
+   "strength": "helpful",
+   "reason": "Long-term care in geriatrics"
+  },
+  {
+   "prerequisite": "Pregnancy",
+   "concept": "Medical disorders in pregnancy",
+   "strength": "essential",
+   "reason": "Physiological changes of pregnancy first"
+  },
+  {
+   "prerequisite": "Respectful maternity care",
+   "concept": "Normal labour",
+   "strength": "helpful",
+   "reason": "Respectful care during labour"
+  },
+  {
+   "prerequisite": "Minor surgical procedures",
+   "concept": "Minimally invasive surgery",
+   "strength": "helpful",
+   "reason": "Basic operative skills come before minimally invasive surgery"
+  },
+  {
+   "prerequisite": "Conjunctivitis",
+   "concept": "Pterygium",
+   "strength": "helpful",
+   "reason": "Both are conjunctival disorders seen in the red/irritable eye"
+  },
+  {
+   "prerequisite": "Cornea",
+   "concept": "Ocular foreign body",
+   "strength": "helpful",
+   "reason": "Corneal foreign bodies"
+  },
+  {
+   "prerequisite": "Uveitis",
+   "concept": "Hypopyon",
+   "strength": "helpful",
+   "reason": "Hypopyon in anterior uveitis"
+  },
+  {
+   "prerequisite": "Ocular trauma",
+   "concept": "Hyphema",
+   "strength": "essential",
+   "reason": "Hyphema follows blunt trauma"
+  },
+  {
+   "prerequisite": "Eyeball",
+   "concept": "Retinal disorders",
+   "strength": "helpful",
+   "reason": "Retinal anatomy"
+  },
+  {
+   "prerequisite": "Pathology",
+   "concept": "Cell injury",
+   "strength": "helpful",
+   "reason": "Pathology begins with cell injury"
+  },
+  {
+   "prerequisite": "Haemostasis",
+   "concept": "Haemorrhage",
+   "strength": "essential",
+   "reason": "Haemostasis failure causes haemorrhage"
+  },
+  {
+   "prerequisite": "Breath-holding spells",
+   "concept": "Febrile seizures",
+   "strength": "helpful",
+   "reason": "Differentiate from seizures"
+  },
+  {
+   "prerequisite": "Hydrocarbon poisoning",
+   "concept": "Poisoning",
+   "strength": "helpful",
+   "reason": "Common childhood poisoning"
+  },
+  {
+   "prerequisite": "Intraosseous access",
+   "concept": "Neonatal resuscitation",
+   "strength": "helpful",
+   "reason": "Vascular access options in resuscitation"
+  },
+  {
+   "prerequisite": "Normal labour",
+   "concept": "Birth injuries",
+   "strength": "helpful",
+   "reason": "Birth trauma during delivery"
+  },
+  {
+   "prerequisite": "KUB radiograph",
+   "concept": "Urolithiasis",
+   "strength": "helpful",
+   "reason": "KUB detects stones"
+  },
+  {
+   "prerequisite": "Paediatric vital signs",
+   "concept": "Neonatal resuscitation",
+   "strength": "essential",
+   "reason": "Age-specific normals"
+  },
+  {
+   "prerequisite": "Empathetic communication with children",
+   "concept": "Gastrointestinal history taking",
+   "strength": "helpful",
+   "reason": "Communication in paediatric history"
+  },
+  {
+   "prerequisite": "Nasogastric tube insertion",
+   "concept": "Feeding problems in children",
+   "strength": "helpful",
+   "reason": "NG tube for feeding"
+  },
+  {
+   "prerequisite": "Gastrointestinal history taking",
+   "concept": "Diarrhoea",
+   "strength": "helpful",
+   "reason": "History in diarrhoea"
+  },
+  {
+   "prerequisite": "Haematology referral",
+   "concept": "Anaemia",
+   "strength": "helpful",
+   "reason": "When to refer anaemia"
+  },
+  {
+   "prerequisite": "Drug nomenclature",
+   "concept": "Pharmacology",
+   "strength": "helpful",
+   "reason": "Drug names"
+  },
+  {
+   "prerequisite": "Pharmacology",
+   "concept": "Pharmacoeconomics",
+   "strength": "helpful",
+   "reason": "Cost-effectiveness of drugs"
+  },
+  {
+   "prerequisite": "Red cell indices",
+   "concept": "Osmotic fragility test",
+   "strength": "essential",
+   "reason": "Red cell membrane and shape"
+  },
+  {
+   "prerequisite": "Neuron",
+   "concept": "Neuroglia",
+   "strength": "helpful",
+   "reason": "Glia support neurons"
+  },
+  {
+   "prerequisite": "Gastrointestinal hormones",
+   "concept": "Gut-brain axis",
+   "strength": "helpful",
+   "reason": "Gut hormones signal the brain"
+  },
+  {
+   "prerequisite": "Endocrine system",
+   "concept": "Pineal gland",
+   "strength": "helpful",
+   "reason": "Melatonin as a hormone"
+  },
+  {
+   "prerequisite": "Immune system",
+   "concept": "Thymus",
+   "strength": "essential",
+   "reason": "T cells mature in the thymus"
+  },
+  {
+   "prerequisite": "Cranial nerve nuclei",
+   "concept": "Cranial nerve examination",
+   "strength": "essential",
+   "reason": "Cranial nerve anatomy"
+  },
+  {
+   "prerequisite": "General physical examination",
+   "concept": "Cardiovascular examination",
+   "strength": "essential",
+   "reason": "GPE precedes systemic examination"
+  },
+  {
+   "prerequisite": "Surgical safety checklist",
+   "concept": "Perioperative care",
+   "strength": "helpful",
+   "reason": "Checklist in perioperative safety"
+  },
+  {
+   "prerequisite": "Examination of a swelling",
+   "concept": "Thyroid gland",
+   "strength": "helpful",
+   "reason": "General swelling examination applied to thyroid swellings"
+  }
+ ]
+}

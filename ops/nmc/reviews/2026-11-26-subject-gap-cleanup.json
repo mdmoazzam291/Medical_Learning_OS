@@ -1,0 +1,303 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-subject-gap-cleanup-2026-11-26",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "Clean-up of concepts listed under a subject that linked only to other subjects; links added within that subject between existing concepts.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Inflammation",
+   "concept": "Peptic ulcer disease",
+   "strength": "helpful",
+   "reason": "Mucosal injury and repair underlie ulcers"
+  },
+  {
+   "prerequisite": "Peptic ulcer disease",
+   "concept": "Gastric carcinoma",
+   "strength": "helpful",
+   "reason": "Gastric ulcers must be biopsied to exclude carcinoma"
+  },
+  {
+   "prerequisite": "Carcinogenesis",
+   "concept": "Gastric carcinoma",
+   "strength": "essential",
+   "reason": "H. pylori-driven carcinogenesis"
+  },
+  {
+   "prerequisite": "Cell injury",
+   "concept": "Drug-induced liver injury",
+   "strength": "essential",
+   "reason": "Drug toxicity injures hepatocytes"
+  },
+  {
+   "prerequisite": "Liver function tests",
+   "concept": "Drug-induced liver injury",
+   "strength": "helpful",
+   "reason": "LFT pattern classifies drug injury"
+  },
+  {
+   "prerequisite": "Gallstones",
+   "concept": "Cholecystitis",
+   "strength": "essential",
+   "reason": "Most cholecystitis follows gallstone obstruction"
+  },
+  {
+   "prerequisite": "Chronic inflammation",
+   "concept": "Chronic obstructive pulmonary disease",
+   "strength": "helpful",
+   "reason": "Chronic airway inflammation from smoke"
+  },
+  {
+   "prerequisite": "Rheumatic fever",
+   "concept": "Infective endocarditis",
+   "strength": "helpful",
+   "reason": "Damaged valves predispose to endocarditis"
+  },
+  {
+   "prerequisite": "Carcinogenesis",
+   "concept": "Urothelial carcinoma",
+   "strength": "essential",
+   "reason": "Smoking and aromatic amines cause bladder cancer"
+  },
+  {
+   "prerequisite": "Thyroid function tests",
+   "concept": "Hypothyroidism",
+   "strength": "essential",
+   "reason": "Raised TSH and low T4 confirm hypothyroidism"
+  },
+  {
+   "prerequisite": "Autoimmunity",
+   "concept": "Adrenal insufficiency",
+   "strength": "helpful",
+   "reason": "Autoimmune adrenalitis is the commonest cause"
+  },
+  {
+   "prerequisite": "Carcinogenesis",
+   "concept": "Cutaneous squamous cell carcinoma",
+   "strength": "essential",
+   "reason": "UV-induced carcinogenesis"
+  },
+  {
+   "prerequisite": "Carcinogenesis",
+   "concept": "Basal cell carcinoma",
+   "strength": "essential",
+   "reason": "UV-induced carcinogenesis"
+  },
+  {
+   "prerequisite": "Nutritional assessment",
+   "concept": "Vitamin A deficiency",
+   "strength": "helpful",
+   "reason": "Xerophthalmia found on nutritional assessment"
+  },
+  {
+   "prerequisite": "Nutritional assessment",
+   "concept": "Vitamin C deficiency",
+   "strength": "helpful",
+   "reason": "Scurvy is found on nutritional assessment"
+  },
+  {
+   "prerequisite": "Drug poisoning",
+   "concept": "Pesticide poisoning",
+   "strength": "helpful",
+   "reason": "Poisoning principles apply to pesticides"
+  },
+  {
+   "prerequisite": "Newborn assessment",
+   "concept": "Neonatal respiratory distress",
+   "strength": "essential",
+   "reason": "Respiratory distress is identified on newborn assessment"
+  },
+  {
+   "prerequisite": "Water and electrolyte balance",
+   "concept": "Acute kidney injury",
+   "strength": "helpful",
+   "reason": "Dehydration is the commonest cause of AKI in children"
+  },
+  {
+   "prerequisite": "Congenital heart disease",
+   "concept": "Heart failure",
+   "strength": "essential",
+   "reason": "CHD is the main cause of heart failure in infants"
+  },
+  {
+   "prerequisite": "Congenital heart disease",
+   "concept": "Infective endocarditis",
+   "strength": "helpful",
+   "reason": "CHD predisposes to endocarditis"
+  },
+  {
+   "prerequisite": "Anaemia in children",
+   "concept": "Folate deficiency",
+   "strength": "helpful",
+   "reason": "Megaloblastic anaemia in children"
+  },
+  {
+   "prerequisite": "Anaemia in children",
+   "concept": "Vitamin B12 deficiency",
+   "strength": "helpful",
+   "reason": "Megaloblastic anaemia in infants of B12-deficient mothers"
+  },
+  {
+   "prerequisite": "Immune thrombocytopenia",
+   "concept": "Haemophilia",
+   "strength": "helpful",
+   "reason": "Platelet vs factor bleeding patterns in children"
+  },
+  {
+   "prerequisite": "Karyotyping",
+   "concept": "Klinefelter syndrome",
+   "strength": "essential",
+   "reason": "47,XXY confirmed by karyotype"
+  },
+  {
+   "prerequisite": "Pharmacodynamics",
+   "concept": "Sedative-hypnotics",
+   "strength": "essential",
+   "reason": "GABA-A modulation"
+  },
+  {
+   "prerequisite": "Pharmacodynamics",
+   "concept": "Antidepressants",
+   "strength": "essential",
+   "reason": "Monoamine reuptake and receptor actions"
+  },
+  {
+   "prerequisite": "Sedative-hypnotics",
+   "concept": "Anxiolytics",
+   "strength": "helpful",
+   "reason": "Benzodiazepines are both"
+  },
+  {
+   "prerequisite": "Pharmacodynamics",
+   "concept": "Anticoagulants",
+   "strength": "essential",
+   "reason": "Inhibition of clotting factors"
+  },
+  {
+   "prerequisite": "Anticoagulants",
+   "concept": "Fibrinolytics",
+   "strength": "helpful",
+   "reason": "Both used in thrombosis; bleeding risk"
+  },
+  {
+   "prerequisite": "Pharmacodynamics",
+   "concept": "Antiplatelet drugs",
+   "strength": "essential",
+   "reason": "COX and P2Y12 inhibition"
+  },
+  {
+   "prerequisite": "Antiplatelet drugs",
+   "concept": "Anticoagulants",
+   "strength": "helpful",
+   "reason": "Arterial vs venous thrombosis treatment"
+  },
+  {
+   "prerequisite": "Pituitary hormone drugs",
+   "concept": "Thyroid hormone replacement",
+   "strength": "helpful",
+   "reason": "TSH axis guides dosing"
+  },
+  {
+   "prerequisite": "Pituitary hormone drugs",
+   "concept": "Antithyroid drugs",
+   "strength": "helpful",
+   "reason": "Hypothalamic-pituitary-thyroid axis"
+  },
+  {
+   "prerequisite": "Thyroid function tests",
+   "concept": "Thyroid hormone replacement",
+   "strength": "essential",
+   "reason": "TSH guides levothyroxine dose"
+  },
+  {
+   "prerequisite": "Acid-base disorders",
+   "concept": "Hypokalaemia",
+   "strength": "helpful",
+   "reason": "Alkalosis shifts potassium into cells"
+  },
+  {
+   "prerequisite": "Hypokalaemia",
+   "concept": "Electrocardiogram",
+   "strength": "helpful",
+   "reason": "U waves and flat T waves"
+  },
+  {
+   "prerequisite": "Cirrhosis",
+   "concept": "Hyponatraemia",
+   "strength": "helpful",
+   "reason": "Dilutional hyponatraemia in cirrhosis"
+  },
+  {
+   "prerequisite": "Heart failure",
+   "concept": "Hyponatraemia",
+   "strength": "helpful",
+   "reason": "Dilutional hyponatraemia in heart failure"
+  },
+  {
+   "prerequisite": "Fever",
+   "concept": "Rickettsial infections",
+   "strength": "helpful",
+   "reason": "Scrub typhus is a common cause of acute febrile illness"
+  },
+  {
+   "prerequisite": "Diabetes mellitus",
+   "concept": "Candidiasis",
+   "strength": "helpful",
+   "reason": "Diabetes predisposes to candidiasis"
+  },
+  {
+   "prerequisite": "Opportunistic infections",
+   "concept": "Aspergillosis",
+   "strength": "essential",
+   "reason": "Invasive aspergillosis in immunocompromised"
+  },
+  {
+   "prerequisite": "Pulmonary tuberculosis",
+   "concept": "Aspergillosis",
+   "strength": "helpful",
+   "reason": "Aspergilloma grows in old TB cavities"
+  },
+  {
+   "prerequisite": "Calf muscle pump",
+   "concept": "Deep vein thrombosis",
+   "strength": "helpful",
+   "reason": "Failure of calf pump causes stasis"
+  },
+  {
+   "prerequisite": "Spinal cord pathways",
+   "concept": "Cerebellum",
+   "strength": "helpful",
+   "reason": "Spinocerebellar tracts carry proprioception"
+  },
+  {
+   "prerequisite": "Cerebral white matter",
+   "concept": "Basal ganglia",
+   "strength": "helpful",
+   "reason": "Internal capsule runs between basal ganglia"
+  },
+  {
+   "prerequisite": "Antenatal care",
+   "concept": "Prelabour rupture of membranes",
+   "strength": "helpful",
+   "reason": "PROM is detected and managed in antenatal care"
+  },
+  {
+   "prerequisite": "Prelabour rupture of membranes",
+   "concept": "Preterm labour",
+   "strength": "helpful",
+   "reason": "Preterm PROM often triggers preterm labour"
+  },
+  {
+   "prerequisite": "Postmenopausal bleeding",
+   "concept": "Endometrial carcinoma",
+   "strength": "essential",
+   "reason": "Postmenopausal bleeding is the cardinal symptom"
+  },
+  {
+   "prerequisite": "Gynaecological history and examination",
+   "concept": "Ovarian tumours",
+   "strength": "helpful",
+   "reason": "Pelvic mass found on examination"
+  }
+ ]
+}

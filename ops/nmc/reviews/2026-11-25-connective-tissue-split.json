@@ -1,0 +1,55 @@
+{
+ "reviewId": "2026-11-25-connective-tissue-split",
+ "status": "proposed-not-applied",
+ "why": "'Connective tissue disorders' joins two unrelated meanings: heritable matrix-protein disorders (biochemistry) and systemic autoimmune rheumatic diseases (medicine). Mastery on one says nothing about the other.",
+ "current": {
+  "label": "Connective tissue disorders",
+  "nmcRows": [
+   "BC6.2",
+   "GM7.7",
+   "GM7.17"
+  ]
+ },
+ "proposed": [
+  {
+   "label": "Heritable connective tissue disorders",
+   "aliases": [
+    "Marfan syndrome",
+    "Ehlers-Danlos syndrome",
+    "Osteogenesis imperfecta",
+    "Collagen disorders"
+   ],
+   "subjects": [
+    "biochemistry"
+   ],
+   "nmcRows": [
+    "BC6.2"
+   ],
+   "note": "Defects in collagen, fibrillin and other matrix proteins."
+  },
+  {
+   "label": "Systemic autoimmune rheumatic diseases",
+   "aliases": [
+    "Connective tissue diseases",
+    "Systemic sclerosis",
+    "Sjogren syndrome",
+    "Inflammatory myositis",
+    "Mixed connective tissue disease"
+   ],
+   "subjects": [
+    "medicine"
+   ],
+   "nmcRows": [
+    "GM7.7",
+    "GM7.17"
+   ],
+   "note": "Keeps the existing concept identity (renamed), since the medicine rows are the majority meaning."
+  }
+ ],
+ "toApply": [
+  "Owner go-ahead (production identity change: one new accepted concept identity plus a label/alias revision of the existing one).",
+  "Accept the new identity through the authenticated concept-batch workflow; rename the existing identity via concept-identity-edits.",
+  "Rebind BC6.2's objective to the new concept in the registry (version bump), rebuild layers and preview, repin."
+ ],
+ "layerEffects": "Two prerequisite links name it: Autoimmunity -> it (moves to Systemic autoimmune rheumatic diseases) and Extracellular matrix -> it (moves to Heritable connective tissue disorders). No confusion, misconception or presentation link names it."
+}

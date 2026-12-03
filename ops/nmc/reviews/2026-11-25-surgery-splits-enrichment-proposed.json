@@ -1,0 +1,2167 @@
+{
+ "schemaVersion": 1,
+ "proposalId": "nmc-surgery-splits-enrichment-proposed-2026-11-25",
+ "status": "APPLIED 2026-11-25 after owner go-ahead (21:50 IST): batch nmc-surgery-concepts-splits-v1-20261125 accepted (74 new identities; Oesophageal cancer reused; Chronic pancreatitis is an alias of Pancreatitis, so its items attach to Pancreatitis). AI-drafted; not faculty reviewed.",
+ "umbrellas": {
+  "Oesophageal cancer": "Oesophageal disorders",
+  "Infantile hypertrophic pyloric stenosis": "Surgical disorders of the stomach",
+  "Intestinal obstruction": "Surgical bowel disorders",
+  "Intussusception": "Surgical bowel disorders",
+  "Volvulus": "Surgical bowel disorders",
+  "Haemorrhoids": "Anorectal disorders",
+  "Anal fissure": "Anorectal disorders",
+  "Fistula-in-ano": "Anorectal disorders",
+  "Pilonidal sinus": "Skin and soft tissue infections",
+  "Liver abscess": "Liver",
+  "Hydatid disease": "Liver",
+  "Cholangiocarcinoma": "Biliary tract disease",
+  "Diabetic foot": "Gangrene",
+  "Abdominal trauma": "Soft tissue injuries",
+  "Skin grafts and flaps": "Wound care",
+  "Hypertrophic scars and keloids": "Wound healing",
+  "Lipoma": "Skin tumours",
+  "Epidermoid cyst": "Skin tumours",
+  "Dermoid cyst": "Skin tumours",
+  "Chronic ulcers": "Wound care",
+  "Necrotising fasciitis": "Skin and soft tissue infections",
+  "Gas gangrene": "Gangrene",
+  "Inguinal hernia": "Hernia",
+  "Femoral hernia": "Hernia",
+  "Ventral hernias": "Hernia",
+  "Perforated peptic ulcer": "Surgical disorders of the stomach",
+  "Achalasia cardia": "Oesophageal disorders",
+  "Choledocholithiasis": "Biliary tract disease",
+  "Pancreatic pseudocyst": "Pancreatitis",
+  "Meckel diverticulum": "Surgical bowel disorders",
+  "Diverticular disease": "Surgical bowel disorders",
+  "Rectal prolapse": "Anorectal disorders",
+  "Anorectal malformations": "Rectum and anal canal",
+  "Tracheo-oesophageal fistula": "Oesophageal disorders",
+  "Thromboangiitis obliterans": "Peripheral arterial disease",
+  "Acute mesenteric ischaemia": "Surgical bowel disorders",
+  "Thyroglossal cyst": "Goitre",
+  "Branchial cyst": "Examination of a swelling",
+  "Cystic hygroma": "Examination of a swelling",
+  "Thyroidectomy": "Thyroid neoplasms",
+  "Phaeochromocytoma": "Adrenal tumours",
+  "Breast abscess": "Benign breast disease",
+  "Hypospadias": "Congenital urinary tract anomalies",
+  "Posterior urethral valves": "Congenital urinary tract anomalies",
+  "Pneumothorax": "Chest trauma",
+  "Haemothorax": "Chest trauma",
+  "Flail chest": "Chest trauma",
+  "Extradural haematoma": "Head injury",
+  "Subdural haematoma": "Head injury",
+  "Compartment syndrome": "Soft tissue injuries",
+  "Acute limb ischaemia": "Peripheral arterial disease",
+  "Inhalation injury": "Burns",
+  "Urological trauma": "Haematuria",
+  "Haemangioma and vascular malformations": "Skin tumours",
+  "Neurofibroma": "Skin tumours",
+  "Ganglion": "Examination of a swelling",
+  "Furuncle and carbuncle": "Skin and soft tissue infections",
+  "Oral premalignant lesions": "Head and neck cancer",
+  "Pleomorphic adenoma": "Salivary gland disorders",
+  "Sialolithiasis": "Salivary gland disorders",
+  "Solitary thyroid nodule": "Goitre",
+  "Fibroadenoma": "Benign breast disease",
+  "Fibrocystic change of the breast": "Benign breast disease",
+  "Nipple discharge": "Benign breast disease",
+  "Paget disease of the nipple": "Breast cancer",
+  "Gastric outlet obstruction": "Surgical disorders of the stomach",
+  "Hiatus hernia": "Oesophageal disorders",
+  "Short bowel syndrome": "Surgical bowel disorders",
+  "Appendicular mass and abscess": "Appendicitis",
+  "Anal canal carcinoma": "Anorectal disorders",
+  "Choledochal cyst": "Biliary tract disease",
+  "Acute cholangitis": "Biliary tract disease",
+  "Obstructive jaundice": "Biliary tract disease",
+  "Testicular torsion": "Acute scrotum",
+  "Epididymo-orchitis": "Acute scrotum"
+ },
+ "links": [
+  {
+   "prerequisite": "Oesophagus",
+   "concept": "Oesophageal cancer",
+   "strength": "essential",
+   "reason": "Oesophageal anatomy and lymph drainage decide spread and resection"
+  },
+  {
+   "prerequisite": "Stomach",
+   "concept": "Infantile hypertrophic pyloric stenosis",
+   "strength": "helpful",
+   "reason": "Pyloric anatomy explains the obstruction"
+  },
+  {
+   "prerequisite": "Acid-base disorders",
+   "concept": "Infantile hypertrophic pyloric stenosis",
+   "strength": "helpful",
+   "reason": "Hypochloraemic alkalosis must be corrected before pyloromyotomy"
+  },
+  {
+   "prerequisite": "Small and large intestine",
+   "concept": "Intestinal obstruction",
+   "strength": "essential",
+   "reason": "The level of obstruction is identified from bowel anatomy and X-ray pattern"
+  },
+  {
+   "prerequisite": "Intestinal obstruction",
+   "concept": "Intussusception",
+   "strength": "helpful",
+   "reason": "Intussusception is a cause of obstruction in infants"
+  },
+  {
+   "prerequisite": "Intestinal obstruction",
+   "concept": "Volvulus",
+   "strength": "helpful",
+   "reason": "Volvulus is a closed-loop cause of obstruction"
+  },
+  {
+   "prerequisite": "Hernia",
+   "concept": "Intestinal obstruction",
+   "strength": "helpful",
+   "reason": "Obstructed hernia is a common cause of small bowel obstruction"
+  },
+  {
+   "prerequisite": "Rectum and anal canal",
+   "concept": "Haemorrhoids",
+   "strength": "essential",
+   "reason": "Internal vs external haemorrhoids are defined by the dentate line"
+  },
+  {
+   "prerequisite": "Rectum and anal canal",
+   "concept": "Anal fissure",
+   "strength": "essential",
+   "reason": "Fissures lie below the dentate line, explaining the pain"
+  },
+  {
+   "prerequisite": "Rectum and anal canal",
+   "concept": "Fistula-in-ano",
+   "strength": "essential",
+   "reason": "Fistulas are classified by their course relative to the sphincters"
+  },
+  {
+   "prerequisite": "Skin and soft tissue infections",
+   "concept": "Pilonidal sinus",
+   "strength": "helpful",
+   "reason": "Pilonidal abscess is a skin and soft tissue infection of the natal cleft"
+  },
+  {
+   "prerequisite": "Liver",
+   "concept": "Liver abscess",
+   "strength": "essential",
+   "reason": "Liver anatomy guides drainage of an abscess"
+  },
+  {
+   "prerequisite": "Amoebiasis",
+   "concept": "Liver abscess",
+   "strength": "helpful",
+   "reason": "Amoebic liver abscess follows intestinal amoebiasis"
+  },
+  {
+   "prerequisite": "Liver",
+   "concept": "Hydatid disease",
+   "strength": "essential",
+   "reason": "The liver is the commonest site of hydatid cysts"
+  },
+  {
+   "prerequisite": "Biliary tract disease",
+   "concept": "Cholangiocarcinoma",
+   "strength": "essential",
+   "reason": "Cholangiocarcinoma presents as malignant biliary obstruction"
+  },
+  {
+   "prerequisite": "Diabetic complications",
+   "concept": "Diabetic foot",
+   "strength": "essential",
+   "reason": "Neuropathy and vasculopathy cause diabetic foot"
+  },
+  {
+   "prerequisite": "Peripheral arterial disease",
+   "concept": "Diabetic foot",
+   "strength": "helpful",
+   "reason": "Ischaemia is a key component of diabetic foot"
+  },
+  {
+   "prerequisite": "Diabetic foot",
+   "concept": "Amputation",
+   "strength": "helpful",
+   "reason": "Diabetic foot is a leading cause of lower limb amputation"
+  },
+  {
+   "prerequisite": "Prehospital trauma care",
+   "concept": "Abdominal trauma",
+   "strength": "essential",
+   "reason": "Abdominal injury is assessed within the primary survey (circulation)"
+  },
+  {
+   "prerequisite": "Abdominal trauma",
+   "concept": "Peritonitis",
+   "strength": "helpful",
+   "reason": "Hollow viscus injury causes peritonitis"
+  },
+  {
+   "prerequisite": "Wound healing",
+   "concept": "Skin grafts and flaps",
+   "strength": "essential",
+   "reason": "Graft take depends on wound bed and healing"
+  },
+  {
+   "prerequisite": "Skin grafts and flaps",
+   "concept": "Burns",
+   "strength": "helpful",
+   "reason": "Deep burns are closed with skin grafts"
+  },
+  {
+   "prerequisite": "Wound healing",
+   "concept": "Hypertrophic scars and keloids",
+   "strength": "essential",
+   "reason": "Abnormal scars come from excess collagen in the remodelling phase"
+  },
+  {
+   "prerequisite": "Examination of a swelling",
+   "concept": "Lipoma",
+   "strength": "essential",
+   "reason": "Lipoma is recognised by examination (soft, lobulated, slip sign)"
+  },
+  {
+   "prerequisite": "Examination of a swelling",
+   "concept": "Epidermoid cyst",
+   "strength": "essential",
+   "reason": "A punctum and attachment to skin are found on examination"
+  },
+  {
+   "prerequisite": "Examination of a swelling",
+   "concept": "Dermoid cyst",
+   "strength": "essential",
+   "reason": "A dermoid is a deep, non-tender cystic swelling at a line of fusion, found on examination"
+  },
+  {
+   "prerequisite": "Wound healing",
+   "concept": "Chronic ulcers",
+   "strength": "essential",
+   "reason": "Chronic ulcers are wounds that fail to heal"
+  },
+  {
+   "prerequisite": "Lower limb venous system",
+   "concept": "Chronic ulcers",
+   "strength": "helpful",
+   "reason": "Venous hypertension causes the commonest leg ulcers"
+  },
+  {
+   "prerequisite": "Skin and soft tissue infections",
+   "concept": "Necrotising fasciitis",
+   "strength": "essential",
+   "reason": "Necrotising fasciitis is the most severe soft tissue infection"
+  },
+  {
+   "prerequisite": "Clostridial infections",
+   "concept": "Gas gangrene",
+   "strength": "essential",
+   "reason": "Gas gangrene is clostridial myonecrosis"
+  },
+  {
+   "prerequisite": "Inguinal canal",
+   "concept": "Inguinal hernia",
+   "strength": "essential",
+   "reason": "Direct and indirect hernias are defined by the inguinal canal and inferior epigastric vessels"
+  },
+  {
+   "prerequisite": "Femoral triangle",
+   "concept": "Femoral hernia",
+   "strength": "essential",
+   "reason": "Femoral hernia passes through the femoral canal in the femoral triangle"
+  },
+  {
+   "prerequisite": "Hernia",
+   "concept": "Ventral hernias",
+   "strength": "helpful",
+   "reason": "Ventral hernias share hernia principles (sac, neck, contents, complications)"
+  },
+  {
+   "prerequisite": "Peptic ulcer disease",
+   "concept": "Perforated peptic ulcer",
+   "strength": "essential",
+   "reason": "Perforation is a complication of peptic ulcer disease"
+  },
+  {
+   "prerequisite": "Perforated peptic ulcer",
+   "concept": "Peritonitis",
+   "strength": "helpful",
+   "reason": "Perforation causes chemical then bacterial peritonitis"
+  },
+  {
+   "prerequisite": "Oesophagus",
+   "concept": "Achalasia cardia",
+   "strength": "essential",
+   "reason": "Achalasia is failure of lower oesophageal sphincter relaxation and peristalsis"
+  },
+  {
+   "prerequisite": "Gallstones",
+   "concept": "Choledocholithiasis",
+   "strength": "essential",
+   "reason": "Most CBD stones pass from the gallbladder"
+  },
+  {
+   "prerequisite": "Choledocholithiasis",
+   "concept": "Pancreatitis",
+   "strength": "helpful",
+   "reason": "Stones in the CBD cause gallstone pancreatitis"
+  },
+  {
+   "prerequisite": "Pancreatitis",
+   "concept": "Pancreatic pseudocyst",
+   "strength": "essential",
+   "reason": "A pseudocyst forms after acute pancreatitis (after about 4 weeks)"
+  },
+  {
+   "prerequisite": "Small and large intestine",
+   "concept": "Meckel diverticulum",
+   "strength": "helpful",
+   "reason": "Meckel diverticulum is on the antimesenteric ileum about 60 cm from the ileocaecal valve"
+  },
+  {
+   "prerequisite": "Small and large intestine",
+   "concept": "Diverticular disease",
+   "strength": "helpful",
+   "reason": "Diverticula form at weak points where vessels enter the colonic wall, mostly sigmoid"
+  },
+  {
+   "prerequisite": "Rectum and anal canal",
+   "concept": "Rectal prolapse",
+   "strength": "essential",
+   "reason": "Prolapse involves rectal wall layers and pelvic floor support"
+  },
+  {
+   "prerequisite": "Rectum and anal canal",
+   "concept": "Anorectal malformations",
+   "strength": "essential",
+   "reason": "High vs low malformations are defined by the levator ani"
+  },
+  {
+   "prerequisite": "Oesophagus",
+   "concept": "Tracheo-oesophageal fistula",
+   "strength": "helpful",
+   "reason": "TOF results from failed separation of the foregut into trachea and oesophagus"
+  },
+  {
+   "prerequisite": "Peripheral arterial disease",
+   "concept": "Thromboangiitis obliterans",
+   "strength": "helpful",
+   "reason": "Buerger disease is a non-atherosclerotic cause of limb ischaemia in young smokers"
+  },
+  {
+   "prerequisite": "Small and large intestine",
+   "concept": "Acute mesenteric ischaemia",
+   "strength": "essential",
+   "reason": "Bowel blood supply (SMA territory) explains the ischaemic segment"
+  },
+  {
+   "prerequisite": "Thyroid gland",
+   "concept": "Thyroglossal cyst",
+   "strength": "essential",
+   "reason": "The cyst lies along the thyroid's path of descent from the foramen caecum"
+  },
+  {
+   "prerequisite": "Examination of a swelling",
+   "concept": "Branchial cyst",
+   "strength": "essential",
+   "reason": "A branchial cyst lies at the anterior border of sternocleidomastoid, upper third"
+  },
+  {
+   "prerequisite": "Examination of a swelling",
+   "concept": "Cystic hygroma",
+   "strength": "essential",
+   "reason": "Cystic hygroma is a soft, brilliantly transilluminant neck swelling"
+  },
+  {
+   "prerequisite": "Thyroid gland",
+   "concept": "Thyroidectomy",
+   "strength": "essential",
+   "reason": "Recurrent laryngeal nerve and parathyroid relations decide safe thyroidectomy"
+  },
+  {
+   "prerequisite": "Thyroidectomy",
+   "concept": "Hypoparathyroidism",
+   "strength": "helpful",
+   "reason": "Thyroidectomy is the commonest cause of hypoparathyroidism"
+  },
+  {
+   "prerequisite": "Adrenal gland",
+   "concept": "Phaeochromocytoma",
+   "strength": "essential",
+   "reason": "Phaeochromocytoma is a tumour of the adrenal medulla"
+  },
+  {
+   "prerequisite": "Breast",
+   "concept": "Breast abscess",
+   "strength": "helpful",
+   "reason": "Breast anatomy guides drainage of an abscess"
+  },
+  {
+   "prerequisite": "Congenital urinary tract anomalies",
+   "concept": "Hypospadias",
+   "strength": "helpful",
+   "reason": "Hypospadias is a congenital anomaly of the urethra"
+  },
+  {
+   "prerequisite": "Congenital urinary tract anomalies",
+   "concept": "Posterior urethral valves",
+   "strength": "helpful",
+   "reason": "Valves are a congenital cause of bladder outlet obstruction in boys"
+  },
+  {
+   "prerequisite": "Posterior urethral valves",
+   "concept": "Hydronephrosis",
+   "strength": "helpful",
+   "reason": "Valves cause bilateral hydronephrosis"
+  },
+  {
+   "prerequisite": "Chest trauma",
+   "concept": "Pneumothorax",
+   "strength": "essential",
+   "reason": "Pneumothorax is a key chest injury in the primary survey"
+  },
+  {
+   "prerequisite": "Chest trauma",
+   "concept": "Haemothorax",
+   "strength": "essential",
+   "reason": "Haemothorax is a key chest injury in the primary survey"
+  },
+  {
+   "prerequisite": "Chest trauma",
+   "concept": "Flail chest",
+   "strength": "essential",
+   "reason": "Flail chest follows multiple rib fractures"
+  },
+  {
+   "prerequisite": "Head injury",
+   "concept": "Extradural haematoma",
+   "strength": "essential",
+   "reason": "Extradural haematoma is a key traumatic brain injury"
+  },
+  {
+   "prerequisite": "Head injury",
+   "concept": "Subdural haematoma",
+   "strength": "essential",
+   "reason": "Subdural haematoma is a key traumatic brain injury"
+  },
+  {
+   "prerequisite": "Glasgow Coma Scale",
+   "concept": "Extradural haematoma",
+   "strength": "helpful",
+   "reason": "A falling GCS after a lucid interval signals expanding haematoma"
+  },
+  {
+   "prerequisite": "Soft tissue injuries",
+   "concept": "Compartment syndrome",
+   "strength": "helpful",
+   "reason": "Crush and fractures raise compartment pressure"
+  },
+  {
+   "prerequisite": "Peripheral vascular examination",
+   "concept": "Acute limb ischaemia",
+   "strength": "essential",
+   "reason": "Pulses and the six Ps diagnose acute ischaemia"
+  },
+  {
+   "prerequisite": "Cardiac arrhythmias",
+   "concept": "Acute limb ischaemia",
+   "strength": "helpful",
+   "reason": "Atrial fibrillation is the commonest source of limb emboli"
+  },
+  {
+   "prerequisite": "Burns",
+   "concept": "Inhalation injury",
+   "strength": "essential",
+   "reason": "Inhalation injury is assessed in every burn in a closed space"
+  },
+  {
+   "prerequisite": "Airway management",
+   "concept": "Inhalation injury",
+   "strength": "helpful",
+   "reason": "Airway burns may need early intubation before swelling"
+  },
+  {
+   "prerequisite": "Haematuria",
+   "concept": "Urological trauma",
+   "strength": "helpful",
+   "reason": "Haematuria after trauma points to renal or bladder injury"
+  },
+  {
+   "prerequisite": "Examination of a swelling",
+   "concept": "Haemangioma and vascular malformations",
+   "strength": "essential",
+   "reason": "Compressibility and colour are found on examination"
+  },
+  {
+   "prerequisite": "Examination of a swelling",
+   "concept": "Neurofibroma",
+   "strength": "essential",
+   "reason": "Neurofibromas move across but not along the nerve"
+  },
+  {
+   "prerequisite": "Examination of a swelling",
+   "concept": "Ganglion",
+   "strength": "essential",
+   "reason": "A ganglion is a tense cystic swelling near a joint or tendon sheath"
+  },
+  {
+   "prerequisite": "Skin and soft tissue infections",
+   "concept": "Furuncle and carbuncle",
+   "strength": "essential",
+   "reason": "Boils and carbuncles are staphylococcal skin infections"
+  },
+  {
+   "prerequisite": "Oral premalignant lesions",
+   "concept": "Oral cancer",
+   "strength": "essential",
+   "reason": "Leukoplakia, erythroplakia and submucous fibrosis can progress to oral cancer"
+  },
+  {
+   "prerequisite": "Salivary gland disorders",
+   "concept": "Pleomorphic adenoma",
+   "strength": "essential",
+   "reason": "Pleomorphic adenoma is the commonest salivary tumour"
+  },
+  {
+   "prerequisite": "Salivary gland disorders",
+   "concept": "Sialolithiasis",
+   "strength": "essential",
+   "reason": "Stones are the commonest cause of salivary obstruction"
+  },
+  {
+   "prerequisite": "Thyroid gland",
+   "concept": "Solitary thyroid nodule",
+   "strength": "essential",
+   "reason": "Nodule work-up uses thyroid function and anatomy"
+  },
+  {
+   "prerequisite": "Solitary thyroid nodule",
+   "concept": "Thyroid neoplasms",
+   "strength": "helpful",
+   "reason": "A nodule is evaluated to find or exclude thyroid cancer"
+  },
+  {
+   "prerequisite": "Breast examination",
+   "concept": "Fibroadenoma",
+   "strength": "essential",
+   "reason": "A fibroadenoma is found as a mobile breast lump"
+  },
+  {
+   "prerequisite": "Breast",
+   "concept": "Fibrocystic change of the breast",
+   "strength": "helpful",
+   "reason": "Cyclical hormonal changes in breast tissue explain fibrocystic change"
+  },
+  {
+   "prerequisite": "Breast",
+   "concept": "Nipple discharge",
+   "strength": "essential",
+   "reason": "Duct anatomy explains single- vs multiple-duct discharge"
+  },
+  {
+   "prerequisite": "Breast examination",
+   "concept": "Paget disease of the nipple",
+   "strength": "helpful",
+   "reason": "Nipple changes are found on breast examination"
+  },
+  {
+   "prerequisite": "Paget disease of the nipple",
+   "concept": "Breast cancer",
+   "strength": "helpful",
+   "reason": "Paget disease of the nipple signals underlying carcinoma"
+  },
+  {
+   "prerequisite": "Peptic ulcer disease",
+   "concept": "Gastric outlet obstruction",
+   "strength": "helpful",
+   "reason": "Chronic duodenal ulcer scarring causes outlet obstruction"
+  },
+  {
+   "prerequisite": "Gastric carcinoma",
+   "concept": "Gastric outlet obstruction",
+   "strength": "helpful",
+   "reason": "Antral cancer is the commonest adult cause of outlet obstruction"
+  },
+  {
+   "prerequisite": "Oesophagus",
+   "concept": "Hiatus hernia",
+   "strength": "essential",
+   "reason": "The oesophageal hiatus anatomy explains sliding and rolling hernias"
+  },
+  {
+   "prerequisite": "Hiatus hernia",
+   "concept": "Gastro-oesophageal reflux disease",
+   "strength": "helpful",
+   "reason": "Sliding hiatus hernia promotes reflux"
+  },
+  {
+   "prerequisite": "Small and large intestine",
+   "concept": "Short bowel syndrome",
+   "strength": "essential",
+   "reason": "Remaining length and ileocaecal valve decide adaptation"
+  },
+  {
+   "prerequisite": "Nutritional support",
+   "concept": "Short bowel syndrome",
+   "strength": "helpful",
+   "reason": "Short bowel syndrome needs parenteral then enteral nutrition"
+  },
+  {
+   "prerequisite": "Appendicitis",
+   "concept": "Appendicular mass and abscess",
+   "strength": "essential",
+   "reason": "An appendicular mass follows walled-off appendicitis"
+  },
+  {
+   "prerequisite": "Rectum and anal canal",
+   "concept": "Anal canal carcinoma",
+   "strength": "essential",
+   "reason": "Below the dentate line cancers are squamous and drain to inguinal nodes"
+  },
+  {
+   "prerequisite": "Biliary tract disease",
+   "concept": "Choledochal cyst",
+   "strength": "helpful",
+   "reason": "Choledochal cyst is a congenital biliary dilatation"
+  },
+  {
+   "prerequisite": "Biliary tract disease",
+   "concept": "Acute cholangitis",
+   "strength": "essential",
+   "reason": "Cholangitis is infection behind biliary obstruction"
+  },
+  {
+   "prerequisite": "Biliary tract disease",
+   "concept": "Obstructive jaundice",
+   "strength": "essential",
+   "reason": "Obstructive jaundice comes from blocked bile flow"
+  },
+  {
+   "prerequisite": "Obstructive jaundice",
+   "concept": "Acute cholangitis",
+   "strength": "helpful",
+   "reason": "Infected obstructed bile causes cholangitis"
+  },
+  {
+   "prerequisite": "Testis and epididymis",
+   "concept": "Testicular torsion",
+   "strength": "essential",
+   "reason": "The bell-clapper deformity allows the testis to twist"
+  },
+  {
+   "prerequisite": "Testis and epididymis",
+   "concept": "Epididymo-orchitis",
+   "strength": "helpful",
+   "reason": "Infection spreads along the vas to the epididymis"
+  }
+ ],
+ "misconceptions": [
+  {
+   "c": "Oesophageal cancer",
+   "m": "Squamous cell carcinoma is the commonest oesophageal cancer everywhere and arises in the lower third.",
+   "fix": "Squamous cancer predominates in India and mostly affects the middle third; adenocarcinoma arises in the lower third from Barrett oesophagus.",
+   "k": "confusion"
+  },
+  {
+   "c": "Infantile hypertrophic pyloric stenosis",
+   "m": "Vomiting in pyloric stenosis is bile-stained.",
+   "fix": "It is non-bilious projectile vomiting at 2–8 weeks; bilious vomiting in a neonate suggests malrotation with volvulus, a surgical emergency.",
+   "k": "red-flag"
+  },
+  {
+   "c": "Intestinal obstruction",
+   "m": "Passing flatus rules out intestinal obstruction.",
+   "fix": "Early or partial and high small bowel obstruction may still pass flatus and stool from the distal bowel.",
+   "k": "overgeneralisation"
+  },
+  {
+   "c": "Intussusception",
+   "m": "Every child with intussusception needs a laparotomy.",
+   "fix": "Most are reduced by ultrasound-guided hydrostatic or air enema; surgery is for failed reduction, perforation or peritonitis.",
+   "k": "management"
+  },
+  {
+   "c": "Volvulus",
+   "m": "Sigmoid volvulus always needs emergency resection.",
+   "fix": "Uncomplicated sigmoid volvulus is first decompressed endoscopically, followed by elective resection; gangrene or perforation needs emergency surgery.",
+   "k": "management"
+  },
+  {
+   "c": "Haemorrhoids",
+   "m": "Internal haemorrhoids are painful.",
+   "fix": "Internal haemorrhoids lie above the dentate line and bleed painlessly; pain suggests thrombosed external haemorrhoids or fissure.",
+   "k": "reversed"
+  },
+  {
+   "c": "Anal fissure",
+   "m": "Chronic anal fissures should be treated first by surgery.",
+   "fix": "First line is stool softeners, sitz baths and topical nitrate or calcium-channel blocker; lateral internal sphincterotomy is for failure.",
+   "k": "management",
+   "gs": true
+  },
+  {
+   "c": "Fistula-in-ano",
+   "m": "All fistulas can be treated by simply laying them open.",
+   "fix": "Laying open suits low fistulas; high fistulas involving much sphincter need seton or sphincter-sparing surgery to avoid incontinence.",
+   "k": "overgeneralisation"
+  },
+  {
+   "c": "Pilonidal sinus",
+   "m": "Pilonidal sinus is a congenital lesion.",
+   "fix": "It is mainly acquired: hairs penetrate the skin of the natal cleft, causing a foreign-body reaction and infection.",
+   "k": "mechanism"
+  },
+  {
+   "c": "Liver abscess",
+   "m": "Every amoebic liver abscess must be drained.",
+   "fix": "Most respond to metronidazole alone; aspiration is for large, left-lobe or non-responding abscesses or imminent rupture.",
+   "k": "management"
+  },
+  {
+   "c": "Hydatid disease",
+   "m": "A hydatid cyst should be aspirated with a needle for diagnosis.",
+   "fix": "Diagnostic aspiration risks anaphylaxis and spread; diagnosis is by imaging and serology, treatment by albendazole with PAIR or surgery.",
+   "k": "red-flag"
+  },
+  {
+   "c": "Cholangiocarcinoma",
+   "m": "Painless jaundice with a palpable gallbladder always means pancreatic cancer.",
+   "fix": "Distal cholangiocarcinoma and periampullary tumours cause the same picture; hilar tumours give jaundice without a palpable gallbladder.",
+   "k": "overgeneralisation"
+  },
+  {
+   "c": "Diabetic foot",
+   "m": "A diabetic foot ulcer is mainly an infection problem.",
+   "fix": "Neuropathy, ischaemia, pressure and infection all contribute; offloading and revascularisation matter as much as antibiotics.",
+   "k": "overgeneralisation"
+  },
+  {
+   "c": "Abdominal trauma",
+   "m": "A normal FAST scan rules out abdominal injury.",
+   "fix": "FAST misses hollow viscus, retroperitoneal and small solid organ injuries; stable patients need CT, unstable patients with positive FAST go to laparotomy.",
+   "k": "test-interpretation"
+  },
+  {
+   "c": "Skin grafts and flaps",
+   "m": "A skin graft brings its own blood supply.",
+   "fix": "A graft has no blood supply and depends on the wound bed (imbibition, then inosculation); a flap carries its own blood supply.",
+   "k": "confusion"
+  },
+  {
+   "c": "Hypertrophic scars and keloids",
+   "m": "Keloids stay within the original wound.",
+   "fix": "Hypertrophic scars stay within the wound and may regress; keloids extend beyond it, do not regress and often recur after excision.",
+   "k": "reversed"
+  },
+  {
+   "c": "Lipoma",
+   "m": "Lipomas are often malignant and must always be excised.",
+   "fix": "Lipomas are benign and excised for symptoms or cosmesis; rapid growth, size over 5 cm, deep location or pain suggest liposarcoma and need imaging and biopsy.",
+   "k": "red-flag"
+  },
+  {
+   "c": "Epidermoid cyst",
+   "m": "Sebaceous cysts arise from sebaceous glands.",
+   "fix": "Most are epidermoid cysts from the hair follicle infundibulum lined by keratinising epithelium; the punctum is characteristic.",
+   "k": "mechanism"
+  },
+  {
+   "c": "Dermoid cyst",
+   "m": "All dermoid cysts are congenital.",
+   "fix": "Sequestration dermoids are congenital (lines of fusion); implantation dermoids follow trauma that drives epidermis under the skin.",
+   "k": "overgeneralisation"
+  },
+  {
+   "c": "Chronic ulcers",
+   "m": "A non-healing ulcer is always venous or arterial.",
+   "fix": "Biopsy the edge of any long-standing or atypical ulcer: Marjolin ulcer is SCC in a chronic scar or ulcer.",
+   "k": "red-flag"
+  },
+  {
+   "c": "Necrotising fasciitis",
+   "m": "Necrotising fasciitis is diagnosed when skin becomes black.",
+   "fix": "Early signs are pain out of proportion to skin findings, tense oedema and systemic toxicity; skin necrosis is late. Surgery must not wait for imaging.",
+   "k": "red-flag"
+  },
+  {
+   "c": "Gas gangrene",
+   "m": "Crepitus is needed to diagnose gas gangrene.",
+   "fix": "Severe pain and rapid toxicity come first; crepitus may be late. Treat with urgent debridement, penicillin and clindamycin.",
+   "k": "sequence"
+  },
+  {
+   "c": "Inguinal hernia",
+   "m": "Indirect hernias lie medial to the inferior epigastric vessels.",
+   "fix": "Indirect hernias are lateral to the inferior epigastric vessels (through the deep ring); direct hernias are medial (Hesselbach triangle).",
+   "k": "reversed"
+  },
+  {
+   "c": "Femoral hernia",
+   "m": "Femoral hernia is commonest in men.",
+   "fix": "Femoral hernia is commoner in women (though inguinal is still the commonest hernia in women); it has a high risk of strangulation, so repair early.",
+   "k": "reversed"
+  },
+  {
+   "c": "Ventral hernias",
+   "m": "Paraumbilical hernias in adults usually close by themselves like infant umbilical hernias.",
+   "fix": "Infant umbilical hernias often close by about 2–4 years; adult paraumbilical hernias do not and risk incarceration.",
+   "k": "confusion"
+  },
+  {
+   "c": "Perforated peptic ulcer",
+   "m": "Absent free gas on erect X-ray rules out perforation.",
+   "fix": "Free gas is absent in a fair share of cases; CT is more sensitive when clinical suspicion is high.",
+   "k": "test-interpretation"
+  },
+  {
+   "c": "Achalasia cardia",
+   "m": "Achalasia gives dysphagia to solids first like cancer.",
+   "fix": "Achalasia gives dysphagia to solids and liquids from the start; pseudoachalasia from cancer must be excluded in older patients.",
+   "k": "confusion"
+  },
+  {
+   "c": "Choledocholithiasis",
+   "m": "A normal ultrasound excludes CBD stones.",
+   "fix": "Ultrasound misses many CBD stones; a dilated duct or abnormal liver tests need MRCP or EUS.",
+   "k": "test-interpretation"
+  },
+  {
+   "c": "Pancreatitis",
+   "m": "Serum amylase is high in chronic pancreatitis.",
+   "fix": "Amylase is often normal; diagnosis rests on imaging (calcification, duct changes) and function (faecal elastase).",
+   "k": "test-interpretation"
+  },
+  {
+   "c": "Pancreatic pseudocyst",
+   "m": "Every pseudocyst must be drained.",
+   "fix": "Many resolve; drainage is for symptoms, infection, enlargement or complications, after the wall matures.",
+   "k": "management"
+  },
+  {
+   "c": "Meckel diverticulum",
+   "m": "Meckel diverticulum bleeds because of colonic mucosa.",
+   "fix": "Bleeding comes from ectopic gastric mucosa causing ulceration of adjacent ileum; a technetium scan detects it.",
+   "k": "mechanism"
+  },
+  {
+   "c": "Diverticular disease",
+   "m": "Diverticular disease is common in the right colon in India as in the West.",
+   "fix": "Western diverticula are mostly sigmoid (pulsion); right-sided diverticula are commoner in Asians.",
+   "k": "overgeneralisation"
+  },
+  {
+   "c": "Rectal prolapse",
+   "m": "Rectal prolapse and prolapsed haemorrhoids look the same.",
+   "fix": "Full-thickness prolapse shows concentric rings; haemorrhoids show radial folds in separate segments.",
+   "k": "confusion"
+  },
+  {
+   "c": "Anorectal malformations",
+   "m": "A visible anal dimple means a low malformation.",
+   "fix": "Look for meconium on the perineum or in urine and use imaging (invertogram or cross-table prone lateral at 24 hours) to classify.",
+   "k": "test-interpretation"
+  },
+  {
+   "c": "Tracheo-oesophageal fistula",
+   "m": "Feeding a newborn with suspected oesophageal atresia confirms the diagnosis.",
+   "fix": "Feeding risks aspiration; diagnosis is by failure to pass a nasogastric tube, with the tube coiled in the upper pouch on X-ray.",
+   "k": "red-flag"
+  },
+  {
+   "c": "Thromboangiitis obliterans",
+   "m": "Buerger disease is managed mainly with bypass surgery.",
+   "fix": "Complete smoking cessation is the only treatment that halts it; bypass is rarely possible because distal vessels are involved.",
+   "k": "management"
+  },
+  {
+   "c": "Acute mesenteric ischaemia",
+   "m": "Mesenteric ischaemia causes marked abdominal tenderness early.",
+   "fix": "Early on, pain is severe but the abdomen is soft (pain out of proportion to signs); peritonism means infarction.",
+   "k": "red-flag"
+  },
+  {
+   "c": "Thyroglossal cyst",
+   "m": "A midline neck swelling that moves on swallowing must be thyroid.",
+   "fix": "A thyroglossal cyst also moves on tongue protrusion; check the thyroid is present before excision (Sistrunk operation).",
+   "k": "confusion"
+  },
+  {
+   "c": "Branchial cyst",
+   "m": "Branchial cysts present in infancy.",
+   "fix": "They usually present in young adults (20s), often after an upper respiratory infection.",
+   "k": "timing"
+  },
+  {
+   "c": "Cystic hygroma",
+   "m": "Cystic hygroma is a cyst of the thyroid.",
+   "fix": "It is a lymphatic malformation, usually in the posterior triangle in infants, brilliantly transilluminant.",
+   "k": "confusion"
+  },
+  {
+   "c": "Thyroidectomy",
+   "m": "Hoarseness after thyroidectomy is from the external laryngeal nerve.",
+   "fix": "Hoarseness is from recurrent laryngeal nerve injury; external laryngeal nerve injury causes loss of high pitch and voice fatigue.",
+   "k": "confusion"
+  },
+  {
+   "c": "Phaeochromocytoma",
+   "m": "Beta-blockers are started first in phaeochromocytoma.",
+   "fix": "Alpha-blockade must come first; beta-blockade alone causes unopposed alpha vasoconstriction and a hypertensive crisis.",
+   "k": "sequence"
+  },
+  {
+   "c": "Breast abscess",
+   "m": "Breastfeeding must stop when a breast abscess develops.",
+   "fix": "Continued feeding or expression helps drainage; abscess is treated by needle aspiration or incision with antibiotics.",
+   "k": "management",
+   "gs": true
+  },
+  {
+   "c": "Hypospadias",
+   "m": "Circumcision should be done before hypospadias repair.",
+   "fix": "Avoid circumcision: the foreskin is used in the repair, usually at 6–18 months.",
+   "k": "sequence"
+  },
+  {
+   "c": "Posterior urethral valves",
+   "m": "Posterior urethral valves occur in girls as well as boys.",
+   "fix": "They occur only in boys; MCU shows a dilated posterior urethra with a thick-walled bladder.",
+   "k": "fact"
+  },
+  {
+   "c": "Pneumothorax",
+   "m": "A chest drain is inserted in the second intercostal space in the mid-axillary line.",
+   "fix": "Chest drains go in the safe triangle (4th–5th intercostal space, mid-axillary line); 2nd space mid-clavicular is for needle decompression in older guidance.",
+   "k": "confusion",
+   "gs": true
+  },
+  {
+   "c": "Haemothorax",
+   "m": "Every haemothorax needs thoracotomy.",
+   "fix": "Most are managed with a chest drain; thoracotomy is for about 1,500 mL initial drainage or continuing loss of about 200 mL/h.",
+   "k": "management",
+   "gs": true
+  },
+  {
+   "c": "Flail chest",
+   "m": "The main problem in flail chest is the paradoxical movement.",
+   "fix": "Hypoxia mainly comes from the underlying pulmonary contusion; treat with analgesia, oxygen and ventilation as needed.",
+   "k": "mechanism"
+  },
+  {
+   "c": "Extradural haematoma",
+   "m": "Every extradural haematoma has a lucid interval.",
+   "fix": "Only about a third show the classic lucid interval; deterioration may be immediate.",
+   "k": "overgeneralisation"
+  },
+  {
+   "c": "Subdural haematoma",
+   "m": "Chronic subdural haematoma always follows a clear head injury.",
+   "fix": "Older people on anticoagulants or with alcohol use may recall no injury; it presents with slow confusion or falls.",
+   "k": "red-flag"
+  },
+  {
+   "c": "Compartment syndrome",
+   "m": "Absent pulses are needed to diagnose compartment syndrome.",
+   "fix": "Pulses are usually present; the earliest sign is pain out of proportion, worse on passive stretch. Treat by urgent fasciotomy.",
+   "k": "red-flag"
+  },
+  {
+   "c": "Acute limb ischaemia",
+   "m": "Acute limb ischaemia can wait for a routine vascular clinic.",
+   "fix": "It is an emergency: start heparin and revascularise within about 6 hours; paralysis and sensory loss mean threatened limb.",
+   "k": "red-flag"
+  },
+  {
+   "c": "Inhalation injury",
+   "m": "A normal oxygen saturation rules out carbon monoxide poisoning.",
+   "fix": "Pulse oximetry reads carboxyhaemoglobin as oxyhaemoglobin; measure carboxyhaemoglobin by co-oximetry and give 100% oxygen.",
+   "k": "test-interpretation"
+  },
+  {
+   "c": "Urological trauma",
+   "m": "A urinary catheter should be passed at once in every injured patient.",
+   "fix": "Blood at the meatus, a high-riding prostate or perineal bruising suggest urethral injury; do a retrograde urethrogram first.",
+   "k": "red-flag"
+  },
+  {
+   "c": "Haemangioma and vascular malformations",
+   "m": "Infantile haemangiomas and port-wine stains both fade with time.",
+   "fix": "Infantile haemangioma grows then involutes; vascular malformations (port-wine stain) grow with the child and do not regress.",
+   "k": "confusion"
+  },
+  {
+   "c": "Neurofibroma",
+   "m": "A neurofibroma can be enucleated without nerve damage like a schwannoma.",
+   "fix": "Neurofibromas grow within the nerve fibres; schwannomas sit eccentrically and can be shelled out.",
+   "k": "confusion"
+  },
+  {
+   "c": "Ganglion",
+   "m": "Hitting a ganglion with a heavy book is the recommended treatment.",
+   "fix": "Most ganglia are left alone or aspirated; excision is for symptoms, but recurrence is common.",
+   "k": "management"
+  },
+  {
+   "c": "Furuncle and carbuncle",
+   "m": "Recurrent boils need only repeated incision.",
+   "fix": "Check for diabetes and staphylococcal carriage; decolonise when recurrent.",
+   "k": "reasoning"
+  },
+  {
+   "c": "Oral premalignant lesions",
+   "m": "Leukoplakia is a diagnosis made on histology.",
+   "fix": "Leukoplakia is a clinical term for a white patch that cannot be rubbed off; biopsy shows the grade of dysplasia.",
+   "k": "concept"
+  },
+  {
+   "c": "Pleomorphic adenoma",
+   "m": "Pleomorphic adenoma can be shelled out safely.",
+   "fix": "Enucleation leaves pseudopod extensions and causes recurrence; superficial parotidectomy with facial nerve preservation is standard.",
+   "k": "management"
+  },
+  {
+   "c": "Sialolithiasis",
+   "m": "Salivary stones are commonest in the parotid gland.",
+   "fix": "About 80% are in the submandibular gland (alkaline, viscous saliva, uphill duct).",
+   "k": "reversed"
+  },
+  {
+   "c": "Solitary thyroid nodule",
+   "m": "A hot nodule needs FNAC to exclude cancer.",
+   "fix": "If TSH is low, a scan showing a hot nodule is rarely malignant and usually needs no FNAC; cold nodules with suspicious ultrasound need FNAC.",
+   "k": "test-interpretation",
+   "gs": true
+  },
+  {
+   "c": "Fibroadenoma",
+   "m": "Every fibroadenoma must be removed.",
+   "fix": "Small fibroadenomas confirmed on triple assessment can be watched; remove if large (over about 3–4 cm), growing or on request.",
+   "k": "management",
+   "gs": true
+  },
+  {
+   "c": "Fibrocystic change of the breast",
+   "m": "Painful breasts usually mean cancer.",
+   "fix": "Cyclical breast pain is usually fibrocystic change; still examine and image any lump.",
+   "k": "overgeneralisation"
+  },
+  {
+   "c": "Nipple discharge",
+   "m": "Milky discharge from both breasts suggests breast cancer.",
+   "fix": "Bilateral milky discharge suggests galactorrhoea (prolactin, drugs); single-duct bloody discharge needs investigation (papilloma or cancer).",
+   "k": "confusion"
+  },
+  {
+   "c": "Paget disease of the nipple",
+   "m": "Paget disease of the nipple is eczema that starts on the areola.",
+   "fix": "Paget disease starts on the nipple and spreads to the areola; eczema usually starts on the areola and is often bilateral.",
+   "k": "reversed"
+  },
+  {
+   "c": "Gastric outlet obstruction",
+   "m": "Gastric outlet obstruction in an adult is usually from pyloric stenosis like infants.",
+   "fix": "In adults the causes are peptic ulcer scarring and antral cancer; endoscopy and biopsy are essential.",
+   "k": "confusion"
+  },
+  {
+   "c": "Hiatus hernia",
+   "m": "Para-oesophageal hernia mainly causes reflux.",
+   "fix": "Rolling (para-oesophageal) hernias cause obstruction, bleeding and volvulus; sliding hernias cause reflux.",
+   "k": "confusion"
+  },
+  {
+   "c": "Short bowel syndrome",
+   "m": "Short bowel syndrome depends only on the length of bowel removed.",
+   "fix": "Remaining length, which segment is left (ileum adapts best) and keeping the ileocaecal valve and colon all matter.",
+   "k": "overgeneralisation"
+  },
+  {
+   "c": "Appendicular mass and abscess",
+   "m": "An appendicular mass needs immediate appendicectomy.",
+   "fix": "A mass is usually treated conservatively (Ochsner-Sherren) with interval assessment; an abscess is drained.",
+   "k": "management"
+  },
+  {
+   "c": "Anal canal carcinoma",
+   "m": "Anal canal carcinoma is treated first by abdominoperineal resection.",
+   "fix": "First-line is chemoradiotherapy (Nigro protocol); surgery is for residual or recurrent disease.",
+   "k": "management",
+   "gs": true
+  },
+  {
+   "c": "Choledochal cyst",
+   "m": "A choledochal cyst can be drained into the bowel without excision.",
+   "fix": "Cyst-enteric drainage leaves a high cancer risk; complete excision with hepaticojejunostomy is standard.",
+   "k": "management"
+  },
+  {
+   "c": "Acute cholangitis",
+   "m": "Cholangitis can be treated with antibiotics alone.",
+   "fix": "Antibiotics plus biliary drainage (ERCP) are needed; severe cholangitis needs urgent drainage.",
+   "k": "management",
+   "gs": true
+  },
+  {
+   "c": "Obstructive jaundice",
+   "m": "Itching in obstructive jaundice is from bilirubin in the skin.",
+   "fix": "Pruritus is from retained bile salts and other pruritogens, not bilirubin itself.",
+   "k": "mechanism"
+  },
+  {
+   "c": "Testicular torsion",
+   "m": "Testicular torsion happens only in adolescents.",
+   "fix": "It peaks in neonates and adolescents but can occur at any age; any acute scrotal pain is torsion until excluded.",
+   "k": "overgeneralisation"
+  },
+  {
+   "c": "Epididymo-orchitis",
+   "m": "Epididymo-orchitis is always sexually transmitted.",
+   "fix": "In young men STIs (chlamydia, gonorrhoea) are common; in older men urinary organisms; mumps causes orchitis.",
+   "k": "overgeneralisation"
+  }
+ ],
+ "recallPrompts": [
+  {
+   "c": "Oesophageal cancer",
+   "q": "Name the risk factors for squamous and adenocarcinoma of the oesophagus.",
+   "a": "Squamous: smoking, alcohol, hot beverages, achalasia, caustic stricture, Plummer-Vinson. Adenocarcinoma: GORD, Barrett oesophagus, obesity.",
+   "k": "recall"
+  },
+  {
+   "c": "Infantile hypertrophic pyloric stenosis",
+   "q": "State the classic features and treatment of pyloric stenosis.",
+   "a": "First-born boy at 2–8 weeks, projectile non-bilious vomiting, hungry baby, olive-shaped mass, visible peristalsis; hypochloraemic hypokalaemic alkalosis; ultrasound; correct fluids then Ramstedt pyloromyotomy.",
+   "k": "recall"
+  },
+  {
+   "c": "Intestinal obstruction",
+   "q": "Name the signs of strangulation in intestinal obstruction.",
+   "a": "Constant pain, fever, tachycardia, localised tenderness or peritonism, leucocytosis, raised lactate, and CT signs of ischaemia.",
+   "k": "recall"
+  },
+  {
+   "c": "Intussusception",
+   "q": "State the classic features of intussusception.",
+   "a": "Infant 6–18 months, episodic screaming with drawing up of legs, vomiting, red currant jelly stool, sausage-shaped mass; target sign on ultrasound.",
+   "k": "recall"
+  },
+  {
+   "c": "Volvulus",
+   "q": "Name the X-ray sign of sigmoid volvulus and the first treatment.",
+   "a": "Coffee bean (bent inner tube) sign arising from the pelvis; first-line endoscopic decompression with a flatus tube if no gangrene.",
+   "k": "recall"
+  },
+  {
+   "c": "Haemorrhoids",
+   "q": "Grade internal haemorrhoids.",
+   "a": "Grade 1 bleed only, grade 2 prolapse and reduce spontaneously, grade 3 need manual reduction, grade 4 permanently prolapsed.",
+   "k": "recall"
+  },
+  {
+   "c": "Anal fissure",
+   "q": "Where do anal fissures occur and what does an off-midline fissure suggest?",
+   "a": "Most are posterior midline (anterior in some women after childbirth); lateral or multiple fissures suggest Crohn disease, TB, HIV, syphilis or cancer.",
+   "k": "recall"
+  },
+  {
+   "c": "Fistula-in-ano",
+   "q": "State Goodsall's rule.",
+   "a": "With the patient in lithotomy, an external opening behind the transverse anal line opens via a curved track into the posterior midline; one in front runs straight radially into the canal.",
+   "k": "recall"
+  },
+  {
+   "c": "Pilonidal sinus",
+   "q": "Who typically gets pilonidal sinus and how is it treated?",
+   "a": "Young hairy men who sit a lot; abscess is drained off-midline; chronic disease is excised with off-midline closure or flap to reduce recurrence.",
+   "k": "recall"
+  },
+  {
+   "c": "Liver abscess",
+   "q": "How is an amoebic liver abscess diagnosed and treated?",
+   "a": "Ultrasound or CT (single right lobe lesion), positive amoebic serology; metronidazole followed by a luminal agent, aspiration if large or not responding.",
+   "k": "recall"
+  },
+  {
+   "c": "Hydatid disease",
+   "q": "Describe the life cycle of Echinococcus granulosus.",
+   "a": "Dogs are definitive hosts; sheep and humans are intermediate hosts infected by eggs in dog faeces; cysts form mainly in liver and lung.",
+   "k": "recall"
+  },
+  {
+   "c": "Cholangiocarcinoma",
+   "q": "Classify cholangiocarcinoma by site.",
+   "a": "Intrahepatic, perihilar (Klatskin tumour, Bismuth-Corlette types) and distal; risk factors include primary sclerosing cholangitis, choledochal cyst and liver flukes.",
+   "k": "recall"
+  },
+  {
+   "c": "Diabetic foot",
+   "q": "State the Wagner classification of diabetic foot.",
+   "a": "Grade 0 at-risk foot, 1 superficial ulcer, 2 deep ulcer to tendon or bone, 3 abscess or osteomyelitis, 4 forefoot gangrene, 5 whole-foot gangrene.",
+   "k": "recall"
+  },
+  {
+   "c": "Abdominal trauma",
+   "q": "How is a haemodynamically unstable patient with blunt abdominal trauma managed?",
+   "a": "Primary survey with resuscitation; FAST positive and unstable goes to laparotomy; stable patients have CT; solid organ injuries in stable patients are often managed non-operatively.",
+   "k": "apply",
+   "gs": true
+  },
+  {
+   "c": "Skin grafts and flaps",
+   "q": "Compare split- and full-thickness skin grafts.",
+   "a": "Split-thickness: epidermis plus part of dermis, takes easily, covers large areas, contracts more, donor site heals itself. Full-thickness: whole dermis, better colour and less contraction, small areas, donor site closed directly.",
+   "k": "explain"
+  },
+  {
+   "c": "Hypertrophic scars and keloids",
+   "q": "Outline the treatment of keloids.",
+   "a": "Pressure garments, silicone gel, intralesional steroid injection, cryotherapy; excision only combined with steroid or radiotherapy because recurrence is high.",
+   "k": "recall"
+  },
+  {
+   "c": "Lipoma",
+   "q": "State the clinical features of a lipoma.",
+   "a": "Soft, lobulated, mobile, painless subcutaneous swelling with a slip sign; fluctuation is not true; may be multiple (Dercum disease).",
+   "k": "recall"
+  },
+  {
+   "c": "Epidermoid cyst",
+   "q": "Name the complications of an epidermoid (sebaceous) cyst.",
+   "a": "Infection and abscess, ulceration (Cock's peculiar tumour mimics carcinoma), calcification, sebaceous horn, and rarely malignant change.",
+   "k": "recall"
+  },
+  {
+   "c": "Dermoid cyst",
+   "q": "Name the common sites of sequestration dermoid.",
+   "a": "External angular (outer eyebrow), midline of the nose and neck, and other lines of embryonic fusion; imaging checks intracranial extension.",
+   "k": "recall"
+  },
+  {
+   "c": "Chronic ulcers",
+   "q": "Compare venous, arterial and neuropathic ulcers.",
+   "a": "Venous: gaiter area, shallow, sloping edge, pigmentation. Arterial: toes and pressure points, punched out, painful, absent pulses. Neuropathic: sole and pressure points, painless, callus.",
+   "k": "recall"
+  },
+  {
+   "c": "Necrotising fasciitis",
+   "q": "How is necrotising fasciitis treated?",
+   "a": "Resuscitation, broad-spectrum IV antibiotics (including clindamycin), and urgent, repeated radical surgical debridement; LRINEC score supports but does not exclude.",
+   "k": "recall"
+  },
+  {
+   "c": "Gas gangrene",
+   "q": "Name the organism and toxin of gas gangrene.",
+   "a": "Clostridium perfringens; alpha toxin (lecithinase) destroys tissue and causes haemolysis.",
+   "k": "recall"
+  },
+  {
+   "c": "Inguinal hernia",
+   "q": "How is an indirect inguinal hernia told from a direct one at the bedside?",
+   "a": "Reduce the hernia and press over the deep ring (midway between ASIS and pubic tubercle, above the inguinal ligament): an indirect hernia is controlled, a direct one is not.",
+   "k": "recall"
+  },
+  {
+   "c": "Femoral hernia",
+   "q": "Describe the relation of femoral hernia to the pubic tubercle.",
+   "a": "A femoral hernia lies below and lateral to the pubic tubercle; an inguinal hernia is above and medial.",
+   "k": "recall"
+  },
+  {
+   "c": "Ventral hernias",
+   "q": "Name the risk factors for incisional hernia.",
+   "a": "Wound infection, obesity, poor closure technique, midline incisions, steroids, malnutrition, smoking and raised abdominal pressure.",
+   "k": "recall"
+  },
+  {
+   "c": "Perforated peptic ulcer",
+   "q": "Outline the management of perforated duodenal ulcer.",
+   "a": "Resuscitation, nasogastric suction, IV PPI and antibiotics, then laparoscopic or open omental patch repair and peritoneal lavage; H. pylori eradication afterwards.",
+   "k": "recall"
+  },
+  {
+   "c": "Achalasia cardia",
+   "q": "Name the tests that confirm achalasia.",
+   "a": "Barium swallow (bird beak), manometry (absent peristalsis, failed LES relaxation, gold standard), and endoscopy to exclude cancer.",
+   "k": "recall"
+  },
+  {
+   "c": "Choledocholithiasis",
+   "q": "How are CBD stones managed?",
+   "a": "ERCP with sphincterotomy and stone extraction, followed by cholecystectomy; laparoscopic CBD exploration is an alternative.",
+   "k": "recall"
+  },
+  {
+   "c": "Pancreatitis",
+   "q": "Name the features of tropical calcific pancreatitis.",
+   "a": "Young patients in South India, pain, diabetes (fibrocalculous pancreatic diabetes) and large ductal calculi, with high cancer risk.",
+   "k": "recall"
+  },
+  {
+   "c": "Pancreatic pseudocyst",
+   "q": "Define a pancreatic pseudocyst.",
+   "a": "An encapsulated collection of fluid with a well-defined wall of fibrous or granulation tissue (no epithelium), usually more than 4 weeks after acute pancreatitis.",
+   "k": "recall"
+  },
+  {
+   "c": "Meckel diverticulum",
+   "q": "State the rule of twos for Meckel diverticulum.",
+   "a": "2% of people, 2 feet from the ileocaecal valve, 2 inches long, 2 types of ectopic tissue (gastric, pancreatic), symptoms often before 2 years.",
+   "k": "recall"
+  },
+  {
+   "c": "Diverticular disease",
+   "q": "Name the complications of diverticular disease.",
+   "a": "Diverticulitis, abscess, perforation and peritonitis, fistula (colovesical), stricture with obstruction, and bleeding.",
+   "k": "recall"
+  },
+  {
+   "c": "Rectal prolapse",
+   "q": "How is full-thickness rectal prolapse treated?",
+   "a": "Abdominal rectopexy (often laparoscopic) in fit patients; perineal procedures (Delorme, Altemeier) in frail patients.",
+   "k": "recall"
+  },
+  {
+   "c": "Anorectal malformations",
+   "q": "Name the associations of anorectal malformations.",
+   "a": "VACTERL: vertebral, anorectal, cardiac, tracheo-oesophageal, renal and limb anomalies.",
+   "k": "recall"
+  },
+  {
+   "c": "Tracheo-oesophageal fistula",
+   "q": "Name the commonest type of oesophageal atresia.",
+   "a": "Type C (Gross): proximal oesophageal atresia with a distal tracheo-oesophageal fistula, about 85%.",
+   "k": "recall"
+  },
+  {
+   "c": "Thromboangiitis obliterans",
+   "q": "State the features of Buerger disease.",
+   "a": "Young male smokers, distal limb ischaemia, rest pain and gangrene of digits, migratory superficial thrombophlebitis, Raynaud phenomenon.",
+   "k": "recall"
+  },
+  {
+   "c": "Acute mesenteric ischaemia",
+   "q": "Name the causes of acute mesenteric ischaemia.",
+   "a": "Arterial embolus (atrial fibrillation), arterial thrombosis on atherosclerosis, non-occlusive (low-flow states), and mesenteric venous thrombosis.",
+   "k": "recall"
+  },
+  {
+   "c": "Thyroglossal cyst",
+   "q": "Describe the Sistrunk operation.",
+   "a": "Excision of the cyst with its track and the central part of the hyoid bone up to the foramen caecum, to prevent recurrence.",
+   "k": "recall"
+  },
+  {
+   "c": "Branchial cyst",
+   "q": "Where is a branchial cyst found and what does its fluid contain?",
+   "a": "At the anterior border of sternocleidomastoid at the junction of upper and middle thirds; fluid contains cholesterol crystals.",
+   "k": "recall"
+  },
+  {
+   "c": "Cystic hygroma",
+   "q": "State the features of cystic hygroma.",
+   "a": "Present at birth or early infancy, posterior triangle, soft, compressible, brilliantly transilluminant; can compress the airway.",
+   "k": "recall"
+  },
+  {
+   "c": "Thyroidectomy",
+   "q": "List the complications of thyroidectomy.",
+   "a": "Haemorrhage with airway compression, recurrent and external laryngeal nerve injury, hypocalcaemia, thyroid storm, hypothyroidism, wound infection and keloid.",
+   "k": "recall"
+  },
+  {
+   "c": "Phaeochromocytoma",
+   "q": "State the rule of tens for phaeochromocytoma.",
+   "a": "About 10% bilateral, extra-adrenal, malignant, familial (now known to be higher), and in children.",
+   "k": "recall"
+  },
+  {
+   "c": "Breast abscess",
+   "q": "How is a lactational breast abscess treated?",
+   "a": "Antibiotics (anti-staphylococcal), repeated ultrasound-guided needle aspiration or incision and drainage, and continued breastfeeding or expression.",
+   "k": "recall"
+  },
+  {
+   "c": "Hypospadias",
+   "q": "Name the features of hypospadias.",
+   "a": "Ventral urethral opening, ventral curvature (chordee), and a dorsal hooded foreskin; check for undescended testes.",
+   "k": "recall"
+  },
+  {
+   "c": "Posterior urethral valves",
+   "q": "How do posterior urethral valves present?",
+   "a": "Antenatal bilateral hydronephrosis, poor urinary stream, palpable bladder, UTI and renal impairment in boys; MCU confirms.",
+   "k": "recall"
+  },
+  {
+   "c": "Pneumothorax",
+   "q": "Name the signs of tension pneumothorax.",
+   "a": "Respiratory distress, tachycardia, hypotension, tracheal deviation away from the side, absent breath sounds, hyper-resonance and distended neck veins.",
+   "k": "recall"
+  },
+  {
+   "c": "Haemothorax",
+   "q": "State the indications for thoracotomy in haemothorax.",
+   "a": "Initial drainage of about 1,500 mL, ongoing loss of about 200 mL/h for 2–4 hours, or persistent need for transfusion.",
+   "k": "recall"
+  },
+  {
+   "c": "Flail chest",
+   "q": "Define flail chest.",
+   "a": "Two or more adjacent ribs each fractured in two or more places, giving a segment that moves paradoxically with breathing.",
+   "k": "recall"
+  },
+  {
+   "c": "Extradural haematoma",
+   "q": "State the source and CT appearance of extradural haematoma.",
+   "a": "Middle meningeal artery torn by a temporal bone fracture; biconvex (lens-shaped) hyperdense collection that does not cross suture lines.",
+   "k": "recall"
+  },
+  {
+   "c": "Subdural haematoma",
+   "q": "State the source and CT appearance of subdural haematoma.",
+   "a": "Torn bridging veins; crescent-shaped collection that crosses suture lines; hyperdense when acute, hypodense when chronic.",
+   "k": "recall"
+  },
+  {
+   "c": "Compartment syndrome",
+   "q": "Name the features of acute compartment syndrome.",
+   "a": "Pain out of proportion, pain on passive stretch, tense compartment, paraesthesia; pallor and pulselessness are late. Pressure within 30 mmHg of diastolic pressure supports diagnosis.",
+   "k": "recall"
+  },
+  {
+   "c": "Acute limb ischaemia",
+   "q": "State the six Ps of acute limb ischaemia.",
+   "a": "Pain, pallor, pulselessness, paraesthesia, paralysis, and perishing cold (poikilothermia).",
+   "k": "recall"
+  },
+  {
+   "c": "Inhalation injury",
+   "q": "Name the signs of inhalation injury.",
+   "a": "Burns in a closed space, facial burns, singed nasal hair, soot in the mouth or sputum, hoarseness, stridor and raised carboxyhaemoglobin.",
+   "k": "recall"
+  },
+  {
+   "c": "Urological trauma",
+   "q": "Name the signs of urethral injury.",
+   "a": "Blood at the meatus, inability to void, perineal or scrotal (butterfly) bruising, and a high-riding prostate on DRE.",
+   "k": "recall"
+  },
+  {
+   "c": "Haemangioma and vascular malformations",
+   "q": "Describe the natural history of infantile haemangioma.",
+   "a": "Appears in the first weeks, grows rapidly for months, then slowly involutes over years; propranolol is first-line when treatment is needed.",
+   "k": "recall"
+  },
+  {
+   "c": "Neurofibroma",
+   "q": "Name the features of neurofibromatosis type 1.",
+   "a": "Six or more café-au-lait spots, neurofibromas, axillary freckling, Lisch nodules, optic glioma, bony lesions, first-degree relative.",
+   "k": "recall"
+  },
+  {
+   "c": "Ganglion",
+   "q": "Where do ganglia occur and how do they feel?",
+   "a": "Dorsum of the wrist is commonest, also volar wrist and foot; tense, smooth, cystic, may transilluminate, attached to joint capsule or tendon sheath.",
+   "k": "recall"
+  },
+  {
+   "c": "Furuncle and carbuncle",
+   "q": "Compare furuncle and carbuncle.",
+   "a": "Furuncle: staphylococcal infection of one hair follicle. Carbuncle: infection of several adjacent follicles with multiple openings, commonest on the nape of the neck in diabetics.",
+   "k": "recall"
+  },
+  {
+   "c": "Oral premalignant lesions",
+   "q": "Rank oral premalignant lesions by malignant risk.",
+   "a": "Erythroplakia has the highest risk; speckled leukoplakia higher than homogeneous; oral submucous fibrosis (areca nut) is also strongly premalignant.",
+   "k": "recall"
+  },
+  {
+   "c": "Pleomorphic adenoma",
+   "q": "Why does pleomorphic adenoma recur after enucleation?",
+   "a": "It has an incomplete pseudocapsule with finger-like extensions; leaving them behind causes multifocal recurrence.",
+   "k": "recall"
+  },
+  {
+   "c": "Sialolithiasis",
+   "q": "State the presentation of a submandibular stone.",
+   "a": "Painful swelling of the gland during meals that settles afterwards; stone may be palpable in the floor of the mouth.",
+   "k": "recall"
+  },
+  {
+   "c": "Solitary thyroid nodule",
+   "q": "Outline the evaluation of a thyroid nodule.",
+   "a": "TSH first; if low, radionuclide scan; if normal or high, ultrasound with risk grading (TIRADS) and FNAC reported by Bethesda category.",
+   "k": "recall"
+  },
+  {
+   "c": "Fibroadenoma",
+   "q": "State the features of fibroadenoma.",
+   "a": "Young women, firm, smooth, rubbery, well-defined, very mobile ('breast mouse'), painless; may enlarge in pregnancy.",
+   "k": "recall"
+  },
+  {
+   "c": "Fibrocystic change of the breast",
+   "q": "Describe fibrocystic change of the breast.",
+   "a": "Women aged 25–45, cyclical pain and tenderness before menses, lumpiness and cysts, often bilateral and upper outer quadrant.",
+   "k": "recall"
+  },
+  {
+   "c": "Nipple discharge",
+   "q": "Name the causes of nipple discharge by type.",
+   "a": "Milky: galactorrhoea. Green or black multiple ducts: duct ectasia. Single-duct bloody: intraductal papilloma (commonest) or carcinoma. Purulent: infection.",
+   "k": "recall"
+  },
+  {
+   "c": "Paget disease of the nipple",
+   "q": "Describe Paget disease of the nipple.",
+   "a": "Unilateral eczema-like scaling and erosion starting at the nipple, with an underlying ductal carcinoma in most cases; diagnosed by punch biopsy.",
+   "k": "recall"
+  },
+  {
+   "c": "Gastric outlet obstruction",
+   "q": "State the signs of gastric outlet obstruction.",
+   "a": "Projectile non-bilious vomiting of old food, visible gastric peristalsis, succussion splash, weight loss and dehydration with alkalosis.",
+   "k": "recall"
+  },
+  {
+   "c": "Hiatus hernia",
+   "q": "Compare sliding and rolling hiatus hernia.",
+   "a": "Sliding (90%): gastro-oesophageal junction slides up, reflux. Rolling: fundus rolls beside a normal junction, risk of obstruction, strangulation and bleeding, usually needs repair.",
+   "k": "recall"
+  },
+  {
+   "c": "Short bowel syndrome",
+   "q": "Name the problems of short bowel syndrome.",
+   "a": "Diarrhoea, dehydration and electrolyte loss, malabsorption, B12 and bile salt loss (ileal resection), gallstones, kidney stones and parenteral nutrition complications.",
+   "k": "recall"
+  },
+  {
+   "c": "Appendicular mass and abscess",
+   "q": "Describe the Ochsner-Sherren regimen.",
+   "a": "Conservative management of appendicular mass: bed rest, nil by mouth or liquids, IV fluids and antibiotics, monitoring the mass; interval appendicectomy after 6–8 weeks if needed.",
+   "k": "recall"
+  },
+  {
+   "c": "Anal canal carcinoma",
+   "q": "Name the risk factors for anal canal carcinoma.",
+   "a": "HPV infection, HIV, receptive anal intercourse, immunosuppression, smoking and anal intraepithelial neoplasia.",
+   "k": "recall"
+  },
+  {
+   "c": "Choledochal cyst",
+   "q": "State the classic triad of choledochal cyst.",
+   "a": "Abdominal pain, jaundice and a right upper quadrant mass (seen in a minority); usually in children and young women.",
+   "k": "recall"
+  },
+  {
+   "c": "Acute cholangitis",
+   "q": "State Charcot triad and Reynolds pentad.",
+   "a": "Charcot: fever with rigors, jaundice, right upper quadrant pain. Reynolds adds confusion and hypotension, meaning severe suppurative cholangitis.",
+   "k": "recall"
+  },
+  {
+   "c": "Obstructive jaundice",
+   "q": "Name the features of obstructive jaundice.",
+   "a": "Pale stools, dark urine, itching, raised conjugated bilirubin and ALP, dilated ducts on ultrasound.",
+   "k": "recall"
+  },
+  {
+   "c": "Testicular torsion",
+   "q": "How is testicular torsion managed?",
+   "a": "Urgent scrotal exploration without delay for imaging, untwist, fix the testis if viable (orchidopexy) or remove it, and fix the opposite testis.",
+   "k": "recall"
+  },
+  {
+   "c": "Epididymo-orchitis",
+   "q": "How is epididymo-orchitis treated?",
+   "a": "Scrotal support, analgesia and antibiotics by likely organism (ceftriaxone plus doxycycline for STI; fluoroquinolone for urinary organisms); treat partners for STI.",
+   "k": "recall"
+  }
+ ],
+ "pairs": [
+  {
+   "a": "Haemorrhoids",
+   "b": "Anal fissure",
+   "discriminator": "Haemorrhoids bleed painlessly with prolapse; fissure causes sharp pain on defecation with a little blood and a sentinel tag"
+  },
+  {
+   "a": "Fistula-in-ano",
+   "b": "Pilonidal sinus",
+   "discriminator": "Fistula-in-ano connects to the anal canal near the anus; pilonidal sinus lies in the natal cleft over the sacrum with hair in the pits"
+  },
+  {
+   "a": "Liver abscess",
+   "b": "Hydatid disease",
+   "discriminator": "Abscess is febrile and tender with a fluid collection; hydatid cyst is often painless with daughter cysts or a water-lily sign"
+  },
+  {
+   "a": "Intussusception",
+   "b": "Infantile hypertrophic pyloric stenosis",
+   "discriminator": "Pyloric stenosis: 2–8 weeks, non-bilious projectile vomiting, olive mass; intussusception: 6–18 months, colic, red currant jelly stool"
+  },
+  {
+   "a": "Volvulus",
+   "b": "Intestinal obstruction",
+   "discriminator": "Volvulus is a twisted closed loop with early risk of gangrene; most small bowel obstruction is adhesive and often settles with conservative care"
+  },
+  {
+   "a": "Cholangiocarcinoma",
+   "b": "Pancreatic carcinoma",
+   "discriminator": "Both cause painless obstructive jaundice; imaging locates the stricture in the bile duct or the mass in the pancreatic head"
+  },
+  {
+   "a": "Oesophageal cancer",
+   "b": "Oesophageal disorders",
+   "discriminator": "Cancer gives progressive dysphagia, solids first, with weight loss; benign disorders (achalasia, reflux stricture) have longer histories"
+  },
+  {
+   "a": "Hypertrophic scars and keloids",
+   "b": "Wound healing",
+   "discriminator": "Normal remodelling flattens the scar over a year; excess collagen gives a hypertrophic scar or keloid"
+  },
+  {
+   "a": "Skin grafts and flaps",
+   "b": "Wound care",
+   "discriminator": "Most wounds close directly or by secondary intention; grafts and flaps are used when tissue loss is too large"
+  },
+  {
+   "a": "Diabetic foot",
+   "b": "Peripheral arterial disease",
+   "discriminator": "Diabetic foot ulcers are often neuropathic, painless and on pressure points with warm feet; ischaemic ulcers are painful, on toe tips, with cold pulseless feet"
+  },
+  {
+   "a": "Abdominal trauma",
+   "b": "Chest trauma",
+   "discriminator": "Lower rib fractures can injure the liver or spleen, so chest and abdominal injuries are assessed together"
+  },
+  {
+   "a": "Lipoma",
+   "b": "Epidermoid cyst",
+   "discriminator": "Lipoma is soft, lobulated with a slip sign and free from skin; an epidermoid cyst is attached to the skin with a punctum"
+  },
+  {
+   "a": "Epidermoid cyst",
+   "b": "Dermoid cyst",
+   "discriminator": "Epidermoid cysts have a punctum and are attached to skin; sequestration dermoids lie deep to skin at lines of fusion with no punctum"
+  },
+  {
+   "a": "Inguinal hernia",
+   "b": "Femoral hernia",
+   "discriminator": "Inguinal is above and medial to the pubic tubercle; femoral is below and lateral"
+  },
+  {
+   "a": "Necrotising fasciitis",
+   "b": "Gas gangrene",
+   "discriminator": "Necrotising fasciitis spreads along fascia (often polymicrobial or streptococcal); gas gangrene is clostridial infection of muscle"
+  },
+  {
+   "a": "Achalasia cardia",
+   "b": "Oesophageal cancer",
+   "discriminator": "Achalasia gives long-standing dysphagia to solids and liquids; cancer gives short, progressive dysphagia with weight loss"
+  },
+  {
+   "a": "Choledocholithiasis",
+   "b": "Cholangiocarcinoma",
+   "discriminator": "Stones give painful fluctuating jaundice with cholangitis; cholangiocarcinoma gives painless progressive jaundice"
+  },
+  {
+   "a": "Pancreatitis",
+   "b": "Pancreatic carcinoma",
+   "discriminator": "Both cause pain, weight loss and diabetes; new jaundice, a mass on imaging and rising CA 19-9 suggest cancer"
+  },
+  {
+   "a": "Meckel diverticulum",
+   "b": "Appendicitis",
+   "discriminator": "Meckel diverticulitis mimics appendicitis; a normal appendix at surgery should prompt a look for Meckel diverticulum"
+  },
+  {
+   "a": "Diverticular disease",
+   "b": "Colorectal carcinoma",
+   "discriminator": "Both cause bleeding and strictures in the sigmoid; colonoscopy after recovery excludes cancer"
+  },
+  {
+   "a": "Thyroglossal cyst",
+   "b": "Branchial cyst",
+   "discriminator": "Thyroglossal cyst is midline and moves with tongue protrusion; branchial cyst is lateral at the anterior border of sternocleidomastoid"
+  },
+  {
+   "a": "Cystic hygroma",
+   "b": "Branchial cyst",
+   "discriminator": "Cystic hygroma is in the posterior triangle in infants and transilluminates brilliantly; branchial cyst is anterior in young adults"
+  },
+  {
+   "a": "Pneumothorax",
+   "b": "Haemothorax",
+   "discriminator": "Pneumothorax is hyper-resonant; haemothorax is dull to percussion; both reduce breath sounds"
+  },
+  {
+   "a": "Thromboangiitis obliterans",
+   "b": "Peripheral arterial disease",
+   "discriminator": "Buerger: young smokers, distal small vessels, thrombophlebitis; atherosclerotic disease: older, proximal large vessels"
+  },
+  {
+   "a": "Perforated peptic ulcer",
+   "b": "Pancreatitis",
+   "discriminator": "Both cause sudden epigastric pain; free gas suggests perforation, very high lipase suggests pancreatitis"
+  },
+  {
+   "a": "Posterior urethral valves",
+   "b": "Hypospadias",
+   "discriminator": "Valves obstruct the posterior urethra (hydronephrosis, poor stream); hypospadias is an abnormal ventral opening without obstruction"
+  },
+  {
+   "a": "Chronic ulcers",
+   "b": "Diabetic foot",
+   "discriminator": "Diabetic foot ulcers are mainly neuropathic on pressure points; venous ulcers are in the gaiter area"
+  },
+  {
+   "a": "Extradural haematoma",
+   "b": "Subdural haematoma",
+   "discriminator": "Extradural: arterial, lens-shaped, does not cross sutures, lucid interval. Subdural: venous, crescent-shaped, crosses sutures, older people"
+  },
+  {
+   "a": "Compartment syndrome",
+   "b": "Acute limb ischaemia",
+   "discriminator": "Compartment syndrome has pain on passive stretch with pulses usually present; acute ischaemia has absent pulses and a cold pale limb"
+  },
+  {
+   "a": "Testicular torsion",
+   "b": "Epididymo-orchitis",
+   "discriminator": "Torsion: sudden pain, high horizontal testis, absent cremasteric reflex; epididymo-orchitis: gradual pain, fever, urinary symptoms, relief on elevation"
+  },
+  {
+   "a": "Fibroadenoma",
+   "b": "Fibrocystic change of the breast",
+   "discriminator": "Fibroadenoma is a discrete mobile lump; fibrocystic change is cyclical pain with diffuse lumpiness and cysts"
+  },
+  {
+   "a": "Fibroadenoma",
+   "b": "Phyllodes tumour",
+   "discriminator": "Phyllodes is larger, faster-growing, in older women, and needs wide excision; fibroadenoma is small and stable"
+  },
+  {
+   "a": "Paget disease of the nipple",
+   "b": "Nipple discharge",
+   "discriminator": "Paget disease is an eczema-like nipple surface lesion; discharge is fluid from the ducts"
+  },
+  {
+   "a": "Pleomorphic adenoma",
+   "b": "Sialolithiasis",
+   "discriminator": "Pleomorphic adenoma is a slow painless lump, usually parotid; a stone gives meal-related painful swelling, usually submandibular"
+  },
+  {
+   "a": "Gastric outlet obstruction",
+   "b": "Infantile hypertrophic pyloric stenosis",
+   "discriminator": "Infant pyloric stenosis is muscular hypertrophy at 2–8 weeks; adult outlet obstruction is from ulcer scarring or cancer"
+  },
+  {
+   "a": "Hiatus hernia",
+   "b": "Achalasia cardia",
+   "discriminator": "Hiatus hernia causes reflux; achalasia causes dysphagia with a tight lower sphincter"
+  },
+  {
+   "a": "Acute cholangitis",
+   "b": "Cholecystitis",
+   "discriminator": "Cholecystitis has fever and right upper quadrant pain without jaundice; cholangitis adds jaundice from a blocked bile duct"
+  },
+  {
+   "a": "Obstructive jaundice",
+   "b": "Viral hepatitis",
+   "discriminator": "Obstruction raises ALP more than transaminases with dilated ducts; hepatitis raises transaminases with normal ducts"
+  },
+  {
+   "a": "Neurofibroma",
+   "b": "Lipoma",
+   "discriminator": "A neurofibroma is firm and moves across the nerve line, may tingle; a lipoma is soft, lobulated and slips"
+  },
+  {
+   "a": "Haemangioma and vascular malformations",
+   "b": "Cystic hygroma",
+   "discriminator": "Haemangioma is red or blue and compressible; cystic hygroma is a transilluminant lymphatic swelling"
+  },
+  {
+   "a": "Furuncle and carbuncle",
+   "b": "Epidermoid cyst",
+   "discriminator": "An infected sebaceous cyst has a punctum and a pre-existing lump; a furuncle arises from a hair follicle without a prior cyst"
+  },
+  {
+   "a": "Inhalation injury",
+   "b": "Burns",
+   "discriminator": "Inhalation injury, not the skin burn, often decides airway and survival; it is suspected from history and facial signs"
+  },
+  {
+   "a": "Appendicular mass and abscess",
+   "b": "Appendicitis",
+   "discriminator": "Early appendicitis is operated; a mass after several days is treated conservatively, an abscess drained"
+  },
+  {
+   "a": "Anal canal carcinoma",
+   "b": "Haemorrhoids",
+   "discriminator": "Persistent bleeding with a hard ulcer or mass needs biopsy; haemorrhoids are soft and reduce"
+  },
+  {
+   "a": "Urological trauma",
+   "b": "Haematuria",
+   "discriminator": "Haematuria after trauma needs CT for renal and bladder injury; without trauma it needs a cancer work-up"
+  }
+ ],
+ "presentations": [
+  {
+   "id": "dysphagia",
+   "causes": [
+    "Oesophageal cancer"
+   ]
+  },
+  {
+   "id": "vomiting",
+   "causes": [
+    "Infantile hypertrophic pyloric stenosis",
+    "Intestinal obstruction"
+   ]
+  },
+  {
+   "id": "abdominal-pain",
+   "causes": [
+    "Intestinal obstruction",
+    "Intussusception",
+    "Volvulus",
+    "Liver abscess",
+    "Abdominal trauma"
+   ]
+  },
+  {
+   "id": "abdominal-distension",
+   "causes": [
+    "Intestinal obstruction",
+    "Volvulus"
+   ]
+  },
+  {
+   "id": "constipation",
+   "causes": [
+    "Intestinal obstruction"
+   ]
+  },
+  {
+   "id": "gi-bleeding",
+   "causes": [
+    "Haemorrhoids",
+    "Anal fissure"
+   ]
+  },
+  {
+   "id": "jaundice",
+   "causes": [
+    "Cholangiocarcinoma"
+   ]
+  },
+  {
+   "id": "fever",
+   "causes": [
+    "Liver abscess"
+   ]
+  },
+  {
+   "id": "leg-pain-ulcer",
+   "causes": [
+    "Diabetic foot"
+   ]
+  },
+  {
+   "id": "trauma",
+   "causes": [
+    "Abdominal trauma"
+   ]
+  },
+  {
+   "id": "burns",
+   "approach": [
+    "Skin grafts and flaps"
+   ]
+  },
+  {
+   "id": "lump-swelling",
+   "causes": [
+    "Hydatid disease",
+    "Hypertrophic scars and keloids",
+    "Pilonidal sinus"
+   ]
+  },
+  {
+   "id": "weight-loss",
+   "causes": [
+    "Oesophageal cancer"
+   ]
+  },
+  {
+   "id": "lump-swelling",
+   "causes": [
+    "Lipoma",
+    "Epidermoid cyst",
+    "Dermoid cyst"
+   ]
+  },
+  {
+   "id": "neck-swelling",
+   "causes": [
+    "Thyroglossal cyst",
+    "Branchial cyst",
+    "Cystic hygroma"
+   ]
+  },
+  {
+   "id": "leg-pain-ulcer",
+   "causes": [
+    "Chronic ulcers",
+    "Thromboangiitis obliterans"
+   ]
+  },
+  {
+   "id": "fever",
+   "causes": [
+    "Necrotising fasciitis",
+    "Gas gangrene",
+    "Breast abscess"
+   ]
+  },
+  {
+   "id": "lump-breast",
+   "causes": [
+    "Breast abscess"
+   ]
+  },
+  {
+   "id": "abdominal-pain",
+   "causes": [
+    "Perforated peptic ulcer",
+    "Choledocholithiasis",
+    "Pancreatitis",
+    "Pancreatic pseudocyst",
+    "Diverticular disease",
+    "Acute mesenteric ischaemia",
+    "Meckel diverticulum"
+   ]
+  },
+  {
+   "id": "jaundice",
+   "causes": [
+    "Choledocholithiasis"
+   ]
+  },
+  {
+   "id": "dysphagia",
+   "causes": [
+    "Achalasia cardia"
+   ]
+  },
+  {
+   "id": "gi-bleeding",
+   "causes": [
+    "Meckel diverticulum",
+    "Diverticular disease",
+    "Rectal prolapse"
+   ]
+  },
+  {
+   "id": "neonate-unwell",
+   "causes": [
+    "Tracheo-oesophageal fistula",
+    "Anorectal malformations"
+   ]
+  },
+  {
+   "id": "hypertension",
+   "causes": [
+    "Phaeochromocytoma"
+   ]
+  },
+  {
+   "id": "palpitations",
+   "causes": [
+    "Phaeochromocytoma"
+   ]
+  },
+  {
+   "id": "urinary-symptoms",
+   "causes": [
+    "Posterior urethral valves"
+   ]
+  },
+  {
+   "id": "breathlessness",
+   "causes": [
+    "Pneumothorax",
+    "Haemothorax",
+    "Flail chest"
+   ]
+  },
+  {
+   "id": "chest-pain",
+   "causes": [
+    "Pneumothorax"
+   ]
+  },
+  {
+   "id": "trauma",
+   "causes": [
+    "Pneumothorax",
+    "Haemothorax",
+    "Flail chest"
+   ]
+  },
+  {
+   "id": "scrotal-swelling",
+   "causes": [
+    "Inguinal hernia"
+   ]
+  },
+  {
+   "id": "abdominal-distension",
+   "causes": [
+    "Ventral hernias"
+   ]
+  },
+  {
+   "id": "headache",
+   "causes": [
+    "Subdural haematoma"
+   ]
+  },
+  {
+   "id": "altered-sensorium",
+   "causes": [
+    "Extradural haematoma",
+    "Subdural haematoma"
+   ]
+  },
+  {
+   "id": "trauma",
+   "causes": [
+    "Extradural haematoma",
+    "Compartment syndrome",
+    "Urological trauma"
+   ]
+  },
+  {
+   "id": "limb-injury",
+   "causes": [
+    "Compartment syndrome"
+   ]
+  },
+  {
+   "id": "leg-pain-ulcer",
+   "causes": [
+    "Acute limb ischaemia"
+   ]
+  },
+  {
+   "id": "burns",
+   "causes": [
+    "Inhalation injury"
+   ]
+  },
+  {
+   "id": "haematuria",
+   "causes": [
+    "Urological trauma"
+   ]
+  },
+  {
+   "id": "lump-swelling",
+   "causes": [
+    "Haemangioma and vascular malformations",
+    "Neurofibroma",
+    "Ganglion",
+    "Furuncle and carbuncle"
+   ]
+  },
+  {
+   "id": "mouth-lesions",
+   "causes": [
+    "Oral premalignant lesions"
+   ]
+  },
+  {
+   "id": "neck-swelling",
+   "causes": [
+    "Pleomorphic adenoma",
+    "Sialolithiasis",
+    "Solitary thyroid nodule"
+   ]
+  },
+  {
+   "id": "lump-breast",
+   "causes": [
+    "Fibroadenoma",
+    "Fibrocystic change of the breast",
+    "Nipple discharge",
+    "Paget disease of the nipple"
+   ]
+  },
+  {
+   "id": "vomiting",
+   "causes": [
+    "Gastric outlet obstruction"
+   ]
+  },
+  {
+   "id": "heartburn-dyspepsia",
+   "causes": [
+    "Hiatus hernia"
+   ]
+  },
+  {
+   "id": "diarrhoea",
+   "causes": [
+    "Short bowel syndrome"
+   ]
+  },
+  {
+   "id": "abdominal-pain",
+   "causes": [
+    "Appendicular mass and abscess",
+    "Acute cholangitis",
+    "Testicular torsion"
+   ]
+  },
+  {
+   "id": "gi-bleeding",
+   "causes": [
+    "Anal canal carcinoma"
+   ]
+  },
+  {
+   "id": "jaundice",
+   "causes": [
+    "Choledochal cyst",
+    "Acute cholangitis",
+    "Obstructive jaundice"
+   ]
+  },
+  {
+   "id": "scrotal-swelling",
+   "causes": [
+    "Testicular torsion",
+    "Epididymo-orchitis"
+   ]
+  },
+  {
+   "id": "fever",
+   "causes": [
+    "Acute cholangitis",
+    "Epididymo-orchitis"
+   ]
+  },
+  {
+   "id": "skin-patch",
+   "causes": [
+    "Haemangioma and vascular malformations",
+    "Neurofibroma"
+   ]
+  }
+ ]
+}

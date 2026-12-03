@@ -1,0 +1,483 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-recheck-splits-links-2026-11-26",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed); applied after owner-approved acceptance of 47 split concepts",
+ "method": "Umbrella-to-specific and cross links for the 47 accepted Medicine, OBG, Microbiology, Psychiatry and Community Medicine split concepts.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Stroke",
+   "concept": "Ischaemic stroke",
+   "strength": "essential",
+   "reason": "Ischaemic stroke is the commonest stroke type"
+  },
+  {
+   "prerequisite": "Atherosclerosis",
+   "concept": "Ischaemic stroke",
+   "strength": "essential",
+   "reason": "Large-artery atherosclerosis causes ischaemic stroke"
+  },
+  {
+   "prerequisite": "Atrial fibrillation",
+   "concept": "Ischaemic stroke",
+   "strength": "helpful",
+   "reason": "AF causes cardioembolic stroke"
+  },
+  {
+   "prerequisite": "Cerebral arterial supply",
+   "concept": "Ischaemic stroke",
+   "strength": "essential",
+   "reason": "Territory of the occluded artery predicts deficits"
+  },
+  {
+   "prerequisite": "Stroke",
+   "concept": "Intracerebral haemorrhage",
+   "strength": "essential",
+   "reason": "ICH is a haemorrhagic stroke type"
+  },
+  {
+   "prerequisite": "Hypertension",
+   "concept": "Intracerebral haemorrhage",
+   "strength": "essential",
+   "reason": "Chronic hypertension is the main cause"
+  },
+  {
+   "prerequisite": "Stroke",
+   "concept": "Subarachnoid haemorrhage",
+   "strength": "essential",
+   "reason": "SAH is a haemorrhagic stroke type"
+  },
+  {
+   "prerequisite": "Lumbar puncture",
+   "concept": "Subarachnoid haemorrhage",
+   "strength": "helpful",
+   "reason": "LP shows xanthochromia when CT is negative"
+  },
+  {
+   "prerequisite": "Stroke",
+   "concept": "Transient ischaemic attack",
+   "strength": "helpful",
+   "reason": "TIA warns of impending stroke"
+  },
+  {
+   "prerequisite": "Transient ischaemic attack",
+   "concept": "Ischaemic stroke",
+   "strength": "helpful",
+   "reason": "Stroke risk is high soon after TIA"
+  },
+  {
+   "prerequisite": "Cardiac arrhythmias",
+   "concept": "Atrial fibrillation",
+   "strength": "essential",
+   "reason": "AF is the commonest sustained arrhythmia"
+  },
+  {
+   "prerequisite": "Electrocardiogram",
+   "concept": "Atrial fibrillation",
+   "strength": "essential",
+   "reason": "ECG shows irregularly irregular rhythm without P waves"
+  },
+  {
+   "prerequisite": "Anticoagulants",
+   "concept": "Atrial fibrillation",
+   "strength": "helpful",
+   "reason": "Anticoagulation prevents stroke in AF"
+  },
+  {
+   "prerequisite": "Mitral stenosis",
+   "concept": "Atrial fibrillation",
+   "strength": "helpful",
+   "reason": "Left atrial enlargement in MS causes AF"
+  },
+  {
+   "prerequisite": "Valvular heart disease",
+   "concept": "Mitral stenosis",
+   "strength": "essential",
+   "reason": "Mitral stenosis is a valve lesion"
+  },
+  {
+   "prerequisite": "Rheumatic heart disease",
+   "concept": "Mitral stenosis",
+   "strength": "essential",
+   "reason": "Rheumatic disease is the main cause"
+  },
+  {
+   "prerequisite": "Valvular heart disease",
+   "concept": "Mitral regurgitation",
+   "strength": "essential",
+   "reason": "Mitral regurgitation is a valve lesion"
+  },
+  {
+   "prerequisite": "Valvular heart disease",
+   "concept": "Aortic stenosis",
+   "strength": "essential",
+   "reason": "Aortic stenosis is a valve lesion"
+  },
+  {
+   "prerequisite": "Valvular heart disease",
+   "concept": "Aortic regurgitation",
+   "strength": "essential",
+   "reason": "Aortic regurgitation is a valve lesion"
+  },
+  {
+   "prerequisite": "Heart murmurs",
+   "concept": "Aortic stenosis",
+   "strength": "helpful",
+   "reason": "Ejection systolic murmur"
+  },
+  {
+   "prerequisite": "Heart murmurs",
+   "concept": "Mitral regurgitation",
+   "strength": "helpful",
+   "reason": "Pansystolic murmur"
+  },
+  {
+   "prerequisite": "Movement disorders",
+   "concept": "Parkinson disease",
+   "strength": "essential",
+   "reason": "Parkinson disease is the commonest movement disorder"
+  },
+  {
+   "prerequisite": "Basal ganglia",
+   "concept": "Parkinson disease",
+   "strength": "essential",
+   "reason": "Dopaminergic loss in the substantia nigra"
+  },
+  {
+   "prerequisite": "Parkinson disease",
+   "concept": "Antiparkinsonian drugs",
+   "strength": "helpful",
+   "reason": "Levodopa and dopamine agonists treat it"
+  },
+  {
+   "prerequisite": "Movement disorders",
+   "concept": "Essential tremor",
+   "strength": "essential",
+   "reason": "Essential tremor is the commonest tremor"
+  },
+  {
+   "prerequisite": "Headache",
+   "concept": "Tension-type headache",
+   "strength": "essential",
+   "reason": "Commonest primary headache"
+  },
+  {
+   "prerequisite": "Headache",
+   "concept": "Cluster headache",
+   "strength": "essential",
+   "reason": "A primary headache type"
+  },
+  {
+   "prerequisite": "Arboviral infections",
+   "concept": "Dengue",
+   "strength": "essential",
+   "reason": "Dengue is the main arboviral infection"
+  },
+  {
+   "prerequisite": "Acute febrile illness",
+   "concept": "Dengue",
+   "strength": "helpful",
+   "reason": "Dengue is a common cause"
+  },
+  {
+   "prerequisite": "Zoonoses",
+   "concept": "Leptospirosis",
+   "strength": "essential",
+   "reason": "Leptospirosis is a bacterial zoonosis"
+  },
+  {
+   "prerequisite": "Zoonoses",
+   "concept": "Brucellosis",
+   "strength": "essential",
+   "reason": "Brucellosis is a bacterial zoonosis"
+  },
+  {
+   "prerequisite": "Zoonoses",
+   "concept": "Plague",
+   "strength": "essential",
+   "reason": "Plague is a bacterial zoonosis"
+  },
+  {
+   "prerequisite": "Zoonoses",
+   "concept": "Anthrax",
+   "strength": "essential",
+   "reason": "Anthrax is a bacterial zoonosis"
+  },
+  {
+   "prerequisite": "Acute febrile illness",
+   "concept": "Leptospirosis",
+   "strength": "helpful",
+   "reason": "Leptospirosis is a common cause in monsoon"
+  },
+  {
+   "prerequisite": "Respiratory viral infections",
+   "concept": "Influenza",
+   "strength": "essential",
+   "reason": "Influenza is a respiratory viral infection"
+  },
+  {
+   "prerequisite": "Influenza",
+   "concept": "Pneumonia",
+   "strength": "helpful",
+   "reason": "Secondary bacterial pneumonia follows influenza"
+  },
+  {
+   "prerequisite": "Hypertension",
+   "concept": "Secondary hypertension",
+   "strength": "essential",
+   "reason": "Secondary hypertension is a subset"
+  },
+  {
+   "prerequisite": "Antepartum haemorrhage",
+   "concept": "Placenta praevia",
+   "strength": "essential",
+   "reason": "A cause of APH"
+  },
+  {
+   "prerequisite": "Antepartum haemorrhage",
+   "concept": "Abruptio placentae",
+   "strength": "essential",
+   "reason": "A cause of APH"
+  },
+  {
+   "prerequisite": "Hypertensive disorders of pregnancy",
+   "concept": "Abruptio placentae",
+   "strength": "helpful",
+   "reason": "Hypertension predisposes to abruption"
+  },
+  {
+   "prerequisite": "Hypertensive disorders of pregnancy",
+   "concept": "Pre-eclampsia",
+   "strength": "essential",
+   "reason": "Pre-eclampsia is a hypertensive disorder"
+  },
+  {
+   "prerequisite": "Pre-eclampsia",
+   "concept": "Eclampsia",
+   "strength": "essential",
+   "reason": "Eclampsia is seizures in pre-eclampsia"
+  },
+  {
+   "prerequisite": "Pre-eclampsia",
+   "concept": "HELLP syndrome",
+   "strength": "essential",
+   "reason": "HELLP is a severe variant"
+  },
+  {
+   "prerequisite": "Postpartum haemorrhage",
+   "concept": "Atonic postpartum haemorrhage",
+   "strength": "essential",
+   "reason": "Atony is the commonest cause"
+  },
+  {
+   "prerequisite": "Uterotonics",
+   "concept": "Atonic postpartum haemorrhage",
+   "strength": "helpful",
+   "reason": "Uterotonics treat atony"
+  },
+  {
+   "prerequisite": "Cervical cancer screening",
+   "concept": "Cervical intraepithelial neoplasia",
+   "strength": "essential",
+   "reason": "Screening detects CIN"
+  },
+  {
+   "prerequisite": "Abnormal labour",
+   "concept": "Obstructed labour",
+   "strength": "essential",
+   "reason": "Obstructed labour is a type of abnormal labour"
+  },
+  {
+   "prerequisite": "Pelvic assessment",
+   "concept": "Obstructed labour",
+   "strength": "helpful",
+   "reason": "Cephalopelvic disproportion causes obstruction"
+  },
+  {
+   "prerequisite": "Puerperium",
+   "concept": "Puerperal sepsis",
+   "strength": "essential",
+   "reason": "Sepsis is a puerperal complication"
+  },
+  {
+   "prerequisite": "Sepsis",
+   "concept": "Puerperal sepsis",
+   "strength": "helpful",
+   "reason": "Puerperal sepsis follows sepsis principles"
+  },
+  {
+   "prerequisite": "Skin and soft tissue infections",
+   "concept": "Staphylococcal infections",
+   "strength": "essential",
+   "reason": "S. aureus is a main cause"
+  },
+  {
+   "prerequisite": "Skin and soft tissue infections",
+   "concept": "Streptococcal infections",
+   "strength": "essential",
+   "reason": "Group A strep is a main cause"
+  },
+  {
+   "prerequisite": "Gram staining",
+   "concept": "Staphylococcal infections",
+   "strength": "helpful",
+   "reason": "Gram-positive cocci in clusters"
+  },
+  {
+   "prerequisite": "Streptococcal infections",
+   "concept": "Rheumatic fever",
+   "strength": "helpful",
+   "reason": "Rheumatic fever follows group A strep pharyngitis"
+  },
+  {
+   "prerequisite": "Sexually transmitted infections",
+   "concept": "Gonorrhoea",
+   "strength": "essential",
+   "reason": "Gonorrhoea is an STI"
+  },
+  {
+   "prerequisite": "Sexually transmitted infections",
+   "concept": "Chlamydial infections",
+   "strength": "essential",
+   "reason": "Chlamydia is an STI"
+  },
+  {
+   "prerequisite": "Meningitis",
+   "concept": "Meningococcal disease",
+   "strength": "essential",
+   "reason": "Meningococcus causes meningitis"
+  },
+  {
+   "prerequisite": "Meningitis",
+   "concept": "Cryptococcosis",
+   "strength": "helpful",
+   "reason": "Cryptococcus causes chronic meningitis"
+  },
+  {
+   "prerequisite": "HIV infection",
+   "concept": "Cryptococcosis",
+   "strength": "essential",
+   "reason": "Cryptococcal meningitis in advanced HIV"
+  },
+  {
+   "prerequisite": "Opportunistic infections",
+   "concept": "Cryptococcosis",
+   "strength": "essential",
+   "reason": "An opportunistic fungal infection"
+  },
+  {
+   "prerequisite": "Opportunistic infections",
+   "concept": "Mucormycosis",
+   "strength": "essential",
+   "reason": "An opportunistic fungal infection"
+  },
+  {
+   "prerequisite": "Diabetes mellitus",
+   "concept": "Mucormycosis",
+   "strength": "helpful",
+   "reason": "Uncontrolled diabetes predisposes"
+  },
+  {
+   "prerequisite": "Opportunistic infections",
+   "concept": "Toxoplasmosis",
+   "strength": "essential",
+   "reason": "Cerebral toxoplasmosis in HIV"
+  },
+  {
+   "prerequisite": "Upper respiratory tract infections",
+   "concept": "Epstein-Barr virus infection",
+   "strength": "helpful",
+   "reason": "Infectious mononucleosis causes pharyngitis"
+  },
+  {
+   "prerequisite": "Oncogenic infections",
+   "concept": "Epstein-Barr virus infection",
+   "strength": "helpful",
+   "reason": "EBV is oncogenic"
+  },
+  {
+   "prerequisite": "Viral hepatitis",
+   "concept": "Hepatitis B",
+   "strength": "essential",
+   "reason": "Hepatitis B is a viral hepatitis"
+  },
+  {
+   "prerequisite": "Hepatitis B",
+   "concept": "Hepatocellular carcinoma",
+   "strength": "helpful",
+   "reason": "Chronic HBV causes HCC"
+  },
+  {
+   "prerequisite": "Anxiety disorders",
+   "concept": "Obsessive-compulsive disorder",
+   "strength": "essential",
+   "reason": "OCD is covered under anxiety disorders in NMC PS7"
+  },
+  {
+   "prerequisite": "Anxiety disorders",
+   "concept": "Panic disorder",
+   "strength": "essential",
+   "reason": "An anxiety disorder"
+  },
+  {
+   "prerequisite": "Anxiety disorders",
+   "concept": "Generalised anxiety disorder",
+   "strength": "essential",
+   "reason": "An anxiety disorder"
+  },
+  {
+   "prerequisite": "Anxiety disorders",
+   "concept": "Phobic anxiety disorders",
+   "strength": "essential",
+   "reason": "Anxiety disorders"
+  },
+  {
+   "prerequisite": "National programmes for infectious diseases",
+   "concept": "National Tuberculosis Elimination Programme",
+   "strength": "essential",
+   "reason": "A national programme"
+  },
+  {
+   "prerequisite": "Pulmonary tuberculosis",
+   "concept": "National Tuberculosis Elimination Programme",
+   "strength": "helpful",
+   "reason": "The programme targets TB"
+  },
+  {
+   "prerequisite": "National programmes for infectious diseases",
+   "concept": "National Vector Borne Disease Control Programme",
+   "strength": "essential",
+   "reason": "A national programme"
+  },
+  {
+   "prerequisite": "Malaria",
+   "concept": "National Vector Borne Disease Control Programme",
+   "strength": "helpful",
+   "reason": "Malaria is covered"
+  },
+  {
+   "prerequisite": "National programmes for infectious diseases",
+   "concept": "National AIDS Control Programme",
+   "strength": "essential",
+   "reason": "A national programme"
+  },
+  {
+   "prerequisite": "HIV infection",
+   "concept": "National AIDS Control Programme",
+   "strength": "helpful",
+   "reason": "The programme targets HIV"
+  },
+  {
+   "prerequisite": "National programmes for infectious diseases",
+   "concept": "National Leprosy Eradication Programme",
+   "strength": "essential",
+   "reason": "A national programme"
+  },
+  {
+   "prerequisite": "Leprosy",
+   "concept": "National Leprosy Eradication Programme",
+   "strength": "helpful",
+   "reason": "The programme targets leprosy"
+  }
+ ]
+}

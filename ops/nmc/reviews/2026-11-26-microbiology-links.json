@@ -1,0 +1,111 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-microbiology-links-2026-11-26",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "Subject linkage review of Microbiology: concepts with no prerequisite link inside the subject. Links added between existing concepts only.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Cell-mediated immunity",
+   "concept": "Transplant rejection",
+   "strength": "essential",
+   "reason": "T cells drive acute rejection"
+  },
+  {
+   "prerequisite": "Humoral immunity",
+   "concept": "Transplant rejection",
+   "strength": "helpful",
+   "reason": "Preformed antibodies cause hyperacute rejection"
+  },
+  {
+   "prerequisite": "Blood culture",
+   "concept": "Pyrexia of unknown origin",
+   "strength": "essential",
+   "reason": "Repeated blood cultures are core to PUO work-up"
+  },
+  {
+   "prerequisite": "Infective endocarditis",
+   "concept": "Pyrexia of unknown origin",
+   "strength": "helpful",
+   "reason": "Endocarditis is a classic cause of PUO"
+  },
+  {
+   "prerequisite": "Enteric fever",
+   "concept": "Pyrexia of unknown origin",
+   "strength": "helpful",
+   "reason": "Typhoid is a common infective cause of PUO in India"
+  },
+  {
+   "prerequisite": "Serological tests",
+   "concept": "Visceral leishmaniasis",
+   "strength": "helpful",
+   "reason": "rK39 rapid test diagnoses kala-azar"
+  },
+  {
+   "prerequisite": "Opportunistic infections",
+   "concept": "Visceral leishmaniasis",
+   "strength": "helpful",
+   "reason": "Kala-azar is severe in HIV coinfection"
+  },
+  {
+   "prerequisite": "Laboratory diagnosis of infection",
+   "concept": "Helicobacter pylori infection",
+   "strength": "helpful",
+   "reason": "Urea breath test, stool antigen, biopsy urease"
+  },
+  {
+   "prerequisite": "Oncogenic infections",
+   "concept": "Helicobacter pylori infection",
+   "strength": "helpful",
+   "reason": "H. pylori causes gastric cancer and MALT lymphoma"
+  },
+  {
+   "prerequisite": "Gram staining",
+   "concept": "Skin and soft tissue infections",
+   "strength": "helpful",
+   "reason": "Gram stain of pus guides treatment"
+  },
+  {
+   "prerequisite": "Infection prevention and control",
+   "concept": "Skin and soft tissue infections",
+   "strength": "helpful",
+   "reason": "MRSA skin infections need contact precautions"
+  },
+  {
+   "prerequisite": "Ziehl-Neelsen staining",
+   "concept": "Cutaneous tuberculosis",
+   "strength": "helpful",
+   "reason": "AFB staining of tissue"
+  },
+  {
+   "prerequisite": "Leprosy",
+   "concept": "Cutaneous tuberculosis",
+   "strength": "helpful",
+   "reason": "Both are mycobacterial skin infections"
+  },
+  {
+   "prerequisite": "Meningitis",
+   "concept": "Encephalitis",
+   "strength": "helpful",
+   "reason": "Meningoencephalitis overlaps; CSF findings differ"
+  },
+  {
+   "prerequisite": "Polymerase chain reaction",
+   "concept": "Encephalitis",
+   "strength": "essential",
+   "reason": "CSF PCR diagnoses HSV and JE encephalitis"
+  },
+  {
+   "prerequisite": "Viral hepatitis",
+   "concept": "Oncogenic infections",
+   "strength": "essential",
+   "reason": "HBV and HCV cause liver cancer"
+  },
+  {
+   "prerequisite": "Tumour immunity",
+   "concept": "Oncogenic infections",
+   "strength": "helpful",
+   "reason": "Immune escape allows virus-driven tumours"
+  }
+ ]
+}

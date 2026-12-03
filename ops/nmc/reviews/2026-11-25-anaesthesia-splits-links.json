@@ -1,0 +1,29 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-anaesthesia-splits-links-2026-11-25",
+ "status": "AI-drafted review; not faculty reviewed",
+ "method": "Links for the six concepts added by batch nmc-anaesthesia-concepts-splits-v1-20261125. The broad concepts stay as umbrellas and are prerequisites of the specific ones.",
+ "decisions": [],
+ "additions": [
+  {"prerequisite":"Regional anaesthesia","concept":"Spinal anaesthesia","strength":"essential","reason":"Principles of regional anaesthesia come before the specific neuraxial technique (AS5.1)"},
+  {"prerequisite":"Regional anaesthesia","concept":"Epidural anaesthesia","strength":"essential","reason":"Principles of regional anaesthesia come before the specific neuraxial technique (AS5.1)"},
+  {"prerequisite":"Regional anaesthesia","concept":"Peripheral nerve blocks","strength":"essential","reason":"Principles of regional anaesthesia come before specific blocks (AS5.1, AS5.3)"},
+  {"prerequisite":"Vertebral canal","concept":"Spinal anaesthesia","strength":"essential","reason":"Subarachnoid space anatomy defines the injection site (AS5.2)"},
+  {"prerequisite":"Spinal cord extent and termination","concept":"Spinal anaesthesia","strength":"essential","reason":"The cord ends at L1–L2, so spinals are given below it"},
+  {"prerequisite":"Vertebral canal","concept":"Epidural anaesthesia","strength":"essential","reason":"Epidural space anatomy defines the technique (AS5.2)"},
+  {"prerequisite":"Brachial plexus","concept":"Peripheral nerve blocks","strength":"essential","reason":"Brachial plexus blocks need its correlative anatomy (AS5.2, AS5.6)"},
+  {"prerequisite":"Local anaesthetics","concept":"Spinal anaesthesia","strength":"essential","reason":"Drug, dose and baricity determine the block"},
+  {"prerequisite":"Local anaesthetics","concept":"Epidural anaesthesia","strength":"essential","reason":"Drug choice, volume and toxicity limits determine the block"},
+  {"prerequisite":"Local anaesthetics","concept":"Peripheral nerve blocks","strength":"essential","reason":"Maximum safe doses and toxicity apply to every block"},
+  {"prerequisite":"Spinal anaesthesia","concept":"Epidural anaesthesia","strength":"helpful","reason":"Combined spinal-epidural and caudal blocks build on the spinal technique"},
+  {"prerequisite":"General anaesthetics","concept":"Intravenous anaesthetic agents","strength":"essential","reason":"Classification of general anaesthetics frames the IV agents (AS4.1, PH3.1)"},
+  {"prerequisite":"General anaesthetics","concept":"Inhalational anaesthetic agents","strength":"essential","reason":"Classification of general anaesthetics frames the inhalational agents (AS4.1, PH3.1)"},
+  {"prerequisite":"Intravenous anaesthetic agents","concept":"General anaesthesia","strength":"essential","reason":"Induction uses IV agents (AS4.3)"},
+  {"prerequisite":"Inhalational anaesthetic agents","concept":"General anaesthesia","strength":"essential","reason":"Maintenance commonly uses inhalational agents (AS4.3)"},
+  {"prerequisite":"Airway management","concept":"Advanced airway management","strength":"essential","reason":"Basic airway opening and BVM come before intubation and LMA (AS11.3–11.5)"},
+  {"prerequisite":"Airway anatomy","concept":"Advanced airway management","strength":"essential","reason":"Laryngoscopy and LMA placement depend on airway anatomy (AS4.2)"},
+  {"prerequisite":"Skeletal muscle relaxants","concept":"Advanced airway management","strength":"helpful","reason":"Intubation is usually facilitated by neuromuscular blockade"},
+  {"prerequisite":"Advanced airway management","concept":"Mechanical ventilation","strength":"essential","reason":"Invasive ventilation needs a secured airway (AS11.6)"},
+  {"prerequisite":"Advanced airway management","concept":"Advanced life support","strength":"helpful","reason":"Advanced airway is part of ALS"}
+ ]
+}

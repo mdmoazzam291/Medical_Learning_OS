@@ -1,0 +1,189 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-physiology-links-2026-11-26",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "Subject linkage review of Physiology: concepts with no prerequisite link inside the subject. Links added between existing concepts only.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Haemodynamics",
+   "concept": "Coronary circulation",
+   "strength": "essential",
+   "reason": "Coronary flow follows pressure, resistance and autoregulation"
+  },
+  {
+   "prerequisite": "Cardiac cycle",
+   "concept": "Coronary circulation",
+   "strength": "essential",
+   "reason": "Left coronary flow happens mainly in diastole"
+  },
+  {
+   "prerequisite": "Coronary circulation",
+   "concept": "Heart failure",
+   "strength": "helpful",
+   "reason": "Reduced coronary flow is a common cause of pump failure"
+  },
+  {
+   "prerequisite": "Kidney",
+   "concept": "Renal replacement therapy",
+   "strength": "essential",
+   "reason": "Dialysis replaces lost renal functions"
+  },
+  {
+   "prerequisite": "Renal function tests",
+   "concept": "Renal replacement therapy",
+   "strength": "helpful",
+   "reason": "Rising urea and creatinine guide when dialysis starts"
+  },
+  {
+   "prerequisite": "Renal regulation of fluid, electrolytes and acid-base",
+   "concept": "Renal replacement therapy",
+   "strength": "essential",
+   "reason": "Dialysis corrects fluid, potassium and acid-base disturbances"
+  },
+  {
+   "prerequisite": "Homeostasis",
+   "concept": "Ageing",
+   "strength": "helpful",
+   "reason": "Ageing reduces homeostatic reserve"
+  },
+  {
+   "prerequisite": "Ageing",
+   "concept": "Menopause",
+   "strength": "helpful",
+   "reason": "Menopause is an age-related change in ovarian function"
+  },
+  {
+   "prerequisite": "Leucocytes",
+   "concept": "Immunity",
+   "strength": "essential",
+   "reason": "White cells carry out innate and adaptive immunity"
+  },
+  {
+   "prerequisite": "Thymus",
+   "concept": "Immunity",
+   "strength": "helpful",
+   "reason": "T cells mature in the thymus"
+  },
+  {
+   "prerequisite": "Cell",
+   "concept": "Apoptosis",
+   "strength": "essential",
+   "reason": "Apoptosis is programmed cell death"
+  },
+  {
+   "prerequisite": "Apoptosis",
+   "concept": "Thymus",
+   "strength": "helpful",
+   "reason": "Self-reactive T cells are deleted by apoptosis in the thymus"
+  },
+  {
+   "prerequisite": "Infancy",
+   "concept": "Growth monitoring",
+   "strength": "essential",
+   "reason": "Growth monitoring tracks expected growth from infancy"
+  },
+  {
+   "prerequisite": "Puberty",
+   "concept": "Growth monitoring",
+   "strength": "helpful",
+   "reason": "Pubertal growth spurt affects growth charts"
+  },
+  {
+   "prerequisite": "Body fluid compartments",
+   "concept": "Acid-base buffer systems",
+   "strength": "helpful",
+   "reason": "Buffers act within each fluid compartment"
+  },
+  {
+   "prerequisite": "Acid-base buffer systems",
+   "concept": "Renal regulation of fluid, electrolytes and acid-base",
+   "strength": "essential",
+   "reason": "Kidneys regenerate bicarbonate used by buffers"
+  },
+  {
+   "prerequisite": "Acid-base buffer systems",
+   "concept": "Regulation of respiration",
+   "strength": "helpful",
+   "reason": "CO2 changes alter H+ and drive respiration"
+  },
+  {
+   "prerequisite": "Endocrine system",
+   "concept": "Thymus",
+   "strength": "helpful",
+   "reason": "The thymus produces thymic hormones"
+  },
+  {
+   "prerequisite": "Sex determination and differentiation",
+   "concept": "Puberty",
+   "strength": "essential",
+   "reason": "Gonadal sex set in fetal life matures at puberty"
+  },
+  {
+   "prerequisite": "Sex determination and differentiation",
+   "concept": "Male reproductive system",
+   "strength": "essential",
+   "reason": "Testis development depends on SRY"
+  },
+  {
+   "prerequisite": "Sex determination and differentiation",
+   "concept": "Female reproductive system",
+   "strength": "essential",
+   "reason": "Ovarian and Müllerian development follow absence of SRY and AMH"
+  },
+  {
+   "prerequisite": "Neurological examination",
+   "concept": "Cranial nerve examination",
+   "strength": "essential",
+   "reason": "Cranial nerve testing is part of neurological examination"
+  },
+  {
+   "prerequisite": "Cranial nerve examination",
+   "concept": "Pupillary light reflex",
+   "strength": "helpful",
+   "reason": "Pupil reflex tests cranial nerves II and III"
+  },
+  {
+   "prerequisite": "Cranial nerve examination",
+   "concept": "Hearing tests",
+   "strength": "helpful",
+   "reason": "Tuning fork tests examine cranial nerve VIII"
+  },
+  {
+   "prerequisite": "Sensory receptors",
+   "concept": "Vestibular apparatus",
+   "strength": "essential",
+   "reason": "Vestibular hair cells are mechanoreceptors"
+  },
+  {
+   "prerequisite": "Vestibular apparatus",
+   "concept": "Muscle tone and posture",
+   "strength": "essential",
+   "reason": "Vestibular reflexes maintain posture and tone"
+  },
+  {
+   "prerequisite": "Vestibular apparatus",
+   "concept": "Cerebellum",
+   "strength": "helpful",
+   "reason": "Vestibulocerebellum uses vestibular input for balance"
+  },
+  {
+   "prerequisite": "Infancy",
+   "concept": "Puberty",
+   "strength": "helpful",
+   "reason": "Development stages run from infancy to puberty"
+  },
+  {
+   "prerequisite": "Cardiovascular regulation",
+   "concept": "Yoga and meditation",
+   "strength": "helpful",
+   "reason": "Yoga and meditation alter autonomic balance"
+  },
+  {
+   "prerequisite": "Regulation of respiration",
+   "concept": "Yoga and meditation",
+   "strength": "helpful",
+   "reason": "Pranayama is voluntary control of breathing"
+  }
+ ]
+}

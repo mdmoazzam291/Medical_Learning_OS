@@ -1,0 +1,265 @@
+{
+ "schemaVersion": 1,
+ "batchId": "nmc-community-medicine-concepts-splits-v1-20261126",
+ "subjectId": "community-medicine",
+ "subjectIds": [
+  "community-medicine"
+ ],
+ "scopeCodes": [
+  "CM8.3"
+ ],
+ "sourceEdition": "nmc-cbme-2024-09-12",
+ "sourceSha256": "aa601690b9e92b74f7412973a70969539e93210b41829018f052059bbf5ae23c",
+ "status": "draft-batch-awaiting-admin-acceptance",
+ "attestation": "identity-and-classification-reviewed-not-medical-or-learner-release",
+ "counts": {
+  "concepts": 4,
+  "newConcepts": 4,
+  "reusedAcceptedIdentities": 0,
+  "objectives": 4,
+  "sourceRows": 1,
+  "umbrellas": 0,
+  "flagged": 4
+ },
+ "learnerActivation": false,
+ "clinicalApproval": false,
+ "conceptTypes": [
+  "structure",
+  "function",
+  "disorder",
+  "clinical-finding",
+  "investigation",
+  "clinical-skill",
+  "intervention",
+  "field"
+ ],
+ "concepts": [
+  {
+   "conceptKey": "nmc-concept:56491bd1c0f8740f",
+   "existingConceptId": null,
+   "document": {
+    "label": "National Tuberculosis Elimination Programme",
+    "aliases": [
+     "NTEP",
+     "Revised National Tuberculosis Control Programme",
+     "RNTCP"
+    ],
+    "classification": {
+     "subjects": [
+      "community-medicine"
+     ],
+     "systems": [
+      "general"
+     ],
+     "organs": [
+      "lung"
+     ],
+     "domains": [
+      "field"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): CM8.3 p.275 nmc-2024-ref:cf86abc313af9efbb4b7709b0cd5d361942614cd2be0e5558c3f546d647a80b1",
+    "changeReason": "Community Medicine concept batch splits-v1: canonical concept for NMC Community Medicine source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "CM8.3"
+   ],
+   "conceptType": "field",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:572d47c4332f4778",
+   "existingConceptId": null,
+   "document": {
+    "label": "National Vector Borne Disease Control Programme",
+    "aliases": [
+     "NVBDCP",
+     "NCVBDC"
+    ],
+    "classification": {
+     "subjects": [
+      "community-medicine"
+     ],
+     "systems": [
+      "general"
+     ],
+     "organs": [],
+     "domains": [
+      "field"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): CM8.3 p.275 nmc-2024-ref:cf86abc313af9efbb4b7709b0cd5d361942614cd2be0e5558c3f546d647a80b1",
+    "changeReason": "Community Medicine concept batch splits-v1: canonical concept for NMC Community Medicine source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "CM8.3"
+   ],
+   "conceptType": "field",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:87c8341848ea4d7e",
+   "existingConceptId": null,
+   "document": {
+    "label": "National AIDS Control Programme",
+    "aliases": [
+     "NACP",
+     "National AIDS and STD Control Programme"
+    ],
+    "classification": {
+     "subjects": [
+      "community-medicine"
+     ],
+     "systems": [
+      "general"
+     ],
+     "organs": [],
+     "domains": [
+      "field"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): CM8.3 p.275 nmc-2024-ref:cf86abc313af9efbb4b7709b0cd5d361942614cd2be0e5558c3f546d647a80b1",
+    "changeReason": "Community Medicine concept batch splits-v1: canonical concept for NMC Community Medicine source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "CM8.3"
+   ],
+   "conceptType": "field",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:4955594d204eac5a",
+   "existingConceptId": null,
+   "document": {
+    "label": "National Leprosy Eradication Programme",
+    "aliases": [
+     "NLEP"
+    ],
+    "classification": {
+     "subjects": [
+      "community-medicine"
+     ],
+     "systems": [
+      "general"
+     ],
+     "organs": [
+      "skin",
+      "peripheral-nerves"
+     ],
+     "domains": [
+      "field"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): CM8.3 p.275 nmc-2024-ref:cf86abc313af9efbb4b7709b0cd5d361942614cd2be0e5558c3f546d647a80b1",
+    "changeReason": "Community Medicine concept batch splits-v1: canonical concept for NMC Community Medicine source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "CM8.3"
+   ],
+   "conceptType": "field",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  }
+ ],
+ "objectives": [
+  {
+   "objectiveVersionId": "lo:56491bd1c0f8740f:mechanism:920cfd6e@1",
+   "conceptKey": "nmc-concept:56491bd1c0f8740f",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:cf86abc313af9efbb4b7709b0cd5d361942614cd2be0e5558c3f546d647a80b1",
+   "code": "CM8.3",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the goals, case finding, diagnosis, treatment, Ni-kshay notification and patient support of the national TB elimination programme.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 275,
+   "sourceBodySha256": "c3a448ad1bb05665601ba517d57851bd23f3a0b7a802e46391b3b70f62a33e53",
+   "descriptionSha256": "347d3eb70d0e4a0087851bf507c6151029c1a8b67b6bbbc411665f1c8c5d1950",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:572d47c4332f4778:mechanism:a3f78cd2@1",
+   "conceptKey": "nmc-concept:572d47c4332f4778",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:cf86abc313af9efbb4b7709b0cd5d361942614cd2be0e5558c3f546d647a80b1",
+   "code": "CM8.3",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the diseases covered, vector control, case detection and treatment strategies of the national vector-borne disease programme.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 275,
+   "sourceBodySha256": "c3a448ad1bb05665601ba517d57851bd23f3a0b7a802e46391b3b70f62a33e53",
+   "descriptionSha256": "347d3eb70d0e4a0087851bf507c6151029c1a8b67b6bbbc411665f1c8c5d1950",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:87c8341848ea4d7e:mechanism:c5131215@1",
+   "conceptKey": "nmc-concept:87c8341848ea4d7e",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:cf86abc313af9efbb4b7709b0cd5d361942614cd2be0e5558c3f546d647a80b1",
+   "code": "CM8.3",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe prevention, testing, treatment, prevention of parent-to-child transmission and targeted interventions under the national AIDS and STD control programme.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 275,
+   "sourceBodySha256": "c3a448ad1bb05665601ba517d57851bd23f3a0b7a802e46391b3b70f62a33e53",
+   "descriptionSha256": "347d3eb70d0e4a0087851bf507c6151029c1a8b67b6bbbc411665f1c8c5d1950",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:4955594d204eac5a:mechanism:d0afc99b@1",
+   "conceptKey": "nmc-concept:4955594d204eac5a",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:cf86abc313af9efbb4b7709b0cd5d361942614cd2be0e5558c3f546d647a80b1",
+   "code": "CM8.3",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe case detection, multidrug therapy, disability prevention and chemoprophylaxis of contacts under the national leprosy programme.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 275,
+   "sourceBodySha256": "c3a448ad1bb05665601ba517d57851bd23f3a0b7a802e46391b3b70f62a33e53",
+   "descriptionSha256": "347d3eb70d0e4a0087851bf507c6151029c1a8b67b6bbbc411665f1c8c5d1950",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  }
+ ]
+}

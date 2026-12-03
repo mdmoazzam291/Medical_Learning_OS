@@ -1,0 +1,105 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-community-links-2026-11-26",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "Subject linkage review of Community Medicine: concepts with no prerequisite link inside the subject. Links added between existing concepts only.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Health communication",
+   "concept": "Doctor-patient relationship",
+   "strength": "essential",
+   "reason": "Good communication is the basis of the doctor-patient relationship"
+  },
+  {
+   "prerequisite": "Doctor-patient relationship",
+   "concept": "Health-care seeking behaviour",
+   "strength": "helpful",
+   "reason": "Trust in doctors shapes care seeking"
+  },
+  {
+   "prerequisite": "Social determinants of health",
+   "concept": "Social security",
+   "strength": "helpful",
+   "reason": "Social security protects against income and health shocks"
+  },
+  {
+   "prerequisite": "Social security",
+   "concept": "Employees State Insurance",
+   "strength": "essential",
+   "reason": "ESI is a social security scheme"
+  },
+  {
+   "prerequisite": "Health planning",
+   "concept": "Training of health workers",
+   "strength": "helpful",
+   "reason": "Planning sets the workforce and training needs"
+  },
+  {
+   "prerequisite": "Training of health workers",
+   "concept": "Primary health care",
+   "strength": "helpful",
+   "reason": "Trained frontline workers deliver primary care"
+  },
+  {
+   "prerequisite": "Reproductive and child health programme",
+   "concept": "Maternal and child health",
+   "strength": "essential",
+   "reason": "RCH delivers maternal and child health services"
+  },
+  {
+   "prerequisite": "Reproductive and child health programme",
+   "concept": "Adolescent health",
+   "strength": "helpful",
+   "reason": "Adolescent health is part of RMNCH+A"
+  },
+  {
+   "prerequisite": "Health education",
+   "concept": "Adolescent health",
+   "strength": "helpful",
+   "reason": "Adolescent programmes rely on peer and school health education"
+  },
+  {
+   "prerequisite": "Health problems of the elderly",
+   "concept": "Geriatric assessment",
+   "strength": "essential",
+   "reason": "Assessment identifies multiple elderly problems"
+  },
+  {
+   "prerequisite": "Geriatric assessment",
+   "concept": "Geriatric health services",
+   "strength": "helpful",
+   "reason": "Assessment guides service needs"
+  },
+  {
+   "prerequisite": "Communicable disease control",
+   "concept": "Mass disaster management",
+   "strength": "helpful",
+   "reason": "Outbreak prevention is a disaster priority"
+  },
+  {
+   "prerequisite": "Health planning",
+   "concept": "Mass disaster management",
+   "strength": "helpful",
+   "reason": "Disaster preparedness is part of health planning"
+  },
+  {
+   "prerequisite": "Health indicators",
+   "concept": "Sustainable Development Goals",
+   "strength": "essential",
+   "reason": "SDG targets are tracked using health indicators"
+  },
+  {
+   "prerequisite": "International health agencies",
+   "concept": "Sustainable Development Goals",
+   "strength": "helpful",
+   "reason": "UN agencies coordinate SDG progress"
+  },
+  {
+   "prerequisite": "Sustainable Development Goals",
+   "concept": "Health planning",
+   "strength": "helpful",
+   "reason": "National plans align to SDG targets"
+  }
+ ]
+}

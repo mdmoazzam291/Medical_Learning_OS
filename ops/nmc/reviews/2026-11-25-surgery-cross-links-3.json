@@ -1,0 +1,45 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-surgery-cross-links-3-2026-11-25",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "Third pass of cross-subject links from General Surgery concepts to existing concepts in other subjects.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Renal tumours",
+   "concept": "Wilms tumour",
+   "strength": "helpful",
+   "reason": "Wilms tumour is the commonest renal tumour of childhood"
+  },
+  {
+   "prerequisite": "Head and neck cancer",
+   "concept": "Oral cancer",
+   "strength": "helpful",
+   "reason": "Oral cancer is the commonest head and neck cancer in India"
+  },
+  {
+   "prerequisite": "Benign breast disease",
+   "concept": "Phyllodes tumour",
+   "strength": "helpful",
+   "reason": "Phyllodes tumour mimics a large, fast-growing fibroadenoma"
+  },
+  {
+   "prerequisite": "Burns",
+   "concept": "Toxic gas inhalation",
+   "strength": "helpful",
+   "reason": "Smoke and toxic gas inhalation accompany burns in closed spaces"
+  },
+  {
+   "prerequisite": "Testis and epididymis",
+   "concept": "Acute scrotum",
+   "strength": "essential",
+   "reason": "Testicular anatomy (bell-clapper deformity) explains torsion"
+  },
+  {
+   "prerequisite": "Ischioanal fossa",
+   "concept": "Anorectal disorders",
+   "strength": "helpful",
+   "reason": "Ischioanal abscess spreads in the ischioanal fossa"
+  }
+ ]
+}

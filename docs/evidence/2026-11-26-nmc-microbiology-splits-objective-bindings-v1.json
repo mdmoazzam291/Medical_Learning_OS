@@ -1,0 +1,248 @@
+{
+ "schemaVersion": 1,
+ "bindingId": "nmc-microbiology-concepts-splits-v1-20261126:objective-bindings@1",
+ "batchId": "nmc-microbiology-concepts-splits-v1-20261126",
+ "batchSha256": "e365501a38ef35c3ea935f8a1b32ec7a2b3cd4ca9aefac0f9deb4e96e990bfd8",
+ "acceptance": {
+  "table": "content_concept_batch_acceptances",
+  "acceptedAt": "2026-11-25T23:32:28.207279Z",
+  "itemCount": 10,
+  "receiptPairsSha256": "98dbe58261390927376401d227a2ebbae58c7e922600c215d2f577cb69087c2d"
+ },
+ "status": "bound-draft-not-in-objective-registry",
+ "learnerActivation": false,
+ "clinicalApproval": false,
+ "counts": {
+  "concepts": 10,
+  "objectives": 15
+ },
+ "concepts": [
+  {
+   "conceptKey": "nmc-concept:70ac4cce56638833",
+   "conceptId": "C-f8c499b5-f25f-4319-95d5-2b012f91c415",
+   "label": "Staphylococcal infections",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:17e961dd9e778d6a",
+   "conceptId": "C-95db7f09-a47c-4173-be61-fdd78a00d18a",
+   "label": "Streptococcal infections",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:9c1a73a96fc027bd",
+   "conceptId": "C-0ec51b7e-01e4-4f69-a119-8aaa031c73b9",
+   "label": "Gonorrhoea",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:e6ea1b465388cfd0",
+   "conceptId": "C-175af49d-1410-4f24-82b5-c7e5134bda17",
+   "label": "Chlamydial infections",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:ef0ee7fc0399ad69",
+   "conceptId": "C-1384cb84-cef5-437c-973e-07e93b83a688",
+   "label": "Meningococcal disease",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:7981c3f642c680e1",
+   "conceptId": "C-ab28bde5-9ddf-4504-98ac-36e7906a3a04",
+   "label": "Cryptococcosis",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:64092de8905ada83",
+   "conceptId": "C-143506b8-99ce-42c9-b82b-826d8bf27799",
+   "label": "Mucormycosis",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:bcabbeb0537cc0f6",
+   "conceptId": "C-cccf26d4-a8da-42d5-86f1-5095c2492017",
+   "label": "Toxoplasmosis",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:b02afa8c5721fb39",
+   "conceptId": "C-e8606ff1-f7fb-494f-82e7-40af17d07e90",
+   "label": "Epstein-Barr virus infection",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:7752761e4396d692",
+   "conceptId": "C-d8758944-c6b5-49cd-8db7-b71ba26eed0b",
+   "label": "Hepatitis B",
+   "identitySource": "batch-acceptance-receipt"
+  }
+ ],
+ "objectives": [
+  {
+   "objectiveVersionId": "lo:70ac4cce56638833:mechanism:a3ae1a85@1",
+   "conceptId": "C-f8c499b5-f25f-4319-95d5-2b012f91c415",
+   "conceptKey": "nmc-concept:70ac4cce56638833",
+   "referenceId": "nmc-2024-ref:ffc42179964594b974f47d10585b68ba82cbc6f8ea3c53743a8eca0e8137f534",
+   "code": "MI 5.3",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:70ac4cce56638833:mechanism:5fbfe453@1",
+   "conceptId": "C-f8c499b5-f25f-4319-95d5-2b012f91c415",
+   "conceptKey": "nmc-concept:70ac4cce56638833",
+   "referenceId": "nmc-2024-ref:a9cbfb625d18c7f33d7eca7c4fd126ce20480a08b92415fbbb5a76575b744e20",
+   "code": "MI 3.4",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:17e961dd9e778d6a:mechanism:46d0a10a@1",
+   "conceptId": "C-95db7f09-a47c-4173-be61-fdd78a00d18a",
+   "conceptKey": "nmc-concept:17e961dd9e778d6a",
+   "referenceId": "nmc-2024-ref:ffc42179964594b974f47d10585b68ba82cbc6f8ea3c53743a8eca0e8137f534",
+   "code": "MI 5.3",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:17e961dd9e778d6a:mechanism:8e5d422c@1",
+   "conceptId": "C-95db7f09-a47c-4173-be61-fdd78a00d18a",
+   "conceptKey": "nmc-concept:17e961dd9e778d6a",
+   "referenceId": "nmc-2024-ref:dbb0ed68638624fad3b303b43f359d675ba671696eab145c8204ac4032f41407",
+   "code": "MI 7.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:9c1a73a96fc027bd:mechanism:6ed2c093@1",
+   "conceptId": "C-0ec51b7e-01e4-4f69-a119-8aaa031c73b9",
+   "conceptKey": "nmc-concept:9c1a73a96fc027bd",
+   "referenceId": "nmc-2024-ref:e9af4329a314e4bade8c00066a88cf66d43825c9d2519e1c61008a2ba2a23cc1",
+   "code": "MI 8.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:e6ea1b465388cfd0:mechanism:cb4b5c9a@1",
+   "conceptId": "C-175af49d-1410-4f24-82b5-c7e5134bda17",
+   "conceptKey": "nmc-concept:e6ea1b465388cfd0",
+   "referenceId": "nmc-2024-ref:e9af4329a314e4bade8c00066a88cf66d43825c9d2519e1c61008a2ba2a23cc1",
+   "code": "MI 8.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:ef0ee7fc0399ad69:mechanism:1b52d680@1",
+   "conceptId": "C-1384cb84-cef5-437c-973e-07e93b83a688",
+   "conceptKey": "nmc-concept:ef0ee7fc0399ad69",
+   "referenceId": "nmc-2024-ref:2192f181c5ffa328da3475110bbd81386e5a7e032c27763d1555b3717732ddac",
+   "code": "MI 6.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:7981c3f642c680e1:mechanism:501aa290@1",
+   "conceptId": "C-ab28bde5-9ddf-4504-98ac-36e7906a3a04",
+   "conceptKey": "nmc-concept:7981c3f642c680e1",
+   "referenceId": "nmc-2024-ref:2192f181c5ffa328da3475110bbd81386e5a7e032c27763d1555b3717732ddac",
+   "code": "MI 6.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:7981c3f642c680e1:mechanism:14e2fdbf@1",
+   "conceptId": "C-ab28bde5-9ddf-4504-98ac-36e7906a3a04",
+   "conceptKey": "nmc-concept:7981c3f642c680e1",
+   "referenceId": "nmc-2024-ref:024164cd3026557ed677a87ea680580cd18d12f2861a3109430faee4f8a550fa",
+   "code": "MI 9.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:64092de8905ada83:mechanism:bcf37e4f@1",
+   "conceptId": "C-143506b8-99ce-42c9-b82b-826d8bf27799",
+   "conceptKey": "nmc-concept:64092de8905ada83",
+   "referenceId": "nmc-2024-ref:024164cd3026557ed677a87ea680580cd18d12f2861a3109430faee4f8a550fa",
+   "code": "MI 9.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:bcabbeb0537cc0f6:mechanism:cbe2eeea@1",
+   "conceptId": "C-cccf26d4-a8da-42d5-86f1-5095c2492017",
+   "conceptKey": "nmc-concept:bcabbeb0537cc0f6",
+   "referenceId": "nmc-2024-ref:024164cd3026557ed677a87ea680580cd18d12f2861a3109430faee4f8a550fa",
+   "code": "MI 9.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:b02afa8c5721fb39:mechanism:02696123@1",
+   "conceptId": "C-e8606ff1-f7fb-494f-82e7-40af17d07e90",
+   "conceptKey": "nmc-concept:b02afa8c5721fb39",
+   "referenceId": "nmc-2024-ref:dbb0ed68638624fad3b303b43f359d675ba671696eab145c8204ac4032f41407",
+   "code": "MI 7.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:b02afa8c5721fb39:mechanism:4f003141@1",
+   "conceptId": "C-e8606ff1-f7fb-494f-82e7-40af17d07e90",
+   "conceptKey": "nmc-concept:b02afa8c5721fb39",
+   "referenceId": "nmc-2024-ref:0224b2af1abd9f1cd39ac315581dec0eb0866efd6c4a8731c74e04f21537f97f",
+   "code": "MI 9.4",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:7752761e4396d692:mechanism:9d7ac43f@1",
+   "conceptId": "C-d8758944-c6b5-49cd-8db7-b71ba26eed0b",
+   "conceptKey": "nmc-concept:7752761e4396d692",
+   "referenceId": "nmc-2024-ref:8300025d3e128965441a07cfc240a452b50a326da178593e6b405ba1725509cd",
+   "code": "MI 4.7",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:7752761e4396d692:mechanism:0f96f171@1",
+   "conceptId": "C-d8758944-c6b5-49cd-8db7-b71ba26eed0b",
+   "conceptKey": "nmc-concept:7752761e4396d692",
+   "referenceId": "nmc-2024-ref:a98daa2a27060984baba8ae5fadaf238e6d02e95486c73e9fc4945d63444868f",
+   "code": "MI 4.8",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  }
+ ]
+}

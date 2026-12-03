@@ -1,0 +1,4584 @@
+{
+ "schemaVersion": 1,
+ "batchId": "nmc-surgery-concepts-splits-v1-20261125",
+ "subjectId": "surgery",
+ "subjectIds": [
+  "surgery",
+  "paediatrics"
+ ],
+ "scopeCodes": [
+  "SU28.6",
+  "SU28.8",
+  "SU28.14",
+  "SU28.17",
+  "SU18.1",
+  "SU28.10",
+  "SU28.12",
+  "SU27.4",
+  "SU17.7",
+  "SU28.11",
+  "SU5.1",
+  "SU5.3",
+  "SU18.2",
+  "SU18.3",
+  "SU28.1",
+  "SU28.2",
+  "SU28.3",
+  "SU28.16",
+  "SU24.3",
+  "SU27.1",
+  "SU22.3",
+  "SU22.4",
+  "SU23.3",
+  "SU25.2",
+  "SU29.2",
+  "SU17.10",
+  "SU17.4",
+  "SU17.6",
+  "SU4.2",
+  "SU29.1",
+  "SU29.11",
+  "SU20.1",
+  "SU21.1",
+  "SU21.2",
+  "SU25.1",
+  "SU25.3",
+  "SU28.15",
+  "SU30.3"
+ ],
+ "sourceEdition": "nmc-cbme-2024-09-12",
+ "sourceSha256": "aa601690b9e92b74f7412973a70969539e93210b41829018f052059bbf5ae23c",
+ "status": "draft-batch-awaiting-admin-acceptance",
+ "attestation": "identity-and-classification-reviewed-not-medical-or-learner-release",
+ "counts": {
+  "concepts": 75,
+  "newConcepts": 74,
+  "reusedAcceptedIdentities": 1,
+  "objectives": 84,
+  "sourceRows": 38,
+  "umbrellas": 0,
+  "flagged": 63
+ },
+ "learnerActivation": false,
+ "clinicalApproval": false,
+ "conceptTypes": [
+  "structure",
+  "function",
+  "disorder",
+  "clinical-finding",
+  "investigation",
+  "clinical-skill",
+  "intervention",
+  "field"
+ ],
+ "concepts": [
+  {
+   "conceptKey": "nmc-concept:77911dc351d6870c",
+   "existingConceptId": "C-8c315904-a03a-4698-98c8-8d45ce28727f",
+   "document": {
+    "label": "Oesophageal cancer",
+    "aliases": [],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "oesophagus"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.6 p.410 nmc-2024-ref:200c67d7702a73e424bbedd26ac96eaeb2489e2e9a883e3f7aaca2dfaaf27027",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.6"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "reuses-accepted-identity",
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:6c1f36952c6c2e3f",
+   "existingConceptId": null,
+   "document": {
+    "label": "Infantile hypertrophic pyloric stenosis",
+    "aliases": [
+     "Pyloric stenosis",
+     "IHPS",
+     "Congenital hypertrophic pyloric stenosis"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "stomach"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.8 p.410 nmc-2024-ref:3a677d3bfc9a622b652d0aba7869d90fbeef9b5f575b6b12b58618317d8821db",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.8"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": [
+    "paediatrics"
+   ]
+  },
+  {
+   "conceptKey": "nmc-concept:0aa0efce611079de",
+   "existingConceptId": null,
+   "document": {
+    "label": "Intestinal obstruction",
+    "aliases": [
+     "Bowel obstruction",
+     "Small bowel obstruction",
+     "Large bowel obstruction",
+     "Acute intestinal obstruction"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "small-intestine",
+      "colon"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "interpretation"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.14 p.411 nmc-2024-ref:ebab7a69ef278443fb8671b89bb6bafd0bba06c3e027df31f3ffb81c9d80bc19",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.14"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:4b48002abc079a50",
+   "existingConceptId": null,
+   "document": {
+    "label": "Intussusception",
+    "aliases": [
+     "Ileocolic intussusception"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "small-intestine",
+      "colon"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.14 p.411 nmc-2024-ref:ebab7a69ef278443fb8671b89bb6bafd0bba06c3e027df31f3ffb81c9d80bc19",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.14"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": [
+    "paediatrics"
+   ]
+  },
+  {
+   "conceptKey": "nmc-concept:748d11abc6ad3088",
+   "existingConceptId": null,
+   "document": {
+    "label": "Volvulus",
+    "aliases": [
+     "Sigmoid volvulus",
+     "Midgut volvulus",
+     "Caecal volvulus"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "colon",
+      "small-intestine"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.14 p.411 nmc-2024-ref:ebab7a69ef278443fb8671b89bb6bafd0bba06c3e027df31f3ffb81c9d80bc19",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.14"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:d12ab37f3e75e810",
+   "existingConceptId": null,
+   "document": {
+    "label": "Haemorrhoids",
+    "aliases": [
+     "Piles",
+     "Internal haemorrhoids",
+     "External haemorrhoids"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "rectum-anus"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.17 p.411 nmc-2024-ref:7c59fe7bb85508880d9a96a2d25b738b884804a30121c9f1539d9a1f1486a504",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.17"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:10d379c9c5536c30",
+   "existingConceptId": null,
+   "document": {
+    "label": "Anal fissure",
+    "aliases": [
+     "Fissure-in-ano",
+     "Fissure in ano"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "rectum-anus"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.17 p.411 nmc-2024-ref:7c59fe7bb85508880d9a96a2d25b738b884804a30121c9f1539d9a1f1486a504",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.17"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:4ada28498c223855",
+   "existingConceptId": null,
+   "document": {
+    "label": "Fistula-in-ano",
+    "aliases": [
+     "Anal fistula",
+     "Perianal fistula",
+     "Perianal abscess"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "rectum-anus"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.17 p.411 nmc-2024-ref:7c59fe7bb85508880d9a96a2d25b738b884804a30121c9f1539d9a1f1486a504",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.17"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:0c9252fc13ad1baa",
+   "existingConceptId": null,
+   "document": {
+    "label": "Pilonidal sinus",
+    "aliases": [
+     "Pilonidal disease",
+     "Pilonidal abscess"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "integumentary"
+     ],
+     "organs": [
+      "skin",
+      "back"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU18.1 p.407 nmc-2024-ref:40785db42d7737ee430dccca281c92d053184ab750bf44b9801c6db786a85da4",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU18.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:3ac9b2615c408d7a",
+   "existingConceptId": null,
+   "document": {
+    "label": "Liver abscess",
+    "aliases": [
+     "Amoebic liver abscess",
+     "Pyogenic liver abscess"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "liver"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.10 p.410 nmc-2024-ref:4c902184d7edc5089729731ce6d8a6d958ecb4fc063c4fb705e4750a4775fc28",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.10"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:51799f043916e43f",
+   "existingConceptId": null,
+   "document": {
+    "label": "Hydatid disease",
+    "aliases": [
+     "Hydatid cyst",
+     "Echinococcosis",
+     "Cystic echinococcosis"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "liver",
+      "lung"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.10 p.410 nmc-2024-ref:4c902184d7edc5089729731ce6d8a6d958ecb4fc063c4fb705e4750a4775fc28",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.10"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:401bdaf8956aeefe",
+   "existingConceptId": null,
+   "document": {
+    "label": "Cholangiocarcinoma",
+    "aliases": [
+     "Bile duct cancer",
+     "Klatskin tumour",
+     "Gallbladder carcinoma"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "gallbladder",
+      "liver"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.12 p.411 nmc-2024-ref:c9a8f898b3fd6c192bda3d2c88aa5bd446dc569a12f8b9fed256bfc03f20e0f7",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.12"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:13c6ea2605e49329",
+   "existingConceptId": null,
+   "document": {
+    "label": "Diabetic foot",
+    "aliases": [
+     "Diabetic foot ulcer",
+     "Diabetic foot infection"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "integumentary"
+     ],
+     "organs": [
+      "lower-limb",
+      "skin"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU27.4 p.409 nmc-2024-ref:6d6e8488476e4ccc9f3d4aa4a83fb7bc28b06f4eca3a50189324a6b6fce7c75c; SU18.1 p.407 nmc-2024-ref:40785db42d7737ee430dccca281c92d053184ab750bf44b9801c6db786a85da4",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU27.4",
+    "SU18.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": [
+    "medicine"
+   ]
+  },
+  {
+   "conceptKey": "nmc-concept:b4f91dee9b94401e",
+   "existingConceptId": null,
+   "document": {
+    "label": "Abdominal trauma",
+    "aliases": [
+     "Blunt abdominal trauma",
+     "Penetrating abdominal trauma",
+     "Abdominal injury"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "liver",
+      "spleen",
+      "abdominal-wall"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU17.7 p.407 nmc-2024-ref:c63cecec929b3c218bfb87fb2d92a649c0054d6ec018ed9723ccaebab3bbc114; SU28.10 p.410 nmc-2024-ref:4c902184d7edc5089729731ce6d8a6d958ecb4fc063c4fb705e4750a4775fc28; SU28.11 p.410 nmc-2024-ref:0cc0c3b5d7ae258066b4c20487b11c634f843c68e466c6475ff81571b504139b",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU17.7",
+    "SU28.10",
+    "SU28.11"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:c888c0f77a7d1663",
+   "existingConceptId": null,
+   "document": {
+    "label": "Skin grafts and flaps",
+    "aliases": [
+     "Skin graft",
+     "Split-thickness skin graft",
+     "Full-thickness skin graft",
+     "Flap"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "integumentary"
+     ],
+     "organs": [
+      "skin"
+     ],
+     "domains": [
+      "intervention"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU5.3 p.404 nmc-2024-ref:5f6ccbfaef5cb51ca5358693e51eb1bc3eb690364801777359f19659c1ddb175",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU5.3"
+   ],
+   "conceptType": "intervention",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:b3a58ad3846f5f18",
+   "existingConceptId": null,
+   "document": {
+    "label": "Hypertrophic scars and keloids",
+    "aliases": [
+     "Keloid",
+     "Hypertrophic scar"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "integumentary"
+     ],
+     "organs": [
+      "skin"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU5.1 p.404 nmc-2024-ref:efecc3784deb87f1ac1c2349441a2ce806af3eafb712dd64023156d49dbfbb7a",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU5.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:25255929a752fe20",
+   "existingConceptId": null,
+   "document": {
+    "label": "Lipoma",
+    "aliases": [
+     "Subcutaneous lipoma"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "integumentary"
+     ],
+     "organs": [
+      "skin"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism",
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU18.2 p.407 nmc-2024-ref:1d542d5511ff9626080c840641a68c1dce2e0f6edd3886bbc3fef22b2cb17b54; SU18.3 p.407 nmc-2024-ref:ee96340ab0f0bb6a9f484d48ba1cd924e234c4678231647b0f4fcba0aeb1576c",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU18.2",
+    "SU18.3"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:5620e7ad77da3fd8",
+   "existingConceptId": null,
+   "document": {
+    "label": "Epidermoid cyst",
+    "aliases": [
+     "Sebaceous cyst",
+     "Epidermal cyst",
+     "Infundibular cyst"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "integumentary"
+     ],
+     "organs": [
+      "skin"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU18.2 p.407 nmc-2024-ref:1d542d5511ff9626080c840641a68c1dce2e0f6edd3886bbc3fef22b2cb17b54",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU18.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:2f199a14b6912fbb",
+   "existingConceptId": null,
+   "document": {
+    "label": "Dermoid cyst",
+    "aliases": [
+     "Sequestration dermoid",
+     "Implantation dermoid",
+     "External angular dermoid"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "integumentary"
+     ],
+     "organs": [
+      "skin",
+      "head-neck"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU18.2 p.407 nmc-2024-ref:1d542d5511ff9626080c840641a68c1dce2e0f6edd3886bbc3fef22b2cb17b54",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU18.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:fc3aad05ea55592a",
+   "existingConceptId": null,
+   "document": {
+    "label": "Chronic ulcers",
+    "aliases": [
+     "Ulcer",
+     "Leg ulcer",
+     "Venous ulcer",
+     "Pressure ulcer",
+     "Marjolin ulcer"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "integumentary"
+     ],
+     "organs": [
+      "skin",
+      "lower-limb"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU5.3 p.404 nmc-2024-ref:5f6ccbfaef5cb51ca5358693e51eb1bc3eb690364801777359f19659c1ddb175",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU5.3"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:ab97b115f9c74392",
+   "existingConceptId": null,
+   "document": {
+    "label": "Necrotising fasciitis",
+    "aliases": [
+     "Necrotising soft tissue infection",
+     "Fournier gangrene"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "integumentary"
+     ],
+     "organs": [
+      "skin",
+      "muscle"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU18.1 p.407 nmc-2024-ref:40785db42d7737ee430dccca281c92d053184ab750bf44b9801c6db786a85da4",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU18.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:bc6607ca06ff56e3",
+   "existingConceptId": null,
+   "document": {
+    "label": "Gas gangrene",
+    "aliases": [
+     "Clostridial myonecrosis"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "musculoskeletal"
+     ],
+     "organs": [
+      "muscle"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU27.4 p.409 nmc-2024-ref:6d6e8488476e4ccc9f3d4aa4a83fb7bc28b06f4eca3a50189324a6b6fce7c75c",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU27.4"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": [
+    "microbiology"
+   ]
+  },
+  {
+   "conceptKey": "nmc-concept:3d197becc8e9b432",
+   "existingConceptId": null,
+   "document": {
+    "label": "Inguinal hernia",
+    "aliases": [
+     "Direct inguinal hernia",
+     "Indirect inguinal hernia",
+     "Inguinoscrotal hernia"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "abdominal-wall"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism",
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.1 p.410 nmc-2024-ref:78cc8a0e7b6e7f6ac740a3370bde03ef5356cf734f7c719b69981dcebb3ca295; SU28.2 p.410 nmc-2024-ref:aa8aea924585b07ec208d477a5f561e1ed32d28b75e39bb528e6a23ee95f020a",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.1",
+    "SU28.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:d90e81efac82833e",
+   "existingConceptId": null,
+   "document": {
+    "label": "Femoral hernia",
+    "aliases": [
+     "Femoral canal hernia"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "abdominal-wall",
+      "lower-limb"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.1 p.410 nmc-2024-ref:78cc8a0e7b6e7f6ac740a3370bde03ef5356cf734f7c719b69981dcebb3ca295",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:c3c3d53655934a51",
+   "existingConceptId": null,
+   "document": {
+    "label": "Ventral hernias",
+    "aliases": [
+     "Umbilical hernia",
+     "Paraumbilical hernia",
+     "Incisional hernia",
+     "Epigastric hernia"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "abdominal-wall"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.1 p.410 nmc-2024-ref:78cc8a0e7b6e7f6ac740a3370bde03ef5356cf734f7c719b69981dcebb3ca295",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:8f69263a8e8afe0a",
+   "existingConceptId": null,
+   "document": {
+    "label": "Perforated peptic ulcer",
+    "aliases": [
+     "Peptic perforation",
+     "Duodenal ulcer perforation"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "stomach",
+      "small-intestine",
+      "peritoneum"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.8 p.410 nmc-2024-ref:3a677d3bfc9a622b652d0aba7869d90fbeef9b5f575b6b12b58618317d8821db; SU28.3 p.410 nmc-2024-ref:9f786a93cbc9becc5c3cfbf37c33b2425b75f1822d7fb719dfa79a92fffd0bba",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.8",
+    "SU28.3"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:f491fa8762290609",
+   "existingConceptId": null,
+   "document": {
+    "label": "Achalasia cardia",
+    "aliases": [
+     "Achalasia",
+     "Cardiospasm"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "oesophagus"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.6 p.410 nmc-2024-ref:200c67d7702a73e424bbedd26ac96eaeb2489e2e9a883e3f7aaca2dfaaf27027",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.6"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:e5b42115e8f1c7c3",
+   "existingConceptId": null,
+   "document": {
+    "label": "Choledocholithiasis",
+    "aliases": [
+     "Common bile duct stones",
+     "CBD stones"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "gallbladder",
+      "liver"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.12 p.411 nmc-2024-ref:c9a8f898b3fd6c192bda3d2c88aa5bd446dc569a12f8b9fed256bfc03f20e0f7",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.12"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:b5b37e0041aad40e",
+   "existingConceptId": null,
+   "document": {
+    "label": "Pancreatic pseudocyst",
+    "aliases": [
+     "Pseudocyst of pancreas"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "pancreas"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU24.3 p.409 nmc-2024-ref:aaab036aa1b78552b3c685d19427fd2dd2333fb135f14b2576dce3e7db564319",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU24.3"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:ad313619d3404042",
+   "existingConceptId": null,
+   "document": {
+    "label": "Meckel diverticulum",
+    "aliases": [
+     "Meckel's diverticulum"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "small-intestine"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.14 p.411 nmc-2024-ref:ebab7a69ef278443fb8671b89bb6bafd0bba06c3e027df31f3ffb81c9d80bc19",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.14"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": [
+    "paediatrics"
+   ]
+  },
+  {
+   "conceptKey": "nmc-concept:e1a434ea50e08cbd",
+   "existingConceptId": null,
+   "document": {
+    "label": "Diverticular disease",
+    "aliases": [
+     "Diverticulitis",
+     "Diverticulosis",
+     "Colonic diverticula"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "colon"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.14 p.411 nmc-2024-ref:ebab7a69ef278443fb8671b89bb6bafd0bba06c3e027df31f3ffb81c9d80bc19",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.14"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:c8ab1684425f1782",
+   "existingConceptId": null,
+   "document": {
+    "label": "Rectal prolapse",
+    "aliases": [
+     "Procidentia",
+     "Prolapse rectum"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "rectum-anus"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.17 p.411 nmc-2024-ref:7c59fe7bb85508880d9a96a2d25b738b884804a30121c9f1539d9a1f1486a504",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.17"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:cf087b2e040476c7",
+   "existingConceptId": null,
+   "document": {
+    "label": "Anorectal malformations",
+    "aliases": [
+     "Imperforate anus"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "rectum-anus"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.16 p.411 nmc-2024-ref:170d266b32fe27baa9de4420bedc789e361395f68835c09981bca6273ffd590b",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.16"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": [
+    "paediatrics"
+   ]
+  },
+  {
+   "conceptKey": "nmc-concept:8a4f308d0e71d10b",
+   "existingConceptId": null,
+   "document": {
+    "label": "Tracheo-oesophageal fistula",
+    "aliases": [
+     "Oesophageal atresia",
+     "TOF"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "oesophagus",
+      "trachea"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.6 p.410 nmc-2024-ref:200c67d7702a73e424bbedd26ac96eaeb2489e2e9a883e3f7aaca2dfaaf27027",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.6"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": [
+    "paediatrics"
+   ]
+  },
+  {
+   "conceptKey": "nmc-concept:6f093f0e044cea55",
+   "existingConceptId": null,
+   "document": {
+    "label": "Thromboangiitis obliterans",
+    "aliases": [
+     "Buerger's disease",
+     "Buerger disease",
+     "TAO"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "cardiovascular"
+     ],
+     "organs": [
+      "arteries",
+      "lower-limb"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU27.1 p.409 nmc-2024-ref:afde2dbbb31f9c9a938c96cac43b36876618c0948669dcabc97a45fe2a501d77",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU27.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:983787516312ec97",
+   "existingConceptId": null,
+   "document": {
+    "label": "Acute mesenteric ischaemia",
+    "aliases": [
+     "Mesenteric ischaemia",
+     "Mesenteric infarction"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "small-intestine",
+      "arteries"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.14 p.411 nmc-2024-ref:ebab7a69ef278443fb8671b89bb6bafd0bba06c3e027df31f3ffb81c9d80bc19",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.14"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:1f8b66fa87f743f2",
+   "existingConceptId": null,
+   "document": {
+    "label": "Thyroglossal cyst",
+    "aliases": [
+     "Thyroglossal duct cyst"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "integumentary"
+     ],
+     "organs": [
+      "neck",
+      "thyroid"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU22.3 p.408 nmc-2024-ref:a5b29f5555a9760371c9299f05175d3dd30f0558f7e3c4f17f4643172531658f",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU22.3"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:032c9ab2f65e81f3",
+   "existingConceptId": null,
+   "document": {
+    "label": "Branchial cyst",
+    "aliases": [
+     "Branchial sinus",
+     "Branchial fistula"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "integumentary"
+     ],
+     "organs": [
+      "neck"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU18.3 p.407 nmc-2024-ref:ee96340ab0f0bb6a9f484d48ba1cd924e234c4678231647b0f4fcba0aeb1576c",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU18.3"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:5f4b3d969a495d8e",
+   "existingConceptId": null,
+   "document": {
+    "label": "Cystic hygroma",
+    "aliases": [
+     "Lymphatic malformation",
+     "Cystic lymphangioma"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "integumentary"
+     ],
+     "organs": [
+      "neck",
+      "lymphatics"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU18.3 p.407 nmc-2024-ref:ee96340ab0f0bb6a9f484d48ba1cd924e234c4678231647b0f4fcba0aeb1576c",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU18.3"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": [
+    "paediatrics"
+   ]
+  },
+  {
+   "conceptKey": "nmc-concept:2538a95270d842dd",
+   "existingConceptId": null,
+   "document": {
+    "label": "Thyroidectomy",
+    "aliases": [
+     "Total thyroidectomy",
+     "Hemithyroidectomy"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "endocrine"
+     ],
+     "organs": [
+      "thyroid",
+      "larynx"
+     ],
+     "domains": [
+      "intervention"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU22.4 p.408 nmc-2024-ref:519528ae9cf8fbe3303cb94de61bc95571ee4cce49359e15f24bd04c29ef1535",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU22.4"
+   ],
+   "conceptType": "intervention",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:6d5b8e45b9c0b19d",
+   "existingConceptId": null,
+   "document": {
+    "label": "Phaeochromocytoma",
+    "aliases": [
+     "Pheochromocytoma"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "endocrine"
+     ],
+     "organs": [
+      "adrenal"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU23.3 p.408 nmc-2024-ref:dcbab4f3179038f0357f201bbbf758225baf087a26cb2cd23a52baad799af241",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU23.3"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": [
+    "medicine"
+   ]
+  },
+  {
+   "conceptKey": "nmc-concept:08b9e8247ce97d59",
+   "existingConceptId": null,
+   "document": {
+    "label": "Breast abscess",
+    "aliases": [
+     "Lactational breast abscess",
+     "Mastitis"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "reproductive"
+     ],
+     "organs": [
+      "breast"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU25.2 p.409 nmc-2024-ref:4a35f03052304990fdc9edbff44d7a120feb40e0b48101473cc411114acb62e1",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU25.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:af6844c6a31d6a05",
+   "existingConceptId": null,
+   "document": {
+    "label": "Hypospadias",
+    "aliases": [
+     "Hypospadias repair"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "renal"
+     ],
+     "organs": [
+      "urethra",
+      "penis"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU29.2 p.411 nmc-2024-ref:2e5af25298cbaed1cfd0226fc63272fb42ef5c9e3106dbd3e859b9ff1866a566",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU29.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": [
+    "paediatrics"
+   ]
+  },
+  {
+   "conceptKey": "nmc-concept:409b8171cc85fc7f",
+   "existingConceptId": null,
+   "document": {
+    "label": "Posterior urethral valves",
+    "aliases": [
+     "PUV"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "renal"
+     ],
+     "organs": [
+      "urethra",
+      "urinary-bladder",
+      "kidney"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU29.2 p.411 nmc-2024-ref:2e5af25298cbaed1cfd0226fc63272fb42ef5c9e3106dbd3e859b9ff1866a566",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU29.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": [
+    "paediatrics"
+   ]
+  },
+  {
+   "conceptKey": "nmc-concept:cc95612dbb700ee9",
+   "existingConceptId": null,
+   "document": {
+    "label": "Pneumothorax",
+    "aliases": [
+     "Tension pneumothorax",
+     "Open pneumothorax"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "respiratory"
+     ],
+     "organs": [
+      "pleura",
+      "lung"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU17.10 p.407 nmc-2024-ref:d7b1e90d034a76d26fca99a039c6327ca26c82d4ef82d033305d5f98e097a7f9",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU17.10"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": [
+    "medicine"
+   ]
+  },
+  {
+   "conceptKey": "nmc-concept:d544a7c0843dc38b",
+   "existingConceptId": null,
+   "document": {
+    "label": "Haemothorax",
+    "aliases": [
+     "Massive haemothorax"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "respiratory"
+     ],
+     "organs": [
+      "pleura",
+      "chest"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU17.10 p.407 nmc-2024-ref:d7b1e90d034a76d26fca99a039c6327ca26c82d4ef82d033305d5f98e097a7f9",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU17.10"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:705192edcdd83cad",
+   "existingConceptId": null,
+   "document": {
+    "label": "Flail chest",
+    "aliases": [
+     "Flail segment"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "respiratory"
+     ],
+     "organs": [
+      "chest",
+      "lung"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU17.10 p.407 nmc-2024-ref:d7b1e90d034a76d26fca99a039c6327ca26c82d4ef82d033305d5f98e097a7f9",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU17.10"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:4c8005f947e9db13",
+   "existingConceptId": null,
+   "document": {
+    "label": "Extradural haematoma",
+    "aliases": [
+     "Epidural haematoma"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [
+      "brain",
+      "meninges"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU17.4 p.407 nmc-2024-ref:fac2fd082d405d6f8424f4fe920af9562f820b30a2fec8344495eca9dc3a78d8; SU17.6 p.407 nmc-2024-ref:d5a24785c278736da7eb17886437352bcbc0b9cfec126d33dea683cf1d4f9197",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU17.4",
+    "SU17.6"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:a06f039f2c2988b8",
+   "existingConceptId": null,
+   "document": {
+    "label": "Subdural haematoma",
+    "aliases": [
+     "Acute subdural haematoma",
+     "Chronic subdural haematoma"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [
+      "brain",
+      "meninges"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU17.4 p.407 nmc-2024-ref:fac2fd082d405d6f8424f4fe920af9562f820b30a2fec8344495eca9dc3a78d8; SU17.6 p.407 nmc-2024-ref:d5a24785c278736da7eb17886437352bcbc0b9cfec126d33dea683cf1d4f9197",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU17.4",
+    "SU17.6"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:68ffd82afa741a92",
+   "existingConceptId": null,
+   "document": {
+    "label": "Compartment syndrome",
+    "aliases": [
+     "Acute compartment syndrome",
+     "Volkmann ischaemic contracture"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "musculoskeletal"
+     ],
+     "organs": [
+      "muscle",
+      "lower-limb",
+      "upper-limb"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU17.7 p.407 nmc-2024-ref:c63cecec929b3c218bfb87fb2d92a649c0054d6ec018ed9723ccaebab3bbc114",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU17.7"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": [
+    "orthopaedics"
+   ]
+  },
+  {
+   "conceptKey": "nmc-concept:840746fe0a76ad1f",
+   "existingConceptId": null,
+   "document": {
+    "label": "Acute limb ischaemia",
+    "aliases": [
+     "Acute arterial occlusion",
+     "Arterial embolism of limb"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "cardiovascular"
+     ],
+     "organs": [
+      "arteries",
+      "lower-limb"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU27.1 p.409 nmc-2024-ref:afde2dbbb31f9c9a938c96cac43b36876618c0948669dcabc97a45fe2a501d77",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU27.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:c810fb9b44d812f0",
+   "existingConceptId": null,
+   "document": {
+    "label": "Inhalation injury",
+    "aliases": [
+     "Smoke inhalation injury",
+     "Airway burn"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "respiratory"
+     ],
+     "organs": [
+      "larynx",
+      "trachea",
+      "lung"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU4.2 p.403 nmc-2024-ref:832c70a9e9727927d4e269d7755f8c83d71eab4d2a1da953e176d96a5b05406d",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU4.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:bfe8ff41a222d6e7",
+   "existingConceptId": null,
+   "document": {
+    "label": "Urological trauma",
+    "aliases": [
+     "Renal trauma",
+     "Urethral injury",
+     "Bladder injury"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "renal"
+     ],
+     "organs": [
+      "kidney",
+      "urinary-bladder",
+      "urethra"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU29.1 p.411 nmc-2024-ref:c2000c7ec485b69d917bc94610cea5e198d871a7e5209433de0bbddc123b92cf; SU29.11 p.412 nmc-2024-ref:4043a993078199bfeab80473196fd88a840be7e276bcebd614c0483d99b87ae7",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU29.1",
+    "SU29.11"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:ecf11c36e341d012",
+   "existingConceptId": null,
+   "document": {
+    "label": "Haemangioma and vascular malformations",
+    "aliases": [
+     "Infantile haemangioma",
+     "Port-wine stain",
+     "Strawberry naevus",
+     "Vascular malformation"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "integumentary"
+     ],
+     "organs": [
+      "skin"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU18.2 p.407 nmc-2024-ref:1d542d5511ff9626080c840641a68c1dce2e0f6edd3886bbc3fef22b2cb17b54",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU18.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": [
+    "paediatrics"
+   ]
+  },
+  {
+   "conceptKey": "nmc-concept:161c1971dc42a20f",
+   "existingConceptId": null,
+   "document": {
+    "label": "Neurofibroma",
+    "aliases": [
+     "Neurofibromatosis",
+     "Von Recklinghausen disease"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "integumentary"
+     ],
+     "organs": [
+      "skin",
+      "peripheral-nerves"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU18.2 p.407 nmc-2024-ref:1d542d5511ff9626080c840641a68c1dce2e0f6edd3886bbc3fef22b2cb17b54",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU18.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:9f7ae405eb41e6f0",
+   "existingConceptId": null,
+   "document": {
+    "label": "Ganglion",
+    "aliases": [
+     "Ganglion cyst"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "musculoskeletal"
+     ],
+     "organs": [
+      "upper-limb",
+      "joint"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU18.2 p.407 nmc-2024-ref:1d542d5511ff9626080c840641a68c1dce2e0f6edd3886bbc3fef22b2cb17b54",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU18.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": [
+    "orthopaedics"
+   ]
+  },
+  {
+   "conceptKey": "nmc-concept:a2da15d56ac6c49d",
+   "existingConceptId": null,
+   "document": {
+    "label": "Furuncle and carbuncle",
+    "aliases": [
+     "Boil",
+     "Furunculosis",
+     "Carbuncle"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "integumentary"
+     ],
+     "organs": [
+      "skin"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU18.1 p.407 nmc-2024-ref:40785db42d7737ee430dccca281c92d053184ab750bf44b9801c6db786a85da4",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU18.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:7cb471a24a0a599c",
+   "existingConceptId": null,
+   "document": {
+    "label": "Oral premalignant lesions",
+    "aliases": [
+     "Leukoplakia",
+     "Erythroplakia",
+     "Oral submucous fibrosis"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "oral-cavity"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU20.1 p.407 nmc-2024-ref:07719a4bad54301a3d84e58cb7732485505a5776a3a0c59e5298caefd2934c2a",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU20.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:1239073695724d2c",
+   "existingConceptId": null,
+   "document": {
+    "label": "Pleomorphic adenoma",
+    "aliases": [
+     "Mixed salivary tumour"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "salivary-gland"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU21.2 p.408 nmc-2024-ref:5d1d29cf8695980f7fa5818e08cd5218c277d6a2afa65c32577b15d5d82518d1",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU21.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:453b1dd48a693954",
+   "existingConceptId": null,
+   "document": {
+    "label": "Sialolithiasis",
+    "aliases": [
+     "Salivary calculus",
+     "Submandibular stone"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "salivary-gland"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU21.1 p.408 nmc-2024-ref:8bb09d7744c4e52864b8e8d68dca5d56111e2ad60ed16ae6f70e3bc4ca3048fe",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU21.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:b2f497537e7874d8",
+   "existingConceptId": null,
+   "document": {
+    "label": "Solitary thyroid nodule",
+    "aliases": [
+     "Thyroid nodule"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "endocrine"
+     ],
+     "organs": [
+      "thyroid"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU22.3 p.408 nmc-2024-ref:a5b29f5555a9760371c9299f05175d3dd30f0558f7e3c4f17f4643172531658f",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU22.3"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:007b18fa3f8be3a3",
+   "existingConceptId": null,
+   "document": {
+    "label": "Fibroadenoma",
+    "aliases": [
+     "Breast mouse",
+     "Giant fibroadenoma"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "reproductive"
+     ],
+     "organs": [
+      "breast"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU25.2 p.409 nmc-2024-ref:4a35f03052304990fdc9edbff44d7a120feb40e0b48101473cc411114acb62e1",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU25.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:f2550a7bde0d1039",
+   "existingConceptId": null,
+   "document": {
+    "label": "Fibrocystic change of the breast",
+    "aliases": [
+     "Fibroadenosis",
+     "ANDI",
+     "Cyclical mastalgia",
+     "Breast cyst"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "reproductive"
+     ],
+     "organs": [
+      "breast"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU25.2 p.409 nmc-2024-ref:4a35f03052304990fdc9edbff44d7a120feb40e0b48101473cc411114acb62e1",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU25.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:383c571d73cb51ba",
+   "existingConceptId": null,
+   "document": {
+    "label": "Nipple discharge",
+    "aliases": [
+     "Bloody nipple discharge",
+     "Duct papilloma",
+     "Duct ectasia"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "reproductive"
+     ],
+     "organs": [
+      "breast"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU25.1 p.409 nmc-2024-ref:3f85177b77a6800042770682c6224397feac567cd83f7ed6bb73d46d7d6df028",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU25.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:e11cb2c71d0a4b33",
+   "existingConceptId": null,
+   "document": {
+    "label": "Paget disease of the nipple",
+    "aliases": [
+     "Paget's disease of the nipple"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "reproductive"
+     ],
+     "organs": [
+      "breast"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU25.3 p.409 nmc-2024-ref:e4d26e3cc68a575776d78557664bf5c0f935c315eb47233971b255ccd47d5971",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU25.3"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:40a2e7dab265b6d3",
+   "existingConceptId": null,
+   "document": {
+    "label": "Gastric outlet obstruction",
+    "aliases": [
+     "Pyloric obstruction",
+     "Pyloric stenosis in adults"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "stomach"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.8 p.410 nmc-2024-ref:3a677d3bfc9a622b652d0aba7869d90fbeef9b5f575b6b12b58618317d8821db",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.8"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:21334c82020b4077",
+   "existingConceptId": null,
+   "document": {
+    "label": "Hiatus hernia",
+    "aliases": [
+     "Sliding hiatus hernia",
+     "Para-oesophageal hernia"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "oesophagus",
+      "stomach",
+      "diaphragm"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.6 p.410 nmc-2024-ref:200c67d7702a73e424bbedd26ac96eaeb2489e2e9a883e3f7aaca2dfaaf27027",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.6"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:d4f3ff40fa19537a",
+   "existingConceptId": null,
+   "document": {
+    "label": "Short bowel syndrome",
+    "aliases": [
+     "Intestinal failure"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "small-intestine"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.14 p.411 nmc-2024-ref:ebab7a69ef278443fb8671b89bb6bafd0bba06c3e027df31f3ffb81c9d80bc19",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.14"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:217f1a81fc632115",
+   "existingConceptId": null,
+   "document": {
+    "label": "Appendicular mass and abscess",
+    "aliases": [
+     "Appendicular mass",
+     "Appendicular abscess",
+     "Ochsner-Sherren regimen"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "appendix"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.15 p.411 nmc-2024-ref:bb25f5f31ed070c5e74a0e8d1a446280066c4fac276de2326e9abfeb6efca160",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.15"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:2034fdc80677cd1e",
+   "existingConceptId": null,
+   "document": {
+    "label": "Anal canal carcinoma",
+    "aliases": [
+     "Anal cancer",
+     "Squamous carcinoma of the anal canal"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "rectum-anus"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.17 p.411 nmc-2024-ref:7c59fe7bb85508880d9a96a2d25b738b884804a30121c9f1539d9a1f1486a504",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.17"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:452097edee66e6c8",
+   "existingConceptId": null,
+   "document": {
+    "label": "Choledochal cyst",
+    "aliases": [
+     "Choledochal cyst (Todani)"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "gallbladder",
+      "liver"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.12 p.411 nmc-2024-ref:c9a8f898b3fd6c192bda3d2c88aa5bd446dc569a12f8b9fed256bfc03f20e0f7",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.12"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": [
+    "paediatrics"
+   ]
+  },
+  {
+   "conceptKey": "nmc-concept:e24b1eb5a782b98e",
+   "existingConceptId": null,
+   "document": {
+    "label": "Acute cholangitis",
+    "aliases": [
+     "Ascending cholangitis"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "gallbladder",
+      "liver"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.12 p.411 nmc-2024-ref:c9a8f898b3fd6c192bda3d2c88aa5bd446dc569a12f8b9fed256bfc03f20e0f7",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.12"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:c1251b80b261c2bd",
+   "existingConceptId": null,
+   "document": {
+    "label": "Obstructive jaundice",
+    "aliases": [
+     "Surgical jaundice",
+     "Extrahepatic cholestasis"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "gastrointestinal"
+     ],
+     "organs": [
+      "liver",
+      "gallbladder",
+      "pancreas"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU28.12 p.411 nmc-2024-ref:c9a8f898b3fd6c192bda3d2c88aa5bd446dc569a12f8b9fed256bfc03f20e0f7",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU28.12"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:a6d4b7ddf7f1f271",
+   "existingConceptId": null,
+   "document": {
+    "label": "Testicular torsion",
+    "aliases": [
+     "Torsion of testis",
+     "Spermatic cord torsion"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "reproductive"
+     ],
+     "organs": [
+      "testis"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "interpretation"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU30.3 p.412 nmc-2024-ref:c433caaa9d3f2e55344ae997f6ff89fe27db6fe29d2a72d744c0db081d3a9241",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU30.3"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:c1ee18fb4ebded5a",
+   "existingConceptId": null,
+   "document": {
+    "label": "Epididymo-orchitis",
+    "aliases": [
+     "Epididymitis",
+     "Orchitis"
+    ],
+    "classification": {
+     "subjects": [
+      "surgery"
+     ],
+     "systems": [
+      "reproductive"
+     ],
+     "organs": [
+      "testis"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): SU30.3 p.412 nmc-2024-ref:c433caaa9d3f2e55344ae997f6ff89fe27db6fe29d2a72d744c0db081d3a9241",
+    "changeReason": "General Surgery concept batch splits-v1: canonical concept for NMC General Surgery source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "SU30.3"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  }
+ ],
+ "objectives": [
+  {
+   "objectiveVersionId": "lo:77911dc351d6870c:mechanism:f6dc374d@1",
+   "conceptKey": "nmc-concept:77911dc351d6870c",
+   "existingConceptId": "C-8c315904-a03a-4698-98c8-8d45ce28727f",
+   "referenceId": "nmc-2024-ref:200c67d7702a73e424bbedd26ac96eaeb2489e2e9a883e3f7aaca2dfaaf27027",
+   "code": "SU28.6",
+   "task": "mechanism",
+   "depth": "knows",
+   "mode": "knowledge",
+   "wording": "Describe the risk factors, types (squamous and adenocarcinoma), presentation with progressive dysphagia, staging investigations and treatment principles of oesophageal carcinoma.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 410,
+   "sourceBodySha256": "b009340153c5bb406b29674a6b7a8c36cbf90ce8939613da18bc82b03e191024",
+   "descriptionSha256": "ac6b850076abd440e3f54ee0094da0eb81ce27eb77ed346e206ac9ed0cf0e792",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:6c1f36952c6c2e3f:mechanism:e43162a7@1",
+   "conceptKey": "nmc-concept:6c1f36952c6c2e3f",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:3a677d3bfc9a622b652d0aba7869d90fbeef9b5f575b6b12b58618317d8821db",
+   "code": "SU28.8",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the presentation, metabolic disturbance, diagnosis and surgical treatment of infantile hypertrophic pyloric stenosis.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 410,
+   "sourceBodySha256": "9dfdc30c752d02cf62e48ef638c04a47fb34c1678b31dc645696832be8f852fd",
+   "descriptionSha256": "8c1feac530d1c5dc00e09f68e488a614c56782caf6baeb555f72424cdfc5c4bc",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:0aa0efce611079de:interpretation:d3174fca@1",
+   "conceptKey": "nmc-concept:0aa0efce611079de",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:ebab7a69ef278443fb8671b89bb6bafd0bba06c3e027df31f3ffb81c9d80bc19",
+   "code": "SU28.14",
+   "task": "interpretation",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the causes, pathophysiology, clinical features, imaging and management of small and large bowel obstruction, including signs of strangulation.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 411,
+   "sourceBodySha256": "92e2ed90d3b067c034bf4ca6356c3dc5f37fda941d9cd689772b536703bc8fe8",
+   "descriptionSha256": "9c3bf5b7d737c47189370eeac61dc433fd3392c30bd0a2df545ec4be5d0e75f6",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:4b48002abc079a50:mechanism:282e65d0@1",
+   "conceptKey": "nmc-concept:4b48002abc079a50",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:ebab7a69ef278443fb8671b89bb6bafd0bba06c3e027df31f3ffb81c9d80bc19",
+   "code": "SU28.14",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the presentation, diagnosis and management of intussusception in infants and adults, including non-operative reduction.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 411,
+   "sourceBodySha256": "92e2ed90d3b067c034bf4ca6356c3dc5f37fda941d9cd689772b536703bc8fe8",
+   "descriptionSha256": "9c3bf5b7d737c47189370eeac61dc433fd3392c30bd0a2df545ec4be5d0e75f6",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:748d11abc6ad3088:mechanism:57364bc7@1",
+   "conceptKey": "nmc-concept:748d11abc6ad3088",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:ebab7a69ef278443fb8671b89bb6bafd0bba06c3e027df31f3ffb81c9d80bc19",
+   "code": "SU28.14",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe sigmoid, caecal and midgut volvulus, their presentation, imaging signs and management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 411,
+   "sourceBodySha256": "92e2ed90d3b067c034bf4ca6356c3dc5f37fda941d9cd689772b536703bc8fe8",
+   "descriptionSha256": "9c3bf5b7d737c47189370eeac61dc433fd3392c30bd0a2df545ec4be5d0e75f6",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:d12ab37f3e75e810:mechanism:a34ff732@1",
+   "conceptKey": "nmc-concept:d12ab37f3e75e810",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:7c59fe7bb85508880d9a96a2d25b738b884804a30121c9f1539d9a1f1486a504",
+   "code": "SU28.17",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the anatomy, grading, presentation and management of internal and external haemorrhoids.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 411,
+   "sourceBodySha256": "1284cbf070c47f6709cf00193f4b872a000384883792f2f75ad97269e20e8257",
+   "descriptionSha256": "1c96d21145a2c17c784d7355e62e92d1568a9a0b503d55f96a1269dd666f5dff",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:10d379c9c5536c30:mechanism:a3e4a8e1@1",
+   "conceptKey": "nmc-concept:10d379c9c5536c30",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:7c59fe7bb85508880d9a96a2d25b738b884804a30121c9f1539d9a1f1486a504",
+   "code": "SU28.17",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the cause, presentation and medical and surgical management of acute and chronic anal fissure.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 411,
+   "sourceBodySha256": "1284cbf070c47f6709cf00193f4b872a000384883792f2f75ad97269e20e8257",
+   "descriptionSha256": "1c96d21145a2c17c784d7355e62e92d1568a9a0b503d55f96a1269dd666f5dff",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:4ada28498c223855:mechanism:ac42a9ad@1",
+   "conceptKey": "nmc-concept:4ada28498c223855",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:7c59fe7bb85508880d9a96a2d25b738b884804a30121c9f1539d9a1f1486a504",
+   "code": "SU28.17",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the cryptoglandular origin, classification, Goodsall rule, investigation and management of fistula-in-ano and perianal abscess.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 411,
+   "sourceBodySha256": "1284cbf070c47f6709cf00193f4b872a000384883792f2f75ad97269e20e8257",
+   "descriptionSha256": "1c96d21145a2c17c784d7355e62e92d1568a9a0b503d55f96a1269dd666f5dff",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:0c9252fc13ad1baa:mechanism:c8da99de@1",
+   "conceptKey": "nmc-concept:0c9252fc13ad1baa",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:40785db42d7737ee430dccca281c92d053184ab750bf44b9801c6db786a85da4",
+   "code": "SU18.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the cause, presentation and management of pilonidal sinus and abscess.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 407,
+   "sourceBodySha256": "6c00a4a3fe8cba556545c6e37b9da50378946a45cd7ee496e135f3014c166072",
+   "descriptionSha256": "3b9ae32be65097c715585043b4c5c4f37c6a7d58911d013b6d610214d4925fad",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:3ac9b2615c408d7a:mechanism:03073740@1",
+   "conceptKey": "nmc-concept:3ac9b2615c408d7a",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:4c902184d7edc5089729731ce6d8a6d958ecb4fc063c4fb705e4750a4775fc28",
+   "code": "SU28.10",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Compare amoebic and pyogenic liver abscess by cause, presentation, imaging and treatment, including drainage.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 410,
+   "sourceBodySha256": "7683359c64aa9dafee54457a04ee1ed599b3031903746d6f80139019c6a9e39d",
+   "descriptionSha256": "6ecd2f3bc12b19b2e1098e05a1eded03a248d5a672527d8064c1433faedde9e5",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:51799f043916e43f:mechanism:fa8c926f@1",
+   "conceptKey": "nmc-concept:51799f043916e43f",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:4c902184d7edc5089729731ce6d8a6d958ecb4fc063c4fb705e4750a4775fc28",
+   "code": "SU28.10",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the life cycle of Echinococcus, presentation, imaging and treatment of hydatid cyst of the liver and lung.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 410,
+   "sourceBodySha256": "7683359c64aa9dafee54457a04ee1ed599b3031903746d6f80139019c6a9e39d",
+   "descriptionSha256": "6ecd2f3bc12b19b2e1098e05a1eded03a248d5a672527d8064c1433faedde9e5",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:401bdaf8956aeefe:mechanism:48e9b107@1",
+   "conceptKey": "nmc-concept:401bdaf8956aeefe",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:c9a8f898b3fd6c192bda3d2c88aa5bd446dc569a12f8b9fed256bfc03f20e0f7",
+   "code": "SU28.12",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the risk factors, presentation with obstructive jaundice, investigation and treatment principles of cholangiocarcinoma and gallbladder carcinoma.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 411,
+   "sourceBodySha256": "6cffb00fff65b82e0e35874ca79f949d45ee29adebae6040d20e34e5bcb93ea9",
+   "descriptionSha256": "02350fa66e7fbcf9c074be06b3211da3dcf1d0f1eb14580a9ae658d18b92d25b",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:13c6ea2605e49329:mechanism:56e196e1@1",
+   "conceptKey": "nmc-concept:13c6ea2605e49329",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:6d6e8488476e4ccc9f3d4aa4a83fb7bc28b06f4eca3a50189324a6b6fce7c75c",
+   "code": "SU27.4",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the neuropathic, ischaemic and infective components of diabetic foot, Wagner grading, and principles of prevention, debridement and amputation.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 409,
+   "sourceBodySha256": "d9410d3d27eb111a6d152bead29bb6159f33d86abdec5ba2a4ff4fb1f8219d41",
+   "descriptionSha256": "8cc4b5ccc30d8c2bf2d3d36f2b00a41843f5a08e4eef041a9acf2425816b2f77",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:13c6ea2605e49329:mechanism:d27adc5d@1",
+   "conceptKey": "nmc-concept:13c6ea2605e49329",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:40785db42d7737ee430dccca281c92d053184ab750bf44b9801c6db786a85da4",
+   "code": "SU18.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe diabetic foot infections and their management priorities.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 407,
+   "sourceBodySha256": "6c00a4a3fe8cba556545c6e37b9da50378946a45cd7ee496e135f3014c166072",
+   "descriptionSha256": "3b9ae32be65097c715585043b4c5c4f37c6a7d58911d013b6d610214d4925fad",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:b4f91dee9b94401e:mechanism:74e07dd5@1",
+   "conceptKey": "nmc-concept:b4f91dee9b94401e",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:c63cecec929b3c218bfb87fb2d92a649c0054d6ec018ed9723ccaebab3bbc114",
+   "code": "SU17.7",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe blunt and penetrating abdominal injury patterns and the role of FAST, CT and laparotomy.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 407,
+   "sourceBodySha256": "dc35d478c98ea509cc42ad90aeed4bd62e33e65c73e5ac6260dbdc4a60aaa0bd",
+   "descriptionSha256": "9daaa958dedbecf5b382740b6a01d7e1b76e5579b9c78a42079a1571f139e9d4",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:b4f91dee9b94401e:mechanism:2b48608b@1",
+   "conceptKey": "nmc-concept:b4f91dee9b94401e",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:4c902184d7edc5089729731ce6d8a6d958ecb4fc063c4fb705e4750a4775fc28",
+   "code": "SU28.10",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the grading and management of liver injury.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 410,
+   "sourceBodySha256": "7683359c64aa9dafee54457a04ee1ed599b3031903746d6f80139019c6a9e39d",
+   "descriptionSha256": "6ecd2f3bc12b19b2e1098e05a1eded03a248d5a672527d8064c1433faedde9e5",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:b4f91dee9b94401e:mechanism:43250c09@1",
+   "conceptKey": "nmc-concept:b4f91dee9b94401e",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:0cc0c3b5d7ae258066b4c20487b11c634f843c68e466c6475ff81571b504139b",
+   "code": "SU28.11",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the grading and management of splenic injury, including splenic preservation.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 410,
+   "sourceBodySha256": "9004b0bf5e78f3e374022834f8e6dc71feed7086d5e2689fc50fd69fbcf026b1",
+   "descriptionSha256": "3d3fd0f58469da522d3414f9581ec79bf1ec9c2ce9b2f5afa112ddabc9deecd9",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:c888c0f77a7d1663:mechanism:d8a9ec50@1",
+   "conceptKey": "nmc-concept:c888c0f77a7d1663",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:5f6ccbfaef5cb51ca5358693e51eb1bc3eb690364801777359f19659c1ddb175",
+   "code": "SU5.3",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe split- and full-thickness skin grafts and local and distant flaps, their indications and the causes of graft failure.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 404,
+   "sourceBodySha256": "28cc0a6d16e29646a27aa3e2477ec94e4b2851beb1ac3ff2f4796a96121ed0a1",
+   "descriptionSha256": "069f6c92c47c8e6439ba3c814c62e8fd74081df811f4002b02e47a232cafcfc2",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:b3a58ad3846f5f18:mechanism:686852fc@1",
+   "conceptKey": "nmc-concept:b3a58ad3846f5f18",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:efecc3784deb87f1ac1c2349441a2ce806af3eafb712dd64023156d49dbfbb7a",
+   "code": "SU5.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Compare hypertrophic scars and keloids by cause, appearance and management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 404,
+   "sourceBodySha256": "f1a9686840477db030330da98c4f587e8624731200e469fbb80363a41d8c861a",
+   "descriptionSha256": "958ada704ea775578d4907f5ceecd01ac7dffacba88793d4f719d1aeb90c7f70",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:25255929a752fe20:mechanism:6472cc11@1",
+   "conceptKey": "nmc-concept:25255929a752fe20",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:1d542d5511ff9626080c840641a68c1dce2e0f6edd3886bbc3fef22b2cb17b54",
+   "code": "SU18.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the features, variants and management of lipoma, the commonest benign soft tissue tumour.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 407,
+   "sourceBodySha256": "3bcfdc7f4e0be5c4145a023bebeb87c900a9cefac0c57eeb647b534043d9669d",
+   "descriptionSha256": "000a975df68018d01489034744763e2f11a6a6ba9e8eb500b0b802b433ff29a2",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:25255929a752fe20:procedural-skill:f4b47d29@1",
+   "conceptKey": "nmc-concept:25255929a752fe20",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:ee96340ab0f0bb6a9f484d48ba1cd924e234c4678231647b0f4fcba0aeb1576c",
+   "code": "SU18.3",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Demonstrate the examination of a lipoma (slip sign, lobulation) and distinguish it from other subcutaneous swellings.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 407,
+   "sourceBodySha256": "563cb92ae8f180d78479cfdcb4f06a20a6371388fa7c89efbe18e5d26459baff",
+   "descriptionSha256": "0967bde3bd1b200e6f6333d23cc23a0c7483a61d32c38d642df93ac3078877a3",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:5620e7ad77da3fd8:mechanism:0abff53e@1",
+   "conceptKey": "nmc-concept:5620e7ad77da3fd8",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:1d542d5511ff9626080c840641a68c1dce2e0f6edd3886bbc3fef22b2cb17b54",
+   "code": "SU18.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the origin, features, complications and excision of epidermoid (sebaceous) cysts.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 407,
+   "sourceBodySha256": "3bcfdc7f4e0be5c4145a023bebeb87c900a9cefac0c57eeb647b534043d9669d",
+   "descriptionSha256": "000a975df68018d01489034744763e2f11a6a6ba9e8eb500b0b802b433ff29a2",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:2f199a14b6912fbb:mechanism:6b8fa9ba@1",
+   "conceptKey": "nmc-concept:2f199a14b6912fbb",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:1d542d5511ff9626080c840641a68c1dce2e0f6edd3886bbc3fef22b2cb17b54",
+   "code": "SU18.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Compare sequestration and implantation dermoid cysts by site, features and management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 407,
+   "sourceBodySha256": "3bcfdc7f4e0be5c4145a023bebeb87c900a9cefac0c57eeb647b534043d9669d",
+   "descriptionSha256": "000a975df68018d01489034744763e2f11a6a6ba9e8eb500b0b802b433ff29a2",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:fc3aad05ea55592a:mechanism:8ca24bf6@1",
+   "conceptKey": "nmc-concept:fc3aad05ea55592a",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:5f6ccbfaef5cb51ca5358693e51eb1bc3eb690364801777359f19659c1ddb175",
+   "code": "SU5.3",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Classify ulcers (venous, arterial, neuropathic, pressure, malignant, tuberculous) and describe their examination and management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 404,
+   "sourceBodySha256": "28cc0a6d16e29646a27aa3e2477ec94e4b2851beb1ac3ff2f4796a96121ed0a1",
+   "descriptionSha256": "069f6c92c47c8e6439ba3c814c62e8fd74081df811f4002b02e47a232cafcfc2",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:ab97b115f9c74392:mechanism:c6da55e1@1",
+   "conceptKey": "nmc-concept:ab97b115f9c74392",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:40785db42d7737ee430dccca281c92d053184ab750bf44b9801c6db786a85da4",
+   "code": "SU18.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the causes, early signs, investigation and urgent surgical management of necrotising soft tissue infections, including Fournier gangrene.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 407,
+   "sourceBodySha256": "6c00a4a3fe8cba556545c6e37b9da50378946a45cd7ee496e135f3014c166072",
+   "descriptionSha256": "3b9ae32be65097c715585043b4c5c4f37c6a7d58911d013b6d610214d4925fad",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:bc6607ca06ff56e3:mechanism:e565d7e8@1",
+   "conceptKey": "nmc-concept:bc6607ca06ff56e3",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:6d6e8488476e4ccc9f3d4aa4a83fb7bc28b06f4eca3a50189324a6b6fce7c75c",
+   "code": "SU27.4",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the cause, features and urgent management of gas gangrene (clostridial myonecrosis).",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 409,
+   "sourceBodySha256": "d9410d3d27eb111a6d152bead29bb6159f33d86abdec5ba2a4ff4fb1f8219d41",
+   "descriptionSha256": "8cc4b5ccc30d8c2bf2d3d36f2b00a41843f5a08e4eef041a9acf2425816b2f77",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:3d197becc8e9b432:mechanism:1d0371e4@1",
+   "conceptKey": "nmc-concept:3d197becc8e9b432",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:78cc8a0e7b6e7f6ac740a3370bde03ef5356cf734f7c719b69981dcebb3ca295",
+   "code": "SU28.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Compare direct and indirect inguinal hernias by anatomy, presentation and repair.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 410,
+   "sourceBodySha256": "a891a6e8fe9e81559e22f1549eec0e2208a854d304bd6cb75ba82fefc4f442d7",
+   "descriptionSha256": "7263c7025a2d5d9f3319b02087a0eec4bf7a115b4f461355f726ccfb157309d2",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:3d197becc8e9b432:procedural-skill:073c1db3@1",
+   "conceptKey": "nmc-concept:3d197becc8e9b432",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:aa8aea924585b07ec208d477a5f561e1ed32d28b75e39bb528e6a23ee95f020a",
+   "code": "SU28.2",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Demonstrate examination of the groin and distinguish direct from indirect inguinal hernia.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 410,
+   "sourceBodySha256": "4d4e676ba5c09fbaf43abd903f7ea405aa57e9338456c6cd952d39e49a27ca3c",
+   "descriptionSha256": "f8ce28bc3b07a90b3cd520d19719d0866354a44d6f9050978f0b4d5bbbfc599b",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:d90e81efac82833e:mechanism:0d7e2dac@1",
+   "conceptKey": "nmc-concept:d90e81efac82833e",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:78cc8a0e7b6e7f6ac740a3370bde03ef5356cf734f7c719b69981dcebb3ca295",
+   "code": "SU28.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the anatomy, presentation, high strangulation risk and repair of femoral hernia.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 410,
+   "sourceBodySha256": "a891a6e8fe9e81559e22f1549eec0e2208a854d304bd6cb75ba82fefc4f442d7",
+   "descriptionSha256": "7263c7025a2d5d9f3319b02087a0eec4bf7a115b4f461355f726ccfb157309d2",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:c3c3d53655934a51:mechanism:22329429@1",
+   "conceptKey": "nmc-concept:c3c3d53655934a51",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:78cc8a0e7b6e7f6ac740a3370bde03ef5356cf734f7c719b69981dcebb3ca295",
+   "code": "SU28.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe umbilical, paraumbilical, epigastric, incisional and Spigelian hernias and their management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 410,
+   "sourceBodySha256": "a891a6e8fe9e81559e22f1549eec0e2208a854d304bd6cb75ba82fefc4f442d7",
+   "descriptionSha256": "7263c7025a2d5d9f3319b02087a0eec4bf7a115b4f461355f726ccfb157309d2",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:8f69263a8e8afe0a:mechanism:0d9b5cfe@1",
+   "conceptKey": "nmc-concept:8f69263a8e8afe0a",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:3a677d3bfc9a622b652d0aba7869d90fbeef9b5f575b6b12b58618317d8821db",
+   "code": "SU28.8",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the presentation, imaging and surgical management of perforated peptic ulcer.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 410,
+   "sourceBodySha256": "9dfdc30c752d02cf62e48ef638c04a47fb34c1678b31dc645696832be8f852fd",
+   "descriptionSha256": "8c1feac530d1c5dc00e09f68e488a614c56782caf6baeb555f72424cdfc5c4bc",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:8f69263a8e8afe0a:mechanism:82591bd0@1",
+   "conceptKey": "nmc-concept:8f69263a8e8afe0a",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:9f786a93cbc9becc5c3cfbf37c33b2425b75f1822d7fb719dfa79a92fffd0bba",
+   "code": "SU28.3",
+   "task": "mechanism",
+   "depth": "knows",
+   "mode": "knowledge",
+   "wording": "Relate perforated peptic ulcer to the clinical pattern of generalised peritonitis.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 410,
+   "sourceBodySha256": "0f620a9dbe406245f38b1bbe983b51938f0e32b5b733525b976f8bafc2059701",
+   "descriptionSha256": "881d70af06f9576bf7aa2dd3cf685d8b243bc53fe699e3e09600b6ac60cad96e",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:f491fa8762290609:mechanism:e42027c3@1",
+   "conceptKey": "nmc-concept:f491fa8762290609",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:200c67d7702a73e424bbedd26ac96eaeb2489e2e9a883e3f7aaca2dfaaf27027",
+   "code": "SU28.6",
+   "task": "mechanism",
+   "depth": "knows",
+   "mode": "knowledge",
+   "wording": "Describe the pathophysiology, presentation, investigation and treatment of achalasia cardia.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 410,
+   "sourceBodySha256": "b009340153c5bb406b29674a6b7a8c36cbf90ce8939613da18bc82b03e191024",
+   "descriptionSha256": "ac6b850076abd440e3f54ee0094da0eb81ce27eb77ed346e206ac9ed0cf0e792",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:e5b42115e8f1c7c3:mechanism:1e05b66e@1",
+   "conceptKey": "nmc-concept:e5b42115e8f1c7c3",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:c9a8f898b3fd6c192bda3d2c88aa5bd446dc569a12f8b9fed256bfc03f20e0f7",
+   "code": "SU28.12",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe common bile duct stones, their presentation with jaundice and cholangitis, investigation (MRCP, ERCP) and management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 411,
+   "sourceBodySha256": "6cffb00fff65b82e0e35874ca79f949d45ee29adebae6040d20e34e5bcb93ea9",
+   "descriptionSha256": "02350fa66e7fbcf9c074be06b3211da3dcf1d0f1eb14580a9ae658d18b92d25b",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:b5b37e0041aad40e:mechanism:97d6cbbc@1",
+   "conceptKey": "nmc-concept:b5b37e0041aad40e",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:aaab036aa1b78552b3c685d19427fd2dd2333fb135f14b2576dce3e7db564319",
+   "code": "SU24.3",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the formation, complications and drainage of pancreatic pseudocyst.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 409,
+   "sourceBodySha256": "369ab9c645a02d6c128b4a87db664845749d112de1b42abebe739dd6a89cec20",
+   "descriptionSha256": "8da7465cfc034ecfe03ddd8dc5d947608d34884193495c2b84d4bd2c3d8039ad",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:ad313619d3404042:mechanism:8638eb38@1",
+   "conceptKey": "nmc-concept:ad313619d3404042",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:ebab7a69ef278443fb8671b89bb6bafd0bba06c3e027df31f3ffb81c9d80bc19",
+   "code": "SU28.14",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the embryology, complications (bleeding, obstruction, diverticulitis) and management of Meckel diverticulum.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 411,
+   "sourceBodySha256": "92e2ed90d3b067c034bf4ca6356c3dc5f37fda941d9cd689772b536703bc8fe8",
+   "descriptionSha256": "9c3bf5b7d737c47189370eeac61dc433fd3392c30bd0a2df545ec4be5d0e75f6",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:e1a434ea50e08cbd:mechanism:ffa60ff8@1",
+   "conceptKey": "nmc-concept:e1a434ea50e08cbd",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:ebab7a69ef278443fb8671b89bb6bafd0bba06c3e027df31f3ffb81c9d80bc19",
+   "code": "SU28.14",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe colonic diverticulosis and diverticulitis, their complications and management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 411,
+   "sourceBodySha256": "92e2ed90d3b067c034bf4ca6356c3dc5f37fda941d9cd689772b536703bc8fe8",
+   "descriptionSha256": "9c3bf5b7d737c47189370eeac61dc433fd3392c30bd0a2df545ec4be5d0e75f6",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:c8ab1684425f1782:mechanism:253ac76e@1",
+   "conceptKey": "nmc-concept:c8ab1684425f1782",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:7c59fe7bb85508880d9a96a2d25b738b884804a30121c9f1539d9a1f1486a504",
+   "code": "SU28.17",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Compare mucosal and full-thickness rectal prolapse and their management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 411,
+   "sourceBodySha256": "1284cbf070c47f6709cf00193f4b872a000384883792f2f75ad97269e20e8257",
+   "descriptionSha256": "1c96d21145a2c17c784d7355e62e92d1568a9a0b503d55f96a1269dd666f5dff",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:cf087b2e040476c7:mechanism:6d491c6d@1",
+   "conceptKey": "nmc-concept:cf087b2e040476c7",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:170d266b32fe27baa9de4420bedc789e361395f68835c09981bca6273ffd590b",
+   "code": "SU28.16",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe high and low anorectal malformations, their associations and initial management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 411,
+   "sourceBodySha256": "bb6377d37686f6159d96012b1cc20198422106e325e29e5fe76aee0f004c7c0b",
+   "descriptionSha256": "2ef077f6562e79508095099ea9d495dcdafdad73dbeeaf3ff7c1f94a535ea153",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:8a4f308d0e71d10b:mechanism:adb7f204@1",
+   "conceptKey": "nmc-concept:8a4f308d0e71d10b",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:200c67d7702a73e424bbedd26ac96eaeb2489e2e9a883e3f7aaca2dfaaf27027",
+   "code": "SU28.6",
+   "task": "mechanism",
+   "depth": "knows",
+   "mode": "knowledge",
+   "wording": "Describe the types, presentation and initial management of oesophageal atresia with tracheo-oesophageal fistula.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 410,
+   "sourceBodySha256": "b009340153c5bb406b29674a6b7a8c36cbf90ce8939613da18bc82b03e191024",
+   "descriptionSha256": "ac6b850076abd440e3f54ee0094da0eb81ce27eb77ed346e206ac9ed0cf0e792",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:6f093f0e044cea55:mechanism:d6182d3e@1",
+   "conceptKey": "nmc-concept:6f093f0e044cea55",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:afde2dbbb31f9c9a938c96cac43b36876618c0948669dcabc97a45fe2a501d77",
+   "code": "SU27.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the link with smoking, features, investigation and management of thromboangiitis obliterans.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 409,
+   "sourceBodySha256": "4fa67c91a4f14a11310a5387df184ae8017317dec3712f054f00df07ce9e20e9",
+   "descriptionSha256": "64600c1bfe923abf834c1754cbb0dc6d1d41eb22c30c6705366e4916e1a01f00",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:983787516312ec97:mechanism:2c7c587d@1",
+   "conceptKey": "nmc-concept:983787516312ec97",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:ebab7a69ef278443fb8671b89bb6bafd0bba06c3e027df31f3ffb81c9d80bc19",
+   "code": "SU28.14",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the causes, presentation with pain out of proportion to signs, investigation and urgent management of acute mesenteric ischaemia.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 411,
+   "sourceBodySha256": "92e2ed90d3b067c034bf4ca6356c3dc5f37fda941d9cd689772b536703bc8fe8",
+   "descriptionSha256": "9c3bf5b7d737c47189370eeac61dc433fd3392c30bd0a2df545ec4be5d0e75f6",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:1f8b66fa87f743f2:procedural-skill:22a4b90c@1",
+   "conceptKey": "nmc-concept:1f8b66fa87f743f2",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:a5b29f5555a9760371c9299f05175d3dd30f0558f7e3c4f17f4643172531658f",
+   "code": "SU22.3",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Describe the embryology, features (moves with tongue protrusion) and Sistrunk operation for thyroglossal cyst.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 408,
+   "sourceBodySha256": "027fdf36422e579f8fe03206729b882073fd7f3c89bfc269776a1b3c3fb2e8d7",
+   "descriptionSha256": "6e6ee9ad6cf0b6f679f02121f44bdd8a98d77249b305db8c62d02d761cbb307a",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:032c9ab2f65e81f3:procedural-skill:ba92a34b@1",
+   "conceptKey": "nmc-concept:032c9ab2f65e81f3",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:ee96340ab0f0bb6a9f484d48ba1cd924e234c4678231647b0f4fcba0aeb1576c",
+   "code": "SU18.3",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Describe the origin, site, features and excision of branchial cyst and sinus.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 407,
+   "sourceBodySha256": "563cb92ae8f180d78479cfdcb4f06a20a6371388fa7c89efbe18e5d26459baff",
+   "descriptionSha256": "0967bde3bd1b200e6f6333d23cc23a0c7483a61d32c38d642df93ac3078877a3",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:5f4b3d969a495d8e:procedural-skill:0f052de4@1",
+   "conceptKey": "nmc-concept:5f4b3d969a495d8e",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:ee96340ab0f0bb6a9f484d48ba1cd924e234c4678231647b0f4fcba0aeb1576c",
+   "code": "SU18.3",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Describe the features and management of cystic hygroma (lymphatic malformation) of the neck.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 407,
+   "sourceBodySha256": "563cb92ae8f180d78479cfdcb4f06a20a6371388fa7c89efbe18e5d26459baff",
+   "descriptionSha256": "0967bde3bd1b200e6f6333d23cc23a0c7483a61d32c38d642df93ac3078877a3",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:2538a95270d842dd:mechanism:6bbfb2cf@1",
+   "conceptKey": "nmc-concept:2538a95270d842dd",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:519528ae9cf8fbe3303cb94de61bc95571ee4cce49359e15f24bd04c29ef1535",
+   "code": "SU22.4",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the indications, preparation and complications (nerve injury, hypocalcaemia, haemorrhage, thyroid storm) of thyroidectomy.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 408,
+   "sourceBodySha256": "974df2043b23b4085f223a7a2a4492e05ed69978e2f05fbf6c7c767fdef28a85",
+   "descriptionSha256": "373b54ea4f928b715a7334d3ac6bb64412f38e3d9a0cd1cac38b519c6e4207ff",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:6d5b8e45b9c0b19d:mechanism:21754e14@1",
+   "conceptKey": "nmc-concept:6d5b8e45b9c0b19d",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:dcbab4f3179038f0357f201bbbf758225baf087a26cb2cd23a52baad799af241",
+   "code": "SU23.3",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the presentation, biochemical diagnosis, localisation and preoperative preparation of phaeochromocytoma.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 408,
+   "sourceBodySha256": "4ab9022ac7cd839236bc270513f7f75ee1b61d96cc2ff1183cf72aaa59ad8750",
+   "descriptionSha256": "a70808b5f2892fbb0225ec2b691fd251974bb2cf19dbda407367b7787f12fcb3",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:08b9e8247ce97d59:mechanism:b1acd4d1@1",
+   "conceptKey": "nmc-concept:08b9e8247ce97d59",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:4a35f03052304990fdc9edbff44d7a120feb40e0b48101473cc411114acb62e1",
+   "code": "SU25.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe lactational and non-lactational breast abscess and their drainage.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 409,
+   "sourceBodySha256": "dc8706f274b29d6a0a2990d6876619451178f116c46434d5fc2d5ee4792cfbb3",
+   "descriptionSha256": "97e43771d52ee035f25956085597faf0ec5df29f726063572a4ba3efeb2a4f51",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:af6844c6a31d6a05:mechanism:26f01f3f@1",
+   "conceptKey": "nmc-concept:af6844c6a31d6a05",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:2e5af25298cbaed1cfd0226fc63272fb42ef5c9e3106dbd3e859b9ff1866a566",
+   "code": "SU29.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the types, associated features and timing of repair of hypospadias.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 411,
+   "sourceBodySha256": "1914e5fbca2a21ec47215aa5b268fa841dfd48b424edf42d6a02eaad0f30d4af",
+   "descriptionSha256": "313ffdcfb6b6835e1268cade3e2261221120a928fa95898dd7de4f4ffeea3e45",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:409b8171cc85fc7f:mechanism:f60913e9@1",
+   "conceptKey": "nmc-concept:409b8171cc85fc7f",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:2e5af25298cbaed1cfd0226fc63272fb42ef5c9e3106dbd3e859b9ff1866a566",
+   "code": "SU29.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the presentation, diagnosis (MCU) and management of posterior urethral valves.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 411,
+   "sourceBodySha256": "1914e5fbca2a21ec47215aa5b268fa841dfd48b424edf42d6a02eaad0f30d4af",
+   "descriptionSha256": "313ffdcfb6b6835e1268cade3e2261221120a928fa95898dd7de4f4ffeea3e45",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:cc95612dbb700ee9:procedural-skill:fd6c665b@1",
+   "conceptKey": "nmc-concept:cc95612dbb700ee9",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:d7b1e90d034a76d26fca99a039c6327ca26c82d4ef82d033305d5f98e097a7f9",
+   "code": "SU17.10",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Compare simple, open and tension pneumothorax and their recognition and management, including chest drain insertion.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 407,
+   "sourceBodySha256": "71391a838c43c005fa2ac353b445e3336fefba1f80889577a132c92b65d47413",
+   "descriptionSha256": "9b95f2c47c467211246b3ea5ca3d6998fffb4bb8737961928b62a0eca88d59b0",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:d544a7c0843dc38b:procedural-skill:f50d9448@1",
+   "conceptKey": "nmc-concept:d544a7c0843dc38b",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:d7b1e90d034a76d26fca99a039c6327ca26c82d4ef82d033305d5f98e097a7f9",
+   "code": "SU17.10",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Describe the recognition and management of haemothorax, including massive haemothorax and indications for thoracotomy.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 407,
+   "sourceBodySha256": "71391a838c43c005fa2ac353b445e3336fefba1f80889577a132c92b65d47413",
+   "descriptionSha256": "9b95f2c47c467211246b3ea5ca3d6998fffb4bb8737961928b62a0eca88d59b0",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:705192edcdd83cad:procedural-skill:59be31ce@1",
+   "conceptKey": "nmc-concept:705192edcdd83cad",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:d7b1e90d034a76d26fca99a039c6327ca26c82d4ef82d033305d5f98e097a7f9",
+   "code": "SU17.10",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Describe the mechanism, paradoxical movement and management of flail chest with pulmonary contusion.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 407,
+   "sourceBodySha256": "71391a838c43c005fa2ac353b445e3336fefba1f80889577a132c92b65d47413",
+   "descriptionSha256": "9b95f2c47c467211246b3ea5ca3d6998fffb4bb8737961928b62a0eca88d59b0",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:4c8005f947e9db13:mechanism:92c0c183@1",
+   "conceptKey": "nmc-concept:4c8005f947e9db13",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:fac2fd082d405d6f8424f4fe920af9562f820b30a2fec8344495eca9dc3a78d8",
+   "code": "SU17.4",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the arterial source, lucid interval and CT appearance of extradural haematoma.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 407,
+   "sourceBodySha256": "43fd0d0b47b1c2a4833aa2dec1186e4b3e8d3dd20a41df01834716c1c1587a80",
+   "descriptionSha256": "d1e287a943c0592a2b4bfe423da6daed2defae602866e4436bb0a5f4c2fb07b9",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:4c8005f947e9db13:mechanism:2b09974c@1",
+   "conceptKey": "nmc-concept:4c8005f947e9db13",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:d5a24785c278736da7eb17886437352bcbc0b9cfec126d33dea683cf1d4f9197",
+   "code": "SU17.6",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the urgency and principles of evacuation of extradural haematoma.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 407,
+   "sourceBodySha256": "85838b40619153172ba7940331bdb2a8720b45e4039971a8547c404765535b88",
+   "descriptionSha256": "87dac2f990989c0a562bafa3e7bdcc895c23bff75303c6ffc62575a57304238f",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:a06f039f2c2988b8:mechanism:539d539a@1",
+   "conceptKey": "nmc-concept:a06f039f2c2988b8",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:fac2fd082d405d6f8424f4fe920af9562f820b30a2fec8344495eca9dc3a78d8",
+   "code": "SU17.4",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Compare acute and chronic subdural haematoma by mechanism, risk factors and CT appearance.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 407,
+   "sourceBodySha256": "43fd0d0b47b1c2a4833aa2dec1186e4b3e8d3dd20a41df01834716c1c1587a80",
+   "descriptionSha256": "d1e287a943c0592a2b4bfe423da6daed2defae602866e4436bb0a5f4c2fb07b9",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:a06f039f2c2988b8:mechanism:bd4913bb@1",
+   "conceptKey": "nmc-concept:a06f039f2c2988b8",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:d5a24785c278736da7eb17886437352bcbc0b9cfec126d33dea683cf1d4f9197",
+   "code": "SU17.6",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the indications for surgery in subdural haematoma.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 407,
+   "sourceBodySha256": "85838b40619153172ba7940331bdb2a8720b45e4039971a8547c404765535b88",
+   "descriptionSha256": "87dac2f990989c0a562bafa3e7bdcc895c23bff75303c6ffc62575a57304238f",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:68ffd82afa741a92:mechanism:73b4390b@1",
+   "conceptKey": "nmc-concept:68ffd82afa741a92",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:c63cecec929b3c218bfb87fb2d92a649c0054d6ec018ed9723ccaebab3bbc114",
+   "code": "SU17.7",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the causes, early features, compartment pressure and urgent fasciotomy in acute compartment syndrome.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 407,
+   "sourceBodySha256": "dc35d478c98ea509cc42ad90aeed4bd62e33e65c73e5ac6260dbdc4a60aaa0bd",
+   "descriptionSha256": "9daaa958dedbecf5b382740b6a01d7e1b76e5579b9c78a42079a1571f139e9d4",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:840746fe0a76ad1f:mechanism:7402759a@1",
+   "conceptKey": "nmc-concept:840746fe0a76ad1f",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:afde2dbbb31f9c9a938c96cac43b36876618c0948669dcabc97a45fe2a501d77",
+   "code": "SU27.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the causes (embolus, thrombosis), the six Ps, classification and urgent management of acute limb ischaemia.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 409,
+   "sourceBodySha256": "4fa67c91a4f14a11310a5387df184ae8017317dec3712f054f00df07ce9e20e9",
+   "descriptionSha256": "64600c1bfe923abf834c1754cbb0dc6d1d41eb22c30c6705366e4916e1a01f00",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:c810fb9b44d812f0:mechanism:9ab201bf@1",
+   "conceptKey": "nmc-concept:c810fb9b44d812f0",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:832c70a9e9727927d4e269d7755f8c83d71eab4d2a1da953e176d96a5b05406d",
+   "code": "SU4.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the recognition, airway risk and management of inhalation injury and carbon monoxide poisoning in burns.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 403,
+   "sourceBodySha256": "efbb9149b752af12d0f4ac3f4456f5a0d40813f6a0c6de240fdb02cc61c355e7",
+   "descriptionSha256": "21516f36b6a14e214fc6f3aef61de38f8db5a2d99b8530a5587e214600e22987",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:bfe8ff41a222d6e7:mechanism:2efe6839@1",
+   "conceptKey": "nmc-concept:bfe8ff41a222d6e7",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:c2000c7ec485b69d917bc94610cea5e198d871a7e5209433de0bbddc123b92cf",
+   "code": "SU29.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe renal and bladder injuries presenting with haematuria and their imaging and management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 411,
+   "sourceBodySha256": "06019f5867af7c2acf8ce784d6c88ecd7620efd03b4b8a2af5bea51ae86a397e",
+   "descriptionSha256": "a7002fd787a0a7b9ea099553299cceaa8cd931c052e9f1dfc56baeec038342e8",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:bfe8ff41a222d6e7:mechanism:f6a85693@1",
+   "conceptKey": "nmc-concept:bfe8ff41a222d6e7",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:4043a993078199bfeab80473196fd88a840be7e276bcebd614c0483d99b87ae7",
+   "code": "SU29.11",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe urethral injury, its signs and why catheterisation is avoided before imaging.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 412,
+   "sourceBodySha256": "bff0f792d889955e2fb8215fa8f090ce77e44017fe77d6856b2848fefd6df565",
+   "descriptionSha256": "27e708c6f9ca8a1cf2da043792a85c351550c04e4fa69401f9f10b4a75da01c8",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:ecf11c36e341d012:mechanism:feed559f@1",
+   "conceptKey": "nmc-concept:ecf11c36e341d012",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:1d542d5511ff9626080c840641a68c1dce2e0f6edd3886bbc3fef22b2cb17b54",
+   "code": "SU18.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Compare infantile haemangioma and vascular malformations by natural history and management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 407,
+   "sourceBodySha256": "3bcfdc7f4e0be5c4145a023bebeb87c900a9cefac0c57eeb647b534043d9669d",
+   "descriptionSha256": "000a975df68018d01489034744763e2f11a6a6ba9e8eb500b0b802b433ff29a2",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:161c1971dc42a20f:mechanism:22de47b6@1",
+   "conceptKey": "nmc-concept:161c1971dc42a20f",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:1d542d5511ff9626080c840641a68c1dce2e0f6edd3886bbc3fef22b2cb17b54",
+   "code": "SU18.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe solitary and multiple neurofibromas, neurofibromatosis type 1 and malignant change.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 407,
+   "sourceBodySha256": "3bcfdc7f4e0be5c4145a023bebeb87c900a9cefac0c57eeb647b534043d9669d",
+   "descriptionSha256": "000a975df68018d01489034744763e2f11a6a6ba9e8eb500b0b802b433ff29a2",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:9f7ae405eb41e6f0:mechanism:d9ab6fe1@1",
+   "conceptKey": "nmc-concept:9f7ae405eb41e6f0",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:1d542d5511ff9626080c840641a68c1dce2e0f6edd3886bbc3fef22b2cb17b54",
+   "code": "SU18.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the origin, sites, features and management of a ganglion.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 407,
+   "sourceBodySha256": "3bcfdc7f4e0be5c4145a023bebeb87c900a9cefac0c57eeb647b534043d9669d",
+   "descriptionSha256": "000a975df68018d01489034744763e2f11a6a6ba9e8eb500b0b802b433ff29a2",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:a2da15d56ac6c49d:mechanism:4467d09d@1",
+   "conceptKey": "nmc-concept:a2da15d56ac6c49d",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:40785db42d7737ee430dccca281c92d053184ab750bf44b9801c6db786a85da4",
+   "code": "SU18.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Compare furuncle and carbuncle by pathology, risk factors (diabetes) and management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 407,
+   "sourceBodySha256": "6c00a4a3fe8cba556545c6e37b9da50378946a45cd7ee496e135f3014c166072",
+   "descriptionSha256": "3b9ae32be65097c715585043b4c5c4f37c6a7d58911d013b6d610214d4925fad",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:7cb471a24a0a599c:mechanism:41716c80@1",
+   "conceptKey": "nmc-concept:7cb471a24a0a599c",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:07719a4bad54301a3d84e58cb7732485505a5776a3a0c59e5298caefd2934c2a",
+   "code": "SU20.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe leukoplakia, erythroplakia and oral submucous fibrosis, their risk of malignancy and management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 407,
+   "sourceBodySha256": "fc9c096eaa5582fa1de1b613de334b6b967b0613921e064aea84afd59b1248c8",
+   "descriptionSha256": "0b687704fb7fd8599de586053300d4180e9de85234cc81474ae892a23827b704",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:1239073695724d2c:mechanism:088f9ade@1",
+   "conceptKey": "nmc-concept:1239073695724d2c",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:5d1d29cf8695980f7fa5818e08cd5218c277d6a2afa65c32577b15d5d82518d1",
+   "code": "SU21.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the features, behaviour and surgery (superficial parotidectomy) of pleomorphic adenoma.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 408,
+   "sourceBodySha256": "a8cb938405587d178253e399b30f57d17acf41d6d76c2bbaf8fa8539fc53817d",
+   "descriptionSha256": "0fe4d8b003d4d7489cb4f1448867e3f975247d178aee032a30511b677173b953",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:453b1dd48a693954:mechanism:d8437891@1",
+   "conceptKey": "nmc-concept:453b1dd48a693954",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:8bb09d7744c4e52864b8e8d68dca5d56111e2ad60ed16ae6f70e3bc4ca3048fe",
+   "code": "SU21.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe salivary stones, why they are commonest in the submandibular gland, their presentation and removal.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 408,
+   "sourceBodySha256": "085127eb76db2987a9eddc01922f72d2596073c60edae187398dafde61921e3e",
+   "descriptionSha256": "3db299c8a7a1de6538ddc10cd41b09feb7a56f0ca14dd5233afe521a43de3f62",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:b2f497537e7874d8:procedural-skill:56c0d6dd@1",
+   "conceptKey": "nmc-concept:b2f497537e7874d8",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:a5b29f5555a9760371c9299f05175d3dd30f0558f7e3c4f17f4643172531658f",
+   "code": "SU22.3",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Describe the evaluation of a solitary thyroid nodule using TSH, ultrasound (TIRADS) and FNAC (Bethesda).",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 408,
+   "sourceBodySha256": "027fdf36422e579f8fe03206729b882073fd7f3c89bfc269776a1b3c3fb2e8d7",
+   "descriptionSha256": "6e6ee9ad6cf0b6f679f02121f44bdd8a98d77249b305db8c62d02d761cbb307a",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:007b18fa3f8be3a3:mechanism:18e87fcc@1",
+   "conceptKey": "nmc-concept:007b18fa3f8be3a3",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:4a35f03052304990fdc9edbff44d7a120feb40e0b48101473cc411114acb62e1",
+   "code": "SU25.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the features, natural history and management of fibroadenoma of the breast.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 409,
+   "sourceBodySha256": "dc8706f274b29d6a0a2990d6876619451178f116c46434d5fc2d5ee4792cfbb3",
+   "descriptionSha256": "97e43771d52ee035f25956085597faf0ec5df29f726063572a4ba3efeb2a4f51",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:f2550a7bde0d1039:mechanism:dd93059f@1",
+   "conceptKey": "nmc-concept:f2550a7bde0d1039",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:4a35f03052304990fdc9edbff44d7a120feb40e0b48101473cc411114acb62e1",
+   "code": "SU25.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe fibrocystic change (ANDI), cyclical mastalgia and breast cysts and their management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 409,
+   "sourceBodySha256": "dc8706f274b29d6a0a2990d6876619451178f116c46434d5fc2d5ee4792cfbb3",
+   "descriptionSha256": "97e43771d52ee035f25956085597faf0ec5df29f726063572a4ba3efeb2a4f51",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:383c571d73cb51ba:mechanism:8dc24de1@1",
+   "conceptKey": "nmc-concept:383c571d73cb51ba",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:3f85177b77a6800042770682c6224397feac567cd83f7ed6bb73d46d7d6df028",
+   "code": "SU25.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the causes of nipple discharge by colour and number of ducts and the investigation of bloody discharge.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 409,
+   "sourceBodySha256": "0262c2d82ba8a09bb1c0da08ad814193bc3ebee7ed279225ab334400ff01e66e",
+   "descriptionSha256": "f8d3361b0e095e8ce7f777ae88e6e200f4ebfd0feebb5b5bb1bfc329ef471cb2",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:e11cb2c71d0a4b33:mechanism:202c0d0a@1",
+   "conceptKey": "nmc-concept:e11cb2c71d0a4b33",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:e4d26e3cc68a575776d78557664bf5c0f935c315eb47233971b255ccd47d5971",
+   "code": "SU25.3",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe Paget disease of the nipple, how it differs from eczema and its link with underlying carcinoma.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 409,
+   "sourceBodySha256": "2c5ee836d0fb51133d5c311514ea66e706a6b5aeba191b2eb290ba990eefb2f5",
+   "descriptionSha256": "5bce789fb7085cbf36acb2ad8fabc1c0e1348b741669361f6f988eb34aadb384",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:40a2e7dab265b6d3:mechanism:592dbf31@1",
+   "conceptKey": "nmc-concept:40a2e7dab265b6d3",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:3a677d3bfc9a622b652d0aba7869d90fbeef9b5f575b6b12b58618317d8821db",
+   "code": "SU28.8",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the causes, metabolic effects, investigation and management of gastric outlet obstruction in adults.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 410,
+   "sourceBodySha256": "9dfdc30c752d02cf62e48ef638c04a47fb34c1678b31dc645696832be8f852fd",
+   "descriptionSha256": "8c1feac530d1c5dc00e09f68e488a614c56782caf6baeb555f72424cdfc5c4bc",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:21334c82020b4077:mechanism:2e613301@1",
+   "conceptKey": "nmc-concept:21334c82020b4077",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:200c67d7702a73e424bbedd26ac96eaeb2489e2e9a883e3f7aaca2dfaaf27027",
+   "code": "SU28.6",
+   "task": "mechanism",
+   "depth": "knows",
+   "mode": "knowledge",
+   "wording": "Compare sliding and rolling (para-oesophageal) hiatus hernia by presentation and management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 410,
+   "sourceBodySha256": "b009340153c5bb406b29674a6b7a8c36cbf90ce8939613da18bc82b03e191024",
+   "descriptionSha256": "ac6b850076abd440e3f54ee0094da0eb81ce27eb77ed346e206ac9ed0cf0e792",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:d4f3ff40fa19537a:mechanism:530f523a@1",
+   "conceptKey": "nmc-concept:d4f3ff40fa19537a",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:ebab7a69ef278443fb8671b89bb6bafd0bba06c3e027df31f3ffb81c9d80bc19",
+   "code": "SU28.14",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the causes, adaptation and nutritional management of short bowel syndrome.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 411,
+   "sourceBodySha256": "92e2ed90d3b067c034bf4ca6356c3dc5f37fda941d9cd689772b536703bc8fe8",
+   "descriptionSha256": "9c3bf5b7d737c47189370eeac61dc433fd3392c30bd0a2df545ec4be5d0e75f6",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:217f1a81fc632115:mechanism:ad9c528d@1",
+   "conceptKey": "nmc-concept:217f1a81fc632115",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:bb25f5f31ed070c5e74a0e8d1a446280066c4fac276de2326e9abfeb6efca160",
+   "code": "SU28.15",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe appendicular mass and abscess and the conservative (Ochsner-Sherren) approach and drainage.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 411,
+   "sourceBodySha256": "1aba115e7b5ec3f25efde1d95b39e2f677747707ab5375825e0eb2e48fe48523",
+   "descriptionSha256": "062a6a7021792bd2eb3aabebdf0898af0590d49234af0309c833c47bba1ff705",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:2034fdc80677cd1e:mechanism:00174afe@1",
+   "conceptKey": "nmc-concept:2034fdc80677cd1e",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:7c59fe7bb85508880d9a96a2d25b738b884804a30121c9f1539d9a1f1486a504",
+   "code": "SU28.17",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the HPV link, presentation, nodal spread and chemoradiotherapy of anal canal carcinoma.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 411,
+   "sourceBodySha256": "1284cbf070c47f6709cf00193f4b872a000384883792f2f75ad97269e20e8257",
+   "descriptionSha256": "1c96d21145a2c17c784d7355e62e92d1568a9a0b503d55f96a1269dd666f5dff",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:452097edee66e6c8:mechanism:b3aa2c7f@1",
+   "conceptKey": "nmc-concept:452097edee66e6c8",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:c9a8f898b3fd6c192bda3d2c88aa5bd446dc569a12f8b9fed256bfc03f20e0f7",
+   "code": "SU28.12",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the types (Todani), presentation and excision of choledochal cyst.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 411,
+   "sourceBodySha256": "6cffb00fff65b82e0e35874ca79f949d45ee29adebae6040d20e34e5bcb93ea9",
+   "descriptionSha256": "02350fa66e7fbcf9c074be06b3211da3dcf1d0f1eb14580a9ae658d18b92d25b",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:e24b1eb5a782b98e:mechanism:7485d522@1",
+   "conceptKey": "nmc-concept:e24b1eb5a782b98e",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:c9a8f898b3fd6c192bda3d2c88aa5bd446dc569a12f8b9fed256bfc03f20e0f7",
+   "code": "SU28.12",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe Charcot triad and Reynolds pentad, causes, severity and urgent biliary drainage in acute cholangitis.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 411,
+   "sourceBodySha256": "6cffb00fff65b82e0e35874ca79f949d45ee29adebae6040d20e34e5bcb93ea9",
+   "descriptionSha256": "02350fa66e7fbcf9c074be06b3211da3dcf1d0f1eb14580a9ae658d18b92d25b",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:c1251b80b261c2bd:mechanism:e08c3944@1",
+   "conceptKey": "nmc-concept:c1251b80b261c2bd",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:c9a8f898b3fd6c192bda3d2c88aa5bd446dc569a12f8b9fed256bfc03f20e0f7",
+   "code": "SU28.12",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the causes, investigation pathway (ultrasound, MRCP, ERCP) and perioperative risks of surgical (obstructive) jaundice.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 411,
+   "sourceBodySha256": "6cffb00fff65b82e0e35874ca79f949d45ee29adebae6040d20e34e5bcb93ea9",
+   "descriptionSha256": "02350fa66e7fbcf9c074be06b3211da3dcf1d0f1eb14580a9ae658d18b92d25b",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:a6d4b7ddf7f1f271:interpretation:77d1785e@1",
+   "conceptKey": "nmc-concept:a6d4b7ddf7f1f271",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:c433caaa9d3f2e55344ae997f6ff89fe27db6fe29d2a72d744c0db081d3a9241",
+   "code": "SU30.3",
+   "task": "interpretation",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the anatomy (bell-clapper), presentation and emergency exploration with bilateral fixation in testicular torsion.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 412,
+   "sourceBodySha256": "53202c041876dc0d236a39aa0fe19c79190188a2887628435c5a15b03d2078e4",
+   "descriptionSha256": "e67e3d50f1ec3cb18010168f25fb75d3772156f9c19831ff0270ff5e3b92b2b0",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:c1ee18fb4ebded5a:mechanism:dac97d34@1",
+   "conceptKey": "nmc-concept:c1ee18fb4ebded5a",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:c433caaa9d3f2e55344ae997f6ff89fe27db6fe29d2a72d744c0db081d3a9241",
+   "code": "SU30.3",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the causes by age (STI, urinary organisms, mumps), features and treatment of epididymo-orchitis.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 412,
+   "sourceBodySha256": "53202c041876dc0d236a39aa0fe19c79190188a2887628435c5a15b03d2078e4",
+   "descriptionSha256": "e67e3d50f1ec3cb18010168f25fb75d3772156f9c19831ff0270ff5e3b92b2b0",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  }
+ ]
+}

@@ -1,0 +1,1334 @@
+{
+ "schemaVersion": 1,
+ "batchId": "nmc-medicine-concepts-splits-v1-20261126",
+ "subjectId": "medicine",
+ "subjectIds": [
+  "medicine"
+ ],
+ "scopeCodes": [
+  "GM 18.2",
+  "GM18.8",
+  "GM 18.11",
+  "GM 18.14",
+  "GM18.9",
+  "GM 1.7",
+  "GM 1.18",
+  "GM 19.2",
+  "GM 19.5",
+  "GM 17.1",
+  "GM17.14",
+  "GM26.25",
+  "GM26.18",
+  "GM26.23",
+  "GM 8.1",
+  "GM 8.4",
+  "GM 8.6"
+ ],
+ "sourceEdition": "nmc-cbme-2024-09-12",
+ "sourceSha256": "aa601690b9e92b74f7412973a70969539e93210b41829018f052059bbf5ae23c",
+ "status": "draft-batch-awaiting-admin-acceptance",
+ "attestation": "identity-and-classification-reviewed-not-medical-or-learner-release",
+ "counts": {
+  "concepts": 20,
+  "newConcepts": 20,
+  "reusedAcceptedIdentities": 0,
+  "objectives": 28,
+  "sourceRows": 17,
+  "umbrellas": 0,
+  "flagged": 16
+ },
+ "learnerActivation": false,
+ "clinicalApproval": false,
+ "conceptTypes": [
+  "structure",
+  "function",
+  "disorder",
+  "clinical-finding",
+  "investigation",
+  "clinical-skill",
+  "intervention",
+  "field"
+ ],
+ "concepts": [
+  {
+   "conceptKey": "nmc-concept:796e70f6e76ae560",
+   "existingConceptId": null,
+   "document": {
+    "label": "Ischaemic stroke",
+    "aliases": [
+     "Cerebral infarction",
+     "Acute ischaemic stroke"
+    ],
+    "classification": {
+     "subjects": [
+      "medicine"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [
+      "brain",
+      "arteries"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism",
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): GM 18.2 p.310 nmc-2024-ref:5f21e84be680313d3944d10c91106a6728623fb39581123ea1f870f8428f54af; GM18.8 p.310 nmc-2024-ref:b57fbf369e42bdb0d9e03aef736c90681c9d60d1e6224d04709d3424ac267ca5; GM 18.11 p.311 nmc-2024-ref:cb4d0b3893e63b807ff82bb9d1ddadd233e790ac69bc35c1b8973e0686a9611a",
+    "changeReason": "General Medicine concept batch splits-v1: canonical concept for NMC General Medicine source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "GM 18.2",
+    "GM18.8",
+    "GM 18.11"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:929703c1fb19146a",
+   "existingConceptId": null,
+   "document": {
+    "label": "Intracerebral haemorrhage",
+    "aliases": [
+     "Primary intracerebral haemorrhage",
+     "Hypertensive intracerebral haemorrhage"
+    ],
+    "classification": {
+     "subjects": [
+      "medicine"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [
+      "brain"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): GM 18.2 p.310 nmc-2024-ref:5f21e84be680313d3944d10c91106a6728623fb39581123ea1f870f8428f54af; GM 18.14 p.311 nmc-2024-ref:685980fa795ecbd73510a760172dab25afc191eda30e6d0deef55f2315e373c5",
+    "changeReason": "General Medicine concept batch splits-v1: canonical concept for NMC General Medicine source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "GM 18.2",
+    "GM 18.14"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:baff56587f5de425",
+   "existingConceptId": null,
+   "document": {
+    "label": "Subarachnoid haemorrhage",
+    "aliases": [
+     "SAH",
+     "Aneurysmal subarachnoid haemorrhage"
+    ],
+    "classification": {
+     "subjects": [
+      "medicine"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [
+      "brain",
+      "meninges",
+      "arteries"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism",
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): GM 18.2 p.310 nmc-2024-ref:5f21e84be680313d3944d10c91106a6728623fb39581123ea1f870f8428f54af; GM18.8 p.310 nmc-2024-ref:b57fbf369e42bdb0d9e03aef736c90681c9d60d1e6224d04709d3424ac267ca5",
+    "changeReason": "General Medicine concept batch splits-v1: canonical concept for NMC General Medicine source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "GM 18.2",
+    "GM18.8"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:6f2566e387dfd4be",
+   "existingConceptId": null,
+   "document": {
+    "label": "Transient ischaemic attack",
+    "aliases": [
+     "TIA",
+     "Mini-stroke"
+    ],
+    "classification": {
+     "subjects": [
+      "medicine"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [
+      "brain",
+      "arteries"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): GM18.9 p.311 nmc-2024-ref:937bba4b457c9dd463efa5501337beb0d08523e7ad4dd8f4dc52df0d54cd7f8f",
+    "changeReason": "General Medicine concept batch splits-v1: canonical concept for NMC General Medicine source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "GM18.9"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:f64e2ef71d0a650f",
+   "existingConceptId": null,
+   "document": {
+    "label": "Atrial fibrillation",
+    "aliases": [],
+    "classification": {
+     "subjects": [
+      "medicine"
+     ],
+     "systems": [
+      "cardiovascular"
+     ],
+     "organs": [
+      "heart"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): GM 1.7 p.281 nmc-2024-ref:edf5b88c879dcd78165f71b1e6adfa33cb8c24d03ba277a3f7e4e8a5d24ee637",
+    "changeReason": "General Medicine concept batch splits-v1: canonical concept for NMC General Medicine source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "GM 1.7"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:97e8f2dda48fdce1",
+   "existingConceptId": null,
+   "document": {
+    "label": "Mitral stenosis",
+    "aliases": [
+     "Rheumatic mitral stenosis"
+    ],
+    "classification": {
+     "subjects": [
+      "medicine"
+     ],
+     "systems": [
+      "cardiovascular"
+     ],
+     "organs": [
+      "heart"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): GM 1.18 p.282 nmc-2024-ref:caa4b236e582d2f9f2f32497e97834d183c381efe6ac3a59d6e7672156ce1e96",
+    "changeReason": "General Medicine concept batch splits-v1: canonical concept for NMC General Medicine source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "GM 1.18"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:dcc0ebb4ecddba96",
+   "existingConceptId": null,
+   "document": {
+    "label": "Mitral regurgitation",
+    "aliases": [
+     "Mitral incompetence"
+    ],
+    "classification": {
+     "subjects": [
+      "medicine"
+     ],
+     "systems": [
+      "cardiovascular"
+     ],
+     "organs": [
+      "heart"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): GM 1.18 p.282 nmc-2024-ref:caa4b236e582d2f9f2f32497e97834d183c381efe6ac3a59d6e7672156ce1e96",
+    "changeReason": "General Medicine concept batch splits-v1: canonical concept for NMC General Medicine source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "GM 1.18"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:85fd35069f71ab58",
+   "existingConceptId": null,
+   "document": {
+    "label": "Aortic stenosis",
+    "aliases": [
+     "Calcific aortic stenosis"
+    ],
+    "classification": {
+     "subjects": [
+      "medicine"
+     ],
+     "systems": [
+      "cardiovascular"
+     ],
+     "organs": [
+      "heart"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): GM 1.18 p.282 nmc-2024-ref:caa4b236e582d2f9f2f32497e97834d183c381efe6ac3a59d6e7672156ce1e96",
+    "changeReason": "General Medicine concept batch splits-v1: canonical concept for NMC General Medicine source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "GM 1.18"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:6b6aed5c7ef38af0",
+   "existingConceptId": null,
+   "document": {
+    "label": "Aortic regurgitation",
+    "aliases": [
+     "Aortic incompetence"
+    ],
+    "classification": {
+     "subjects": [
+      "medicine"
+     ],
+     "systems": [
+      "cardiovascular"
+     ],
+     "organs": [
+      "heart"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): GM 1.18 p.282 nmc-2024-ref:caa4b236e582d2f9f2f32497e97834d183c381efe6ac3a59d6e7672156ce1e96",
+    "changeReason": "General Medicine concept batch splits-v1: canonical concept for NMC General Medicine source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "GM 1.18"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:1aee7a49579aadb7",
+   "existingConceptId": null,
+   "document": {
+    "label": "Parkinson disease",
+    "aliases": [
+     "Idiopathic Parkinson disease",
+     "Paralysis agitans"
+    ],
+    "classification": {
+     "subjects": [
+      "medicine"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [
+      "brain"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism",
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): GM 19.2 p.311 nmc-2024-ref:bc542b2d6709a04485d74cd01a5d258cd699638362f2a8ac4df1bf9d034ae76d; GM 19.5 p.312 nmc-2024-ref:abfd4bd23dea591d46dd318afdebea5baa1ac20d41be15e80292e2fa8e2f2302",
+    "changeReason": "General Medicine concept batch splits-v1: canonical concept for NMC General Medicine source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "GM 19.2",
+    "GM 19.5"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:e8d7410fd1df4976",
+   "existingConceptId": null,
+   "document": {
+    "label": "Essential tremor",
+    "aliases": [
+     "Benign essential tremor"
+    ],
+    "classification": {
+     "subjects": [
+      "medicine"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [
+      "brain"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): GM 19.2 p.311 nmc-2024-ref:bc542b2d6709a04485d74cd01a5d258cd699638362f2a8ac4df1bf9d034ae76d",
+    "changeReason": "General Medicine concept batch splits-v1: canonical concept for NMC General Medicine source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "GM 19.2"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:8700d9e973eb22ee",
+   "existingConceptId": null,
+   "document": {
+    "label": "Tension-type headache",
+    "aliases": [
+     "Tension headache"
+    ],
+    "classification": {
+     "subjects": [
+      "medicine"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [
+      "brain"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism",
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): GM 17.1 p.308 nmc-2024-ref:0b3ed2137d664224c714396dfc1e4ead86cd649b6d1bbaa053468e161f1bfe6e; GM17.14 p.310 nmc-2024-ref:0741c87b004a789688878a53a80101935a46fbc1465dca260f6b904c800457c2",
+    "changeReason": "General Medicine concept batch splits-v1: canonical concept for NMC General Medicine source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "GM 17.1",
+    "GM17.14"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:b018550ed8397900",
+   "existingConceptId": null,
+   "document": {
+    "label": "Cluster headache",
+    "aliases": [],
+    "classification": {
+     "subjects": [
+      "medicine"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [
+      "brain"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): GM 17.1 p.308 nmc-2024-ref:0b3ed2137d664224c714396dfc1e4ead86cd649b6d1bbaa053468e161f1bfe6e",
+    "changeReason": "General Medicine concept batch splits-v1: canonical concept for NMC General Medicine source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "GM 17.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:f120e52f75260a87",
+   "existingConceptId": null,
+   "document": {
+    "label": "Dengue",
+    "aliases": [
+     "Dengue fever",
+     "Severe dengue",
+     "Dengue haemorrhagic fever"
+    ],
+    "classification": {
+     "subjects": [
+      "medicine"
+     ],
+     "systems": [
+      "immune"
+     ],
+     "organs": [
+      "blood"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): GM26.25 p.320 nmc-2024-ref:e911855673dc645dafc7b35cdb8e7c6e72ae2099e9fd8e6e8b5b12be601c01c6",
+    "changeReason": "General Medicine concept batch splits-v1: canonical concept for NMC General Medicine source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "GM26.25"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:8552829928768f8e",
+   "existingConceptId": null,
+   "document": {
+    "label": "Leptospirosis",
+    "aliases": [
+     "Weil disease"
+    ],
+    "classification": {
+     "subjects": [
+      "medicine"
+     ],
+     "systems": [
+      "immune"
+     ],
+     "organs": [
+      "liver",
+      "kidney"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): GM26.18 p.320 nmc-2024-ref:65ddc026f1c37c6e4aa05c820aaef024429deac9b4c05bc1619897a453f44ed9",
+    "changeReason": "General Medicine concept batch splits-v1: canonical concept for NMC General Medicine source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "GM26.18"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:ea42bd391ea8ca50",
+   "existingConceptId": null,
+   "document": {
+    "label": "Brucellosis",
+    "aliases": [
+     "Undulant fever",
+     "Malta fever"
+    ],
+    "classification": {
+     "subjects": [
+      "medicine"
+     ],
+     "systems": [
+      "immune"
+     ],
+     "organs": [
+      "bone",
+      "joint"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): GM26.18 p.320 nmc-2024-ref:65ddc026f1c37c6e4aa05c820aaef024429deac9b4c05bc1619897a453f44ed9",
+    "changeReason": "General Medicine concept batch splits-v1: canonical concept for NMC General Medicine source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "GM26.18"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:bf1684c04fb8c79d",
+   "existingConceptId": null,
+   "document": {
+    "label": "Plague",
+    "aliases": [
+     "Bubonic plague",
+     "Pneumonic plague"
+    ],
+    "classification": {
+     "subjects": [
+      "medicine"
+     ],
+     "systems": [
+      "immune"
+     ],
+     "organs": [
+      "lymph-nodes",
+      "lung"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): GM26.18 p.320 nmc-2024-ref:65ddc026f1c37c6e4aa05c820aaef024429deac9b4c05bc1619897a453f44ed9",
+    "changeReason": "General Medicine concept batch splits-v1: canonical concept for NMC General Medicine source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "GM26.18"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:a20730a33124525e",
+   "existingConceptId": null,
+   "document": {
+    "label": "Anthrax",
+    "aliases": [
+     "Malignant pustule"
+    ],
+    "classification": {
+     "subjects": [
+      "medicine"
+     ],
+     "systems": [
+      "immune"
+     ],
+     "organs": [
+      "skin",
+      "lung"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): GM26.18 p.320 nmc-2024-ref:65ddc026f1c37c6e4aa05c820aaef024429deac9b4c05bc1619897a453f44ed9",
+    "changeReason": "General Medicine concept batch splits-v1: canonical concept for NMC General Medicine source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "GM26.18"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:10621945a6a603fe",
+   "existingConceptId": null,
+   "document": {
+    "label": "Influenza",
+    "aliases": [
+     "Flu",
+     "Seasonal influenza"
+    ],
+    "classification": {
+     "subjects": [
+      "medicine"
+     ],
+     "systems": [
+      "respiratory"
+     ],
+     "organs": [
+      "lung"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): GM26.23 p.320 nmc-2024-ref:3911ada05ca60c59ae1df00b7b69830207cb880c2a705f6eb1715dee56f11a28",
+    "changeReason": "General Medicine concept batch splits-v1: canonical concept for NMC General Medicine source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "GM26.23"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:d265a952ff27a989",
+   "existingConceptId": null,
+   "document": {
+    "label": "Secondary hypertension",
+    "aliases": [],
+    "classification": {
+     "subjects": [
+      "medicine"
+     ],
+     "systems": [
+      "cardiovascular"
+     ],
+     "organs": [
+      "kidney",
+      "adrenal"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): GM 8.1 p.295 nmc-2024-ref:513df3dd09ff14f5003213bfe51ae200e10289340500abf46fadc4587465d418; GM 8.4 p.295 nmc-2024-ref:3d51140c3bd6a7fe43d683c36a37d19a435f1bf97392f018572c60a9dfdc01cd; GM 8.6 p.295 nmc-2024-ref:75e27e6b01e3d4f2637dad9cb6aeeecc0146329e1139371e844d72ebeb4690f8",
+    "changeReason": "General Medicine concept batch splits-v1: canonical concept for NMC General Medicine source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "GM 8.1",
+    "GM 8.4",
+    "GM 8.6"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  }
+ ],
+ "objectives": [
+  {
+   "objectiveVersionId": "lo:796e70f6e76ae560:mechanism:3cc4e11a@1",
+   "conceptKey": "nmc-concept:796e70f6e76ae560",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:5f21e84be680313d3944d10c91106a6728623fb39581123ea1f870f8428f54af",
+   "code": "GM 18.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the mechanisms of ischaemic stroke (large-artery atherosclerosis, cardioembolism, small-vessel disease) and their risk factors.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 310,
+   "sourceBodySha256": "f5d55cfb5c79c18b2ff50e2d0d48e3c650de3705ae16d7cdf5a7b17cef962c25",
+   "descriptionSha256": "d32df66f5911ffd5c75662d8d1a06eaee9664b86d0848a24047f21635c56e4ac",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:796e70f6e76ae560:procedural-skill:4e972422@1",
+   "conceptKey": "nmc-concept:796e70f6e76ae560",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:b57fbf369e42bdb0d9e03aef736c90681c9d60d1e6224d04709d3424ac267ca5",
+   "code": "GM18.8",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Recognise early CT and MRI findings of ischaemic stroke and the role of CT in excluding haemorrhage.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 310,
+   "sourceBodySha256": "7d7448716744c3094ceee769b4c29965f6b31279477ba4d0efd285ea556989cd",
+   "descriptionSha256": "4d5f985a9b29a2a137f0da1012f2b0e29c1df706524fcf5ccc45b7fd96e8ca7d",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:796e70f6e76ae560:mechanism:3a9d0619@1",
+   "conceptKey": "nmc-concept:796e70f6e76ae560",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:cb4d0b3893e63b807ff82bb9d1ddadd233e790ac69bc35c1b8973e0686a9611a",
+   "code": "GM 18.11",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Explain the time window, eligibility and contraindications for thrombolysis and thrombectomy in ischaemic stroke.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 311,
+   "sourceBodySha256": "df9745b156d3c406a683f966588d0e5b2f4fd7413a6e46f437b437061d7d9753",
+   "descriptionSha256": "ca0ff7c79cf2bcd3ba01911c26454d60a2ec530a6595b55f84d6d4be9906be72",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:929703c1fb19146a:mechanism:bdf4c6e0@1",
+   "conceptKey": "nmc-concept:929703c1fb19146a",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:5f21e84be680313d3944d10c91106a6728623fb39581123ea1f870f8428f54af",
+   "code": "GM 18.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the causes of intracerebral haemorrhage, chiefly hypertension, and its typical sites.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 310,
+   "sourceBodySha256": "f5d55cfb5c79c18b2ff50e2d0d48e3c650de3705ae16d7cdf5a7b17cef962c25",
+   "descriptionSha256": "d32df66f5911ffd5c75662d8d1a06eaee9664b86d0848a24047f21635c56e4ac",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:929703c1fb19146a:mechanism:e0c5dcd8@1",
+   "conceptKey": "nmc-concept:929703c1fb19146a",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:685980fa795ecbd73510a760172dab25afc191eda30e6d0deef55f2315e373c5",
+   "code": "GM 18.14",
+   "task": "mechanism",
+   "depth": "knows",
+   "mode": "knowledge",
+   "wording": "Enumerate the indications for surgery in intracerebral haemorrhage.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 311,
+   "sourceBodySha256": "005aa0f0d00993aca02131cf39c0d550c5becacfdc705d03f0c0cd360aa18c91",
+   "descriptionSha256": "9de2b170901d88cdc8272186f7a7ea09474b3ccb6be1f6c1560c42282aaf4e18",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:baff56587f5de425:mechanism:1c151d6b@1",
+   "conceptKey": "nmc-concept:baff56587f5de425",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:5f21e84be680313d3944d10c91106a6728623fb39581123ea1f870f8428f54af",
+   "code": "GM 18.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe subarachnoid haemorrhage from a ruptured berry aneurysm, its thunderclap headache and complications.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 310,
+   "sourceBodySha256": "f5d55cfb5c79c18b2ff50e2d0d48e3c650de3705ae16d7cdf5a7b17cef962c25",
+   "descriptionSha256": "d32df66f5911ffd5c75662d8d1a06eaee9664b86d0848a24047f21635c56e4ac",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:baff56587f5de425:procedural-skill:4b7bbc8c@1",
+   "conceptKey": "nmc-concept:baff56587f5de425",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:b57fbf369e42bdb0d9e03aef736c90681c9d60d1e6224d04709d3424ac267ca5",
+   "code": "GM18.8",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Explain the use of non-contrast CT, lumbar puncture for xanthochromia and angiography in suspected subarachnoid haemorrhage.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 310,
+   "sourceBodySha256": "7d7448716744c3094ceee769b4c29965f6b31279477ba4d0efd285ea556989cd",
+   "descriptionSha256": "4d5f985a9b29a2a137f0da1012f2b0e29c1df706524fcf5ccc45b7fd96e8ca7d",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:6f2566e387dfd4be:procedural-skill:2045f9be@1",
+   "conceptKey": "nmc-concept:6f2566e387dfd4be",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:937bba4b457c9dd463efa5501337beb0d08523e7ad4dd8f4dc52df0d54cd7f8f",
+   "code": "GM18.9",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Describe transient ischaemic attack, the early stroke risk after it, and the urgent work-up of its cause.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 311,
+   "sourceBodySha256": "68a9c0423be262c644d496a5b8c99a76b1bba7f0b3291946d8d3bbef2d58dbb3",
+   "descriptionSha256": "a001b2f7c462c845f438dfad3fa2fe19c5772ffefb5ea25ad7da2bc651908139",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:f64e2ef71d0a650f:mechanism:ae75f8b2@1",
+   "conceptKey": "nmc-concept:f64e2ef71d0a650f",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:edf5b88c879dcd78165f71b1e6adfa33cb8c24d03ba277a3f7e4e8a5d24ee637",
+   "code": "GM 1.7",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the causes, ECG features, stroke risk scoring, rate and rhythm control and anticoagulation in atrial fibrillation.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 281,
+   "sourceBodySha256": "47910a7c2a1c5501934e2496a16f293606b4629fa5383d953449f2f6b5139c6c",
+   "descriptionSha256": "eb25ed7068d43e7d2a8c526f9c014ad999a69bf0ff7639d42a681e3361a5bccd",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:97e8f2dda48fdce1:procedural-skill:eb6e1b55@1",
+   "conceptKey": "nmc-concept:97e8f2dda48fdce1",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:caa4b236e582d2f9f2f32497e97834d183c381efe6ac3a59d6e7672156ce1e96",
+   "code": "GM 1.18",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Describe the rheumatic cause, signs (loud S1, opening snap, mid-diastolic murmur), complications and grading of mitral stenosis and when to intervene.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 282,
+   "sourceBodySha256": "146d4a16ffd7dfd1e8953baf25c9bc8f46d62a28caf4b647371a1bae527f8f99",
+   "descriptionSha256": "1307cb28e080e00121bc5c1d22cbce35e4a1de05aacaba07bb0374f251d1703c",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:dcc0ebb4ecddba96:procedural-skill:806c5907@1",
+   "conceptKey": "nmc-concept:dcc0ebb4ecddba96",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:caa4b236e582d2f9f2f32497e97834d183c381efe6ac3a59d6e7672156ce1e96",
+   "code": "GM 1.18",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Describe the causes, pansystolic murmur, haemodynamic effects and indications for surgery in mitral regurgitation.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 282,
+   "sourceBodySha256": "146d4a16ffd7dfd1e8953baf25c9bc8f46d62a28caf4b647371a1bae527f8f99",
+   "descriptionSha256": "1307cb28e080e00121bc5c1d22cbce35e4a1de05aacaba07bb0374f251d1703c",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:85fd35069f71ab58:procedural-skill:2a516b91@1",
+   "conceptKey": "nmc-concept:85fd35069f71ab58",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:caa4b236e582d2f9f2f32497e97834d183c381efe6ac3a59d6e7672156ce1e96",
+   "code": "GM 1.18",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Describe the causes, symptoms (angina, syncope, breathlessness), ejection systolic murmur and indications for valve replacement in aortic stenosis.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 282,
+   "sourceBodySha256": "146d4a16ffd7dfd1e8953baf25c9bc8f46d62a28caf4b647371a1bae527f8f99",
+   "descriptionSha256": "1307cb28e080e00121bc5c1d22cbce35e4a1de05aacaba07bb0374f251d1703c",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:6b6aed5c7ef38af0:procedural-skill:7dbf4b5e@1",
+   "conceptKey": "nmc-concept:6b6aed5c7ef38af0",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:caa4b236e582d2f9f2f32497e97834d183c381efe6ac3a59d6e7672156ce1e96",
+   "code": "GM 1.18",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Describe the causes, peripheral signs, early diastolic murmur and indications for surgery in aortic regurgitation.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 282,
+   "sourceBodySha256": "146d4a16ffd7dfd1e8953baf25c9bc8f46d62a28caf4b647371a1bae527f8f99",
+   "descriptionSha256": "1307cb28e080e00121bc5c1d22cbce35e4a1de05aacaba07bb0374f251d1703c",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:1aee7a49579aadb7:mechanism:21154a4a@1",
+   "conceptKey": "nmc-concept:1aee7a49579aadb7",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:bc542b2d6709a04485d74cd01a5d258cd699638362f2a8ac4df1bf9d034ae76d",
+   "code": "GM 19.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the motor features of Parkinson disease: rest tremor, rigidity, bradykinesia and postural instability.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 311,
+   "sourceBodySha256": "ee9d3693781c2bd755b9032923fa43cc2cd9966f44417f0e5b4646650282d033",
+   "descriptionSha256": "1e46e016061955a6151072dfa68341bb549eca8930632a25f8256615d055fb56",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:1aee7a49579aadb7:procedural-skill:a6537b94@1",
+   "conceptKey": "nmc-concept:1aee7a49579aadb7",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:abfd4bd23dea591d46dd318afdebea5baa1ac20d41be15e80292e2fa8e2f2302",
+   "code": "GM 19.5",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Distinguish Parkinson disease from drug-induced and atypical parkinsonism and essential tremor.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 312,
+   "sourceBodySha256": "fca5acf517fc4b9991dd3d40df3d6387de02ecd60fa32b01922ca33fc3154e04",
+   "descriptionSha256": "e71fcc4a86912d92163ae212dd1bfdedaacc7e9cf13739f76fb927e417052531",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:e8d7410fd1df4976:mechanism:b32fb7f4@1",
+   "conceptKey": "nmc-concept:e8d7410fd1df4976",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:bc542b2d6709a04485d74cd01a5d258cd699638362f2a8ac4df1bf9d034ae76d",
+   "code": "GM 19.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe essential tremor: bilateral action tremor, family history, relief with alcohol and treatment.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 311,
+   "sourceBodySha256": "ee9d3693781c2bd755b9032923fa43cc2cd9966f44417f0e5b4646650282d033",
+   "descriptionSha256": "1e46e016061955a6151072dfa68341bb549eca8930632a25f8256615d055fb56",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:8700d9e973eb22ee:mechanism:6364107a@1",
+   "conceptKey": "nmc-concept:8700d9e973eb22ee",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:0b3ed2137d664224c714396dfc1e4ead86cd649b6d1bbaa053468e161f1bfe6e",
+   "code": "GM 17.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the features of tension-type headache and how they differ from migraine.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 308,
+   "sourceBodySha256": "c4b125b328173718bedc227eb60ced74d97785658bc2b524ee745189d48db50c",
+   "descriptionSha256": "d7975a52547a3047a529a232d8425f15e1d68c5a17fee1122945ebe67950fba1",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:8700d9e973eb22ee:procedural-skill:789160a4@1",
+   "conceptKey": "nmc-concept:8700d9e973eb22ee",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:0741c87b004a789688878a53a80101935a46fbc1465dca260f6b904c800457c2",
+   "code": "GM17.14",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Discuss lifestyle measures, simple analgesia and avoiding medication-overuse headache in tension-type headache.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 310,
+   "sourceBodySha256": "e41fc531b798f05c426a651deeec491d53bc358ca20257204cb496cf9b79218d",
+   "descriptionSha256": "4c0ee50cf1429db1fcca3e5a6438c943d44591acc4b63bed208703967c23fdb7",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:b018550ed8397900:mechanism:1e3cd84d@1",
+   "conceptKey": "nmc-concept:b018550ed8397900",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:0b3ed2137d664224c714396dfc1e4ead86cd649b6d1bbaa053468e161f1bfe6e",
+   "code": "GM 17.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe cluster headache: unilateral orbital pain with autonomic features in bouts, and its acute treatment with oxygen and triptans.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 308,
+   "sourceBodySha256": "c4b125b328173718bedc227eb60ced74d97785658bc2b524ee745189d48db50c",
+   "descriptionSha256": "d7975a52547a3047a529a232d8425f15e1d68c5a17fee1122945ebe67950fba1",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:f120e52f75260a87:mechanism:e7f45dae@1",
+   "conceptKey": "nmc-concept:f120e52f75260a87",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:e911855673dc645dafc7b35cdb8e7c6e72ae2099e9fd8e6e8b5b12be601c01c6",
+   "code": "GM26.25",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the phases of dengue, warning signs, severe dengue, platelet and haematocrit monitoring and fluid management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 320,
+   "sourceBodySha256": "94d121a5fb0498c21361c1ba5e81832a7b152ae0fa9b20e36193039cff009020",
+   "descriptionSha256": "8bedbcee1b3f3c67ae806e07fe7e07ed5d468d47246e8cc768db834c101902c5",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:8552829928768f8e:mechanism:e583160a@1",
+   "conceptKey": "nmc-concept:8552829928768f8e",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:65ddc026f1c37c6e4aa05c820aaef024429deac9b4c05bc1619897a453f44ed9",
+   "code": "GM26.18",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the exposure, phases, Weil disease and treatment of leptospirosis.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 320,
+   "sourceBodySha256": "63995c48b32ca1295ece9ab871a3252e84beb9e50c437bc2ca583833eba93ce7",
+   "descriptionSha256": "5e193cdd3205a17beb17e052ed5120a22c908cb80b1e654ab4548c060be3f965",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:ea42bd391ea8ca50:mechanism:f9f88c16@1",
+   "conceptKey": "nmc-concept:ea42bd391ea8ca50",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:65ddc026f1c37c6e4aa05c820aaef024429deac9b4c05bc1619897a453f44ed9",
+   "code": "GM26.18",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe brucellosis: animal and dairy exposure, undulant fever, osteoarticular involvement and treatment.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 320,
+   "sourceBodySha256": "63995c48b32ca1295ece9ab871a3252e84beb9e50c437bc2ca583833eba93ce7",
+   "descriptionSha256": "5e193cdd3205a17beb17e052ed5120a22c908cb80b1e654ab4548c060be3f965",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:bf1684c04fb8c79d:mechanism:7f3cf176@1",
+   "conceptKey": "nmc-concept:bf1684c04fb8c79d",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:65ddc026f1c37c6e4aa05c820aaef024429deac9b4c05bc1619897a453f44ed9",
+   "code": "GM26.18",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe bubonic and pneumonic plague, rodent and flea transmission, diagnosis and treatment.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 320,
+   "sourceBodySha256": "63995c48b32ca1295ece9ab871a3252e84beb9e50c437bc2ca583833eba93ce7",
+   "descriptionSha256": "5e193cdd3205a17beb17e052ed5120a22c908cb80b1e654ab4548c060be3f965",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:a20730a33124525e:mechanism:1a0a50b7@1",
+   "conceptKey": "nmc-concept:a20730a33124525e",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:65ddc026f1c37c6e4aa05c820aaef024429deac9b4c05bc1619897a453f44ed9",
+   "code": "GM26.18",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe cutaneous, inhalational and gastrointestinal anthrax and their treatment.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 320,
+   "sourceBodySha256": "63995c48b32ca1295ece9ab871a3252e84beb9e50c437bc2ca583833eba93ce7",
+   "descriptionSha256": "5e193cdd3205a17beb17e052ed5120a22c908cb80b1e654ab4548c060be3f965",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:10621945a6a603fe:mechanism:41ee9d7a@1",
+   "conceptKey": "nmc-concept:10621945a6a603fe",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:3911ada05ca60c59ae1df00b7b69830207cb880c2a705f6eb1715dee56f11a28",
+   "code": "GM26.23",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the pathogenesis, presentation, complications, antiviral treatment and vaccination of influenza.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 320,
+   "sourceBodySha256": "689137e083d73effff46a9064eded3ca3f3103b58684ebbeaeb5bbba879639ad",
+   "descriptionSha256": "680dace5496fbd12da311fed9e86def595f44f66e6e230c0a594de78b9b7fd43",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:d265a952ff27a989:mechanism:b315d65c@1",
+   "conceptKey": "nmc-concept:d265a952ff27a989",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:513df3dd09ff14f5003213bfe51ae200e10289340500abf46fadc4587465d418",
+   "code": "GM 8.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the renal, endocrine, vascular and drug causes of secondary hypertension.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 295,
+   "sourceBodySha256": "f2777b9f8fbe802e9c9525bb755cb78970537dbc76297b99b7ea37032a317676",
+   "descriptionSha256": "55b594089373b9dd41f9b9d433a0182c9a6e59a0d87188e8acc4a155b02030ee",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:d265a952ff27a989:mechanism:a42e6c24@1",
+   "conceptKey": "nmc-concept:d265a952ff27a989",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:3d51140c3bd6a7fe43d683c36a37d19a435f1bf97392f018572c60a9dfdc01cd",
+   "code": "GM 8.4",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Identify clues to secondary hypertension: young onset, resistant hypertension, hypokalaemia, abdominal bruit.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 295,
+   "sourceBodySha256": "0f607370c4bb92083cc27c533dce1ff85429bb4175b696e884e949b89aad9d5f",
+   "descriptionSha256": "6de2391948faa159085f61e49f8e2634fc7b0f45b46365864ade5baf26e8372b",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:d265a952ff27a989:mechanism:244c0504@1",
+   "conceptKey": "nmc-concept:d265a952ff27a989",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:75e27e6b01e3d4f2637dad9cb6aeeecc0146329e1139371e844d72ebeb4690f8",
+   "code": "GM 8.6",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Match representative findings to renovascular disease, primary aldosteronism, phaeochromocytoma and Cushing syndrome.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 295,
+   "sourceBodySha256": "e2eb84459de0e37cec47f043f1664e18d1cae6af672955e38f9d6a6b98de2ff8",
+   "descriptionSha256": "6be3cc831f0b8171dd5a73d6bb4412693fdb3c010e5e62956a7a022708ffd555",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  }
+ ]
+}

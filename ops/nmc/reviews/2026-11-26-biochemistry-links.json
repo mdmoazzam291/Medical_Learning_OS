@@ -1,0 +1,201 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-biochemistry-links-2026-11-26",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "Subject linkage review of Biochemistry: concepts with no prerequisite link inside the subject. Links added between existing concepts only.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Lipids",
+   "concept": "Cell membrane",
+   "strength": "essential",
+   "reason": "Membranes are phospholipid bilayers"
+  },
+  {
+   "prerequisite": "Proteins",
+   "concept": "Cell membrane",
+   "strength": "helpful",
+   "reason": "Membrane proteins act as transporters and receptors"
+  },
+  {
+   "prerequisite": "Enzymes",
+   "concept": "Digestion and absorption",
+   "strength": "essential",
+   "reason": "Digestion depends on hydrolytic enzymes"
+  },
+  {
+   "prerequisite": "Digestion and absorption",
+   "concept": "Fed-fast cycle",
+   "strength": "helpful",
+   "reason": "Absorbed nutrients start the fed state"
+  },
+  {
+   "prerequisite": "Proteins",
+   "concept": "Plasma proteins",
+   "strength": "essential",
+   "reason": "Plasma proteins are a class of proteins"
+  },
+  {
+   "prerequisite": "Plasma proteins",
+   "concept": "Immunoglobulins",
+   "strength": "essential",
+   "reason": "Immunoglobulins are the gamma globulin fraction"
+  },
+  {
+   "prerequisite": "Vitamins",
+   "concept": "Calcium metabolism",
+   "strength": "essential",
+   "reason": "Vitamin D controls calcium absorption"
+  },
+  {
+   "prerequisite": "Calcium metabolism",
+   "concept": "Water and electrolyte balance",
+   "strength": "helpful",
+   "reason": "Calcium is one of the electrolytes measured with fluid balance"
+  },
+  {
+   "prerequisite": "Water and electrolyte balance",
+   "concept": "Acid-base disorders",
+   "strength": "essential",
+   "reason": "Electrolyte shifts and anion gap interpret acid-base disorders"
+  },
+  {
+   "prerequisite": "Water and electrolyte balance",
+   "concept": "Renal function tests",
+   "strength": "helpful",
+   "reason": "Serum electrolytes are part of renal function testing"
+  },
+  {
+   "prerequisite": "Cholesterol metabolism",
+   "concept": "Adrenal function tests",
+   "strength": "helpful",
+   "reason": "Adrenal steroids are made from cholesterol"
+  },
+  {
+   "prerequisite": "Laboratory test interpretation",
+   "concept": "Adrenal function tests",
+   "strength": "helpful",
+   "reason": "Cortisol tests need timing and dynamic test interpretation"
+  },
+  {
+   "prerequisite": "Amino acid derivatives",
+   "concept": "Thyroid function tests",
+   "strength": "essential",
+   "reason": "Thyroid hormones are tyrosine derivatives"
+  },
+  {
+   "prerequisite": "Laboratory test interpretation",
+   "concept": "Thyroid function tests",
+   "strength": "helpful",
+   "reason": "TSH and free T4 are read together"
+  },
+  {
+   "prerequisite": "Nucleic acids",
+   "concept": "Fluorescence in situ hybridisation",
+   "strength": "essential",
+   "reason": "FISH uses labelled DNA probes binding complementary sequences"
+  },
+  {
+   "prerequisite": "Gene mutations",
+   "concept": "Fluorescence in situ hybridisation",
+   "strength": "helpful",
+   "reason": "FISH detects deletions, amplifications and translocations"
+  },
+  {
+   "prerequisite": "Oncogenes and tumour suppressor genes",
+   "concept": "Tumour markers",
+   "strength": "helpful",
+   "reason": "Some markers reflect oncogene products"
+  },
+  {
+   "prerequisite": "Laboratory test interpretation",
+   "concept": "Tumour markers",
+   "strength": "essential",
+   "reason": "Tumour markers are for monitoring, not screening, owing to poor specificity"
+  },
+  {
+   "prerequisite": "Tumour markers",
+   "concept": "Prenatal screening",
+   "strength": "helpful",
+   "reason": "AFP and hCG are used in both settings"
+  },
+  {
+   "prerequisite": "Gene mutations",
+   "concept": "Prenatal screening",
+   "strength": "helpful",
+   "reason": "Screening and diagnosis look for chromosomal and gene disorders"
+  },
+  {
+   "prerequisite": "Cholesterol metabolism",
+   "concept": "Reproductive hormone tests",
+   "strength": "helpful",
+   "reason": "Sex steroids are made from cholesterol"
+  },
+  {
+   "prerequisite": "Laboratory test interpretation",
+   "concept": "Reproductive hormone tests",
+   "strength": "helpful",
+   "reason": "FSH, LH and oestradiol need cycle-day interpretation"
+  },
+  {
+   "prerequisite": "Nucleic acids",
+   "concept": "HIV infection",
+   "strength": "helpful",
+   "reason": "HIV is an RNA retrovirus using reverse transcriptase"
+  },
+  {
+   "prerequisite": "Polymerase chain reaction",
+   "concept": "HIV infection",
+   "strength": "helpful",
+   "reason": "Viral load is measured by RT-PCR"
+  },
+  {
+   "prerequisite": "Laboratory quality control",
+   "concept": "Artificial intelligence in laboratory medicine",
+   "strength": "helpful",
+   "reason": "AI tools need validation like any analytical system"
+  },
+  {
+   "prerequisite": "Laboratory test interpretation",
+   "concept": "Artificial intelligence in laboratory medicine",
+   "strength": "helpful",
+   "reason": "AI supports flagging and interpretation of results"
+  },
+  {
+   "prerequisite": "Laboratory equipment and biosafety",
+   "concept": "Laboratory errors",
+   "strength": "helpful",
+   "reason": "Faulty equipment and handling cause analytical errors"
+  },
+  {
+   "prerequisite": "Laboratory equipment and biosafety",
+   "concept": "Laboratory analytical techniques",
+   "strength": "essential",
+   "reason": "Techniques depend on correct equipment and safe handling"
+  },
+  {
+   "prerequisite": "Renal function tests",
+   "concept": "Urinalysis",
+   "strength": "helpful",
+   "reason": "Urinalysis complements serum renal tests"
+  },
+  {
+   "prerequisite": "Diabetes mellitus",
+   "concept": "Urinalysis",
+   "strength": "helpful",
+   "reason": "Urine glucose and ketones are tested in diabetes"
+  },
+  {
+   "prerequisite": "Plasma proteins",
+   "concept": "Cerebrospinal fluid",
+   "strength": "helpful",
+   "reason": "CSF protein is low compared with plasma"
+  },
+  {
+   "prerequisite": "Laboratory test interpretation",
+   "concept": "Cerebrospinal fluid",
+   "strength": "helpful",
+   "reason": "CSF glucose is interpreted against blood glucose"
+  }
+ ]
+}

@@ -1,0 +1,267 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-ophthalmology-links-2026-11-26",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "Subject linkage review of Ophthalmology: concepts with no prerequisite link inside the subject. Links added between existing concepts only.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Eyelid disorders",
+   "concept": "Ptosis",
+   "strength": "essential",
+   "reason": "Ptosis is a lid position disorder"
+  },
+  {
+   "prerequisite": "Extraocular movements",
+   "concept": "Ptosis",
+   "strength": "helpful",
+   "reason": "Third nerve palsy causes ptosis with eye movement loss"
+  },
+  {
+   "prerequisite": "Eyelid disorders",
+   "concept": "Lacrimal system disorders",
+   "strength": "helpful",
+   "reason": "Lid malposition affects tear drainage"
+  },
+  {
+   "prerequisite": "Lacrimal system disorders",
+   "concept": "Dry eye disease",
+   "strength": "essential",
+   "reason": "Reduced tear secretion causes dry eye"
+  },
+  {
+   "prerequisite": "Proptosis",
+   "concept": "Thyroid eye disease",
+   "strength": "helpful",
+   "reason": "Thyroid eye disease is the commonest cause of proptosis in adults"
+  },
+  {
+   "prerequisite": "Thyroid eye disease",
+   "concept": "Optic nerve disorders",
+   "strength": "helpful",
+   "reason": "Apical crowding causes compressive optic neuropathy"
+  },
+  {
+   "prerequisite": "Orbital cellulitis",
+   "concept": "Proptosis",
+   "strength": "helpful",
+   "reason": "Orbital cellulitis causes acute proptosis"
+  },
+  {
+   "prerequisite": "Proptosis",
+   "concept": "Orbital tumours",
+   "strength": "helpful",
+   "reason": "Gradual proptosis suggests an orbital tumour"
+  },
+  {
+   "prerequisite": "Orbital tumours",
+   "concept": "Enucleation and evisceration",
+   "strength": "helpful",
+   "reason": "Some tumours need removal of the eye or orbit"
+  },
+  {
+   "prerequisite": "Conjunctivitis",
+   "concept": "Allergic conjunctivitis",
+   "strength": "essential",
+   "reason": "Allergic conjunctivitis is a type of conjunctivitis"
+  },
+  {
+   "prerequisite": "Red eye",
+   "concept": "Allergic conjunctivitis",
+   "strength": "helpful",
+   "reason": "Itchy red eye suggests allergy"
+  },
+  {
+   "prerequisite": "Ocular drugs",
+   "concept": "Allergic conjunctivitis",
+   "strength": "helpful",
+   "reason": "Treated with mast cell stabilisers and antihistamines"
+  },
+  {
+   "prerequisite": "Ocular drugs",
+   "concept": "Primary open-angle glaucoma",
+   "strength": "essential",
+   "reason": "Glaucoma is treated with drops lowering IOP"
+  },
+  {
+   "prerequisite": "Ocular drugs",
+   "concept": "Uveitis",
+   "strength": "helpful",
+   "reason": "Steroids and cycloplegics treat uveitis"
+  },
+  {
+   "prerequisite": "Ocular drugs",
+   "concept": "Secondary glaucoma",
+   "strength": "helpful",
+   "reason": "Steroid drops can cause secondary glaucoma"
+  },
+  {
+   "prerequisite": "Dry eye disease",
+   "concept": "Infective keratitis",
+   "strength": "helpful",
+   "reason": "Poor tear film predisposes to corneal infection"
+  },
+  {
+   "prerequisite": "Ophthalmoscopy",
+   "concept": "Primary open-angle glaucoma",
+   "strength": "essential",
+   "reason": "Optic disc cupping is assessed by ophthalmoscopy"
+  },
+  {
+   "prerequisite": "Primary open-angle glaucoma",
+   "concept": "Blindness",
+   "strength": "helpful",
+   "reason": "Glaucoma causes irreversible blindness"
+  },
+  {
+   "prerequisite": "Angle-closure glaucoma",
+   "concept": "Red eye",
+   "strength": "helpful",
+   "reason": "Acute angle closure causes painful red eye"
+  },
+  {
+   "prerequisite": "Angle-closure glaucoma",
+   "concept": "Headache of ocular origin",
+   "strength": "helpful",
+   "reason": "Acute angle closure presents with headache and vomiting"
+  },
+  {
+   "prerequisite": "Primary open-angle glaucoma",
+   "concept": "Angle-closure glaucoma",
+   "strength": "helpful",
+   "reason": "Both raise IOP; mechanism differs"
+  },
+  {
+   "prerequisite": "Primary open-angle glaucoma",
+   "concept": "Congenital glaucoma",
+   "strength": "helpful",
+   "reason": "Congenital glaucoma presents with large cornea and watering"
+  },
+  {
+   "prerequisite": "Primary open-angle glaucoma",
+   "concept": "Secondary glaucoma",
+   "strength": "helpful",
+   "reason": "Secondary glaucoma has an identifiable cause"
+  },
+  {
+   "prerequisite": "Uveitis",
+   "concept": "Secondary glaucoma",
+   "strength": "helpful",
+   "reason": "Inflammation blocks outflow"
+  },
+  {
+   "prerequisite": "Hyphema",
+   "concept": "Secondary glaucoma",
+   "strength": "helpful",
+   "reason": "Blood blocks the trabecular meshwork"
+  },
+  {
+   "prerequisite": "Ophthalmoscopy",
+   "concept": "Diabetic retinopathy",
+   "strength": "essential",
+   "reason": "Fundus examination screens for diabetic retinopathy"
+  },
+  {
+   "prerequisite": "Diabetic retinopathy",
+   "concept": "Blindness",
+   "strength": "helpful",
+   "reason": "A leading cause of preventable blindness"
+  },
+  {
+   "prerequisite": "Ophthalmoscopy",
+   "concept": "Retinal vascular occlusion",
+   "strength": "essential",
+   "reason": "Fundus shows the pattern of occlusion"
+  },
+  {
+   "prerequisite": "Ophthalmoscopy",
+   "concept": "Retinal disorders",
+   "strength": "essential",
+   "reason": "Retinal disorders are diagnosed by fundus examination"
+  },
+  {
+   "prerequisite": "Ophthalmoscopy",
+   "concept": "Optic nerve disorders",
+   "strength": "essential",
+   "reason": "Disc swelling and atrophy are seen on ophthalmoscopy"
+  },
+  {
+   "prerequisite": "Retinal disorders",
+   "concept": "Diabetic retinopathy",
+   "strength": "helpful",
+   "reason": "Diabetic retinopathy is a retinal vascular disorder"
+  },
+  {
+   "prerequisite": "Retinal disorders",
+   "concept": "Retinal vascular occlusion",
+   "strength": "helpful",
+   "reason": "Vascular occlusions are retinal disorders"
+  },
+  {
+   "prerequisite": "Vitamin A deficiency",
+   "concept": "Corneal opacity",
+   "strength": "essential",
+   "reason": "Keratomalacia leaves corneal scars"
+  },
+  {
+   "prerequisite": "Vitamin A deficiency",
+   "concept": "Blindness",
+   "strength": "helpful",
+   "reason": "Xerophthalmia is a cause of childhood blindness"
+  },
+  {
+   "prerequisite": "Conjunctivitis",
+   "concept": "Vitamin A deficiency",
+   "strength": "helpful",
+   "reason": "Conjunctival xerosis and Bitot spots are early signs"
+  },
+  {
+   "prerequisite": "Ocular trauma",
+   "concept": "Enucleation and evisceration",
+   "strength": "helpful",
+   "reason": "Severely injured eyes may need removal"
+  },
+  {
+   "prerequisite": "Ocular trauma",
+   "concept": "Hyphema",
+   "strength": "essential",
+   "reason": "Blunt trauma causes hyphema"
+  },
+  {
+   "prerequisite": "Optic nerve disorders",
+   "concept": "Blindness",
+   "strength": "helpful",
+   "reason": "Optic atrophy causes irreversible visual loss"
+  },
+  {
+   "prerequisite": "Visual acuity testing",
+   "concept": "Optic nerve disorders",
+   "strength": "helpful",
+   "reason": "Acuity and colour vision fall in optic neuropathy"
+  },
+  {
+   "prerequisite": "Infective keratitis",
+   "concept": "Hypopyon",
+   "strength": "helpful",
+   "reason": "Fungal and bacterial ulcers cause hypopyon"
+  },
+  {
+   "prerequisite": "Cornea",
+   "concept": "Keratoplasty",
+   "strength": "essential",
+   "reason": "Keratoplasty replaces diseased cornea"
+  },
+  {
+   "prerequisite": "Cataract",
+   "concept": "Cataract surgery",
+   "strength": "essential",
+   "reason": "Cataract is treated by surgery"
+  },
+  {
+   "prerequisite": "Cataract surgery",
+   "concept": "Aphakia",
+   "strength": "helpful",
+   "reason": "Aphakia follows lens removal without implant"
+  }
+ ]
+}

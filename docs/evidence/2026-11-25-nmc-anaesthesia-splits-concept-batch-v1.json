@@ -1,0 +1,551 @@
+{
+ "schemaVersion": 1,
+ "batchId": "nmc-anaesthesia-concepts-splits-v1-20261125",
+ "subjectId": "anaesthesia",
+ "subjectIds": [
+  "anaesthesia",
+  "pharmacology"
+ ],
+ "scopeCodes": [
+  "AS5.1",
+  "AS5.2",
+  "AS5.3",
+  "AS5.5",
+  "AS5.6",
+  "ASS.4",
+  "AS4.1",
+  "PH3.1",
+  "AS11.5"
+ ],
+ "sourceEdition": "nmc-cbme-2024-09-12",
+ "sourceSha256": "aa601690b9e92b74f7412973a70969539e93210b41829018f052059bbf5ae23c",
+ "status": "draft-batch-awaiting-admin-acceptance",
+ "attestation": "identity-and-classification-reviewed-not-medical-or-learner-release",
+ "counts": {
+  "concepts": 7,
+  "newConcepts": 6,
+  "reusedAcceptedIdentities": 1,
+  "objectives": 13,
+  "sourceRows": 9,
+  "umbrellas": 0,
+  "flagged": 6
+ },
+ "learnerActivation": false,
+ "clinicalApproval": false,
+ "conceptTypes": [
+  "structure",
+  "function",
+  "disorder",
+  "clinical-finding",
+  "investigation",
+  "clinical-skill",
+  "intervention",
+  "field"
+ ],
+ "concepts": [
+  {
+   "conceptKey": "nmc-concept:0cb2bc5c5ca4aacd",
+   "existingConceptId": null,
+   "document": {
+    "label": "Spinal anaesthesia",
+    "aliases": [
+     "Subarachnoid block",
+     "Spinal block",
+     "Intrathecal anaesthesia"
+    ],
+    "classification": {
+     "subjects": [
+      "anaesthesia"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [],
+     "domains": [
+      "intervention"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): AS5.1 p.453 nmc-2024-ref:a4d8618d895e5f35d29a97a839343d1a70596bec797943f87af90c9fa57b50c3; AS5.2 p.454 nmc-2024-ref:eec651f08e65633e4f8d9be511e0fe7e365ccad07e8392a1d85c2db496069ca3",
+    "changeReason": "Anaesthesiology concept batch splits-v1: canonical concept for NMC Anaesthesiology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "AS5.1",
+    "AS5.2"
+   ],
+   "conceptType": "intervention",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:421a8f338dafd98b",
+   "existingConceptId": null,
+   "document": {
+    "label": "Epidural anaesthesia",
+    "aliases": [
+     "Extradural anaesthesia",
+     "Combined spinal-epidural",
+     "Caudal block",
+     "Labour epidural"
+    ],
+    "classification": {
+     "subjects": [
+      "anaesthesia"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [],
+     "domains": [
+      "intervention"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): AS5.1 p.453 nmc-2024-ref:a4d8618d895e5f35d29a97a839343d1a70596bec797943f87af90c9fa57b50c3; AS5.2 p.454 nmc-2024-ref:eec651f08e65633e4f8d9be511e0fe7e365ccad07e8392a1d85c2db496069ca3; AS5.5 p.454 nmc-2024-ref:79c8bb2933932d865442b448e8fddaadd599d2ee63b8b7bc331ba8b071904c90",
+    "changeReason": "Anaesthesiology concept batch splits-v1: canonical concept for NMC Anaesthesiology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "AS5.1",
+    "AS5.2",
+    "AS5.5"
+   ],
+   "conceptType": "intervention",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:0b7e882ae6183e53",
+   "existingConceptId": null,
+   "document": {
+    "label": "Peripheral nerve blocks",
+    "aliases": [
+     "Nerve block",
+     "Brachial plexus block",
+     "Plexus block"
+    ],
+    "classification": {
+     "subjects": [
+      "anaesthesia"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [],
+     "domains": [
+      "intervention"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): AS5.3 p.454 nmc-2024-ref:a2725149ef4e25d4f0bf9b0df20a800ed93eeb9eb471c656f37b8c9dc3cac5cd; AS5.6 p.454 nmc-2024-ref:74907f95a7902df2058958d966dff32bcd60cdb5021daf5cc3a0e82ad1ca440d",
+    "changeReason": "Anaesthesiology concept batch splits-v1: canonical concept for NMC Anaesthesiology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "AS5.3",
+    "AS5.6"
+   ],
+   "conceptType": "intervention",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:40b694c7baf881ce",
+   "existingConceptId": "C-79f23c83-7a13-4fb6-bca4-3bf235d45e8b",
+   "document": {
+    "label": "Local anaesthetics",
+    "aliases": [],
+    "classification": {
+     "subjects": [
+      "anaesthesia"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [],
+     "domains": [
+      "intervention"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): ASS.4 p.454 nmc-2024-ref:26cf4470eeb4d6f2e04a07bdb89f4509fc6cca6aef0aef7a045616984406364e",
+    "changeReason": "Anaesthesiology concept batch splits-v1: canonical concept for NMC Anaesthesiology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "ASS.4"
+   ],
+   "conceptType": "intervention",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "reuses-accepted-identity"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:725a026604b6943c",
+   "existingConceptId": null,
+   "document": {
+    "label": "Intravenous anaesthetic agents",
+    "aliases": [
+     "IV induction agents",
+     "Intravenous induction agents",
+     "Total intravenous anaesthesia"
+    ],
+    "classification": {
+     "subjects": [
+      "anaesthesia",
+      "pharmacology"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [],
+     "domains": [
+      "intervention"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): AS4.1 p.453 nmc-2024-ref:4e2772917749fb5450ebd90656261f07e08d52fec8c1e85a750f51c08c515057; PH3.1 p.176 nmc-2024-ref:96c281609dd41a6fac209980c6395d714a1013dcde8fe52ec4d904bbd1f36f19",
+    "changeReason": "Anaesthesiology concept batch splits-v1: canonical concept for NMC Anaesthesiology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "AS4.1",
+    "PH3.1"
+   ],
+   "conceptType": "intervention",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:080d1d0e8a63b35f",
+   "existingConceptId": null,
+   "document": {
+    "label": "Inhalational anaesthetic agents",
+    "aliases": [
+     "Volatile anaesthetics",
+     "Inhaled anaesthetics",
+     "Volatile agents"
+    ],
+    "classification": {
+     "subjects": [
+      "anaesthesia",
+      "pharmacology"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [],
+     "domains": [
+      "intervention"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): AS4.1 p.453 nmc-2024-ref:4e2772917749fb5450ebd90656261f07e08d52fec8c1e85a750f51c08c515057; PH3.1 p.176 nmc-2024-ref:96c281609dd41a6fac209980c6395d714a1013dcde8fe52ec4d904bbd1f36f19",
+    "changeReason": "Anaesthesiology concept batch splits-v1: canonical concept for NMC Anaesthesiology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "AS4.1",
+    "PH3.1"
+   ],
+   "conceptType": "intervention",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row",
+    "merges-source-rows"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:2443007cbed1b958",
+   "existingConceptId": null,
+   "document": {
+    "label": "Advanced airway management",
+    "aliases": [
+     "Endotracheal intubation",
+     "Tracheal intubation",
+     "Laryngeal mask airway",
+     "Definitive airway"
+    ],
+    "classification": {
+     "subjects": [
+      "anaesthesia"
+     ],
+     "systems": [
+      "respiratory"
+     ],
+     "organs": [],
+     "domains": [
+      "intervention"
+     ],
+     "tasks": [
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): AS11.5 p.455 nmc-2024-ref:cd87a7618d4efb0e5011ffa87f6917cca74694c227ebdc4ab3857622738788cf",
+    "changeReason": "Anaesthesiology concept batch splits-v1: canonical concept for NMC Anaesthesiology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "AS11.5"
+   ],
+   "conceptType": "intervention",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  }
+ ],
+ "objectives": [
+  {
+   "objectiveVersionId": "lo:0cb2bc5c5ca4aacd:mechanism:27091888@1",
+   "conceptKey": "nmc-concept:0cb2bc5c5ca4aacd",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:a4d8618d895e5f35d29a97a839343d1a70596bec797943f87af90c9fa57b50c3",
+   "code": "AS5.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Explain the indications, contraindications and principles of spinal (subarachnoid) anaesthesia and how the level of block is achieved.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 453,
+   "sourceBodySha256": "04ce74c33ffa07eeeb8ce8e11c56f604b5b62c177486f60ba0c7166b5d54b167",
+   "descriptionSha256": "d372fdd330aab6849d2863ef0a58ee9ead3285144134b431aa6da7723330bdac",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:0cb2bc5c5ca4aacd:mechanism:cc8bab42@1",
+   "conceptKey": "nmc-concept:0cb2bc5c5ca4aacd",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:eec651f08e65633e4f8d9be511e0fe7e365ccad07e8392a1d85c2db496069ca3",
+   "code": "AS5.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Relate the anatomy of the vertebral canal, subarachnoid space and spinal cord termination to the site and safety of spinal anaesthesia.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 454,
+   "sourceBodySha256": "3df5b4b149b09a857163e1cd893da5a916b667f0682b0bd204947d9467e32624",
+   "descriptionSha256": "4ab75c383d49790bf181fb7b481b7ba34ab3e7597e7860be46108007a2eaa604",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:421a8f338dafd98b:mechanism:b7809b77@1",
+   "conceptKey": "nmc-concept:421a8f338dafd98b",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:a4d8618d895e5f35d29a97a839343d1a70596bec797943f87af90c9fa57b50c3",
+   "code": "AS5.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Explain the indications and principles of epidural and combined spinal-epidural anaesthesia and analgesia, including labour analgesia.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 453,
+   "sourceBodySha256": "04ce74c33ffa07eeeb8ce8e11c56f604b5b62c177486f60ba0c7166b5d54b167",
+   "descriptionSha256": "d372fdd330aab6849d2863ef0a58ee9ead3285144134b431aa6da7723330bdac",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:421a8f338dafd98b:mechanism:0f18dee4@1",
+   "conceptKey": "nmc-concept:421a8f338dafd98b",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:eec651f08e65633e4f8d9be511e0fe7e365ccad07e8392a1d85c2db496069ca3",
+   "code": "AS5.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Relate the anatomy of the epidural space to the loss-of-resistance technique and the spread of epidural drugs.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 454,
+   "sourceBodySha256": "3df5b4b149b09a857163e1cd893da5a916b667f0682b0bd204947d9467e32624",
+   "descriptionSha256": "4ab75c383d49790bf181fb7b481b7ba34ab3e7597e7860be46108007a2eaa604",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:421a8f338dafd98b:mechanism:21f5be6f@1",
+   "conceptKey": "nmc-concept:421a8f338dafd98b",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:79c8bb2933932d865442b448e8fddaadd599d2ee63b8b7bc331ba8b071904c90",
+   "code": "AS5.5",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the principles and steps of caudal epidural block in adults and children.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 454,
+   "sourceBodySha256": "75b90d1591f3add14abd00e7c3e950dfc599a1fe5f960913f98ccce3d2321ed4",
+   "descriptionSha256": "8c3f7d8f0e52ace4b09252afab7201eae81f72743bb8f656091ef6df0b0060b9",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:0b7e882ae6183e53:mechanism:ab40c7f9@1",
+   "conceptKey": "nmc-concept:0b7e882ae6183e53",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:a2725149ef4e25d4f0bf9b0df20a800ed93eeb9eb471c656f37b8c9dc3cac5cd",
+   "code": "AS5.3",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the principles and steps of peripheral nerve blocks, including the role of ultrasound or nerve stimulator guidance.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 454,
+   "sourceBodySha256": "5256d5ba035996ab7588ab7ec5001df45c55ff11956307d2d6063347849dad5e",
+   "descriptionSha256": "3a7a09565fb9adfbed5572cc199edcba7e6f2f29d9cdd0a8d772df4508d911c4",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:0b7e882ae6183e53:mechanism:4bcb4c8f@1",
+   "conceptKey": "nmc-concept:0b7e882ae6183e53",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:74907f95a7902df2058958d966dff32bcd60cdb5021daf5cc3a0e82ad1ca440d",
+   "code": "AS5.6",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe common blocks used in surgery, including brachial plexus blocks, their landmarks, indications and complications.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 454,
+   "sourceBodySha256": "a3aa7acceeae2ca97aa168f465b07acafa00ea670c7643eae8b55cae10bf64b3",
+   "descriptionSha256": "cba95360fab9e05250270bacf612941c2be123946e5a05c352df5b624a799d32",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:40b694c7baf881ce:mechanism:3c9f1cea@1",
+   "conceptKey": "nmc-concept:40b694c7baf881ce",
+   "existingConceptId": "C-79f23c83-7a13-4fb6-bca4-3bf235d45e8b",
+   "referenceId": "nmc-2024-ref:26cf4470eeb4d6f2e04a07bdb89f4509fc6cca6aef0aef7a045616984406364e",
+   "code": "ASS.4",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the local anaesthetic drugs and adjuvants used in regional anaesthesia, their maximum safe doses and the recognition of systemic toxicity.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 454,
+   "sourceBodySha256": "cfbe382b0ae22a030cf92c7b67468cd18f74ea6a63537033fbbcf35bff78fe56",
+   "descriptionSha256": "64d779fca8cf9110d08014ddcc0d656279da03635b70c2c2bceb22be8f255361",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:725a026604b6943c:mechanism:58e18b1c@1",
+   "conceptKey": "nmc-concept:725a026604b6943c",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:4e2772917749fb5450ebd90656261f07e08d52fec8c1e85a750f51c08c515057",
+   "code": "AS4.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the pharmacology of intravenous induction agents (propofol, thiopentone, ketamine, etomidate, midazolam) and how their effects guide the choice of agent.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 453,
+   "sourceBodySha256": "24456dbf68c2f0bc7ac910b1332858eb8c5901814af5053632ff420156c6cf29",
+   "descriptionSha256": "f3666b5198893301e18136a2eb43083db3ec09e6c726a2e0b5ddb55c3a1f1e32",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:725a026604b6943c:mechanism:636e33a7@1",
+   "conceptKey": "nmc-concept:725a026604b6943c",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:96c281609dd41a6fac209980c6395d714a1013dcde8fe52ec4d904bbd1f36f19",
+   "code": "PH3.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the types, pharmacokinetics, actions, uses and adverse effects of intravenous anaesthetic agents.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 176,
+   "sourceBodySha256": "968383667ac69f3e4c8c8cef39e968e13350d91a713c179407ae6b18d47d0363",
+   "descriptionSha256": "8691fc39443e5376ecf77f4469929c6e3db5fd1d6c689cd7d0713a435f060316",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:080d1d0e8a63b35f:mechanism:0e46a4ca@1",
+   "conceptKey": "nmc-concept:080d1d0e8a63b35f",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:4e2772917749fb5450ebd90656261f07e08d52fec8c1e85a750f51c08c515057",
+   "code": "AS4.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the pharmacology of inhalational agents (sevoflurane, isoflurane, desflurane, nitrous oxide), including MAC and blood-gas solubility.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 453,
+   "sourceBodySha256": "24456dbf68c2f0bc7ac910b1332858eb8c5901814af5053632ff420156c6cf29",
+   "descriptionSha256": "f3666b5198893301e18136a2eb43083db3ec09e6c726a2e0b5ddb55c3a1f1e32",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:080d1d0e8a63b35f:mechanism:90a0bc87@1",
+   "conceptKey": "nmc-concept:080d1d0e8a63b35f",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:96c281609dd41a6fac209980c6395d714a1013dcde8fe52ec4d904bbd1f36f19",
+   "code": "PH3.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the types, pharmacokinetics, actions, uses and adverse effects of inhalational anaesthetic agents.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 176,
+   "sourceBodySha256": "968383667ac69f3e4c8c8cef39e968e13350d91a713c179407ae6b18d47d0363",
+   "descriptionSha256": "8691fc39443e5376ecf77f4469929c6e3db5fd1d6c689cd7d0713a435f060316",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:2443007cbed1b958:procedural-skill:1573a3a5@1",
+   "conceptKey": "nmc-concept:2443007cbed1b958",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:cd87a7618d4efb0e5011ffa87f6917cca74694c227ebdc4ab3857622738788cf",
+   "code": "AS11.5",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Explain the indications for advanced airway management and describe the steps of bag-valve-mask ventilation, endotracheal intubation and laryngeal mask airway insertion in a simulated setting.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 455,
+   "sourceBodySha256": "e58d3ce266e67f3110a7d1072fd0b3e40058da7b38524cde6ba60ffacff60b34",
+   "descriptionSha256": "c0929016ed033afdc6b9a339603d0b729413bc841f2fccf7d2087daa682bb752",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  }
+ ]
+}
