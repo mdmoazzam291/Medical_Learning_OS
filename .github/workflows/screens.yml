@@ -1,0 +1,24 @@
+name: Visual review screenshots
+on:
+  push:
+    branches: ['screens/**']
+permissions: { contents: read }
+jobs:
+  screens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Install WebKit
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@1.62.1
+          node "$RUNNER_TEMP/pw/node_modules/playwright/cli.js" install --with-deps webkit
+      - name: Capture
+        run: |
+          (node scripts/serve.js > /tmp/serve.log 2>&1 &) ; sleep 3
+          PLAYWRIGHT_MODULE_URL="file://$RUNNER_TEMP/pw/node_modules/playwright/index.mjs" SCREENSHOT_DIR="$RUNNER_TEMP/screens" node ops/screens/capture.js
+      - uses: actions/upload-artifact@v4
+        with: { name: screens, path: '${{ runner.temp }}/screens', retention-days: 3 }
