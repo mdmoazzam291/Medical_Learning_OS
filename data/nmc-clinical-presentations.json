@@ -55,6 +55,26 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-43e98e73-2dc0-45d0-b324-e3be766d00f4",
+     "label": "Atherosclerosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-628297fe-10f5-48c8-afd4-120679db4329",
+     "label": "Pneumothorax",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-dbf40774-f453-465d-a2e3-5e13773fab55",
+     "label": "Mesothelioma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-70a69ce4-8a31-46bf-b7d0-4c1b8fc4e588",
+     "label": "Aortic stenosis",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-c0ffa978-1ab2-4ef0-82e7-97ce978f79a9",
      "label": "Electrocardiogram",
      "role": "approach"
@@ -72,6 +92,36 @@
     {
      "conceptId": "C-8407fce4-70c0-4a7e-9d6f-6d2e79498510",
      "label": "Imaging in medical emergencies",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-418a472f-5e3d-4b0d-81e1-6aba1ac19596",
+     "label": "Pain",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-1b2ff089-7fa4-40ea-a594-d9730383b2d0",
+     "label": "Cardiac investigations",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-0f013d30-7f5c-4f51-ba17-d600a6e8bdd7",
+     "label": "Lipid profile",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-997fff67-cd5a-4b12-b556-47bbee800990",
+     "label": "Antianginal drugs",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-cf863984-06c6-4dde-be84-02d8d42d2a99",
+     "label": "Coronary circulation",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-81007249-b31f-4026-ab54-16aa51bbfb75",
+     "label": "Diagnostic enzymes",
      "role": "approach"
     }
    ]
@@ -131,6 +181,86 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-a92460ef-29fd-4538-a84b-98c5dc3ea081",
+     "label": "Rheumatic heart disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e8c03208-4e55-4653-9cbc-e95ef07ebd79",
+     "label": "Obstructive airway disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-59a2747d-bf5a-4bbd-bdcc-0bc7c37910e2",
+     "label": "Opportunistic infections",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-91f9f345-6cab-4f74-ae4b-3d20c03095f4",
+     "label": "Aspergillosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-319bf53f-d078-4dc2-99ea-88eee2274e47",
+     "label": "Respiratory viral infections",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-43de67ac-9e13-4f99-987d-4b7446444f74",
+     "label": "Chest trauma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-628297fe-10f5-48c8-afd4-120679db4329",
+     "label": "Pneumothorax",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-76ea8845-0787-4bf8-83c8-c9989f6f45e7",
+     "label": "Haemothorax",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-2110e05e-8ab7-4ff0-b6b6-8d77f7146ddc",
+     "label": "Flail chest",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-b9885247-344f-4edc-88f4-8bc6236692ad",
+     "label": "Respiratory distress in children",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a1339c04-f0c3-4d80-8f0e-c972433773c1",
+     "label": "Heart disease in pregnancy",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-dbf40774-f453-465d-a2e3-5e13773fab55",
+     "label": "Mesothelioma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-5a037517-9ddf-4743-ab08-21240077fec6",
+     "label": "Cardiomyopathies",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-64fae1af-f399-406b-8e51-162c039d02eb",
+     "label": "Cardiovascular tumours",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-62be3e4a-84c1-4b05-a716-e686e8fd7530",
+     "label": "Cyanosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-18dea9ea-d377-47e6-90f5-8132e83b2b21",
+     "label": "Occupational diseases",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-38db4a97-67c0-49b8-b5a1-820218d56a13",
      "label": "Dyspnoea",
      "role": "approach"
@@ -158,6 +288,46 @@
     {
      "conceptId": "C-52282d04-3943-4795-b971-06541f4f8fea",
      "label": "Peak expiratory flow measurement",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-67dec6e0-bfc3-459e-87cc-9f276d878e30",
+     "label": "Jugular venous pressure",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-b212077b-ee32-4512-96c3-041ad2c0ebdf",
+     "label": "Heart murmurs",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-1b2ff089-7fa4-40ea-a594-d9730383b2d0",
+     "label": "Cardiac investigations",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-e10f4fda-02a2-41af-8ea8-19033d6654bc",
+     "label": "Pleural fluid analysis",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-4247af61-7883-4c01-b225-cab834d63415",
+     "label": "Paediatric vital signs",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-84182a33-36d3-433f-b9c7-eb63b3133e8e",
+     "label": "Chest radiograph",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-0e6e7454-ae68-4099-93a9-4aa91bf68104",
+     "label": "Drugs used in heart failure",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-e8fc50ee-ac3a-41d0-b47e-98b76289d60d",
+     "label": "Pulmonary compliance and gas exchange",
      "role": "approach"
     }
    ]
@@ -197,6 +367,36 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-a92460ef-29fd-4538-a84b-98c5dc3ea081",
+     "label": "Rheumatic heart disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-9784e465-87b3-4ecb-82f7-b317ca4461b3",
+     "label": "Thyroid disorders",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-27550742-731d-4460-998f-8455ebf684d6",
+     "label": "Phaeochromocytoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-30590489-40c8-4647-b465-70c49d481568",
+     "label": "Atrial septal defect",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-8334510b-ceca-45d9-b7a4-e943e67c88d1",
+     "label": "Patent ductus arteriosus",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-d1f4073a-7f12-4a25-9a5f-c4d416dc79be",
+     "label": "Atrial fibrillation",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-c0ffa978-1ab2-4ef0-82e7-97ce978f79a9",
      "label": "Electrocardiogram",
      "role": "approach"
@@ -209,6 +409,31 @@
     {
      "conceptId": "C-a902737b-701c-4d23-927f-93112522c494",
      "label": "Thyroid function tests",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-1b2ff089-7fa4-40ea-a594-d9730383b2d0",
+     "label": "Cardiac investigations",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-df4346b5-9f46-4543-b6ca-07f2499050c0",
+     "label": "Antiarrhythmic drugs",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-89898250-7d12-4e32-b496-9acf5ccf86d1",
+     "label": "Cardiac conduction system",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-169d1592-9eb3-472b-a5aa-014705ffff77",
+     "label": "Heart rate",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-fc93dae3-42da-4f07-8724-2452e48571e5",
+     "label": "Cardiac cycle",
      "role": "approach"
     }
    ]
@@ -253,6 +478,26 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-7fd8dd2d-b96b-4d09-a763-cb0ebb90122d",
+     "label": "Breath-holding spells",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-5a037517-9ddf-4743-ab08-21240077fec6",
+     "label": "Cardiomyopathies",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-64fae1af-f399-406b-8e51-162c039d02eb",
+     "label": "Cardiovascular tumours",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-70a69ce4-8a31-46bf-b7d0-4c1b8fc4e588",
+     "label": "Aortic stenosis",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-c0ffa978-1ab2-4ef0-82e7-97ce978f79a9",
      "label": "Electrocardiogram",
      "role": "approach"
@@ -265,6 +510,21 @@
     {
      "conceptId": "C-89f36bd5-8751-4b13-ab0c-fa2043d604d8",
      "label": "Neurological examination",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-7d3f8df6-c118-45d3-8bc3-9b71a057d9ec",
+     "label": "Cardiovascular regulation",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-169d1592-9eb3-472b-a5aa-014705ffff77",
+     "label": "Heart rate",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-c4d1babc-2f27-4302-8989-f854d730c92a",
+     "label": "Regional circulations",
      "role": "approach"
     }
    ]
@@ -332,6 +592,21 @@
      "conceptId": "C-9a9ed63b-22c0-40fb-a77f-7c2a85b87172",
      "label": "Blood gas analysis",
      "role": "approach"
+    },
+    {
+     "conceptId": "C-457f7157-a44b-4e0a-a20f-5f6fd960f77f",
+     "label": "Cardiac output",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-1a7961d9-b80b-49b0-b722-b994800d357c",
+     "label": "Haemodynamics",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-6690b9af-22a7-4957-a103-db51e6748ee9",
+     "label": "ICU chest radiographs",
+     "role": "approach"
     }
    ]
   },
@@ -380,6 +655,41 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-cf5ec55c-64e1-4482-88b8-38234f05bed7",
+     "label": "Liver disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-b5f3f095-0a3a-40be-adf9-0499d91221ad",
+     "label": "Proteinuria",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f01f28ba-14f3-4c4a-b4c6-1f1c7efc612a",
+     "label": "Deep vein thrombosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-90371695-8d7d-4d76-8775-3c7b8257ea3f",
+     "label": "Diabetic nephropathy",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-b6bf6dd1-df3e-4d84-8756-89b21c5c96bc",
+     "label": "Lupus nephritis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-abdf5f51-b915-45f2-ab6c-78ca92a9a397",
+     "label": "Fatty liver",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-eaaccbf4-73fc-47ba-adaa-eb1c55d501e4",
+     "label": "Food adulteration",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-9031664e-3387-4b66-bbff-77de566ac960",
      "label": "Oedema",
      "role": "approach"
@@ -397,6 +707,26 @@
     {
      "conceptId": "C-1c397fde-6c3f-4449-815a-90499237234b",
      "label": "Peripheral vascular examination",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-67dec6e0-bfc3-459e-87cc-9f276d878e30",
+     "label": "Jugular venous pressure",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-1d5f7785-ac05-49b9-a2cf-ed5513db25bf",
+     "label": "Diuretics",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-7d1938fd-1098-42fb-9df0-febc699c41e7",
+     "label": "Plasma proteins",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-1a7961d9-b80b-49b0-b722-b994800d357c",
+     "label": "Haemodynamics",
      "role": "approach"
     }
    ]
@@ -446,6 +776,56 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-27550742-731d-4460-998f-8455ebf684d6",
+     "label": "Phaeochromocytoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-feedee04-3d93-4ab6-85c4-a31c9687313f",
+     "label": "Cystic kidney disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-90371695-8d7d-4d76-8775-3c7b8257ea3f",
+     "label": "Diabetic nephropathy",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-dcab3cb9-eb7f-43ef-9ffd-6ce361165562",
+     "label": "Sedentary lifestyle",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-dc9c4da8-e738-49fa-8d84-f3da5bee75ea",
+     "label": "Metabolic syndrome",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-8a93cbc9-8ab0-424d-8926-c76a33f71e22",
+     "label": "Obstructive sleep apnoea",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-38e9793b-6562-4bef-8649-e71ebe2bf1f5",
+     "label": "Coarctation of the aorta",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-483260e7-a7a9-46c5-857e-21ff13395f3e",
+     "label": "Secondary hypertension",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-af93e776-f868-4527-9067-a5722524929a",
+     "label": "Pre-eclampsia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a896ba7e-b278-44c6-95da-62ed4b075e96",
+     "label": "Hypertensive retinopathy",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-0ffb3fde-5c55-4370-a77e-41af5bb020f1",
      "label": "Blood pressure",
      "role": "approach"
@@ -458,6 +838,51 @@
     {
      "conceptId": "C-df898f26-1ed0-4f36-8edf-b85c37f85639",
      "label": "Antihypertensive drugs",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-292c0d76-eab3-4101-9b09-aacf9070290c",
+     "label": "Adrenal gland",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-59b3bb9e-f052-4b46-95e7-da13bbd43477",
+     "label": "Antenatal care",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-2181c7aa-a5a4-461f-b2a6-fdb5209c3916",
+     "label": "High-risk pregnancy",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-a7c84b72-a9bd-42ca-b850-a2acc2d12ab0",
+     "label": "Renin-angiotensin system inhibitors",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-1d5f7785-ac05-49b9-a2cf-ed5513db25bf",
+     "label": "Diuretics",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-7d3f8df6-c118-45d3-8bc3-9b71a057d9ec",
+     "label": "Cardiovascular regulation",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-03341387-7db4-4f37-9cfd-a1c773351c03",
+     "label": "Juxtaglomerular apparatus",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-bd6f2630-3461-4e98-b6db-6474e07ceb55",
+     "label": "Lipoproteins",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-64846678-af73-4840-9803-98f42c607844",
+     "label": "Cholesterol metabolism",
      "role": "approach"
     }
    ]
@@ -517,6 +942,91 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-e8c03208-4e55-4653-9cbc-e95ef07ebd79",
+     "label": "Obstructive airway disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-319bf53f-d078-4dc2-99ea-88eee2274e47",
+     "label": "Respiratory viral infections",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-91f9f345-6cab-4f74-ae4b-3d20c03095f4",
+     "label": "Aspergillosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-5b1314a3-8a4e-4891-9cca-c09018963bb5",
+     "label": "Drug-resistant tuberculosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-7844dd1c-585a-4987-9e76-609c3f6c69d8",
+     "label": "Actinomycosis and nocardiosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ee106d43-3811-49c8-93d9-4f90764f80f9",
+     "label": "Lower respiratory tract infections in children",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-3a5f4265-b660-4ada-b4cc-3f1e74bc3ed9",
+     "label": "Vaccine-preventable diseases",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f9020a47-80f0-47d0-807c-5c19f7b274c9",
+     "label": "COVID-19",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-18dea9ea-d377-47e6-90f5-8132e83b2b21",
+     "label": "Occupational diseases",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-48132997-51cc-437d-9237-f6b8c9550bef",
+     "label": "Housing standards",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e90d0635-c3f9-4dff-b187-d582e03afc2a",
+     "label": "Lower respiratory tract infections",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-842e02cd-342f-41db-b240-25bb55ff7e6f",
+     "label": "Pertussis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-0b5d7295-55a6-4cf9-a6fe-ed18c696e4f5",
+     "label": "Cystic fibrosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-d1d5246e-a1fd-4383-b0ed-5c24725be7eb",
+     "label": "Measles",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-b35938ca-c298-45df-9054-f8f77b543a98",
+     "label": "Bronchiolitis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a9dc96b6-fb8c-4fd2-b8e6-7f311878ba2d",
+     "label": "Empyema thoracis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-23ec4815-173d-49b3-bb21-defdcbfc1c2e",
+     "label": "Influenza",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-af4cf87c-3d76-4f50-b900-67a26c0266ef",
      "label": "Respiratory examination",
      "role": "approach"
@@ -534,6 +1044,26 @@
     {
      "conceptId": "C-fdb57c8b-32b4-48d1-b208-8458dab4881d",
      "label": "Antitussives",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-24b34065-a195-4554-8601-54894339184b",
+     "label": "Tuberculin skin test",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-6b179a5e-56c9-4a16-9a54-f75ea46a47e0",
+     "label": "Pleural aspiration",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-84182a33-36d3-433f-b9c7-eb63b3133e8e",
+     "label": "Chest radiograph",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-c5b985f7-188c-4601-a318-1002362506e1",
+     "label": "Integrated Management of Neonatal and Childhood Illness",
      "role": "approach"
     }
    ]
@@ -583,6 +1113,26 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-e8c03208-4e55-4653-9cbc-e95ef07ebd79",
+     "label": "Obstructive airway disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-77774270-ca74-417b-b81a-ca25d12db6f5",
+     "label": "Deep neck space infections",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-b35938ca-c298-45df-9054-f8f77b543a98",
+     "label": "Bronchiolitis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c5df6542-237c-4b3c-b670-5ce9d3b825f8",
+     "label": "Diphtheria",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-fddfc29b-c5d0-43ee-8e00-a10d056f1d60",
      "label": "Stridor",
      "role": "approach"
@@ -605,6 +1155,36 @@
     {
      "conceptId": "C-46443586-7f44-4bbf-801e-5a61dc459d7a",
      "label": "Nebulisation",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-89e2b851-2061-4559-96d7-1d70abea88d0",
+     "label": "Advanced airway management",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-be004069-4feb-4a3c-b87d-7d59e4193ae0",
+     "label": "Inhaler technique",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-8ce2dc1d-fe58-4fd5-baa8-c6ab09e4c0cb",
+     "label": "Drugs for asthma and COPD",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-dcb8ba9a-aac2-417f-a4a4-e0239c15b057",
+     "label": "Peak expiratory flow rate",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-622a38c1-e454-404e-af4d-7ee9762004dd",
+     "label": "Mechanics of breathing",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-2efc0373-98e1-4d24-b602-717b54eaf515",
+     "label": "ENT emergencies",
      "role": "approach"
     }
    ]
@@ -679,6 +1259,96 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-59a2747d-bf5a-4bbd-bdcc-0bc7c37910e2",
+     "label": "Opportunistic infections",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-bbcd6379-fa2f-40c3-89b9-7954d7fff370",
+     "label": "Skin and soft tissue infections",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-7a2016b8-0b78-4b8a-8b6a-e61ebafc1538",
+     "label": "Gram-negative bacillary infections",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-db39288d-430f-467b-8ae0-1214d9c0b466",
+     "label": "Zoonoses",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-319bf53f-d078-4dc2-99ea-88eee2274e47",
+     "label": "Respiratory viral infections",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ac2adcac-4b0f-4a98-8a25-f80f0086542c",
+     "label": "Lymphatic filariasis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-bac5c802-58e9-4f84-b89d-c70c2d29ba22",
+     "label": "Clostridial infections",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-7844dd1c-585a-4987-9e76-609c3f6c69d8",
+     "label": "Actinomycosis and nocardiosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-5b1314a3-8a4e-4891-9cca-c09018963bb5",
+     "label": "Drug-resistant tuberculosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-4625e250-cc18-4ff8-bb6a-6b2881b9f072",
+     "label": "Surgical infections",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e9ac8bce-a167-4248-972a-76cf0048a4b7",
+     "label": "Liver abscess",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-876f341b-619f-4198-8812-4758ad094fa1",
+     "label": "Necrotising fasciitis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-12d854b6-26be-4efe-8401-62088750cc99",
+     "label": "Gas gangrene",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c3c65f4f-0294-43ae-9da2-8cc0a1b0aafa",
+     "label": "Breast abscess",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-4370f702-86af-4153-ab6a-083f8cf907f2",
+     "label": "Acute cholangitis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-2956b56d-0790-4e12-8d39-1a3ca6767462",
+     "label": "Epididymo-orchitis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a60366ac-b27a-41c2-830a-8bad7102a2ed",
+     "label": "Puerperium",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c1c9f47f-588a-4e63-8b7b-46d504d33dd1",
+     "label": "Pyelonephritis",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-11843e14-bf02-4e26-82e6-a48b10948d33",
      "label": "Acute febrile illness",
      "role": "approach"
@@ -706,6 +1376,21 @@
     {
      "conceptId": "C-fcbf17b9-28dc-4fde-ae3e-707a3e4c3deb",
      "label": "Approach to infectious disease",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-e0f02828-d619-4703-b154-120f28014a3d",
+     "label": "Host response to infection",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-89866cc3-391f-4d59-bf09-6657f46a3f06",
+     "label": "Newer diagnostic techniques in infection",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-ffb2c2c6-ad9c-4361-8b73-f4aed539d128",
+     "label": "Antibacterial drugs",
      "role": "approach"
     }
    ]
@@ -762,6 +1447,41 @@
     {
      "conceptId": "C-58b4e4b8-fee2-444d-aa7a-59dc7194d4f3",
      "label": "IgA vasculitis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f49276ec-acf5-40fa-bd51-c4151119802c",
+     "label": "Adverse events following immunisation",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f9020a47-80f0-47d0-807c-5c19f7b274c9",
+     "label": "COVID-19",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-d1d5246e-a1fd-4383-b0ed-5c24725be7eb",
+     "label": "Measles",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-25602bdb-81a8-4c6d-87fa-de0995ae569f",
+     "label": "Rubella",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-0e4ff8ec-2a40-4914-8c34-a1fef2264854",
+     "label": "Dengue",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-5e3c4bac-13ee-4577-92de-609861e6b6dc",
+     "label": "Scrub typhus",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f6ce9c0f-3be4-4f0c-9744-7b450fa64b7f",
+     "label": "Chikungunya",
      "role": "cause"
     },
     {
@@ -836,6 +1556,86 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-cf5ec55c-64e1-4482-88b8-38234f05bed7",
+     "label": "Liver disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-3a162c4d-be35-42d8-a940-4ee3990e8fb6",
+     "label": "Cholangiocarcinoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f64091b2-eb75-4f39-9796-09464389a20c",
+     "label": "Choledocholithiasis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-fc85796a-c915-44ff-a184-2a7378d5f436",
+     "label": "Choledochal cyst",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-4370f702-86af-4153-ab6a-083f8cf907f2",
+     "label": "Acute cholangitis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-12d22690-c534-4ea0-998c-d0a121825ec3",
+     "label": "Obstructive jaundice",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-7f3efd1d-ed5d-47a2-841e-6eaba54bd1a9",
+     "label": "Acute hepatitis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-d774d9b8-d05b-45e3-9dce-8348a170a9ce",
+     "label": "Chronic liver disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-49bd0eb3-bf9f-44e7-bd07-b94772312c2d",
+     "label": "Hepatocellular carcinoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e69fda87-9758-41eb-8b06-ecd5767fef9e",
+     "label": "Porphyrias",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f848c098-3058-4274-85d1-825e945fe79b",
+     "label": "Biliary atresia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-d861a0c3-093a-47d4-a48a-b41c99827718",
+     "label": "Hereditary spherocytosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a32a1961-154a-4638-8f1b-6204717d455c",
+     "label": "G6PD deficiency",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-9768f386-b7f1-4457-9682-a771289bef27",
+     "label": "Leptospirosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-d8758944-c6b5-49cd-8db7-b71ba26eed0b",
+     "label": "Hepatitis B",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ac40dd89-33a6-4f4f-b9e6-7c88b1334cc2",
+     "label": "Wilson disease",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-20fd4723-19f0-480c-a675-6370bab9ecd2",
      "label": "Jaundice",
      "role": "approach"
@@ -853,6 +1653,36 @@
     {
      "conceptId": "C-a42d78fc-61cb-45bc-b51a-31b3fdc7da40",
      "label": "Hepatobiliary imaging",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-a30d36a9-5747-4faa-b7ce-fbd82efc6b79",
+     "label": "Liver transplantation",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-6a665032-76c9-4b06-a1a8-4757dc0e4150",
+     "label": "Liver",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-0f92b112-7ee0-4ec8-99e7-759b7fbc7579",
+     "label": "Bile",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-c2832f1a-179d-4018-bef0-85afa8363b8d",
+     "label": "Gallbladder",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-0af2d9fe-5f54-41dc-85fa-b118855a034f",
+     "label": "Haem metabolism",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-81007249-b31f-4026-ab54-16aa51bbfb75",
+     "label": "Diagnostic enzymes",
      "role": "approach"
     }
    ]
@@ -922,6 +1752,106 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-6c240ee1-1316-4f68-a4ce-d11e0f061f88",
+     "label": "Helicobacter pylori infection",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-0a74c76e-967b-4ff6-9c88-ab2f4bbdc5fb",
+     "label": "Biliary tract disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e62bf46a-72e7-476e-b4a3-f371e81f5663",
+     "label": "Hernia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-52a899d3-e73b-4ea8-8d1f-b717923a344a",
+     "label": "Acute scrotum",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-3ab92340-6a7d-4b12-b6b6-ac0ab6ac75a6",
+     "label": "Intestinal obstruction",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ef3e7ea1-3e36-495d-b637-df6589404657",
+     "label": "Intussusception",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-db06d965-7372-4947-b441-26d44b242efb",
+     "label": "Volvulus",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e9ac8bce-a167-4248-972a-76cf0048a4b7",
+     "label": "Liver abscess",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-674a33d8-d087-4041-8a06-2a454f7e0e61",
+     "label": "Abdominal trauma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-4087d2ad-b23a-45e7-a8a0-ecda24e2eacb",
+     "label": "Perforated peptic ulcer",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f64091b2-eb75-4f39-9796-09464389a20c",
+     "label": "Choledocholithiasis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-d67e29d8-fb44-4de8-8589-0a23076e5c5f",
+     "label": "Pancreatic pseudocyst",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e8228181-3d51-41f5-b354-c7ebed35f138",
+     "label": "Diverticular disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-b8a6ccf2-d698-48c4-8dba-c1f0c0c150d1",
+     "label": "Acute mesenteric ischaemia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ff3ceaf6-20eb-4b73-8cf0-45c13e751061",
+     "label": "Meckel diverticulum",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-84460428-7f47-4f05-8900-4b166117fb5a",
+     "label": "Appendicular mass and abscess",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-4370f702-86af-4153-ab6a-083f8cf907f2",
+     "label": "Acute cholangitis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-76e26d36-a008-42f0-8733-d36b0895f666",
+     "label": "Testicular torsion",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e69fda87-9758-41eb-8b06-ecd5767fef9e",
+     "label": "Porphyrias",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-12d55849-db85-4217-8a6a-94b8ed93e4ac",
+     "label": "Anaerobic infections",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-f56328e5-1f4d-4fe8-a4ab-8b12da5c0586",
      "label": "Abdominal examination",
      "role": "approach"
@@ -934,6 +1864,16 @@
     {
      "conceptId": "C-c015e520-7a50-41a7-bc3c-44149aec1d0b",
      "label": "Pregnancy tests",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-59002f81-ead4-4c67-be85-bb2309ed0a75",
+     "label": "Small and large intestine",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-ba058629-eb17-4bb8-b0bc-c9af865c8a40",
+     "label": "Gastrointestinal history taking",
      "role": "approach"
     }
    ]
@@ -983,6 +1923,46 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-0c42ad25-2065-4b85-b0d9-20ff0dcde72e",
+     "label": "Haemorrhoids",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-4832b5ba-770f-44fb-be4b-c6b0cef3264d",
+     "label": "Anal fissure",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ff3ceaf6-20eb-4b73-8cf0-45c13e751061",
+     "label": "Meckel diverticulum",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e8228181-3d51-41f5-b354-c7ebed35f138",
+     "label": "Diverticular disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-355b7dc4-17bd-45ba-85bc-181001eb680b",
+     "label": "Rectal prolapse",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-476e96e2-6a7d-4d54-860b-ff711c86c50b",
+     "label": "Anal canal carcinoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f1549681-0491-44e3-90c8-2e33053e31c0",
+     "label": "Necrotising enterocolitis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e26c8890-e99d-4d6c-a6a6-a7af1ac68ae4",
+     "label": "Oesophageal varices",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-0e9f1b43-7745-4947-ab25-7a7669bc5853",
      "label": "Upper gastrointestinal endoscopy",
      "role": "approach"
@@ -1000,6 +1980,16 @@
     {
      "conceptId": "C-10026240-f836-4ea1-aa9c-8c105461dc5d",
      "label": "Blood transfusion",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-373285e3-270e-4044-9d4a-6072fdf80df0",
+     "label": "Rectum and anal canal",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-3de47c39-440b-41a5-bc4d-f683e52e9f7b",
+     "label": "Portal venous system",
      "role": "approach"
     }
    ]
@@ -1054,6 +2044,36 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-a1838856-9c94-4ba5-bd60-321f24d487df",
+     "label": "Short bowel syndrome",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-22eac532-4f1e-4b3b-a984-2b1fba448ed5",
+     "label": "Waterborne diseases",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-eaaccbf4-73fc-47ba-adaa-eb1c55d501e4",
+     "label": "Food adulteration",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-45152edb-caa1-42d6-8f9c-1876c6387509",
+     "label": "Coeliac disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-0b5d7295-55a6-4cf9-a6fe-ed18c696e4f5",
+     "label": "Cystic fibrosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-eab390b8-26af-4e12-a4b4-b89ec416eacb",
+     "label": "Giardiasis",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-e735a8bd-0002-4258-b4aa-aacebef784e0",
      "label": "Diarrhoea",
      "role": "approach"
@@ -1071,6 +2091,46 @@
     {
      "conceptId": "C-ccdd9fd2-f95c-472f-8d1f-ac88c4382634",
      "label": "Infectious diarrhoea treatment",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-ba058629-eb17-4bb8-b0bc-c9af865c8a40",
+     "label": "Gastrointestinal history taking",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-28392268-3ff1-4e50-acd7-110e910790af",
+     "label": "Antidiarrhoeal drugs",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-532872d7-6d65-46c3-9164-554e8510f517",
+     "label": "Drugs for inflammatory bowel disease",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-449f505c-2dc5-4801-ae07-72baebbb8077",
+     "label": "Digestion and absorption",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-d1e33bd9-b3cb-4ee2-a156-68ddc4da7aa7",
+     "label": "Intestinal secretion",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-1e665276-5fe1-4d24-9084-30be47e1aaa1",
+     "label": "Water purification",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-204ab62a-b23b-484c-ad32-4a6866851b6b",
+     "label": "Food hygiene",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-4a019dd1-b4bc-4088-ab57-9126308b40d6",
+     "label": "Outbreak investigation",
      "role": "approach"
     }
    ]
@@ -1125,6 +2185,26 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-2b4af640-c64d-4ea2-ad16-9a512561a22b",
+     "label": "Surgical disorders of the stomach",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-16f2e37c-0405-4ced-8ff0-ca6e809188b7",
+     "label": "Infantile hypertrophic pyloric stenosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-3ab92340-6a7d-4b12-b6b6-ac0ab6ac75a6",
+     "label": "Intestinal obstruction",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-efe81650-5426-4297-b32f-6b5e3c2c3cc6",
+     "label": "Gastric outlet obstruction",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-7613683b-bae8-463e-98f6-76a6a5b18254",
      "label": "Vomiting",
      "role": "approach"
@@ -1137,6 +2217,21 @@
     {
      "conceptId": "C-20722c22-625a-4437-8ed7-f6360aa1210a",
      "label": "Water and electrolyte balance",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-6f05287b-2c42-48fc-904a-a424746f1fd0",
+     "label": "Stomach",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-083af422-221e-4a87-9b83-ec57273632bf",
+     "label": "Nasogastric tube insertion",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-ba058629-eb17-4bb8-b0bc-c9af865c8a40",
+     "label": "Gastrointestinal history taking",
      "role": "approach"
     }
    ]
@@ -1186,6 +2281,16 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-9df09708-8cb5-42cb-af3b-71120355fb95",
+     "label": "Mediastinal disorders",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-863f9254-a18f-4d4c-9606-7888f06da8a2",
+     "label": "Achalasia cardia",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-d59938d3-6315-4e2b-8f02-4467fc0125a9",
      "label": "Dysphagia",
      "role": "approach"
@@ -1193,6 +2298,21 @@
     {
      "conceptId": "C-0e9f1b43-7745-4947-ab25-7a7669bc5853",
      "label": "Upper gastrointestinal endoscopy",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-6329e2bb-7e91-4fb7-b224-b5aeaec9275f",
+     "label": "Oesophagus",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-ccea7522-e731-417f-bc8e-b324b6328430",
+     "label": "Gastrointestinal motility",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-dfcea804-bae6-47a9-b0fd-b6f7bdfc22f6",
+     "label": "Laryngoscopy",
      "role": "approach"
     }
    ]
@@ -1239,6 +2359,61 @@
     {
      "conceptId": "C-70218f60-ad88-4c49-bcbf-615213aefb85",
      "label": "Adynamic ileus",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-cf5ec55c-64e1-4482-88b8-38234f05bed7",
+     "label": "Liver disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-cf7076c6-fda2-4846-a24f-8ca1e57df87d",
+     "label": "Retroperitoneal and mesenteric lesions",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-3ab92340-6a7d-4b12-b6b6-ac0ab6ac75a6",
+     "label": "Intestinal obstruction",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-db06d965-7372-4947-b441-26d44b242efb",
+     "label": "Volvulus",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-7e11fe51-4328-4093-837d-99a437af1322",
+     "label": "Ventral hernias",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-d774d9b8-d05b-45e3-9dce-8348a170a9ce",
+     "label": "Chronic liver disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c7a6fee6-5530-4ad9-a788-393bf63ce884",
+     "label": "Wilms tumour",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f2d82a38-55a8-4cf2-affc-4234b05208dc",
+     "label": "Multiple pregnancy",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-49bd0eb3-bf9f-44e7-bd07-b94772312c2d",
+     "label": "Hepatocellular carcinoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-feedee04-3d93-4ab6-85c4-a31c9687313f",
+     "label": "Cystic kidney disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-456bf568-6c73-40a9-8a38-947d6170f003",
+     "label": "Ascites",
      "role": "cause"
     },
     {
@@ -1333,6 +2508,66 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-bfe650cd-53c5-414d-9a81-746b8aefaf87",
+     "label": "Hyperosmolar hyperglycaemic state",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-435e32ca-e801-4ceb-9741-d6e3ee85ceda",
+     "label": "Rabies",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-59a2747d-bf5a-4bbd-bdcc-0bc7c37910e2",
+     "label": "Opportunistic infections",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-96e92950-e5e5-4d59-b05c-209a915bdcf7",
+     "label": "Extradural haematoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a392ceb2-ac0e-46b2-9f27-698e519a0856",
+     "label": "Subdural haematoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-8f559e73-cf2d-453c-bf28-1553c0c03a3c",
+     "label": "Asphyxia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-6e472b7d-2ced-4ec5-ad21-14a78c4ff95b",
+     "label": "Cold injury",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-7d10a5b6-1192-4564-b922-44a367b5001f",
+     "label": "Ammonia metabolism",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-4d04bcf9-456a-4ca7-9834-c8b3765677bf",
+     "label": "Inborn errors of amino acid metabolism",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-73157719-0c8d-44c3-b819-357c1d294850",
+     "label": "Alcohol metabolism",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e727dd9d-d7bc-485d-a794-b4f8759678da",
+     "label": "Subarachnoid haemorrhage",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ff723187-35a0-4f40-a8de-40d5037aa419",
+     "label": "Opioid poisoning",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-03be60df-afc8-448c-8e93-1ebf721556c1",
      "label": "Unconscious patient",
      "role": "approach"
@@ -1350,6 +2585,31 @@
     {
      "conceptId": "C-89f36bd5-8751-4b13-ab0c-fa2043d604d8",
      "label": "Neurological examination",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-8127ea27-445e-40bc-98d0-09b86310d74b",
+     "label": "Cerebrospinal fluid",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-4247af61-7883-4c01-b225-cab834d63415",
+     "label": "Paediatric vital signs",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-84ccc19e-294c-42a4-a488-1538d721e95c",
+     "label": "Reticular activating system",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-2c3ce0a2-1f22-4494-842a-86781bc44f56",
+     "label": "Brain death",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-f822df0f-9571-4904-aa38-e5c690b180a2",
+     "label": "Thermoregulation",
      "role": "approach"
     }
    ]
@@ -1404,6 +2664,36 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-a392ceb2-ac0e-46b2-9f27-698e519a0856",
+     "label": "Subdural haematoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e727dd9d-d7bc-485d-a794-b4f8759678da",
+     "label": "Subarachnoid haemorrhage",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-7528eab5-e6a2-4998-be6b-338cad67d5da",
+     "label": "Tension-type headache",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ec03556f-954b-4513-991d-8b80f91379d0",
+     "label": "Cluster headache",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-1384cb84-cef5-437c-973e-07e93b83a688",
+     "label": "Meningococcal disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ab28bde5-9ddf-4504-98ac-36e7906a3a04",
+     "label": "Cryptococcosis",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-e5d282b2-3af3-4f6f-abdb-9cc523a71729",
      "label": "Headache",
      "role": "approach"
@@ -1421,6 +2711,16 @@
     {
      "conceptId": "C-781c301e-9438-42ff-9206-cd669624be8b",
      "label": "Antimigraine drugs",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-a4396a40-9125-4f8a-8245-76d2c02a8581",
+     "label": "Pain management",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-8127ea27-445e-40bc-98d0-09b86310d74b",
+     "label": "Cerebrospinal fluid",
      "role": "approach"
     }
    ]
@@ -1477,6 +2777,31 @@
     {
      "conceptId": "C-bbb27833-d844-4aeb-bc2a-7a5d636b0a21",
      "label": "Central nervous system tumours",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-7fd8dd2d-b96b-4d09-a763-cb0ebb90122d",
+     "label": "Breath-holding spells",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-d80bcaa7-4b4e-4217-955c-60d1d6951125",
+     "label": "Calcium and magnesium deficiency",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-2cd97a41-bcf0-4ac0-bf28-4d3581289716",
+     "label": "Bilirubin encephalopathy",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-cf6a33c8-84ef-4327-a604-51122ab58dc3",
+     "label": "Tetanus",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-5a6ce9fc-ba9d-4145-81f6-83de3d5b3adb",
+     "label": "Eclampsia",
      "role": "cause"
     },
     {
@@ -1551,6 +2876,91 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-1d5d355a-37c6-4e30-91e2-bc318881dc78",
+     "label": "Brachial plexus injuries",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-8356e8b3-5554-4f45-bf18-d6ebce7e0b01",
+     "label": "Radial nerve injury",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-41341914-b17e-44cd-a7be-71a1c0e5451c",
+     "label": "Axillary nerve injury",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f150532f-4fe5-4b88-9864-7cf5f06a47c1",
+     "label": "Common peroneal nerve injury",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-00be1afd-c0b0-40ed-9a5d-9bd8dea7b90e",
+     "label": "Claw hand",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-09b479ba-d318-4c69-8d1b-062fc187e503",
+     "label": "Motor neuron disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-101d60e987915f6fa8175c469a265f79",
+     "label": "Brown-Sequard syndrome",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-1b73cb40-2310-41e9-a2f8-61387d0a323f",
+     "label": "Poliomyelitis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-4facafc6-c8ef-4a4d-bf03-5d1d6af53375",
+     "label": "Paraplegia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c3983ac7-58aa-4ec4-bbc6-3faacfa679d3",
+     "label": "Transverse myelitis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-cd73c008-c42d-4822-849a-60d222e2433e",
+     "label": "Syringomyelia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f476b8cc-e04c-425d-88b3-7657e9a22c39",
+     "label": "Subacute combined degeneration",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-eaaccbf4-73fc-47ba-adaa-eb1c55d501e4",
+     "label": "Food adulteration",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ffe60e94-e052-4374-bb90-220ba7dcd73a",
+     "label": "Spinal muscular atrophy",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c5df6542-237c-4b3c-b670-5ce9d3b825f8",
+     "label": "Diphtheria",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-9d32a32e-3288-4561-aa0c-21de82cf66af",
+     "label": "Ischaemic stroke",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-dfe75c5b-7674-4de4-83b3-cca1561bbe53",
+     "label": "Intracerebral haemorrhage",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-d0eba639-0935-4a0b-941b-0a4bf7f19632",
      "label": "Upper and lower motor neuron lesions",
      "role": "approach"
@@ -1568,6 +2978,51 @@
     {
      "conceptId": "C-eb49cd44-f6b5-4a65-903a-65bebcefc7e3",
      "label": "Spinal cord transection patterns",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-7279234f-5a32-4caf-add2-63b9f369b542",
+     "label": "Cerebral arterial supply",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-bf9ec559-4815-49d2-9267-345c88d0e828",
+     "label": "Antiplatelet drugs",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-88e3251e-1383-4271-acf2-78afd13f47d9",
+     "label": "Speech",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-fd98490f-7f44-4daf-abfb-3b3caa66da0a",
+     "label": "Brachial plexus",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-08a4114f-30af-45d9-a329-a0b0c82ea87f",
+     "label": "Spinal cord external anatomy",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-7b7954c5-9aa2-4611-a9b0-0d89c2299b84",
+     "label": "Neuromuscular transmission",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-4e3724ca-8c00-422e-80bc-85dc0d72fb4a",
+     "label": "Skeletal muscle contraction",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-5ea54622-1a66-48b8-b2c9-116b3f68ec08",
+     "label": "Muscle tone and posture",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-96a01ab3-f32f-45a1-adbe-13619c36b701",
+     "label": "Muscle fibre types",
      "role": "approach"
     }
    ]
@@ -1604,6 +3059,26 @@
     {
      "conceptId": "C-7fdca741-fd73-4517-922f-6d03de4c7423",
      "label": "Hepatic failure",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-9604b6f8-671c-4ad3-9929-a3b52db14705",
+     "label": "Copper metabolism",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f13e4902-4ab0-4fea-956f-d0bdb97c0b0b",
+     "label": "Parkinson disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-7559ea7e-b870-4520-b20f-123cfafc9640",
+     "label": "Essential tremor",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ac40dd89-33a6-4f4f-b9e6-7c88b1334cc2",
+     "label": "Wilson disease",
      "role": "cause"
     },
     {
@@ -1658,6 +3133,11 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-8f3c74a6-7500-4071-8635-e3c03ee52ac1",
+     "label": "Brainstem lesion syndromes",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-76580695-f2ad-4551-aa49-f5cb5b5e9069",
      "label": "Vestibular apparatus",
      "role": "approach"
@@ -1665,6 +3145,11 @@
     {
      "conceptId": "C-5ca18823-333c-4675-8a90-0aa4df1915d7",
      "label": "ENT examination",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-f03b0ec8-e968-41a1-9ce1-8e784f3bd7b4",
+     "label": "Cerebellum",
      "role": "approach"
     }
    ]
@@ -1714,6 +3199,11 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-617b1dac-a189-40d2-accd-6f168922d685",
+     "label": "Occupational hazards",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-ee33f220-23a6-4972-89c7-698bf92cad30",
      "label": "Hearing tests",
      "role": "approach"
@@ -1726,6 +3216,31 @@
     {
      "conceptId": "C-aec2f495-99a8-4ae0-bc5c-6840d441c59a",
      "label": "Deafness",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-c77cb3f8-dc74-4673-bb67-69eff5b13c0d",
+     "label": "Auditory pathway",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-516420eb-4757-446f-b6c6-80c83f5ba629",
+     "label": "Hearing",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-175a7472-2ceb-474d-87e3-57c7f59d7d81",
+     "label": "ENT investigations",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-6fbf78d6-b1b7-4283-b749-5b946540bdb6",
+     "label": "National Programme for Prevention and Control of Deafness",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-72abe936-b1b2-42ba-8ab0-9dda0f19ca3f",
+     "label": "Tinnitus",
      "role": "approach"
     }
    ]
@@ -1783,6 +3298,26 @@
      "conceptId": "C-7f0d2460-1497-4bcb-a924-6671604c6e1e",
      "label": "Otomicroscopy",
      "role": "approach"
+    },
+    {
+     "conceptId": "C-e98ea73a-122d-4834-99c7-136b8440a1b5",
+     "label": "Myringotomy",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-8e4e5af2-baee-4f38-b8b4-40a15a0b510f",
+     "label": "Topical ENT medicines",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-ef3d58b8-17c6-4ba8-9a64-724ecb1917c5",
+     "label": "Tympanoplasty",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-eadc4e61-4d24-4a3d-999c-292716deea19",
+     "label": "Mastoidectomy",
+     "role": "approach"
     }
    ]
   },
@@ -1836,6 +3371,26 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-29ecc503-e617-49fd-8062-269cfeb4897b",
+     "label": "Rhinitis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f112c4be-1f4a-4b36-96b7-be745f893ed2",
+     "label": "Vasomotor rhinitis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ad9e3770-fbeb-42c7-9984-6ee3e815b268",
+     "label": "Granulomatous diseases of the nose",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-143506b8-99ce-42c9-b82b-826d8bf27799",
+     "label": "Mucormycosis",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-fcc02bee-10aa-4909-a4e7-21aa890d80f5",
      "label": "Nasal obstruction",
      "role": "approach"
@@ -1848,6 +3403,21 @@
     {
      "conceptId": "C-9f4f588d-eb3f-4abc-8c43-0e3942de8dc2",
      "label": "Nasal endoscopy",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-be58d61b-bc05-447e-9d9d-aeaf430f4a6d",
+     "label": "Paranasal sinuses",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-afb4340d-9555-4752-b924-f892883bb912",
+     "label": "Adenoidectomy",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-ff4904a7-fac7-4b6f-af69-ce9fe3b73637",
+     "label": "ENT imaging",
      "role": "approach"
     }
    ]
@@ -1892,6 +3462,26 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-cbb76060-cd2d-48d1-bb40-7601ee4b9915",
+     "label": "Recurrent laryngeal nerve palsy",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-61fd7412-45bb-4ee4-a2ae-e697ee1be125",
+     "label": "Adenotonsillar disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-95db7f09-a47c-4173-be61-fdd78a00d18a",
+     "label": "Streptococcal infections",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e8606ff1-f7fb-494f-82e7-40af17d07e90",
+     "label": "Epstein-Barr virus infection",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-81fa9f57-f7ca-43a1-a5b2-f9390c213fc1",
      "label": "Hoarseness",
      "role": "approach"
@@ -1899,6 +3489,11 @@
     {
      "conceptId": "C-dfcea804-bae6-47a9-b0fd-b6f7bdfc22f6",
      "label": "Laryngoscopy",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-692c0d05-5480-40dd-b80c-4e23af3ef186",
+     "label": "Tonsillectomy",
      "role": "approach"
     }
    ]
@@ -1943,6 +3538,51 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-9784e465-87b3-4ecb-82f7-b317ca4461b3",
+     "label": "Thyroid disorders",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-dd21ba2a-9f7e-40e7-b2d5-0c78a445d49e",
+     "label": "Thyroglossal cyst",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-7ccd2f65-f705-416c-92ff-cdb6fd8f1339",
+     "label": "Branchial cyst",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-1eb06b4a-fa77-4ab5-9f67-dfc0d16d7d17",
+     "label": "Cystic hygroma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-9eaf6dcb-1039-4735-9bb4-fed52ebc773e",
+     "label": "Pleomorphic adenoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-d0177100-a483-4b11-9d6c-5ca28fe647ed",
+     "label": "Sialolithiasis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-feb6c466-cc38-44da-b2fc-a040eb209828",
+     "label": "Solitary thyroid nodule",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-025b5e00-ccc6-4e43-b3d4-a426bc6bca69",
+     "label": "Sinonasal and nasopharyngeal tumours",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-4ca66baa-3721-430e-a2b4-a280596adabc",
+     "label": "Mumps",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-2c9b6aa2-d1ba-42d1-90a5-e539f91dddaa",
      "label": "Examination of a swelling",
      "role": "approach"
@@ -1960,6 +3600,21 @@
     {
      "conceptId": "C-2cd2d342-db3d-424f-81b5-9156471f519f",
      "label": "Diagnostic cytology",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-b0ab0af7-eadb-4fc9-a343-589725a71423",
+     "label": "Radioactive iodine uptake",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-c38e21df-0b56-408b-9824-7079a7949a9f",
+     "label": "Thyroid gland",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-9f13c669-ef1b-4950-b382-34719d38383f",
+     "label": "Parathyroid glands",
      "role": "approach"
     }
    ]
@@ -2009,6 +3664,66 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-a2e99731-86b9-454f-86da-27b02422b579",
+     "label": "HIV-associated malignancies",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ac2adcac-4b0f-4a98-8a25-f80f0086542c",
+     "label": "Lymphatic filariasis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-59a2747d-bf5a-4bbd-bdcc-0bc7c37910e2",
+     "label": "Opportunistic infections",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c8764b69-171a-442d-a2a5-e99a9c78d898",
+     "label": "Childhood lymphoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c68b6fe1-0d9b-4c4b-8e69-4564a55362e3",
+     "label": "Acute lymphoblastic leukaemia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-3818150e-5594-485a-ba0f-52791e04c5b1",
+     "label": "Leucocytosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f23f781b-b877-4d07-a186-c64cc03add52",
+     "label": "Immunodeficiency",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-4b1b951d-5e5e-4a4b-8030-73bfaa70d384",
+     "label": "Oncogenic infections",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-1e8bc2a7-9c3f-4b58-b7c2-c8993b2c07a2",
+     "label": "Plague",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e8606ff1-f7fb-494f-82e7-40af17d07e90",
+     "label": "Epstein-Barr virus infection",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-cccf26d4-a8da-42d5-86f1-5095c2492017",
+     "label": "Toxoplasmosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-1ad33aa4-b8d2-43cf-8031-9ee15b7bac1f",
+     "label": "Chronic lymphocytic leukaemia",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-5d0d416e-3b30-441c-9290-d4ffb1e65ea1",
      "label": "Lymphadenopathy",
      "role": "approach"
@@ -2021,6 +3736,31 @@
     {
      "conceptId": "C-2cd2d342-db3d-424f-81b5-9156471f519f",
      "label": "Diagnostic cytology",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-58bc42da-5335-48be-bb64-345e6706b7d5",
+     "label": "Leucocyte counts",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-46a9f6f3-395c-4ece-a328-0b4bb428f2be",
+     "label": "Laboratory diagnosis of cancer",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-4a23a410-7b47-42c0-b37f-4cd6885e15a2",
+     "label": "Anticancer drugs",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-76801578-01e8-4b7d-a643-c07e25b2689e",
+     "label": "Immunity",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-dbf359bc-d940-4b4f-8cfc-947dcea131c2",
+     "label": "Leucocytes",
      "role": "approach"
     }
    ]
@@ -2075,6 +3815,56 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-0ce30872-a3c1-416f-82b4-e5621b33c97d",
+     "label": "Paediatric rheumatological disorders",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-b3d983d3-bc2b-4dbc-bad5-e0c789b9bd8f",
+     "label": "Trachoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-259d9dda-65c1-48d0-a334-6096880396d7",
+     "label": "Pterygium",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-99040b2a-c8b2-4457-af2d-7a25a1af4b5b",
+     "label": "Corneal disorders",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a953a974-b491-4b31-896c-113d2ca3efe1",
+     "label": "Dry eye disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-21cdd062-531c-4656-86a8-344f37529866",
+     "label": "Hypopyon",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-1fa80a85-641c-463a-9b12-6df0914caf11",
+     "label": "Hyphema",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-25941e7e-2b98-4045-877f-1370ccb7a4fb",
+     "label": "Secondary glaucoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-1a45a142-b9ec-4d87-ad28-af53ba819c65",
+     "label": "Lacrimal system disorders",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a062084e-dd74-4c16-8861-ecbc0732ff60",
+     "label": "Eyelid disorders",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-2971f30b-863a-4518-86cb-aeb7ee687a0b",
      "label": "Red eye",
      "role": "approach"
@@ -2082,6 +3872,11 @@
     {
      "conceptId": "C-38277f84-7f4d-4d24-874b-2b7c2391e9b6",
      "label": "Visual acuity testing",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-0d593716-93c0-49b7-940e-8488b841d3cb",
+     "label": "Ocular drugs",
      "role": "approach"
     }
    ]
@@ -2146,6 +3941,56 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-e00874ff-b14a-44a0-88ee-a995e1ffdde3",
+     "label": "Polyol pathway",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e7d6c4e6-f407-423b-b96b-16b3112936e5",
+     "label": "Galactose metabolism",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e7d3d3dd-3285-4750-98ec-b3b190a58565",
+     "label": "Corneal opacity",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-baba574d-7ab8-4291-8a6b-b6dfa00d604d",
+     "label": "Congenital glaucoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-25941e7e-2b98-4045-877f-1370ccb7a4fb",
+     "label": "Secondary glaucoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-18325563-7296-4090-9f4b-c21dd8089538",
+     "label": "Aphakia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-19ef01e7-291d-4b65-b08e-a50dbe778648",
+     "label": "Strabismus",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-2837888b-40da-4dcd-8ca1-95d3790c6df5",
+     "label": "Retinopathy of prematurity",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-9fed4371-4344-48ff-b035-bcbd61a22df1",
+     "label": "Retinal detachment",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a896ba7e-b278-44c6-95da-62ed4b075e96",
+     "label": "Hypertensive retinopathy",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-38277f84-7f4d-4d24-874b-2b7c2391e9b6",
      "label": "Visual acuity testing",
      "role": "approach"
@@ -2163,6 +4008,31 @@
     {
      "conceptId": "C-09591aa4-ac7f-4d55-ba3d-b00d76e5517c",
      "label": "Blindness",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-189dbaad-fa43-48bf-80f3-8f6738f4f49c",
+     "label": "Optics of the eye",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-770a2d85-9b35-4ca1-8da4-6e6f2b78bf68",
+     "label": "Pupillary light reflex",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-e67f99f7-c4d7-483a-8d20-24acb07ef959",
+     "label": "Colour vision",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-d60e553e-6374-4d97-8d69-26ba701ce32c",
+     "label": "Cataract surgery",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-fde3414c-89ab-4572-8a58-7c1b44c31cab",
+     "label": "Keratoplasty",
      "role": "approach"
     }
    ]
@@ -2273,6 +4143,56 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-d74b3119-eea6-4e87-9b98-0b1be519d4ef",
+     "label": "Anaemia in children",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a4da733e-ec4d-40f4-95b2-7b4c26f9d5b3",
+     "label": "Parasitic infections in children",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c68b6fe1-0d9b-4c4b-8e69-4564a55362e3",
+     "label": "Acute lymphoblastic leukaemia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-87971129-9398-4d82-bc97-18782af8b182",
+     "label": "Microcytic anaemia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a9f5bd01-7d36-4841-9560-a25f24d88c38",
+     "label": "Thrombotic microangiopathies",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-5ff4ca9e-3b48-4561-82ea-03190a410ab8",
+     "label": "Haemoglobinopathies",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-d861a0c3-093a-47d4-a48a-b41c99827718",
+     "label": "Hereditary spherocytosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a32a1961-154a-4638-8f1b-6204717d455c",
+     "label": "G6PD deficiency",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-5abc3e9f-54c6-4f56-8c4e-7b06dc019b87",
+     "label": "Acute myeloid leukaemia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-0dda8502-2cab-4e35-9326-b2c42e791d22",
+     "label": "Soil-transmitted helminthiasis",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-f9d4f7fe-fe76-41cd-843f-4c9b9efd6bcb",
      "label": "Anaemia",
      "role": "approach"
@@ -2305,6 +4225,61 @@
     {
      "conceptId": "C-9903031a-6460-4557-9453-17e7751ca6d0",
      "label": "Haematinics",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-3957c781-24ba-47bd-85ec-37437f2663cf",
+     "label": "Haemoglobin electrophoresis",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-c04c826b-6135-4514-b0fe-efc5cda6d980",
+     "label": "Haematology referral",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-afaa1fc0-4c9e-43b9-a120-049df5c893ea",
+     "label": "National Anaemia Control Programme",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-ccc56e83-719b-41db-8752-a697db197db9",
+     "label": "Iron metabolism",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-9bff84ee-8e2f-49ca-959e-3588e2911758",
+     "label": "Red cell count",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-45e8e6a5-1c59-4062-a2f9-c2bd293b273c",
+     "label": "Haemoglobin",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-41671cd6-5248-4696-8302-f0962a2a216c",
+     "label": "Blood specimen collection",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-03c4b5a6-3872-480a-9898-3eec8ee7f13d",
+     "label": "Erythropoiesis",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-1c059786-8584-47d9-a0b3-e4a0f7b96ed0",
+     "label": "Haematocrit",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-d5a065b6-03b4-463e-8e23-41ad35fb5d33",
+     "label": "Osmotic fragility test",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-0c3953c0-b611-4ea0-a99b-f23f3da66c08",
+     "label": "Blood composition",
      "role": "approach"
     }
    ]
@@ -2359,6 +4334,26 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-c68b6fe1-0d9b-4c4b-8e69-4564a55362e3",
+     "label": "Acute lymphoblastic leukaemia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-303f7a79-0e07-4372-bef9-530a4986d0fc",
+     "label": "Vitamin C deficiency",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-40ad3dfd-1429-48e5-ace8-bf0cbc824225",
+     "label": "Epistaxis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-0e4ff8ec-2a40-4914-8c34-a1fef2264854",
+     "label": "Dengue",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-16f20594-c425-40c5-9129-092cc2c23445",
      "label": "Bleeding and clotting times",
      "role": "approach"
@@ -2376,6 +4371,36 @@
     {
      "conceptId": "C-82939e95-7c9f-4668-8f79-d55a253cd9cd",
      "label": "Blood products",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-c04c826b-6135-4514-b0fe-efc5cda6d980",
+     "label": "Haematology referral",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-c9c35a54-59e2-43be-9f9d-edbdfa2c00cf",
+     "label": "Blood groups",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-e9f1f4cd-63fe-4234-8d45-09edd066392e",
+     "label": "Compatibility testing",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-376e69ee-572c-4b54-bc2b-f73817be1b2b",
+     "label": "Transfusion-transmitted infections",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-c1ec079a-b2b3-43f7-be0b-751dc99ecff5",
+     "label": "Platelets",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-eabcff1a-3294-45c7-98c2-7740c634e8b5",
+     "label": "Laboratory errors",
      "role": "approach"
     }
    ]
@@ -2430,6 +4455,31 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-c8764b69-171a-442d-a2a5-e99a9c78d898",
+     "label": "Childhood lymphoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-39653d76-8630-4d6b-8abf-acb9412bf823",
+     "label": "Lysosomal storage disorders",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-aa6f9f14-a19a-47d8-b9a5-5ee7b8045425",
+     "label": "Amyloidosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-d861a0c3-093a-47d4-a48a-b41c99827718",
+     "label": "Hereditary spherocytosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e0e81cc3-4526-40a9-a16c-9d3a274494cd",
+     "label": "Chronic myeloid leukaemia",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-418b4d78-df71-4fa8-8728-67881a0af21d",
      "label": "Splenomegaly",
      "role": "approach"
@@ -2442,6 +4492,16 @@
     {
      "conceptId": "C-48f08949-45bc-48ac-99e4-7bde90ef3731",
      "label": "Peripheral blood smear",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-b113f830-6d22-4711-aeea-ca4373927455",
+     "label": "Spleen",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-23f57add-a49a-4200-9f79-494a669c96e5",
+     "label": "Splenectomy",
      "role": "approach"
     }
    ]
@@ -2496,6 +4556,51 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-9784e465-87b3-4ecb-82f7-b317ca4461b3",
+     "label": "Thyroid disorders",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-59a2747d-bf5a-4bbd-bdcc-0bc7c37910e2",
+     "label": "Opportunistic infections",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a2e99731-86b9-454f-86da-27b02422b579",
+     "label": "HIV-associated malignancies",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-44b4af02-89ad-42b1-800c-c04f2cc4cd95",
+     "label": "Micronutrient deficiencies",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-86f2d60e-b1e6-4d8a-bc89-ffca88c507c6",
+     "label": "Malnutrition in surgical patients",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-8c315904-a03a-4698-98c8-8d45ce28727f",
+     "label": "Oesophageal cancer",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-49bd0eb3-bf9f-44e7-bd07-b94772312c2d",
+     "label": "Hepatocellular carcinoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-142a72cf-9a20-4a65-a0fd-cecfc1cb3692",
+     "label": "Childhood tumours",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-4b1b951d-5e5e-4a4b-8030-73bfaa70d384",
+     "label": "Oncogenic infections",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-119e6563-e123-4370-8dac-c0e4acdfac97",
      "label": "Nutritional assessment",
      "role": "approach"
@@ -2503,6 +4608,31 @@
     {
      "conceptId": "C-7fb577db-e2ee-4c57-9676-5fd791b607db",
      "label": "Cancer screening",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-c647ee65-6415-4edb-bb57-d4e9073007e5",
+     "label": "Tumour markers",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-9f37cabc-193a-4bc7-ac2a-660848d63634",
+     "label": "Nutritional support",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-ffb1478d-d2b7-485b-ac8d-29a1b534b763",
+     "label": "Geriatric assessment",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-2bf29e9f-9c38-43ca-91dc-5ee7258172e2",
+     "label": "Surgical oncology",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-355640fb-3d02-4096-8cb8-ab22cd1a17ad",
+     "label": "Food composition",
      "role": "approach"
     }
    ]
@@ -2554,6 +4684,21 @@
     {
      "conceptId": "C-b859d7e0-26c8-4749-98c5-f71150630284",
      "label": "Capillary blood glucose monitoring",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-2ee83d3f-981d-42f3-a3f9-59187e9c0041",
+     "label": "Urine formation",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-d37242ef-2027-4d25-887e-86e2d875ab99",
+     "label": "Kidney",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-3eab92b2-84cd-4d25-bfab-9f23a344b58f",
+     "label": "Glycated haemoglobin",
      "role": "approach"
     }
    ]
@@ -2608,6 +4753,31 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-a4d3fc49-34ec-4480-a060-454e8e705762",
+     "label": "Urological trauma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c7a6fee6-5530-4ad9-a788-393bf63ce884",
+     "label": "Wilms tumour",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-feedee04-3d93-4ab6-85c4-a31c9687313f",
+     "label": "Cystic kidney disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-b6bf6dd1-df3e-4d84-8756-89b21c5c96bc",
+     "label": "Lupus nephritis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a9f5bd01-7d36-4841-9560-a25f24d88c38",
+     "label": "Thrombotic microangiopathies",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-e8459978-fcc6-4d40-a2a2-ec84ca74eadd",
      "label": "Haematuria",
      "role": "approach"
@@ -2620,6 +4790,21 @@
     {
      "conceptId": "C-077e9a68-45db-4e70-a30c-7eae5136ebca",
      "label": "Renal function tests",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-b5f3f095-0a3a-40be-adf9-0499d91221ad",
+     "label": "Proteinuria",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-2f4c8024-9b5a-48ea-8048-f786e8617a12",
+     "label": "Congenital urinary tract anomalies",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-44125ec9-d2eb-465b-b08b-b35f146b61b7",
+     "label": "KUB radiograph",
      "role": "approach"
     }
    ]
@@ -2664,6 +4849,21 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-d15e0b17-67ef-4d98-a5f7-cb7cb58e0df7",
+     "label": "Tubulointerstitial nephritis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a9f5bd01-7d36-4841-9560-a25f24d88c38",
+     "label": "Thrombotic microangiopathies",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-9768f386-b7f1-4457-9682-a771289bef27",
+     "label": "Leptospirosis",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-077e9a68-45db-4e70-a30c-7eae5136ebca",
      "label": "Renal function tests",
      "role": "approach"
@@ -2681,6 +4881,16 @@
     {
      "conceptId": "C-c4485002-96cb-4b84-ba24-e954f8773335",
      "label": "Renal replacement therapy",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-d37242ef-2027-4d25-887e-86e2d875ab99",
+     "label": "Kidney",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-910dad41-a204-4bf3-a8a3-7b9d7a6db693",
+     "label": "Blood urea",
      "role": "approach"
     }
    ]
@@ -2730,6 +4940,46 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-64298e72-e8aa-4f83-b83c-01e714dcdf17",
+     "label": "Posterior urethral valves",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e8b26a90-d006-479b-b690-63cbe2f63a59",
+     "label": "Enuresis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e7e1ecbe-1db3-43e1-b3fd-e2481fb7973c",
+     "label": "Urinary tract infection in pregnancy",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c5af2342-f45c-4764-abc5-6f0447008bdc",
+     "label": "Pelvic organ prolapse",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c1c9f47f-588a-4e63-8b7b-46d504d33dd1",
+     "label": "Pyelonephritis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-6e3bac40-1e49-4238-afa5-2506643698d4",
+     "label": "Reflux nephropathy",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-0ec51b7e-01e4-4f69-a119-8aaa031c73b9",
+     "label": "Gonorrhoea",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-175af49d-1410-4f24-82b5-c7e5134bda17",
+     "label": "Chlamydial infections",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-63575197-eae1-440f-8641-8072a9193423",
      "label": "Urinalysis",
      "role": "approach"
@@ -2742,6 +4992,11 @@
     {
      "conceptId": "C-be01055a-b65d-47d1-a332-224289d4d165",
      "label": "Digital rectal examination",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-44125ec9-d2eb-465b-b08b-b35f146b61b7",
+     "label": "KUB radiograph",
      "role": "approach"
     }
    ]
@@ -2781,8 +5036,38 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-8bd2c1c6-8d51-4903-b13e-0e0ab70e502b",
+     "label": "Inguinal hernia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-76e26d36-a008-42f0-8733-d36b0895f666",
+     "label": "Testicular torsion",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-2956b56d-0790-4e12-8d39-1a3ca6767462",
+     "label": "Epididymo-orchitis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-d4c93a4c-74da-452d-8e2e-6513141d9efa",
+     "label": "Perineal injuries and infections",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-4ca66baa-3721-430e-a2b4-a280596adabc",
+     "label": "Mumps",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-2c9b6aa2-d1ba-42d1-90a5-e539f91dddaa",
      "label": "Examination of a swelling",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-d5770888-c5f5-41d5-a445-2f0b8e8718f2",
+     "label": "Testis and epididymis",
      "role": "approach"
     }
    ]
@@ -2842,6 +5127,51 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-87193dfe-37b8-44fb-bc8f-ade92e95074d",
+     "label": "Connective tissue disorders",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-1cbf336a-01f3-472d-a9b8-54c3b18f9bf9",
+     "label": "Degenerative joint disease in older adults",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-0ce30872-a3c1-416f-82b4-e5621b33c97d",
+     "label": "Paediatric rheumatological disorders",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c68b6fe1-0d9b-4c4b-8e69-4564a55362e3",
+     "label": "Acute lymphoblastic leukaemia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-cfbebd88-b509-4118-a1a6-3faa3fd8b39b",
+     "label": "Autoimmunity",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-0febcd78-05d3-4bab-aa1d-cc34b4102e1a",
+     "label": "Hyperuricaemia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-479b74c3-527b-4f2f-867b-1be7c1473323",
+     "label": "Brucellosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f6ce9c0f-3be4-4f0c-9744-7b450fa64b7f",
+     "label": "Chikungunya",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-035f58df-72d8-4142-8c4a-f8cf33ed23a4",
+     "label": "Axial spondyloarthritis",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-1b4ae16c-2d58-4580-a42f-bc8b58a1382c",
      "label": "Joint pain",
      "role": "approach"
@@ -2854,6 +5184,26 @@
     {
      "conceptId": "C-1f764859-f85a-4c5c-b602-25aa0cf7fb7b",
      "label": "Autoimmune serology",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-df26f5a5-748a-4519-9c9e-8f114ea58011",
+     "label": "Antirheumatic drugs",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-d63eee28-ec75-45ce-9caf-26c14c6c4c95",
+     "label": "Non-opioid analgesics",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-bed3d7ef-ad8a-41af-b3bb-5e27cc016d70",
+     "label": "Antigout drugs",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-4329e03e-c226-4124-9925-aea992b90ac2",
+     "label": "Serum uric acid",
      "role": "approach"
     }
    ]
@@ -2903,6 +5253,26 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-6e724bbc-c6ef-47c4-8d76-b936831d406d",
+     "label": "Psoas abscess",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-66fcb1a2-ca71-4c46-85fd-f443f420bec7",
+     "label": "Lumbar disc prolapse",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-035f58df-72d8-4142-8c4a-f8cf33ed23a4",
+     "label": "Axial spondyloarthritis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-2fd0f5db-cb32-4d05-9a2f-7b3241f56e08",
+     "label": "Cervical spondylosis",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-89f36bd5-8751-4b13-ab0c-fa2043d604d8",
      "label": "Neurological examination",
      "role": "approach"
@@ -2910,6 +5280,16 @@
     {
      "conceptId": "C-7d8b5e8d-f62b-4279-a4bd-55355f5b60a8",
      "label": "Radiograph interpretation",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-a4396a40-9125-4f8a-8245-76d2c02a8581",
+     "label": "Pain management",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-5577671b-f5f1-4e55-af5a-51cad557a9a2",
+     "label": "Vertebral column",
      "role": "approach"
     }
    ]
@@ -2969,6 +5349,56 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-cfe99ead-fd2b-4f25-bbb4-be71e1b11c7d",
+     "label": "Compartment syndrome",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-0601180d-c252-4190-a5c7-fc09620d47eb",
+     "label": "Child abuse",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-9583a4d9-e46d-4ddf-b6b3-1daa832f0268",
+     "label": "Femoral neck fracture",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-5a1c069f-b8c3-48b3-a741-02d8e7c8d8a2",
+     "label": "Scaphoid fracture",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-2afab331-e3bf-4f53-b479-762e8dfedec5",
+     "label": "Knee injuries",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-4dea4495-0bac-43e5-bcc0-23e657e4cbcd",
+     "label": "Calcaneal tendon rupture",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-24a38583-d0fd-4579-8a12-9f387815550a",
+     "label": "Proximal humerus fracture",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-6bb29ba3-df5e-49cf-991d-c85e65ab957c",
+     "label": "Forearm fractures",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-274eb07a-a48f-45ae-a2c8-04b1aa6c2fb1",
+     "label": "Leg and foot fractures",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e5d0c1b7-a1c4-49d8-83db-9535037bfd0d",
+     "label": "Fractures around the knee",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-57ad77ec-1f03-4f0a-b685-cb2dd5f14b8d",
      "label": "Casting and splinting",
      "role": "approach"
@@ -2986,6 +5416,11 @@
     {
      "conceptId": "C-de0a9e2e-724c-4853-a3fd-50f56665fa9a",
      "label": "Polytrauma resuscitation",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-981afa55-c9ad-4ea4-9d69-65590581a873",
+     "label": "Advances in orthopaedics",
      "role": "approach"
     }
    ]
@@ -3035,6 +5470,56 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-cf6739be-1b08-4664-a0e2-99b40d5e8c03",
+     "label": "Vitamin D disorders",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-d80bcaa7-4b4e-4217-955c-60d1d6951125",
+     "label": "Calcium and magnesium deficiency",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-303f7a79-0e07-4372-bef9-530a4986d0fc",
+     "label": "Vitamin C deficiency",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-1970501a-aaca-4285-a3a1-7637e8d33f85",
+     "label": "Osteosarcoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f864f30d-cf02-4ed3-8d31-c8d5cf489394",
+     "label": "Ewing sarcoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-7e08395b-8724-4d78-baaf-790a4f7a68e3",
+     "label": "Giant cell tumour of bone",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-22644116-338b-4b20-a377-8294d3f2ec13",
+     "label": "Osteochondroma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c85e06c8-f84f-4cdc-8ec9-dfe937a51133",
+     "label": "Congenital talipes equinovarus",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-539578ea-8190-4079-88d7-25ab45a720a0",
+     "label": "Developmental dysplasia of the hip",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-cd9c4b24-821f-4d08-92d2-e92a533eed66",
+     "label": "Scoliosis",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-c6b3ff27-58d5-43cc-aecc-a3e4768cf7f5",
      "label": "Calcium metabolism",
      "role": "approach"
@@ -3042,6 +5527,11 @@
     {
      "conceptId": "C-7d8b5e8d-f62b-4279-a4bd-55355f5b60a8",
      "label": "Radiograph interpretation",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-0a2f305b-8abe-42e8-b8dc-a233dacee257",
+     "label": "Antiosteoporotic drugs",
      "role": "approach"
     }
    ]
@@ -3091,6 +5581,91 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-9e836600-05a3-4b68-934d-98e74f7952f7",
+     "label": "Soft tissue injuries",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-674a33d8-d087-4041-8a06-2a454f7e0e61",
+     "label": "Abdominal trauma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-628297fe-10f5-48c8-afd4-120679db4329",
+     "label": "Pneumothorax",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-76ea8845-0787-4bf8-83c8-c9989f6f45e7",
+     "label": "Haemothorax",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-2110e05e-8ab7-4ff0-b6b6-8d77f7146ddc",
+     "label": "Flail chest",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-96e92950-e5e5-4d59-b05c-209a915bdcf7",
+     "label": "Extradural haematoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-cfe99ead-fd2b-4f25-bbb4-be71e1b11c7d",
+     "label": "Compartment syndrome",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a4d3fc49-34ec-4480-a060-454e8e705762",
+     "label": "Urological trauma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-0601180d-c252-4190-a5c7-fc09620d47eb",
+     "label": "Child abuse",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-1fa80a85-641c-463a-9b12-6df0914caf11",
+     "label": "Hyphema",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-565294d9-41a5-4bc5-9bc9-2f80062520a8",
+     "label": "Firearm injuries",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-5e0332cf-7b9c-4d67-9517-3e950878659b",
+     "label": "Regional injuries",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-3753cbbb-4d97-43ff-bd88-a556e02ce37a",
+     "label": "Mechanical injuries",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ad493a49-9f74-41cd-9bae-7bd46af6c275",
+     "label": "Hanging",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-2091d32f-2f7a-4753-8e69-cdcde5ccab32",
+     "label": "Strangulation",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c00ca04d-b191-46f8-ba60-76e5bf0fde0d",
+     "label": "Torture",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ae074b4a-81e4-4ef4-a9fb-a9727b1a87a8",
+     "label": "Domestic violence",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-badc2634-664d-41b5-833c-c9147008a0d9",
      "label": "Prehospital trauma care",
      "role": "approach"
@@ -3113,6 +5688,51 @@
     {
      "conceptId": "C-540e45f6-2929-440e-9134-2bb0c399e61b",
      "label": "Trauma systems",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-89e2b851-2061-4559-96d7-1d70abea88d0",
+     "label": "Advanced airway management",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-54c44fd0-1d3e-4dd2-8fb0-f67521a2754e",
+     "label": "Mass disaster management",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-75bdefc6-3be3-4b81-9b73-5ad485978104",
+     "label": "Injury report",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-075d073b-8417-446e-af88-001e69a29178",
+     "label": "Wound healing",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-34bbf479-06bb-4bfe-8230-26db78699784",
+     "label": "Surgical incisions and instruments",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-40c7ce61-9244-47cf-b37a-e4ef0e2260c4",
+     "label": "Sutures and knots",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-2b807666-c217-47cd-adce-99592a82efca",
+     "label": "Enucleation and evisceration",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-c33cd1f3-d5d5-4ea7-a56d-0030cc088810",
+     "label": "Age of injuries",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-d9b584bd-a025-48cd-903c-ed723c260345",
+     "label": "Hurt",
      "role": "approach"
     }
    ]
@@ -3147,6 +5767,31 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-c3c65f4f-0294-43ae-9da2-8cc0a1b0aafa",
+     "label": "Breast abscess",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-37fad064-6a2e-468a-9fa7-2e47b6d8d455",
+     "label": "Fibroadenoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-51f66fe4-c76e-4f31-b737-0990d773bba9",
+     "label": "Fibrocystic change of the breast",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ef57a20c-7731-4ff8-b2b6-3ded154eb5d6",
+     "label": "Nipple discharge",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-db0e6c96-7f46-4010-9938-6a86a80aec7b",
+     "label": "Paget disease of the nipple",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-7d883a41-11e1-4be3-9cc0-4953e42ca685",
      "label": "Breast examination",
      "role": "approach"
@@ -3159,6 +5804,11 @@
     {
      "conceptId": "C-2cd2d342-db3d-424f-81b5-9156471f519f",
      "label": "Diagnostic cytology",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-c0a77490-b0e0-4c93-b1d5-22b424e8d0eb",
+     "label": "Breast",
      "role": "approach"
     }
    ]
@@ -3198,8 +5848,113 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-cf7076c6-fda2-4846-a24f-8ca1e57df87d",
+     "label": "Retroperitoneal and mesenteric lesions",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-99cf5538-5d14-4a36-8e8e-08667fa7ca31",
+     "label": "Salivary gland disorders",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a14ae50a-e7b5-44af-a2ec-2a137a9173f7",
+     "label": "Hydatid disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-077a4b88-ec4f-47cc-a473-557115eb8f92",
+     "label": "Hypertrophic scars and keloids",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-afd9cc4e-6203-4de6-a3aa-2da4429b7e24",
+     "label": "Pilonidal sinus",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-2fddd44d-7804-4b89-a870-31edf3435b47",
+     "label": "Lipoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-cf5dd4b4-8ed3-4814-9c0e-ddd7b45c561f",
+     "label": "Epidermoid cyst",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-95d6acf7-1416-42ea-aa78-c13d1471ec7b",
+     "label": "Dermoid cyst",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c2f7aba7-e53c-44c8-abd7-43bbb8702f7b",
+     "label": "Haemangioma and vascular malformations",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-2e09c432-841e-41fb-ad74-a923a67ae73f",
+     "label": "Neurofibroma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-5495076c-b9f9-4974-9b6e-02b390bd7539",
+     "label": "Ganglion",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-5fad5889-7f57-4cc0-8199-4aeba59e9461",
+     "label": "Furuncle and carbuncle",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-68eb5aa1-15c4-4572-8cb4-49d4e09176a8",
+     "label": "Cutaneous squamous cell carcinoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-771f5c27-8a38-4412-9b4c-d6f2f927a966",
+     "label": "Penile carcinoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a062084e-dd74-4c16-8861-ecbc0732ff60",
+     "label": "Eyelid disorders",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-04157903-43c9-4bd9-9052-571b3710c667",
+     "label": "Femoral hernia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-6d15b5c5-99c6-401a-aed1-97c73fa075ab",
+     "label": "Fistula-in-ano",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f8c499b5-f25f-4319-95d5-2b012f91c415",
+     "label": "Staphylococcal infections",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-2c9b6aa2-d1ba-42d1-90a5-e539f91dddaa",
      "label": "Examination of a swelling",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-5b470e71-c229-4af7-8339-63ee71aef0f2",
+     "label": "Minor surgical procedures",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-c647ee65-6415-4edb-bb57-d4e9073007e5",
+     "label": "Tumour markers",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-ff7469b8-0b81-40a1-b46b-2b2b07a2c433",
+     "label": "Oncogenes and tumour suppressor genes",
      "role": "approach"
     }
    ]
@@ -3244,6 +5999,56 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-43e98e73-2dc0-45d0-b324-e3be766d00f4",
+     "label": "Atherosclerosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ac2adcac-4b0f-4a98-8a25-f80f0086542c",
+     "label": "Lymphatic filariasis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-bbcd6379-fa2f-40c3-89b9-7954d7fff370",
+     "label": "Skin and soft tissue infections",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e00716b0-86e8-400f-88ca-909de854625f",
+     "label": "Varicose veins",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f01f28ba-14f3-4c4a-b4c6-1f1c7efc612a",
+     "label": "Deep vein thrombosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-8d64f348-a23f-4696-b7ba-b5e155da7188",
+     "label": "Diabetic foot",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-9baa04a6-165e-49df-92e4-e586643e4b9c",
+     "label": "Chronic ulcers",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c2034d5a-d58e-4edc-9e5d-4fd96b0b87bc",
+     "label": "Thromboangiitis obliterans",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-22818247-5c8b-4dae-b750-e4b095d3b847",
+     "label": "Acute limb ischaemia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ff2c1a0b-c0a2-433a-893a-5d665f94bbbb",
+     "label": "Plantar fasciitis and metatarsalgia",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-1c397fde-6c3f-4449-815a-90499237234b",
      "label": "Peripheral vascular examination",
      "role": "approach"
@@ -3251,6 +6056,16 @@
     {
      "conceptId": "C-ae462a0e-e3a5-4d12-beda-04d898c3a6cb",
      "label": "Wound care",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-5bc44284-6703-42d4-9045-6b0d250157bc",
+     "label": "Amputation",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-4a3f5f10-3207-43f8-a4e9-5890a148aff8",
+     "label": "Calf muscle pump",
      "role": "approach"
     }
    ]
@@ -3310,6 +6125,26 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-73519f68-c3e5-4f6d-a85d-0beab7db0fb0",
+     "label": "Intrauterine contraceptive device",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e64a2d68-36ab-47bb-bb3f-23b09c67a423",
+     "label": "Adenomyosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c95c9340-f9c7-48cb-8792-31142b9b9c45",
+     "label": "Leiomyosarcoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-aff266bf-6628-4ca6-a8c5-2b96ad7551d5",
+     "label": "Cervical intraepithelial neoplasia",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-bc89bbf2-88f1-40a0-82a4-f3d963c0beda",
      "label": "Gynaecological history and examination",
      "role": "approach"
@@ -3323,6 +6158,26 @@
      "conceptId": "C-5dfe0feb-f4a1-4c1b-839e-ef2fe5158e02",
      "label": "Pap smear",
      "role": "approach"
+    },
+    {
+     "conceptId": "C-9f2a65b6-162e-4f49-b5df-282114c2a8ce",
+     "label": "Minor gynaecological procedures",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-a66f162a-6098-4bce-8964-abb328dd83b0",
+     "label": "Gynaecological surgery",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-01236beb-90e3-4eaf-94bf-bb8f9619ad67",
+     "label": "Cervical cancer screening",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-b3059aef-bb4d-4d60-83d4-f876f7627fb9",
+     "label": "Female sex hormones",
+     "role": "approach"
     }
    ]
   },
@@ -3333,11 +6188,6 @@
     {
      "conceptId": "C-57abfde3-0b0f-4b9f-bf19-de7b4b2ae62d",
      "label": "Amenorrhoea",
-     "role": "cause"
-    },
-    {
-     "conceptId": "C-adb690b3-ae44-4712-a6e8-e993424f1a19",
-     "label": "Diagnosis of pregnancy",
      "role": "cause"
     },
     {
@@ -3371,6 +6221,21 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-781b655e-108c-4971-bb18-6430a2134259",
+     "label": "Disorders of sex development",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-50fb9630-22e1-43d4-9513-01dea0ca381e",
+     "label": "Hyperandrogenism",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a354e0e4-9638-44d8-876b-87ba9ecacf14",
+     "label": "Pregnancy",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-c015e520-7a50-41a7-bc3c-44149aec1d0b",
      "label": "Pregnancy tests",
      "role": "approach"
@@ -3378,6 +6243,26 @@
     {
      "conceptId": "C-b543f92a-6e6b-4ec8-b337-7bd8212c10e6",
      "label": "Reproductive hormone tests",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-180e5940-3d9d-4b19-a737-6ad67e4b1344",
+     "label": "Puberty",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-adb690b3-ae44-4712-a6e8-e993424f1a19",
+     "label": "Diagnosis of pregnancy",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-5d8ce34a-437e-4345-a660-e57d966a7802",
+     "label": "Female reproductive system",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-76e8205c-e111-46e6-bcd6-ada225b9873f",
+     "label": "Sex determination and differentiation",
      "role": "approach"
     }
    ]
@@ -3422,6 +6307,31 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-6633209a-7dc0-493a-86b2-1207ae99bb45",
+     "label": "Abortion",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f2d82a38-55a8-4cf2-affc-4234b05208dc",
+     "label": "Multiple pregnancy",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a5b9f2bb-46b3-409a-9e48-17853365c1d7",
+     "label": "Rh isoimmunisation",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-6cb65c96-1c13-4681-8c9f-fe1ad7fbb5f9",
+     "label": "Placenta praevia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-55b2254f-8557-466b-a9c4-1955ce38bc97",
+     "label": "Abruptio placentae",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-eca502ec-bedc-401f-a58e-331cf7beb395",
      "label": "Obstetric examination",
      "role": "approach"
@@ -3434,6 +6344,26 @@
     {
      "conceptId": "C-55f34751-c21e-4b1e-8abc-67b229c39eb4",
      "label": "Obstetric emergencies",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-59b3bb9e-f052-4b46-95e7-da13bbd43477",
+     "label": "Antenatal care",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-82939e95-7c9f-4668-8f79-d55a253cd9cd",
+     "label": "Blood products",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-aafb0877-f074-40ab-9e61-160e2f6fe03c",
+     "label": "Safe motherhood",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-c77f4839-5fd3-4eec-818e-2ee44aa04583",
+     "label": "High-risk approach",
      "role": "approach"
     }
    ]
@@ -3488,6 +6418,41 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-0601180d-c252-4190-a5c7-fc09620d47eb",
+     "label": "Child abuse",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-4c538552-f911-4249-8d9a-dc9ba28a76f2",
+     "label": "Genital tract fistula",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-73519f68-c3e5-4f6d-a85d-0beab7db0fb0",
+     "label": "Intrauterine contraceptive device",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-34028a4d-f050-48c7-8b99-74e90f2ff0b7",
+     "label": "Genital warts",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-0ec51b7e-01e4-4f69-a119-8aaa031c73b9",
+     "label": "Gonorrhoea",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-175af49d-1410-4f24-82b5-c7e5134bda17",
+     "label": "Chlamydial infections",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-dd4cc930-c8d6-43d2-b3a2-af73715acd41",
+     "label": "Puerperal sepsis",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-ab9b4c32-1369-4516-862e-759920fd7f84",
      "label": "Reproductive tract infections",
      "role": "approach"
@@ -3495,6 +6460,16 @@
     {
      "conceptId": "C-bc89bbf2-88f1-40a0-82a4-f3d963c0beda",
      "label": "Gynaecological history and examination",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-5dfe0feb-f4a1-4c1b-839e-ef2fe5158e02",
+     "label": "Pap smear",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-3da53b5d-b78a-4a76-89bf-bbce562a6602",
+     "label": "Antifungal drugs",
      "role": "approach"
     }
    ]
@@ -3534,6 +6509,21 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-50fb9630-22e1-43d4-9513-01dea0ca381e",
+     "label": "Hyperandrogenism",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-54bcfb84-07b8-436f-a223-4a541a3bb24f",
+     "label": "Recurrent pregnancy loss",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a723112f-132c-4cd6-b5e0-fb24de1bf903",
+     "label": "Sexual dysfunction",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-c003ee8d-5293-4c91-8bb6-4f2785b07f36",
      "label": "Semen analysis",
      "role": "approach"
@@ -3546,6 +6536,21 @@
     {
      "conceptId": "C-9538144a-fd36-4247-97c8-b1c7faa16833",
      "label": "Assisted reproductive technology",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-56142e34-45c0-45cb-863b-5239c034e9ef",
+     "label": "Drugs for infertility",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-b3855e8f-7d02-45e9-9205-07a36ad2ba54",
+     "label": "Male reproductive system",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-f4609e70-6e01-4ec3-b88b-a0c6b67e484d",
+     "label": "In vitro fertilization",
      "role": "approach"
     }
    ]
@@ -3592,6 +6597,21 @@
     {
      "conceptId": "C-6cb3f44e-c0da-4140-8bcc-a094964e6d57",
      "label": "Psoriasis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-bbcd6379-fa2f-40c3-89b9-7954d7fff370",
+     "label": "Skin and soft tissue infections",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f2deb7c5-29e2-4cd2-bdf9-5b75e648e2e5",
+     "label": "Vitamin E deficiency",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-de95bb93-6d60-4811-b9ae-0d43e65a6423",
+     "label": "Dermographism",
      "role": "cause"
     },
     {
@@ -3651,6 +6671,66 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-e8b687c7-0fa7-4f31-a432-ecd0fb84f180",
+     "label": "Skin tumours",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c2f7aba7-e53c-44c8-abd7-43bbb8702f7b",
+     "label": "Haemangioma and vascular malformations",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-2e09c432-841e-41fb-ad74-a923a67ae73f",
+     "label": "Neurofibroma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-68eb5aa1-15c4-4572-8cb4-49d4e09176a8",
+     "label": "Cutaneous squamous cell carcinoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e69fda87-9758-41eb-8b06-ecd5767fef9e",
+     "label": "Porphyrias",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-617b1dac-a189-40d2-accd-6f168922d685",
+     "label": "Occupational hazards",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-285adda8-a4d8-44a7-ba85-4bceb704af04",
+     "label": "Acne vulgaris",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-17d27af4-2399-46f3-965d-0ca66d41ded9",
+     "label": "Viral warts",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-0b6cecc4-1f60-4c04-b9aa-6e12761d5e1d",
+     "label": "Molluscum contagiosum",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-831103ff-229a-4ae6-9a09-c0ed7502cc91",
+     "label": "Viral skin infections",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c627db47-450f-48bd-b284-913e05da6363",
+     "label": "Cutaneous tuberculosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-43399912-7767-4d12-8be6-7b38be868fee",
+     "label": "Anthrax",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-045f1b24-9f83-477b-923f-a0a4003097b8",
      "label": "Slit-skin smear",
      "role": "approach"
@@ -3689,6 +6769,11 @@
     {
      "conceptId": "C-5b1f0245-44c3-4244-b90f-3a27629ca0b4",
      "label": "Erythroderma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e69fda87-9758-41eb-8b06-ecd5767fef9e",
+     "label": "Porphyrias",
      "role": "cause"
     },
     {
@@ -3753,6 +6838,101 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-7fc2f109-60ea-4399-a27a-5841181c2925",
+     "label": "Tracheo-oesophageal fistula",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-494ab703-63de-497c-8cd0-573139d129a6",
+     "label": "Anorectal malformations",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-5f03b8f3-d18f-4edb-a2db-8e89f5c07fa3",
+     "label": "Birth injuries",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-b9469d15-e5c7-4d32-8a14-84c65c82e2d6",
+     "label": "Oxygen toxicity",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e7d6c4e6-f407-423b-b96b-16b3112936e5",
+     "label": "Galactose metabolism",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-4d04bcf9-456a-4ca7-9834-c8b3765677bf",
+     "label": "Inborn errors of amino acid metabolism",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-baba574d-7ab8-4291-8a6b-b6dfa00d604d",
+     "label": "Congenital glaucoma",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-4f4b66c9-303f-4bed-9144-d175ea338adb",
+     "label": "Healthcare-associated infections",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-2cd97a41-bcf0-4ac0-bf28-4d3581289716",
+     "label": "Bilirubin encephalopathy",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f1549681-0491-44e3-90c8-2e33053e31c0",
+     "label": "Necrotising enterocolitis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-235805f1-bbd4-495e-8eb6-92431e47d73f",
+     "label": "Congenital diaphragmatic hernia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-5d9cefbf-5ac9-41f1-86f1-25aab102b751",
+     "label": "Transposition of the great arteries",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-136bdd19-1b72-4962-89c0-7c5cf9d75db5",
+     "label": "Congenital adrenal hyperplasia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-cf6a33c8-84ef-4327-a604-51122ab58dc3",
+     "label": "Tetanus",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-7f88e926-6f9b-4c2c-a395-c6ef0e1dc697",
+     "label": "Hyaline membrane disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-efdea96c-1439-429f-9ec3-ed5b0e66844b",
+     "label": "Transient tachypnoea of the newborn",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-28c642c1-dc87-45cd-bbde-8b0b2ee6eb6c",
+     "label": "Meconium aspiration syndrome",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-465da3b1-c78f-4b12-9208-f1b0c48dd9b6",
+     "label": "Abdominal wall defects",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-56214ca5-4acc-48b4-a681-1f10856083e5",
+     "label": "Tetralogy of Fallot",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-63860775-db4c-4785-96e9-fa1e3a91e4da",
      "label": "Newborn assessment",
      "role": "approach"
@@ -3770,6 +6950,41 @@
     {
      "conceptId": "C-15547761-07b4-45a5-8c1c-0ffad386bfec",
      "label": "Low birth weight",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-889f7d1c-a026-4db9-a3ba-9288f7e69729",
+     "label": "Breastfeeding",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-89d90141-5b19-4a1c-af5f-9ddae88eccf8",
+     "label": "Human milk",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-84ffe2e8-0437-4264-9a5b-a048070bc0f3",
+     "label": "Lactation",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-f9549ab3-42a1-4cc6-bafe-4b3acfd2f265",
+     "label": "Human milk banking",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-d28ab250-b549-405b-b937-d5da06b18501",
+     "label": "Baby-Friendly Hospital Initiative",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-6d3ecb42-a348-4858-a703-6c80f7828a2c",
+     "label": "Intraosseous access",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-4247af61-7883-4c01-b225-cab834d63415",
+     "label": "Paediatric vital signs",
      "role": "approach"
     }
    ]
@@ -3824,6 +7039,66 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-2199d79c-5b39-4784-b66b-a02243505ef4",
+     "label": "Feeding problems in children",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-d774d9b8-d05b-45e3-9dce-8348a170a9ce",
+     "label": "Chronic liver disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-781b655e-108c-4971-bb18-6430a2134259",
+     "label": "Disorders of sex development",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a4da733e-ec4d-40f4-95b2-7b4c26f9d5b3",
+     "label": "Parasitic infections in children",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-7ccc41ef-40fe-4dca-87b6-196d1006b7d0",
+     "label": "Klinefelter syndrome",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-6ba7e30c-15a5-48af-82ca-31454ac83794",
+     "label": "Chromosomal disorders",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-39653d76-8630-4d6b-8abf-acb9412bf823",
+     "label": "Lysosomal storage disorders",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-45152edb-caa1-42d6-8f9c-1876c6387509",
+     "label": "Coeliac disease",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-0b5d7295-55a6-4cf9-a6fe-ed18c696e4f5",
+     "label": "Cystic fibrosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-d8cfdd1e-de5f-4bba-8b23-071b71578b3d",
+     "label": "Ventricular septal defect",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-0dda8502-2cab-4e35-9326-b2c42e791d22",
+     "label": "Soil-transmitted helminthiasis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-eab390b8-26af-4e12-a4b4-b89ec416eacb",
+     "label": "Giardiasis",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-79c17799-c571-4967-9df5-bf10744093cd",
      "label": "Growth and development",
      "role": "approach"
@@ -3836,6 +7111,56 @@
     {
      "conceptId": "C-119e6563-e123-4370-8dac-c0e4acdfac97",
      "label": "Nutritional assessment",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-ff23a7a1-056b-4bae-a15e-13ad0edf7867",
+     "label": "Nutrients",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-8a5e96a6-b364-4e88-8266-a0516d3f3d16",
+     "label": "Dietary counselling",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-3e73e076-2bf0-421a-894d-0165b8f4c66c",
+     "label": "Complementary feeding",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-ccc56e83-719b-41db-8752-a697db197db9",
+     "label": "Iron metabolism",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-144a5c41-0c71-44e3-9af2-1d225ebd6601",
+     "label": "National nutrition programmes",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-fa3a75f9-5867-4184-9529-d816f4d38bb4",
+     "label": "Infancy",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-355640fb-3d02-4096-8cb8-ab22cd1a17ad",
+     "label": "Food composition",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-a3e51d73-dcb4-4020-bd8e-e4d6c422d068",
+     "label": "Trace elements",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-f067ed06-f2da-4e44-8146-44ac4630c436",
+     "label": "Nutrition surveillance",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-f67ddb56-c646-4cbf-97d0-dc45811c701a",
+     "label": "Food fortification",
      "role": "approach"
     }
    ]
@@ -3885,8 +7210,48 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-f71132f4-db28-4d39-b94c-34a270098732",
+     "label": "Attention deficit hyperactivity disorder",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-4d04bcf9-456a-4ca7-9834-c8b3765677bf",
+     "label": "Inborn errors of amino acid metabolism",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-19ef01e7-291d-4b65-b08e-a50dbe778648",
+     "label": "Strabismus",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ffe60e94-e052-4374-bb90-220ba7dcd73a",
+     "label": "Spinal muscular atrophy",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-990b926a-8009-420b-90b7-8fdd028a8f9a",
+     "label": "Congenital hypothyroidism",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-90e47a98-8bb1-4cc3-a616-531be3343431",
+     "label": "Menkes disease",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-c7f60e8c-10e0-401e-804b-0403d783a2c7",
      "label": "Developmental milestones",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-0e6f39bf-a375-4247-be59-e882f8233bba",
+     "label": "Karyotyping",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-d85274d0-8ab7-4617-8cca-ead96930db4d",
+     "label": "Empathetic communication with children",
      "role": "approach"
     }
    ]
@@ -3926,6 +7291,26 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-d24ad60b-5240-4893-b67b-fbd26f855982",
+     "label": "Personality change in older adults",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-9784e465-87b3-4ecb-82f7-b317ca4461b3",
+     "label": "Thyroid disorders",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f3e6413b-ee47-423c-95ce-9dc8606d6bd3",
+     "label": "Child and adolescent psychiatric disorders",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-fc1e3a9e-f157-4738-aec9-5d1679f1b6ae",
+     "label": "Generalised anxiety disorder",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-97c53124-736d-4462-a9e6-def521e1cb36",
      "label": "Mental status examination",
      "role": "approach"
@@ -3938,6 +7323,36 @@
     {
      "conceptId": "C-2621d874-6f3e-48eb-8134-d1e7671299fb",
      "label": "Suicide risk assessment",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-8f2b319c-ddf8-4c95-b5f9-7db1ec98eb2e",
+     "label": "Adolescent health",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-064c2d8c-4b88-4130-83d9-acc225d6d75e",
+     "label": "Antidepressants",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-ce8207ee-0446-487a-a215-6c027a839a48",
+     "label": "Anxiolytics",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-1f18d243-f7d7-4dd4-ae6f-996aff688b14",
+     "label": "Mental health",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-a26ee7cb-f56f-41de-94a6-d3c820e0072d",
+     "label": "National Mental Health Programme",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-1b425423-e7c5-4d20-8a5b-68d00b170d96",
+     "label": "Electroconvulsive therapy",
      "role": "approach"
     }
    ]
@@ -3987,6 +7402,46 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-d24ad60b-5240-4893-b67b-fbd26f855982",
+     "label": "Personality change in older adults",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f3e6413b-ee47-423c-95ce-9dc8606d6bd3",
+     "label": "Child and adolescent psychiatric disorders",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ba2f6710-93b6-47a1-8db1-9b121e3d64c4",
+     "label": "Mental disorders",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-1436cbf3-a628-4342-af1f-312794343209",
+     "label": "Health problems of the elderly",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-29edd2b5-1455-4efb-9547-32fdc3b8eeed",
+     "label": "Obsessive-compulsive disorder",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-bde6bc5a-8dee-42a2-87f8-a60c9e767a49",
+     "label": "Panic disorder",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-14927ec7-db31-4a7b-a571-7f6030dbe9d4",
+     "label": "Phobic anxiety disorders",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c65604de-0ece-411d-9102-e410d868105f",
+     "label": "Alcohol use disorder",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-97c53124-736d-4462-a9e6-def521e1cb36",
      "label": "Mental status examination",
      "role": "approach"
@@ -3999,6 +7454,41 @@
     {
      "conceptId": "C-9889af75-607d-480c-9c36-12e49f6a7205",
      "label": "Mental Healthcare Act",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-3cef0dbe-e719-451b-ba08-badf7f335c68",
+     "label": "Antipsychotics",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-159ef665-2d67-46c5-bb83-e852f785b5aa",
+     "label": "Learning and memory",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-7a5fdaba-6de2-4ad1-848b-36468629711f",
+     "label": "Psychiatric symptoms",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-e10aea32-873a-4730-8ef6-61332e041007",
+     "label": "Criminal responsibility",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-363f63c7-deb0-4a60-827f-5c375ee60c9a",
+     "label": "Malingering",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-ffb1478d-d2b7-485b-ac8d-29a1b534b763",
+     "label": "Geriatric assessment",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-b81e57fd-4398-4681-a901-9c85d4a688cb",
+     "label": "Classification of mental disorders",
      "role": "approach"
     }
    ]
@@ -4058,6 +7548,71 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-81fb8f32-5ee3-4e60-99a0-6a0292389003",
+     "label": "Pica",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f7e90c8b-3cbc-41dd-aa3c-fcb4bf2ecbe7",
+     "label": "Oxidative phosphorylation",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-73157719-0c8d-44c3-b819-357c1d294850",
+     "label": "Alcohol metabolism",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-64e51ea3-c0cc-4569-81e3-a560cb6316e3",
+     "label": "Cyanide poisoning",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-216ac910-0805-4b0d-9225-103786970489",
+     "label": "Non-metallic inorganic poisoning",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-71d18036-6aea-4279-a8d6-9079a41e0dd6",
+     "label": "Toxic gas inhalation",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-31c2e0a9-1d78-4d6d-a7a3-d8eb5db029e9",
+     "label": "Occupational toxicology",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-6aabd3c3-f4f2-48bb-ba10-c9d228fdcab5",
+     "label": "Insecticides and rodenticides",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-1a29930f-1fb8-4fdd-a9a9-cb8ec446cc1c",
+     "label": "Counterfeit medicines",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c747bb84-b39c-4b49-aa43-829f44152eb4",
+     "label": "Organophosphate poisoning",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-67c3664f-6f9a-4c5b-a56d-39b4db40b6b6",
+     "label": "Aluminium phosphide poisoning",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-70e3cbdd-4f9c-46b3-a852-4d7a81915339",
+     "label": "Paracetamol poisoning",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ff723187-35a0-4f40-a8de-40d5037aa419",
+     "label": "Opioid poisoning",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-64d4948e-35f0-451f-bbd4-8d18bbac4383",
      "label": "Poisoning",
      "role": "approach"
@@ -4075,6 +7630,31 @@
     {
      "conceptId": "C-e3b8dc75-9dc1-494c-a48e-e972f7be94d6",
      "label": "Chelating agents",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-6345395e-86f2-4328-b1af-55cbc71c535d",
+     "label": "Substance use disorders",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-9840d126-a15d-4ade-87e2-32a4b24eea0f",
+     "label": "Xenobiotic metabolism",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-70ee57fa-cdb1-4801-9193-25776eb71a34",
+     "label": "Toxicology",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-9fcbc411-c305-4eb7-8605-0f23ec3f9b38",
+     "label": "Analytical toxicology",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-8c5c1001-cc15-4403-b23e-a8324b63739f",
+     "label": "NDPS Act",
      "role": "approach"
     }
    ]
@@ -4124,6 +7704,11 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-136bdd19-1b72-4962-89c0-7c5cf9d75db5",
+     "label": "Congenital adrenal hyperplasia",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-20722c22-625a-4437-8ed7-f6360aa1210a",
      "label": "Water and electrolyte balance",
      "role": "approach"
@@ -4136,6 +7721,21 @@
     {
      "conceptId": "C-c0ffa978-1ab2-4ef0-82e7-97ce978f79a9",
      "label": "Electrocardiogram",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-59d3b8ab-2a28-40b2-b49b-83288bd1bb1f",
+     "label": "Renal regulation of fluid, electrolytes and acid-base",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-d1641fbd-5e04-4dd1-8a89-6c36b330df89",
+     "label": "Acid-base buffer systems",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-7f2bca1e-aca7-43f7-ab96-383c6d37d20b",
+     "label": "Laboratory test interpretation",
      "role": "approach"
     }
    ]
@@ -4180,6 +7780,21 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-88a342a5-66f0-4e0c-ab21-f845f738629b",
+     "label": "Sudden natural death",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-d8931ee2-9a15-4193-935c-e422ca3e473c",
+     "label": "Perioperative deaths",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-9d4750a6-e312-473a-a5fd-455b5f67c8ac",
+     "label": "Suffocation",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-5e4feff5-7ba5-4dd9-89eb-0f1f8c48c5a8",
      "label": "Basic life support",
      "role": "approach"
@@ -4192,6 +7807,31 @@
     {
      "conceptId": "C-442eba27-65c5-421c-8eea-41c12b2fc784",
      "label": "Cardiopulmonary arrest",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-89e2b851-2061-4559-96d7-1d70abea88d0",
+     "label": "Advanced airway management",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-6d3ecb42-a348-4858-a703-6c80f7828a2c",
+     "label": "Intraosseous access",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-43a3023b-4f6b-4737-8cd4-504e8f2b7f32",
+     "label": "Breaking bad news",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-6eba5830-947c-44e3-b65b-fc80fc3ef56f",
+     "label": "Death",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-9e66e9cc-6cc7-4ccf-9eb2-21a8c58699d0",
+     "label": "Apparent death",
      "role": "approach"
     }
    ]
@@ -4231,6 +7871,26 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-06badb58-3b46-4aff-afb7-ecc20bb1b19d",
+     "label": "Surgical bowel disorders",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-6e6260e5-147e-4959-b78c-06316d5c2df5",
+     "label": "Anorectal disorders",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-3ab92340-6a7d-4b12-b6b6-ac0ab6ac75a6",
+     "label": "Intestinal obstruction",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ca57700e-411c-4edc-b7c2-78ea5732d4e8",
+     "label": "Hirschsprung disease",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-f56328e5-1f4d-4fe8-a4ab-8b12da5c0586",
      "label": "Abdominal examination",
      "role": "approach"
@@ -4238,6 +7898,16 @@
     {
      "conceptId": "C-3f06359c-d6a0-46bd-8dec-48782c0ac567",
      "label": "Dietary fibre",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-87838960-7444-430a-95d3-cc3452b3f898",
+     "label": "Laxatives",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-ccea7522-e731-417f-bc8e-b324b6328430",
+     "label": "Gastrointestinal motility",
      "role": "approach"
     }
    ]
@@ -4272,6 +7942,21 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-6c240ee1-1316-4f68-a4ce-d11e0f061f88",
+     "label": "Helicobacter pylori infection",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-2b4af640-c64d-4ea2-ad16-9a512561a22b",
+     "label": "Surgical disorders of the stomach",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-4dbde676-37ae-4e5c-9474-ca798380d231",
+     "label": "Hiatus hernia",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-f56328e5-1f4d-4fe8-a4ab-8b12da5c0586",
      "label": "Abdominal examination",
      "role": "approach"
@@ -4279,6 +7964,16 @@
     {
      "conceptId": "C-00117568-8807-4a1e-a557-c21e1cbd26f6",
      "label": "Antiulcer drugs",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-cbf897f0-7b70-4fcf-a7fb-059c6114bfec",
+     "label": "Gastric secretion",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-b4a16bb8-8891-40ee-8c72-0b9031631fbc",
+     "label": "Gastrointestinal hormones",
      "role": "approach"
     }
    ]
@@ -4323,6 +8018,31 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-bfe650cd-53c5-414d-9a81-746b8aefaf87",
+     "label": "Hyperosmolar hyperglycaemic state",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-299eda4c-3e59-4c29-a5b4-f10d92fcfd35",
+     "label": "Pancreatic endocrine tumours",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-dc9c4da8-e738-49fa-8d84-f3da5bee75ea",
+     "label": "Metabolic syndrome",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e7d6c4e6-f407-423b-b96b-16b3112936e5",
+     "label": "Galactose metabolism",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-2d6d91e1-191d-43a9-895a-1f1ca4bd9882",
+     "label": "Fructose metabolism",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-7ce2f2c2-f895-4182-bf0b-e8ddd9ac1e6e",
      "label": "Glycaemic tests",
      "role": "approach"
@@ -4335,6 +8055,31 @@
     {
      "conceptId": "C-9f4831ef-b337-41c7-b36b-94904f3e8507",
      "label": "Antidiabetic drugs",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-356764df-4117-4caa-91b5-8fc1326f2a5d",
+     "label": "Insulin administration",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-ffd0cfe1-f995-4a60-b23c-54553de833ed",
+     "label": "Endocrine pancreas",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-3eab92b2-84cd-4d25-bfab-9f23a344b58f",
+     "label": "Glycated haemoglobin",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-5c467b05-253b-42cb-893f-0b4008b5bed9",
+     "label": "Glycaemic index",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-0b6ee5d6-f59f-48f8-a360-6136be98bcb4",
+     "label": "Ketone bodies",
      "role": "approach"
     }
    ]
@@ -4374,6 +8119,46 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-b40c8079-2817-438a-951e-c30a9f8763a2",
+     "label": "Cervical rib",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-cd73c008-c42d-4822-849a-60d222e2433e",
+     "label": "Syringomyelia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f476b8cc-e04c-425d-88b3-7657e9a22c39",
+     "label": "Subacute combined degeneration",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-1d5d355a-37c6-4e30-91e2-bc318881dc78",
+     "label": "Brachial plexus injuries",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ab23d2f0-ec6a-4270-98d9-c499597cabbc",
+     "label": "Lepra reactions",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-499250d8-f4c9-4e99-a20e-c98b13757d8c",
+     "label": "Transient ischaemic attack",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-66fcb1a2-ca71-4c46-85fd-f443f420bec7",
+     "label": "Lumbar disc prolapse",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-2fd0f5db-cb32-4d05-9a2f-7b3241f56e08",
+     "label": "Cervical spondylosis",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-f1518627-ff04-4e62-8c35-a6cb50b83e92",
      "label": "Somatic sensation",
      "role": "approach"
@@ -4381,6 +8166,21 @@
     {
      "conceptId": "C-9d978c84-6555-496d-943f-16e358baa9fb",
      "label": "Spinal cord pathways",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-03a2de0f-c5fb-4965-855e-95b1e21f39ca",
+     "label": "Upper limb regional anatomy",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-63e2f711-f9b9-4bc5-b639-32577751f189",
+     "label": "Lower limb regional anatomy",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-6fed1710-5c0e-47ab-b713-b395720b1236",
+     "label": "Sensory receptors",
      "role": "approach"
     }
    ]
@@ -4405,6 +8205,11 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-c989876f-57a6-4045-b026-7c6000db486c",
+     "label": "Ptosis",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-05b8a337-f785-4656-b6bd-c362dbf358f6",
      "label": "Facial nerve",
      "role": "approach"
@@ -4412,6 +8217,11 @@
     {
      "conceptId": "C-d0eba639-0935-4a0b-941b-0a4bf7f19632",
      "label": "Upper and lower motor neuron lesions",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-88e3251e-1383-4271-acf2-78afd13f47d9",
+     "label": "Speech",
      "role": "approach"
     }
    ]
@@ -4446,6 +8256,21 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-4d756b70-db7d-4ed1-ac5e-4d84a2c807f8",
+     "label": "Cleft lip and palate",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-13c4bb18-d7c9-4cde-96b8-4c1122578357",
+     "label": "Head and neck cancer",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-cf915551-b4cf-4eed-b8c7-d64c4d3e916a",
+     "label": "Oral premalignant lesions",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-3a3875fe-415a-413f-a007-db97e8423af1",
      "label": "Oral cavity",
      "role": "approach"
@@ -4477,8 +8302,53 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-bc15fbe7-176f-4a72-901e-13d09232483e",
+     "label": "Urethral stricture",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-8718226b-b54e-47d9-ac1f-d0affa041b78",
+     "label": "Prostatitis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c5af2342-f45c-4764-abc5-6f0447008bdc",
+     "label": "Pelvic organ prolapse",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-4c538552-f911-4249-8d9a-dc9ba28a76f2",
+     "label": "Genital tract fistula",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-8ac890bd-4f28-484d-9e5c-5d4eea870b47",
+     "label": "Pelvic organ injuries",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ba99c840-cfa5-47f8-b0b4-2b07b7f71910",
+     "label": "Hypospadias",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-9d978c84-6555-496d-943f-16e358baa9fb",
      "label": "Spinal cord pathways",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-4fabbb9f-a122-4325-a1ba-3f223001e05d",
+     "label": "Urinary catheterisation",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-c3961b49-71aa-43f6-b446-18115817793c",
+     "label": "Micturition",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-7d985177-4042-4d61-a49a-c832fbf41e19",
+     "label": "Cystometry",
      "role": "approach"
     }
    ]
@@ -4518,8 +8388,33 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-c5af2342-f45c-4764-abc5-6f0447008bdc",
+     "label": "Pelvic organ prolapse",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-b91a4584-0883-4205-beb4-5f0e25a3d12b",
+     "label": "Genital tuberculosis",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-e64a2d68-36ab-47bb-bb3f-23b09c67a423",
+     "label": "Adenomyosis",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-ce20e759-cb42-4a66-b69d-011be60032ad",
      "label": "Menstrual cycle",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-bc89bbf2-88f1-40a0-82a4-f3d963c0beda",
+     "label": "Gynaecological history and examination",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-8549225d-6c88-4c10-ac6c-f28713795fde",
+     "label": "Minimally invasive surgery",
      "role": "approach"
     }
    ]
@@ -4559,8 +8454,58 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-9784e465-87b3-4ecb-82f7-b317ca4461b3",
+     "label": "Thyroid disorders",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-44b4af02-89ad-42b1-800c-c04f2cc4cd95",
+     "label": "Micronutrient deficiencies",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-d74b3119-eea6-4e87-9b98-0b1be519d4ef",
+     "label": "Anaemia in children",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f3e6413b-ee47-423c-95ce-9dc8606d6bd3",
+     "label": "Child and adolescent psychiatric disorders",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-dbf17f65-6684-4c17-a3fe-3a9000feff0b",
+     "label": "Leucopenia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a40ab47d-0b34-4094-b1c2-502f268421c5",
+     "label": "Obesity",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-2b6bee1e-212a-41f1-920e-ecf99016ec5e",
+     "label": "Oxidative stress",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-8a93cbc9-8ab0-424d-8926-c76a33f71e22",
+     "label": "Obstructive sleep apnoea",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-e8f4b9a7-7a43-49c5-bab5-3f4eba0bfc90",
      "label": "General physical examination",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-8e1d588b-27b8-4b2c-9117-b1c338298a39",
+     "label": "Sleep",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-1436cbf3-a628-4342-af1f-312794343209",
+     "label": "Health problems of the elderly",
      "role": "approach"
     }
    ]
@@ -4575,6 +8520,11 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-a6aa6d18-e267-4957-ae84-7bcdaf04378c",
+     "label": "Inhalation injury",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-ae462a0e-e3a5-4d12-beda-04d898c3a6cb",
      "label": "Wound care",
      "role": "approach"
@@ -4582,6 +8532,21 @@
     {
      "conceptId": "C-ca64414c-c0a3-40be-9aa0-846a1bff08f0",
      "label": "Body fluid compartments",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-075d073b-8417-446e-af88-001e69a29178",
+     "label": "Wound healing",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-4625e250-cc18-4ff8-bb6a-6b2881b9f072",
+     "label": "Surgical infections",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-b4eeff53-7601-4e90-964a-8e7a7644bc8b",
+     "label": "Skin grafts and flaps",
      "role": "approach"
     }
    ]
@@ -4621,6 +8586,36 @@
      "role": "cause"
     },
     {
+     "conceptId": "C-8c86288f-c0ac-4189-9e4f-5bda3d6cde5f",
+     "label": "Spinal anaesthesia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-1776ef32-e59f-41a2-b934-9617be598aa6",
+     "label": "Epidural anaesthesia",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f8699868-4806-474b-ad18-6357b8eeaa4f",
+     "label": "Inhalational anaesthetic agents",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a232bb28-5a0b-4606-88da-f1cb7be84cf9",
+     "label": "Intravenous anaesthetic agents",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-79f23c83-7a13-4fb6-bca4-3bf235d45e8b",
+     "label": "Local anaesthetics",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-c4c088bd-97d4-4068-b5fa-6cc5726e3ae0",
+     "label": "Metabolic response to injury",
+     "role": "cause"
+    },
+    {
      "conceptId": "C-bf874b1d-773e-4c39-a91f-d3d83df1832f",
      "label": "Post-anaesthesia care",
      "role": "approach"
@@ -4648,6 +8643,218 @@
     {
      "conceptId": "C-6d963a2b-8384-453a-861b-0db02699b55d",
      "label": "Intraoperative monitoring",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-97b94cce-538b-4f6a-a573-7cc945f91c80",
+     "label": "Perioperative care",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-ca997162-454f-4c30-963e-c387d7e72b44",
+     "label": "Day-care surgery",
+     "role": "approach"
+    }
+   ]
+  },
+  {
+   "presentationId": "labour-problems",
+   "label": "Problems in labour or leaking fluid",
+   "links": [
+    {
+     "conceptId": "C-5c1fbc95-5437-4b44-b093-7f955613be9e",
+     "label": "Abnormal labour",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-8a01ca93-6fcd-4cf0-8275-6542ea794adf",
+     "label": "Malpresentation",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-98c194e3-82d7-42ef-93d4-6b112eb45183",
+     "label": "Preterm labour",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-b12fa7b8-93d4-4442-a1d7-0d439401b403",
+     "label": "Prelabour rupture of membranes",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-21db6247-4ce3-47a0-968a-5498cb298599",
+     "label": "Post-term pregnancy",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-f2d82a38-55a8-4cf2-affc-4234b05208dc",
+     "label": "Multiple pregnancy",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-7ccfe6eb-eae4-482c-8467-f90739a9ea02",
+     "label": "Fetal growth restriction",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-de02c03d-4b77-4833-9ffb-2d035dd4ee8a",
+     "label": "Obstructed labour",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-df67580f-8e2c-4983-9bc2-cbd30eb5ad69",
+     "label": "Atonic postpartum haemorrhage",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-537c829a-d84a-41b9-b20a-47f3c42c1332",
+     "label": "Normal labour",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-0b5d49c4-c1e9-4f7f-b63d-1f7ed36e963c",
+     "label": "Mechanism of labour",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-1c424d0b-7632-4d6d-a448-4895e4bb291e",
+     "label": "Maternal pelvis and fetal skull",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-e9ec57ec-b9aa-4b42-ac2d-7e2900ed31db",
+     "label": "Pelvic assessment",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-0d71cf2d-0fd4-45aa-88c0-3db4aafb306e",
+     "label": "Induction of labour",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-0ed4438e-c1ef-4c3d-bef8-fbf0fda5485b",
+     "label": "Operative obstetrics",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-62caaf83-c236-49f1-80f7-269540cea850",
+     "label": "Caesarean section",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-fdc3f21f-1658-4ff6-ba58-5742f8ca0304",
+     "label": "Episiotomy",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-b2c24b50-46c7-4cc0-8a80-e2cad87972d8",
+     "label": "Artificial rupture of membranes",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-a0238b23-43eb-4e2a-acb4-3cf9a23983d0",
+     "label": "Gestational age calculation",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-eca502ec-bedc-401f-a58e-331cf7beb395",
+     "label": "Obstetric examination",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-12d317b3-a4db-4fe6-a94c-7ec4631fcb0c",
+     "label": "Pregnancy after caesarean section",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-b8544d1a-dbec-43d0-ac75-1a2fa592a3ff",
+     "label": "Respectful maternity care",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-8ffd9f0a-0a49-467a-b7c9-5313fd730931",
+     "label": "Tocolytics",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-1e7f5438-1294-4fb8-a786-c67797e5bd07",
+     "label": "Uterotonics",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-f324da9d-45fc-42f2-b54a-e2843363e211",
+     "label": "Parturition",
+     "role": "approach"
+    }
+   ]
+  },
+  {
+   "presentationId": "reduced-fetal-movements",
+   "label": "Reduced fetal movements or small-for-dates",
+   "links": [
+    {
+     "conceptId": "C-7ccfe6eb-eae4-482c-8467-f90739a9ea02",
+     "label": "Fetal growth restriction",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-986baddd-e0fb-4a00-9788-7574ece2bba3",
+     "label": "Intrauterine fetal death",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-d2ebc996-04b4-4ae5-833b-a7cf7302d358",
+     "label": "Hypertensive disorders of pregnancy",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-21db6247-4ce3-47a0-968a-5498cb298599",
+     "label": "Post-term pregnancy",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-a5b9f2bb-46b3-409a-9e48-17853365c1d7",
+     "label": "Rh isoimmunisation",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-2dac49aa-8431-4bc8-b4bf-1ca66c5cf67c",
+     "label": "Diabetes in pregnancy",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-ac2d8cc7-f8d7-4b98-b156-6176124aed8d",
+     "label": "Infections in pregnancy",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-019c6bf8-1740-44f3-ad17-d1eb281dde0d",
+     "label": "Medical disorders in pregnancy",
+     "role": "cause"
+    },
+    {
+     "conceptId": "C-eca502ec-bedc-401f-a58e-331cf7beb395",
+     "label": "Obstetric examination",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-59b3bb9e-f052-4b46-95e7-da13bbd43477",
+     "label": "Antenatal care",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-a0238b23-43eb-4e2a-acb4-3cf9a23983d0",
+     "label": "Gestational age calculation",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-2fcaaea4-5909-48b7-8c9a-ab152b6449bf",
+     "label": "Placenta and fetal development",
+     "role": "approach"
+    },
+    {
+     "conceptId": "C-30adbe86-8cfa-4e65-a912-76432a253168",
+     "label": "Obstetric history taking",
      "role": "approach"
     }
    ]

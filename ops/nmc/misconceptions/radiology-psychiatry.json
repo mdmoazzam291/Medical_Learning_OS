@@ -1,0 +1,18 @@
+[
+{"c":"Imaging selection","m":"CT is the best first test for every complaint.","fix":"Choose by question and safety: ultrasound for gallstones, pregnancy and children, X-ray for fractures, MRI for soft tissue and spine; follow appropriateness criteria.","k":"overgeneralisation"},
+{"c":"Radiation biology","m":"Low-dose radiation has no biological effect.","fix":"Stochastic effects (cancer, genetic) have no threshold and rise with dose; deterministic effects need a threshold.","k":"concept"},
+{"c":"Critical care patient transport","m":"A critically ill patient can be sent to CT with a porter alone.","fix":"Transfer needs stabilisation, monitoring, oxygen and a trained escort with emergency equipment.","k":"management"},
+{"c":"Radiological-pathological correlation","m":"An imaging finding alone confirms the diagnosis.","fix":"Imaging suggests; tissue diagnosis confirms many lesions; discordant findings need re-biopsy or review.","k":"overgeneralisation"},
+{"c":"ICU chest radiographs","m":"Portable AP chest films show true heart size.","fix":"AP films magnify the heart; cardiomegaly cannot be reliably judged on a supine AP film.","k":"test-interpretation"},
+{"c":"Patient preparation for imaging","m":"Contrast CT needs no checks before the scan.","fix":"Check kidney function, allergy history, metformin use, pregnancy status and fasting where needed.","k":"management","gs":true},
+{"c":"Obstetric and gynaecological imaging","m":"Transabdominal ultrasound is best in early pregnancy.","fix":"Transvaginal ultrasound sees early pregnancy and ectopic gestation better.","k":"concept"},
+{"c":"ENT imaging","m":"Plain X-rays are the main imaging for sinus disease.","fix":"CT of the paranasal sinuses is the investigation of choice before surgery; MRI for tumours and soft tissue.","k":"outdated"},
+{"c":"Imaging in medical emergencies","m":"A normal CT in the first hours rules out ischaemic stroke.","fix":"Early CT is often normal in ischaemic stroke; its main role is excluding haemorrhage before thrombolysis.","k":"test-interpretation"},
+{"c":"Imaging in surgical conditions","m":"Erect chest X-ray always shows free gas in perforation.","fix":"About a quarter of perforations show no free gas on X-ray; CT is more sensitive.","k":"test-interpretation"},
+{"c":"Paediatric imaging","m":"Children should be imaged with the same CT doses as adults.","fix":"Use ultrasound or MRI first where possible and child-sized low-dose CT protocols (ALARA).","k":"management"},
+{"c":"Breast imaging","m":"Mammography is the first test for a breast lump in a young woman.","fix":"Ultrasound is first under about 35 years because dense breasts limit mammography.","k":"management","gs":true},
+{"c":"Classification of mental disorders","m":"ICD and DSM are the same system.","fix":"ICD (WHO) is the international classification used in India; DSM (American Psychiatric Association) differs in some criteria.","k":"confusion"},
+{"c":"Psychiatric history taking","m":"Asking about suicidal thoughts can put the idea in a patient's mind.","fix":"Asking directly does not increase risk and often brings relief; always ask in a depressed or distressed patient.","k":"missed-red-flag"},
+{"c":"Mental status examination","m":"The mental status examination is the same as the history.","fix":"MSE records observations at the time of interview: appearance, behaviour, speech, mood and affect, thought, perception, cognition and insight.","k":"confusion"},
+{"c":"Stress-related disorders","m":"Post-traumatic stress disorder starts within hours of the trauma.","fix":"Acute stress reaction occurs within hours to days; PTSD symptoms persist beyond a month and may begin later.","k":"sequence-timing"}
+]

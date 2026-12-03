@@ -1,0 +1,81 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-paediatrics-cross-links-2026-11-25",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "Cross-subject links from Paediatrics concepts to existing disease concepts in other subjects that Paediatrics rows cover.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Proteinuria",
+   "concept": "Nephrotic syndrome",
+   "strength": "essential",
+   "reason": "Heavy proteinuria defines nephrotic syndrome"
+  },
+  {
+   "prerequisite": "Glomerulonephritis",
+   "concept": "Nephritic syndrome",
+   "strength": "essential",
+   "reason": "Post-streptococcal glomerulonephritis presents as nephritic syndrome"
+  },
+  {
+   "prerequisite": "Haemolytic anaemia",
+   "concept": "Thalassaemia",
+   "strength": "helpful",
+   "reason": "Thalassaemia major is the commonest inherited haemolytic anaemia in Indian children"
+  },
+  {
+   "prerequisite": "Haemolytic anaemia",
+   "concept": "Sickle cell disease",
+   "strength": "helpful",
+   "reason": "Sickle cell disease is an inherited haemolytic anaemia"
+  },
+  {
+   "prerequisite": "Haemoglobin electrophoresis",
+   "concept": "Thalassaemia",
+   "strength": "essential",
+   "reason": "Electrophoresis or HPLC confirms thalassaemia"
+  },
+  {
+   "prerequisite": "Lower respiratory tract infections in children",
+   "concept": "Pneumonia",
+   "strength": "helpful",
+   "reason": "Pneumonia is the main lower respiratory infection in children"
+  },
+  {
+   "prerequisite": "Neonatal surgical conditions",
+   "concept": "Tracheo-oesophageal fistula",
+   "strength": "helpful",
+   "reason": "TOF is a key neonatal surgical condition"
+  },
+  {
+   "prerequisite": "Neonatal surgical conditions",
+   "concept": "Anorectal malformations",
+   "strength": "helpful",
+   "reason": "Anorectal malformations are found at newborn examination"
+  },
+  {
+   "prerequisite": "Vomiting",
+   "concept": "Infantile hypertrophic pyloric stenosis",
+   "strength": "helpful",
+   "reason": "Projectile vomiting at 2–8 weeks suggests pyloric stenosis"
+  },
+  {
+   "prerequisite": "Abdominal pain in children",
+   "concept": "Intussusception",
+   "strength": "helpful",
+   "reason": "Episodic screaming abdominal pain in an infant suggests intussusception"
+  },
+  {
+   "prerequisite": "Neural tube defects",
+   "concept": "Hydrocephalus",
+   "strength": "helpful",
+   "reason": "Myelomeningocele is commonly associated with hydrocephalus"
+  },
+  {
+   "prerequisite": "Rh isoimmunisation",
+   "concept": "Neonatal hyperbilirubinaemia",
+   "strength": "helpful",
+   "reason": "Rh haemolytic disease causes early severe neonatal jaundice"
+  }
+ ]
+}

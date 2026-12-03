@@ -1,0 +1,327 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-pathology-links-2026-11-25",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "Subject linkage review of Pathology: concepts with no prerequisite or confusion link inside the subject. Links added between existing concepts only.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Heart failure",
+   "concept": "Congestion",
+   "strength": "essential",
+   "reason": "Venous congestion follows backward failure of the heart"
+  },
+  {
+   "prerequisite": "Haemorrhage",
+   "concept": "Shock",
+   "strength": "helpful",
+   "reason": "Haemorrhage causes hypovolaemic shock"
+  },
+  {
+   "prerequisite": "Infarction",
+   "concept": "Shock",
+   "strength": "helpful",
+   "reason": "Large myocardial infarction causes cardiogenic shock"
+  },
+  {
+   "prerequisite": "Immunity",
+   "concept": "Tumour immunity",
+   "strength": "essential",
+   "reason": "Tumour immunity applies immune responses to cancer"
+  },
+  {
+   "prerequisite": "Neoplasia",
+   "concept": "Tumour immunity",
+   "strength": "helpful",
+   "reason": "Tumours evade immune surveillance"
+  },
+  {
+   "prerequisite": "Immunity",
+   "concept": "Hypersensitivity reactions",
+   "strength": "essential",
+   "reason": "Hypersensitivity is an excessive immune response"
+  },
+  {
+   "prerequisite": "Immunity",
+   "concept": "HIV infection",
+   "strength": "helpful",
+   "reason": "HIV destroys CD4 T cells of adaptive immunity"
+  },
+  {
+   "prerequisite": "Host response to infection",
+   "concept": "Malaria",
+   "strength": "helpful",
+   "reason": "Malaria pathology reflects host response to parasites"
+  },
+  {
+   "prerequisite": "Anaemia",
+   "concept": "Malaria",
+   "strength": "helpful",
+   "reason": "Malaria causes haemolytic anaemia"
+  },
+  {
+   "prerequisite": "Host response to infection",
+   "concept": "Cysticercosis",
+   "strength": "helpful",
+   "reason": "Inflammation around dying cysts causes symptoms"
+  },
+  {
+   "prerequisite": "Granulomatous inflammation",
+   "concept": "Leprosy",
+   "strength": "essential",
+   "reason": "Leprosy causes granulomas varying with host immunity"
+  },
+  {
+   "prerequisite": "Host response to infection",
+   "concept": "COVID-19",
+   "strength": "helpful",
+   "reason": "COVID-19 lung damage reflects the host inflammatory response"
+  },
+  {
+   "prerequisite": "Cell cycle",
+   "concept": "Chromosomal disorders",
+   "strength": "helpful",
+   "reason": "Non-disjunction during cell division causes aneuploidy"
+  },
+  {
+   "prerequisite": "Intracellular accumulations",
+   "concept": "Lysosomal storage disorders",
+   "strength": "essential",
+   "reason": "Storage disorders accumulate undigested substrates in lysosomes"
+  },
+  {
+   "prerequisite": "Intracellular accumulations",
+   "concept": "Amyloidosis",
+   "strength": "helpful",
+   "reason": "Amyloid is an extracellular accumulation of misfolded protein"
+  },
+  {
+   "prerequisite": "Chronic inflammation",
+   "concept": "Amyloidosis",
+   "strength": "helpful",
+   "reason": "Chronic inflammation causes secondary (AA) amyloidosis"
+  },
+  {
+   "prerequisite": "Vitamins",
+   "concept": "Protein-energy malnutrition",
+   "strength": "helpful",
+   "reason": "Malnutrition often combines protein-energy and vitamin deficiencies"
+  },
+  {
+   "prerequisite": "Environmental pathology",
+   "concept": "Obesity",
+   "strength": "helpful",
+   "reason": "Obesity is an environmental and nutritional disease"
+  },
+  {
+   "prerequisite": "Haematopoiesis",
+   "concept": "Blood specimen collection",
+   "strength": "helpful",
+   "reason": "Correct collection preserves blood cells for counts"
+  },
+  {
+   "prerequisite": "Blood specimen collection",
+   "concept": "Leucocyte counts",
+   "strength": "essential",
+   "reason": "Counts depend on a correctly collected anticoagulated sample"
+  },
+  {
+   "prerequisite": "Blood specimen collection",
+   "concept": "Red cell count",
+   "strength": "essential",
+   "reason": "Counts depend on a correctly collected anticoagulated sample"
+  },
+  {
+   "prerequisite": "Haematopoiesis",
+   "concept": "Leucocyte counts",
+   "strength": "helpful",
+   "reason": "White cell counts reflect marrow production"
+  },
+  {
+   "prerequisite": "Haemoglobin",
+   "concept": "Red cell count",
+   "strength": "helpful",
+   "reason": "Red cell count with haemoglobin gives red cell indices"
+  },
+  {
+   "prerequisite": "Leucocyte counts",
+   "concept": "Leucocytosis",
+   "strength": "essential",
+   "reason": "Leucocytosis is a raised white cell count"
+  },
+  {
+   "prerequisite": "Leucocyte counts",
+   "concept": "Leucopenia",
+   "strength": "essential",
+   "reason": "Leucopenia is a low white cell count"
+  },
+  {
+   "prerequisite": "Leucocytosis",
+   "concept": "Leukaemias",
+   "strength": "helpful",
+   "reason": "Very high counts with blasts suggest leukaemia"
+  },
+  {
+   "prerequisite": "Aplastic anaemia",
+   "concept": "Leucopenia",
+   "strength": "helpful",
+   "reason": "Marrow failure causes leucopenia"
+  },
+  {
+   "prerequisite": "Lymphadenopathy",
+   "concept": "Splenomegaly",
+   "strength": "helpful",
+   "reason": "Lymphomas and infections enlarge both nodes and spleen"
+  },
+  {
+   "prerequisite": "Portal hypertension",
+   "concept": "Splenomegaly",
+   "strength": "helpful",
+   "reason": "Portal hypertension causes congestive splenomegaly"
+  },
+  {
+   "prerequisite": "Bone marrow examination",
+   "concept": "Multiple myeloma",
+   "strength": "essential",
+   "reason": "Marrow plasma cells over 10% help diagnose myeloma"
+  },
+  {
+   "prerequisite": "Bleeding disorders",
+   "concept": "Multiple myeloma",
+   "strength": "helpful",
+   "reason": "Paraprotein can impair platelet function and coagulation"
+  },
+  {
+   "prerequisite": "Semen analysis",
+   "concept": "Testicular tumours",
+   "strength": "helpful",
+   "reason": "Testicular tumours and their treatment affect semen quality"
+  },
+  {
+   "prerequisite": "Body fluid analysis",
+   "concept": "Semen analysis",
+   "strength": "helpful",
+   "reason": "Semen analysis is a body fluid test"
+  },
+  {
+   "prerequisite": "Viral hepatitis",
+   "concept": "Hepatic failure",
+   "strength": "helpful",
+   "reason": "Fulminant hepatitis causes acute liver failure"
+  },
+  {
+   "prerequisite": "Cirrhosis",
+   "concept": "Hepatic failure",
+   "strength": "essential",
+   "reason": "Decompensated cirrhosis leads to chronic liver failure"
+  },
+  {
+   "prerequisite": "Oral cancer",
+   "concept": "Oesophageal cancer",
+   "strength": "helpful",
+   "reason": "Shared risks (tobacco, alcohol) cause squamous cancers of the upper tract"
+  },
+  {
+   "prerequisite": "Dysplasia",
+   "concept": "Oesophageal cancer",
+   "strength": "helpful",
+   "reason": "Squamous dysplasia and Barrett metaplasia precede oesophageal cancer"
+  },
+  {
+   "prerequisite": "Intestinal tuberculosis",
+   "concept": "Malabsorption syndrome",
+   "strength": "helpful",
+   "reason": "Intestinal TB and other mucosal diseases cause malabsorption"
+  },
+  {
+   "prerequisite": "Inflammatory bowel disease",
+   "concept": "Malabsorption syndrome",
+   "strength": "helpful",
+   "reason": "Crohn disease of the ileum causes malabsorption"
+  },
+  {
+   "prerequisite": "Rheumatic fever",
+   "concept": "Congenital heart disease",
+   "strength": "helpful",
+   "reason": "Rheumatic and congenital heart disease are the two main structural heart diseases in Indian children"
+  },
+  {
+   "prerequisite": "Heart failure",
+   "concept": "Cardiomyopathies",
+   "strength": "helpful",
+   "reason": "Cardiomyopathies cause heart failure"
+  },
+  {
+   "prerequisite": "Kidney",
+   "concept": "Cystic kidney disease",
+   "strength": "essential",
+   "reason": "Cystic diseases arise from renal tubules"
+  },
+  {
+   "prerequisite": "Neoplasia",
+   "concept": "Testicular tumours",
+   "strength": "helpful",
+   "reason": "Testicular tumours follow general neoplasia principles"
+  },
+  {
+   "prerequisite": "Dysplasia",
+   "concept": "Penile carcinoma",
+   "strength": "helpful",
+   "reason": "Penile intraepithelial neoplasia precedes carcinoma"
+  },
+  {
+   "prerequisite": "Benign prostatic hyperplasia",
+   "concept": "Prostatitis",
+   "strength": "helpful",
+   "reason": "Prostatic enlargement and obstruction predispose to infection"
+  },
+  {
+   "prerequisite": "Neoplasia",
+   "concept": "Gestational trophoblastic disease",
+   "strength": "helpful",
+   "reason": "Molar pregnancy can progress to choriocarcinoma"
+  },
+  {
+   "prerequisite": "Chronic inflammation",
+   "concept": "Cervicitis",
+   "strength": "helpful",
+   "reason": "Chronic cervicitis is a chronic inflammation"
+  },
+  {
+   "prerequisite": "Cervicitis",
+   "concept": "Cervical cancer",
+   "strength": "helpful",
+   "reason": "Persistent HPV infection of the cervix leads to CIN and cancer"
+  },
+  {
+   "prerequisite": "Cirrhosis",
+   "concept": "Gynaecomastia",
+   "strength": "helpful",
+   "reason": "Reduced oestrogen breakdown in cirrhosis causes gynaecomastia"
+  },
+  {
+   "prerequisite": "Bone tumours",
+   "concept": "Paget disease of bone",
+   "strength": "helpful",
+   "reason": "Paget disease raises the risk of osteosarcoma"
+  },
+  {
+   "prerequisite": "Pathological calcification",
+   "concept": "Paget disease of bone",
+   "strength": "helpful",
+   "reason": "Disordered bone remodelling with raised ALP"
+  },
+  {
+   "prerequisite": "Pathological calcification",
+   "concept": "Gout",
+   "strength": "helpful",
+   "reason": "Crystal deposition in joints causes gout"
+  },
+  {
+   "prerequisite": "Osteoarthritis",
+   "concept": "Gout",
+   "strength": "helpful",
+   "reason": "Crystal arthritis and degenerative arthritis are compared in joint pain"
+  }
+ ]
+}

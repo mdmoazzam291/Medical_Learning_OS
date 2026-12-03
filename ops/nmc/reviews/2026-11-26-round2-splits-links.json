@@ -1,0 +1,261 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-round2-splits-links-2026-11-26",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed); applied after owner-approved acceptance of 29 round-2 split concepts",
+ "method": "Umbrella-to-specific and cross links for the 29 accepted round-2 split concepts. Dropped Alcohol use disorder -> Alcohol-related liver disease because it would close a loop with existing links.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Leukaemias",
+   "concept": "Acute myeloid leukaemia",
+   "strength": "essential",
+   "reason": "AML is one of the leukaemia types"
+  },
+  {
+   "prerequisite": "Leukaemias",
+   "concept": "Chronic myeloid leukaemia",
+   "strength": "essential",
+   "reason": "CML is one of the leukaemia types"
+  },
+  {
+   "prerequisite": "Leukaemias",
+   "concept": "Chronic lymphocytic leukaemia",
+   "strength": "essential",
+   "reason": "CLL is one of the leukaemia types"
+  },
+  {
+   "prerequisite": "Haematopoiesis",
+   "concept": "Acute myeloid leukaemia",
+   "strength": "helpful",
+   "reason": "Myeloid maturation explains blasts and marrow failure"
+  },
+  {
+   "prerequisite": "Haematopoiesis",
+   "concept": "Chronic myeloid leukaemia",
+   "strength": "helpful",
+   "reason": "Myeloid maturation explains the left shift"
+  },
+  {
+   "prerequisite": "Bone marrow examination",
+   "concept": "Acute myeloid leukaemia",
+   "strength": "helpful",
+   "reason": "Diagnosis rests on marrow blast count"
+  },
+  {
+   "prerequisite": "Bone tumours",
+   "concept": "Osteosarcoma",
+   "strength": "essential",
+   "reason": "Osteosarcoma is a primary bone tumour"
+  },
+  {
+   "prerequisite": "Bone tumours",
+   "concept": "Ewing sarcoma",
+   "strength": "essential",
+   "reason": "Ewing sarcoma is a primary bone tumour"
+  },
+  {
+   "prerequisite": "Bone tumours",
+   "concept": "Giant cell tumour of bone",
+   "strength": "essential",
+   "reason": "Giant cell tumour is a primary bone tumour"
+  },
+  {
+   "prerequisite": "Bone tumours",
+   "concept": "Osteochondroma",
+   "strength": "essential",
+   "reason": "Osteochondroma is the commonest benign bone tumour"
+  },
+  {
+   "prerequisite": "Osteomyelitis",
+   "concept": "Ewing sarcoma",
+   "strength": "helpful",
+   "reason": "Ewing sarcoma mimics osteomyelitis"
+  },
+  {
+   "prerequisite": "Musculoskeletal deformities",
+   "concept": "Congenital talipes equinovarus",
+   "strength": "essential",
+   "reason": "Club foot is a congenital deformity"
+  },
+  {
+   "prerequisite": "Musculoskeletal deformities",
+   "concept": "Developmental dysplasia of the hip",
+   "strength": "essential",
+   "reason": "DDH is a developmental deformity"
+  },
+  {
+   "prerequisite": "Musculoskeletal deformities",
+   "concept": "Scoliosis",
+   "strength": "essential",
+   "reason": "Scoliosis is a spinal deformity"
+  },
+  {
+   "prerequisite": "Hip joint",
+   "concept": "Developmental dysplasia of the hip",
+   "strength": "helpful",
+   "reason": "Hip anatomy explains instability tests"
+  },
+  {
+   "prerequisite": "Vertebral column",
+   "concept": "Scoliosis",
+   "strength": "helpful",
+   "reason": "Vertebral anatomy underlies curve assessment"
+  },
+  {
+   "prerequisite": "Inflammatory arthritis",
+   "concept": "Axial spondyloarthritis",
+   "strength": "essential",
+   "reason": "Axial spondyloarthritis is an inflammatory arthritis"
+  },
+  {
+   "prerequisite": "Degenerative spine disease",
+   "concept": "Lumbar disc prolapse",
+   "strength": "essential",
+   "reason": "Disc prolapse is a degenerative spine disorder"
+  },
+  {
+   "prerequisite": "Degenerative spine disease",
+   "concept": "Cervical spondylosis",
+   "strength": "essential",
+   "reason": "Cervical spondylosis is a degenerative spine disorder"
+  },
+  {
+   "prerequisite": "Vertebral column",
+   "concept": "Lumbar disc prolapse",
+   "strength": "helpful",
+   "reason": "Disc and root anatomy explain level-specific signs"
+  },
+  {
+   "prerequisite": "Rickettsial infections",
+   "concept": "Scrub typhus",
+   "strength": "essential",
+   "reason": "Scrub typhus is a rickettsial-group infection"
+  },
+  {
+   "prerequisite": "Arboviral infections",
+   "concept": "Chikungunya",
+   "strength": "essential",
+   "reason": "Chikungunya is an arboviral fever"
+  },
+  {
+   "prerequisite": "Pesticide poisoning",
+   "concept": "Organophosphate poisoning",
+   "strength": "essential",
+   "reason": "Organophosphates are the main pesticide poisons"
+  },
+  {
+   "prerequisite": "Pesticide poisoning",
+   "concept": "Aluminium phosphide poisoning",
+   "strength": "essential",
+   "reason": "Aluminium phosphide is a fumigant pesticide"
+  },
+  {
+   "prerequisite": "Cholinergic drugs",
+   "concept": "Organophosphate poisoning",
+   "strength": "essential",
+   "reason": "Acetylcholinesterase inhibition explains the toxidrome"
+  },
+  {
+   "prerequisite": "Drug poisoning",
+   "concept": "Paracetamol poisoning",
+   "strength": "essential",
+   "reason": "Paracetamol is a leading drug poisoning"
+  },
+  {
+   "prerequisite": "Drug poisoning",
+   "concept": "Opioid poisoning",
+   "strength": "essential",
+   "reason": "Opioids are a common drug poisoning"
+  },
+  {
+   "prerequisite": "Opioid analgesics",
+   "concept": "Opioid poisoning",
+   "strength": "essential",
+   "reason": "Opioid pharmacology explains toxicity and reversal"
+  },
+  {
+   "prerequisite": "Copper metabolism",
+   "concept": "Wilson disease",
+   "strength": "essential",
+   "reason": "Wilson disease is a disorder of copper excretion"
+  },
+  {
+   "prerequisite": "Copper metabolism",
+   "concept": "Menkes disease",
+   "strength": "essential",
+   "reason": "Menkes disease is a disorder of copper absorption"
+  },
+  {
+   "prerequisite": "Portal hypertension",
+   "concept": "Ascites",
+   "strength": "essential",
+   "reason": "Portal hypertension drives cirrhotic ascites"
+  },
+  {
+   "prerequisite": "Portal hypertension",
+   "concept": "Oesophageal varices",
+   "strength": "essential",
+   "reason": "Varices are portosystemic collaterals"
+  },
+  {
+   "prerequisite": "Portal venous system",
+   "concept": "Oesophageal varices",
+   "strength": "helpful",
+   "reason": "Collateral anatomy explains variceal sites"
+  },
+  {
+   "prerequisite": "Ascites",
+   "concept": "Ascitic fluid analysis",
+   "strength": "helpful",
+   "reason": "Tapping follows clinical recognition of ascites"
+  },
+  {
+   "prerequisite": "Retinal disorders",
+   "concept": "Retinal detachment",
+   "strength": "essential",
+   "reason": "Retinal detachment is a retinal disorder"
+  },
+  {
+   "prerequisite": "Retinal disorders",
+   "concept": "Hypertensive retinopathy",
+   "strength": "essential",
+   "reason": "Hypertensive retinopathy is a retinal disorder"
+  },
+  {
+   "prerequisite": "Hypertension",
+   "concept": "Hypertensive retinopathy",
+   "strength": "essential",
+   "reason": "Retinopathy is target-organ damage from hypertension"
+  },
+  {
+   "prerequisite": "Parasitic infections in children",
+   "concept": "Soil-transmitted helminthiasis",
+   "strength": "essential",
+   "reason": "Helminthiasis is a childhood parasitic infection"
+  },
+  {
+   "prerequisite": "Parasitic infections in children",
+   "concept": "Giardiasis",
+   "strength": "essential",
+   "reason": "Giardiasis is a childhood parasitic infection"
+  },
+  {
+   "prerequisite": "Substance use disorders",
+   "concept": "Alcohol use disorder",
+   "strength": "essential",
+   "reason": "Alcohol use disorder is a substance use disorder"
+  },
+  {
+   "prerequisite": "Substance use disorders",
+   "concept": "Tobacco use disorder",
+   "strength": "essential",
+   "reason": "Tobacco use disorder is a substance use disorder"
+  },
+  {
+   "prerequisite": "Alcohol use disorder",
+   "concept": "Delirium tremens",
+   "strength": "helpful",
+   "reason": "Delirium tremens is severe alcohol withdrawal"
+  }
+ ]
+}

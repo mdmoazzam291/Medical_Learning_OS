@@ -1,0 +1,555 @@
+{
+ "schemaVersion": 1,
+ "bindingId": "nmc-pediatrics-concepts-splits-v1-20261125:objective-bindings@1",
+ "batchId": "nmc-pediatrics-concepts-splits-v1-20261125",
+ "batchSha256": "deb1738d06d79ef66dc6a6accaf3dcfa8986962c79224c32b0de429399464d48",
+ "acceptance": {
+  "table": "content_concept_batch_acceptances",
+  "acceptedAt": "2026-11-25T22:52:43.823223Z",
+  "itemCount": 30,
+  "receiptPairsSha256": "f5afc6676b9dbd34046e2b7a483723ce94502fa78e4a08d9ff8f0eeda6136626"
+ },
+ "status": "bound-draft-not-in-objective-registry",
+ "learnerActivation": false,
+ "clinicalApproval": false,
+ "counts": {
+  "concepts": 30,
+  "objectives": 32
+ },
+ "concepts": [
+  {
+   "conceptKey": "nmc-concept:6d324fbade22748d",
+   "conceptId": "C-2cd97a41-bcf0-4ac0-bf28-4d3581289716",
+   "label": "Bilirubin encephalopathy",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:d955cdcced2995ca",
+   "conceptId": "C-f848c098-3058-4274-85d1-825e945fe79b",
+   "label": "Biliary atresia",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:78b5d35423566bfb",
+   "conceptId": "C-7f88e926-6f9b-4c2c-a395-c6ef0e1dc697",
+   "label": "Hyaline membrane disease",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:af99ee122c85b94f",
+   "conceptId": "C-efdea96c-1439-429f-9ec3-ed5b0e66844b",
+   "label": "Transient tachypnoea of the newborn",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:a131b87e6b5e57a2",
+   "conceptId": "C-28c642c1-dc87-45cd-bbde-8b0b2ee6eb6c",
+   "label": "Meconium aspiration syndrome",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:89ae8948244dde6a",
+   "conceptId": "C-f1549681-0491-44e3-90c8-2e33053e31c0",
+   "label": "Necrotising enterocolitis",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:17aa21f09f43197a",
+   "conceptId": "C-2837888b-40da-4dcd-8ca1-95d3790c6df5",
+   "label": "Retinopathy of prematurity",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:f1b0feb3fdb27c20",
+   "conceptId": "C-235805f1-bbd4-495e-8eb6-92431e47d73f",
+   "label": "Congenital diaphragmatic hernia",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:5d77481d2319fe46",
+   "conceptId": "C-465da3b1-c78f-4b12-9208-f1b0c48dd9b6",
+   "label": "Abdominal wall defects",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:392c110638259add",
+   "conceptId": "C-d8cfdd1e-de5f-4bba-8b23-071b71578b3d",
+   "label": "Ventricular septal defect",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:a0d1f8e4f66dfbd8",
+   "conceptId": "C-30590489-40c8-4647-b465-70c49d481568",
+   "label": "Atrial septal defect",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:f522bb6a3fe12f3e",
+   "conceptId": "C-8334510b-ceca-45d9-b7a4-e943e67c88d1",
+   "label": "Patent ductus arteriosus",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:214d4370b1cc4b17",
+   "conceptId": "C-38e9793b-6562-4bef-8649-e71ebe2bf1f5",
+   "label": "Coarctation of the aorta",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:3e08823a0204f33a",
+   "conceptId": "C-56214ca5-4acc-48b4-a681-1f10856083e5",
+   "label": "Tetralogy of Fallot",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:77ebdd1fe25cef55",
+   "conceptId": "C-5d9cefbf-5ac9-41f1-86f1-25aab102b751",
+   "label": "Transposition of the great arteries",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:0741a20f4c9d279b",
+   "conceptId": "C-b35938ca-c298-45df-9054-f8f77b543a98",
+   "label": "Bronchiolitis",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:9d99d231ffeb658f",
+   "conceptId": "C-a9dc96b6-fb8c-4fd2-b8e6-7f311878ba2d",
+   "label": "Empyema thoracis",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:c97d32163acc39ea",
+   "conceptId": "C-d1d5246e-a1fd-4383-b0ed-5c24725be7eb",
+   "label": "Measles",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:0662202f7befb3bc",
+   "conceptId": "C-4ca66baa-3721-430e-a2b4-a280596adabc",
+   "label": "Mumps",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:8cb945c3d4df7bc1",
+   "conceptId": "C-25602bdb-81a8-4c6d-87fa-de0995ae569f",
+   "label": "Rubella",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:99781ad23c0dcf8f",
+   "conceptId": "C-842e02cd-342f-41db-b240-25bb55ff7e6f",
+   "label": "Pertussis",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:bf339bcf5c15cfb7",
+   "conceptId": "C-c5df6542-237c-4b3c-b670-5ce9d3b825f8",
+   "label": "Diphtheria",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:ccb8af17ab853244",
+   "conceptId": "C-cf6a33c8-84ef-4327-a604-51122ab58dc3",
+   "label": "Tetanus",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:ca35cf34b928073f",
+   "conceptId": "C-d861a0c3-093a-47d4-a48a-b41c99827718",
+   "label": "Hereditary spherocytosis",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:ff745e8057588a26",
+   "conceptId": "C-a32a1961-154a-4638-8f1b-6204717d455c",
+   "label": "G6PD deficiency",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:bac94e2ae8f41a84",
+   "conceptId": "C-ffe60e94-e052-4374-bb90-220ba7dcd73a",
+   "label": "Spinal muscular atrophy",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:2679c28d2a93b2c1",
+   "conceptId": "C-990b926a-8009-420b-90b7-8fdd028a8f9a",
+   "label": "Congenital hypothyroidism",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:59f6fa13cb4893a1",
+   "conceptId": "C-136bdd19-1b72-4962-89c0-7c5cf9d75db5",
+   "label": "Congenital adrenal hyperplasia",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:e12b9bd2d5648666",
+   "conceptId": "C-45152edb-caa1-42d6-8f9c-1876c6387509",
+   "label": "Coeliac disease",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:bb91d9fe38ab41dd",
+   "conceptId": "C-0b5d7295-55a6-4cf9-a6fe-ed18c696e4f5",
+   "label": "Cystic fibrosis",
+   "identitySource": "batch-acceptance-receipt"
+  }
+ ],
+ "objectives": [
+  {
+   "objectiveVersionId": "lo:6d324fbade22748d:mechanism:f01bcdc2@1",
+   "conceptId": "C-2cd97a41-bcf0-4ac0-bf28-4d3581289716",
+   "conceptKey": "nmc-concept:6d324fbade22748d",
+   "referenceId": "nmc-2024-ref:4487c9512d47216b9ac7d5c1c752ac22e3bbfb58b53ae97736f0c55d67a9ee76",
+   "code": "PE19.15",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:d955cdcced2995ca:mechanism:71d87860@1",
+   "conceptId": "C-f848c098-3058-4274-85d1-825e945fe79b",
+   "conceptKey": "nmc-concept:d955cdcced2995ca",
+   "referenceId": "nmc-2024-ref:4487c9512d47216b9ac7d5c1c752ac22e3bbfb58b53ae97736f0c55d67a9ee76",
+   "code": "PE19.15",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:d955cdcced2995ca:mechanism:d7688880@1",
+   "conceptId": "C-f848c098-3058-4274-85d1-825e945fe79b",
+   "conceptKey": "nmc-concept:d955cdcced2995ca",
+   "referenceId": "nmc-2024-ref:3541dfe12898776f3e81f507da8cb3822e8682c1366b6d61121d5a0c66f604ce",
+   "code": "PE23.15",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:78b5d35423566bfb:mechanism:b3b24a78@1",
+   "conceptId": "C-7f88e926-6f9b-4c2c-a395-c6ef0e1dc697",
+   "conceptKey": "nmc-concept:78b5d35423566bfb",
+   "referenceId": "nmc-2024-ref:296f059df00514e325047decc4abd5a4f3e8d328f7fb35f3625882eea3d87ef5",
+   "code": "PE19.5",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:af99ee122c85b94f:mechanism:c83c6f2a@1",
+   "conceptId": "C-efdea96c-1439-429f-9ec3-ed5b0e66844b",
+   "conceptKey": "nmc-concept:af99ee122c85b94f",
+   "referenceId": "nmc-2024-ref:296f059df00514e325047decc4abd5a4f3e8d328f7fb35f3625882eea3d87ef5",
+   "code": "PE19.5",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:a131b87e6b5e57a2:mechanism:39647b44@1",
+   "conceptId": "C-28c642c1-dc87-45cd-bbde-8b0b2ee6eb6c",
+   "conceptKey": "nmc-concept:a131b87e6b5e57a2",
+   "referenceId": "nmc-2024-ref:296f059df00514e325047decc4abd5a4f3e8d328f7fb35f3625882eea3d87ef5",
+   "code": "PE19.5",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:89ae8948244dde6a:mechanism:6e52f53c@1",
+   "conceptId": "C-f1549681-0491-44e3-90c8-2e33053e31c0",
+   "conceptKey": "nmc-concept:89ae8948244dde6a",
+   "referenceId": "nmc-2024-ref:e669fc1aaa849920cbc97aead10bf1ae5ffac236593b415ac279842f89c88b65",
+   "code": "PE19.8",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:17aa21f09f43197a:mechanism:45e43bbb@1",
+   "conceptId": "C-2837888b-40da-4dcd-8ca1-95d3790c6df5",
+   "conceptKey": "nmc-concept:17aa21f09f43197a",
+   "referenceId": "nmc-2024-ref:84c4af836b619c87e91ba89ca71f6e9014f4b85e70fecd12b5a4d1a7c2dfba38",
+   "code": "PE19.17",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:f1b0feb3fdb27c20:mechanism:dc522748@1",
+   "conceptId": "C-235805f1-bbd4-495e-8eb6-92431e47d73f",
+   "conceptKey": "nmc-concept:f1b0feb3fdb27c20",
+   "referenceId": "nmc-2024-ref:be1f46aab2f1dea65ff5aaa13b61be515efb23e4733f6cabccc05b35405faf9c",
+   "code": "PE19.16",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:5d77481d2319fe46:mechanism:f7bf273c@1",
+   "conceptId": "C-465da3b1-c78f-4b12-9208-f1b0c48dd9b6",
+   "conceptKey": "nmc-concept:5d77481d2319fe46",
+   "referenceId": "nmc-2024-ref:be1f46aab2f1dea65ff5aaa13b61be515efb23e4733f6cabccc05b35405faf9c",
+   "code": "PE19.16",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:392c110638259add:mechanism:5ab38ea6@1",
+   "conceptId": "C-d8cfdd1e-de5f-4bba-8b23-071b71578b3d",
+   "conceptKey": "nmc-concept:392c110638259add",
+   "referenceId": "nmc-2024-ref:1b0db850192a50b56ac33c9f1e486e0e97d7f8ca49c9df9133299a1df89bbc51",
+   "code": "PE22.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:a0d1f8e4f66dfbd8:mechanism:298cf9ec@1",
+   "conceptId": "C-30590489-40c8-4647-b465-70c49d481568",
+   "conceptKey": "nmc-concept:a0d1f8e4f66dfbd8",
+   "referenceId": "nmc-2024-ref:1b0db850192a50b56ac33c9f1e486e0e97d7f8ca49c9df9133299a1df89bbc51",
+   "code": "PE22.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:f522bb6a3fe12f3e:mechanism:553458a0@1",
+   "conceptId": "C-8334510b-ceca-45d9-b7a4-e943e67c88d1",
+   "conceptKey": "nmc-concept:f522bb6a3fe12f3e",
+   "referenceId": "nmc-2024-ref:1b0db850192a50b56ac33c9f1e486e0e97d7f8ca49c9df9133299a1df89bbc51",
+   "code": "PE22.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:214d4370b1cc4b17:mechanism:17fb927d@1",
+   "conceptId": "C-38e9793b-6562-4bef-8649-e71ebe2bf1f5",
+   "conceptKey": "nmc-concept:214d4370b1cc4b17",
+   "referenceId": "nmc-2024-ref:1b0db850192a50b56ac33c9f1e486e0e97d7f8ca49c9df9133299a1df89bbc51",
+   "code": "PE22.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:3e08823a0204f33a:mechanism:9bd12851@1",
+   "conceptId": "C-56214ca5-4acc-48b4-a681-1f10856083e5",
+   "conceptKey": "nmc-concept:3e08823a0204f33a",
+   "referenceId": "nmc-2024-ref:b26d91415406d582a552b8c4e5de0954f32f3faa922c276263061d748cff18a2",
+   "code": "PE22.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:77ebdd1fe25cef55:mechanism:6e026f9d@1",
+   "conceptId": "C-5d9cefbf-5ac9-41f1-86f1-25aab102b751",
+   "conceptKey": "nmc-concept:77ebdd1fe25cef55",
+   "referenceId": "nmc-2024-ref:b26d91415406d582a552b8c4e5de0954f32f3faa922c276263061d748cff18a2",
+   "code": "PE22.2",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:0741a20f4c9d279b:procedural-skill:893ae108@1",
+   "conceptId": "C-b35938ca-c298-45df-9054-f8f77b543a98",
+   "conceptKey": "nmc-concept:0741a20f4c9d279b",
+   "referenceId": "nmc-2024-ref:d281742f40297c83d2f5e09cef88d2ccddb76b72761dcfd9dffec61d89569d7f",
+   "code": "PE25.6",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:9d99d231ffeb658f:procedural-skill:1b5c8374@1",
+   "conceptId": "C-a9dc96b6-fb8c-4fd2-b8e6-7f311878ba2d",
+   "conceptKey": "nmc-concept:9d99d231ffeb658f",
+   "referenceId": "nmc-2024-ref:d281742f40297c83d2f5e09cef88d2ccddb76b72761dcfd9dffec61d89569d7f",
+   "code": "PE25.6",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:c97d32163acc39ea:mechanism:2291fae6@1",
+   "conceptId": "C-d1d5246e-a1fd-4383-b0ed-5c24725be7eb",
+   "conceptKey": "nmc-concept:c97d32163acc39ea",
+   "referenceId": "nmc-2024-ref:b5f52f5fcef7241964f67ee663143135891a4ac76ee58bdd62155fb9d8728eac",
+   "code": "PE31.10",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:0662202f7befb3bc:mechanism:f5250434@1",
+   "conceptId": "C-4ca66baa-3721-430e-a2b4-a280596adabc",
+   "conceptKey": "nmc-concept:0662202f7befb3bc",
+   "referenceId": "nmc-2024-ref:b5f52f5fcef7241964f67ee663143135891a4ac76ee58bdd62155fb9d8728eac",
+   "code": "PE31.10",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:8cb945c3d4df7bc1:mechanism:a99273bb@1",
+   "conceptId": "C-25602bdb-81a8-4c6d-87fa-de0995ae569f",
+   "conceptKey": "nmc-concept:8cb945c3d4df7bc1",
+   "referenceId": "nmc-2024-ref:b5f52f5fcef7241964f67ee663143135891a4ac76ee58bdd62155fb9d8728eac",
+   "code": "PE31.10",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:99781ad23c0dcf8f:mechanism:34bfaa02@1",
+   "conceptId": "C-842e02cd-342f-41db-b240-25bb55ff7e6f",
+   "conceptKey": "nmc-concept:99781ad23c0dcf8f",
+   "referenceId": "nmc-2024-ref:4df168b01a7036fc03ecde67e90a36bead3a80da3f8b9f18f8d433416a14afdb",
+   "code": "PE31.11",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:bf339bcf5c15cfb7:mechanism:1819572a@1",
+   "conceptId": "C-c5df6542-237c-4b3c-b670-5ce9d3b825f8",
+   "conceptKey": "nmc-concept:bf339bcf5c15cfb7",
+   "referenceId": "nmc-2024-ref:4df168b01a7036fc03ecde67e90a36bead3a80da3f8b9f18f8d433416a14afdb",
+   "code": "PE31.11",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:ccb8af17ab853244:mechanism:6ba1241a@1",
+   "conceptId": "C-cf6a33c8-84ef-4327-a604-51122ab58dc3",
+   "conceptKey": "nmc-concept:ccb8af17ab853244",
+   "referenceId": "nmc-2024-ref:4df168b01a7036fc03ecde67e90a36bead3a80da3f8b9f18f8d433416a14afdb",
+   "code": "PE31.11",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:ca35cf34b928073f:mechanism:8f500537@1",
+   "conceptId": "C-d861a0c3-093a-47d4-a48a-b41c99827718",
+   "conceptKey": "nmc-concept:ca35cf34b928073f",
+   "referenceId": "nmc-2024-ref:34a88c3dfcbc19dbd01d16f602393735145c7a14d95887aa91143dc1e2ded5a6",
+   "code": "PE26.4",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:ff745e8057588a26:mechanism:eab349dc@1",
+   "conceptId": "C-a32a1961-154a-4638-8f1b-6204717d455c",
+   "conceptKey": "nmc-concept:ff745e8057588a26",
+   "referenceId": "nmc-2024-ref:34a88c3dfcbc19dbd01d16f602393735145c7a14d95887aa91143dc1e2ded5a6",
+   "code": "PE26.4",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:bac94e2ae8f41a84:mechanism:53c1d44e@1",
+   "conceptId": "C-ffe60e94-e052-4374-bb90-220ba7dcd73a",
+   "conceptKey": "nmc-concept:bac94e2ae8f41a84",
+   "referenceId": "nmc-2024-ref:b409558a55832fef008e68b46f71bcc20b8b98e43f470218293cab988d636c8a",
+   "code": "PE27.11",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:2679c28d2a93b2c1:mechanism:f94de797@1",
+   "conceptId": "C-990b926a-8009-420b-90b7-8fdd028a8f9a",
+   "conceptKey": "nmc-concept:2679c28d2a93b2c1",
+   "referenceId": "nmc-2024-ref:f93bdb17e78ae9729483b05772053e650005c6f9d3e2ccf88d7759af1678ce4e",
+   "code": "PE30.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:2679c28d2a93b2c1:procedural-skill:93de0455@1",
+   "conceptId": "C-990b926a-8009-420b-90b7-8fdd028a8f9a",
+   "conceptKey": "nmc-concept:2679c28d2a93b2c1",
+   "referenceId": "nmc-2024-ref:367c51ec801ff8b6cd4603811f3dcc088c77ccccf943d346184322f3caaa640a",
+   "code": "PE30.2",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:59f6fa13cb4893a1:procedural-skill:a0bfb12a@1",
+   "conceptId": "C-136bdd19-1b72-4962-89c0-7c5cf9d75db5",
+   "conceptKey": "nmc-concept:59f6fa13cb4893a1",
+   "referenceId": "nmc-2024-ref:1af66a44e50ab1f6a35c0e7c06a0915c2eaf2f350279e7d04c6af30b4da6c4b4",
+   "code": "PE30.5",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:e12b9bd2d5648666:mechanism:d2230837@1",
+   "conceptId": "C-45152edb-caa1-42d6-8f9c-1876c6387509",
+   "conceptKey": "nmc-concept:e12b9bd2d5648666",
+   "referenceId": "nmc-2024-ref:0258fc0d522a8820c3a40da696208a5811784250b7cb8938897cce08d6066ce4",
+   "code": "PE23.12",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:bb91d9fe38ab41dd:mechanism:254a26c0@1",
+   "conceptId": "C-0b5d7295-55a6-4cf9-a6fe-ed18c696e4f5",
+   "conceptKey": "nmc-concept:bb91d9fe38ab41dd",
+   "referenceId": "nmc-2024-ref:0258fc0d522a8820c3a40da696208a5811784250b7cb8938897cce08d6066ce4",
+   "code": "PE23.12",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  }
+ ]
+}

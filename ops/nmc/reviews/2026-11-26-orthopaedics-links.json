@@ -1,0 +1,315 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-orthopaedics-links-2026-11-26",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "Subject linkage review of Orthopaedics: concepts with no prerequisite link inside the subject. Links added between existing concepts only.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Trauma systems",
+   "concept": "Polytrauma resuscitation",
+   "strength": "essential",
+   "reason": "Trauma systems organise prehospital and hospital resuscitation"
+  },
+  {
+   "prerequisite": "Polytrauma resuscitation",
+   "concept": "Shock",
+   "strength": "helpful",
+   "reason": "Haemorrhagic shock is the commonest preventable trauma death"
+  },
+  {
+   "prerequisite": "Shock",
+   "concept": "Pelvic fractures",
+   "strength": "helpful",
+   "reason": "Pelvic fractures can cause major haemorrhage and shock"
+  },
+  {
+   "prerequisite": "Polytrauma resuscitation",
+   "concept": "Pelvic fractures",
+   "strength": "essential",
+   "reason": "Pelvic binder is part of circulation control in primary survey"
+  },
+  {
+   "prerequisite": "Polytrauma resuscitation",
+   "concept": "Spinal injuries",
+   "strength": "essential",
+   "reason": "Spinal protection is part of primary survey"
+  },
+  {
+   "prerequisite": "Polytrauma resuscitation",
+   "concept": "Open fractures",
+   "strength": "helpful",
+   "reason": "Open fractures are managed after life-threats are controlled"
+  },
+  {
+   "prerequisite": "Soft tissue injuries",
+   "concept": "Joint dislocations",
+   "strength": "helpful",
+   "reason": "Dislocations tear capsule and ligaments"
+  },
+  {
+   "prerequisite": "Joint dislocations",
+   "concept": "Peripheral nerve injury",
+   "strength": "helpful",
+   "reason": "Dislocations stretch nearby nerves (axillary, sciatic)"
+  },
+  {
+   "prerequisite": "Casting and splinting",
+   "concept": "Clavicle fracture",
+   "strength": "helpful",
+   "reason": "Most clavicle fractures are treated in a sling"
+  },
+  {
+   "prerequisite": "Osteoporosis",
+   "concept": "Intertrochanteric fracture",
+   "strength": "essential",
+   "reason": "Fragility fractures follow osteoporosis"
+  },
+  {
+   "prerequisite": "Osteoporosis",
+   "concept": "Femoral neck fracture",
+   "strength": "essential",
+   "reason": "Fragility fractures follow osteoporosis"
+  },
+  {
+   "prerequisite": "Osteoporosis",
+   "concept": "Proximal humerus fracture",
+   "strength": "essential",
+   "reason": "Fragility fracture of the elderly"
+  },
+  {
+   "prerequisite": "Osteoporosis",
+   "concept": "Distal radius fracture",
+   "strength": "helpful",
+   "reason": "Colles fracture is a fragility fracture"
+  },
+  {
+   "prerequisite": "Femoral neck fracture",
+   "concept": "Intertrochanteric fracture",
+   "strength": "helpful",
+   "reason": "Both are hip fractures; compare blood supply and avascular necrosis risk"
+  },
+  {
+   "prerequisite": "Non-opioid analgesics",
+   "concept": "Fracture complications",
+   "strength": "helpful",
+   "reason": "NSAIDs relieve pain but may slow bone healing"
+  },
+  {
+   "prerequisite": "Soft tissue injuries",
+   "concept": "Non-opioid analgesics",
+   "strength": "helpful",
+   "reason": "Sprains and strains are treated with simple analgesics"
+  },
+  {
+   "prerequisite": "Proximal humerus fracture",
+   "concept": "Humerus fractures",
+   "strength": "essential",
+   "reason": "Proximal humerus is one site of humerus fracture"
+  },
+  {
+   "prerequisite": "Humerus fractures",
+   "concept": "Peripheral nerve injury",
+   "strength": "helpful",
+   "reason": "Shaft fractures injure the radial nerve"
+  },
+  {
+   "prerequisite": "Humerus fractures",
+   "concept": "Forearm fractures",
+   "strength": "helpful",
+   "reason": "Upper limb fractures share principles of reduction and fixation"
+  },
+  {
+   "prerequisite": "Forearm fractures",
+   "concept": "Distal radius fracture",
+   "strength": "helpful",
+   "reason": "Distal radius is the commonest forearm fracture"
+  },
+  {
+   "prerequisite": "Casting and splinting",
+   "concept": "Distal radius fracture",
+   "strength": "essential",
+   "reason": "Most distal radius fractures are reduced and plastered"
+  },
+  {
+   "prerequisite": "Spinal injuries",
+   "concept": "Peripheral nerve injury",
+   "strength": "helpful",
+   "reason": "Spinal injuries damage roots and cord"
+  },
+  {
+   "prerequisite": "Leg and foot fractures",
+   "concept": "Ankle fractures",
+   "strength": "essential",
+   "reason": "Ankle fractures are a group of leg fractures"
+  },
+  {
+   "prerequisite": "Leg and foot fractures",
+   "concept": "Open fractures",
+   "strength": "helpful",
+   "reason": "Tibia is the commonest open fracture"
+  },
+  {
+   "prerequisite": "Open fractures",
+   "concept": "Osteomyelitis",
+   "strength": "essential",
+   "reason": "Open fractures risk bone infection"
+  },
+  {
+   "prerequisite": "Open fractures",
+   "concept": "Fracture complications",
+   "strength": "essential",
+   "reason": "Infection, non-union and compartment syndrome follow open fractures"
+  },
+  {
+   "prerequisite": "Fractures around the knee",
+   "concept": "Joint dislocations",
+   "strength": "helpful",
+   "reason": "Knee dislocations and fractures threaten the popliteal artery"
+  },
+  {
+   "prerequisite": "Femoral shaft fracture",
+   "concept": "Shock",
+   "strength": "helpful",
+   "reason": "A femoral shaft fracture can lose 1–1.5 L of blood"
+  },
+  {
+   "prerequisite": "Femoral shaft fracture",
+   "concept": "Fracture complications",
+   "strength": "helpful",
+   "reason": "Fat embolism follows long bone fractures"
+  },
+  {
+   "prerequisite": "Fractures around the knee",
+   "concept": "Femoral shaft fracture",
+   "strength": "helpful",
+   "reason": "Supracondylar femur fractures are near the knee"
+  },
+  {
+   "prerequisite": "Casting and splinting",
+   "concept": "Ankle fractures",
+   "strength": "helpful",
+   "reason": "Stable ankle fractures are treated in a cast"
+  },
+  {
+   "prerequisite": "Paediatric fractures",
+   "concept": "Humerus fractures",
+   "strength": "helpful",
+   "reason": "Supracondylar humerus is the commonest serious paediatric fracture"
+  },
+  {
+   "prerequisite": "Casting and splinting",
+   "concept": "Paediatric fractures",
+   "strength": "essential",
+   "reason": "Most children's fractures are treated non-operatively"
+  },
+  {
+   "prerequisite": "Septic arthritis",
+   "concept": "Osteomyelitis",
+   "strength": "helpful",
+   "reason": "Infection can spread between joint and metaphysis in children"
+  },
+  {
+   "prerequisite": "Osteoarticular tuberculosis",
+   "concept": "Septic arthritis",
+   "strength": "helpful",
+   "reason": "TB joint infection is chronic, unlike acute septic arthritis"
+  },
+  {
+   "prerequisite": "Osteoarticular tuberculosis",
+   "concept": "Degenerative spine disease",
+   "strength": "helpful",
+   "reason": "Spinal TB and degenerative disease both cause back pain; differentiate"
+  },
+  {
+   "prerequisite": "Inflammatory arthritis",
+   "concept": "Septic arthritis",
+   "strength": "helpful",
+   "reason": "An inflamed joint needs infection excluded"
+  },
+  {
+   "prerequisite": "Osteoporosis",
+   "concept": "Degenerative spine disease",
+   "strength": "helpful",
+   "reason": "Vertebral compression fractures cause back pain"
+  },
+  {
+   "prerequisite": "Osteomalacia and rickets",
+   "concept": "Musculoskeletal deformities",
+   "strength": "essential",
+   "reason": "Rickets causes bowing of legs and other deformities"
+  },
+  {
+   "prerequisite": "Osteomalacia and rickets",
+   "concept": "Osteoporosis",
+   "strength": "helpful",
+   "reason": "Both lower bone density; differ in mineralisation"
+  },
+  {
+   "prerequisite": "Post-polio residual paralysis",
+   "concept": "Musculoskeletal deformities",
+   "strength": "essential",
+   "reason": "Muscle imbalance causes contractures and deformities"
+  },
+  {
+   "prerequisite": "Cerebral palsy",
+   "concept": "Musculoskeletal deformities",
+   "strength": "essential",
+   "reason": "Spasticity causes contractures and deformities"
+  },
+  {
+   "prerequisite": "Peripheral nerve injury",
+   "concept": "Musculoskeletal deformities",
+   "strength": "helpful",
+   "reason": "Nerve palsies cause claw hand and foot drop"
+  },
+  {
+   "prerequisite": "Fracture complications",
+   "concept": "Prognosis counselling",
+   "strength": "helpful",
+   "reason": "Complications shape the expected outcome"
+  },
+  {
+   "prerequisite": "Informed consent",
+   "concept": "Amputation",
+   "strength": "essential",
+   "reason": "Amputation needs full informed consent"
+  },
+  {
+   "prerequisite": "Prognosis counselling",
+   "concept": "Amputation",
+   "strength": "helpful",
+   "reason": "Counselling covers rehabilitation and prosthesis"
+  },
+  {
+   "prerequisite": "Open fractures",
+   "concept": "Amputation",
+   "strength": "helpful",
+   "reason": "Severe mangled limbs may need amputation"
+  },
+  {
+   "prerequisite": "Bone tumours",
+   "concept": "Amputation",
+   "strength": "helpful",
+   "reason": "Some malignant bone tumours need amputation"
+  },
+  {
+   "prerequisite": "Prognosis counselling",
+   "concept": "Informed consent",
+   "strength": "helpful",
+   "reason": "Consent includes expected outcomes"
+  },
+  {
+   "prerequisite": "Advances in orthopaedics",
+   "concept": "Amputation",
+   "strength": "helpful",
+   "reason": "Modern prostheses and limb salvage change amputation decisions"
+  },
+  {
+   "prerequisite": "Fracture complications",
+   "concept": "Advances in orthopaedics",
+   "strength": "helpful",
+   "reason": "Newer implants and techniques aim to reduce complications"
+  }
+ ]
+}

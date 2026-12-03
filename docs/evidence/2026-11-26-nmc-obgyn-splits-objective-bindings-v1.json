@@ -1,0 +1,176 @@
+{
+ "schemaVersion": 1,
+ "bindingId": "nmc-obstetrics-gynaecology-concepts-splits-v1-20261126:objective-bindings@1",
+ "batchId": "nmc-obstetrics-gynaecology-concepts-splits-v1-20261126",
+ "batchSha256": "e775d1514419d756458101aad5907dc84dc099b67ab847e1161450883a82dc74",
+ "acceptance": {
+  "table": "content_concept_batch_acceptances",
+  "acceptedAt": "2026-11-25T23:31:52.262676Z",
+  "itemCount": 9,
+  "receiptPairsSha256": "92a7efcf48eb5280247b7d9e9ecc167be785b439068e670d3da030a143e05a33"
+ },
+ "status": "bound-draft-not-in-objective-registry",
+ "learnerActivation": false,
+ "clinicalApproval": false,
+ "counts": {
+  "concepts": 9,
+  "objectives": 9
+ },
+ "concepts": [
+  {
+   "conceptKey": "nmc-concept:11fc41b626b4ae1b",
+   "conceptId": "C-6cb65c96-1c13-4681-8c9f-fe1ad7fbb5f9",
+   "label": "Placenta praevia",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:952c4eec3424484b",
+   "conceptId": "C-55b2254f-8557-466b-a9c4-1955ce38bc97",
+   "label": "Abruptio placentae",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:30db27a9edcb5730",
+   "conceptId": "C-af93e776-f868-4527-9067-a5722524929a",
+   "label": "Pre-eclampsia",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:70ded8389e49cb5b",
+   "conceptId": "C-5a6ce9fc-ba9d-4145-81f6-83de3d5b3adb",
+   "label": "Eclampsia",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:b797ab23586f70ca",
+   "conceptId": "C-507f9fc1-d8d6-409e-8806-6572895c9896",
+   "label": "HELLP syndrome",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:bda1f29f4f97b606",
+   "conceptId": "C-df67580f-8e2c-4983-9bc2-cbd30eb5ad69",
+   "label": "Atonic postpartum haemorrhage",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:0461cfb4f0577bcf",
+   "conceptId": "C-aff266bf-6628-4ca6-a8c5-2b96ad7551d5",
+   "label": "Cervical intraepithelial neoplasia",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:ccaf34a0fa6a7de7",
+   "conceptId": "C-de02c03d-4b77-4833-9ffb-2d035dd4ee8a",
+   "label": "Obstructed labour",
+   "identitySource": "batch-acceptance-receipt"
+  },
+  {
+   "conceptKey": "nmc-concept:f0081f3d5c97f39e",
+   "conceptId": "C-dd4cc930-c8d6-43d2-b3a2-af73715acd41",
+   "label": "Puerperal sepsis",
+   "identitySource": "batch-acceptance-receipt"
+  }
+ ],
+ "objectives": [
+  {
+   "objectiveVersionId": "lo:11fc41b626b4ae1b:mechanism:34729bfa@1",
+   "conceptId": "C-6cb65c96-1c13-4681-8c9f-fe1ad7fbb5f9",
+   "conceptKey": "nmc-concept:11fc41b626b4ae1b",
+   "referenceId": "nmc-2024-ref:8270ae1505883fdc7e933197ec29f05ec4b223e15856d55e0a4c9ca87a95c8b2",
+   "code": "OG10.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:952c4eec3424484b:mechanism:97a65db3@1",
+   "conceptId": "C-55b2254f-8557-466b-a9c4-1955ce38bc97",
+   "conceptKey": "nmc-concept:952c4eec3424484b",
+   "referenceId": "nmc-2024-ref:8270ae1505883fdc7e933197ec29f05ec4b223e15856d55e0a4c9ca87a95c8b2",
+   "code": "OG10.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:30db27a9edcb5730:mechanism:7ea2cdd0@1",
+   "conceptId": "C-af93e776-f868-4527-9067-a5722524929a",
+   "conceptKey": "nmc-concept:30db27a9edcb5730",
+   "referenceId": "nmc-2024-ref:ce61fac71fdb5f0b4787eca1ac859fe750f4b4b644e08ab07437199562a73cdb",
+   "code": "OG12.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:70ded8389e49cb5b:mechanism:50c17f9d@1",
+   "conceptId": "C-5a6ce9fc-ba9d-4145-81f6-83de3d5b3adb",
+   "conceptKey": "nmc-concept:70ded8389e49cb5b",
+   "referenceId": "nmc-2024-ref:ce61fac71fdb5f0b4787eca1ac859fe750f4b4b644e08ab07437199562a73cdb",
+   "code": "OG12.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:b797ab23586f70ca:mechanism:f30dc086@1",
+   "conceptId": "C-507f9fc1-d8d6-409e-8806-6572895c9896",
+   "conceptKey": "nmc-concept:b797ab23586f70ca",
+   "referenceId": "nmc-2024-ref:ce61fac71fdb5f0b4787eca1ac859fe750f4b4b644e08ab07437199562a73cdb",
+   "code": "OG12.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:bda1f29f4f97b606:procedural-skill:62d26ee7@1",
+   "conceptId": "C-df67580f-8e2c-4983-9bc2-cbd30eb5ad69",
+   "conceptKey": "nmc-concept:bda1f29f4f97b606",
+   "referenceId": "nmc-2024-ref:68f1064e8eb1583e8dcaddcb57143658040803846b9d37143240fd89b9fd2654",
+   "code": "OG16.1",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:0461cfb4f0577bcf:mechanism:22807b07@1",
+   "conceptId": "C-aff266bf-6628-4ca6-a8c5-2b96ad7551d5",
+   "conceptKey": "nmc-concept:0461cfb4f0577bcf",
+   "referenceId": "nmc-2024-ref:65e608fb8a2022e70817dcd42e8ff6a06bf7dc2aad17aeeb19503fd2e0b83064",
+   "code": "OG33.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:ccaf34a0fa6a7de7:mechanism:3e372b08@1",
+   "conceptId": "C-de02c03d-4b77-4833-9ffb-2d035dd4ee8a",
+   "conceptKey": "nmc-concept:ccaf34a0fa6a7de7",
+   "referenceId": "nmc-2024-ref:cb9d0a69d6842d8f745aa6c6a592c74fffea44579127c37f3edf7d8659283a68",
+   "code": "OG14.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  },
+  {
+   "objectiveVersionId": "lo:f0081f3d5c97f39e:mechanism:7e481fcb@1",
+   "conceptId": "C-dd4cc930-c8d6-43d2-b3a2-af73715acd41",
+   "conceptKey": "nmc-concept:f0081f3d5c97f39e",
+   "referenceId": "nmc-2024-ref:f96da35c770c964c77ed8b44bb3846635a3fb6f4b7cb3c15f35de0fb5e2efbe8",
+   "code": "OG19.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "status": "draft"
+  }
+ ]
+}

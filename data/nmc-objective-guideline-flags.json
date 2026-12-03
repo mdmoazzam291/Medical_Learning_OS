@@ -236,6 +236,12 @@
    ]
   },
   {
+   "objectiveVersionId": "lo:30db27a9edcb5730:mechanism:7ea2cdd0@1",
+   "reasons": [
+    "criteria-or-cut-off"
+   ]
+  },
+  {
    "objectiveVersionId": "lo:30f23c2c0865b2fd:mechanism:823ac0e0@1",
    "reasons": [
     "national-programme-or-guidance",
@@ -333,6 +339,12 @@
    ]
   },
   {
+   "objectiveVersionId": "lo:4955594d204eac5a:mechanism:d0afc99b@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
    "objectiveVersionId": "lo:4a0cc433480ec2d3:mechanism:a340e1fd@1",
    "reasons": [
     "law-or-regulation"
@@ -388,6 +400,24 @@
   },
   {
    "objectiveVersionId": "lo:5338c7d57cf3273c:mechanism:850204bf@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:56491bd1c0f8740f:mechanism:920cfd6e@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:571d019aace3737d:mechanism:c497fc5f@1",
+   "reasons": [
+    "dose-or-regimen"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:572d47c4332f4778:mechanism:a3f78cd2@1",
    "reasons": [
     "national-programme-or-guidance"
    ]
@@ -472,6 +502,12 @@
    ]
   },
   {
+   "objectiveVersionId": "lo:77911dc351d6870c:mechanism:f6dc374d@1",
+   "reasons": [
+    "staging"
+   ]
+  },
+  {
    "objectiveVersionId": "lo:79ad4ff7ad4c6176:mechanism:1a2c4023@1",
    "reasons": [
     "dose-or-regimen"
@@ -544,6 +580,12 @@
    ]
   },
   {
+   "objectiveVersionId": "lo:87c8341848ea4d7e:mechanism:c5131215@1",
+   "reasons": [
+    "national-programme-or-guidance"
+   ]
+  },
+  {
    "objectiveVersionId": "lo:87edc9d7ef227360:mechanism:cf479641@1",
    "reasons": [
     "national-programme-or-guidance"
@@ -559,6 +601,12 @@
    "objectiveVersionId": "lo:89677279981dbc1c:mechanism:de26885b@1",
    "reasons": [
     "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:89ae8948244dde6a:mechanism:6e52f53c@1",
+   "reasons": [
+    "staging"
    ]
   },
   {
@@ -613,6 +661,12 @@
    "objectiveVersionId": "lo:977a4de9f60cccdd:mechanism:46864131@1",
    "reasons": [
     "national-programme-or-guidance"
+   ]
+  },
+  {
+   "objectiveVersionId": "lo:99781ad23c0dcf8f:mechanism:34bfaa02@1",
+   "reasons": [
+    "staging"
    ]
   },
   {

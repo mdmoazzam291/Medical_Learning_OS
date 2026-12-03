@@ -1,0 +1,447 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-ent-links-2026-11-26",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "Subject linkage review of ENT: concepts with no prerequisite link inside the subject. Links added between existing concepts only.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "ENT examination",
+   "concept": "Otoscopy",
+   "strength": "essential",
+   "reason": "Otoscopy is part of ear examination"
+  },
+  {
+   "prerequisite": "Otoscopy",
+   "concept": "Otomicroscopy",
+   "strength": "helpful",
+   "reason": "Otomicroscopy magnifies the otoscopic view"
+  },
+  {
+   "prerequisite": "ENT examination",
+   "concept": "Nasal endoscopy",
+   "strength": "helpful",
+   "reason": "Endoscopy extends anterior rhinoscopy"
+  },
+  {
+   "prerequisite": "ENT examination",
+   "concept": "Laryngoscopy",
+   "strength": "essential",
+   "reason": "Laryngoscopy examines the larynx"
+  },
+  {
+   "prerequisite": "ENT history taking",
+   "concept": "Ear, nose and throat",
+   "strength": "helpful",
+   "reason": "ENT symptoms frame the specialty overview"
+  },
+  {
+   "prerequisite": "Ear, nose and throat",
+   "concept": "ENT examination",
+   "strength": "helpful",
+   "reason": "Knowing ENT regions guides examination"
+  },
+  {
+   "prerequisite": "Tonsillitis",
+   "concept": "Adenotonsillar disease",
+   "strength": "essential",
+   "reason": "Recurrent tonsillitis is the main adenotonsillar disease"
+  },
+  {
+   "prerequisite": "Adenoid hypertrophy",
+   "concept": "Adenotonsillar disease",
+   "strength": "essential",
+   "reason": "Adenoid enlargement is part of adenotonsillar disease"
+  },
+  {
+   "prerequisite": "Adenotonsillar disease",
+   "concept": "Obstructive sleep apnoea",
+   "strength": "essential",
+   "reason": "Adenotonsillar hypertrophy is the commonest cause of childhood OSA"
+  },
+  {
+   "prerequisite": "Adenotonsillar disease",
+   "concept": "Tonsillectomy",
+   "strength": "essential",
+   "reason": "Recurrent disease is the main indication for tonsillectomy"
+  },
+  {
+   "prerequisite": "Hearing tests",
+   "concept": "Otosclerosis",
+   "strength": "essential",
+   "reason": "Conductive loss, Carhart notch and absent reflexes support diagnosis"
+  },
+  {
+   "prerequisite": "Deafness",
+   "concept": "Otosclerosis",
+   "strength": "helpful",
+   "reason": "Otosclerosis is a cause of progressive conductive deafness"
+  },
+  {
+   "prerequisite": "Laryngoscopy",
+   "concept": "Head and neck cancer",
+   "strength": "helpful",
+   "reason": "Endoscopy finds the primary tumour"
+  },
+  {
+   "prerequisite": "Head and neck cancer",
+   "concept": "Laryngeal cancer",
+   "strength": "essential",
+   "reason": "Laryngeal cancer is a head and neck cancer"
+  },
+  {
+   "prerequisite": "Head and neck cancer",
+   "concept": "Hypopharyngeal cancer",
+   "strength": "essential",
+   "reason": "Hypopharyngeal cancer is a head and neck cancer"
+  },
+  {
+   "prerequisite": "Head and neck cancer",
+   "concept": "Sinonasal and nasopharyngeal tumours",
+   "strength": "essential",
+   "reason": "Sinonasal and nasopharyngeal cancers are head and neck cancers"
+  },
+  {
+   "prerequisite": "ENT history taking",
+   "concept": "Informed consent",
+   "strength": "helpful",
+   "reason": "Consent follows explaining findings and options"
+  },
+  {
+   "prerequisite": "Informed consent",
+   "concept": "Tonsillectomy",
+   "strength": "helpful",
+   "reason": "ENT surgery needs informed consent"
+  },
+  {
+   "prerequisite": "Acute suppurative otitis media",
+   "concept": "Otalgia",
+   "strength": "helpful",
+   "reason": "Acute otitis media is a common cause of ear pain"
+  },
+  {
+   "prerequisite": "External ear disorders",
+   "concept": "Otalgia",
+   "strength": "helpful",
+   "reason": "Otitis externa and furunculosis cause ear pain"
+  },
+  {
+   "prerequisite": "Otalgia",
+   "concept": "ENT examination",
+   "strength": "helpful",
+   "reason": "Ear pain needs ear, throat and teeth examination for referred causes"
+  },
+  {
+   "prerequisite": "Otomicroscopy",
+   "concept": "Cholesteatoma",
+   "strength": "helpful",
+   "reason": "Otomicroscopy shows attic retraction and keratin"
+  },
+  {
+   "prerequisite": "Nasal endoscopy",
+   "concept": "Nasal polyps",
+   "strength": "helpful",
+   "reason": "Endoscopy shows and grades polyps"
+  },
+  {
+   "prerequisite": "Nasal endoscopy",
+   "concept": "Juvenile nasopharyngeal angiofibroma",
+   "strength": "helpful",
+   "reason": "Endoscopy shows a nasopharyngeal mass"
+  },
+  {
+   "prerequisite": "Laryngoscopy",
+   "concept": "Hoarseness",
+   "strength": "helpful",
+   "reason": "Hoarseness lasting over 3 weeks needs laryngoscopy"
+  },
+  {
+   "prerequisite": "Laryngoscopy",
+   "concept": "Benign laryngeal disorders",
+   "strength": "essential",
+   "reason": "Nodules, polyps and cysts are diagnosed by laryngoscopy"
+  },
+  {
+   "prerequisite": "Hearing tests",
+   "concept": "Vestibular schwannoma",
+   "strength": "essential",
+   "reason": "Asymmetric sensorineural loss raises suspicion"
+  },
+  {
+   "prerequisite": "Vestibular schwannoma",
+   "concept": "Tinnitus",
+   "strength": "helpful",
+   "reason": "Unilateral tinnitus can be the first sign"
+  },
+  {
+   "prerequisite": "External ear disorders",
+   "concept": "Cerumen impaction",
+   "strength": "helpful",
+   "reason": "Wax impaction is the commonest external ear problem"
+  },
+  {
+   "prerequisite": "Cerumen impaction",
+   "concept": "Deafness",
+   "strength": "helpful",
+   "reason": "Wax causes conductive deafness"
+  },
+  {
+   "prerequisite": "Chronic otitis media",
+   "concept": "Facial nerve palsy",
+   "strength": "helpful",
+   "reason": "Cholesteatoma can erode the facial canal"
+  },
+  {
+   "prerequisite": "Acute suppurative otitis media",
+   "concept": "Facial nerve palsy",
+   "strength": "helpful",
+   "reason": "Acute otitis media can cause facial palsy in a dehiscent canal"
+  },
+  {
+   "prerequisite": "ENT examination",
+   "concept": "Vertigo",
+   "strength": "helpful",
+   "reason": "Vertigo assessment includes ear and positional tests"
+  },
+  {
+   "prerequisite": "Vertigo",
+   "concept": "Meniere disease",
+   "strength": "essential",
+   "reason": "Meniere disease causes episodic vertigo with hearing loss"
+  },
+  {
+   "prerequisite": "Hearing tests",
+   "concept": "Meniere disease",
+   "strength": "helpful",
+   "reason": "Fluctuating low-frequency sensorineural loss"
+  },
+  {
+   "prerequisite": "Deafness",
+   "concept": "Tinnitus",
+   "strength": "helpful",
+   "reason": "Tinnitus usually accompanies hearing loss"
+  },
+  {
+   "prerequisite": "Nasal obstruction",
+   "concept": "Deviated nasal septum",
+   "strength": "helpful",
+   "reason": "Septal deviation is a common cause of nasal block"
+  },
+  {
+   "prerequisite": "Allergic rhinitis",
+   "concept": "Nasal obstruction",
+   "strength": "helpful",
+   "reason": "Mucosal swelling blocks the nose"
+  },
+  {
+   "prerequisite": "Nasal polyps",
+   "concept": "Nasal obstruction",
+   "strength": "helpful",
+   "reason": "Polyps block the nasal airway"
+  },
+  {
+   "prerequisite": "Adenoid hypertrophy",
+   "concept": "Nasal obstruction",
+   "strength": "helpful",
+   "reason": "Adenoids cause nasal block in children"
+  },
+  {
+   "prerequisite": "Deviated nasal septum",
+   "concept": "Epistaxis",
+   "strength": "helpful",
+   "reason": "Septal spurs can bleed"
+  },
+  {
+   "prerequisite": "Juvenile nasopharyngeal angiofibroma",
+   "concept": "Epistaxis",
+   "strength": "helpful",
+   "reason": "Recurrent profuse epistaxis in an adolescent boy"
+  },
+  {
+   "prerequisite": "Rhinitis",
+   "concept": "Allergic rhinitis",
+   "strength": "essential",
+   "reason": "Allergic rhinitis is a type of rhinitis"
+  },
+  {
+   "prerequisite": "Rhinitis",
+   "concept": "Vasomotor rhinitis",
+   "strength": "essential",
+   "reason": "Vasomotor rhinitis is a non-allergic rhinitis"
+  },
+  {
+   "prerequisite": "Rhinitis",
+   "concept": "Sinusitis",
+   "strength": "helpful",
+   "reason": "Rhinosinusitis often starts as rhinitis"
+  },
+  {
+   "prerequisite": "Allergic rhinitis",
+   "concept": "Nasal polyps",
+   "strength": "helpful",
+   "reason": "Chronic inflammation is linked with polyps"
+  },
+  {
+   "prerequisite": "Sinusitis",
+   "concept": "Nasal polyps",
+   "strength": "helpful",
+   "reason": "Chronic rhinosinusitis with polyps"
+  },
+  {
+   "prerequisite": "Rhinitis",
+   "concept": "Granulomatous diseases of the nose",
+   "strength": "helpful",
+   "reason": "Chronic rhinitis features overlap with granulomatous disease"
+  },
+  {
+   "prerequisite": "ENT emergencies",
+   "concept": "Head and neck trauma",
+   "strength": "helpful",
+   "reason": "Airway and bleeding in head and neck trauma are emergencies"
+  },
+  {
+   "prerequisite": "Head and neck trauma",
+   "concept": "Epistaxis",
+   "strength": "helpful",
+   "reason": "Nasal fractures cause bleeding"
+  },
+  {
+   "prerequisite": "ENT emergencies",
+   "concept": "Epistaxis",
+   "strength": "helpful",
+   "reason": "Severe epistaxis is an ENT emergency"
+  },
+  {
+   "prerequisite": "Salivary gland disorders",
+   "concept": "Facial nerve palsy",
+   "strength": "helpful",
+   "reason": "Malignant parotid tumours can paralyse the facial nerve"
+  },
+  {
+   "prerequisite": "Tonsillitis",
+   "concept": "Deep neck space infections",
+   "strength": "essential",
+   "reason": "Peritonsillar and parapharyngeal abscesses follow tonsillitis"
+  },
+  {
+   "prerequisite": "Deep neck space infections",
+   "concept": "Stridor",
+   "strength": "helpful",
+   "reason": "Retropharyngeal abscess and Ludwig angina can obstruct the airway"
+  },
+  {
+   "prerequisite": "Oesophageal disorders",
+   "concept": "Dysphagia",
+   "strength": "essential",
+   "reason": "Oesophageal disease is the main cause of dysphagia"
+  },
+  {
+   "prerequisite": "Hypopharyngeal cancer",
+   "concept": "Dysphagia",
+   "strength": "helpful",
+   "reason": "Progressive dysphagia is a key symptom"
+  },
+  {
+   "prerequisite": "Benign laryngeal disorders",
+   "concept": "Hoarseness",
+   "strength": "helpful",
+   "reason": "Nodules and polyps cause hoarseness"
+  },
+  {
+   "prerequisite": "Laryngeal cancer",
+   "concept": "Hoarseness",
+   "strength": "helpful",
+   "reason": "Glottic cancer presents early with hoarseness"
+  },
+  {
+   "prerequisite": "Laryngeal cancer",
+   "concept": "Stridor",
+   "strength": "helpful",
+   "reason": "Advanced laryngeal cancer obstructs the airway"
+  },
+  {
+   "prerequisite": "Stridor",
+   "concept": "Tracheostomy",
+   "strength": "essential",
+   "reason": "Upper airway obstruction may need tracheostomy"
+  },
+  {
+   "prerequisite": "ENT emergencies",
+   "concept": "Stridor",
+   "strength": "essential",
+   "reason": "Stridor is an airway emergency"
+  },
+  {
+   "prerequisite": "HIV infection",
+   "concept": "Deep neck space infections",
+   "strength": "helpful",
+   "reason": "Immunosuppression predisposes to severe neck infections"
+  },
+  {
+   "prerequisite": "HIV infection",
+   "concept": "Otitis media with effusion",
+   "strength": "helpful",
+   "reason": "Adenoid enlargement in HIV causes middle ear effusion"
+  },
+  {
+   "prerequisite": "Eustachian tube dysfunction",
+   "concept": "Otitis media with effusion",
+   "strength": "essential",
+   "reason": "Tube dysfunction causes middle ear effusion"
+  },
+  {
+   "prerequisite": "Otitis media with effusion",
+   "concept": "Myringotomy",
+   "strength": "essential",
+   "reason": "Persistent effusion is treated with myringotomy and grommet"
+  },
+  {
+   "prerequisite": "Chronic otitis media",
+   "concept": "Otorrhoea",
+   "strength": "essential",
+   "reason": "Chronic otitis media causes persistent discharge"
+  },
+  {
+   "prerequisite": "Chronic otitis media",
+   "concept": "Tympanoplasty",
+   "strength": "essential",
+   "reason": "Tympanoplasty repairs the perforation"
+  },
+  {
+   "prerequisite": "Cholesteatoma",
+   "concept": "Mastoidectomy",
+   "strength": "essential",
+   "reason": "Cholesteatoma needs mastoid surgery"
+  },
+  {
+   "prerequisite": "Adenoid hypertrophy",
+   "concept": "Adenoidectomy",
+   "strength": "essential",
+   "reason": "Obstructive adenoids are removed by adenoidectomy"
+  },
+  {
+   "prerequisite": "ENT investigations",
+   "concept": "Hearing tests",
+   "strength": "helpful",
+   "reason": "Audiometry is a core ENT investigation"
+  },
+  {
+   "prerequisite": "Topical ENT medicines",
+   "concept": "External ear disorders",
+   "strength": "helpful",
+   "reason": "Otitis externa is treated with topical drops"
+  },
+  {
+   "prerequisite": "Deafness",
+   "concept": "National Programme for Prevention and Control of Deafness",
+   "strength": "helpful",
+   "reason": "The programme targets the causes of deafness"
+  },
+  {
+   "prerequisite": "ENT examination",
+   "concept": "ENT surgical instruments",
+   "strength": "helpful",
+   "reason": "Instruments used in examination and surgery"
+  }
+ ]
+}

@@ -1,8 +1,9 @@
 # AI handoff — current state
 
-Checked: 2026-11-24T23:40Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
+Checked: 2026-11-26T00:05Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
 ## Owner standing instructions
+- **No git commits or pushes from 2026-11-25 05:00 IST until the owner says everything is finished.** Work only as local edits to existing files in the workspace, kept so they can be committed later. This overrides the AGENTS.md checkpoint-push rule for this period. Last pushed head: `d730a1f` on `feat/nmc-prerequisite-phase-review`. Local work is backed up as `local-changes.patch` in the claude.ai Project. When committing, set the preview URL commit in `supabase/functions/owner-api/_shared/nmc-preview.ts` and `FOUNDATION_DATA_COMMIT` in `foundation-data.js` to the new data commit (shas already updated). Local registry is @38 (3,096 objectives, 1,730 concepts) after the owner-approved Surgery splits (74 identities accepted in production 2026-11-25T16:24Z), Paediatrics splits (30 identities, 2026-11-25T22:52Z) and Medicine/OBG/Microbiology/Psychiatry/Community splits (47 identities, 2026-11-25T23:30–23:33Z) and round-2 cross-subject splits (29 identities, 2026-11-25T23:50Z).
 - **Nothing goes live until the owner says so** (2026-11-24 21:04 IST): no merges, deploys, migrations or production data writes; keep work on branches and keep the claude.ai Project map files updated.
 - Complete the NMC foundation and necessary follow-up tasks; no private-bank question import yet.
 - Faculty/clinical review is skipped by owner instruction (2026-11-17 19:29 IST). All objectives are AI-authored drafts; never describe them as clinically or faculty reviewed.

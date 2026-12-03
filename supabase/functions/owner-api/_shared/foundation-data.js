@@ -7,8 +7,8 @@ export const FOUNDATION_DATA_FILES={
  relationships:{path:'docs/evidence/2026-11-12-nmc-shared-name-relationships.json',sha256:'27faee0dc36072540323df8d36c18c052aa091a7a3c0ccdf77d7ebc2c4ad041a'},
  unified:{path:'docs/evidence/2026-11-09-nmc-unified-subject-reference-audit.json',sha256:'8f6938ee686f2bb0226f8129ea7828c8f74ee6929421fa523927de84915e38dc'},
  names:{path:'docs/evidence/2026-11-09-nmc-names-only-source-linked-draft-projection.json',sha256:'ccfe6304f0ba8d793479c59f09eb1f322a2e123260477d2dbaa93ca86373d33b'},
- pack:{path:'data/nmc-learning-foundation-drafts.json',sha256:'b5c8efe4a9f860f7c003ae4cffeb9eaed6ef2fcac742b91ca08b7b7490d7f49d'},
- overlay:{path:'data/nmc-reference-overlay.json',sha256:'2c652273d57b2886447df1d1683dc4ef765288768c10397454935717eb8935ff'},
+ pack:{path:'data/nmc-learning-foundation-drafts.json',sha256:'1d161d55b2abdfc4abf468620cd80c5f819d0c5d1efc9daa5bae22bd51009048'},
+ overlay:{path:'data/nmc-reference-overlay.json',sha256:'ebbaab18053aec7938ce61e8de2e04e2264cafa244890de9cb15406779f960d0'},
  catalogue:{path:'data/nmc-reference-catalogue.json',sha256:'8656e6e9ce902056ed60fe12a92baa1db2852ae69f76bf5f726196807ef2903f'}
 };
 let cached=null;

@@ -1193,5 +1193,5200 @@
   "a": "Peripheral nerve blocks",
   "b": "Epidural anaesthesia",
   "discriminator": "A peripheral block numbs one limb or nerve territory with little haemodynamic effect; an epidural blocks bilateral segments with sympathetic block and hypotension"
+ },
+ {
+  "a": "Heart failure",
+  "b": "Chronic kidney disease",
+  "discriminator": "Both cause oedema and breathlessness; heart failure has raised JVP, S3 and high BNP, CKD has raised creatinine, small kidneys and proteinuria"
+ },
+ {
+  "a": "Valvular heart disease",
+  "b": "Congenital heart disease",
+  "discriminator": "Valvular disease is usually acquired (rheumatic, degenerative) and presents in adults; congenital disease is a structural defect present from birth, often with a shunt"
+ },
+ {
+  "a": "Arterial pulse",
+  "b": "Jugular venous pressure",
+  "discriminator": "The arterial pulse is palpable with one outward beat; the JVP is not palpable, has two waves, falls on inspiration and rises with abdominal pressure"
+ },
+ {
+  "a": "Cardiac biomarkers",
+  "b": "Cardiac investigations",
+  "discriminator": "Biomarkers (troponin, BNP) are blood tests of injury or strain; investigations also include ECG, echo, angiography and stress tests that show rhythm and structure"
+ },
+ {
+  "a": "Basic life support",
+  "b": "Advanced life support",
+  "discriminator": "BLS is compressions, airway, breaths and AED with no equipment; ALS adds rhythm analysis, defibrillation protocols, drugs and advanced airway"
+ },
+ {
+  "a": "Coronary revascularisation",
+  "b": "Cardiac rehabilitation",
+  "discriminator": "Revascularisation restores flow (PCI or bypass); rehabilitation is the exercise, education and risk-factor programme after a cardiac event"
+ },
+ {
+  "a": "Lipid profile",
+  "b": "Lipid-lowering drugs",
+  "discriminator": "The lipid profile measures LDL, HDL, triglycerides and total cholesterol; lipid-lowering drugs (statins first) treat according to overall cardiovascular risk"
+ },
+ {
+  "a": "Pleural aspiration",
+  "b": "Pleural fluid analysis",
+  "discriminator": "Aspiration is the procedure that removes fluid; analysis classifies it (Light's criteria for exudate vs transudate, cells, ADA, culture, cytology)"
+ },
+ {
+  "a": "Fever",
+  "b": "Pyrexia of unknown origin",
+  "discriminator": "PUO is fever above 38.3°C on several occasions for 3 weeks or more without a diagnosis after initial investigation; most fevers are short and diagnosed early"
+ },
+ {
+  "a": "Fever",
+  "b": "Heat stroke",
+  "discriminator": "Fever is a raised set point from pyrogens and responds to antipyretics; heat stroke is failed heat loss with temperature above 40°C and CNS dysfunction, treated by cooling"
+ },
+ {
+  "a": "Acute febrile illness",
+  "b": "Sepsis",
+  "discriminator": "Acute febrile illness is fever of short duration; sepsis is infection with organ dysfunction (raised SOFA score) and needs urgent antibiotics and fluids"
+ },
+ {
+  "a": "Viral hepatitis",
+  "b": "Drug-induced liver injury",
+  "discriminator": "Viral hepatitis has positive viral markers and exposure history; drug-induced injury follows a new drug, has negative viral markers and improves on stopping it"
+ },
+ {
+  "a": "Alcohol-related liver disease",
+  "b": "Viral hepatitis",
+  "discriminator": "Alcohol: AST/ALT ratio above 2, raised GGT and macrocytosis with alcohol history; viral hepatitis: ALT often much higher than AST with positive serology"
+ },
+ {
+  "a": "Portal hypertension",
+  "b": "Liver disease",
+  "discriminator": "Portal hypertension is raised portal pressure (varices, ascites, splenomegaly), commonly from cirrhosis but also pre-hepatic causes with normal liver function"
+ },
+ {
+  "a": "Ascitic fluid analysis",
+  "b": "Pleural fluid analysis",
+  "discriminator": "Ascitic fluid uses SAAG (1.1 g/dL or more means portal hypertension) and neutrophils 250/mm³ or more for SBP; pleural fluid uses Light's criteria"
+ },
+ {
+  "a": "HIV infection",
+  "b": "Immune reconstitution inflammatory syndrome",
+  "discriminator": "IRIS is a paradoxical worsening of an infection weeks after starting ART as CD4 counts recover; it is not treatment failure"
+ },
+ {
+  "a": "Opportunistic infections",
+  "b": "HIV-associated malignancies",
+  "discriminator": "Opportunistic infections (PCP, toxoplasmosis, cryptococcus) are infections at low CD4; HIV malignancies (Kaposi sarcoma, lymphoma, cervical cancer) are tumours"
+ },
+ {
+  "a": "Antiretroviral drugs",
+  "b": "Antitubercular drugs",
+  "discriminator": "Rifampicin induces enzymes and lowers levels of many antiretrovirals (dolutegravir dose is doubled); start TB treatment first, then ART within weeks"
+ },
+ {
+  "a": "Joint pain",
+  "b": "Connective tissue disorders",
+  "discriminator": "Joint pain is a symptom with many causes; connective tissue disorders (SLE, scleroderma) are multisystem autoimmune diseases with joint pain plus rash, serositis and organ involvement"
+ },
+ {
+  "a": "Autoimmune serology",
+  "b": "Complete blood count",
+  "discriminator": "Serology (ANA, anti-dsDNA, RF, anti-CCP) supports a specific autoimmune diagnosis; the CBC shows cytopenias that are features, not diagnoses"
+ },
+ {
+  "a": "Arthrocentesis",
+  "b": "Radiograph interpretation",
+  "discriminator": "Arthrocentesis is the key test for septic arthritis and crystals; radiographs show chronic damage (erosions, joint space loss) and may be normal early"
+ },
+ {
+  "a": "Anaemia",
+  "b": "Haematinics",
+  "discriminator": "Anaemia is low haemoglobin with many causes; haematinics (iron, B12, folate) correct only deficiency anaemias and need the cause found first"
+ },
+ {
+  "a": "Blood transfusion",
+  "b": "Haematinics",
+  "discriminator": "Transfusion is for symptomatic or severe anaemia and acute loss; stable deficiency anaemia is treated with haematinics, not blood"
+ },
+ {
+  "a": "Renal function tests",
+  "b": "Urinalysis",
+  "discriminator": "Renal function tests (creatinine, eGFR, urea) measure filtration; urinalysis shows protein, blood, casts and infection that point to the cause"
+ },
+ {
+  "a": "Uraemia",
+  "b": "Chronic kidney disease",
+  "discriminator": "CKD is reduced kidney function for over 3 months; uraemia is the symptomatic toxic state of advanced kidney failure (pericarditis, encephalopathy, bleeding)"
+ },
+ {
+  "a": "Proteinuria",
+  "b": "Haematuria",
+  "discriminator": "Heavy proteinuria points to glomerular leak (nephrotic picture); haematuria with RBC casts points to glomerular inflammation, without casts to urinary tract bleeding"
+ },
+ {
+  "a": "Renal replacement therapy",
+  "b": "Vascular access",
+  "discriminator": "RRT is dialysis or transplant; vascular access (AV fistula, catheter) is the route for haemodialysis, planned months before it is needed"
+ },
+ {
+  "a": "Hypoglycaemia",
+  "b": "Diabetic emergencies",
+  "discriminator": "Hypoglycaemia is glucose below 70 mg/dL needing immediate glucose; DKA and HHS are hyperglycaemic emergencies needing fluids and insulin"
+ },
+ {
+  "a": "Antidiabetic drugs",
+  "b": "Insulin administration",
+  "discriminator": "Oral and injectable non-insulin drugs suit most type 2 diabetes; insulin is essential in type 1, DKA, pregnancy and when other drugs fail"
+ },
+ {
+  "a": "Capillary blood glucose monitoring",
+  "b": "Glycated haemoglobin",
+  "discriminator": "Capillary glucose is a point-in-time reading for daily dosing; HbA1c reflects average glucose over about 3 months"
+ },
+ {
+  "a": "Thyroid function tests",
+  "b": "Radioactive iodine uptake",
+  "discriminator": "TFTs (TSH, free T4) show whether the thyroid is over- or underactive; radioiodine uptake shows why (high in Graves, low in thyroiditis)"
+ },
+ {
+  "a": "Tumour markers",
+  "b": "Cancer screening",
+  "discriminator": "Most tumour markers are for monitoring known cancer, not screening; screening uses proven tests in healthy people (Pap smear, mammography, colonoscopy)"
+ },
+ {
+  "a": "Palliative care",
+  "b": "End-of-life ethics",
+  "discriminator": "Palliative care relieves symptoms from diagnosis onwards alongside treatment; end-of-life ethics covers decisions near death such as withdrawing treatment and advance directives"
+ },
+ {
+  "a": "Obesity",
+  "b": "Monogenic obesity",
+  "discriminator": "Common obesity is polygenic and environmental; monogenic obesity (leptin, MC4R defects) is severe from early childhood with hyperphagia"
+ },
+ {
+  "a": "Upper gastrointestinal endoscopy",
+  "b": "Vasoactive drugs in variceal bleeding",
+  "discriminator": "In variceal bleeding, vasoactive drugs (terlipressin, octreotide) and antibiotics start first; endoscopy with band ligation follows within 12 hours"
+ },
+ {
+  "a": "Antiulcer drugs",
+  "b": "Helicobacter pylori infection",
+  "discriminator": "PPIs heal ulcers, but H. pylori positive ulcers recur unless eradication therapy is given"
+ },
+ {
+  "a": "Lumbar puncture",
+  "b": "Cerebrospinal fluid",
+  "discriminator": "Lumbar puncture is the procedure (CT first if raised intracranial pressure is suspected); CSF analysis interprets cells, protein, glucose and organisms"
+ },
+ {
+  "a": "Antiseizure medicines",
+  "b": "Status epilepticus",
+  "discriminator": "Long-term antiseizure medicines prevent seizures; status epilepticus is an emergency treated with IV/IM benzodiazepine then a second-line IV drug"
+ },
+ {
+  "a": "Corrosive poisoning",
+  "b": "Methanol poisoning",
+  "discriminator": "Corrosives burn the oropharynx and oesophagus (no lavage or induced vomiting); methanol causes delayed visual loss and high anion gap acidosis, treated with fomepizole or ethanol and dialysis"
+ },
+ {
+  "a": "Envenomation",
+  "b": "Plant poisoning",
+  "discriminator": "Envenomation (snake, scorpion) follows a bite or sting and may need antivenom; plant poisons (datura, oleander) are swallowed and cause anticholinergic or cardiac toxicity"
+ },
+ {
+  "a": "Hypercalcaemia",
+  "b": "Hyperparathyroidism",
+  "discriminator": "Hypercalcaemia has many causes; with high or normal PTH it is primary hyperparathyroidism, with suppressed PTH think malignancy or vitamin D excess"
+ },
+ {
+  "a": "Falls in older adults",
+  "b": "Fragility fractures",
+  "discriminator": "Falls are the event; fragility fractures follow low-energy falls because of osteoporosis, so both falls risk and bone health are treated"
+ },
+ {
+  "a": "Malnutrition in older adults",
+  "b": "Protein-energy malnutrition",
+  "discriminator": "Malnutrition in older adults comes from appetite, dentition, illness and isolation; protein-energy malnutrition usually means childhood marasmus or kwashiorkor"
+ },
+ {
+  "a": "Urinary tract infection",
+  "b": "Visceral abscesses",
+  "discriminator": "UTI has dysuria, frequency and pyuria; a renal or perinephric abscess gives persisting fever and loin pain despite antibiotics and needs imaging and drainage"
+ },
+ {
+  "a": "Rabies",
+  "b": "Clostridial infections",
+  "discriminator": "Rabies follows an animal bite with hydrophobia and almost always fatal encephalitis; tetanus (Clostridium tetani) follows wound contamination with trismus and spasms while fully conscious"
+ },
+ {
+  "a": "Arboviral infections",
+  "b": "Rickettsial infections",
+  "discriminator": "Dengue has thrombocytopenia, leucopenia and capillary leak, no eschar; scrub typhus often has an eschar and responds to doxycycline"
+ },
+ {
+  "a": "Drug-resistant tuberculosis",
+  "b": "Pulmonary tuberculosis",
+  "discriminator": "Suspect drug resistance after previous treatment, contact with resistant TB or failure to convert; NAAT detects rifampicin resistance at diagnosis"
+ },
+ {
+  "a": "Tuberculin skin test",
+  "b": "BCG vaccine",
+  "discriminator": "The tuberculin test detects TB infection (can be falsely positive after BCG); BCG is a live vaccine that protects children against severe TB"
+ },
+ {
+  "a": "Cysticercosis",
+  "b": "Epilepsy",
+  "discriminator": "Neurocysticercosis is a leading cause of acquired seizures in India; imaging shows cysts or calcifications, unlike primary epilepsy"
+ },
+ {
+  "a": "Pulmonary function tests",
+  "b": "Peak expiratory flow measurement",
+  "discriminator": "Spirometry confirms the diagnosis (FEV1/FVC); peak flow is a simple bedside measure to monitor asthma variability and control"
+ },
+ {
+  "a": "Patient confidentiality",
+  "b": "Medical records",
+  "discriminator": "Confidentiality is the duty not to disclose; medical records are the documents that must be accurate and kept, and shared only with consent or legal requirement"
+ },
+ {
+  "a": "Shared decision-making",
+  "b": "Advance directives",
+  "discriminator": "Shared decisions are made now with a capable patient; an advance directive records wishes for a future time when the patient lacks capacity"
+ },
+ {
+  "a": "Research ethics",
+  "b": "Medical ethics",
+  "discriminator": "Research ethics governs studies (ethics committee approval, consent for research); medical ethics governs routine care of individual patients"
+ },
+ {
+  "a": "Wound healing",
+  "b": "Wound care",
+  "discriminator": "Wound healing is the biology (primary vs secondary intention, phases); wound care is what the clinician does (cleaning, debridement, closure, dressings)"
+ },
+ {
+  "a": "Surgical infections",
+  "b": "Skin and soft tissue infections",
+  "discriminator": "Surgical site infection follows an operation within 30 days (90 with implants); community skin infections (cellulitis, abscess) arise without surgery"
+ },
+ {
+  "a": "Clinical audit",
+  "b": "Research methodology",
+  "discriminator": "Audit checks practice against an existing standard; research tests a hypothesis to create new knowledge and needs ethics approval"
+ },
+ {
+  "a": "Blood products",
+  "b": "Perioperative fluid therapy",
+  "discriminator": "Crystalloids restore volume; blood products (red cells, plasma, platelets) replace oxygen-carrying capacity or clotting factors"
+ },
+ {
+  "a": "Preoperative assessment",
+  "b": "Investigations in surgical patients",
+  "discriminator": "Preoperative assessment is the whole fitness review (history, ASA, airway, drugs); investigations are only the tests chosen from it"
+ },
+ {
+  "a": "Pain management",
+  "b": "Anaesthesiology",
+  "discriminator": "Anaesthesia removes sensation for the operation; pain management continues before and after, using multimodal analgesia"
+ },
+ {
+  "a": "Day-care surgery",
+  "b": "Minimally invasive surgery",
+  "discriminator": "Day-care is an admission pathway (home the same day); minimally invasive is an operative technique; many but not all laparoscopic cases are day cases"
+ },
+ {
+  "a": "Surgical safety checklist",
+  "b": "Informed consent",
+  "discriminator": "Consent is the patient's agreement after explanation; the checklist is the team's check in theatre that the right patient, site and procedure are confirmed"
+ },
+ {
+  "a": "Malnutrition in surgical patients",
+  "b": "Nutritional support",
+  "discriminator": "Malnutrition is the state identified by screening; nutritional support (enteral or parenteral) is the treatment"
+ },
+ {
+  "a": "Organ transplantation",
+  "b": "Transplant rejection",
+  "discriminator": "Transplantation is the procedure and its matching; rejection is the recipient's immune attack on the graft"
+ },
+ {
+  "a": "Organ donation",
+  "b": "Organ transplantation",
+  "discriminator": "Donation covers consent, brain death certification and the law (THOA); transplantation covers recipient surgery and immunosuppression"
+ },
+ {
+  "a": "Aseptic technique",
+  "b": "Biomedical waste management",
+  "discriminator": "Asepsis prevents contamination of the patient; waste management prevents infection spreading from used materials to staff and community"
+ },
+ {
+  "a": "Surgical incisions and instruments",
+  "b": "Sutures and knots",
+  "discriminator": "Incisions and instruments are about opening and handling tissue; sutures and knots are about closing it"
+ },
+ {
+  "a": "Prehospital trauma care",
+  "b": "Mass disaster management",
+  "discriminator": "Prehospital care treats one patient by the primary survey; mass disaster management triages many patients to do the most good for the most people"
+ },
+ {
+  "a": "Glasgow Coma Scale",
+  "b": "Head injury",
+  "discriminator": "GCS measures conscious level (3–15); head injury severity also needs CT findings and pupils, and GCS falls with any cause of coma"
+ },
+ {
+  "a": "Chest trauma",
+  "b": "Shock",
+  "discriminator": "Shock after chest trauma may be obstructive (tension pneumothorax, tamponade) rather than haemorrhagic; neck veins are distended in obstructive shock"
+ },
+ {
+  "a": "Skin tumours",
+  "b": "Head and neck cancer",
+  "discriminator": "Skin tumours (BCC, SCC, melanoma) arise from skin; most head and neck cancers are squamous cancers of the oral cavity, pharynx and larynx mucosa"
+ },
+ {
+  "a": "Salivary gland disorders",
+  "b": "Lymphadenopathy",
+  "discriminator": "A parotid swelling lifts the ear lobe and lies in front of and below the ear; a node is usually in a chain and mobile"
+ },
+ {
+  "a": "Examination of a swelling",
+  "b": "Lymphatic system examination",
+  "discriminator": "Swelling examination describes one lump in detail; lymphatic examination surveys all node groups, liver and spleen"
+ },
+ {
+  "a": "Thyroid gland",
+  "b": "Parathyroid glands",
+  "discriminator": "The thyroid makes T3, T4 and calcitonin; the parathyroids behind it make PTH and are at risk during thyroidectomy"
+ },
+ {
+  "a": "Adrenal gland",
+  "b": "Adrenal tumours",
+  "discriminator": "The gland's normal zones make aldosterone, cortisol, androgens and catecholamines; tumours over- or under-produce one of these or are non-functioning"
+ },
+ {
+  "a": "Pancreatic endocrine tumours",
+  "b": "Adrenal tumours",
+  "discriminator": "Pancreatic endocrine tumours make insulin, gastrin or glucagon; adrenal tumours make aldosterone, cortisol or catecholamines; both feature in MEN syndromes"
+ },
+ {
+  "a": "Breast",
+  "b": "Breast examination",
+  "discriminator": "Breast anatomy (quadrants, lymph drainage) explains where to feel and which nodes to check during the examination"
+ },
+ {
+  "a": "Cardiac surgery",
+  "b": "Coronary revascularisation",
+  "discriminator": "Cardiac surgery is the whole field (valves, congenital, aorta); revascularisation is restoring coronary flow by PCI or bypass"
+ },
+ {
+  "a": "Mediastinal disorders",
+  "b": "Lung carcinoma",
+  "discriminator": "Mediastinal masses lie between the lungs and are graded by compartment; lung carcinoma arises in the lung but can spread to mediastinal nodes"
+ },
+ {
+  "a": "Peripheral vascular examination",
+  "b": "Peripheral arterial disease",
+  "discriminator": "The examination (pulses, ABPI, Buerger test) is how arterial disease is detected and graded"
+ },
+ {
+  "a": "Amputation",
+  "b": "Gangrene",
+  "discriminator": "Gangrene is tissue death; amputation is one treatment, chosen at a level where tissue will heal"
+ },
+ {
+  "a": "Lower limb venous system",
+  "b": "Varicose veins",
+  "discriminator": "Normal flow is superficial to deep through valved perforators; varicose veins result when these valves fail"
+ },
+ {
+  "a": "Lymphadenopathy",
+  "b": "Lymphoedema",
+  "discriminator": "Lymphadenopathy is enlarged nodes; lymphoedema is limb swelling from blocked lymph drainage"
+ },
+ {
+  "a": "Liver",
+  "b": "Biliary tract disease",
+  "discriminator": "Liver disease raises transaminases (hepatocellular); biliary obstruction raises ALP and GGT with conjugated bilirubin"
+ },
+ {
+  "a": "Spleen",
+  "b": "Splenomegaly",
+  "discriminator": "The spleen is the organ (anatomy, function, splenectomy); splenomegaly is its enlargement, felt moving toward the right iliac fossa with a notch"
+ },
+ {
+  "a": "Retroperitoneal and mesenteric lesions",
+  "b": "Surgical bowel disorders",
+  "discriminator": "Retroperitoneal and mesenteric lesions present as deep masses; bowel disorders present with obstruction, bleeding or perforation"
+ },
+ {
+  "a": "Oesophagus",
+  "b": "Stomach",
+  "discriminator": "The oesophagus has no serosa and squamous lining; the stomach has serosa and acid-secreting glandular mucosa"
+ },
+ {
+  "a": "Oesophageal disorders",
+  "b": "Gastro-oesophageal reflux disease",
+  "discriminator": "Reflux causes heartburn and regurgitation; achalasia and cancer cause dysphagia; Barrett oesophagus links long-standing reflux to adenocarcinoma"
+ },
+ {
+  "a": "Surgical disorders of the stomach",
+  "b": "Peptic ulcer disease",
+  "discriminator": "Most peptic ulcers are treated medically; surgery is for complications (perforation, bleeding not controlled endoscopically, outlet obstruction) and gastric cancer"
+ },
+ {
+  "a": "Abdominal examination",
+  "b": "Digital rectal examination",
+  "discriminator": "Abdominal examination covers the abdomen, hernial orifices and genitalia; DRE examines the rectum, anal canal and prostate and completes it"
+ },
+ {
+  "a": "Small and large intestine",
+  "b": "Surgical bowel disorders",
+  "discriminator": "Small vs large bowel differ in X-ray pattern, blood supply and contents; obstruction is classified by which level is blocked"
+ },
+ {
+  "a": "Rectum and anal canal",
+  "b": "Anorectal disorders",
+  "discriminator": "The dentate line separates painless (above) from painful (below) conditions; this explains why internal haemorrhoids bleed painlessly but fissures hurt"
+ },
+ {
+  "a": "Anorectal disorders",
+  "b": "Colorectal carcinoma",
+  "discriminator": "Haemorrhoids and fissures give bright red blood on paper; cancer gives altered bowel habit, dark or mixed blood, weight loss and anaemia"
+ },
+ {
+  "a": "Hydronephrosis",
+  "b": "Urolithiasis",
+  "discriminator": "Hydronephrosis is dilatation of the collecting system; a stone is one cause, others are strictures, PUJ obstruction and tumours"
+ },
+ {
+  "a": "Renal tumours",
+  "b": "Urothelial carcinoma",
+  "discriminator": "Renal cell carcinoma arises from the renal tubules (solid kidney mass); urothelial carcinoma arises from the lining of pelvis, ureter or bladder (filling defect)"
+ },
+ {
+  "a": "Urethral stricture",
+  "b": "Benign prostatic hyperplasia",
+  "discriminator": "Stricture: younger man, history of trauma or infection, thin stream; BPH: older man, enlarged smooth prostate on DRE"
+ },
+ {
+  "a": "Prostatitis",
+  "b": "Urinary tract infection",
+  "discriminator": "Prostatitis adds perineal pain and a tender boggy prostate and needs longer antibiotics (weeks); simple cystitis needs days"
+ },
+ {
+  "a": "Penile carcinoma",
+  "b": "Phimosis and paraphimosis",
+  "discriminator": "Phimosis is a risk factor; a hidden lesion under a non-retractile foreskin may be carcinoma, so examine fully"
+ },
+ {
+  "a": "Undescended testis",
+  "b": "Testis and epididymis",
+  "discriminator": "Normal descent takes the testis through the inguinal canal into the scrotum; an undescended testis stops along this path and cannot be brought down (unlike a retractile testis, which can)"
+ },
+ {
+  "a": "Congenital urinary tract anomalies",
+  "b": "Reflux nephropathy",
+  "discriminator": "Vesicoureteric reflux is one congenital anomaly; reflux nephropathy is the renal scarring it causes with infection; other anomalies (PUJ obstruction, valves) cause obstruction instead"
+ },
+ {
+  "a": "Burns",
+  "b": "Soft tissue injuries",
+  "discriminator": "Burns are graded by depth and %TBSA and need fluid by formula; mechanical soft tissue injuries are graded by wound type and contamination"
+ },
+ {
+  "a": "Metabolic response to injury",
+  "b": "Sepsis",
+  "discriminator": "Fever, tachycardia and leucocytosis in the first 1–2 days after surgery are often the normal stress response; persisting or later features suggest infection"
+ },
+ {
+  "a": "Perioperative care",
+  "b": "Preoperative assessment",
+  "discriminator": "Preoperative assessment is before surgery; perioperative care spans before, during and after, including ERAS, fluids, analgesia and early mobilisation"
+ },
+ {
+  "a": "Prognosis counselling",
+  "b": "Diagnostic test counselling",
+  "discriminator": "Test counselling is before or after a test about what it means; prognosis counselling discusses the likely course of a confirmed disease"
+ },
+ {
+  "a": "Injury report",
+  "b": "Medical testimony",
+  "discriminator": "The injury report is the written record made at examination; medical testimony is the doctor's evidence in court, which relies on that report"
+ },
+ {
+  "a": "Doctor-patient relationship",
+  "b": "Professional conduct",
+  "discriminator": "The relationship is how doctor and patient decide together; professional conduct is the regulatory standard (NMC) the doctor must follow"
+ },
+ {
+  "a": "Minor surgical procedures",
+  "b": "Surgical incisions and instruments",
+  "discriminator": "Minor procedures (abscess drainage, excision of cysts) apply the basic incisions and instruments"
+ },
+ {
+  "a": "Cleft lip and palate",
+  "b": "Congenital heart disease",
+  "discriminator": "Both are common congenital anomalies; cleft is repaired by age 1 year, and associated syndromes (e.g. 22q11 deletion) can link cleft palate with heart defects"
+ },
+ {
+  "a": "Breast examination",
+  "b": "Benign breast disease",
+  "discriminator": "Fibroadenomas are smooth and very mobile; cancers are hard, irregular and fixed, but every lump needs triple assessment"
+ },
+ {
+  "a": "Digital rectal examination",
+  "b": "Benign prostatic hyperplasia",
+  "discriminator": "On DRE, BPH feels smooth, rubbery and enlarged with a preserved median groove; cancer feels hard and nodular"
+ },
+ {
+  "a": "Haemorrhoids",
+  "b": "Anal fissure",
+  "discriminator": "Haemorrhoids bleed painlessly with prolapse; fissure causes sharp pain on defecation with a little blood and a sentinel tag"
+ },
+ {
+  "a": "Fistula-in-ano",
+  "b": "Pilonidal sinus",
+  "discriminator": "Fistula-in-ano connects to the anal canal near the anus; pilonidal sinus lies in the natal cleft over the sacrum with hair in the pits"
+ },
+ {
+  "a": "Liver abscess",
+  "b": "Hydatid disease",
+  "discriminator": "Abscess is febrile and tender with a fluid collection; hydatid cyst is often painless with daughter cysts or a water-lily sign"
+ },
+ {
+  "a": "Intussusception",
+  "b": "Infantile hypertrophic pyloric stenosis",
+  "discriminator": "Pyloric stenosis: 2–8 weeks, non-bilious projectile vomiting, olive mass; intussusception: 6–18 months, colic, red currant jelly stool"
+ },
+ {
+  "a": "Volvulus",
+  "b": "Intestinal obstruction",
+  "discriminator": "Volvulus is a twisted closed loop with early risk of gangrene; most small bowel obstruction is adhesive and often settles with conservative care"
+ },
+ {
+  "a": "Cholangiocarcinoma",
+  "b": "Pancreatic carcinoma",
+  "discriminator": "Both cause painless obstructive jaundice; imaging locates the stricture in the bile duct or the mass in the pancreatic head"
+ },
+ {
+  "a": "Oesophageal cancer",
+  "b": "Oesophageal disorders",
+  "discriminator": "Cancer gives progressive dysphagia, solids first, with weight loss; benign disorders (achalasia, reflux stricture) have longer histories"
+ },
+ {
+  "a": "Hypertrophic scars and keloids",
+  "b": "Wound healing",
+  "discriminator": "Normal remodelling flattens the scar over a year; excess collagen gives a hypertrophic scar or keloid"
+ },
+ {
+  "a": "Skin grafts and flaps",
+  "b": "Wound care",
+  "discriminator": "Most wounds close directly or by secondary intention; grafts and flaps are used when tissue loss is too large"
+ },
+ {
+  "a": "Diabetic foot",
+  "b": "Peripheral arterial disease",
+  "discriminator": "Diabetic foot ulcers are often neuropathic, painless and on pressure points with warm feet; ischaemic ulcers are painful, on toe tips, with cold pulseless feet"
+ },
+ {
+  "a": "Abdominal trauma",
+  "b": "Chest trauma",
+  "discriminator": "Lower rib fractures can injure the liver or spleen, so chest and abdominal injuries are assessed together"
+ },
+ {
+  "a": "Lipoma",
+  "b": "Epidermoid cyst",
+  "discriminator": "Lipoma is soft, lobulated with a slip sign and free from skin; an epidermoid cyst is attached to the skin with a punctum"
+ },
+ {
+  "a": "Epidermoid cyst",
+  "b": "Dermoid cyst",
+  "discriminator": "Epidermoid cysts have a punctum and are attached to skin; sequestration dermoids lie deep to skin at lines of fusion with no punctum"
+ },
+ {
+  "a": "Inguinal hernia",
+  "b": "Femoral hernia",
+  "discriminator": "Inguinal is above and medial to the pubic tubercle; femoral is below and lateral"
+ },
+ {
+  "a": "Necrotising fasciitis",
+  "b": "Gas gangrene",
+  "discriminator": "Necrotising fasciitis spreads along fascia (often polymicrobial or streptococcal); gas gangrene is clostridial infection of muscle"
+ },
+ {
+  "a": "Achalasia cardia",
+  "b": "Oesophageal cancer",
+  "discriminator": "Achalasia gives long-standing dysphagia to solids and liquids; cancer gives short, progressive dysphagia with weight loss"
+ },
+ {
+  "a": "Choledocholithiasis",
+  "b": "Cholangiocarcinoma",
+  "discriminator": "Stones give painful fluctuating jaundice with cholangitis; cholangiocarcinoma gives painless progressive jaundice"
+ },
+ {
+  "a": "Pancreatitis",
+  "b": "Pancreatic carcinoma",
+  "discriminator": "Both cause pain, weight loss and diabetes; new jaundice, a mass on imaging and rising CA 19-9 suggest cancer"
+ },
+ {
+  "a": "Meckel diverticulum",
+  "b": "Appendicitis",
+  "discriminator": "Meckel diverticulitis mimics appendicitis; a normal appendix at surgery should prompt a look for Meckel diverticulum"
+ },
+ {
+  "a": "Diverticular disease",
+  "b": "Colorectal carcinoma",
+  "discriminator": "Both cause bleeding and strictures in the sigmoid; colonoscopy after recovery excludes cancer"
+ },
+ {
+  "a": "Thyroglossal cyst",
+  "b": "Branchial cyst",
+  "discriminator": "Thyroglossal cyst is midline and moves with tongue protrusion; branchial cyst is lateral at the anterior border of sternocleidomastoid"
+ },
+ {
+  "a": "Cystic hygroma",
+  "b": "Branchial cyst",
+  "discriminator": "Cystic hygroma is in the posterior triangle in infants and transilluminates brilliantly; branchial cyst is anterior in young adults"
+ },
+ {
+  "a": "Pneumothorax",
+  "b": "Haemothorax",
+  "discriminator": "Pneumothorax is hyper-resonant; haemothorax is dull to percussion; both reduce breath sounds"
+ },
+ {
+  "a": "Thromboangiitis obliterans",
+  "b": "Peripheral arterial disease",
+  "discriminator": "Buerger: young smokers, distal small vessels, thrombophlebitis; atherosclerotic disease: older, proximal large vessels"
+ },
+ {
+  "a": "Perforated peptic ulcer",
+  "b": "Pancreatitis",
+  "discriminator": "Both cause sudden epigastric pain; free gas suggests perforation, very high lipase suggests pancreatitis"
+ },
+ {
+  "a": "Posterior urethral valves",
+  "b": "Hypospadias",
+  "discriminator": "Valves obstruct the posterior urethra (hydronephrosis, poor stream); hypospadias is an abnormal ventral opening without obstruction"
+ },
+ {
+  "a": "Chronic ulcers",
+  "b": "Diabetic foot",
+  "discriminator": "Diabetic foot ulcers are mainly neuropathic on pressure points; venous ulcers are in the gaiter area"
+ },
+ {
+  "a": "Extradural haematoma",
+  "b": "Subdural haematoma",
+  "discriminator": "Extradural: arterial, lens-shaped, does not cross sutures, lucid interval. Subdural: venous, crescent-shaped, crosses sutures, older people"
+ },
+ {
+  "a": "Compartment syndrome",
+  "b": "Acute limb ischaemia",
+  "discriminator": "Compartment syndrome has pain on passive stretch with pulses usually present; acute ischaemia has absent pulses and a cold pale limb"
+ },
+ {
+  "a": "Testicular torsion",
+  "b": "Epididymo-orchitis",
+  "discriminator": "Torsion: sudden pain, high horizontal testis, absent cremasteric reflex; epididymo-orchitis: gradual pain, fever, urinary symptoms, relief on elevation"
+ },
+ {
+  "a": "Fibroadenoma",
+  "b": "Fibrocystic change of the breast",
+  "discriminator": "Fibroadenoma is a discrete mobile lump; fibrocystic change is cyclical pain with diffuse lumpiness and cysts"
+ },
+ {
+  "a": "Fibroadenoma",
+  "b": "Phyllodes tumour",
+  "discriminator": "Phyllodes is larger, faster-growing, in older women, and needs wide excision; fibroadenoma is small and stable"
+ },
+ {
+  "a": "Paget disease of the nipple",
+  "b": "Nipple discharge",
+  "discriminator": "Paget disease is an eczema-like nipple surface lesion; discharge is fluid from the ducts"
+ },
+ {
+  "a": "Pleomorphic adenoma",
+  "b": "Sialolithiasis",
+  "discriminator": "Pleomorphic adenoma is a slow painless lump, usually parotid; a stone gives meal-related painful swelling, usually submandibular"
+ },
+ {
+  "a": "Gastric outlet obstruction",
+  "b": "Infantile hypertrophic pyloric stenosis",
+  "discriminator": "Infant pyloric stenosis is muscular hypertrophy at 2–8 weeks; adult outlet obstruction is from ulcer scarring or cancer"
+ },
+ {
+  "a": "Hiatus hernia",
+  "b": "Achalasia cardia",
+  "discriminator": "Hiatus hernia causes reflux; achalasia causes dysphagia with a tight lower sphincter"
+ },
+ {
+  "a": "Acute cholangitis",
+  "b": "Cholecystitis",
+  "discriminator": "Cholecystitis has fever and right upper quadrant pain without jaundice; cholangitis adds jaundice from a blocked bile duct"
+ },
+ {
+  "a": "Obstructive jaundice",
+  "b": "Viral hepatitis",
+  "discriminator": "Obstruction raises ALP more than transaminases with dilated ducts; hepatitis raises transaminases with normal ducts"
+ },
+ {
+  "a": "Neurofibroma",
+  "b": "Lipoma",
+  "discriminator": "A neurofibroma is firm and moves across the nerve line, may tingle; a lipoma is soft, lobulated and slips"
+ },
+ {
+  "a": "Haemangioma and vascular malformations",
+  "b": "Cystic hygroma",
+  "discriminator": "Haemangioma is red or blue and compressible; cystic hygroma is a transilluminant lymphatic swelling"
+ },
+ {
+  "a": "Furuncle and carbuncle",
+  "b": "Epidermoid cyst",
+  "discriminator": "An infected sebaceous cyst has a punctum and a pre-existing lump; a furuncle arises from a hair follicle without a prior cyst"
+ },
+ {
+  "a": "Inhalation injury",
+  "b": "Burns",
+  "discriminator": "Inhalation injury, not the skin burn, often decides airway and survival; it is suspected from history and facial signs"
+ },
+ {
+  "a": "Appendicular mass and abscess",
+  "b": "Appendicitis",
+  "discriminator": "Early appendicitis is operated; a mass after several days is treated conservatively, an abscess drained"
+ },
+ {
+  "a": "Anal canal carcinoma",
+  "b": "Haemorrhoids",
+  "discriminator": "Persistent bleeding with a hard ulcer or mass needs biopsy; haemorrhoids are soft and reduce"
+ },
+ {
+  "a": "Urological trauma",
+  "b": "Haematuria",
+  "discriminator": "Haematuria after trauma needs CT for renal and bladder injury; without trauma it needs a cancer work-up"
+ },
+ {
+  "a": "Ventral hernias",
+  "b": "Inguinal hernia",
+  "discriminator": "Ventral hernias are on the anterior abdominal wall (umbilicus, scar, linea alba); inguinal hernias are in the groin above the inguinal ligament"
+ },
+ {
+  "a": "Pancreatic pseudocyst",
+  "b": "Pancreatitis",
+  "discriminator": "Pancreatitis is the acute inflammation; a pseudocyst is a walled-off fluid collection appearing after about 4 weeks"
+ },
+ {
+  "a": "Rectal prolapse",
+  "b": "Haemorrhoids",
+  "discriminator": "Full-thickness prolapse shows concentric mucosal rings; prolapsed haemorrhoids show radial folds in separate cushions"
+ },
+ {
+  "a": "Anorectal malformations",
+  "b": "Hirschsprung disease",
+  "discriminator": "Anorectal malformation is visible at birth (no normal anal opening); Hirschsprung disease has a normal anus with delayed meconium and a tight rectum"
+ },
+ {
+  "a": "Tracheo-oesophageal fistula",
+  "b": "Infantile hypertrophic pyloric stenosis",
+  "discriminator": "TOF shows at birth with drooling, choking on feeds and a coiled nasogastric tube; pyloric stenosis starts at 2–8 weeks with projectile vomiting"
+ },
+ {
+  "a": "Acute mesenteric ischaemia",
+  "b": "Perforated peptic ulcer",
+  "discriminator": "Mesenteric ischaemia has severe pain with a soft abdomen early (often atrial fibrillation); perforation gives a board-like abdomen and free gas early"
+ },
+ {
+  "a": "Phaeochromocytoma",
+  "b": "Thyrotoxicosis",
+  "discriminator": "Both cause palpitations, sweating and weight loss; phaeochromocytoma gives paroxysmal hypertension and headache with raised metanephrines, thyrotoxicosis gives low TSH"
+ },
+ {
+  "a": "Breast abscess",
+  "b": "Breast cancer",
+  "discriminator": "Abscess is painful, warm and fluctuant, often during lactation; inflammatory breast cancer causes redness and peau d'orange without fever or fluctuation and needs biopsy"
+ },
+ {
+  "a": "Flail chest",
+  "b": "Pneumothorax",
+  "discriminator": "Flail chest is paradoxical movement of a rib segment with underlying contusion; pneumothorax is air in the pleural space with hyper-resonance"
+ },
+ {
+  "a": "Ganglion",
+  "b": "Lipoma",
+  "discriminator": "A ganglion is tense and cystic near a joint or tendon sheath; a lipoma is soft, lobulated and subcutaneous with a slip sign"
+ },
+ {
+  "a": "Oral premalignant lesions",
+  "b": "Candidiasis",
+  "discriminator": "Oral thrush plaques wipe off leaving a red base; leukoplakia cannot be rubbed off and needs biopsy"
+ },
+ {
+  "a": "Solitary thyroid nodule",
+  "b": "Goitre",
+  "discriminator": "A solitary nodule is one discrete swelling needing ultrasound and FNAC; goitre is diffuse or multinodular enlargement"
+ },
+ {
+  "a": "Thyroidectomy",
+  "b": "Thyroid neoplasms",
+  "discriminator": "Thyroid neoplasms are the disease; thyroidectomy is the operation, whose extent depends on the cancer type and risk"
+ },
+ {
+  "a": "Short bowel syndrome",
+  "b": "Intestinal obstruction",
+  "discriminator": "Obstruction is a blockage with distension and vomiting; short bowel syndrome follows extensive resection and causes diarrhoea and malabsorption"
+ },
+ {
+  "a": "Choledochal cyst",
+  "b": "Gallstones",
+  "discriminator": "Choledochal cyst is a congenital duct dilatation, often in children; gallstones are acquired and commoner in adults"
+ },
+ {
+  "a": "Growth faltering",
+  "b": "Short stature",
+  "discriminator": "Growth faltering is poor weight or height gain over time (often wasting or underweight); short stature is height below −2 SD, which may be normal familial growth"
+ },
+ {
+  "a": "Growth monitoring",
+  "b": "Nutritional assessment",
+  "discriminator": "Growth monitoring is repeated plotting of measurements; nutritional assessment adds diet, clinical signs and tests to explain a problem"
+ },
+ {
+  "a": "Breath-holding spells",
+  "b": "Febrile seizures",
+  "discriminator": "Breath-holding spells follow crying or pain with colour change before limpness; febrile seizures occur with fever without a crying trigger"
+ },
+ {
+  "a": "Pica",
+  "b": "Feeding problems in children",
+  "discriminator": "Pica is eating non-food items (check iron and lead); feeding problems are about refusal, selectivity or how food is given"
+ },
+ {
+  "a": "Temper tantrums",
+  "b": "Attention deficit hyperactivity disorder",
+  "discriminator": "Tantrums are normal in toddlers and settle with consistent handling; ADHD has persistent inattention and hyperactivity across settings"
+ },
+ {
+  "a": "Enuresis",
+  "b": "Urinary tract infection",
+  "discriminator": "Primary nocturnal enuresis has dry days and normal urine; UTI gives new wetting with dysuria, frequency or fever"
+ },
+ {
+  "a": "Child abuse",
+  "b": "Haemophilia",
+  "discriminator": "Abuse gives patterned bruises with an inconsistent story; haemophilia gives joint and muscle bleeds with prolonged APTT"
+ },
+ {
+  "a": "Puberty",
+  "b": "Disorders of puberty",
+  "discriminator": "Normal puberty starts 8–13 years in girls and 9–14 in boys in the usual order; earlier, later or out-of-order changes are disorders"
+ },
+ {
+  "a": "Eating disorders",
+  "b": "Child and adolescent psychiatric disorders",
+  "discriminator": "Eating disorders centre on weight and shape concerns; they often coexist with depression and anxiety"
+ },
+ {
+  "a": "Lactation",
+  "b": "Breastfeeding",
+  "discriminator": "Lactation is how milk is made and released (prolactin, oxytocin); breastfeeding is the practice (positioning, attachment, frequency)"
+ },
+ {
+  "a": "Human milk",
+  "b": "Human milk banking",
+  "discriminator": "Mother's own milk is first choice; banked donor milk is pasteurised milk for babies whose mother's milk is not available"
+ },
+ {
+  "a": "Breastfeeding",
+  "b": "Complementary feeding",
+  "discriminator": "Exclusive breastfeeding to 6 months; complementary foods start at 6 months while breastfeeding continues"
+ },
+ {
+  "a": "Vitamin D disorders",
+  "b": "Calcium and magnesium deficiency",
+  "discriminator": "Nutritional rickets shows low vitamin D, high ALP and high PTH; pure calcium deficiency rickets has normal vitamin D"
+ },
+ {
+  "a": "Vitamin K deficiency",
+  "b": "Haemophilia",
+  "discriminator": "Vitamin K deficiency prolongs PT first (and APTT); haemophilia prolongs only APTT with normal PT"
+ },
+ {
+  "a": "Vitamin B complex deficiencies",
+  "b": "Vitamin C deficiency",
+  "discriminator": "Angular stomatitis and glossitis suggest B vitamins; bleeding gums and perifollicular haemorrhages suggest vitamin C"
+ },
+ {
+  "a": "Iron metabolism",
+  "b": "Iron deficiency anaemia",
+  "discriminator": "Iron metabolism is absorption, transport and storage; deficiency shows low ferritin first, then low haemoglobin"
+ },
+ {
+  "a": "Hydrocarbon poisoning",
+  "b": "Pesticide poisoning",
+  "discriminator": "Kerosene causes cough and pneumonitis; organophosphates cause salivation, small pupils, bradycardia and fasciculations"
+ },
+ {
+  "a": "Water and electrolyte balance",
+  "b": "Sodium and potassium disorders",
+  "discriminator": "Maintenance fluids follow body water needs; sodium and potassium disorders need specific correction and monitoring"
+ },
+ {
+  "a": "Intraosseous access",
+  "b": "Vascular access",
+  "discriminator": "Peripheral IV is first choice; intraosseous access is used early in shock or arrest when IV fails"
+ },
+ {
+  "a": "Integrated Management of Neonatal and Childhood Illness",
+  "b": "Reproductive and child health programme",
+  "discriminator": "IMNCI is a case-management protocol; RCH is the wider national programme that includes it"
+ },
+ {
+  "a": "Vaccines",
+  "b": "Vaccine-preventable diseases",
+  "discriminator": "Vaccines are the products (live, inactivated, toxoid, subunit); vaccine-preventable diseases are the infections they prevent"
+ },
+ {
+  "a": "Cold chain",
+  "b": "Vaccine administration",
+  "discriminator": "The cold chain keeps vaccines potent from maker to session; administration is the right dose, route, site and technique"
+ },
+ {
+  "a": "Adverse events following immunisation",
+  "b": "Immunisation",
+  "discriminator": "Most reactions are minor (fever, local pain); serious AEFIs are rare and must be reported, not a reason to stop immunisation"
+ },
+ {
+  "a": "Newborn assessment",
+  "b": "Neonatal resuscitation",
+  "discriminator": "Assessment is the routine head-to-toe check; resuscitation is the emergency response to a baby not breathing"
+ },
+ {
+  "a": "Neonatal seizures",
+  "b": "Neonatal hypoglycaemia",
+  "discriminator": "Check glucose in every jittery or seizing newborn; jitteriness stops with gentle restraint, seizures do not"
+ },
+ {
+  "a": "Neonatal sepsis",
+  "b": "Neonatal respiratory distress",
+  "discriminator": "Sepsis can present only with breathing difficulty; treat sick newborns with distress for possible sepsis"
+ },
+ {
+  "a": "Perinatal infections",
+  "b": "Neonatal sepsis",
+  "discriminator": "Perinatal (TORCH) infections are acquired in utero with anomalies; neonatal sepsis is bacterial infection around or after birth"
+ },
+ {
+  "a": "Neonatal surgical conditions",
+  "b": "Acute gastroenteritis",
+  "discriminator": "Bilious vomiting and distension in a newborn are surgical; gastroenteritis gives watery stools without bilious vomiting"
+ },
+ {
+  "a": "Birth injuries",
+  "b": "Birth asphyxia",
+  "discriminator": "Birth injuries are mechanical trauma (fractures, palsies, haematomas); asphyxia is lack of oxygen"
+ },
+ {
+  "a": "Neonatal hypothermia",
+  "b": "Hypothermia in children",
+  "discriminator": "Newborns lose heat fast through large surface area and need the warm chain; older children get hypothermia from exposure or illness"
+ },
+ {
+  "a": "Oxygen toxicity",
+  "b": "Oxygen therapy",
+  "discriminator": "Oxygen therapy treats hypoxia; too much oxygen in preterms causes retinopathy and lung injury"
+ },
+ {
+  "a": "Wilms tumour",
+  "b": "Hydronephrosis",
+  "discriminator": "Both cause a flank mass; Wilms is solid on ultrasound, hydronephrosis is a fluid-filled dilated pelvis"
+ },
+ {
+  "a": "KUB radiograph",
+  "b": "Urinalysis",
+  "discriminator": "Urinalysis tests urine for blood, protein and infection; KUB shows stones and calcification"
+ },
+ {
+  "a": "IgA vasculitis",
+  "b": "Immune thrombocytopenia",
+  "discriminator": "IgA vasculitis has palpable purpura on legs with normal platelets; ITP has petechiae anywhere with low platelets"
+ },
+ {
+  "a": "Kawasaki disease",
+  "b": "Viral exanthematous illnesses",
+  "discriminator": "Kawasaki has 5 days of fever, red eyes without discharge, cracked lips and peeling fingers; viral exanthems have a typical rash course and settle"
+ },
+ {
+  "a": "Juvenile idiopathic arthritis",
+  "b": "Rheumatic fever",
+  "discriminator": "JIA arthritis persists over 6 weeks; rheumatic fever arthritis migrates and settles within weeks"
+ },
+ {
+  "a": "Paediatric hypertension",
+  "b": "Glomerulonephritis",
+  "discriminator": "Hypertension in children is often secondary; glomerulonephritis is a common acute renal cause"
+ },
+ {
+  "a": "Paediatric vital signs",
+  "b": "Shock",
+  "discriminator": "Tachycardia and prolonged capillary refill are early shock signs; low blood pressure is late"
+ },
+ {
+  "a": "Cardiovascular examination",
+  "b": "Congenital heart disease",
+  "discriminator": "Murmur, cyanosis, poor feeding and absent femoral pulses on examination point to congenital heart disease"
+ },
+ {
+  "a": "Chest radiograph",
+  "b": "Lower respiratory tract infections in children",
+  "discriminator": "The chest X-ray supports but does not make the diagnosis; fast breathing and indrawing define pneumonia clinically"
+ },
+ {
+  "a": "Vomiting",
+  "b": "Infantile hypertrophic pyloric stenosis",
+  "discriminator": "Projectile non-bilious vomiting at 2–8 weeks suggests pyloric stenosis; ordinary posseting is small and effortless"
+ },
+ {
+  "a": "Constipation",
+  "b": "Hirschsprung disease",
+  "discriminator": "Functional constipation starts after infancy with withholding; Hirschsprung disease has delayed meconium and an empty rectum"
+ },
+ {
+  "a": "Abdominal pain in children",
+  "b": "Appendicitis",
+  "discriminator": "Functional pain is periumbilical and recurrent; appendicitis is acute, migrates to the right iliac fossa with fever and vomiting"
+ },
+ {
+  "a": "Oral rehydration therapy",
+  "b": "Acute gastroenteritis",
+  "discriminator": "ORS replaces losses; antibiotics are needed only for dysentery or cholera"
+ },
+ {
+  "a": "Malabsorption syndrome",
+  "b": "Acute gastroenteritis",
+  "discriminator": "Gastroenteritis is acute and settles in days; malabsorption causes chronic diarrhoea with growth faltering"
+ },
+ {
+  "a": "Acute hepatitis",
+  "b": "Hepatic failure",
+  "discriminator": "Hepatitis raises transaminases; failure adds coagulopathy (INR over 1.5–2) with or without encephalopathy"
+ },
+ {
+  "a": "Chronic liver disease",
+  "b": "Portal hypertension",
+  "discriminator": "Chronic liver disease is the cause; portal hypertension shows as splenomegaly, ascites and varices"
+ },
+ {
+  "a": "Liver function tests",
+  "b": "Acute hepatitis",
+  "discriminator": "High ALT shows injury; INR and albumin show how much liver function is lost"
+ },
+ {
+  "a": "Cardiopulmonary arrest",
+  "b": "Respiratory distress in children",
+  "discriminator": "Most childhood arrests follow untreated respiratory failure, so early treatment of distress prevents arrest"
+ },
+ {
+  "a": "Respiratory distress in children",
+  "b": "Stridor",
+  "discriminator": "Stridor is an upper airway noise on inspiration; distress with wheeze or crackles points to the lower airway"
+ },
+ {
+  "a": "Kangaroo mother care",
+  "b": "Neonatal hypothermia",
+  "discriminator": "KMC prevents hypothermia through skin-to-skin warmth"
+ },
+ {
+  "a": "Anaemia in children",
+  "b": "Iron deficiency anaemia",
+  "discriminator": "Iron deficiency is the commonest cause; low MCV with normal RDW and a family history suggest thalassaemia trait instead"
+ },
+ {
+  "a": "Haemolytic anaemia",
+  "b": "Iron deficiency anaemia",
+  "discriminator": "Haemolysis has jaundice, splenomegaly and high reticulocytes; iron deficiency has low reticulocytes and low ferritin"
+ },
+ {
+  "a": "Peripheral blood smear",
+  "b": "Bone marrow examination",
+  "discriminator": "The smear is the first test; marrow is needed for unexplained cytopenias or suspected leukaemia"
+ },
+ {
+  "a": "Haemoglobin electrophoresis",
+  "b": "Peripheral blood smear",
+  "discriminator": "The smear suggests a haemoglobinopathy; electrophoresis or HPLC confirms it"
+ },
+ {
+  "a": "Splenectomy",
+  "b": "Immune thrombocytopenia",
+  "discriminator": "Most childhood ITP resolves; splenectomy is a late option for chronic severe disease"
+ },
+ {
+  "a": "Childhood lymphoma",
+  "b": "Acute lymphoblastic leukaemia",
+  "discriminator": "Lymphoma is mainly nodal or mediastinal masses; ALL has over 25% marrow blasts with cytopenias"
+ },
+ {
+  "a": "Cerebral palsy",
+  "b": "Duchenne muscular dystrophy",
+  "discriminator": "Cerebral palsy is non-progressive with spasticity from birth; Duchenne is progressive weakness from about 3–5 years with high CK"
+ },
+ {
+  "a": "Floppy infant",
+  "b": "Cerebral palsy",
+  "discriminator": "Hypotonic cerebral palsy may later become spastic; floppy infants with absent reflexes suggest neuromuscular disease"
+ },
+ {
+  "a": "Infantile hemiplegia",
+  "b": "Cerebral palsy",
+  "discriminator": "Congenital hemiplegia is a type of cerebral palsy; sudden hemiplegia in a previously normal infant is acquired (stroke)"
+ },
+ {
+  "a": "Intellectual disability",
+  "b": "Developmental delay",
+  "discriminator": "Developmental delay is the term in young children; intellectual disability is diagnosed when testing is reliable, usually after 5 years"
+ },
+ {
+  "a": "Allergic rhinitis",
+  "b": "Asthma",
+  "discriminator": "Allergic rhinitis affects the nose (sneezing, itching, rhinorrhoea); asthma affects the lower airways (wheeze, cough)"
+ },
+ {
+  "a": "Nebulisation",
+  "b": "Asthma",
+  "discriminator": "Most acute asthma can be treated with MDI and spacer; nebulise when oxygen is needed"
+ },
+ {
+  "a": "Karyotyping",
+  "b": "Down syndrome",
+  "discriminator": "A clinical diagnosis of Down syndrome is confirmed by karyotype, which also shows translocation"
+ },
+ {
+  "a": "Disorders of sex development",
+  "b": "Disorders of puberty",
+  "discriminator": "DSD is atypical development of sex anatomy, often at birth; disorders of puberty are about its timing"
+ },
+ {
+  "a": "Childhood tuberculosis",
+  "b": "Lower respiratory tract infections in children",
+  "discriminator": "Pneumonia responds to antibiotics in days; TB has prolonged cough and fever, weight loss and contact history"
+ },
+ {
+  "a": "Diphtheria, pertussis and tetanus",
+  "b": "Croup",
+  "discriminator": "Diphtheria has a grey adherent membrane with toxicity; croup is viral with barking cough and no membrane"
+ },
+ {
+  "a": "Parasitic infections in children",
+  "b": "Malabsorption syndrome",
+  "discriminator": "Giardia and worms cause malabsorption; stool microscopy and deworming come first"
+ },
+ {
+  "a": "Growth and development",
+  "b": "Developmental milestones",
+  "discriminator": "Growth is increase in size; development is gain of skills, measured by milestones"
+ },
+ {
+  "a": "Adolescent health",
+  "b": "Child and adolescent psychiatric disorders",
+  "discriminator": "Routine adolescent visits use HEEADSSS to find hidden problems such as depression and substance use"
+ },
+ {
+  "a": "Sexual orientation and gender identity",
+  "b": "Disorders of sex development",
+  "discriminator": "Gender identity is a person's sense of self; DSD is about anatomical sex development"
+ },
+ {
+  "a": "Adolescent sexuality",
+  "b": "Adolescent health",
+  "discriminator": "Sexuality is one domain of adolescent health assessed confidentially"
+ },
+ {
+  "a": "Nutrients",
+  "b": "Dietary counselling",
+  "discriminator": "Nutrients are what the body needs; counselling translates needs into practical family meals"
+ },
+ {
+  "a": "Adolescent nutrition",
+  "b": "Eating disorders",
+  "discriminator": "Normal adolescent appetite rises in the growth spurt; restriction with fear of weight gain suggests an eating disorder"
+ },
+ {
+  "a": "Baby-Friendly Hospital Initiative",
+  "b": "Breastfeeding",
+  "discriminator": "BFHI is the hospital policy framework; breastfeeding is the practice it protects"
+ },
+ {
+  "a": "National nutrition programmes",
+  "b": "Severe acute malnutrition",
+  "discriminator": "Programmes (POSHAN, ICDS) prevent undernutrition; SAM needs facility or community treatment"
+ },
+ {
+  "a": "Informed consent",
+  "b": "Breaking bad news",
+  "discriminator": "Consent is agreement to a procedure after explanation; breaking bad news is giving serious information"
+ },
+ {
+  "a": "Empathetic communication with children",
+  "b": "Breaking bad news",
+  "discriminator": "Both use honest, age-appropriate language and attention to emotion"
+ },
+ {
+  "a": "Gastrointestinal history taking",
+  "b": "Abdominal examination",
+  "discriminator": "History often gives the diagnosis; examination confirms and finds red flags"
+ },
+ {
+  "a": "Nasogastric tube insertion",
+  "b": "Oral rehydration therapy",
+  "discriminator": "Children who cannot drink ORS can get it by nasogastric tube before considering IV fluids"
+ },
+ {
+  "a": "Unconscious patient",
+  "b": "Status epilepticus",
+  "discriminator": "Coma after a seizure may be postictal or non-convulsive status; check glucose and consider EEG"
+ },
+ {
+  "a": "Haematology referral",
+  "b": "Acute lymphoblastic leukaemia",
+  "discriminator": "Blasts or pancytopenia need same-day referral for suspected leukaemia"
+ },
+ {
+  "a": "Hydrocarbon poisoning",
+  "b": "Lower respiratory tract infections in children",
+  "discriminator": "Hydrocarbon pneumonitis follows ingestion within hours; pneumonia has fever and a gradual course"
+ },
+ {
+  "a": "Neonatal surgical conditions",
+  "b": "Hirschsprung disease",
+  "discriminator": "Hirschsprung disease is a neonatal surgical condition presenting with delayed meconium and distension"
+ },
+ {
+  "a": "Vitamin E deficiency",
+  "b": "Haemolytic anaemia",
+  "discriminator": "Vitamin E deficiency causes haemolysis in preterm infants; inherited haemolytic anaemias have a family history"
+ },
+ {
+  "a": "Duchenne muscular dystrophy",
+  "b": "Floppy infant",
+  "discriminator": "Duchenne usually presents after walking (falls, Gowers sign) rather than as a floppy newborn"
+ },
+ {
+  "a": "Viral exanthematous illnesses",
+  "b": "Kawasaki disease",
+  "discriminator": "Kawasaki fever lasts 5 days or more with mucosal and extremity changes; viral exanthems settle sooner"
+ },
+ {
+  "a": "Maternal mortality",
+  "b": "Perinatal mortality",
+  "discriminator": "Maternal mortality ratio is per 100,000 live births; perinatal mortality rate is per 1,000 total births and includes stillbirths"
+ },
+ {
+  "a": "Vital statistics",
+  "b": "Maternal mortality",
+  "discriminator": "Vital statistics are the full set of birth and death measures; MMR is one of them"
+ },
+ {
+  "a": "Caesarean section",
+  "b": "Operative obstetrics",
+  "discriminator": "Operative vaginal delivery (forceps, vacuum) needs full dilatation and a low head; caesarean is used when these are not met"
+ },
+ {
+  "a": "Female reproductive system",
+  "b": "Maternal pelvis and fetal skull",
+  "discriminator": "Reproductive anatomy is the organs and supports; the obstetric pelvis and fetal skull diameters decide passage in labour"
+ },
+ {
+  "a": "Menstrual cycle",
+  "b": "Abnormal uterine bleeding",
+  "discriminator": "Normal cycles are 21–35 days with up to about 80 mL loss; outside these limits is abnormal uterine bleeding"
+ },
+ {
+  "a": "Placenta and fetal development",
+  "b": "Fetal growth restriction",
+  "discriminator": "Normal placental function supports growth; placental insufficiency causes asymmetric growth restriction"
+ },
+ {
+  "a": "High-risk pregnancy",
+  "b": "Antenatal care",
+  "discriminator": "All pregnancies get routine antenatal care; high-risk ones need more visits and specialist care"
+ },
+ {
+  "a": "Diagnosis of pregnancy",
+  "b": "Pregnancy of unknown location",
+  "discriminator": "A positive test confirms pregnancy; ultrasound is needed to locate it"
+ },
+ {
+  "a": "Pregnancy",
+  "b": "Hyperemesis gravidarum",
+  "discriminator": "Nausea and vomiting are normal in early pregnancy; hyperemesis causes dehydration, ketosis and weight loss"
+ },
+ {
+  "a": "Obstetric history taking",
+  "b": "Gestational age calculation",
+  "discriminator": "History gives the last period; dating is confirmed by first-trimester ultrasound"
+ },
+ {
+  "a": "Intrauterine fetal death",
+  "b": "Fetal growth restriction",
+  "discriminator": "Growth restriction is a warning state with reduced growth; fetal death is absent heart activity on ultrasound"
+ },
+ {
+  "a": "Recurrent pregnancy loss",
+  "b": "Abortion",
+  "discriminator": "A single miscarriage is common and usually chromosomal; three or more in a row needs investigation"
+ },
+ {
+  "a": "Pregnancy after caesarean section",
+  "b": "Abnormal labour",
+  "discriminator": "Labour after caesarean carries scar rupture risk (pain, fetal distress, loss of station); prolonged labour has other causes"
+ },
+ {
+  "a": "Obstetric examination",
+  "b": "Pelvic assessment",
+  "discriminator": "Abdominal examination finds lie, presentation and engagement; pelvic assessment checks pelvic diameters"
+ },
+ {
+  "a": "Multiple pregnancy",
+  "b": "Hyperemesis gravidarum",
+  "discriminator": "Severe vomiting with a large-for-dates uterus should prompt ultrasound for twins or mole"
+ },
+ {
+  "a": "Medical disorders in pregnancy",
+  "b": "High-risk pregnancy",
+  "discriminator": "Medical disorders are a main reason a pregnancy is high-risk"
+ },
+ {
+  "a": "Infections in pregnancy",
+  "b": "Perinatal infections",
+  "discriminator": "Infections in pregnancy are the maternal side; perinatal infections are the effects on the fetus and newborn"
+ },
+ {
+  "a": "Anaemia in pregnancy",
+  "b": "Heart disease in pregnancy",
+  "discriminator": "Both cause breathlessness and tiredness; severe anaemia can itself cause heart failure in pregnancy"
+ },
+ {
+  "a": "Heart disease in pregnancy",
+  "b": "Hypertensive disorders of pregnancy",
+  "discriminator": "Heart disease decompensates around 28–32 weeks and postpartum; pre-eclampsia causes hypertension with proteinuria after 20 weeks"
+ },
+ {
+  "a": "Urinary tract infection in pregnancy",
+  "b": "Preterm labour",
+  "discriminator": "Untreated bacteriuria and pyelonephritis can trigger preterm labour"
+ },
+ {
+  "a": "Liver disease in pregnancy",
+  "b": "Hyperemesis gravidarum",
+  "discriminator": "Hyperemesis causes mild liver changes in the first trimester; cholestasis, HELLP and fatty liver occur late in pregnancy"
+ },
+ {
+  "a": "Rh isoimmunisation",
+  "b": "Anaemia in pregnancy",
+  "discriminator": "Rh disease causes fetal anaemia (MCA Doppler); maternal anaemia is low maternal haemoglobin"
+ },
+ {
+  "a": "Mechanism of labour",
+  "b": "Normal labour",
+  "discriminator": "Mechanism is the movements of the fetal head (engagement, flexion, rotation, extension); normal labour is the stages and progress"
+ },
+ {
+  "a": "Respectful maternity care",
+  "b": "Informed consent",
+  "discriminator": "Respectful care covers dignity, privacy and companionship; consent is agreement to each procedure"
+ },
+ {
+  "a": "Normal labour",
+  "b": "Abnormal labour",
+  "discriminator": "Normal labour progresses about 1 cm/hour in the active phase; crossing the action line on the partograph signals abnormal labour"
+ },
+ {
+  "a": "Post-term pregnancy",
+  "b": "Gestational age calculation",
+  "discriminator": "Many 'post-term' pregnancies are wrongly dated; early ultrasound dating reduces this"
+ },
+ {
+  "a": "Induction of labour",
+  "b": "Artificial rupture of membranes",
+  "discriminator": "ARM is one method of induction once the cervix is favourable; prostaglandins ripen an unfavourable cervix first"
+ },
+ {
+  "a": "Episiotomy",
+  "b": "Pelvic organ injuries",
+  "discriminator": "Episiotomy is a planned incision; perineal tears are unplanned and graded first to fourth degree"
+ },
+ {
+  "a": "Uterine inversion",
+  "b": "Postpartum haemorrhage",
+  "discriminator": "Inversion gives shock out of proportion to bleeding with no fundus palpable; atony gives a soft large uterus"
+ },
+ {
+  "a": "Breast disorders during lactation",
+  "b": "Breast abscess",
+  "discriminator": "Engorgement and mastitis come first; an abscess is a fluctuant collection needing drainage"
+ },
+ {
+  "a": "Puerperium",
+  "b": "Postpartum haemorrhage",
+  "discriminator": "Secondary PPH occurs from 24 hours to 12 weeks, often from retained products or infection"
+ },
+ {
+  "a": "Contraception",
+  "b": "Intrauterine contraceptive device",
+  "discriminator": "Contraception covers all methods; the IUCD is a long-acting reversible method"
+ },
+ {
+  "a": "Female sterilisation",
+  "b": "Intrauterine contraceptive device",
+  "discriminator": "Sterilisation is permanent; the IUCD is long-acting but reversible"
+ },
+ {
+  "a": "Family welfare programme",
+  "b": "Contraception",
+  "discriminator": "The programme delivers the basket of contraceptive choices with informed consent"
+ },
+ {
+  "a": "Vaginal discharge",
+  "b": "Reproductive tract infections",
+  "discriminator": "Discharge is a symptom; RTIs include vaginitis, cervicitis and PID, managed syndromically"
+ },
+ {
+  "a": "Pelvic organ injuries",
+  "b": "Genital tract fistula",
+  "discriminator": "Tears are seen at delivery; fistulas appear days later with continuous leakage of urine or faeces"
+ },
+ {
+  "a": "Genital tuberculosis",
+  "b": "Pelvic inflammatory disease",
+  "discriminator": "PID is acute with fever and tenderness; genital TB is chronic, often silent, found in infertility work-up"
+ },
+ {
+  "a": "Pelvic inflammatory disease",
+  "b": "Ectopic pregnancy",
+  "discriminator": "Both cause lower abdominal pain; a positive pregnancy test points to ectopic"
+ },
+ {
+  "a": "Infertility",
+  "b": "Polycystic ovary syndrome",
+  "discriminator": "PCOS is the commonest cause of anovulatory infertility"
+ },
+ {
+  "a": "Ovulation induction",
+  "b": "Assisted reproductive technology",
+  "discriminator": "Ovulation induction helps ovulation for timed intercourse; ART handles gametes outside the body (IUI, IVF)"
+ },
+ {
+  "a": "Pelvic organ prolapse",
+  "b": "Uterine inversion",
+  "discriminator": "Prolapse is gradual descent through the vagina with the cervix leading; inversion is acute after delivery with the fundus coming through"
+ },
+ {
+  "a": "Postmenopausal bleeding",
+  "b": "Endometrial carcinoma",
+  "discriminator": "Postmenopausal bleeding is the symptom; endometrial cancer must be excluded in every case"
+ },
+ {
+  "a": "Cervical cancer screening",
+  "b": "Cervical cancer",
+  "discriminator": "Screening finds CIN in healthy women; cervical cancer presents with postcoital bleeding and discharge"
+ },
+ {
+  "a": "Pap smear",
+  "b": "Cervical cancer screening",
+  "discriminator": "Pap is one screening test; VIA and HPV testing are others used in India"
+ },
+ {
+  "a": "Gynaecological history and examination",
+  "b": "Obstetric history taking",
+  "discriminator": "Gynaecological history focuses on menstrual, sexual and screening history; obstetric history on pregnancies and births"
+ },
+ {
+  "a": "Minor gynaecological procedures",
+  "b": "Gynaecological surgery",
+  "discriminator": "Minor procedures are day-care (D&C, biopsy); major surgery includes hysterectomy and myomectomy"
+ },
+ {
+  "a": "Obstetric emergencies",
+  "b": "Postpartum haemorrhage",
+  "discriminator": "PPH is the commonest obstetric emergency; others include eclampsia, shoulder dystocia and cord prolapse"
+ },
+ {
+  "a": "Urinary catheterisation",
+  "b": "Genital tract fistula",
+  "discriminator": "Prolonged catheter drainage after obstructed labour can prevent or heal small vesicovaginal fistulas"
+ },
+ {
+  "a": "Health care planning",
+  "b": "Maternal and child health",
+  "discriminator": "Planning uses MCH indicators to decide services and resources"
+ },
+ {
+  "a": "Occupational exposure to bloodborne infections",
+  "b": "HIV infection",
+  "discriminator": "After a needle-stick, start post-exposure prophylaxis within hours; HIV infection itself needs lifelong ART"
+ },
+ {
+  "a": "Maternal and child health",
+  "b": "Antenatal care",
+  "discriminator": "Antenatal care is one component of the MCH package"
+ },
+ {
+  "a": "Operative obstetrics",
+  "b": "Obstetric emergencies",
+  "discriminator": "Operative delivery is often the response to emergencies such as fetal distress or prolonged second stage"
+ },
+ {
+  "a": "Cell injury",
+  "b": "Necrosis",
+  "discriminator": "Reversible injury (swelling, fatty change) can recover; necrosis is irreversible with membrane damage and nuclear changes"
+ },
+ {
+  "a": "Intracellular accumulations",
+  "b": "Amyloidosis",
+  "discriminator": "Accumulations are inside cells (fat, glycogen, pigment); amyloid is extracellular misfolded protein stained by Congo red"
+ },
+ {
+  "a": "Pathological calcification",
+  "b": "Gout",
+  "discriminator": "Calcification is calcium salt deposition in tissue; gout is urate crystal deposition in joints"
+ },
+ {
+  "a": "Cellular ageing",
+  "b": "Apoptosis",
+  "discriminator": "Ageing cells stop dividing (senescence); apoptosis removes damaged cells"
+ },
+ {
+  "a": "Cell cycle",
+  "b": "Oncogenes and tumour suppressor genes",
+  "discriminator": "Normal cell cycle checkpoints are controlled by proto-oncogenes and tumour suppressors; mutations remove this control"
+ },
+ {
+  "a": "Stem cells",
+  "b": "Haematopoiesis",
+  "discriminator": "Stem cells self-renew in many tissues; haematopoiesis is blood cell production from haematopoietic stem cells"
+ },
+ {
+  "a": "Inflammatory mediators",
+  "b": "Hypersensitivity reactions",
+  "discriminator": "Mediators drive all inflammation; type I hypersensitivity releases them from mast cells via IgE"
+ },
+ {
+  "a": "Granulomatous inflammation",
+  "b": "Chronic inflammation",
+  "discriminator": "Granulomas are a special form of chronic inflammation with epithelioid macrophages"
+ },
+ {
+  "a": "Congestion",
+  "b": "Oedema",
+  "discriminator": "Congestion is excess blood in veins; oedema is excess fluid in interstitial tissue"
+ },
+ {
+  "a": "Haemorrhage",
+  "b": "Bleeding disorders",
+  "discriminator": "Haemorrhage is blood loss from vessels; bleeding disorders are defects in platelets or clotting causing it"
+ },
+ {
+  "a": "Haemostasis",
+  "b": "Thrombosis",
+  "discriminator": "Haemostasis is normal clot formation at injury; thrombosis is a clot inside an intact vessel"
+ },
+ {
+  "a": "Carcinogenesis",
+  "b": "Metastasis",
+  "discriminator": "Carcinogenesis is how normal cells become malignant; metastasis is spread to distant sites"
+ },
+ {
+  "a": "Paraneoplastic syndromes",
+  "b": "Metastasis",
+  "discriminator": "Paraneoplastic effects come from tumour products at a distance without tumour spread"
+ },
+ {
+  "a": "Laboratory diagnosis of cancer",
+  "b": "Diagnostic cytology",
+  "discriminator": "Cytology examines cells; histology from biopsy shows tissue architecture and invasion"
+ },
+ {
+  "a": "Tumour immunity",
+  "b": "Autoimmunity",
+  "discriminator": "Tumour immunity attacks abnormal self cells; autoimmunity attacks normal self tissue"
+ },
+ {
+  "a": "Immunity",
+  "b": "Host response to infection",
+  "discriminator": "Immunity is the system; host response is how it reacts to a particular infection"
+ },
+ {
+  "a": "COVID-19",
+  "b": "Pneumonia",
+  "discriminator": "COVID-19 gives bilateral ground-glass changes with clotting tendency; bacterial pneumonia gives lobar consolidation"
+ },
+ {
+  "a": "Chromosomal disorders",
+  "b": "Lysosomal storage disorders",
+  "discriminator": "Chromosomal disorders are numerical or structural chromosome changes; storage disorders are single-gene enzyme defects"
+ },
+ {
+  "a": "Childhood tumours",
+  "b": "Leukaemias",
+  "discriminator": "Leukaemia is the commonest childhood cancer; solid childhood tumours are mainly embryonal"
+ },
+ {
+  "a": "Human leucocyte antigens",
+  "b": "Transplant rejection",
+  "discriminator": "HLA mismatch drives transplant rejection"
+ },
+ {
+  "a": "Environmental pathology",
+  "b": "Pneumoconioses",
+  "discriminator": "Pneumoconioses are occupational lung diseases within environmental pathology"
+ },
+ {
+  "a": "Vitamins",
+  "b": "Protein-energy malnutrition",
+  "discriminator": "Vitamin deficiencies give specific signs; protein-energy malnutrition gives wasting or oedema"
+ },
+ {
+  "a": "Haemoglobin",
+  "b": "Red cell count",
+  "discriminator": "Haemoglobin measures oxygen-carrying protein; red cell count counts cells; both are needed for indices"
+ },
+ {
+  "a": "Blood specimen collection",
+  "b": "Laboratory errors",
+  "discriminator": "Most laboratory errors are pre-analytical, from wrong tubes, labelling or delays"
+ },
+ {
+  "a": "Leucocyte counts",
+  "b": "Leucocytosis",
+  "discriminator": "A count above 11,000/µL is leucocytosis; the differential shows which cell is raised"
+ },
+ {
+  "a": "Leucocytosis",
+  "b": "Leucopenia",
+  "discriminator": "High vs low white cell counts; both need a differential count and smear"
+ },
+ {
+  "a": "Tuberculous lymphadenitis",
+  "b": "Hodgkin lymphoma",
+  "discriminator": "TB nodes are matted with caseation and sinuses; Hodgkin nodes are rubbery with Reed-Sternberg cells"
+ },
+ {
+  "a": "Multiple myeloma",
+  "b": "Bone tumours",
+  "discriminator": "Myeloma gives multiple punched-out lytic lesions in older adults; primary bone tumours are usually single and in younger patients"
+ },
+ {
+  "a": "Blood groups",
+  "b": "Compatibility testing",
+  "discriminator": "Grouping identifies antigens; crossmatch checks donor cells against recipient serum"
+ },
+ {
+  "a": "Transfusion-transmitted infections",
+  "b": "Transfusion reactions",
+  "discriminator": "Infections may appear weeks to years later; reactions occur during or soon after transfusion"
+ },
+ {
+  "a": "Transfusion reactions",
+  "b": "Blood transfusion",
+  "discriminator": "Most transfusions are safe; stop at once if fever, rigors, back pain or breathlessness appear"
+ },
+ {
+  "a": "Body fluid analysis",
+  "b": "Cerebrospinal fluid",
+  "discriminator": "Pleural and ascitic fluid use exudate criteria; CSF uses cells, protein, glucose and organisms"
+ },
+ {
+  "a": "Semen analysis",
+  "b": "Infertility",
+  "discriminator": "Semen analysis is the first test of male factor infertility"
+ },
+ {
+  "a": "Oral cancer",
+  "b": "Oral premalignant lesions",
+  "discriminator": "Premalignant lesions (leukoplakia) can progress to invasive squamous cancer; biopsy separates them"
+ },
+ {
+  "a": "Lung abscess",
+  "b": "Pulmonary tuberculosis",
+  "discriminator": "Lung abscess has a fluid level and foul sputum; TB cavities are upper-lobe, thick-walled, often without fluid levels"
+ },
+ {
+  "a": "Bronchiectasis",
+  "b": "Chronic obstructive pulmonary disease",
+  "discriminator": "Bronchiectasis gives copious purulent sputum and clubbing; COPD gives breathlessness in smokers without clubbing"
+ },
+ {
+  "a": "Pneumoconioses",
+  "b": "Pulmonary tuberculosis",
+  "discriminator": "Silicosis greatly increases TB risk; both affect upper lobes"
+ },
+ {
+  "a": "Mesothelioma",
+  "b": "Lung carcinoma",
+  "discriminator": "Mesothelioma encases the lung from the pleura; lung carcinoma arises in the lung"
+ },
+ {
+  "a": "Atherosclerosis",
+  "b": "Aneurysms",
+  "discriminator": "Atherosclerosis narrows arteries; weakening of the wall can instead cause aneurysms"
+ },
+ {
+  "a": "Cardiovascular tumours",
+  "b": "Infective endocarditis",
+  "discriminator": "Atrial myxoma and endocarditis both cause emboli, fever and murmurs; echo separates them"
+ },
+ {
+  "a": "Cardiomyopathies",
+  "b": "Ischaemic heart disease",
+  "discriminator": "Dilated cardiomyopathy and ischaemic heart failure both cause dilated hearts; coronary angiography separates them"
+ },
+ {
+  "a": "Kidney",
+  "b": "Renal function tests",
+  "discriminator": "Renal function tests measure filtration and excretion by the kidney"
+ },
+ {
+  "a": "Renal vascular disorders",
+  "b": "Diabetic nephropathy",
+  "discriminator": "Hypertensive nephrosclerosis and diabetic nephropathy both cause CKD; proteinuria and retinopathy favour diabetes"
+ },
+ {
+  "a": "Cystic kidney disease",
+  "b": "Renal tumours",
+  "discriminator": "Simple and polycystic cysts are fluid-filled; complex cysts and solid masses need tumour work-up"
+ },
+ {
+  "a": "Diabetic nephropathy",
+  "b": "Nephrotic syndrome",
+  "discriminator": "Diabetes is the commonest cause of nephrotic-range proteinuria in adults"
+ },
+ {
+  "a": "Lupus nephritis",
+  "b": "Nephritic syndrome",
+  "discriminator": "Lupus nephritis can present nephritic or nephrotic; complement is low"
+ },
+ {
+  "a": "Acute tubular necrosis",
+  "b": "Tubulointerstitial nephritis",
+  "discriminator": "ATN follows ischaemia or toxins with muddy brown casts; interstitial nephritis follows drugs with white cell casts"
+ },
+ {
+  "a": "Thrombotic microangiopathies",
+  "b": "Disseminated intravascular coagulation",
+  "discriminator": "Both have low platelets and fragmented cells; clotting times are normal in TMA and prolonged in DIC"
+ },
+ {
+  "a": "Cervicitis",
+  "b": "Cervical cancer",
+  "discriminator": "Cervicitis gives discharge and contact bleeding; persistent bleeding with a growth needs biopsy for cancer"
+ },
+ {
+  "a": "Gynaecomastia",
+  "b": "Breast cancer",
+  "discriminator": "Gynaecomastia is soft, central and often bilateral; male breast cancer is hard, eccentric and unilateral"
+ },
+ {
+  "a": "Diabetes mellitus",
+  "b": "Diabetic nephropathy",
+  "discriminator": "Diabetes is the disease; nephropathy is a microvascular complication screened by urine albumin"
+ },
+ {
+  "a": "Soft tissue tumours",
+  "b": "Bone tumours",
+  "discriminator": "Soft tissue sarcomas arise in muscle and fat; bone tumours arise in bone with X-ray changes"
+ },
+ {
+  "a": "Paget disease of bone",
+  "b": "Osteomalacia and rickets",
+  "discriminator": "Paget disease has high ALP with thick disorganised bone; osteomalacia has high ALP with soft undermineralised bone and low vitamin D"
+ },
+ {
+  "a": "Melanocytic naevi",
+  "b": "Melanoma",
+  "discriminator": "Naevi are symmetric with even colour; melanoma shows ABCDE changes"
+ },
+ {
+  "a": "Central nervous system tumours",
+  "b": "Meningitis",
+  "discriminator": "Tumours give progressive focal signs and raised pressure; meningitis is acute with fever and neck stiffness"
+ },
+ {
+  "a": "Retinoblastoma",
+  "b": "Cataract",
+  "discriminator": "Leukocoria in a child may be cataract or retinoblastoma; urgent eye examination is needed"
+ },
+ {
+  "a": "Pathology",
+  "b": "Laboratory diagnosis of cancer",
+  "discriminator": "Pathology covers the study of all disease; laboratory diagnosis of cancer is one of its main applications"
+ },
+ {
+  "a": "Leukaemias",
+  "b": "Leucocytosis",
+  "discriminator": "Leukaemia shows blasts or abnormal cells; reactive leucocytosis shows mature cells with left shift"
+ },
+ {
+  "a": "Rational use of medicines",
+  "b": "Essential medicines",
+  "discriminator": "Essential medicines are the list; rational use is how any medicine is prescribed correctly"
+ },
+ {
+  "a": "Drug nomenclature",
+  "b": "Prescription writing",
+  "discriminator": "Drugs have chemical, generic and brand names; prescriptions should use generic names"
+ },
+ {
+  "a": "Drug formulations",
+  "b": "Routes of drug administration",
+  "discriminator": "Formulation is the dosage form; route is the way it enters the body"
+ },
+ {
+  "a": "Drug combinations",
+  "b": "Drug interactions",
+  "discriminator": "Combinations are deliberate; interactions are effects one drug has on another, often unwanted"
+ },
+ {
+  "a": "Vasopressors and inotropes",
+  "b": "Adrenergic drugs",
+  "discriminator": "Vasopressors and inotropes are adrenergic drugs used in shock"
+ },
+ {
+  "a": "Prescribing in special populations",
+  "b": "Drug interactions",
+  "discriminator": "Elderly and renally impaired patients have altered kinetics and more interactions from polypharmacy"
+ },
+ {
+  "a": "Pharmacovigilance",
+  "b": "Adverse drug reactions",
+  "discriminator": "ADRs are the harms; pharmacovigilance is the system to detect, report and prevent them"
+ },
+ {
+  "a": "Skeletal muscle relaxants",
+  "b": "General anaesthetics",
+  "discriminator": "Muscle relaxants paralyse without unconsciousness; general anaesthetics produce unconsciousness"
+ },
+ {
+  "a": "Local anaesthetics",
+  "b": "General anaesthetics",
+  "discriminator": "Local anaesthetics block nerve conduction in one area while awake; general anaesthetics act on the brain"
+ },
+ {
+  "a": "Antihistamines",
+  "b": "Corticosteroids",
+  "discriminator": "Antihistamines block histamine for itch and urticaria; steroids suppress broader inflammation"
+ },
+ {
+  "a": "Antirheumatic drugs",
+  "b": "Non-opioid analgesics",
+  "discriminator": "NSAIDs relieve pain and stiffness only; DMARDs slow joint damage in rheumatoid arthritis"
+ },
+ {
+  "a": "Antigout drugs",
+  "b": "Non-opioid analgesics",
+  "discriminator": "NSAIDs and colchicine treat attacks; allopurinol lowers urate long term"
+ },
+ {
+  "a": "Antimigraine drugs",
+  "b": "Non-opioid analgesics",
+  "discriminator": "Triptans treat moderate to severe migraine attacks; prophylaxis uses beta-blockers, topiramate or flunarizine"
+ },
+ {
+  "a": "Antiparkinsonian drugs",
+  "b": "Antipsychotics",
+  "discriminator": "Levodopa raises dopamine; antipsychotics block dopamine and can cause parkinsonism"
+ },
+ {
+  "a": "Alcohol metabolism",
+  "b": "Methanol poisoning",
+  "discriminator": "Ethanol and methanol share alcohol dehydrogenase; ethanol competes and blocks formate formation"
+ },
+ {
+  "a": "Substance use disorders",
+  "b": "Poisoning",
+  "discriminator": "Dependence is chronic use with tolerance and withdrawal; poisoning is acute toxicity"
+ },
+ {
+  "a": "Diuretics",
+  "b": "Renin-angiotensin system inhibitors",
+  "discriminator": "Thiazides and loops cause low potassium; ACE inhibitors and spironolactone raise potassium"
+ },
+ {
+  "a": "Antihypertensive drugs",
+  "b": "Antianginal drugs",
+  "discriminator": "Calcium channel blockers and beta-blockers are used for both; choice depends on comorbidity"
+ },
+ {
+  "a": "Antiarrhythmic drugs",
+  "b": "Drugs used in heart failure",
+  "discriminator": "Digoxin and beta-blockers serve both; class I antiarrhythmics worsen heart failure"
+ },
+ {
+  "a": "Drugs for asthma and COPD",
+  "b": "Antitussives",
+  "discriminator": "Bronchodilators treat airway narrowing; antitussives only suppress cough"
+ },
+ {
+  "a": "Antiemetics",
+  "b": "Antiulcer drugs",
+  "discriminator": "Antiemetics treat nausea; antiulcer drugs reduce acid"
+ },
+ {
+  "a": "Antidiarrhoeal drugs",
+  "b": "Laxatives",
+  "discriminator": "Antidiarrhoeals slow bowel transit; laxatives speed it"
+ },
+ {
+  "a": "Drugs for inflammatory bowel disease",
+  "b": "Antidiarrhoeal drugs",
+  "discriminator": "IBD needs anti-inflammatory drugs; antimotility drugs risk toxic megacolon in active colitis"
+ },
+ {
+  "a": "Antiosteoporotic drugs",
+  "b": "Female sex hormones",
+  "discriminator": "HRT prevents bone loss but is not first line for osteoporosis alone; bisphosphonates are"
+ },
+ {
+  "a": "Pituitary hormone drugs",
+  "b": "Corticosteroids",
+  "discriminator": "Pituitary drugs act on the axis (ACTH, GH, oxytocin); corticosteroids act directly on tissues"
+ },
+ {
+  "a": "Androgens",
+  "b": "Female sex hormones",
+  "discriminator": "Androgens are male hormones; oestrogens and progestogens are female hormones"
+ },
+ {
+  "a": "Drugs for erectile dysfunction",
+  "b": "Antianginal drugs",
+  "discriminator": "PDE5 inhibitors and nitrates together cause severe hypotension"
+ },
+ {
+  "a": "Contraception",
+  "b": "Female sex hormones",
+  "discriminator": "Hormonal contraceptives are one use of female sex hormones"
+ },
+ {
+  "a": "Tocolytics",
+  "b": "Uterotonics",
+  "discriminator": "Tocolytics relax the uterus to delay preterm birth; uterotonics contract it to prevent PPH"
+ },
+ {
+  "a": "Drugs for infertility",
+  "b": "Contraception",
+  "discriminator": "Infertility drugs stimulate ovulation; contraceptives suppress it"
+ },
+ {
+  "a": "Antiviral drugs",
+  "b": "Antiretroviral drugs",
+  "discriminator": "Antiretrovirals are a subset of antivirals that act on HIV"
+ },
+ {
+  "a": "Sexually transmitted infections",
+  "b": "Urinary tract infection",
+  "discriminator": "STIs cause urethral discharge in men; UTI causes frequency and dysuria without discharge"
+ },
+ {
+  "a": "Antileprosy drugs",
+  "b": "Antitubercular drugs",
+  "discriminator": "Rifampicin is shared; leprosy uses dapsone and clofazimine, TB uses isoniazid, pyrazinamide and ethambutol"
+ },
+ {
+  "a": "Antiprotozoal drugs",
+  "b": "Anthelmintics",
+  "discriminator": "Antiprotozoals treat single-celled parasites (malaria, amoeba); anthelmintics treat worms"
+ },
+ {
+  "a": "Antifilarial drugs",
+  "b": "Anthelmintics",
+  "discriminator": "Antifilarials are anthelmintics for tissue filarial worms"
+ },
+ {
+  "a": "Antifungal drugs",
+  "b": "Antibacterial drugs",
+  "discriminator": "Antifungals target ergosterol or fungal wall; antibacterials target bacterial structures; antibiotics favour fungal overgrowth"
+ },
+ {
+  "a": "Drug information",
+  "b": "Drug promotion",
+  "discriminator": "Drug information is unbiased; promotion is marketing that may be biased"
+ },
+ {
+  "a": "Personal drug selection",
+  "b": "Essential medicines",
+  "discriminator": "P-drugs are an individual prescriber's first choices, usually from the essential list"
+ },
+ {
+  "a": "Anticancer drugs",
+  "b": "Immunomodulators",
+  "discriminator": "Cytotoxics kill dividing cells; immunomodulators change immune responses (some, like checkpoint inhibitors, treat cancer)"
+ },
+ {
+  "a": "Chelating agents",
+  "b": "Poisoning",
+  "discriminator": "Chelators are specific antidotes for heavy metals; most poisonings need supportive care"
+ },
+ {
+  "a": "Dermatological drugs",
+  "b": "Corticosteroids",
+  "discriminator": "Topical steroids are dermatological drugs; potency and site decide safety"
+ },
+ {
+  "a": "Ocular drugs",
+  "b": "Cholinergic drugs",
+  "discriminator": "Pilocarpine (miotic) lowers pressure; atropine (mydriatic) can trigger angle closure"
+ },
+ {
+  "a": "Therapeutic drug monitoring",
+  "b": "Pharmacokinetics",
+  "discriminator": "TDM uses blood levels to adjust doses when kinetics vary"
+ },
+ {
+  "a": "Drug regulation",
+  "b": "Drug development",
+  "discriminator": "Development produces evidence; regulation decides approval and monitoring"
+ },
+ {
+  "a": "Legal and ethical aspects of prescribing",
+  "b": "Prescription writing",
+  "discriminator": "Prescription format is a legal document; ethics governs what and why you prescribe"
+ },
+ {
+  "a": "Pharmacoeconomics",
+  "b": "Rational use of medicines",
+  "discriminator": "Rational use includes cost; pharmacoeconomics measures value for money"
+ },
+ {
+  "a": "Pharmacogenomics",
+  "b": "Adverse drug reactions",
+  "discriminator": "Some idiosyncratic ADRs are genetically predictable (HLA, G6PD)"
+ },
+ {
+  "a": "Medication counselling",
+  "b": "Medication adherence",
+  "discriminator": "Counselling improves understanding, which supports adherence"
+ },
+ {
+  "a": "Pharmacology",
+  "b": "Rational use of medicines",
+  "discriminator": "Pharmacology is the science of drugs; rational use applies it to patients"
+ },
+ {
+  "a": "Immunomodulators",
+  "b": "Vaccines",
+  "discriminator": "Vaccines stimulate specific immunity; immunosuppressants reduce immune responses"
+ },
+ {
+  "a": "Poisoning",
+  "b": "Methanol poisoning",
+  "discriminator": "Methanol is a specific poisoning needing antidote and dialysis"
+ },
+ {
+  "a": "Corticosteroids",
+  "b": "Non-opioid analgesics",
+  "discriminator": "Both reduce inflammation; steroids act broadly on gene expression, NSAIDs inhibit COX"
+ },
+ {
+  "a": "Brachial plexus injuries",
+  "b": "Claw hand",
+  "discriminator": "Brachial plexus injury affects a root pattern (Erb C5–C6, Klumpke C8–T1); claw hand is a sign from ulnar or median nerve loss"
+ },
+ {
+  "a": "Carpal tunnel syndrome",
+  "b": "Cervical rib",
+  "discriminator": "Carpal tunnel: lateral 3½ fingers, nocturnal, Phalen positive; cervical rib: ulnar-side symptoms and vascular signs"
+ },
+ {
+  "a": "Common peroneal nerve injury",
+  "b": "Paraplegia",
+  "discriminator": "Peroneal: unilateral foot drop with dorsum numbness; paraplegia: bilateral weakness with a sensory level"
+ },
+ {
+  "a": "Motor neuron disease",
+  "b": "Syringomyelia",
+  "discriminator": "MND: mixed UMN/LMN signs, no sensory loss; syringomyelia: cape-like pain/temperature loss"
+ },
+ {
+  "a": "Brown-Sequard syndrome",
+  "b": "Transverse myelitis",
+  "discriminator": "Brown-Séquard: hemisection with crossed findings; transverse myelitis: bilateral loss with sensory level"
+ },
+ {
+  "a": "Subacute combined degeneration",
+  "b": "Hereditary sensory neuropathy",
+  "discriminator": "SACD: dorsal column and pyramidal signs from B12 deficiency; HSAN: inherited pain/temperature loss with painless injuries"
+ },
+ {
+  "a": "Medulla oblongata",
+  "b": "Pons",
+  "discriminator": "Medulla: IX–XII nuclei, lateral and medial medullary syndromes; pons: V–VIII nuclei, Millard-Gubler"
+ },
+ {
+  "a": "Femoral neck fracture",
+  "b": "Joint dislocations",
+  "discriminator": "Fracture neck of femur: shortened externally rotated leg; posterior hip dislocation: shortened, flexed, adducted, internally rotated"
+ },
+ {
+  "a": "Scaphoid fracture",
+  "b": "Carpal tunnel syndrome",
+  "discriminator": "Scaphoid: snuffbox tenderness after a fall; carpal tunnel: tingling without trauma"
+ },
+ {
+  "a": "Prenatal screening",
+  "b": "Genetic testing and counselling",
+  "discriminator": "Screening gives risk; diagnostic testing and counselling confirm and explain"
+ },
+ {
+  "a": "Mosaicism and chimerism",
+  "b": "Single-gene disorders",
+  "discriminator": "Mosaicism: two cell lines from one zygote; single-gene disorder: one gene mutated in all cells"
+ },
+ {
+  "a": "Modes of inheritance",
+  "b": "Multifactorial inheritance",
+  "discriminator": "Single-gene modes follow Mendelian ratios; multifactorial traits have threshold risks from genes plus environment"
+ },
+ {
+  "a": "Notochord",
+  "b": "Somites and intraembryonic coelom",
+  "discriminator": "Notochord: axial rod, becomes nucleus pulposus; somites: paraxial mesoderm forming vertebrae and muscles"
+ },
+ {
+  "a": "Fetal membranes",
+  "b": "Umbilical cord",
+  "discriminator": "Fetal membranes (amnion, chorion) enclose the fetus; the cord carries two arteries and one vein"
+ },
+ {
+  "a": "Exocrine glands",
+  "b": "Lymphoid organs",
+  "discriminator": "Exocrine: secretory acini and ducts; lymphoid: follicles, sinuses and lymphocytes"
+ },
+ {
+  "a": "Muscle tissue histology",
+  "b": "Nervous tissue histology",
+  "discriminator": "Muscle: striations or spindle cells; nervous: neurons and glia, Nissl bodies"
+ },
+ {
+  "a": "Connective tissue",
+  "b": "Bone and cartilage histology",
+  "discriminator": "Connective tissue proper has fibres and fibroblasts; bone and cartilage are specialised with matrix and lacunae"
+ },
+ {
+  "a": "Meninges",
+  "b": "Dural venous sinuses",
+  "discriminator": "Meninges are the brain coverings; dural venous sinuses are channels between dural layers"
+ },
+ {
+  "a": "Paranasal sinuses",
+  "b": "Nasal cavity",
+  "discriminator": "Sinuses are air spaces in bones draining via meatuses; the nasal cavity holds conchae and meatuses"
+ },
+ {
+  "a": "Tonsillitis",
+  "b": "Palatine tonsil and soft palate",
+  "discriminator": "Tonsillitis is an infection; the palatine tonsil is the normal structure in the tonsillar fossa"
+ },
+ {
+  "a": "Retinal vascular occlusion",
+  "b": "Cataract",
+  "discriminator": "Retinal occlusion: sudden painless loss with fundus changes; cataract: gradual blur with lens opacity"
+ },
+ {
+  "a": "Inguinal canal",
+  "b": "Femoral triangle",
+  "discriminator": "Inguinal canal lies above the inguinal ligament; femoral canal below and lateral to the pubic tubercle"
+ },
+ {
+  "a": "Pelvic floor",
+  "b": "Perineum",
+  "discriminator": "Pelvic floor (levator ani) forms the diaphragm; perineum lies below it"
+ },
+ {
+  "a": "Ischioanal fossa",
+  "b": "Perineum",
+  "discriminator": "Ischioanal fossa is a fat-filled space in the anal triangle; perineum is the whole diamond-shaped region"
+ },
+ {
+  "a": "Lumbar plexus",
+  "b": "Sacral plexus",
+  "discriminator": "Lumbar plexus (L1–L4): femoral and obturator nerves; sacral plexus (L4–S4): sciatic and pudendal"
+ },
+ {
+  "a": "Portal circulation",
+  "b": "Systemic and pulmonary circulation",
+  "discriminator": "Portal: blood passes two capillary beds; systemic and pulmonary: one bed each"
+ },
+ {
+  "a": "Fetal circulation",
+  "b": "Systemic and pulmonary circulation",
+  "discriminator": "Fetal circulation bypasses lungs via ductus and foramen ovale; adult circulation runs in series"
+ },
+ {
+  "a": "Thoracic duct",
+  "b": "Great veins of the thorax",
+  "discriminator": "Thoracic duct carries lymph to the left venous angle; great veins carry blood to the right atrium"
+ },
+ {
+  "a": "Pleura",
+  "b": "Pericardium",
+  "discriminator": "Pleura surrounds lungs; pericardium surrounds the heart"
+ },
+ {
+  "a": "Shoulder joint",
+  "b": "Hip joint",
+  "discriminator": "Both ball-and-socket; the hip is deep and stable, the shoulder shallow and mobile"
+ },
+ {
+  "a": "Knee joint",
+  "b": "Hip joint",
+  "discriminator": "Knee is a modified hinge with menisci and cruciates; hip is a ball-and-socket with strong iliofemoral ligament"
+ },
+ {
+  "a": "Cerebral cortex",
+  "b": "Cerebral white matter",
+  "discriminator": "Cortex is grey matter with functional areas; white matter is fibre tracts (association, commissural, projection)"
+ },
+ {
+  "a": "Development of the urinary system",
+  "b": "Development of the reproductive system",
+  "discriminator": "Urinary: metanephros and ureteric bud; reproductive: gonads and Müllerian/Wolffian ducts"
+ },
+ {
+  "a": "Membrane transport",
+  "b": "Membrane potentials",
+  "discriminator": "Transport moves solutes across membranes; membrane potential is the voltage those ion gradients create"
+ },
+ {
+  "a": "Body fluid compartments",
+  "b": "Plasma proteins",
+  "discriminator": "Compartments describe where water is; plasma proteins create the oncotic pressure that holds it in vessels"
+ },
+ {
+  "a": "Acid-base buffer systems",
+  "b": "Renal regulation of fluid, electrolytes and acid-base",
+  "discriminator": "Buffers act in seconds without removing acid; kidneys correct over hours to days by excreting H+ and making bicarbonate"
+ },
+ {
+  "a": "Polycythaemia",
+  "b": "Haematocrit",
+  "discriminator": "Haematocrit is the measurement; polycythaemia is the condition of raised red cell mass"
+ },
+ {
+  "a": "Red cell indices",
+  "b": "Red cell count",
+  "discriminator": "Indices (MCV, MCH, MCHC) describe size and haemoglobin per cell; the count is cell number"
+ },
+ {
+  "a": "Bleeding and clotting times",
+  "b": "Haemostasis",
+  "discriminator": "Bleeding time tests platelet plug, clotting time tests coagulation; haemostasis is the whole process"
+ },
+ {
+  "a": "Erythrocyte sedimentation rate",
+  "b": "Haematocrit",
+  "discriminator": "Both use a tube of blood: ESR is fall rate in an hour, haematocrit is packed cell fraction"
+ },
+ {
+  "a": "Osmotic fragility test",
+  "b": "Reticulocyte count",
+  "discriminator": "Osmotic fragility tests red cell membrane; reticulocyte count tests marrow response"
+ },
+ {
+  "a": "Platelet count",
+  "b": "Platelets",
+  "discriminator": "Platelet count is the number; platelets are the cells and their function in haemostasis"
+ },
+ {
+  "a": "Erythropoiesis",
+  "b": "Blood composition",
+  "discriminator": "Erythropoiesis is red cell production in marrow; blood composition describes cells and plasma"
+ },
+ {
+  "a": "Leucocytes",
+  "b": "Leucocyte counts",
+  "discriminator": "Leucocytes are the cells and their functions; counts are the total and differential numbers"
+ },
+ {
+  "a": "Neuroglia",
+  "b": "Neuron",
+  "discriminator": "Neurons conduct impulses; neuroglia support, insulate and protect them"
+ },
+ {
+  "a": "Peripheral nerve injury",
+  "b": "Upper and lower motor neuron lesions",
+  "discriminator": "Peripheral nerve injury is a type of LMN lesion with sensory loss in that nerve's area"
+ },
+ {
+  "a": "Neuromuscular transmission",
+  "b": "Synapse",
+  "discriminator": "The neuromuscular junction is a specialised nerve-muscle synapse using acetylcholine at nicotinic receptors"
+ },
+ {
+  "a": "Muscle fibre types",
+  "b": "Muscle work and metabolism",
+  "discriminator": "Fibre types differ in speed and metabolism; muscle work and metabolism covers energy sources for all fibres"
+ },
+ {
+  "a": "Myopathies",
+  "b": "Peripheral nerve injury",
+  "discriminator": "Myopathy: proximal weakness, no sensory loss; nerve injury: weakness and sensory loss in one nerve's area"
+ },
+ {
+  "a": "Ergography",
+  "b": "Amphibian nerve-muscle experiments",
+  "discriminator": "Ergography studies human voluntary fatigue; amphibian experiments study the isolated twitch, tetanus and fatigue"
+ },
+ {
+  "a": "Cardiac muscle properties",
+  "b": "Skeletal muscle contraction",
+  "discriminator": "Cardiac muscle has a long refractory period (no tetanus) and autorhythmicity; skeletal muscle can be tetanised"
+ },
+ {
+  "a": "Gastric secretion",
+  "b": "Pancreatic exocrine secretion",
+  "discriminator": "Gastric: acid, pepsin, intrinsic factor; pancreatic: bicarbonate and digestive enzymes"
+ },
+ {
+  "a": "Salivary secretion",
+  "b": "Gastric secretion",
+  "discriminator": "Saliva is hypotonic, alkaline with amylase; gastric juice is acidic with pepsin"
+ },
+ {
+  "a": "Intestinal secretion",
+  "b": "Digestion and absorption",
+  "discriminator": "Intestinal secretion supplies brush-border enzymes and fluid; absorption moves products into blood and lymph"
+ },
+ {
+  "a": "Gastrointestinal hormones",
+  "b": "Gastric secretion",
+  "discriminator": "Hormones (gastrin, secretin, CCK) regulate secretion; gastric secretion is the juice produced"
+ },
+ {
+  "a": "Gastrointestinal motility",
+  "b": "Gut-brain axis",
+  "discriminator": "Motility is the movement pattern of the gut; the gut-brain axis is the signalling that modulates it"
+ },
+ {
+  "a": "Adynamic ileus",
+  "b": "Hirschsprung disease",
+  "discriminator": "Adynamic ileus: temporary loss of motility; Hirschsprung: congenital aganglionic segment"
+ },
+ {
+  "a": "Bile",
+  "b": "Gallbladder",
+  "discriminator": "Bile is made by the liver; the gallbladder stores and concentrates it"
+ },
+ {
+  "a": "Digestive system",
+  "b": "Gastrointestinal motility",
+  "discriminator": "Digestive system is the whole tract and glands; motility is one of its functions"
+ },
+ {
+  "a": "Coronary circulation",
+  "b": "Regional circulations",
+  "discriminator": "Coronary flow is mainly diastolic and set by metabolism; other regional circulations have their own control"
+ },
+ {
+  "a": "Heart",
+  "b": "Cardiac cycle",
+  "discriminator": "Heart is the organ; the cardiac cycle is the sequence of pressure and volume events each beat"
+ },
+ {
+  "a": "Cardiac conduction system",
+  "b": "Cardiac arrhythmias",
+  "discriminator": "Conduction system is normal impulse spread; arrhythmias are disorders of rate, rhythm or conduction"
+ },
+ {
+  "a": "Haemodynamics",
+  "b": "Cardiovascular regulation",
+  "discriminator": "Haemodynamics: physics of flow, pressure and resistance; regulation: neural and hormonal control"
+ },
+ {
+  "a": "Heart rate",
+  "b": "Cardiac output",
+  "discriminator": "Heart rate is one factor; cardiac output = heart rate × stroke volume"
+ },
+ {
+  "a": "Syncope",
+  "b": "Brain death",
+  "discriminator": "Syncope is brief, reversible loss of consciousness; brain death is irreversible loss of brain function"
+ },
+ {
+  "a": "Respiratory system",
+  "b": "Mechanics of breathing",
+  "discriminator": "Respiratory system is the organs; mechanics are the pressures and muscles that move air"
+ },
+ {
+  "a": "Pulmonary compliance and gas exchange",
+  "b": "Transport of respiratory gases",
+  "discriminator": "Gas exchange happens across the alveolar membrane; transport is how blood carries O2 and CO2"
+ },
+ {
+  "a": "Regulation of respiration",
+  "b": "Periodic breathing",
+  "discriminator": "Regulation is normal chemoreceptor and neural control; periodic breathing is a disorder of that feedback"
+ },
+ {
+  "a": "Artificial respiration",
+  "b": "Basic life support",
+  "discriminator": "Artificial respiration is ventilation alone; BLS adds chest compressions and defibrillation"
+ },
+ {
+  "a": "Respiratory examination",
+  "b": "Peak expiratory flow rate",
+  "discriminator": "Examination finds signs; PEFR is a bedside measurement of airflow"
+ },
+ {
+  "a": "Drowning",
+  "b": "Asphyxia",
+  "discriminator": "Asphyxia is any failure of gas exchange; drowning is asphyxia from liquid in the airway"
+ },
+ {
+  "a": "Dyspnoea",
+  "b": "Cyanosis",
+  "discriminator": "Dyspnoea is a symptom of breathlessness; cyanosis is a sign of deoxygenated haemoglobin"
+ },
+ {
+  "a": "High altitude",
+  "b": "Diving",
+  "discriminator": "Altitude: low barometric pressure, hypoxia; diving: high pressure, nitrogen narcosis and decompression"
+ },
+ {
+  "a": "Micturition",
+  "b": "Cystometry",
+  "discriminator": "Micturition is the reflex act; cystometry records bladder pressure during it"
+ },
+ {
+  "a": "Pituitary gland",
+  "b": "Hypothalamus and limbic system",
+  "discriminator": "Hypothalamus makes releasing hormones, ADH and oxytocin; pituitary stores or secretes in response"
+ },
+ {
+  "a": "Calcium-regulating hormones",
+  "b": "Thyroid gland",
+  "discriminator": "Calcitonin comes from the thyroid, but calcium control is mainly PTH and calcitriol; thyroid hormones govern metabolism"
+ },
+ {
+  "a": "Endocrine pancreas",
+  "b": "Pancreatic exocrine secretion",
+  "discriminator": "Endocrine: islet hormones (insulin, glucagon) into blood; exocrine: enzymes into the duodenum"
+ },
+ {
+  "a": "Pineal gland",
+  "b": "Hypothalamus and limbic system",
+  "discriminator": "Pineal makes melatonin; the hypothalamic suprachiasmatic nucleus sets the clock"
+ },
+ {
+  "a": "Thymus",
+  "b": "Immunity",
+  "discriminator": "Thymus is the organ where T cells mature; immunity is the whole defence system"
+ },
+ {
+  "a": "Central nervous system",
+  "b": "Peripheral nervous system",
+  "discriminator": "CNS is brain and spinal cord; PNS is cranial and spinal nerves with ganglia"
+ },
+ {
+  "a": "Neurotransmitters",
+  "b": "Synapse",
+  "discriminator": "Neurotransmitters are the chemical messengers; the synapse is the junction where they act"
+ },
+ {
+  "a": "Effects of gonadectomy",
+  "b": "Menopause",
+  "discriminator": "Gonadectomy is abrupt surgical loss of gonadal hormones; menopause is gradual natural ovarian failure"
+ },
+ {
+  "a": "Sex determination and differentiation",
+  "b": "Puberty",
+  "discriminator": "Determination sets gonadal sex in fetal life; puberty activates it later"
+ },
+ {
+  "a": "In vitro fertilization",
+  "b": "Infertility",
+  "discriminator": "Infertility is the problem; IVF is one assisted reproduction treatment"
+ },
+ {
+  "a": "Male reproductive system",
+  "b": "Female reproductive system",
+  "discriminator": "Male: continuous spermatogenesis, testosterone; female: cyclical ovulation, oestrogen and progesterone"
+ },
+ {
+  "a": "Parturition",
+  "b": "Lactation",
+  "discriminator": "Parturition: oxytocin and prostaglandins expel the fetus; lactation: prolactin makes milk, oxytocin ejects it"
+ },
+ {
+  "a": "Pregnancy tests",
+  "b": "Pregnancy",
+  "discriminator": "Pregnancy tests detect hCG; pregnancy covers the full maternal physiology"
+ },
+ {
+  "a": "Menopause",
+  "b": "Ageing",
+  "discriminator": "Menopause is ovarian failure around 50; ageing is decline across all systems"
+ },
+ {
+  "a": "Muscle tone and posture",
+  "b": "Reflexes",
+  "discriminator": "Tone is a continuous stretch reflex; reflexes are tested as brief responses"
+ },
+ {
+  "a": "Thalamus",
+  "b": "Hypothalamus and limbic system",
+  "discriminator": "Thalamus relays sensory and motor signals; hypothalamus controls homeostasis and hormones"
+ },
+ {
+  "a": "Electroencephalogram",
+  "b": "Sleep",
+  "discriminator": "EEG records brain waves; sleep stages are defined by EEG patterns"
+ },
+ {
+  "a": "Reticular activating system",
+  "b": "Sleep",
+  "discriminator": "RAS maintains wakefulness; sleep is its regulated reduction"
+ },
+ {
+  "a": "Sensory receptors",
+  "b": "Somatic sensation",
+  "discriminator": "Receptors transduce stimuli; somatic sensation includes the pathways and perception"
+ },
+ {
+  "a": "Spinal cord pathways",
+  "b": "Spinal cord transection patterns",
+  "discriminator": "Pathways are the normal tracts; transection patterns are the deficits from cutting them"
+ },
+ {
+  "a": "Pain",
+  "b": "Somatic sensation",
+  "discriminator": "Pain is a specific sensation (nociceptors, spinothalamic tract) within somatic sensation"
+ },
+ {
+  "a": "Learning and memory",
+  "b": "Speech",
+  "discriminator": "Memory: hippocampus and cortex; speech: Broca and Wernicke areas"
+ },
+ {
+  "a": "Neurological examination",
+  "b": "Cranial nerve examination",
+  "discriminator": "Cranial nerve testing is one part of the neurological examination"
+ },
+ {
+  "a": "Olfaction",
+  "b": "Taste",
+  "discriminator": "Smell bypasses the thalamus; taste relays in the VPM thalamus"
+ },
+ {
+  "a": "Auditory pathway",
+  "b": "Vestibular apparatus",
+  "discriminator": "Both use inner ear hair cells: cochlea for hearing, vestibule and canals for balance"
+ },
+ {
+  "a": "Hearing",
+  "b": "Hearing tests",
+  "discriminator": "Hearing is the physiology of sound transduction; tests (Rinne, Weber, audiometry) assess it"
+ },
+ {
+  "a": "Pupillary light reflex",
+  "b": "Visual pathway",
+  "discriminator": "Light reflex fibres leave the optic tract for the pretectal nucleus; vision continues to the lateral geniculate body"
+ },
+ {
+  "a": "Optics of the eye",
+  "b": "Refractive errors",
+  "discriminator": "Optics is normal image formation and accommodation; refractive errors are its defects"
+ },
+ {
+  "a": "Colour vision",
+  "b": "Optics of the eye",
+  "discriminator": "Colour vision depends on cones; optics depends on cornea and lens"
+ },
+ {
+  "a": "Thermoregulation",
+  "b": "Fever",
+  "discriminator": "Fever is a raised set point; hyperthermia from heat stroke is failure of regulation at a normal set point"
+ },
+ {
+  "a": "Cold injury",
+  "b": "Adaptation to heat and cold",
+  "discriminator": "Cold injury is damage from cold exposure; adaptation is the protective physiological response"
+ },
+ {
+  "a": "Exercise",
+  "b": "Sedentary lifestyle",
+  "discriminator": "Exercise produces training adaptations; a sedentary lifestyle removes them and raises risk"
+ },
+ {
+  "a": "Metabolic syndrome",
+  "b": "Obesity",
+  "discriminator": "Obesity is excess body fat; metabolic syndrome is a cluster with insulin resistance, of which central obesity is one part"
+ },
+ {
+  "a": "Infancy",
+  "b": "Ageing",
+  "discriminator": "Infancy: rapid growth and immature systems; ageing: declining reserve"
+ },
+ {
+  "a": "Yoga and meditation",
+  "b": "Exercise",
+  "discriminator": "Exercise trains cardiorespiratory fitness; yoga and meditation mainly shift autonomic balance and breathing"
+ },
+ {
+  "a": "General physical examination",
+  "b": "Cardiovascular examination",
+  "discriminator": "General examination covers whole-body signs; system examination looks at one system in detail"
+ },
+ {
+  "a": "Homeostasis",
+  "b": "Thermoregulation",
+  "discriminator": "Homeostasis is the general principle; thermoregulation is one example"
+ },
+ {
+  "a": "Cell",
+  "b": "Apoptosis",
+  "discriminator": "Cell covers structure and function; apoptosis is programmed cell death"
+ },
+ {
+  "a": "Endocrine system",
+  "b": "Pituitary gland",
+  "discriminator": "Endocrine system is all hormone-secreting glands; the pituitary is the master gland within it"
+ },
+ {
+  "a": "Cell membrane",
+  "b": "Membrane transport",
+  "discriminator": "Cell membrane covers lipid bilayer structure; membrane transport covers how solutes cross it"
+ },
+ {
+  "a": "Enzymes",
+  "b": "Enzyme kinetics",
+  "discriminator": "Enzymes covers nature, classes and cofactors; kinetics covers rate, Km and Vmax"
+ },
+ {
+  "a": "Enzyme kinetics",
+  "b": "Enzyme inhibition",
+  "discriminator": "Kinetics describes the normal rate curve; inhibition describes how drugs and toxins alter Km or Vmax"
+ },
+ {
+  "a": "Diagnostic enzymes",
+  "b": "Liver function tests",
+  "discriminator": "Diagnostic enzymes span many organs; liver function tests combine enzymes with bilirubin, albumin and INR"
+ },
+ {
+  "a": "Carbohydrates",
+  "b": "Lipids",
+  "discriminator": "Carbohydrates: 4 kcal/g, quick energy, glycogen store; lipids: 9 kcal/g, main energy store, membranes"
+ },
+ {
+  "a": "Glycolysis",
+  "b": "Tricarboxylic acid cycle",
+  "discriminator": "Glycolysis: cytoplasm, anaerobic possible, 2 ATP; TCA cycle: mitochondria, needs oxygen indirectly, yields NADH and FADH2"
+ },
+ {
+  "a": "Glycolysis",
+  "b": "Pentose phosphate pathway",
+  "discriminator": "Glycolysis yields ATP and pyruvate; the pentose phosphate pathway yields NADPH and ribose, no ATP"
+ },
+ {
+  "a": "Galactose metabolism",
+  "b": "Fructose metabolism",
+  "discriminator": "Galactosaemia (GALT) after milk; hereditary fructose intolerance (aldolase B) after fruit and sucrose at weaning"
+ },
+ {
+  "a": "Uronic acid pathway",
+  "b": "Polyol pathway",
+  "discriminator": "Uronic acid: glucuronic acid for conjugation; polyol: sorbitol build-up in diabetes"
+ },
+ {
+  "a": "Fed-fast cycle",
+  "b": "Gluconeogenesis",
+  "discriminator": "Fed-fast cycle is whole-body fuel switching; gluconeogenesis is one fasting pathway making glucose"
+ },
+ {
+  "a": "Glycaemic tests",
+  "b": "Glycated haemoglobin",
+  "discriminator": "Glycaemic tests show glucose now (fasting, random, OGTT); HbA1c shows average over 2–3 months"
+ },
+ {
+  "a": "Oral glucose tolerance test",
+  "b": "Glycaemic tests",
+  "discriminator": "OGTT is one glycaemic test: 75 g glucose with fasting and 2-hour values"
+ },
+ {
+  "a": "Glycaemic index",
+  "b": "Dietary fibre",
+  "discriminator": "Glycaemic index is the glucose rise after a food; fibre is a food component that lowers it"
+ },
+ {
+  "a": "Immunoglobulins",
+  "b": "Plasma proteins",
+  "discriminator": "Immunoglobulins are the gamma globulin fraction; plasma proteins also include albumin, alpha and beta globulins and fibrinogen"
+ },
+ {
+  "a": "Triglyceride metabolism",
+  "b": "Cholesterol metabolism",
+  "discriminator": "Triglycerides are fuel stores carried by chylomicrons and VLDL; cholesterol forms membranes and steroids, carried by LDL"
+ },
+ {
+  "a": "Eicosanoids",
+  "b": "Lipids",
+  "discriminator": "Eicosanoids are signalling molecules from arachidonic acid; lipids is the whole class"
+ },
+ {
+  "a": "Fatty liver",
+  "b": "Liver function tests",
+  "discriminator": "Fatty liver is a condition; liver function tests may be normal or show mildly raised ALT"
+ },
+ {
+  "a": "Amino acids",
+  "b": "Proteins",
+  "discriminator": "Amino acids are building blocks; proteins are polymers folded into functional structures"
+ },
+ {
+  "a": "Ammonia metabolism",
+  "b": "Inborn errors of amino acid metabolism",
+  "discriminator": "Urea cycle defects cause hyperammonaemia; amino acid disorders (PKU, MSUD) cause build-up of specific amino acids"
+ },
+ {
+  "a": "Amino acid derivatives",
+  "b": "Amino acids",
+  "discriminator": "Derivatives are specialised products (catecholamines, serotonin, haem, creatine) made from amino acids"
+ },
+ {
+  "a": "Extracellular matrix",
+  "b": "Connective tissue disorders",
+  "discriminator": "ECM is normal collagen, elastin and proteoglycans; connective tissue disorders are defects in them"
+ },
+ {
+  "a": "Protein targeting",
+  "b": "Protein synthesis",
+  "discriminator": "Synthesis makes the polypeptide; targeting sends it to the right compartment"
+ },
+ {
+  "a": "Oxidative phosphorylation",
+  "b": "Tricarboxylic acid cycle",
+  "discriminator": "TCA cycle makes NADH and FADH2; oxidative phosphorylation turns them into ATP using oxygen"
+ },
+ {
+  "a": "Dietary fibre",
+  "b": "Nutrients",
+  "discriminator": "Fibre is non-digestible carbohydrate; nutrients are digested and absorbed for energy and function"
+ },
+ {
+  "a": "Food composition",
+  "b": "Nutrients",
+  "discriminator": "Food composition is what a food contains; nutrients are the substances the body needs"
+ },
+ {
+  "a": "Calcium metabolism",
+  "b": "Water and electrolyte balance",
+  "discriminator": "Calcium is controlled by PTH and vitamin D; sodium and water by ADH and aldosterone"
+ },
+ {
+  "a": "Copper metabolism",
+  "b": "Iron metabolism",
+  "discriminator": "Copper: ceruloplasmin and Wilson disease; iron: ferritin, transferrin and haemochromatosis"
+ },
+ {
+  "a": "Trace elements",
+  "b": "Vitamins",
+  "discriminator": "Trace elements are minerals (iron, zinc, iodine); vitamins are organic micronutrients"
+ },
+ {
+  "a": "Acid-base disorders",
+  "b": "Blood gas analysis",
+  "discriminator": "Acid-base disorders are the conditions; blood gas analysis is the test to classify them"
+ },
+ {
+  "a": "Gene mutations",
+  "b": "DNA repair",
+  "discriminator": "Mutations are DNA changes; repair pathways correct them, and repair defects raise mutation rates"
+ },
+ {
+  "a": "Nucleic acids",
+  "b": "DNA replication",
+  "discriminator": "Nucleic acids covers DNA and RNA structure; replication is how DNA is copied"
+ },
+ {
+  "a": "Purine metabolism",
+  "b": "Hyperuricaemia",
+  "discriminator": "Purine metabolism is the normal pathway; hyperuricaemia is excess uric acid from it"
+ },
+ {
+  "a": "Hyperuricaemia",
+  "b": "Serum uric acid",
+  "discriminator": "Hyperuricaemia is the condition; serum uric acid is the test"
+ },
+ {
+  "a": "Gene transcription",
+  "b": "Regulation of gene expression",
+  "discriminator": "Transcription is the copying of DNA into RNA; regulation decides when and how much"
+ },
+ {
+  "a": "Fluorescence in situ hybridisation",
+  "b": "Polymerase chain reaction",
+  "discriminator": "FISH sees probe binding on chromosomes; PCR amplifies a specific sequence"
+ },
+ {
+  "a": "CRISPR gene editing",
+  "b": "Recombinant DNA technology",
+  "discriminator": "Recombinant DNA joins DNA pieces in vectors; CRISPR edits the genome in place"
+ },
+ {
+  "a": "DNA microarray",
+  "b": "Polymerase chain reaction",
+  "discriminator": "Microarray measures many known sequences at once; PCR amplifies one target"
+ },
+ {
+  "a": "Reproductive hormone tests",
+  "b": "Thyroid function tests",
+  "discriminator": "Reproductive tests (FSH, LH, oestradiol, AMH) need cycle timing; thyroid tests (TSH, free T4) do not"
+ },
+ {
+  "a": "Adrenal function tests",
+  "b": "Thyroid function tests",
+  "discriminator": "Adrenal tests often need dynamic (suppression or stimulation) testing; thyroid usually needs TSH and free T4 only"
+ },
+ {
+  "a": "Xenobiotic metabolism",
+  "b": "Alcohol metabolism",
+  "discriminator": "Xenobiotic metabolism: phase I (cytochrome P450) and phase II conjugation of drugs; alcohol uses alcohol and aldehyde dehydrogenase"
+ },
+ {
+  "a": "Antioxidants",
+  "b": "Oxidative stress",
+  "discriminator": "Oxidative stress is excess reactive oxygen species; antioxidants are the defences"
+ },
+ {
+  "a": "Artificial intelligence in laboratory medicine",
+  "b": "Laboratory quality control",
+  "discriminator": "AI tools assist interpretation; quality control ensures results are reliable"
+ },
+ {
+  "a": "Laboratory equipment and biosafety",
+  "b": "Laboratory quality control",
+  "discriminator": "Biosafety protects people; quality control protects result accuracy"
+ },
+ {
+  "a": "Laboratory analytical techniques",
+  "b": "Colorimetry and spectrophotometry",
+  "discriminator": "Colorimetry is one analytical technique, measuring absorbance of light"
+ },
+ {
+  "a": "Blood urea",
+  "b": "Serum creatinine",
+  "discriminator": "Urea rises with dehydration, GI bleeding and protein intake; creatinine reflects GFR more reliably"
+ },
+ {
+  "a": "Laboratory test interpretation",
+  "b": "Laboratory errors",
+  "discriminator": "Interpretation uses reference ranges and context; errors are pre-analytical, analytical or post-analytical faults"
+ },
+ {
+  "a": "Laboratory errors",
+  "b": "Laboratory quality control",
+  "discriminator": "Errors are the problem; quality control detects analytical errors"
+ },
+ {
+  "a": "Gene mutations",
+  "b": "Oncogenes and tumour suppressor genes",
+  "discriminator": "Mutations are any DNA change; oncogenes (gain of function) and tumour suppressors (loss of function) are genes whose mutations cause cancer"
+ },
+ {
+  "a": "Otoscopy",
+  "b": "Otomicroscopy",
+  "discriminator": "Otoscopy: handheld, monocular, bedside; otomicroscopy: binocular magnification, allows cleaning and surgery"
+ },
+ {
+  "a": "ENT investigations",
+  "b": "ENT examination",
+  "discriminator": "Examination is bedside (tuning forks, rhinoscopy); investigations are audiometry, imaging and endoscopy"
+ },
+ {
+  "a": "ENT surgical instruments",
+  "b": "ENT examination",
+  "discriminator": "Examination instruments (speculum, mirror) differ from operative instruments (curettes, forceps, tracheostomy tube)"
+ },
+ {
+  "a": "Ear, nose and throat",
+  "b": "Head and neck cancer",
+  "discriminator": "ENT covers all ear, nose and throat disease; head and neck cancer is its oncology part"
+ },
+ {
+  "a": "Adenotonsillar disease",
+  "b": "Tonsillitis",
+  "discriminator": "Tonsillitis is the acute infection; adenotonsillar disease covers recurrent infection and hypertrophy of tonsils and adenoids"
+ },
+ {
+  "a": "Otosclerosis",
+  "b": "Otitis media with effusion",
+  "discriminator": "Both cause conductive loss with intact drum: otosclerosis in adults with normal drum and type As tympanogram; OME in children with fluid and type B"
+ },
+ {
+  "a": "ENT history taking",
+  "b": "ENT examination",
+  "discriminator": "History gives symptoms and red flags; examination confirms signs"
+ },
+ {
+  "a": "ENT emergencies",
+  "b": "Stridor",
+  "discriminator": "Stridor is one ENT emergency; others are epistaxis, foreign bodies and neck abscesses"
+ },
+ {
+  "a": "Topical ENT medicines",
+  "b": "Rhinitis",
+  "discriminator": "Topical steroids treat allergic rhinitis; decongestants used long-term cause rhinitis medicamentosa"
+ },
+ {
+  "a": "National Programme for Prevention and Control of Deafness",
+  "b": "Deafness",
+  "discriminator": "Deafness is the problem; the programme is the national public health response"
+ },
+ {
+  "a": "Otalgia",
+  "b": "Otorrhoea",
+  "discriminator": "Otalgia is ear pain (often referred); otorrhoea is ear discharge (local disease)"
+ },
+ {
+  "a": "Nasal endoscopy",
+  "b": "Laryngoscopy",
+  "discriminator": "Nasal endoscopy views the nose, sinuses and nasopharynx; laryngoscopy views the larynx and hypopharynx"
+ },
+ {
+  "a": "Myringotomy",
+  "b": "Tympanoplasty",
+  "discriminator": "Myringotomy makes an opening to drain the middle ear; tympanoplasty closes a perforation"
+ },
+ {
+  "a": "Tympanoplasty",
+  "b": "Mastoidectomy",
+  "discriminator": "Tympanoplasty repairs drum and ossicles; mastoidectomy removes mastoid disease"
+ },
+ {
+  "a": "External ear disorders",
+  "b": "Acute suppurative otitis media",
+  "discriminator": "Otitis externa: pain on moving the tragus, canal swelling; otitis media: bulging red drum, fever"
+ },
+ {
+  "a": "Cerumen impaction",
+  "b": "External ear disorders",
+  "discriminator": "Wax impaction blocks the canal painlessly; otitis externa causes pain and discharge"
+ },
+ {
+  "a": "Eustachian tube dysfunction",
+  "b": "Otitis media with effusion",
+  "discriminator": "Tube dysfunction is the cause; effusion is the result"
+ },
+ {
+  "a": "Vertigo",
+  "b": "Meniere disease",
+  "discriminator": "Vertigo is the symptom; Meniere disease is one cause with hearing loss and tinnitus"
+ },
+ {
+  "a": "Nasal obstruction",
+  "b": "Deviated nasal septum",
+  "discriminator": "Nasal obstruction is the symptom; deviated septum is one cause"
+ },
+ {
+  "a": "Adenoid hypertrophy",
+  "b": "Adenoidectomy",
+  "discriminator": "Adenoid hypertrophy is the condition; adenoidectomy is its surgery"
+ },
+ {
+  "a": "Vasomotor rhinitis",
+  "b": "Allergic rhinitis",
+  "discriminator": "Vasomotor: non-allergic triggers, normal IgE; allergic: itch, sneezing, eosinophilia, positive skin test"
+ },
+ {
+  "a": "Rhinitis",
+  "b": "Sinusitis",
+  "discriminator": "Rhinitis is inflammation of nasal lining; sinusitis also involves sinuses with facial pain and purulent discharge"
+ },
+ {
+  "a": "Epistaxis",
+  "b": "Juvenile nasopharyngeal angiofibroma",
+  "discriminator": "Most epistaxis is anterior from Little's area; recurrent profuse bleeding in an adolescent boy suggests angiofibroma"
+ },
+ {
+  "a": "Obstructive sleep apnoea",
+  "b": "Adenoid hypertrophy",
+  "discriminator": "Adenoid and tonsil enlargement is the main cause of OSA in children; obesity in adults"
+ },
+ {
+  "a": "Head and neck trauma",
+  "b": "Epistaxis",
+  "discriminator": "Trauma causes nasal fracture and septal haematoma; epistaxis has many non-traumatic causes"
+ },
+ {
+  "a": "Sinusitis",
+  "b": "Sinonasal and nasopharyngeal tumours",
+  "discriminator": "Sinusitis is usually bilateral and infective; unilateral symptoms with bleeding suggest tumour"
+ },
+ {
+  "a": "Granulomatous diseases of the nose",
+  "b": "Sinonasal and nasopharyngeal tumours",
+  "discriminator": "Both cause crusting, bleeding and destruction: biopsy separates granuloma from malignancy"
+ },
+ {
+  "a": "Deep neck space infections",
+  "b": "Tonsillitis",
+  "discriminator": "Tonsillitis is confined to the tonsil; deep neck infection spreads to spaces with trismus and swelling"
+ },
+ {
+  "a": "Dysphagia",
+  "b": "Oesophageal disorders",
+  "discriminator": "Dysphagia is the symptom; oesophageal disorders are a group of its causes"
+ },
+ {
+  "a": "Adenoidectomy",
+  "b": "Tonsillectomy",
+  "discriminator": "Adenoidectomy for nasal obstruction and ear effusion; tonsillectomy for recurrent tonsillitis and OSA"
+ },
+ {
+  "a": "Hoarseness",
+  "b": "Stridor",
+  "discriminator": "Hoarseness is voice change from cord disease; stridor is noisy breathing from airway narrowing"
+ },
+ {
+  "a": "Hypopharyngeal cancer",
+  "b": "Laryngeal cancer",
+  "discriminator": "Hypopharyngeal: dysphagia, late, early nodes; glottic laryngeal: early hoarseness, late nodes"
+ },
+ {
+  "a": "Tracheostomy",
+  "b": "Laryngoscopy",
+  "discriminator": "Laryngoscopy views the larynx; tracheostomy bypasses it to secure the airway"
+ },
+ {
+  "a": "Head and neck cancer",
+  "b": "Salivary gland disorders",
+  "discriminator": "Most head and neck cancers are squamous of the mucosa; salivary tumours are mostly pleomorphic adenomas"
+ },
+ {
+  "a": "Trauma systems",
+  "b": "Polytrauma resuscitation",
+  "discriminator": "Trauma systems organise care across regions; polytrauma resuscitation is the bedside ABCDE"
+ },
+ {
+  "a": "Polytrauma resuscitation",
+  "b": "Shock",
+  "discriminator": "Resuscitation is the whole primary survey; shock is one life threat within it"
+ },
+ {
+  "a": "Proximal humerus fracture",
+  "b": "Humerus fractures",
+  "discriminator": "Proximal: elderly, osteoporotic, axillary nerve; shaft: radial nerve; supracondylar: children, brachial artery"
+ },
+ {
+  "a": "Forearm fractures",
+  "b": "Distal radius fracture",
+  "discriminator": "Forearm shaft fractures (Monteggia, Galeazzi) need anatomical reduction; distal radius (Colles, Smith) is near the wrist"
+ },
+ {
+  "a": "Pelvic fractures",
+  "b": "Femoral neck fracture",
+  "discriminator": "Pelvic fractures in high-energy trauma risk haemorrhage; femoral neck fractures in elderly falls risk avascular necrosis"
+ },
+ {
+  "a": "Spinal injuries",
+  "b": "Degenerative spine disease",
+  "discriminator": "Spinal injury follows trauma with possible cord damage; degenerative disease is gradual disc and joint wear"
+ },
+ {
+  "a": "Leg and foot fractures",
+  "b": "Ankle fractures",
+  "discriminator": "Tibial shaft fractures risk compartment syndrome and open wounds; ankle fractures involve the mortise joint"
+ },
+ {
+  "a": "Fracture complications",
+  "b": "Open fractures",
+  "discriminator": "Open fractures add infection risk to the usual fracture complications"
+ },
+ {
+  "a": "Open fractures",
+  "b": "Soft tissue injuries",
+  "discriminator": "Open fracture: bone exposed through a wound; soft tissue injury without fracture"
+ },
+ {
+  "a": "Fractures around the knee",
+  "b": "Femoral shaft fracture",
+  "discriminator": "Fractures around the knee involve the joint (plateau, patella); shaft fractures are diaphyseal"
+ },
+ {
+  "a": "Paediatric fractures",
+  "b": "Osteomyelitis",
+  "discriminator": "A child with limb pain and fever may have osteomyelitis rather than a fracture"
+ },
+ {
+  "a": "Osteoarticular tuberculosis",
+  "b": "Septic arthritis",
+  "discriminator": "TB: chronic, monoarticular, cold abscess; septic arthritis: acute, hot, high fever"
+ },
+ {
+  "a": "Inflammatory arthritis",
+  "b": "Septic arthritis",
+  "discriminator": "Inflammatory arthritis is often polyarticular and chronic; septic arthritis is acute and monoarticular"
+ },
+ {
+  "a": "Post-polio residual paralysis",
+  "b": "Cerebral palsy",
+  "discriminator": "Polio: LMN, flaccid, asymmetric, normal sensation; cerebral palsy: UMN, spastic, from early brain injury"
+ },
+ {
+  "a": "Musculoskeletal deformities",
+  "b": "Osteomalacia and rickets",
+  "discriminator": "Deformities have many causes; rickets is one metabolic cause of bowing"
+ },
+ {
+  "a": "Casting and splinting",
+  "b": "Fracture complications",
+  "discriminator": "Casts can themselves cause complications: compartment syndrome, sores and stiffness"
+ },
+ {
+  "a": "Humerus fractures",
+  "b": "Peripheral nerve injury",
+  "discriminator": "Humerus fracture is the injury; radial nerve palsy is a complication"
+ },
+ {
+  "a": "Advances in orthopaedics",
+  "b": "Amputation",
+  "discriminator": "Advances aim at limb salvage; amputation remains for unsalvageable limbs"
+ },
+ {
+  "a": "Ankle fractures",
+  "b": "Soft tissue injuries",
+  "discriminator": "Ankle sprain is a ligament injury; ankle fracture involves bone (Ottawa rules separate them)"
+ },
+ {
+  "a": "Visual acuity testing",
+  "b": "Refractive errors",
+  "discriminator": "Acuity measures how well one sees; refraction finds the lens that corrects it"
+ },
+ {
+  "a": "Refractive surgery",
+  "b": "Cataract surgery",
+  "discriminator": "Refractive surgery reshapes a clear cornea; cataract surgery replaces an opaque lens"
+ },
+ {
+  "a": "Eyelid disorders",
+  "b": "Ptosis",
+  "discriminator": "Eyelid disorders include infections, lumps and malposition; ptosis is a drooping lid"
+ },
+ {
+  "a": "Lacrimal system disorders",
+  "b": "Dry eye disease",
+  "discriminator": "Lacrimal drainage block causes watering; reduced tear production causes dry eye"
+ },
+ {
+  "a": "Proptosis",
+  "b": "Orbital cellulitis",
+  "discriminator": "Proptosis is the sign; orbital cellulitis is an acute infective cause with fever and pain"
+ },
+ {
+  "a": "Orbital tumours",
+  "b": "Thyroid eye disease",
+  "discriminator": "Thyroid eye disease: bilateral, lid retraction, muscle enlargement; tumours: usually unilateral, progressive, displaced globe"
+ },
+ {
+  "a": "Red eye",
+  "b": "Conjunctivitis",
+  "discriminator": "Red eye is the presentation; conjunctivitis is the commonest, usually benign, cause"
+ },
+ {
+  "a": "Pterygium",
+  "b": "Corneal opacity",
+  "discriminator": "Pterygium is a fibrovascular growth onto the cornea; opacity is a scar within the cornea"
+ },
+ {
+  "a": "Ocular foreign body",
+  "b": "Ocular trauma",
+  "discriminator": "Superficial foreign body is minor; penetrating trauma needs shielding and imaging"
+ },
+ {
+  "a": "Cornea",
+  "b": "Lens",
+  "discriminator": "Cornea gives most refractive power (about 43 D) and is fixed; lens (about 17 D) changes shape for accommodation"
+ },
+ {
+  "a": "Corneal disorders",
+  "b": "Infective keratitis",
+  "discriminator": "Corneal disorders include dystrophies and keratoconus; keratitis is infection"
+ },
+ {
+  "a": "Corneal opacity",
+  "b": "Cataract",
+  "discriminator": "Corneal opacity is in front of the iris; cataract lies behind the pupil in the lens"
+ },
+ {
+  "a": "Eye banking",
+  "b": "Keratoplasty",
+  "discriminator": "Eye banking supplies donor tissue; keratoplasty is the graft operation"
+ },
+ {
+  "a": "Blindness",
+  "b": "Amblyopia",
+  "discriminator": "Blindness is severe visual loss from many causes; amblyopia is developmental loss in one eye, treatable early"
+ },
+ {
+  "a": "Keratoplasty",
+  "b": "Cataract surgery",
+  "discriminator": "Keratoplasty replaces cornea; cataract surgery replaces lens"
+ },
+ {
+  "a": "Congenital glaucoma",
+  "b": "Primary open-angle glaucoma",
+  "discriminator": "Congenital: infants, buphthalmos, watering, photophobia; POAG: adults, painless, field loss"
+ },
+ {
+  "a": "Secondary glaucoma",
+  "b": "Angle-closure glaucoma",
+  "discriminator": "Secondary glaucoma has an identified cause (steroids, uveitis, trauma); primary angle closure is from narrow angles"
+ },
+ {
+  "a": "Lens",
+  "b": "Cataract",
+  "discriminator": "Lens is the normal structure; cataract is its opacity"
+ },
+ {
+  "a": "Cataract surgery",
+  "b": "Aphakia",
+  "discriminator": "Cataract surgery normally implants an IOL; aphakia is absence of the lens without implant"
+ },
+ {
+  "a": "Ophthalmoscopy",
+  "b": "Visual acuity testing",
+  "discriminator": "Ophthalmoscopy examines the fundus; acuity tests function"
+ },
+ {
+  "a": "Extraocular movements",
+  "b": "Strabismus",
+  "discriminator": "Extraocular movements are tested in nine gazes; strabismus is misalignment"
+ },
+ {
+  "a": "Headache of ocular origin",
+  "b": "Angle-closure glaucoma",
+  "discriminator": "Most eye-related headaches are mild eyestrain; acute angle closure is the emergency with vomiting and a red eye"
+ },
+ {
+  "a": "Enucleation and evisceration",
+  "b": "Ocular trauma",
+  "discriminator": "Removal surgery is the last resort after severe trauma, tumour or painful blind eye"
+ },
+ {
+  "a": "Retinal disorders",
+  "b": "Optic nerve disorders",
+  "discriminator": "Retinal disease shows on the retina with field defect; optic nerve disease causes RAPD, colour loss and disc changes"
+ },
+ {
+  "a": "Optic nerve disorders",
+  "b": "Visual pathway",
+  "discriminator": "Optic nerve lesions affect one eye; lesions behind the chiasm give field defects in both eyes"
+ },
+ {
+  "a": "Forensic medicine",
+  "b": "Medical ethics",
+  "discriminator": "Forensic medicine applies medicine to law; ethics covers right conduct in practice"
+ },
+ {
+  "a": "Indian medico-legal system",
+  "b": "Courts of law",
+  "discriminator": "The medico-legal system covers police inquest, laws and procedures; courts are where trials take place"
+ },
+ {
+  "a": "Courts of law",
+  "b": "Medical testimony",
+  "discriminator": "Courts are the forum; medical testimony is the doctor's evidence there"
+ },
+ {
+  "a": "Medical certification of cause of death",
+  "b": "Manner of death",
+  "discriminator": "Death certificate records the disease sequence; manner (natural, accident, suicide, homicide) is decided in inquest"
+ },
+ {
+  "a": "Mortuary and embalming",
+  "b": "Autopsy",
+  "discriminator": "Mortuary preserves bodies; autopsy examines them"
+ },
+ {
+  "a": "Time since death",
+  "b": "Early post-mortem changes",
+  "discriminator": "Time since death is the estimate; early changes (cooling, rigor, hypostasis) are the evidence"
+ },
+ {
+  "a": "Autopsy",
+  "b": "Exhumation",
+  "discriminator": "Autopsy examines a body; exhumation retrieves a buried body for autopsy"
+ },
+ {
+  "a": "Death",
+  "b": "Brain death",
+  "discriminator": "Somatic death is irreversible loss of all functions; brain death is legally certified loss of brain function with ventilated circulation"
+ },
+ {
+  "a": "Sudden natural death",
+  "b": "Custodial death",
+  "discriminator": "Sudden natural death has a disease cause; custodial death needs special inquiry whatever the cause"
+ },
+ {
+  "a": "Apparent death",
+  "b": "Death",
+  "discriminator": "Apparent death is suspended animation that may be reversed; death is irreversible"
+ },
+ {
+  "a": "Electrical injuries",
+  "b": "Burns",
+  "discriminator": "Electrical burns are small at the skin with deep damage; thermal burns are graded by surface and depth"
+ },
+ {
+  "a": "Starvation",
+  "b": "Child abuse",
+  "discriminator": "Starvation may be neglect, a form of child abuse"
+ },
+ {
+  "a": "Personal identification",
+  "b": "Age estimation",
+  "discriminator": "Age is one element of personal identification"
+ },
+ {
+  "a": "Crime scene investigation",
+  "b": "Medico-legal exhibits",
+  "discriminator": "Crime scene work locates evidence; exhibits are the collected, sealed items"
+ },
+ {
+  "a": "Perioperative deaths",
+  "b": "Medical negligence",
+  "discriminator": "Perioperative death is an event; negligence needs breach of duty causing it"
+ },
+ {
+  "a": "Medico-legal communication",
+  "b": "Patient confidentiality",
+  "discriminator": "Medico-legal communication shares information lawfully; confidentiality limits disclosure"
+ },
+ {
+  "a": "Forensic odontology",
+  "b": "DNA profiling",
+  "discriminator": "Dental methods identify by records and bite marks; DNA by genetic profile"
+ },
+ {
+  "a": "Age of injuries",
+  "b": "Time since death",
+  "discriminator": "Age of injuries dates wounds in the living or dead; time since death dates death"
+ },
+ {
+  "a": "Weapons",
+  "b": "Mechanical injuries",
+  "discriminator": "Weapon type is inferred from the injury pattern"
+ },
+ {
+  "a": "Blast injuries",
+  "b": "Firearm injuries",
+  "discriminator": "Blast: pressure wave, fragments and burns; firearm: projectile with entry and exit wounds"
+ },
+ {
+  "a": "Regional injuries",
+  "b": "Mechanical injuries",
+  "discriminator": "Regional injuries apply wound types to head, chest, abdomen and spine"
+ },
+ {
+  "a": "Transport injuries",
+  "b": "Blast injuries",
+  "discriminator": "Transport injuries follow vehicle impact patterns; blast injuries follow pressure waves"
+ },
+ {
+  "a": "Sexual offences",
+  "b": "Sexual assault examination",
+  "discriminator": "Sexual offences are the legal categories; examination is the clinical and evidence process"
+ },
+ {
+  "a": "Infanticide",
+  "b": "Signs of live birth",
+  "discriminator": "Infanticide needs proof of live birth before death"
+ },
+ {
+  "a": "PCPNDT Act",
+  "b": "Abortion",
+  "discriminator": "PCPNDT bans sex determination; the MTP Act regulates abortion"
+ },
+ {
+  "a": "Domestic violence",
+  "b": "Child abuse",
+  "discriminator": "Domestic violence is between partners; child abuse targets children, often in the same home"
+ },
+ {
+  "a": "Sexual dysfunction",
+  "b": "Infertility",
+  "discriminator": "Sexual dysfunction (impotence) differs from infertility (sterility)"
+ },
+ {
+  "a": "Fetal age estimation",
+  "b": "Age estimation",
+  "discriminator": "Fetal age uses length, weight and ossification; living age uses bones and teeth"
+ },
+ {
+  "a": "Paraphilic disorders",
+  "b": "Sexual offences",
+  "discriminator": "Paraphilia is a psychiatric diagnosis; a sexual offence is a legal act"
+ },
+ {
+  "a": "Legitimacy",
+  "b": "Disputed paternity",
+  "discriminator": "Legitimacy is a legal presumption; disputed paternity is resolved by DNA"
+ },
+ {
+  "a": "Surrogacy",
+  "b": "Assisted reproductive technology",
+  "discriminator": "ART covers IVF and insemination; surrogacy is a woman carrying a pregnancy for another couple"
+ },
+ {
+  "a": "Artificial insemination",
+  "b": "In vitro fertilization",
+  "discriminator": "Insemination places sperm in the uterus; IVF fertilises in the lab"
+ },
+ {
+  "a": "Torture",
+  "b": "Domestic violence",
+  "discriminator": "Torture is by agents of authority; domestic violence is by partners or family"
+ },
+ {
+  "a": "Trauma-informed care",
+  "b": "Sexual assault examination",
+  "discriminator": "Trauma-informed care is the approach; the examination is one setting for it"
+ },
+ {
+  "a": "End-of-life decisions",
+  "b": "Brain death",
+  "discriminator": "Passive euthanasia withdraws treatment from a living patient; brain death is death itself"
+ },
+ {
+  "a": "Medical regulation",
+  "b": "Professional conduct",
+  "discriminator": "Regulation is the law and council system; conduct is the doctor's behaviour under it"
+ },
+ {
+  "a": "Consumer protection in healthcare",
+  "b": "Medical negligence",
+  "discriminator": "Negligence is the wrong; consumer commissions are one forum for compensation"
+ },
+ {
+  "a": "Conflict resolution",
+  "b": "Medical negligence",
+  "discriminator": "Good conflict resolution reduces complaints; negligence needs a proven breach"
+ },
+ {
+  "a": "Professional indemnity",
+  "b": "Medical negligence",
+  "discriminator": "Indemnity insures against negligence claims"
+ },
+ {
+  "a": "Medical oaths",
+  "b": "Bioethics",
+  "discriminator": "Oaths are personal commitments; bioethics gives principles to reason with"
+ },
+ {
+  "a": "Ethics committees",
+  "b": "Research ethics",
+  "discriminator": "Research ethics is the principles; committees review and approve studies"
+ },
+ {
+  "a": "Mental disorders",
+  "b": "Psychiatric symptoms",
+  "discriminator": "Disorders are diagnoses; symptoms are their features"
+ },
+ {
+  "a": "Criminal responsibility",
+  "b": "Malingering",
+  "discriminator": "Insanity defence needs genuine unsoundness of mind; malingering feigns it"
+ },
+ {
+  "a": "Delirium tremens",
+  "b": "Alcohol intoxication",
+  "discriminator": "Intoxication is during drinking; delirium tremens follows withdrawal"
+ },
+ {
+  "a": "Mental Healthcare Act",
+  "b": "Criminal responsibility",
+  "discriminator": "The Act governs treatment and rights; criminal responsibility is a question in criminal law"
+ },
+ {
+  "a": "Digital evidence",
+  "b": "Medical records",
+  "discriminator": "Medical records are clinical documents; digital evidence includes images and data used in court"
+ },
+ {
+  "a": "Medico-legal report",
+  "b": "Injury report",
+  "discriminator": "Injury report is one type of medico-legal report"
+ },
+ {
+  "a": "Forensic investigative technologies",
+  "b": "DNA profiling",
+  "discriminator": "DNA profiling is one forensic technology"
+ },
+ {
+  "a": "Toxicology",
+  "b": "Poisoning",
+  "discriminator": "Toxicology is the science; poisoning is the clinical and legal event"
+ },
+ {
+  "a": "NDPS Act",
+  "b": "Substance use disorders",
+  "discriminator": "NDPS is the law on narcotic drugs; substance use disorder is the clinical condition"
+ },
+ {
+  "a": "Toxicological screening",
+  "b": "Analytical toxicology",
+  "discriminator": "Screening is a quick panel; analytical toxicology confirms and quantifies"
+ },
+ {
+  "a": "Toxic gas inhalation",
+  "b": "Carbon monoxide poisoning",
+  "discriminator": "CO is one toxic gas: chemical asphyxiant with cherry-red colour"
+ },
+ {
+  "a": "Food poisoning",
+  "b": "Heavy metal poisoning",
+  "discriminator": "Food poisoning is usually bacterial with short incubation; acute arsenic poisoning can mimic it"
+ },
+ {
+  "a": "Occupational toxicology",
+  "b": "Heavy metal poisoning",
+  "discriminator": "Occupational exposure is one route; heavy metals are one poison group"
+ },
+ {
+  "a": "Public health",
+  "b": "Primary health care",
+  "discriminator": "Public health is the population science; primary health care is the first-contact service approach"
+ },
+ {
+  "a": "Concept of health",
+  "b": "Mental health",
+  "discriminator": "Health (WHO) is physical, mental and social wellbeing; mental health is one dimension"
+ },
+ {
+  "a": "Disease causation",
+  "b": "Association and causation",
+  "discriminator": "Causation models explain how disease arises; Bradford Hill criteria judge whether an association is causal"
+ },
+ {
+  "a": "Demography",
+  "b": "Vital statistics",
+  "discriminator": "Demography studies population size and change; vital statistics record births, deaths and marriages"
+ },
+ {
+  "a": "Health communication",
+  "b": "Health education",
+  "discriminator": "Communication is the process; health education is its planned use to change behaviour"
+ },
+ {
+  "a": "Clinico-social assessment",
+  "b": "Family health assessment",
+  "discriminator": "Clinico-social assessment links one illness to its social context; family assessment reviews the whole family's health"
+ },
+ {
+  "a": "Family health assessment",
+  "b": "Community diagnosis",
+  "discriminator": "Family assessment is household level; community diagnosis is population level"
+ },
+ {
+  "a": "Health-care seeking behaviour",
+  "b": "Social determinants of health",
+  "discriminator": "Care seeking is a behaviour; social determinants are the conditions that shape it"
+ },
+ {
+  "a": "Social determinants of health",
+  "b": "Gender and health",
+  "discriminator": "Gender is one social determinant of health"
+ },
+ {
+  "a": "Social security",
+  "b": "Employees State Insurance",
+  "discriminator": "Social security is the umbrella; ESI is one insurance scheme"
+ },
+ {
+  "a": "Environmental health",
+  "b": "Occupational hazards",
+  "discriminator": "Environmental health covers the general environment; occupational hazards are at work"
+ },
+ {
+  "a": "Water purification",
+  "b": "Waterborne diseases",
+  "discriminator": "Purification is the prevention; waterborne diseases are what it prevents"
+ },
+ {
+  "a": "Excreta and refuse disposal",
+  "b": "Biomedical waste management",
+  "discriminator": "Refuse disposal handles domestic waste; biomedical waste needs colour-coded segregation and special treatment"
+ },
+ {
+  "a": "Housing standards",
+  "b": "Environmental health",
+  "discriminator": "Housing is one part of environmental health"
+ },
+ {
+  "a": "Medical entomology",
+  "b": "Vector-borne diseases",
+  "discriminator": "Entomology studies the vectors; vector-borne diseases are what they transmit"
+ },
+ {
+  "a": "Insecticides and rodenticides",
+  "b": "Medical entomology",
+  "discriminator": "Entomology identifies vectors; insecticides control them"
+ },
+ {
+  "a": "Health programme evaluation",
+  "b": "Health planning",
+  "discriminator": "Planning sets objectives; evaluation checks whether they were met"
+ },
+ {
+  "a": "Micronutrient deficiencies",
+  "b": "Protein-energy malnutrition",
+  "discriminator": "PEM is energy and protein lack (wasting, stunting); micronutrient deficiencies are vitamins and minerals (iron, iodine, vitamin A)"
+ },
+ {
+  "a": "Nutrition surveillance",
+  "b": "Nutritional assessment",
+  "discriminator": "Assessment measures individuals; surveillance tracks populations over time"
+ },
+ {
+  "a": "Food hygiene",
+  "b": "Food adulteration",
+  "discriminator": "Food hygiene prevents contamination by microbes; adulteration is deliberate addition or substitution"
+ },
+ {
+  "a": "Food fortification",
+  "b": "Micronutrient deficiencies",
+  "discriminator": "Fortification is a population strategy to prevent micronutrient deficiencies"
+ },
+ {
+  "a": "Food labelling",
+  "b": "Food fortification",
+  "discriminator": "Labelling informs consumers; fortification adds nutrients (shown by the +F logo)"
+ },
+ {
+  "a": "Biostatistics",
+  "b": "Research methodology",
+  "discriminator": "Biostatistics analyses data; research methodology designs how data are collected"
+ },
+ {
+  "a": "Tests of significance",
+  "b": "Critical appraisal",
+  "discriminator": "Tests give p-values; appraisal judges whether the study and result matter"
+ },
+ {
+  "a": "Sampling methods",
+  "b": "Epidemiological study designs",
+  "discriminator": "Sampling chooses who is studied; design decides how exposure and outcome are compared"
+ },
+ {
+  "a": "Epidemiology",
+  "b": "Biostatistics",
+  "discriminator": "Epidemiology studies disease distribution and determinants; biostatistics provides the analytical tools"
+ },
+ {
+  "a": "Transmission of infection",
+  "b": "Communicable disease control",
+  "discriminator": "Transmission describes how infection spreads; control interrupts it"
+ },
+ {
+  "a": "Sources of epidemiological data",
+  "b": "Health information systems",
+  "discriminator": "Data sources include census and surveys; health information systems routinely collect service data"
+ },
+ {
+  "a": "Non-communicable diseases",
+  "b": "Communicable disease control",
+  "discriminator": "Communicable diseases spread between people; NCDs come from long-term risk factors"
+ },
+ {
+  "a": "National programmes for infectious diseases",
+  "b": "Communicable disease control",
+  "discriminator": "Programmes apply control measures for specific diseases"
+ },
+ {
+  "a": "Training of health workers",
+  "b": "Health management techniques",
+  "discriminator": "Training builds skills; management techniques plan and run services"
+ },
+ {
+  "a": "Sex ratio",
+  "b": "Population stabilisation",
+  "discriminator": "Sex ratio is females per 1,000 males; population stabilisation is about fertility and growth"
+ },
+ {
+  "a": "High-risk approach",
+  "b": "Screening for disease",
+  "discriminator": "High-risk approach focuses care on those at greater risk; screening detects disease early in a population"
+ },
+ {
+  "a": "Child survival",
+  "b": "Immunisation",
+  "discriminator": "Immunisation is one child survival intervention"
+ },
+ {
+  "a": "Safe motherhood",
+  "b": "Maternal and child health",
+  "discriminator": "Safe motherhood is the maternal part of MCH"
+ },
+ {
+  "a": "Gender and health",
+  "b": "Sex ratio",
+  "discriminator": "Gender is socially constructed roles; sex ratio reflects gender discrimination"
+ },
+ {
+  "a": "Occupational diseases",
+  "b": "Occupational hazards",
+  "discriminator": "Hazards are exposures at work; diseases are the result"
+ },
+ {
+  "a": "National Population Policy",
+  "b": "Family welfare programme",
+  "discriminator": "Policy sets goals; the family welfare programme delivers services"
+ },
+ {
+  "a": "Occupational health services",
+  "b": "Employees State Insurance",
+  "discriminator": "Occupational health services prevent work disease; ESI insures workers"
+ },
+ {
+  "a": "Geriatric assessment",
+  "b": "Health problems of the elderly",
+  "discriminator": "Assessment is the structured evaluation; problems are what it finds"
+ },
+ {
+  "a": "Ergonomics",
+  "b": "Occupational hazards",
+  "discriminator": "Ergonomic hazards are one type: posture, repetition, lifting"
+ },
+ {
+  "a": "Occupational health of healthcare workers",
+  "b": "Biomedical waste management",
+  "discriminator": "Health worker safety includes sharps handling; waste management disposes of them safely"
+ },
+ {
+  "a": "Geriatric health services",
+  "b": "National Programme for Health Care of the Elderly",
+  "discriminator": "Services are what elderly people need; NPHCE is the national programme delivering them"
+ },
+ {
+  "a": "Health economics",
+  "b": "Health planning",
+  "discriminator": "Economics compares costs and outcomes; planning sets priorities using them"
+ },
+ {
+  "a": "National Mental Health Programme",
+  "b": "Mental health",
+  "discriminator": "NMHP is the programme; mental health is the goal"
+ },
+ {
+  "a": "International health",
+  "b": "International health agencies",
+  "discriminator": "International health is the field; agencies (WHO, UNICEF) are its organisations"
+ },
+ {
+  "a": "Public health law",
+  "b": "Medical regulation",
+  "discriminator": "Public health law protects populations; medical regulation governs practitioners"
+ },
+ {
+  "a": "Sustainable Development Goals",
+  "b": "Health indicators",
+  "discriminator": "SDGs set targets; indicators measure progress"
+ },
+ {
+  "a": "Counterfeit medicines",
+  "b": "Essential medicines",
+  "discriminator": "Essential medicines are priority drugs; counterfeit medicines are fake or substandard products"
+ },
+ {
+  "a": "Community diagnosis",
+  "b": "Outbreak investigation",
+  "discriminator": "Community diagnosis is a routine needs assessment; outbreak investigation is an urgent response to excess cases"
+ },
+ {
+  "a": "Lichen planus",
+  "b": "Psoriasis",
+  "discriminator": "Lichen planus: purple polygonal itchy papules, Wickham striae; psoriasis: silvery-scaled plaques on extensors"
+ },
+ {
+  "a": "Acne vulgaris",
+  "b": "Skin and soft tissue infections",
+  "discriminator": "Acne is a follicular disorder with comedones; boils and impetigo are bacterial infections"
+ },
+ {
+  "a": "Pediculosis",
+  "b": "Scabies",
+  "discriminator": "Pediculosis: lice and nits on hair; scabies: burrows and nocturnal itch in finger webs"
+ },
+ {
+  "a": "KOH mount",
+  "b": "Slit-skin smear",
+  "discriminator": "KOH mount detects fungi; slit-skin smear detects lepra bacilli"
+ },
+ {
+  "a": "Viral skin infections",
+  "b": "Skin and soft tissue infections",
+  "discriminator": "Viral infections cause vesicles, warts and umbilicated papules; bacterial infections cause pustules, crusts and cellulitis"
+ },
+ {
+  "a": "Viral warts",
+  "b": "Molluscum contagiosum",
+  "discriminator": "Warts: rough keratotic papules (HPV); molluscum: smooth pearly umbilicated papules (poxvirus)"
+ },
+ {
+  "a": "Lepra reactions",
+  "b": "Leprosy",
+  "discriminator": "Leprosy is the chronic infection; reactions are acute immune flares during its course"
+ },
+ {
+  "a": "Genital warts",
+  "b": "Syphilis",
+  "discriminator": "Genital warts are cauliflower-like (HPV); condylomata lata of secondary syphilis are flat, moist and teeming with treponemes"
+ },
+ {
+  "a": "Lymphogranuloma venereum and donovanosis",
+  "b": "Genital ulcer disease",
+  "discriminator": "Genital ulcer disease is the syndrome; LGV and donovanosis are two of its causes"
+ },
+ {
+  "a": "Urethritis",
+  "b": "Vaginal discharge",
+  "discriminator": "Urethritis: dysuria and discharge from the urethra (gonorrhoea, chlamydia); vaginal discharge: vaginitis or cervicitis"
+ },
+ {
+  "a": "Erythroderma",
+  "b": "Eczema",
+  "discriminator": "Eczema is localised itchy dermatitis; erythroderma is generalised redness over 90% of skin from many causes"
+ },
+ {
+  "a": "Autoimmune blistering diseases",
+  "b": "Cutaneous drug reactions",
+  "discriminator": "Autoimmune blisters develop gradually with antibodies; drug-induced SJS/TEN follow a new drug with mucosal involvement and skin detachment"
+ },
+ {
+  "a": "Dermographism",
+  "b": "Urticaria",
+  "discriminator": "Dermographism is a physical urticaria from stroking; urticaria has many triggers"
+ },
+ {
+  "a": "Scabies",
+  "b": "Eczema",
+  "discriminator": "Scabies: burrows, family contacts, nocturnal itch; eczema: chronic itchy patches without burrows"
+ },
+ {
+  "a": "Microbiology",
+  "b": "Microorganisms",
+  "discriminator": "Microbiology is the science; microorganisms are what it studies"
+ },
+ {
+  "a": "Microorganisms",
+  "b": "Opportunistic infections",
+  "discriminator": "Pathogens cause disease in healthy hosts; opportunists cause disease mainly in the immunocompromised"
+ },
+ {
+  "a": "Laboratory diagnosis of infection",
+  "b": "Microbiological specimen collection",
+  "discriminator": "Specimen collection is the first step; diagnosis includes microscopy, culture and other tests"
+ },
+ {
+  "a": "Microbiological specimen collection",
+  "b": "Blood culture",
+  "discriminator": "Specimen collection covers all samples; blood cultures need two sets, before antibiotics, with aseptic technique"
+ },
+ {
+  "a": "Stool examination",
+  "b": "Blood culture",
+  "discriminator": "Stool examination finds parasites, ova and enteric pathogens; blood culture finds bacteraemia (enteric fever in week 1)"
+ },
+ {
+  "a": "Complement system",
+  "b": "Humoral immunity",
+  "discriminator": "Complement is innate and acts without memory; humoral immunity is antibody-mediated with memory"
+ },
+ {
+  "a": "Immune system",
+  "b": "Immunity",
+  "discriminator": "Immune system is the organs and cells; immunity is the protective state"
+ },
+ {
+  "a": "Serological tests",
+  "b": "Polymerase chain reaction",
+  "discriminator": "Serology detects antibodies or antigens (often late or past exposure); PCR detects pathogen nucleic acid (current infection)"
+ },
+ {
+  "a": "Immunodeficiency",
+  "b": "Autoimmunity",
+  "discriminator": "Immunodeficiency is too little immune response; autoimmunity is a response against self"
+ },
+ {
+  "a": "Infectious rashes",
+  "b": "Cutaneous drug reactions",
+  "discriminator": "Infectious rash comes with fever and contacts; drug rash follows a new drug"
+ },
+ {
+  "a": "Cutaneous tuberculosis",
+  "b": "Leprosy",
+  "discriminator": "Cutaneous TB: lupus vulgaris, scrofuloderma; leprosy: anaesthetic patches and thickened nerves"
+ },
+ {
+  "a": "Upper respiratory tract infections",
+  "b": "Lower respiratory tract infections",
+  "discriminator": "Upper: nose, throat, larynx (mostly viral); lower: bronchi and lungs (pneumonia, bronchitis)"
+ },
+ {
+  "a": "Lower respiratory tract infections",
+  "b": "Pneumonia",
+  "discriminator": "Pneumonia is one lower respiratory infection; bronchitis and bronchiolitis are others"
+ },
+ {
+  "a": "Zoonoses",
+  "b": "Emerging infectious diseases",
+  "discriminator": "Zoonoses spread from animals; many emerging infections are zoonotic"
+ },
+ {
+  "a": "Oncogenic infections",
+  "b": "Tumour immunity",
+  "discriminator": "Oncogenic infections start tumours; tumour immunity is the response against them"
+ },
+ {
+  "a": "Healthcare-associated infections",
+  "b": "Infection prevention and control",
+  "discriminator": "HAIs are the problem; IPC is the prevention programme"
+ },
+ {
+  "a": "Infection prevention and control",
+  "b": "Personal protective equipment",
+  "discriminator": "PPE is one part of IPC, with hand hygiene, cleaning and isolation"
+ },
+ {
+  "a": "Personal protective equipment",
+  "b": "Hand hygiene",
+  "discriminator": "PPE is a barrier; hand hygiene is the single most important measure and is still needed with gloves"
+ },
+ {
+  "a": "Hand hygiene",
+  "b": "Disinfection",
+  "discriminator": "Hand hygiene cleans hands (alcohol rub, soap); disinfection treats surfaces and instruments"
+ },
+ {
+  "a": "Environmental microbiological surveillance",
+  "b": "Infection prevention and control",
+  "discriminator": "Surveillance monitors the environment; IPC acts on findings"
+ },
+ {
+  "a": "Antimicrobial susceptibility testing",
+  "b": "Antimicrobial resistance",
+  "discriminator": "Susceptibility testing measures resistance in one isolate; AMR is the population problem"
+ },
+ {
+  "a": "Emerging infectious diseases",
+  "b": "National programmes for infectious diseases",
+  "discriminator": "Emerging diseases need surveillance and rapid response; national programmes target established diseases"
+ },
+ {
+  "a": "Imaging modalities",
+  "b": "Imaging selection",
+  "discriminator": "Modalities are the tools; selection is choosing the right one for the question"
+ },
+ {
+  "a": "Imaging safety",
+  "b": "Radiation protection",
+  "discriminator": "Imaging safety covers contrast, MRI and radiation; radiation protection is the ionising-radiation part"
+ },
+ {
+  "a": "Radiation biology",
+  "b": "Radiation protection",
+  "discriminator": "Biology explains the effects; protection reduces exposure (time, distance, shielding)"
+ },
+ {
+  "a": "Critical care patient transport",
+  "b": "Imaging in medical emergencies",
+  "discriminator": "Emergency imaging decides the test; transport keeps the unstable patient safe getting there"
+ },
+ {
+  "a": "Radiological-pathological correlation",
+  "b": "Radiograph interpretation",
+  "discriminator": "Interpretation reads the image; correlation matches it with tissue diagnosis"
+ },
+ {
+  "a": "ICU chest radiographs",
+  "b": "Radiograph interpretation",
+  "discriminator": "ICU films are supine AP portables focused on lines and tubes; standard PA films assess heart size reliably"
+ },
+ {
+  "a": "Patient preparation for imaging",
+  "b": "Imaging safety",
+  "discriminator": "Preparation gets a usable study; safety checks prevent harm (contrast, MRI metal, pregnancy)"
+ },
+ {
+  "a": "Obstetric and gynaecological imaging",
+  "b": "PCPNDT Act",
+  "discriminator": "Obstetric ultrasound is clinical; PCPNDT bans using it for fetal sex selection"
+ },
+ {
+  "a": "ENT imaging",
+  "b": "Imaging in surgical conditions",
+  "discriminator": "ENT imaging is CT/MRI of sinuses, temporal bone and neck; surgical imaging covers abdomen and trauma"
+ },
+ {
+  "a": "Imaging in surgical conditions",
+  "b": "Imaging in medical emergencies",
+  "discriminator": "Surgical imaging looks for obstruction, perforation and collections; medical emergencies for stroke, PE and heart failure"
+ },
+ {
+  "a": "Paediatric imaging",
+  "b": "Imaging safety",
+  "discriminator": "Children are more radiosensitive, so ultrasound and MRI are preferred"
+ },
+ {
+  "a": "Breast imaging",
+  "b": "Obstetric and gynaecological imaging",
+  "discriminator": "Breast imaging is mammography and ultrasound; obstetric and gynaecological imaging uses mainly pelvic ultrasound"
+ },
+ {
+  "a": "Classification of mental disorders",
+  "b": "Mental status examination",
+  "discriminator": "Classification gives diagnostic categories; MSE gives the findings used to classify"
+ },
+ {
+  "a": "Psychiatric history taking",
+  "b": "Mental status examination",
+  "discriminator": "History is what the patient and family report; MSE is what the examiner observes now"
+ },
+ {
+  "a": "Stress-related disorders",
+  "b": "Anxiety disorders",
+  "discriminator": "Stress-related disorders need a trigger event (PTSD, adjustment disorder); anxiety disorders need none"
+ },
+ {
+  "a": "Electroconvulsive therapy",
+  "b": "Depression",
+  "discriminator": "ECT is a treatment; severe or psychotic depression is its main indication"
+ },
+ {
+  "a": "Suicide risk assessment",
+  "b": "Depression",
+  "discriminator": "Depression is a diagnosis; suicide risk assessment is a structured evaluation needed in any distressed patient"
+ },
+ {
+  "a": "Anatomical terminology",
+  "b": "Surface anatomy of the abdomen",
+  "discriminator": "Terminology defines planes and positions; surface anatomy maps organs to landmarks"
+ },
+ {
+  "a": "Bone",
+  "b": "Cartilage",
+  "discriminator": "Bone is vascular, mineralised and remodels; cartilage is avascular and heals poorly"
+ },
+ {
+  "a": "Ossification",
+  "b": "Development of the limbs",
+  "discriminator": "Ossification turns cartilage or membrane into bone; limb development forms the limb buds earlier"
+ },
+ {
+  "a": "Joints",
+  "b": "Joints of the upper limb",
+  "discriminator": "Joints covers classification; joints of the upper limb applies it to shoulder, elbow and wrist"
+ },
+ {
+  "a": "Skeletal muscle",
+  "b": "Muscle tissue histology",
+  "discriminator": "Skeletal muscle anatomy covers attachments and actions; histology covers fibres and striations"
+ },
+ {
+  "a": "Skin",
+  "b": "Skin histology",
+  "discriminator": "Skin covers functions and appendages; histology covers its layers"
+ },
+ {
+  "a": "Fascia",
+  "b": "Deep cervical fascia",
+  "discriminator": "Fascia is the general tissue; deep cervical fascia is its layered arrangement in the neck"
+ },
+ {
+  "a": "Blood vessels",
+  "b": "Blood vessel histology",
+  "discriminator": "Blood vessels covers types and distribution; histology covers wall layers"
+ },
+ {
+  "a": "Vascular anastomoses",
+  "b": "Portal venous system",
+  "discriminator": "Anastomoses connect arteries for collateral flow; portosystemic anastomoses connect portal and systemic veins"
+ },
+ {
+  "a": "Lymphatic system",
+  "b": "Head and neck lymphatics",
+  "discriminator": "Lymphatic system is the whole network; head and neck lymphatics are the cervical node levels"
+ },
+ {
+  "a": "Nervous system organisation",
+  "b": "Spinal nerves",
+  "discriminator": "Organisation covers CNS and PNS divisions; spinal nerves are one part of the PNS"
+ },
+ {
+  "a": "Spinal nerves",
+  "b": "Brachial plexus",
+  "discriminator": "Spinal nerves exit at each level; the brachial plexus combines C5–T1 ventral rami"
+ },
+ {
+  "a": "Ganglia",
+  "b": "Cervical sympathetic chain",
+  "discriminator": "Ganglia are clusters of nerve cell bodies; the cervical sympathetic chain has three ganglia"
+ },
+ {
+  "a": "Bones of the upper limb",
+  "b": "Bones of the lower limb",
+  "discriminator": "Upper limb bones favour mobility; lower limb bones bear weight"
+ },
+ {
+  "a": "Axilla",
+  "b": "Cubital fossa",
+  "discriminator": "Axilla transmits the axillary vessels and brachial plexus cords; cubital fossa has the median nerve, brachial artery and biceps tendon"
+ },
+ {
+  "a": "Pectoral region",
+  "b": "Back and scapular region",
+  "discriminator": "Pectoral muscles attach the limb in front; trapezius, latissimus and rhomboids behind"
+ },
+ {
+  "a": "Shoulder region",
+  "b": "Shoulder joint",
+  "discriminator": "Shoulder region includes muscles and spaces; the shoulder joint is the glenohumeral articulation"
+ },
+ {
+  "a": "Arm",
+  "b": "Forearm",
+  "discriminator": "Arm has two compartments (musculocutaneous, radial nerves); forearm has flexor and extensor compartments"
+ },
+ {
+  "a": "Hand",
+  "b": "Flexor retinaculum",
+  "discriminator": "Hand covers intrinsic muscles and spaces; flexor retinaculum forms the carpal tunnel roof"
+ },
+ {
+  "a": "Upper limb regional anatomy",
+  "b": "Lower limb regional anatomy",
+  "discriminator": "Upper limb dermatomes C5–T1; lower limb L1–S2"
+ },
+ {
+  "a": "Upper limb radiographic anatomy",
+  "b": "Lower limb radiographic anatomy",
+  "discriminator": "Upper limb films focus on elbow ossification centres; lower limb on hip lines and knee"
+ },
+ {
+  "a": "Surface anatomy of the upper limb",
+  "b": "Surface anatomy of the lower limb",
+  "discriminator": "Upper limb pulses: brachial, radial, ulnar; lower limb: femoral, popliteal, posterior tibial, dorsalis pedis"
+ },
+ {
+  "a": "Thigh",
+  "b": "Leg",
+  "discriminator": "Thigh compartments: femoral, obturator, sciatic nerves; leg compartments: deep and superficial peroneal, tibial nerves"
+ },
+ {
+  "a": "Gluteal region",
+  "b": "Popliteal fossa",
+  "discriminator": "Gluteal region transmits sciatic nerve below piriformis; popliteal fossa holds tibial and common peroneal nerves"
+ },
+ {
+  "a": "Trendelenburg sign",
+  "b": "Common peroneal nerve injury",
+  "discriminator": "Trendelenburg: hip abductor weakness, pelvis drops; peroneal injury: foot drop with high-stepping gait"
+ },
+ {
+  "a": "Psoas abscess",
+  "b": "Femoral triangle",
+  "discriminator": "Psoas abscess points in the groin; femoral triangle lumps include hernia and nodes"
+ },
+ {
+  "a": "Knee injuries",
+  "b": "Knee joint",
+  "discriminator": "Knee joint is the normal anatomy; injuries tear ligaments and menisci"
+ },
+ {
+  "a": "Calcaneal tendon rupture",
+  "b": "Plantar fasciitis and metatarsalgia",
+  "discriminator": "Achilles rupture: sudden snap, gap, positive Thompson test; plantar fasciitis: gradual heel pain worst on first steps"
+ },
+ {
+  "a": "Arches of the foot",
+  "b": "Musculoskeletal deformities",
+  "discriminator": "Arches are normal foot structure; flat foot and pes cavus are deformities"
+ },
+ {
+  "a": "Joints of the lower limb",
+  "b": "Hip joint",
+  "discriminator": "Lower limb joints include hip, knee and ankle; the hip is the most stable ball-and-socket joint"
+ },
+ {
+  "a": "Thoracic skeleton",
+  "b": "Thoracic wall",
+  "discriminator": "Thoracic skeleton is ribs, sternum and vertebrae; wall includes intercostal muscles and neurovascular bundle"
+ },
+ {
+  "a": "Mediastinum",
+  "b": "Pleura",
+  "discriminator": "Mediastinum is the central compartment; pleura lines the lungs on each side"
+ },
+ {
+  "a": "Thoracic aorta",
+  "b": "Abdominal aorta and its branches",
+  "discriminator": "Thoracic aorta gives intercostals and bronchials; abdominal aorta gives coeliac, mesenterics and renals"
+ },
+ {
+  "a": "Thoracic autonomic nerves",
+  "b": "Abdominal autonomic plexuses",
+  "discriminator": "Thoracic nerves supply heart and lungs; abdominal plexuses supply gut and kidneys"
+ },
+ {
+  "a": "Lungs",
+  "b": "Respiratory system histology",
+  "discriminator": "Lung anatomy covers lobes and segments; histology covers epithelium and alveoli"
+ },
+ {
+  "a": "Phrenic nerve",
+  "b": "Diaphragm",
+  "discriminator": "Phrenic nerve (C3–C5) supplies the diaphragm; the diaphragm has openings at T8, T10, T12"
+ },
+ {
+  "a": "Trachea",
+  "b": "Larynx",
+  "discriminator": "Larynx contains the vocal cords (C3–C6); trachea runs from C6 to the carina"
+ },
+ {
+  "a": "Development of the respiratory system",
+  "b": "Development of the heart",
+  "discriminator": "Lung buds come from the foregut; the heart from the cardiogenic mesoderm"
+ },
+ {
+  "a": "Barium swallow",
+  "b": "Oesophageal disorders",
+  "discriminator": "Barium swallow is the test; oesophageal disorders are what it shows (strictures, achalasia)"
+ },
+ {
+  "a": "Surface anatomy of the thorax",
+  "b": "Surface anatomy of the abdomen",
+  "discriminator": "Thorax landmarks: sternal angle, apex beat; abdomen: transpyloric plane, McBurney point"
+ },
+ {
+  "a": "Skull",
+  "b": "Cervical vertebrae",
+  "discriminator": "Skull foramina transmit cranial nerves; cervical vertebrae have foramina transversaria for vertebral arteries"
+ },
+ {
+  "a": "Scalp",
+  "b": "Face",
+  "discriminator": "Scalp has five layers with a dangerous loose areolar layer; face has thin skin with facial expression muscles"
+ },
+ {
+  "a": "Facial nerve",
+  "b": "Facial nerve palsy",
+  "discriminator": "Facial nerve is the normal anatomy; palsy follows lesions along its course"
+ },
+ {
+  "a": "Frey syndrome",
+  "b": "Parotid gland",
+  "discriminator": "Frey syndrome follows parotid surgery; the parotid gland contains the facial nerve"
+ },
+ {
+  "a": "Posterior triangle of the neck",
+  "b": "Anterior triangle of the neck",
+  "discriminator": "Posterior triangle: accessory nerve, brachial plexus trunks; anterior triangle: carotid sheath, thyroid"
+ },
+ {
+  "a": "Sternocleidomastoid",
+  "b": "Torticollis",
+  "discriminator": "Sternocleidomastoid is the muscle; torticollis is the head tilt from its spasm or fibrosis"
+ },
+ {
+  "a": "Orbit",
+  "b": "Eyeball",
+  "discriminator": "Orbit is the bony cavity with muscles and nerves; eyeball is the globe"
+ },
+ {
+  "a": "Horner syndrome",
+  "b": "Ocular motor nerve palsies",
+  "discriminator": "Horner: mild ptosis, miosis (sympathetic); third nerve palsy: complete ptosis, dilated pupil, down-and-out eye"
+ },
+ {
+  "a": "Lacrimal apparatus",
+  "b": "Lacrimal system disorders",
+  "discriminator": "Lacrimal apparatus is normal anatomy; disorders block drainage or reduce secretion"
+ },
+ {
+  "a": "Temporal and infratemporal fossae",
+  "b": "Muscles of mastication",
+  "discriminator": "Fossae are spaces containing maxillary artery and V3; mastication muscles act on the jaw"
+ },
+ {
+  "a": "Temporomandibular joint",
+  "b": "Muscles of mastication",
+  "discriminator": "TMJ is the joint; muscles move it (lateral pterygoid opens)"
+ },
+ {
+  "a": "Submandibular region",
+  "b": "Parotid gland",
+  "discriminator": "Submandibular gland duct opens beside the frenulum; parotid duct opens opposite the upper second molar"
+ },
+ {
+  "a": "Subclavian artery",
+  "b": "Veins of the neck",
+  "discriminator": "Subclavian artery passes behind scalenus anterior; subclavian vein passes in front"
+ },
+ {
+  "a": "Lower cranial nerves",
+  "b": "Hypoglossal nerve palsy",
+  "discriminator": "Lower cranial nerves IX–XII; hypoglossal palsy deviates the tongue to the weak side"
+ },
+ {
+  "a": "Oral cavity",
+  "b": "Tongue",
+  "discriminator": "Oral cavity includes lips, palate, teeth; tongue is the muscular organ with mixed nerve supply"
+ },
+ {
+  "a": "Pharynx",
+  "b": "Larynx",
+  "discriminator": "Pharynx is the shared food and air passage; larynx guards the airway and makes voice"
+ },
+ {
+  "a": "Recurrent laryngeal nerve palsy",
+  "b": "Hoarseness",
+  "discriminator": "Recurrent laryngeal palsy is one cause of hoarseness; laryngitis and nodules are others"
+ },
+ {
+  "a": "Ear",
+  "b": "Hearing",
+  "discriminator": "Ear anatomy covers external, middle and inner ear; hearing covers how sound is transduced"
+ },
+ {
+  "a": "Aqueous humour circulation",
+  "b": "Primary open-angle glaucoma",
+  "discriminator": "Aqueous flows from ciliary body to Schlemm canal; glaucoma follows impaired outflow"
+ },
+ {
+  "a": "Vertebral canal",
+  "b": "Spinal cord extent and termination",
+  "discriminator": "Vertebral canal is the bony tube; cord ends at L1–L2 while the dural sac continues to S2"
+ },
+ {
+  "a": "Back of the neck",
+  "b": "Muscles of the back",
+  "discriminator": "Back of the neck includes the suboccipital triangle; back muscles span the whole spine"
+ },
+ {
+  "a": "Craniovertebral joints",
+  "b": "Cervical vertebrae",
+  "discriminator": "Atlanto-occipital joint allows nodding; atlanto-axial allows rotation"
+ },
+ {
+  "a": "Head and neck histology",
+  "b": "Digestive system histology",
+  "discriminator": "Head and neck histology covers salivary glands and tonsils; digestive histology covers the gut wall"
+ },
+ {
+  "a": "Development of the head and neck",
+  "b": "Development of the gut",
+  "discriminator": "Head and neck from pharyngeal arches; gut from foregut, midgut and hindgut"
+ },
+ {
+  "a": "Surface anatomy of the head and neck",
+  "b": "Head and neck radiographic anatomy",
+  "discriminator": "Surface anatomy is palpable landmarks; radiographic anatomy is how they appear on images"
+ },
+ {
+  "a": "Cerebral angiography",
+  "b": "Cerebral arterial supply",
+  "discriminator": "Angiography images the vessels; arterial supply describes their territories"
+ },
+ {
+  "a": "Anterior abdominal wall",
+  "b": "Inguinal canal",
+  "discriminator": "Abdominal wall layers form the inguinal canal walls"
+ },
+ {
+  "a": "Abdominal incisions",
+  "b": "Anterior abdominal wall",
+  "discriminator": "Incisions are planned around the wall's nerves and muscle fibres"
+ },
+ {
+  "a": "Muscles of the back",
+  "b": "Vertebral column",
+  "discriminator": "Back muscles move and support the column; the column protects the cord"
+ },
+ {
+  "a": "Penis",
+  "b": "Testis and epididymis",
+  "discriminator": "Penis has erectile tissue; testis makes sperm and testosterone"
+ },
+ {
+  "a": "Peritoneum",
+  "b": "Abdominal viscera",
+  "discriminator": "Peritoneum lines the cavity and forms folds; viscera are the organs within"
+ },
+ {
+  "a": "Abdominal aorta and its branches",
+  "b": "Internal iliac artery",
+  "discriminator": "Abdominal aorta supplies abdominal organs; internal iliac supplies pelvis and perineum"
+ },
+ {
+  "a": "Pelvic viscera",
+  "b": "Abdominal viscera",
+  "discriminator": "Pelvic viscera: bladder, rectum, uterus or prostate; abdominal viscera above the pelvic brim"
+ },
+ {
+  "a": "Prostate",
+  "b": "Benign prostatic hyperplasia",
+  "discriminator": "Prostate is the normal gland; BPH arises in the transition zone"
+ },
+ {
+  "a": "Pelvic examination landmarks",
+  "b": "Bony pelvis",
+  "discriminator": "Landmarks are what is felt on examination; bony pelvis describes its shape and diameters"
+ },
+ {
+  "a": "Perineal injuries and infections",
+  "b": "Perineum",
+  "discriminator": "Perineum is the region; injuries and infections spread along its fascial spaces"
+ },
+ {
+  "a": "Sectional anatomy",
+  "b": "Imaging modalities",
+  "discriminator": "Sectional anatomy is the cross-sectional layout; CT and MRI show it"
+ },
+ {
+  "a": "Urogenital system histology",
+  "b": "Kidney",
+  "discriminator": "Histology covers the nephron and urothelium; kidney anatomy covers its gross structure"
+ },
+ {
+  "a": "Development of the body wall and diaphragm",
+  "b": "Diaphragm",
+  "discriminator": "Development explains congenital diaphragmatic hernia; diaphragm covers the adult structure"
+ },
+ {
+  "a": "Abdominal radiographic anatomy",
+  "b": "Imaging in surgical conditions",
+  "discriminator": "Radiographic anatomy is normal X-ray appearance; surgical imaging looks for obstruction and free gas"
+ },
+ {
+  "a": "Spinal cord external anatomy",
+  "b": "Spinal cord sectional anatomy",
+  "discriminator": "External anatomy covers enlargements and blood supply; sectional anatomy covers grey and white matter tracts"
+ },
+ {
+  "a": "Spinal cord sectional anatomy",
+  "b": "Spinal cord pathways",
+  "discriminator": "Sectional anatomy shows where tracts lie; pathways describe their course and crossings"
+ },
+ {
+  "a": "Brainstem lesion syndromes",
+  "b": "Medulla oblongata",
+  "discriminator": "Lesion syndromes combine cranial nerve and long tract signs; medulla is one brainstem part"
+ },
+ {
+  "a": "Midbrain",
+  "b": "Pons",
+  "discriminator": "Midbrain contains III and IV nuclei; pons contains V–VII nuclei"
+ },
+ {
+  "a": "Cranial nerve nuclei",
+  "b": "Lower cranial nerves",
+  "discriminator": "Nuclei are in the brainstem; lower cranial nerves IX–XII leave the medulla"
+ },
+ {
+  "a": "Diencephalon",
+  "b": "Thalamus",
+  "discriminator": "Diencephalon includes thalamus, hypothalamus and epithalamus"
+ },
+ {
+  "a": "Hydrocephalus",
+  "b": "Neural tube defects",
+  "discriminator": "Hydrocephalus is CSF accumulation; neural tube defects often coexist (Chiari II)"
+ },
+ {
+  "a": "Special sensory pathways",
+  "b": "Visual pathway",
+  "discriminator": "Special sensory pathways include visual, auditory, taste and smell"
+ },
+ {
+  "a": "Development of the nervous system",
+  "b": "Neurulation",
+  "discriminator": "Neurulation forms the neural tube; nervous system development continues with vesicles and neural crest"
+ },
+ {
+  "a": "Epithelium",
+  "b": "Exocrine glands",
+  "discriminator": "Epithelium lines surfaces; exocrine glands are epithelial invaginations with ducts"
+ },
+ {
+  "a": "X chromosome inactivation",
+  "b": "Mosaicism and chimerism",
+  "discriminator": "X inactivation creates functional mosaicism in females"
+ },
+ {
+  "a": "Genetic variation",
+  "b": "Gene mutations",
+  "discriminator": "Genetic variation includes common polymorphisms; mutations are rarer changes that may cause disease"
+ },
+ {
+  "a": "Human development",
+  "b": "Early embryonic development",
+  "discriminator": "Human development spans conception to adulthood; early embryonic development covers the first weeks"
+ },
+ {
+  "a": "Teratogenesis",
+  "b": "Neural tube defects",
+  "discriminator": "Teratogens like valproate cause neural tube defects"
+ },
+ {
+  "a": "Implantation",
+  "b": "Early pregnancy",
+  "discriminator": "Implantation occurs around day 6–10; early pregnancy covers the bilaminar disc and hCG"
+ },
+ {
+  "a": "Respectful handling of human remains",
+  "b": "Organ donation",
+  "discriminator": "Cadaver donation is for teaching; organ donation is for transplant"
+ },
+ {
+  "a": "Heart murmurs",
+  "b": "Cardiovascular examination",
+  "discriminator": "Examination finds murmurs; murmurs are timed and graded to identify the valve lesion"
+ },
+ {
+  "a": "Intramuscular injection",
+  "b": "Vaccine administration",
+  "discriminator": "IM injection technique applies generally; vaccine administration adds cold chain and AEFI monitoring"
+ },
+ {
+  "a": "Lifestyle counselling",
+  "b": "Smoking cessation",
+  "discriminator": "Lifestyle counselling covers diet, exercise and habits; smoking cessation is one targeted part"
+ },
+ {
+  "a": "Hepatobiliary imaging",
+  "b": "Liver function tests",
+  "discriminator": "LFTs show the pattern of injury; imaging shows obstruction and masses"
+ },
+ {
+  "a": "Liver transplantation",
+  "b": "Hepatic failure",
+  "discriminator": "Hepatic failure is the indication; transplantation is the treatment"
+ },
+ {
+  "a": "National Anaemia Control Programme",
+  "b": "Iron deficiency anaemia",
+  "discriminator": "Programme delivers IFA and deworming at population level; iron deficiency anaemia is the condition"
+ },
+ {
+  "a": "Diabetic complications",
+  "b": "Diabetes mellitus",
+  "discriminator": "Complications are micro- and macrovascular damage from long-standing diabetes"
+ },
+ {
+  "a": "Thyroid disorders",
+  "b": "Thyroid function tests",
+  "discriminator": "Thyroid disorders are the conditions; TSH and T4 tests classify them"
+ },
+ {
+  "a": "Cancer",
+  "b": "Neoplasia",
+  "discriminator": "Cancer is malignant neoplasia; neoplasia includes benign tumours"
+ },
+ {
+  "a": "Cancer pain",
+  "b": "Opioid analgesics",
+  "discriminator": "Cancer pain follows the WHO ladder; opioids are the mainstay for moderate to severe pain"
+ },
+ {
+  "a": "Cancer treatment",
+  "b": "Anticancer drugs",
+  "discriminator": "Cancer treatment includes surgery, radiotherapy and drugs; anticancer drugs are one modality"
+ },
+ {
+  "a": "Obesity treatment",
+  "b": "Obesity",
+  "discriminator": "Obesity is the condition; treatment includes lifestyle, drugs and bariatric surgery"
+ },
+ {
+  "a": "Gastrointestinal bleeding",
+  "b": "Peptic ulcer disease",
+  "discriminator": "Peptic ulcer is the commonest cause of upper GI bleeding"
+ },
+ {
+  "a": "Infectious diarrhoea treatment",
+  "b": "Oral rehydration therapy",
+  "discriminator": "ORS treats dehydration in all diarrhoea; antibiotics only for specific causes"
+ },
+ {
+  "a": "Vascular disease in older adults",
+  "b": "Atherosclerosis",
+  "discriminator": "Vascular disease in elderly is mostly atherosclerotic"
+ },
+ {
+  "a": "Perioperative care of older adults",
+  "b": "Delirium",
+  "discriminator": "Postoperative delirium is a key risk in older adults"
+ },
+ {
+  "a": "Degenerative joint disease in older adults",
+  "b": "Osteoarthritis",
+  "discriminator": "Degenerative joint disease in elderly is mainly osteoarthritis"
+ },
+ {
+  "a": "Visual impairment in older adults",
+  "b": "Cataract",
+  "discriminator": "Cataract is the leading cause of visual impairment in older adults"
+ },
+ {
+  "a": "Personality change in older adults",
+  "b": "Dementia",
+  "discriminator": "New personality change in an older adult suggests frontotemporal dementia or other brain disease"
+ },
+ {
+  "a": "Approach to infectious disease",
+  "b": "Pyrexia of unknown origin",
+  "discriminator": "General approach applies to all infections; PUO is fever over 3 weeks without diagnosis after investigation"
+ },
+ {
+  "a": "Hearing loss in older adults",
+  "b": "Deafness",
+  "discriminator": "Presbycusis is bilateral high-frequency sensorineural loss in the elderly"
+ },
+ {
+  "a": "Social determinants of health in older adults",
+  "b": "Social determinants of health",
+  "discriminator": "Older adults face extra factors: isolation, pension, dependence"
+ },
+ {
+  "a": "Long-term care services",
+  "b": "Geriatric health services",
+  "discriminator": "Long-term care is for chronic dependence; geriatric services also include acute and outpatient care"
+ },
+ {
+  "a": "Ethics of care for older adults",
+  "b": "End-of-life decisions",
+  "discriminator": "Elder care ethics covers autonomy and capacity; end-of-life decisions cover withdrawing treatment"
+ },
+ {
+  "a": "Newer diagnostic techniques in infection",
+  "b": "Polymerase chain reaction",
+  "discriminator": "PCR is one molecular technique; others include MALDI-TOF and sequencing"
+ },
+ {
+  "a": "Gram-negative bacillary infections",
+  "b": "Healthcare-associated infections",
+  "discriminator": "Gram-negative bacilli (Klebsiella, Pseudomonas) dominate resistant hospital infections"
+ },
+ {
+  "a": "Actinomycosis and nocardiosis",
+  "b": "Pulmonary tuberculosis",
+  "discriminator": "Actinomycosis and nocardiosis mimic TB and cancer; filamentous bacteria with sulphur granules or partial acid-fastness"
+ },
+ {
+  "a": "Respiratory viral infections",
+  "b": "Pneumonia",
+  "discriminator": "Viral infections often precede bacterial pneumonia"
+ },
+ {
+  "a": "Obstructive airway disease",
+  "b": "Asthma",
+  "discriminator": "Obstructive airway disease includes asthma (reversible) and COPD (partially reversible)"
+ },
+ {
+  "a": "Inhaler technique",
+  "b": "Drugs for asthma and COPD",
+  "discriminator": "Drugs work only with correct inhaler technique"
+ },
+ {
+  "a": "Occupational lung disease prevention",
+  "b": "Occupational diseases",
+  "discriminator": "Prevention reduces exposure; occupational diseases are the result of exposure"
+ },
+ {
+  "a": "Self-directed learning",
+  "b": "Research methodology",
+  "discriminator": "Self-directed learning is a learning approach; research methodology produces new evidence"
+ },
+ {
+  "a": "Patient safety",
+  "b": "Medical negligence",
+  "discriminator": "Patient safety prevents harm through systems; negligence is individual legal liability"
+ },
+ {
+  "a": "Premedication",
+  "b": "Intravenous anaesthetic agents",
+  "discriminator": "Premedication calms and prepares before surgery; induction agents produce anaesthesia"
+ },
+ {
+  "a": "Airway anatomy",
+  "b": "Larynx",
+  "discriminator": "Airway anatomy for anaesthesia covers Mallampati and laryngoscopy view; larynx anatomy covers cartilages and nerves"
+ },
+ {
+  "a": "General anaesthesia",
+  "b": "Regional anaesthesia",
+  "discriminator": "General: unconscious, airway control; regional: block of a body part, patient awake"
+ },
+ {
+  "a": "Intraoperative monitoring",
+  "b": "Post-anaesthesia care",
+  "discriminator": "Intraoperative monitoring is during surgery; post-anaesthesia care is recovery afterwards"
+ },
+ {
+  "a": "Day-care anaesthesia",
+  "b": "General anaesthesia",
+  "discriminator": "Day-care anaesthesia uses short-acting agents so patients go home the same day"
+ },
+ {
+  "a": "Anaesthesia outside the operating room",
+  "b": "Patient safety in anaesthesia",
+  "discriminator": "Remote sites (MRI, endoscopy) carry extra safety risks"
+ },
+ {
+  "a": "Intensive care unit",
+  "b": "Mechanical ventilation",
+  "discriminator": "ICU is the setting; mechanical ventilation is one organ support"
+ },
+ {
+  "a": "Mechanical ventilation",
+  "b": "Oxygen therapy",
+  "discriminator": "Oxygen therapy supplements spontaneous breathing; ventilation takes over breathing"
+ },
+ {
+  "a": "Patient safety in anaesthesia",
+  "b": "Patient safety",
+  "discriminator": "Anaesthesia safety uses checklists and monitoring standards; patient safety covers all care"
+ },
+ {
+  "a": "Paediatric rheumatological disorders",
+  "b": "Juvenile idiopathic arthritis",
+  "discriminator": "JIA is the commonest paediatric rheumatological disorder"
+ },
+ {
+  "a": "Surgical oncology",
+  "b": "Cancer treatment",
+  "discriminator": "Surgical oncology is the surgical part of multimodal cancer treatment"
+ },
+ {
+  "a": "Calf muscle pump",
+  "b": "Varicose veins",
+  "discriminator": "Calf pump drives deep venous return; varicose veins follow failure of superficial or perforator valves"
+ },
+ {
+  "a": "Hyaline membrane disease",
+  "b": "Transient tachypnoea of the newborn",
+  "discriminator": "HMD: preterm, worsens over 48–72 hours, ground-glass lungs. TTN: term after caesarean, mild, fluid in fissures, settles in 1–3 days"
+ },
+ {
+  "a": "Meconium aspiration syndrome",
+  "b": "Hyaline membrane disease",
+  "discriminator": "Meconium aspiration: term or post-term, meconium-stained liquor, patchy hyperinflated lungs; HMD: preterm with low-volume ground-glass lungs"
+ },
+ {
+  "a": "Biliary atresia",
+  "b": "Neonatal hyperbilirubinaemia",
+  "discriminator": "Physiological jaundice is unconjugated and fades by 2 weeks; biliary atresia is conjugated with pale stools"
+ },
+ {
+  "a": "Bilirubin encephalopathy",
+  "b": "Neonatal seizures",
+  "discriminator": "Bilirubin encephalopathy follows severe jaundice with hypertonia and high-pitched cry; other neonatal seizures need glucose, calcium and sepsis checks"
+ },
+ {
+  "a": "Necrotising enterocolitis",
+  "b": "Neonatal sepsis",
+  "discriminator": "Both present with feed intolerance and instability; abdominal distension, bloody stools and pneumatosis point to NEC"
+ },
+ {
+  "a": "Congenital diaphragmatic hernia",
+  "b": "Hyaline membrane disease",
+  "discriminator": "CDH has a scaphoid abdomen and bowel in the chest from birth; HMD has a normal abdomen in a preterm"
+ },
+ {
+  "a": "Ventricular septal defect",
+  "b": "Atrial septal defect",
+  "discriminator": "VSD: pansystolic murmur at lower left sternal edge; ASD: ejection murmur at upper left sternal edge with a fixed split second sound"
+ },
+ {
+  "a": "Patent ductus arteriosus",
+  "b": "Ventricular septal defect",
+  "discriminator": "PDA: continuous murmur below the left clavicle with bounding pulses; VSD: pansystolic murmur lower down"
+ },
+ {
+  "a": "Tetralogy of Fallot",
+  "b": "Transposition of the great arteries",
+  "discriminator": "Tetralogy: cyanosis increases over months with spells and a boot-shaped heart; TGA: severe cyanosis in the first days with an egg-on-side heart"
+ },
+ {
+  "a": "Coarctation of the aorta",
+  "b": "Paediatric hypertension",
+  "discriminator": "Coarctation is a structural cause; check femoral pulses and leg BP in every hypertensive child"
+ },
+ {
+  "a": "Bronchiolitis",
+  "b": "Asthma",
+  "discriminator": "Bronchiolitis is a first viral episode in infants; recurrent wheeze in older children with atopy suggests asthma"
+ },
+ {
+  "a": "Bronchiolitis",
+  "b": "Pneumonia",
+  "discriminator": "Bronchiolitis: infant, wheeze with crackles after coryza, afebrile or low fever; pneumonia: higher fever, focal signs, consolidation"
+ },
+ {
+  "a": "Empyema thoracis",
+  "b": "Pneumonia",
+  "discriminator": "Persistent fever after 48–72 hours of antibiotics with dullness suggests empyema complicating pneumonia"
+ },
+ {
+  "a": "Measles",
+  "b": "Rubella",
+  "discriminator": "Measles: high fever, cough, coryza, conjunctivitis, Koplik spots, a sick child; rubella: mild, postauricular nodes, short rash"
+ },
+ {
+  "a": "Measles",
+  "b": "Kawasaki disease",
+  "discriminator": "Measles has cough, coryza and Koplik spots; Kawasaki has non-purulent conjunctivitis, red cracked lips and swollen hands without cough"
+ },
+ {
+  "a": "Mumps",
+  "b": "Salivary gland disorders",
+  "discriminator": "Mumps parotitis is bilateral with fever in an unvaccinated child; bacterial parotitis is unilateral with pus from the duct"
+ },
+ {
+  "a": "Pertussis",
+  "b": "Bronchiolitis",
+  "discriminator": "Pertussis: paroxysmal cough with whoop or apnoea, few chest signs between bouts, lymphocytosis; bronchiolitis: wheeze and crackles"
+ },
+ {
+  "a": "Diphtheria",
+  "b": "Croup",
+  "discriminator": "Diphtheria: grey adherent membrane, toxic child, bull neck; croup: barking cough, no membrane, well between episodes"
+ },
+ {
+  "a": "Tetanus",
+  "b": "Neonatal seizures",
+  "discriminator": "Tetanus spasms are triggered by touch with preserved consciousness and trismus; seizures are unprovoked"
+ },
+ {
+  "a": "Hereditary spherocytosis",
+  "b": "G6PD deficiency",
+  "discriminator": "Spherocytosis: chronic haemolysis with splenomegaly and spherocytes; G6PD: episodic haemolysis after triggers with bite and blister cells"
+ },
+ {
+  "a": "Hereditary spherocytosis",
+  "b": "Thalassaemia",
+  "discriminator": "Spherocytosis has high MCHC and spherocytes; thalassaemia has low MCV, target cells and raised HbF or HbA2"
+ },
+ {
+  "a": "G6PD deficiency",
+  "b": "Neonatal hyperbilirubinaemia",
+  "discriminator": "Severe early neonatal jaundice in a boy should prompt a G6PD test"
+ },
+ {
+  "a": "Spinal muscular atrophy",
+  "b": "Cerebral palsy",
+  "discriminator": "SMA: alert, weak, areflexic with fasciculations; hypotonic cerebral palsy: reflexes preserved, delayed social and motor development"
+ },
+ {
+  "a": "Congenital hypothyroidism",
+  "b": "Down syndrome",
+  "discriminator": "Both cause hypotonia, large tongue and umbilical hernia; Down syndrome has typical facies; check thyroid in Down syndrome too"
+ },
+ {
+  "a": "Congenital adrenal hyperplasia",
+  "b": "Acute gastroenteritis",
+  "discriminator": "Vomiting and dehydration at 1–3 weeks with high potassium suggests salt-wasting CAH, not gastroenteritis"
+ },
+ {
+  "a": "Coeliac disease",
+  "b": "Cystic fibrosis",
+  "discriminator": "Coeliac: gluten-related, tTG positive, no chest disease; cystic fibrosis: chest infections, raised sweat chloride, pancreatic insufficiency"
+ },
+ {
+  "a": "Abdominal wall defects",
+  "b": "Congenital diaphragmatic hernia",
+  "discriminator": "Abdominal wall defects are visible bowel outside the abdomen; CDH has bowel inside the chest with respiratory distress"
+ },
+ {
+  "a": "Retinopathy of prematurity",
+  "b": "Oxygen toxicity",
+  "discriminator": "Unmonitored oxygen is one ROP risk; screening is by gestation and weight, treatment by laser or anti-VEGF"
+ },
+ {
+  "a": "Ischaemic stroke",
+  "b": "Intracerebral haemorrhage",
+  "discriminator": "Same sudden deficit; only imaging separates them, and thrombolysis is for ischaemic stroke only"
+ },
+ {
+  "a": "Subarachnoid haemorrhage",
+  "b": "Migraine",
+  "discriminator": "SAH: sudden thunderclap worst-ever headache with neck stiffness; migraine: gradual onset, aura, previous similar attacks"
+ },
+ {
+  "a": "Transient ischaemic attack",
+  "b": "Ischaemic stroke",
+  "discriminator": "TIA resolves (usually within an hour) with no infarct on imaging; stroke leaves infarction"
+ },
+ {
+  "a": "Atrial fibrillation",
+  "b": "Cardiac arrhythmias",
+  "discriminator": "AF is irregularly irregular without P waves; other arrhythmias have regular or organised activity"
+ },
+ {
+  "a": "Mitral stenosis",
+  "b": "Mitral regurgitation",
+  "discriminator": "MS: mid-diastolic rumble, loud S1, opening snap; MR: pansystolic murmur radiating to the axilla"
+ },
+ {
+  "a": "Aortic stenosis",
+  "b": "Aortic regurgitation",
+  "discriminator": "AS: ejection systolic murmur, slow-rising pulse, narrow pulse pressure; AR: early diastolic murmur, collapsing pulse, wide pulse pressure"
+ },
+ {
+  "a": "Aortic stenosis",
+  "b": "Mitral regurgitation",
+  "discriminator": "Both systolic: AS ejection murmur at the base to carotids; MR pansystolic at the apex to the axilla"
+ },
+ {
+  "a": "Parkinson disease",
+  "b": "Essential tremor",
+  "discriminator": "Parkinson: asymmetric rest tremor with bradykinesia and rigidity; essential tremor: bilateral action tremor, family history"
+ },
+ {
+  "a": "Tension-type headache",
+  "b": "Migraine",
+  "discriminator": "Tension: bilateral pressing, no nausea, not worse with activity; migraine: unilateral throbbing, nausea, photophobia, worse with activity"
+ },
+ {
+  "a": "Cluster headache",
+  "b": "Migraine",
+  "discriminator": "Cluster: short severe orbital attacks with tearing, restless patient, mostly men; migraine: hours to days, patient lies still"
+ },
+ {
+  "a": "Dengue",
+  "b": "Malaria",
+  "discriminator": "Dengue: retro-orbital pain, rash, leukopenia, falling platelets with rising haematocrit; malaria: periodic fever, parasites on smear"
+ },
+ {
+  "a": "Leptospirosis",
+  "b": "Viral hepatitis",
+  "discriminator": "Leptospirosis: fever, calf pain, conjunctival suffusion, jaundice with renal failure; viral hepatitis: prodrome then jaundice, kidneys spared"
+ },
+ {
+  "a": "Brucellosis",
+  "b": "Enteric fever",
+  "discriminator": "Brucellosis: undulant fever, sweats, sacroiliitis, animal or raw milk exposure; enteric fever: step-ladder fever, relative bradycardia"
+ },
+ {
+  "a": "Plague",
+  "b": "Anthrax",
+  "discriminator": "Plague: rodent fleas, painful bubo or pneumonia; anthrax: animal products, painless black eschar"
+ },
+ {
+  "a": "Influenza",
+  "b": "Respiratory viral infections",
+  "discriminator": "Influenza is one respiratory virus, with abrupt fever and myalgia and a vaccine and antivirals"
+ },
+ {
+  "a": "Secondary hypertension",
+  "b": "Hypertension",
+  "discriminator": "Most hypertension is essential; secondary has an identifiable cause, suggested by young onset, resistance or hypokalaemia"
+ },
+ {
+  "a": "Placenta praevia",
+  "b": "Abruptio placentae",
+  "discriminator": "Praevia: painless bright red bleeding, soft uterus; abruption: painful dark bleeding, tense tender uterus"
+ },
+ {
+  "a": "Pre-eclampsia",
+  "b": "Eclampsia",
+  "discriminator": "Pre-eclampsia is hypertension with proteinuria or organ dysfunction; eclampsia adds seizures"
+ },
+ {
+  "a": "HELLP syndrome",
+  "b": "Pre-eclampsia",
+  "discriminator": "HELLP adds haemolysis, raised liver enzymes and low platelets, sometimes with only mild hypertension"
+ },
+ {
+  "a": "HELLP syndrome",
+  "b": "Liver disease in pregnancy",
+  "discriminator": "HELLP: haemolysis and low platelets; acute fatty liver: hypoglycaemia, coagulopathy and liver failure"
+ },
+ {
+  "a": "Atonic postpartum haemorrhage",
+  "b": "Postpartum haemorrhage",
+  "discriminator": "Atony is one cause (soft boggy uterus); trauma, retained tissue and clotting are the others"
+ },
+ {
+  "a": "Cervical intraepithelial neoplasia",
+  "b": "Cervical cancer",
+  "discriminator": "CIN is intraepithelial and treatable by excision; cancer invades through the basement membrane"
+ },
+ {
+  "a": "Obstructed labour",
+  "b": "Abnormal labour",
+  "discriminator": "Obstructed labour has no descent despite good contractions (mechanical); other abnormal labour includes poor contractions or malposition"
+ },
+ {
+  "a": "Puerperal sepsis",
+  "b": "Puerperium",
+  "discriminator": "Normal puerperium has lochia and involution without fever; sepsis has fever, foul lochia and tender uterus"
+ },
+ {
+  "a": "Staphylococcal infections",
+  "b": "Streptococcal infections",
+  "discriminator": "Staph: Gram-positive clusters, catalase positive, abscesses; strep: chains, catalase negative, spreading cellulitis"
+ },
+ {
+  "a": "Gonorrhoea",
+  "b": "Chlamydial infections",
+  "discriminator": "Gonorrhoea: purulent discharge, Gram-negative diplococci; chlamydia: scanty discharge, often silent, NAAT only"
+ },
+ {
+  "a": "Meningococcal disease",
+  "b": "Meningitis",
+  "discriminator": "Meningococcal disease adds a petechial or purpuric rash and septic shock; other meningitis may not"
+ },
+ {
+  "a": "Cryptococcosis",
+  "b": "Pulmonary tuberculosis",
+  "discriminator": "Cryptococcal meningitis: India ink, antigen positive; TB meningitis: lymphocytic CSF with very low glucose"
+ },
+ {
+  "a": "Mucormycosis",
+  "b": "Aspergillosis",
+  "discriminator": "Mucor: broad aseptate right-angle hyphae, diabetes and steroids; Aspergillus: narrow septate acute-angle hyphae, neutropenia"
+ },
+ {
+  "a": "Toxoplasmosis",
+  "b": "Cysticercosis",
+  "discriminator": "Toxoplasma: ring-enhancing lesions in HIV; neurocysticercosis: cysts with scolex in immunocompetent people"
+ },
+ {
+  "a": "Epstein-Barr virus infection",
+  "b": "Tonsillitis",
+  "discriminator": "Infectious mononucleosis adds splenomegaly, generalised nodes and atypical lymphocytes; bacterial tonsillitis does not"
+ },
+ {
+  "a": "Hepatitis B",
+  "b": "Viral hepatitis",
+  "discriminator": "Hepatitis B is blood-borne with chronic infection and cancer risk; hepatitis A and E are faeco-oral and acute"
+ },
+ {
+  "a": "Obsessive-compulsive disorder",
+  "b": "Generalised anxiety disorder",
+  "discriminator": "OCD: specific intrusive obsessions with rituals; GAD: broad everyday worry without rituals"
+ },
+ {
+  "a": "Panic disorder",
+  "b": "Generalised anxiety disorder",
+  "discriminator": "Panic disorder: sudden attacks peaking in minutes; GAD: continuous worry for months"
+ },
+ {
+  "a": "Phobic anxiety disorders",
+  "b": "Panic disorder",
+  "discriminator": "Phobic anxiety is triggered by a feared object or situation; panic attacks in panic disorder come unexpectedly"
+ },
+ {
+  "a": "National Tuberculosis Elimination Programme",
+  "b": "National Leprosy Eradication Programme",
+  "discriminator": "Both treat mycobacterial disease: TB with daily regimens and Ni-kshay; leprosy with MDT and contact chemoprophylaxis"
+ },
+ {
+  "a": "National Vector Borne Disease Control Programme",
+  "b": "National AIDS Control Programme",
+  "discriminator": "Vector-borne programme controls mosquitoes and sandflies; AIDS programme works through testing, ART and targeted interventions"
+ },
+ {
+  "a": "Acute myeloid leukaemia",
+  "b": "Acute lymphoblastic leukaemia",
+  "discriminator": "AML: myeloblasts with Auer rods, MPO-positive, adults; ALL: lymphoblasts, TdT-positive, peak in children"
+ },
+ {
+  "a": "Chronic myeloid leukaemia",
+  "b": "Chronic lymphocytic leukaemia",
+  "discriminator": "CML: BCR-ABL1, granulocytes with basophilia and huge spleen; CLL: mature B lymphocytes and smudge cells in older adults"
+ },
+ {
+  "a": "Osteosarcoma",
+  "b": "Ewing sarcoma",
+  "discriminator": "Osteosarcoma: metaphysis, malignant osteoid, sunburst; Ewing: diaphysis, small round blue cells, onion peel, t(11;22)"
+ },
+ {
+  "a": "Giant cell tumour of bone",
+  "b": "Osteochondroma",
+  "discriminator": "GCT: epiphyseal, lytic soap-bubble, young adults; osteochondroma: metaphyseal cartilage-capped bony outgrowth"
+ },
+ {
+  "a": "Developmental dysplasia of the hip",
+  "b": "Congenital talipes equinovarus",
+  "discriminator": "DDH: unstable hip found by Ortolani/Barlow and ultrasound; club foot: fixed foot deformity treated by Ponseti casting"
+ },
+ {
+  "a": "Axial spondyloarthritis",
+  "b": "Rheumatoid arthritis",
+  "discriminator": "Axial SpA: young men, sacroiliitis, HLA-B27, spine; RA: symmetric small-joint arthritis, RF and anti-CCP"
+ },
+ {
+  "a": "Lumbar disc prolapse",
+  "b": "Cervical spondylosis",
+  "discriminator": "Lumbar disc: sciatica and root signs in the leg; cervical spondylosis: arm radiculopathy or myelopathy"
+ },
+ {
+  "a": "Scrub typhus",
+  "b": "Leptospirosis",
+  "discriminator": "Scrub typhus: eschar, mites, doxycycline; leptospirosis: water exposure, calf pain, conjunctival suffusion, jaundice and renal failure"
+ },
+ {
+  "a": "Chikungunya",
+  "b": "Dengue",
+  "discriminator": "Chikungunya: severe prolonged polyarthralgia; dengue: thrombocytopenia, plasma leakage and warning signs"
+ },
+ {
+  "a": "Organophosphate poisoning",
+  "b": "Aluminium phosphide poisoning",
+  "discriminator": "OP: cholinergic crisis treated with atropine; aluminium phosphide: phosphine shock and arrhythmia with no antidote"
+ },
+ {
+  "a": "Paracetamol poisoning",
+  "b": "Opioid poisoning",
+  "discriminator": "Paracetamol: delayed liver injury, NAC by nomogram; opioid: coma, miosis and respiratory depression, naloxone"
+ },
+ {
+  "a": "Wilson disease",
+  "b": "Menkes disease",
+  "discriminator": "Wilson: ATP7B, copper overload in liver and brain; Menkes: ATP7A, copper deficiency with kinky hair"
+ },
+ {
+  "a": "Ascites",
+  "b": "Oesophageal varices",
+  "discriminator": "Both complications of portal hypertension: ascites is fluid in the peritoneum; varices are collaterals that bleed"
+ },
+ {
+  "a": "Retinal detachment",
+  "b": "Hypertensive retinopathy",
+  "discriminator": "Detachment: sudden painless curtain with flashes, urgent surgery; hypertensive retinopathy: vascular fundus signs graded by severity"
+ },
+ {
+  "a": "Hypertensive retinopathy",
+  "b": "Diabetic retinopathy",
+  "discriminator": "Hypertensive: AV nipping, flame haemorrhages, papilloedema; diabetic: microaneurysms, dot-blot haemorrhages, neovascularisation"
+ },
+ {
+  "a": "Soil-transmitted helminthiasis",
+  "b": "Giardiasis",
+  "discriminator": "Helminths: worms causing anaemia and malnutrition, albendazole; Giardia: protozoan with greasy diarrhoea, metronidazole"
+ },
+ {
+  "a": "Giardiasis",
+  "b": "Amoebiasis",
+  "discriminator": "Giardia: non-bloody malabsorptive diarrhoea; amoebiasis: bloody dysentery and liver abscess"
+ },
+ {
+  "a": "Alcohol use disorder",
+  "b": "Tobacco use disorder",
+  "discriminator": "Alcohol: dangerous withdrawal needing supervised detoxification; tobacco: withdrawal is unpleasant but not dangerous, NRT and counselling"
+ },
+ {
+  "a": "Scoliosis",
+  "b": "Torticollis",
+  "discriminator": "Scoliosis: lateral spinal curve with rotation and a rib hump on forward bending; torticollis: head tilt and rotation from a tight sternocleidomastoid"
  }
 ]

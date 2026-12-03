@@ -1,0 +1,633 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-paediatrics-links-2026-11-25",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "Subject linkage review of Paediatrics: concepts with no prerequisite or confusion link inside the subject. Links added between existing concepts only, anchored on the PE topic each concept sits in. Acute hepatitis -> Liver function tests dropped (the reverse link is kept).",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Growth monitoring",
+   "concept": "Hypothyroidism",
+   "strength": "helpful",
+   "reason": "Poor linear growth on monitoring prompts a thyroid check"
+  },
+  {
+   "prerequisite": "Short stature",
+   "concept": "Hypothyroidism",
+   "strength": "helpful",
+   "reason": "Hypothyroidism is a treatable cause of short stature"
+  },
+  {
+   "prerequisite": "Growth monitoring",
+   "concept": "Type 1 diabetes mellitus",
+   "strength": "helpful",
+   "reason": "Weight loss and growth faltering accompany undiagnosed type 1 diabetes"
+  },
+  {
+   "prerequisite": "Type 1 diabetes mellitus",
+   "concept": "Diabetic ketoacidosis",
+   "strength": "essential",
+   "reason": "DKA is the acute complication and common first presentation of type 1 diabetes"
+  },
+  {
+   "prerequisite": "Water and electrolyte balance",
+   "concept": "Diabetic ketoacidosis",
+   "strength": "helpful",
+   "reason": "DKA management centres on fluids, potassium and cerebral oedema risk"
+  },
+  {
+   "prerequisite": "Puberty",
+   "concept": "Disorders of sex development",
+   "strength": "helpful",
+   "reason": "Some DSDs present at puberty with absent or atypical development"
+  },
+  {
+   "prerequisite": "Newborn assessment",
+   "concept": "Disorders of sex development",
+   "strength": "essential",
+   "reason": "Ambiguous genitalia are recognised at newborn examination"
+  },
+  {
+   "prerequisite": "Adolescent health",
+   "concept": "Sexual orientation and gender identity",
+   "strength": "helpful",
+   "reason": "Gender identity and orientation are part of adolescent health"
+  },
+  {
+   "prerequisite": "Adolescent sexuality",
+   "concept": "Sexual orientation and gender identity",
+   "strength": "helpful",
+   "reason": "Orientation and identity are discussed with adolescent sexuality"
+  },
+  {
+   "prerequisite": "Adolescent nutrition",
+   "concept": "Eating disorders",
+   "strength": "helpful",
+   "reason": "Eating disorders disturb adolescent nutrition"
+  },
+  {
+   "prerequisite": "Child and adolescent psychiatric disorders",
+   "concept": "Eating disorders",
+   "strength": "helpful",
+   "reason": "Eating disorders are adolescent psychiatric disorders"
+  },
+  {
+   "prerequisite": "Nutrients",
+   "concept": "Vitamin D disorders",
+   "strength": "helpful",
+   "reason": "Vitamin D needs come from diet and sunlight"
+  },
+  {
+   "prerequisite": "Calcium and magnesium deficiency",
+   "concept": "Vitamin D disorders",
+   "strength": "helpful",
+   "reason": "Rickets combines vitamin D and calcium deficiency"
+  },
+  {
+   "prerequisite": "Nutrients",
+   "concept": "Vitamin E deficiency",
+   "strength": "helpful",
+   "reason": "Vitamin E is a fat-soluble nutrient"
+  },
+  {
+   "prerequisite": "Malabsorption syndrome",
+   "concept": "Vitamin E deficiency",
+   "strength": "helpful",
+   "reason": "Fat malabsorption causes vitamin E deficiency"
+  },
+  {
+   "prerequisite": "Nutrients",
+   "concept": "Vitamin B complex deficiencies",
+   "strength": "helpful",
+   "reason": "B vitamins are dietary nutrients"
+  },
+  {
+   "prerequisite": "Severe acute malnutrition",
+   "concept": "Vitamin B complex deficiencies",
+   "strength": "helpful",
+   "reason": "Malnourished children often have multiple B-vitamin deficiencies"
+  },
+  {
+   "prerequisite": "Newborn assessment",
+   "concept": "Vitamin K deficiency",
+   "strength": "helpful",
+   "reason": "Vitamin K prophylaxis is given at birth to prevent bleeding"
+  },
+  {
+   "prerequisite": "Breastfeeding",
+   "concept": "Vitamin K deficiency",
+   "strength": "helpful",
+   "reason": "Breast milk is low in vitamin K, raising risk in exclusively breastfed infants"
+  },
+  {
+   "prerequisite": "Low birth weight",
+   "concept": "Neonatal sepsis",
+   "strength": "helpful",
+   "reason": "Preterm and low birth weight babies have the highest sepsis risk"
+  },
+  {
+   "prerequisite": "Newborn assessment",
+   "concept": "Neonatal sepsis",
+   "strength": "essential",
+   "reason": "Danger signs found at newborn assessment raise suspicion of sepsis"
+  },
+  {
+   "prerequisite": "Perinatal infections",
+   "concept": "Neonatal sepsis",
+   "strength": "helpful",
+   "reason": "Early-onset sepsis comes from maternal and perinatal infection"
+  },
+  {
+   "prerequisite": "Newborn assessment",
+   "concept": "Perinatal infections",
+   "strength": "helpful",
+   "reason": "TORCH features are looked for at newborn examination"
+  },
+  {
+   "prerequisite": "Newborn assessment",
+   "concept": "Neonatal hyperbilirubinaemia",
+   "strength": "essential",
+   "reason": "Jaundice is assessed at newborn examination"
+  },
+  {
+   "prerequisite": "Breastfeeding",
+   "concept": "Neonatal hyperbilirubinaemia",
+   "strength": "helpful",
+   "reason": "Breastfeeding and breast-milk jaundice are linked to neonatal jaundice"
+  },
+  {
+   "prerequisite": "Haemolytic anaemia",
+   "concept": "Neonatal hyperbilirubinaemia",
+   "strength": "helpful",
+   "reason": "Haemolysis (Rh, ABO, G6PD) causes pathological neonatal jaundice"
+  },
+  {
+   "prerequisite": "Newborn assessment",
+   "concept": "Neonatal surgical conditions",
+   "strength": "essential",
+   "reason": "Most neonatal surgical conditions are found at newborn examination"
+  },
+  {
+   "prerequisite": "Vomiting",
+   "concept": "Neonatal surgical conditions",
+   "strength": "helpful",
+   "reason": "Bilious vomiting in a newborn suggests a surgical cause"
+  },
+  {
+   "prerequisite": "Newborn assessment",
+   "concept": "Birth injuries",
+   "strength": "essential",
+   "reason": "Birth injuries are found at newborn examination"
+  },
+  {
+   "prerequisite": "Birth asphyxia",
+   "concept": "Birth injuries",
+   "strength": "helpful",
+   "reason": "Difficult deliveries cause both asphyxia and birth injuries"
+  },
+  {
+   "prerequisite": "Nutrients",
+   "concept": "Calcium and magnesium deficiency",
+   "strength": "helpful",
+   "reason": "Calcium and magnesium are dietary minerals"
+  },
+  {
+   "prerequisite": "Neonatal hypocalcaemia",
+   "concept": "Calcium and magnesium deficiency",
+   "strength": "helpful",
+   "reason": "Neonatal hypocalcaemia is one form of calcium deficiency"
+  },
+  {
+   "prerequisite": "Severe acute malnutrition",
+   "concept": "National nutrition programmes",
+   "strength": "helpful",
+   "reason": "National programmes target child undernutrition"
+  },
+  {
+   "prerequisite": "Iron metabolism",
+   "concept": "National nutrition programmes",
+   "strength": "helpful",
+   "reason": "Iron supplementation is part of national nutrition programmes"
+  },
+  {
+   "prerequisite": "Drug poisoning",
+   "concept": "Hydrocarbon poisoning",
+   "strength": "helpful",
+   "reason": "Hydrocarbon poisoning shares the general approach to childhood poisoning"
+  },
+  {
+   "prerequisite": "Respiratory distress in children",
+   "concept": "Hydrocarbon poisoning",
+   "strength": "helpful",
+   "reason": "Aspiration pneumonitis is the main danger of hydrocarbon ingestion"
+  },
+  {
+   "prerequisite": "Paediatric vital signs",
+   "concept": "Shock",
+   "strength": "essential",
+   "reason": "Shock is recognised from vital signs, capillary refill and urine output"
+  },
+  {
+   "prerequisite": "Acute gastroenteritis",
+   "concept": "Shock",
+   "strength": "helpful",
+   "reason": "Dehydration from diarrhoea is the commonest cause of shock in children"
+  },
+  {
+   "prerequisite": "Neonatal hypothermia",
+   "concept": "Hypothermia in children",
+   "strength": "helpful",
+   "reason": "Neonates are most prone to hypothermia"
+  },
+  {
+   "prerequisite": "Paediatric vital signs",
+   "concept": "Hypothermia in children",
+   "strength": "helpful",
+   "reason": "Temperature is a core vital sign"
+  },
+  {
+   "prerequisite": "Gastrointestinal history taking",
+   "concept": "Vomiting",
+   "strength": "essential",
+   "reason": "Vomiting is assessed by history (bilious, projectile, blood)"
+  },
+  {
+   "prerequisite": "Gastrointestinal history taking",
+   "concept": "Constipation",
+   "strength": "essential",
+   "reason": "Constipation is assessed by history (stool pattern, red flags)"
+  },
+  {
+   "prerequisite": "Acute gastroenteritis",
+   "concept": "Dysentery",
+   "strength": "helpful",
+   "reason": "Dysentery is diarrhoea with blood"
+  },
+  {
+   "prerequisite": "Oral rehydration therapy",
+   "concept": "Dysentery",
+   "strength": "helpful",
+   "reason": "Dysentery also needs rehydration"
+  },
+  {
+   "prerequisite": "Nutrients",
+   "concept": "Malabsorption syndrome",
+   "strength": "helpful",
+   "reason": "Malabsorption is failure to absorb nutrients"
+  },
+  {
+   "prerequisite": "Growth faltering",
+   "concept": "Malabsorption syndrome",
+   "strength": "helpful",
+   "reason": "Malabsorption presents with growth faltering"
+  },
+  {
+   "prerequisite": "Abdominal examination",
+   "concept": "Acute hepatitis",
+   "strength": "helpful",
+   "reason": "Liver tenderness and size are assessed on examination"
+  },
+  {
+   "prerequisite": "Liver function tests",
+   "concept": "Acute hepatitis",
+   "strength": "essential",
+   "reason": "Raised transaminases confirm hepatitis"
+  },
+  {
+   "prerequisite": "Acute hepatitis",
+   "concept": "Hepatic failure",
+   "strength": "helpful",
+   "reason": "Acute hepatitis can progress to liver failure"
+  },
+  {
+   "prerequisite": "Acute hepatitis",
+   "concept": "Chronic liver disease",
+   "strength": "helpful",
+   "reason": "Persistent hepatitis can become chronic liver disease"
+  },
+  {
+   "prerequisite": "Chronic liver disease",
+   "concept": "Portal hypertension",
+   "strength": "essential",
+   "reason": "Cirrhosis is a main cause of portal hypertension in children"
+  },
+  {
+   "prerequisite": "Portal hypertension",
+   "concept": "Upper gastrointestinal endoscopy",
+   "strength": "helpful",
+   "reason": "Endoscopy shows and treats varices"
+  },
+  {
+   "prerequisite": "Gastrointestinal history taking",
+   "concept": "Upper gastrointestinal endoscopy",
+   "strength": "helpful",
+   "reason": "History guides the need for endoscopy"
+  },
+  {
+   "prerequisite": "Immunisation",
+   "concept": "Integrated Management of Neonatal and Childhood Illness",
+   "strength": "helpful",
+   "reason": "IMNCI checks immunisation status at every visit"
+  },
+  {
+   "prerequisite": "Acute gastroenteritis",
+   "concept": "Integrated Management of Neonatal and Childhood Illness",
+   "strength": "helpful",
+   "reason": "IMNCI classifies diarrhoea and dehydration"
+  },
+  {
+   "prerequisite": "Immunisation",
+   "concept": "Reproductive and child health programme",
+   "strength": "helpful",
+   "reason": "Universal immunisation is part of the RCH programme"
+  },
+  {
+   "prerequisite": "Breastfeeding",
+   "concept": "Reproductive and child health programme",
+   "strength": "helpful",
+   "reason": "Breastfeeding promotion is part of RCH"
+  },
+  {
+   "prerequisite": "Haematuria",
+   "concept": "Glomerulonephritis",
+   "strength": "essential",
+   "reason": "Haematuria with oedema and hypertension suggests glomerulonephritis"
+  },
+  {
+   "prerequisite": "Urinalysis",
+   "concept": "Glomerulonephritis",
+   "strength": "essential",
+   "reason": "RBC casts and proteinuria on urinalysis point to glomerulonephritis"
+  },
+  {
+   "prerequisite": "Abdominal examination",
+   "concept": "Wilms tumour",
+   "strength": "essential",
+   "reason": "Wilms tumour presents as an abdominal mass"
+  },
+  {
+   "prerequisite": "Haematuria",
+   "concept": "Wilms tumour",
+   "strength": "helpful",
+   "reason": "Haematuria may accompany Wilms tumour"
+  },
+  {
+   "prerequisite": "Urinary tract infection",
+   "concept": "KUB radiograph",
+   "strength": "helpful",
+   "reason": "Imaging looks for stones or anomalies after UTI"
+  },
+  {
+   "prerequisite": "Haematuria",
+   "concept": "KUB radiograph",
+   "strength": "helpful",
+   "reason": "KUB X-ray shows radio-opaque stones"
+  },
+  {
+   "prerequisite": "Paediatric rheumatological disorders",
+   "concept": "Systemic lupus erythematosus",
+   "strength": "essential",
+   "reason": "SLE is a key paediatric rheumatological disorder"
+  },
+  {
+   "prerequisite": "Proteinuria",
+   "concept": "Systemic lupus erythematosus",
+   "strength": "helpful",
+   "reason": "Lupus nephritis presents with proteinuria"
+  },
+  {
+   "prerequisite": "Cardiovascular examination",
+   "concept": "Electrocardiogram",
+   "strength": "helpful",
+   "reason": "ECG complements examination in heart disease"
+  },
+  {
+   "prerequisite": "Congenital heart disease",
+   "concept": "Electrocardiogram",
+   "strength": "helpful",
+   "reason": "ECG shows axis and chamber enlargement in congenital heart disease"
+  },
+  {
+   "prerequisite": "Paediatric vital signs",
+   "concept": "Paediatric hypertension",
+   "strength": "essential",
+   "reason": "Blood pressure is measured with the right cuff and compared with centile charts"
+  },
+  {
+   "prerequisite": "Glomerulonephritis",
+   "concept": "Paediatric hypertension",
+   "strength": "helpful",
+   "reason": "Renal disease is the commonest cause of hypertension in children"
+  },
+  {
+   "prerequisite": "Congenital heart disease",
+   "concept": "Chest radiograph",
+   "strength": "helpful",
+   "reason": "Chest X-ray shows heart size and pulmonary blood flow"
+  },
+  {
+   "prerequisite": "Lower respiratory tract infections in children",
+   "concept": "Chest radiograph",
+   "strength": "helpful",
+   "reason": "Chest X-ray confirms pneumonia and complications"
+  },
+  {
+   "prerequisite": "Anaemia in children",
+   "concept": "Haemolytic anaemia",
+   "strength": "essential",
+   "reason": "Haemolytic anaemia is a type of childhood anaemia"
+  },
+  {
+   "prerequisite": "Anaemia in children",
+   "concept": "Peripheral blood smear",
+   "strength": "essential",
+   "reason": "The smear classifies anaemia morphologically"
+  },
+  {
+   "prerequisite": "Haemolytic anaemia",
+   "concept": "Haemoglobin electrophoresis",
+   "strength": "essential",
+   "reason": "Electrophoresis diagnoses thalassaemia and sickle cell disease"
+  },
+  {
+   "prerequisite": "Anaemia in children",
+   "concept": "Bone marrow examination",
+   "strength": "helpful",
+   "reason": "Marrow is examined for unexplained cytopenias"
+  },
+  {
+   "prerequisite": "Bone marrow examination",
+   "concept": "Acute lymphoblastic leukaemia",
+   "strength": "essential",
+   "reason": "Marrow blasts confirm leukaemia"
+  },
+  {
+   "prerequisite": "Peripheral blood smear",
+   "concept": "Acute lymphoblastic leukaemia",
+   "strength": "helpful",
+   "reason": "Blasts may be seen on the smear"
+  },
+  {
+   "prerequisite": "Anaemia in children",
+   "concept": "Haematology referral",
+   "strength": "helpful",
+   "reason": "Unexplained or severe anaemia needs referral"
+  },
+  {
+   "prerequisite": "Haemolytic anaemia",
+   "concept": "Splenectomy",
+   "strength": "helpful",
+   "reason": "Splenectomy is used in hereditary spherocytosis"
+  },
+  {
+   "prerequisite": "Immune thrombocytopenia",
+   "concept": "Splenectomy",
+   "strength": "helpful",
+   "reason": "Splenectomy is a last-line option in chronic ITP"
+  },
+  {
+   "prerequisite": "Abdominal examination",
+   "concept": "Childhood lymphoma",
+   "strength": "helpful",
+   "reason": "Hepatosplenomegaly and nodes are found on examination"
+  },
+  {
+   "prerequisite": "Acute lymphoblastic leukaemia",
+   "concept": "Childhood lymphoma",
+   "strength": "helpful",
+   "reason": "Lymphoblastic lymphoma and ALL overlap"
+  },
+  {
+   "prerequisite": "Cerebral palsy",
+   "concept": "Floppy infant",
+   "strength": "helpful",
+   "reason": "Hypotonic cerebral palsy presents as a floppy infant"
+  },
+  {
+   "prerequisite": "Developmental milestones",
+   "concept": "Floppy infant",
+   "strength": "helpful",
+   "reason": "Floppy infants have delayed motor milestones"
+  },
+  {
+   "prerequisite": "Floppy infant",
+   "concept": "Duchenne muscular dystrophy",
+   "strength": "helpful",
+   "reason": "Neuromuscular disorders are in the differential of weakness"
+  },
+  {
+   "prerequisite": "Developmental delay",
+   "concept": "Duchenne muscular dystrophy",
+   "strength": "helpful",
+   "reason": "Delayed walking and falls are early features"
+  },
+  {
+   "prerequisite": "Cerebral palsy",
+   "concept": "Infantile hemiplegia",
+   "strength": "helpful",
+   "reason": "Hemiplegic cerebral palsy is the commonest infantile hemiplegia"
+  },
+  {
+   "prerequisite": "Meningitis",
+   "concept": "Infantile hemiplegia",
+   "strength": "helpful",
+   "reason": "Meningitis and stroke can cause acquired hemiplegia"
+  },
+  {
+   "prerequisite": "Lower respiratory tract infections in children",
+   "concept": "Acute suppurative otitis media",
+   "strength": "helpful",
+   "reason": "Upper and lower respiratory infections often accompany otitis media"
+  },
+  {
+   "prerequisite": "Croup",
+   "concept": "Stridor",
+   "strength": "essential",
+   "reason": "Croup is the commonest cause of stridor in children"
+  },
+  {
+   "prerequisite": "Epiglottitis",
+   "concept": "Stridor",
+   "strength": "helpful",
+   "reason": "Epiglottitis causes stridor with drooling and toxicity"
+  },
+  {
+   "prerequisite": "Foreign body aspiration",
+   "concept": "Stridor",
+   "strength": "helpful",
+   "reason": "A laryngeal foreign body causes sudden stridor"
+  },
+  {
+   "prerequisite": "Asthma",
+   "concept": "Allergic rhinitis",
+   "strength": "helpful",
+   "reason": "Allergic rhinitis and asthma are linked atopic diseases"
+  },
+  {
+   "prerequisite": "Asthma",
+   "concept": "Nebulisation",
+   "strength": "essential",
+   "reason": "Nebulised bronchodilators treat acute asthma"
+  },
+  {
+   "prerequisite": "Down syndrome",
+   "concept": "Karyotyping",
+   "strength": "essential",
+   "reason": "Karyotype confirms trisomy 21 and detects translocation"
+  },
+  {
+   "prerequisite": "Turner syndrome",
+   "concept": "Karyotyping",
+   "strength": "helpful",
+   "reason": "Karyotype confirms 45,X"
+  },
+  {
+   "prerequisite": "Lower respiratory tract infections in children",
+   "concept": "Childhood tuberculosis",
+   "strength": "helpful",
+   "reason": "TB is in the differential of persistent pneumonia"
+  },
+  {
+   "prerequisite": "Vaccine-preventable diseases",
+   "concept": "Childhood tuberculosis",
+   "strength": "helpful",
+   "reason": "BCG protects against severe childhood TB"
+  },
+  {
+   "prerequisite": "Fever",
+   "concept": "Viral exanthematous illnesses",
+   "strength": "essential",
+   "reason": "Fever with rash suggests viral exanthems"
+  },
+  {
+   "prerequisite": "Vaccine-preventable diseases",
+   "concept": "Viral exanthematous illnesses",
+   "strength": "helpful",
+   "reason": "Measles and varicella are vaccine-preventable exanthems"
+  },
+  {
+   "prerequisite": "Fever",
+   "concept": "Enteric fever",
+   "strength": "essential",
+   "reason": "Prolonged fever suggests enteric fever"
+  },
+  {
+   "prerequisite": "Fever",
+   "concept": "Arboviral infections",
+   "strength": "essential",
+   "reason": "Dengue presents with acute fever"
+  },
+  {
+   "prerequisite": "Acute gastroenteritis",
+   "concept": "Parasitic infections in children",
+   "strength": "helpful",
+   "reason": "Worms and Giardia cause diarrhoea"
+  },
+  {
+   "prerequisite": "Anaemia in children",
+   "concept": "Parasitic infections in children",
+   "strength": "helpful",
+   "reason": "Hookworm causes iron deficiency anaemia"
+  }
+ ]
+}

@@ -40,6 +40,8 @@ for(const l of prq.links)(at(l.prerequisiteConceptId).leadsTo||(at(l.prerequisit
 for(const c of Object.values(concepts))if(c.leadsTo)c.leadsTo.sort((a,b)=>a.label.localeCompare(b.label));
 // System, organ and theme tags (ADR-159), as loaded into production on 2026-11-24.
 const tags=read('data/nmc-concept-tags.json');for(const [id,t] of Object.entries(tags.concepts))at(id).tags=t;
+// Locally proposed tags (tags.proposedLocal) fill only concepts that production has not tagged yet.
+for(const [id,t] of Object.entries(tags.proposedLocal?.concepts||{}))if(!tags.concepts[id])at(id).tags=t;
 const used=new Set(items.map(i=>i.conceptId));for(const id of Object.keys(concepts))if(!used.has(id))delete concepts[id];
 // Sub-topic hierarchy (ADR-144): included only once links exist, so an empty registry leaves the pinned data unchanged.
 const hier=read('data/concept-hierarchy.json');

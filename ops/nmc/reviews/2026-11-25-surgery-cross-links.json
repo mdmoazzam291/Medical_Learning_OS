@@ -1,0 +1,111 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-surgery-cross-links-2026-11-25",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "Cross-subject links from General Surgery umbrella concepts to existing disease concepts in Pathology, Physiology, Medicine and Orthopaedics that Surgery rows cover. Pancreatitis -> Pancreatic carcinoma was dropped because it would create a loop.",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Surgical disorders of the stomach",
+   "concept": "Gastric carcinoma",
+   "strength": "helpful",
+   "reason": "Gastric cancer is managed within surgical stomach disorders (staging, gastrectomy)"
+  },
+  {
+   "prerequisite": "Stomach",
+   "concept": "Gastric carcinoma",
+   "strength": "helpful",
+   "reason": "Gastric anatomy and lymph drainage decide spread and resection of gastric cancer"
+  },
+  {
+   "prerequisite": "Small and large intestine",
+   "concept": "Colorectal carcinoma",
+   "strength": "helpful",
+   "reason": "Bowel segments and blood supply decide colorectal resections"
+  },
+  {
+   "prerequisite": "Colorectal carcinoma",
+   "concept": "Surgical bowel disorders",
+   "strength": "helpful",
+   "reason": "Colorectal cancer is the commonest cause of large bowel obstruction in adults"
+  },
+  {
+   "prerequisite": "Gastrointestinal motility",
+   "concept": "Surgical bowel disorders",
+   "strength": "helpful",
+   "reason": "Hirschsprung disease and pseudo-obstruction are motility causes of obstruction"
+  },
+  {
+   "prerequisite": "Hirschsprung disease",
+   "concept": "Surgical bowel disorders",
+   "strength": "helpful",
+   "reason": "Hirschsprung disease is a neonatal cause of bowel obstruction (SU28.14)"
+  },
+  {
+   "prerequisite": "Gallbladder",
+   "concept": "Biliary tract disease",
+   "strength": "essential",
+   "reason": "Gallbladder anatomy (Calot triangle, cystic artery) underlies biliary surgery"
+  },
+  {
+   "prerequisite": "Cholecystitis",
+   "concept": "Biliary tract disease",
+   "strength": "helpful",
+   "reason": "Acute cholecystitis is one of the main biliary surgical presentations"
+  },
+  {
+   "prerequisite": "Pancreatic carcinoma",
+   "concept": "Biliary tract disease",
+   "strength": "helpful",
+   "reason": "Pancreatic head cancer causes painless obstructive jaundice and a palpable gallbladder"
+  },
+  {
+   "prerequisite": "Atherosclerosis",
+   "concept": "Peripheral arterial disease",
+   "strength": "essential",
+   "reason": "Atherosclerosis is the main cause of occlusive arterial disease"
+  },
+  {
+   "prerequisite": "Peripheral arterial disease",
+   "concept": "Aneurysms",
+   "strength": "helpful",
+   "reason": "Aneurysms and occlusive disease share atherosclerosis and are examined together in vascular surgery"
+  },
+  {
+   "prerequisite": "Prehospital trauma care",
+   "concept": "Spinal injuries",
+   "strength": "helpful",
+   "reason": "Spinal immobilisation is part of the primary survey"
+  },
+  {
+   "prerequisite": "Head injury",
+   "concept": "Spinal injuries",
+   "strength": "helpful",
+   "reason": "Cervical spine injury must be assumed with significant head injury"
+  },
+  {
+   "prerequisite": "Soft tissue injuries",
+   "concept": "Peripheral nerve injury",
+   "strength": "helpful",
+   "reason": "Lacerations and crush injuries can divide or compress peripheral nerves"
+  },
+  {
+   "prerequisite": "Chest trauma",
+   "concept": "Polytrauma resuscitation",
+   "strength": "helpful",
+   "reason": "Chest injuries are managed within polytrauma resuscitation"
+  },
+  {
+   "prerequisite": "Peptic ulcer disease",
+   "concept": "Peritonitis",
+   "strength": "helpful",
+   "reason": "Perforated peptic ulcer is a common cause of generalised peritonitis"
+  },
+  {
+   "prerequisite": "Liver",
+   "concept": "Hepatocellular carcinoma",
+   "strength": "helpful",
+   "reason": "Liver segmental anatomy decides resection of liver tumours (SU28.10)"
+  }
+ ]
+}

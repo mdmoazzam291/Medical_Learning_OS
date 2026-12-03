@@ -1,0 +1,550 @@
+{
+ "schemaVersion": 1,
+ "batchId": "nmc-obstetrics-gynaecology-concepts-splits-v1-20261126",
+ "subjectId": "obstetrics-gynaecology",
+ "subjectIds": [
+  "obstetrics-gynaecology"
+ ],
+ "scopeCodes": [
+  "OG10.1",
+  "OG12.1",
+  "OG16.1",
+  "OG33.1",
+  "OG14.1",
+  "OG19.1"
+ ],
+ "sourceEdition": "nmc-cbme-2024-09-12",
+ "sourceSha256": "aa601690b9e92b74f7412973a70969539e93210b41829018f052059bbf5ae23c",
+ "status": "draft-batch-awaiting-admin-acceptance",
+ "attestation": "identity-and-classification-reviewed-not-medical-or-learner-release",
+ "counts": {
+  "concepts": 9,
+  "newConcepts": 9,
+  "reusedAcceptedIdentities": 0,
+  "objectives": 9,
+  "sourceRows": 6,
+  "umbrellas": 0,
+  "flagged": 5
+ },
+ "learnerActivation": false,
+ "clinicalApproval": false,
+ "conceptTypes": [
+  "structure",
+  "function",
+  "disorder",
+  "clinical-finding",
+  "investigation",
+  "clinical-skill",
+  "intervention",
+  "field"
+ ],
+ "concepts": [
+  {
+   "conceptKey": "nmc-concept:11fc41b626b4ae1b",
+   "existingConceptId": null,
+   "document": {
+    "label": "Placenta praevia",
+    "aliases": [
+     "Low-lying placenta"
+    ],
+    "classification": {
+     "subjects": [
+      "obstetrics-gynaecology"
+     ],
+     "systems": [
+      "reproductive"
+     ],
+     "organs": [
+      "placenta",
+      "uterus"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): OG10.1 p.430 nmc-2024-ref:8270ae1505883fdc7e933197ec29f05ec4b223e15856d55e0a4c9ca87a95c8b2",
+    "changeReason": "Obstetrics & Gynaecology concept batch splits-v1: canonical concept for NMC Obstetrics & Gynaecology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "OG10.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:952c4eec3424484b",
+   "existingConceptId": null,
+   "document": {
+    "label": "Abruptio placentae",
+    "aliases": [
+     "Placental abruption",
+     "Accidental haemorrhage"
+    ],
+    "classification": {
+     "subjects": [
+      "obstetrics-gynaecology"
+     ],
+     "systems": [
+      "reproductive"
+     ],
+     "organs": [
+      "placenta",
+      "uterus"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): OG10.1 p.430 nmc-2024-ref:8270ae1505883fdc7e933197ec29f05ec4b223e15856d55e0a4c9ca87a95c8b2",
+    "changeReason": "Obstetrics & Gynaecology concept batch splits-v1: canonical concept for NMC Obstetrics & Gynaecology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "OG10.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:30db27a9edcb5730",
+   "existingConceptId": null,
+   "document": {
+    "label": "Pre-eclampsia",
+    "aliases": [
+     "Preeclampsia",
+     "Pre-eclamptic toxaemia"
+    ],
+    "classification": {
+     "subjects": [
+      "obstetrics-gynaecology"
+     ],
+     "systems": [
+      "cardiovascular"
+     ],
+     "organs": [
+      "placenta",
+      "kidney"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): OG12.1 p.430 nmc-2024-ref:ce61fac71fdb5f0b4787eca1ac859fe750f4b4b644e08ab07437199562a73cdb",
+    "changeReason": "Obstetrics & Gynaecology concept batch splits-v1: canonical concept for NMC Obstetrics & Gynaecology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "OG12.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:70ded8389e49cb5b",
+   "existingConceptId": null,
+   "document": {
+    "label": "Eclampsia",
+    "aliases": [
+     "Eclamptic seizures"
+    ],
+    "classification": {
+     "subjects": [
+      "obstetrics-gynaecology"
+     ],
+     "systems": [
+      "cardiovascular"
+     ],
+     "organs": [
+      "brain",
+      "placenta"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): OG12.1 p.430 nmc-2024-ref:ce61fac71fdb5f0b4787eca1ac859fe750f4b4b644e08ab07437199562a73cdb",
+    "changeReason": "Obstetrics & Gynaecology concept batch splits-v1: canonical concept for NMC Obstetrics & Gynaecology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "OG12.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:b797ab23586f70ca",
+   "existingConceptId": null,
+   "document": {
+    "label": "HELLP syndrome",
+    "aliases": [
+     "Haemolysis, elevated liver enzymes and low platelets"
+    ],
+    "classification": {
+     "subjects": [
+      "obstetrics-gynaecology"
+     ],
+     "systems": [
+      "cardiovascular"
+     ],
+     "organs": [
+      "liver",
+      "blood"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): OG12.1 p.430 nmc-2024-ref:ce61fac71fdb5f0b4787eca1ac859fe750f4b4b644e08ab07437199562a73cdb",
+    "changeReason": "Obstetrics & Gynaecology concept batch splits-v1: canonical concept for NMC Obstetrics & Gynaecology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "OG12.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:bda1f29f4f97b606",
+   "existingConceptId": null,
+   "document": {
+    "label": "Atonic postpartum haemorrhage",
+    "aliases": [
+     "Uterine atony"
+    ],
+    "classification": {
+     "subjects": [
+      "obstetrics-gynaecology"
+     ],
+     "systems": [
+      "reproductive"
+     ],
+     "organs": [
+      "uterus"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): OG16.1 p.433 nmc-2024-ref:68f1064e8eb1583e8dcaddcb57143658040803846b9d37143240fd89b9fd2654",
+    "changeReason": "Obstetrics & Gynaecology concept batch splits-v1: canonical concept for NMC Obstetrics & Gynaecology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "OG16.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:0461cfb4f0577bcf",
+   "existingConceptId": null,
+   "document": {
+    "label": "Cervical intraepithelial neoplasia",
+    "aliases": [
+     "CIN",
+     "Cervical dysplasia"
+    ],
+    "classification": {
+     "subjects": [
+      "obstetrics-gynaecology"
+     ],
+     "systems": [
+      "reproductive"
+     ],
+     "organs": [
+      "cervix"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): OG33.1 p.439 nmc-2024-ref:65e608fb8a2022e70817dcd42e8ff6a06bf7dc2aad17aeeb19503fd2e0b83064",
+    "changeReason": "Obstetrics & Gynaecology concept batch splits-v1: canonical concept for NMC Obstetrics & Gynaecology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "OG33.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:ccaf34a0fa6a7de7",
+   "existingConceptId": null,
+   "document": {
+    "label": "Obstructed labour",
+    "aliases": [
+     "Neglected labour"
+    ],
+    "classification": {
+     "subjects": [
+      "obstetrics-gynaecology"
+     ],
+     "systems": [
+      "reproductive"
+     ],
+     "organs": [
+      "uterus",
+      "pelvis"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): OG14.1 p.433 nmc-2024-ref:cb9d0a69d6842d8f745aa6c6a592c74fffea44579127c37f3edf7d8659283a68",
+    "changeReason": "Obstetrics & Gynaecology concept batch splits-v1: canonical concept for NMC Obstetrics & Gynaecology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "OG14.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:f0081f3d5c97f39e",
+   "existingConceptId": null,
+   "document": {
+    "label": "Puerperal sepsis",
+    "aliases": [
+     "Puerperal infection"
+    ],
+    "classification": {
+     "subjects": [
+      "obstetrics-gynaecology"
+     ],
+     "systems": [
+      "reproductive"
+     ],
+     "organs": [
+      "uterus"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "mechanism"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): OG19.1 p.435 nmc-2024-ref:f96da35c770c964c77ed8b44bb3846635a3fb6f4b7cb3c15f35de0fb5e2efbe8",
+    "changeReason": "Obstetrics & Gynaecology concept batch splits-v1: canonical concept for NMC Obstetrics & Gynaecology source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "OG19.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [],
+   "expectedSubjects": []
+  }
+ ],
+ "objectives": [
+  {
+   "objectiveVersionId": "lo:11fc41b626b4ae1b:mechanism:34729bfa@1",
+   "conceptKey": "nmc-concept:11fc41b626b4ae1b",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:8270ae1505883fdc7e933197ec29f05ec4b223e15856d55e0a4c9ca87a95c8b2",
+   "code": "OG10.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe placenta praevia: painless bright red bleeding, malpresentation, ultrasound diagnosis, no digital examination, and timing of delivery.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 430,
+   "sourceBodySha256": "8e49c0db3482ec60109577dbb8adf6551c213a03cc24cd339e38941b18267e39",
+   "descriptionSha256": "2ccc141e5df415dfbd1b1dbc8fe7150efeedd1ff1cb3a69ed15271065afa4c50",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:952c4eec3424484b:mechanism:97a65db3@1",
+   "conceptKey": "nmc-concept:952c4eec3424484b",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:8270ae1505883fdc7e933197ec29f05ec4b223e15856d55e0a4c9ca87a95c8b2",
+   "code": "OG10.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe placental abruption: painful bleeding, tense tender uterus, fetal distress, DIC risk and urgent delivery.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 430,
+   "sourceBodySha256": "8e49c0db3482ec60109577dbb8adf6551c213a03cc24cd339e38941b18267e39",
+   "descriptionSha256": "2ccc141e5df415dfbd1b1dbc8fe7150efeedd1ff1cb3a69ed15271065afa4c50",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:30db27a9edcb5730:mechanism:7ea2cdd0@1",
+   "conceptKey": "nmc-concept:30db27a9edcb5730",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:ce61fac71fdb5f0b4787eca1ac859fe750f4b4b644e08ab07437199562a73cdb",
+   "code": "OG12.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the diagnostic criteria, severe features, mechanism, monitoring and timing of delivery in pre-eclampsia.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 430,
+   "sourceBodySha256": "90cac2d5546e369d45f64903c7ec71c218ad403b6e5d353a5d5dec0b2b53ffde",
+   "descriptionSha256": "711e8d0cfd3fbffccbe5a374c3088413fd1d0f0fed95fd60da5310c69d0147d0",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:70ded8389e49cb5b:mechanism:50c17f9d@1",
+   "conceptKey": "nmc-concept:70ded8389e49cb5b",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:ce61fac71fdb5f0b4787eca1ac859fe750f4b4b644e08ab07437199562a73cdb",
+   "code": "OG12.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe eclampsia, its immediate management with magnesium sulphate, blood pressure control and delivery.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 430,
+   "sourceBodySha256": "90cac2d5546e369d45f64903c7ec71c218ad403b6e5d353a5d5dec0b2b53ffde",
+   "descriptionSha256": "711e8d0cfd3fbffccbe5a374c3088413fd1d0f0fed95fd60da5310c69d0147d0",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:b797ab23586f70ca:mechanism:f30dc086@1",
+   "conceptKey": "nmc-concept:b797ab23586f70ca",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:ce61fac71fdb5f0b4787eca1ac859fe750f4b4b644e08ab07437199562a73cdb",
+   "code": "OG12.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe haemolysis, elevated liver enzymes and low platelets as a severe form of pre-eclampsia and its management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 430,
+   "sourceBodySha256": "90cac2d5546e369d45f64903c7ec71c218ad403b6e5d353a5d5dec0b2b53ffde",
+   "descriptionSha256": "711e8d0cfd3fbffccbe5a374c3088413fd1d0f0fed95fd60da5310c69d0147d0",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:bda1f29f4f97b606:procedural-skill:62d26ee7@1",
+   "conceptKey": "nmc-concept:bda1f29f4f97b606",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:68f1064e8eb1583e8dcaddcb57143658040803846b9d37143240fd89b9fd2654",
+   "code": "OG16.1",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Describe uterine atony as the commonest cause of postpartum haemorrhage, its risk factors, uterotonic sequence and escalation.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 433,
+   "sourceBodySha256": "b3f30ada2e37ba9cba3432e3f8db4a4274c3d78c2da50e5593052ddfb23d6559",
+   "descriptionSha256": "4157e6861e84306bfe83e7fdcd5bea49f59da95865bd8df2a0032fd256a3be43",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:0461cfb4f0577bcf:mechanism:22807b07@1",
+   "conceptKey": "nmc-concept:0461cfb4f0577bcf",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:65e608fb8a2022e70817dcd42e8ff6a06bf7dc2aad17aeeb19503fd2e0b83064",
+   "code": "OG33.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe HPV-related cervical intraepithelial neoplasia, its grades, colposcopy and treatment by ablation or excision.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 439,
+   "sourceBodySha256": "25ce6420bea56c87491ecaaf953bc2a0c78f6fab580b4c5d09eba81dfe9dc7b1",
+   "descriptionSha256": "7e7cd9b9b4652d257c31c696e558c3b51818e3506e1d534e2bca8b29e411a275",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:ccaf34a0fa6a7de7:mechanism:3e372b08@1",
+   "conceptKey": "nmc-concept:ccaf34a0fa6a7de7",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:cb9d0a69d6842d8f745aa6c6a592c74fffea44579127c37f3edf7d8659283a68",
+   "code": "OG14.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe the causes, signs (Bandl ring, moulding, maternal exhaustion), complications and prevention of obstructed labour.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 433,
+   "sourceBodySha256": "d19e0d4e1817633a16b1b1e0c07499d20a839f3bc0d9539117da71bd7f38ed2c",
+   "descriptionSha256": "bae0ab4f6a61dd4fae7e8e4a2b2b71d3d86ae08218af940877ae217025a81fd5",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:f0081f3d5c97f39e:mechanism:7e481fcb@1",
+   "conceptKey": "nmc-concept:f0081f3d5c97f39e",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:f96da35c770c964c77ed8b44bb3846635a3fb6f4b7cb3c15f35de0fb5e2efbe8",
+   "code": "OG19.1",
+   "task": "mechanism",
+   "depth": "knows-how",
+   "mode": "knowledge",
+   "wording": "Describe puerperal sepsis: risk factors, features, organisms, maternal sepsis bundle and prevention.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 435,
+   "sourceBodySha256": "57a2241e47c5cd2d85ba64159b39797400e85cf7eace9e154e81caa8afc7aecc",
+   "descriptionSha256": "76d57dac996d0ecc0f9b3df32a8df371c6ef85303b77e3c0c428d892cf5a3246",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  }
+ ]
+}

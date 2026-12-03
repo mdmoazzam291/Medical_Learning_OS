@@ -1,0 +1,263 @@
+{
+ "schemaVersion": 1,
+ "batchId": "nmc-psychiatry-concepts-splits-v1-20261126",
+ "subjectId": "psychiatry",
+ "subjectIds": [
+  "psychiatry"
+ ],
+ "scopeCodes": [
+  "PS 7.1"
+ ],
+ "sourceEdition": "nmc-cbme-2024-09-12",
+ "sourceSha256": "aa601690b9e92b74f7412973a70969539e93210b41829018f052059bbf5ae23c",
+ "status": "draft-batch-awaiting-admin-acceptance",
+ "attestation": "identity-and-classification-reviewed-not-medical-or-learner-release",
+ "counts": {
+  "concepts": 4,
+  "newConcepts": 4,
+  "reusedAcceptedIdentities": 0,
+  "objectives": 4,
+  "sourceRows": 1,
+  "umbrellas": 0,
+  "flagged": 4
+ },
+ "learnerActivation": false,
+ "clinicalApproval": false,
+ "conceptTypes": [
+  "structure",
+  "function",
+  "disorder",
+  "clinical-finding",
+  "investigation",
+  "clinical-skill",
+  "intervention",
+  "field"
+ ],
+ "concepts": [
+  {
+   "conceptKey": "nmc-concept:41c6ca72f6ad3551",
+   "existingConceptId": null,
+   "document": {
+    "label": "Obsessive-compulsive disorder",
+    "aliases": [
+     "OCD"
+    ],
+    "classification": {
+     "subjects": [
+      "psychiatry"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [
+      "brain"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PS 7.1 p.353 nmc-2024-ref:b1524ce815fe723017bc6643f603407a98159bef1c88ee10214b65edb368fdc8",
+    "changeReason": "Psychiatry concept batch splits-v1: canonical concept for NMC Psychiatry source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PS 7.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:af66b4bd15b9fbe2",
+   "existingConceptId": null,
+   "document": {
+    "label": "Panic disorder",
+    "aliases": [],
+    "classification": {
+     "subjects": [
+      "psychiatry"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [
+      "brain"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PS 7.1 p.353 nmc-2024-ref:b1524ce815fe723017bc6643f603407a98159bef1c88ee10214b65edb368fdc8",
+    "changeReason": "Psychiatry concept batch splits-v1: canonical concept for NMC Psychiatry source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PS 7.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:7d3bf18a5c317463",
+   "existingConceptId": null,
+   "document": {
+    "label": "Generalised anxiety disorder",
+    "aliases": [
+     "GAD",
+     "Generalized anxiety disorder"
+    ],
+    "classification": {
+     "subjects": [
+      "psychiatry"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [
+      "brain"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PS 7.1 p.353 nmc-2024-ref:b1524ce815fe723017bc6643f603407a98159bef1c88ee10214b65edb368fdc8",
+    "changeReason": "Psychiatry concept batch splits-v1: canonical concept for NMC Psychiatry source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PS 7.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  },
+  {
+   "conceptKey": "nmc-concept:a126e6d7058be4b1",
+   "existingConceptId": null,
+   "document": {
+    "label": "Phobic anxiety disorders",
+    "aliases": [
+     "Phobias"
+    ],
+    "classification": {
+     "subjects": [
+      "psychiatry"
+     ],
+     "systems": [
+      "nervous"
+     ],
+     "organs": [
+      "brain"
+     ],
+     "domains": [
+      "disorder"
+     ],
+     "tasks": [
+      "procedural-skill"
+     ]
+    },
+    "sourceEvidence": "NMC CBME 2024-09-12 (sha256 aa601690b9e9): PS 7.1 p.353 nmc-2024-ref:b1524ce815fe723017bc6643f603407a98159bef1c88ee10214b65edb368fdc8",
+    "changeReason": "Psychiatry concept batch splits-v1: canonical concept for NMC Psychiatry source rows; objectives bind after acceptance."
+   },
+   "linkedCodes": [
+    "PS 7.1"
+   ],
+   "conceptType": "disorder",
+   "umbrella": false,
+   "scoringUnit": true,
+   "reviewFlags": [
+    "split-source-row"
+   ],
+   "expectedSubjects": []
+  }
+ ],
+ "objectives": [
+  {
+   "objectiveVersionId": "lo:41c6ca72f6ad3551:procedural-skill:3d749601@1",
+   "conceptKey": "nmc-concept:41c6ca72f6ad3551",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:b1524ce815fe723017bc6643f603407a98159bef1c88ee10214b65edb368fdc8",
+   "code": "PS 7.1",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Describe obsessions and compulsions, insight, and treatment with SSRIs and exposure and response prevention in obsessive-compulsive disorder.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 353,
+   "sourceBodySha256": "c284f7e971874c44a2821d344e6a061e09b608f1bf3b64c66ac9ca28ac81f533",
+   "descriptionSha256": "6ab4d05518b70e95b3e76486e8426168d4e2c38af530dc4680c2227cbbf37acc",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:af66b4bd15b9fbe2:procedural-skill:6d7fda2a@1",
+   "conceptKey": "nmc-concept:af66b4bd15b9fbe2",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:b1524ce815fe723017bc6643f603407a98159bef1c88ee10214b65edb368fdc8",
+   "code": "PS 7.1",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Describe recurrent unexpected panic attacks, anticipatory anxiety, medical mimics and treatment of panic disorder.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 353,
+   "sourceBodySha256": "c284f7e971874c44a2821d344e6a061e09b608f1bf3b64c66ac9ca28ac81f533",
+   "descriptionSha256": "6ab4d05518b70e95b3e76486e8426168d4e2c38af530dc4680c2227cbbf37acc",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:7d3bf18a5c317463:procedural-skill:49e15379@1",
+   "conceptKey": "nmc-concept:7d3bf18a5c317463",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:b1524ce815fe723017bc6643f603407a98159bef1c88ee10214b65edb368fdc8",
+   "code": "PS 7.1",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Describe persistent excessive worry with physical tension in generalised anxiety disorder and its management.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 353,
+   "sourceBodySha256": "c284f7e971874c44a2821d344e6a061e09b608f1bf3b64c66ac9ca28ac81f533",
+   "descriptionSha256": "6ab4d05518b70e95b3e76486e8426168d4e2c38af530dc4680c2227cbbf37acc",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  },
+  {
+   "objectiveVersionId": "lo:a126e6d7058be4b1:procedural-skill:36a586de@1",
+   "conceptKey": "nmc-concept:a126e6d7058be4b1",
+   "existingConceptId": null,
+   "referenceId": "nmc-2024-ref:b1524ce815fe723017bc6643f603407a98159bef1c88ee10214b65edb368fdc8",
+   "code": "PS 7.1",
+   "task": "procedural-skill",
+   "depth": "shows-how",
+   "mode": "performance-and-knowledge",
+   "wording": "Describe specific phobia, social anxiety disorder and agoraphobia and their treatment with exposure-based therapy.",
+   "basis": "scoped-task-in-source-row",
+   "sourcePage": 353,
+   "sourceBodySha256": "c284f7e971874c44a2821d344e6a061e09b608f1bf3b64c66ac9ca28ac81f533",
+   "descriptionSha256": "6ab4d05518b70e95b3e76486e8426168d4e2c38af530dc4680c2227cbbf37acc",
+   "status": "draft",
+   "authorship": "ai_generated_original"
+  }
+ ]
+}

@@ -1,0 +1,291 @@
+{
+ "schemaVersion": 1,
+ "reviewId": "nmc-obgyn-links-2026-11-25",
+ "status": "AI-drafted review; not faculty reviewed; local only (not committed)",
+ "method": "Subject linkage review of Obstetrics & Gynaecology: concepts with no prerequisite or confusion link inside the subject. Links added between existing concepts only, anchored on the OG topic each concept sits in. Normal labour -> Respectful maternity care dropped (the reverse link exists).",
+ "decisions": [],
+ "additions": [
+  {
+   "prerequisite": "Obstetric examination",
+   "concept": "Pelvic assessment",
+   "strength": "essential",
+   "reason": "Pelvic assessment is part of the obstetric examination near term"
+  },
+  {
+   "prerequisite": "Maternal pelvis and fetal skull",
+   "concept": "Pelvic assessment",
+   "strength": "essential",
+   "reason": "Pelvic assessment uses the diameters of the maternal pelvis"
+  },
+  {
+   "prerequisite": "Antenatal care",
+   "concept": "Dietary counselling",
+   "strength": "helpful",
+   "reason": "Antenatal care includes diet, iron-folate and calcium advice"
+  },
+  {
+   "prerequisite": "Antenatal care",
+   "concept": "Immunisation",
+   "strength": "helpful",
+   "reason": "Antenatal care includes Td immunisation"
+  },
+  {
+   "prerequisite": "Abortion",
+   "concept": "Recurrent pregnancy loss",
+   "strength": "essential",
+   "reason": "Recurrent loss is three or more consecutive miscarriages"
+  },
+  {
+   "prerequisite": "Abortion",
+   "concept": "Minor gynaecological procedures",
+   "strength": "helpful",
+   "reason": "Evacuation of retained products and D&C are minor procedures"
+  },
+  {
+   "prerequisite": "Female reproductive system",
+   "concept": "Gynaecological surgery",
+   "strength": "essential",
+   "reason": "Surgery depends on pelvic anatomy (ureter, uterine artery)"
+  },
+  {
+   "prerequisite": "Leiomyoma",
+   "concept": "Gynaecological surgery",
+   "strength": "helpful",
+   "reason": "Myomectomy and hysterectomy are common gynaecological operations"
+  },
+  {
+   "prerequisite": "Normal labour",
+   "concept": "Episiotomy",
+   "strength": "helpful",
+   "reason": "Episiotomy is a selective intervention in the second stage of labour"
+  },
+  {
+   "prerequisite": "Gynaecological history and examination",
+   "concept": "Pap smear",
+   "strength": "helpful",
+   "reason": "Speculum examination is the first step of a Pap smear"
+  },
+  {
+   "prerequisite": "Female reproductive system",
+   "concept": "Gynaecological history and examination",
+   "strength": "helpful",
+   "reason": "Examination findings are interpreted with pelvic anatomy"
+  },
+  {
+   "prerequisite": "Intrauterine fetal death",
+   "concept": "Prognosis counselling",
+   "strength": "helpful",
+   "reason": "Breaking news of fetal death and future pregnancy counselling"
+  },
+  {
+   "prerequisite": "Normal labour",
+   "concept": "Occupational exposure to bloodborne infections",
+   "strength": "helpful",
+   "reason": "Delivery exposes staff to blood and needles; use universal precautions"
+  },
+  {
+   "prerequisite": "Gynaecological surgery",
+   "concept": "Urinary catheterisation",
+   "strength": "helpful",
+   "reason": "Catheterisation is routine before pelvic surgery and caesarean section"
+  },
+  {
+   "prerequisite": "Postpartum haemorrhage",
+   "concept": "Urinary catheterisation",
+   "strength": "helpful",
+   "reason": "A full bladder impairs uterine contraction; catheterise in PPH"
+  },
+  {
+   "prerequisite": "Antepartum haemorrhage",
+   "concept": "Blood products",
+   "strength": "essential",
+   "reason": "Major haemorrhage needs blood and blood products"
+  },
+  {
+   "prerequisite": "Postpartum haemorrhage",
+   "concept": "Blood products",
+   "strength": "essential",
+   "reason": "PPH management includes massive transfusion protocols"
+  },
+  {
+   "prerequisite": "Medical disorders in pregnancy",
+   "concept": "Infections in pregnancy",
+   "strength": "helpful",
+   "reason": "Infections are a group of medical disorders in pregnancy"
+  },
+  {
+   "prerequisite": "Antenatal care",
+   "concept": "Infections in pregnancy",
+   "strength": "helpful",
+   "reason": "Antenatal screening detects syphilis, HIV and hepatitis B"
+  },
+  {
+   "prerequisite": "Pregnancy",
+   "concept": "Heart disease in pregnancy",
+   "strength": "essential",
+   "reason": "Rising cardiac output in pregnancy decompensates heart disease"
+  },
+  {
+   "prerequisite": "Medical disorders in pregnancy",
+   "concept": "Heart disease in pregnancy",
+   "strength": "helpful",
+   "reason": "Heart disease is a key medical disorder in pregnancy"
+  },
+  {
+   "prerequisite": "Pregnancy",
+   "concept": "Urinary tract infection in pregnancy",
+   "strength": "essential",
+   "reason": "Ureteric dilatation in pregnancy predisposes to UTI"
+  },
+  {
+   "prerequisite": "Medical disorders in pregnancy",
+   "concept": "Liver disease in pregnancy",
+   "strength": "helpful",
+   "reason": "Liver disease in pregnancy is a medical disorder in pregnancy"
+  },
+  {
+   "prerequisite": "Hypertensive disorders of pregnancy",
+   "concept": "Liver disease in pregnancy",
+   "strength": "helpful",
+   "reason": "HELLP syndrome links pre-eclampsia and liver dysfunction"
+  },
+  {
+   "prerequisite": "Antenatal care",
+   "concept": "HIV infection",
+   "strength": "helpful",
+   "reason": "Antenatal HIV testing allows prevention of parent-to-child transmission"
+  },
+  {
+   "prerequisite": "Infections in pregnancy",
+   "concept": "HIV infection",
+   "strength": "helpful",
+   "reason": "HIV is a key infection in pregnancy"
+  },
+  {
+   "prerequisite": "Antenatal care",
+   "concept": "Rh isoimmunisation",
+   "strength": "essential",
+   "reason": "Blood grouping and anti-D prophylaxis are part of antenatal care"
+  },
+  {
+   "prerequisite": "Normal labour",
+   "concept": "Puerperium",
+   "strength": "essential",
+   "reason": "The puerperium follows delivery of the placenta"
+  },
+  {
+   "prerequisite": "Postpartum haemorrhage",
+   "concept": "Puerperium",
+   "strength": "helpful",
+   "reason": "Secondary PPH occurs in the puerperium"
+  },
+  {
+   "prerequisite": "Family welfare programme",
+   "concept": "PCPNDT Act",
+   "strength": "helpful",
+   "reason": "The PCPNDT Act protects the sex ratio under national family welfare policy"
+  },
+  {
+   "prerequisite": "Normal labour",
+   "concept": "Pelvic organ injuries",
+   "strength": "helpful",
+   "reason": "Perineal and bladder injuries can occur during delivery"
+  },
+  {
+   "prerequisite": "Abnormal labour",
+   "concept": "Pelvic organ injuries",
+   "strength": "helpful",
+   "reason": "Obstructed and operative labour cause pelvic organ injuries"
+  },
+  {
+   "prerequisite": "Reproductive tract infections",
+   "concept": "Genital tuberculosis",
+   "strength": "helpful",
+   "reason": "Genital TB is a chronic reproductive tract infection"
+  },
+  {
+   "prerequisite": "Infertility",
+   "concept": "Genital tuberculosis",
+   "strength": "helpful",
+   "reason": "Genital TB is an important cause of tubal infertility in India"
+  },
+  {
+   "prerequisite": "Female reproductive system",
+   "concept": "Pelvic organ prolapse",
+   "strength": "essential",
+   "reason": "Prolapse follows weakness of pelvic floor and uterine supports"
+  },
+  {
+   "prerequisite": "Menopause",
+   "concept": "Pelvic organ prolapse",
+   "strength": "helpful",
+   "reason": "Oestrogen loss after menopause weakens pelvic supports"
+  },
+  {
+   "prerequisite": "Gynaecological surgery",
+   "concept": "Minimally invasive surgery",
+   "strength": "helpful",
+   "reason": "Laparoscopy is used for many gynaecological operations"
+  },
+  {
+   "prerequisite": "Ectopic pregnancy",
+   "concept": "Minimally invasive surgery",
+   "strength": "helpful",
+   "reason": "Laparoscopic salpingectomy treats ectopic pregnancy"
+  },
+  {
+   "prerequisite": "Maternal mortality",
+   "concept": "Health care planning",
+   "strength": "helpful",
+   "reason": "Maternal mortality data guide health care planning"
+  },
+  {
+   "prerequisite": "Antenatal care",
+   "concept": "Health care planning",
+   "strength": "helpful",
+   "reason": "Antenatal services are planned by population need"
+  },
+  {
+   "prerequisite": "Vital statistics",
+   "concept": "Maternal mortality",
+   "strength": "essential",
+   "reason": "Maternal mortality ratio is a vital statistic"
+  },
+  {
+   "prerequisite": "Vital statistics",
+   "concept": "Perinatal mortality",
+   "strength": "essential",
+   "reason": "Perinatal mortality rate is a vital statistic"
+  },
+  {
+   "prerequisite": "Maternal and child health",
+   "concept": "Maternal mortality",
+   "strength": "helpful",
+   "reason": "Reducing maternal mortality is a core MCH goal"
+  },
+  {
+   "prerequisite": "Diagnosis of pregnancy",
+   "concept": "Antenatal care",
+   "strength": "helpful",
+   "reason": "Antenatal care starts once pregnancy is confirmed"
+  },
+  {
+   "prerequisite": "Menstrual cycle",
+   "concept": "Diagnosis of pregnancy",
+   "strength": "helpful",
+   "reason": "A missed period is the first clue to pregnancy"
+  },
+  {
+   "prerequisite": "Gestational age calculation",
+   "concept": "Post-term pregnancy",
+   "strength": "essential",
+   "reason": "Post-term is defined from accurate dating"
+  },
+  {
+   "prerequisite": "Abortion",
+   "concept": "PCPNDT Act",
+   "strength": "helpful",
+   "reason": "Termination law (MTP Act) and the PCPNDT Act both govern prenatal care; sex-selective termination is prohibited"
+  }
+ ]
+}
