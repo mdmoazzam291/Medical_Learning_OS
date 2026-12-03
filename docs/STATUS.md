@@ -10,6 +10,9 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-12-03 — NMC foundation merged and live (Admin only)
+- PR #580 squash-merged as `f83ff2e` on the owner's "Check and merge" after all checks passed; content Worker redeployed by Workers Builds (success). The Admin NMC preview now serves registry @38 with the sub-concept hierarchy. Owner device check pending.
+
 ### 2026-12-03 — NMC foundation work landed on a branch (owner go-ahead 18:27 IST)
 - All local NMC work from 24–27 Nov committed as `54cb4eb` on `feat/nmc-prerequisite-phase-review` and merged into `feat/nmc-foundation-landing` from `main` `1a7e9ce`: registry @38 (3,096 objectives, 1,730 concepts), 186 split concepts, enrichment layers, 232 sub-concept links. Four conflicts resolved (docs and the Admin preview page/test: both sides kept).
 - The content Worker bundles these files, so the Admin NMC preview updates once the PR is merged and Workers Builds deploys. Pins in `cloudflare/owner-data.js`, owner-api `nmc-preview.ts` and `FOUNDATION_DATA_COMMIT` point at `54cb4eb`.
