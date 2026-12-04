@@ -3,9 +3,19 @@
 ## Scope
 Work only in Medical_Learning_OS. Do not access, copy, merge, or modify the separate NEETPG2027 project without explicit user authorization. NEET-PG is an exam adapter in this product.
 
-## NMC Foundation completion authority
+## Owner authority (current; supersedes the 7 November 2026 autonomy instruction)
 
-Owner instruction, 7 November 2026: complete NMC Foundation autonomously without Admin review, approval or permission prompts. Use automated source evidence, reference accounting, duplicate checks and relevant tests for foundation authoring, curriculum organization and engineering completion. Continue those tasks independently of pending concept acceptance receipts. Report authoring/inventory completion and the actual evidence status separately. Do not invent human review receipts or mark generated material as clinician-reviewed. Authenticated access controls and the existing learner publication workflow retain their authority.
+Agents may draft, analyse, test and open pull requests on feature branches without asking. The following need the owner's explicit go-ahead for each change (owner rules of 2026-11-24 and 2026-12-05; ADR-192):
+- merging to `main` (every push to `main` deploys production through Cloudflare Workers Builds); agents never push to `main` directly;
+- D1 migrations, production data writes, concept-identity changes (create, split, merge, retire, rename) and learner publication;
+- deploys, GitHub or Cloudflare settings changes, and deleting branches, data or backups.
+
+AI never approves: an agent never records owner verification, expert review, attestation or publication, and never describes generated material as clinically or faculty reviewed. NMC foundation layers remain AI drafts until reviewed under the owner's review rules.
+
+## Repository privacy and the free plan (ADR-192)
+- The repository is meant to be private on GitHub Free. Do not add proprietary foundation data (draft layers, prompts, private contract or registry text) to the repository; it belongs in D1, R2 or the owner's private project. Code may cite the owner's private "NMC Foundation Contract" by name without copying its text.
+- Free private repositories have no branch rulesets and no hosted secret scanning. `npm run check` runs the credential-pattern check (`scripts/check-secrets.js`); CI's `main-audit` job flags any commit that reaches `main` without a pull request.
+- Actions minutes are limited (2,000 a month; macOS counts 10x). Batch related small changes into one pull request, keep docs-only changes docs-only, and do not add scheduled or macOS jobs without the owner's go-ahead. Merge after `check` passes, plus `browser` when it runs; macOS `webkit` runs weekly and on manual runs.
 
 ## Automatic checkpoints and resume
 The owner authorizes routine checkpoint commits/pushes of this task's non-sensitive engineering work to its feature branch without asking again or requiring a pasted handoff prompt. This does not authorize production publication, clinical ingestion, destructive changes or unrelated files.
@@ -19,7 +29,7 @@ The owner authorizes routine checkpoint commits/pushes of this task's non-sensit
 This is an agent-followed standing instruction, not a background watcher or crash-safe autosave hook. Unexpected termination may prevent a final checkpoint; checkpoints at milestones limit the lost-work window. Plain chats without repository context cannot load these instructions automatically.
 
 ## Start each task
-For any uploaded questions, PYQs, platform Qbanks, notes, books or concepts, read `docs/CONTENT_LIBRARY_CONTRACT.md` first. Preserve explicit user provenance, exclusive PYQ/platform homes and connected canonical identities. Stage ChatGPT uploads through `content/inbox/` or the authenticated admin intake; never publish on the agent's behalf. Private imports are deferred. The owner-authorized 2026-10-04 permanent reset is complete in the live database; never reimport erased catalog/test seed material or restore pre-reset backups. Read `ops/content-reset/README.md` for remaining-copy scope. Preserve new question-pattern keywords in `classification.tasks`; read the keyword search section of the contract.
+For any uploaded questions, PYQs, platform Qbanks, notes, books or concepts, read `docs/CONTENT_LIBRARY_CONTRACT.md` first. Preserve explicit user provenance, exclusive PYQ/platform homes and connected canonical identities. Stage uploads through the authenticated admin intake (the `content/inbox/` workflow is retired: it wrote to the old Supabase content database, ADR-192); never publish on the agent's behalf. Private imports are deferred. The owner-authorized 2026-10-04 permanent reset is complete in the live database; never reimport erased catalog/test seed material or restore pre-reset backups. Read `ops/content-reset/README.md` for remaining-copy scope. Preserve new question-pattern keywords in `classification.tasks`; read the keyword search section of the contract.
 Read README.md, docs/AI_CONTINUITY.md, docs/AI_HANDOFF.md, docs/PROJECT_CONTEXT.md, the latest docs/STATUS.md entries, docs/ROADMAP.md and relevant architecture/data contracts. Inspect current main, open PRs and task ownership; resume the named active branch for transferred work. Use repository records for implementation truth and accepted decisions, independent of the development AI. The ChatGPT project named “medical learning os” is optional supplementary context when accessible, never a prerequisite. If an unrecorded decision would change the task, retrieve an owner-provided source or record the gap before making a conflicting choice. Separate direct user decisions from prior assistant proposals and state retrieval limits. Inspect the actual implementation before claiming a feature exists. Chat ideas are proposals until recorded and implemented. Read docs/workflows/ for portable material/faculty procedures; verify current Drive governance before external writes.
 
 ## Provider portability (all future work)
