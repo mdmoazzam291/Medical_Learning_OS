@@ -1,19 +1,27 @@
 name: Foundation checks
-# Validate PRs once; validate main again after merge. Feature-branch pushes
-# are covered by pull_request, avoiding a duplicate pair of runner jobs.
+# Budget for a private repository on GitHub Free: 2,000 Linux minutes a month, and macOS minutes
+# count 10x (ADR-192).
+# - Pull requests: `check` for any code change; `browser` (Linux Chromium) only when the change can
+#   affect pages; docs-only changes skip both.
+# - Push to main: `check` only (the pull request already ran `browser`), plus `main-audit`, which
+#   flags any commit that reached main without a pull request (main deploys to production).
+# - Weekly schedule: `check` and `browser`. Monthly schedule and manual runs: everything, including
+#   macOS `webkit` (about 130 of the 2,000 monthly minutes per run).
 on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: '23 21 * * 0' # weekly, Monday 02:53 IST
+    - cron: '41 21 1 * *' # monthly, 2nd of the month 03:11 IST: adds macOS webkit
   workflow_dispatch:
 concurrency:
-  group: foundation-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # The event name keeps a push to main from cancelling a scheduled run on main, and the reverse.
+  group: foundation-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 permissions:
   contents: read
 jobs:
-  # Docs-only changes (docs/, *.md) skip the three heavy jobs to save Actions minutes on the private
-  # repo. Skipped jobs count as passed for required checks. Pushes to main and manual runs always run.
   changes:
     runs-on: ubuntu-latest
     permissions:
@@ -22,24 +30,56 @@ jobs:
     timeout-minutes: 3
     outputs:
       code: ${{ steps.d.outputs.code }}
+      ui: ${{ steps.d.outputs.ui }}
+      full: ${{ steps.d.outputs.full }}
     steps:
       - id: d
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
         run: |
           set -euo pipefail
-          if [ -z "$PR" ]; then echo "code=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          case "$EVENT" in
+            workflow_dispatch) { echo code=true; echo ui=true; echo full=true; } >> "$GITHUB_OUTPUT"; exit 0 ;;
+            schedule)
+              full=false; if [ "$SCHEDULE" = '41 21 1 * *' ]; then full=true; fi
+              { echo code=true; echo ui=true; echo "full=$full"; } >> "$GITHUB_OUTPUT"; exit 0 ;;
+            push) { echo code=true; echo ui=false; echo full=false; } >> "$GITHUB_OUTPUT"; exit 0 ;;
+          esac
           files="$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '.[].filename')"
-          if echo "$files" | grep -qvE '^docs/|\.md$'; then echo "code=true" >> "$GITHUB_OUTPUT"; else echo "code=false" >> "$GITHUB_OUTPUT"; echo "Docs-only change: heavy jobs skipped"; fi
+          code=false; ui=false
+          if echo "$files" | grep -qvE '^docs/|\.md$'; then code=true; fi
+          if echo "$files" | grep -qE '^(web/|src/|cloudflare/|\.well-known/|sw\.js$|scripts/.*browser|scripts/(serve|build-pages|public-surface)\.js$|tests/.*browser|data/(content-draft\.json|nmc-learning-foundation-drafts\.json|nmc-reference-catalogue\.json|nmc-reference-overlay\.json|preparation-curriculum\.js|content-review-assist\.json|evaluations/)|package(-lock)?\.json$|\.github/workflows/ci\.yml$)'; then ui=true; fi
+          { echo "code=$code"; echo "ui=$ui"; echo full=false; } >> "$GITHUB_OUTPUT"
+          echo "code=$code ui=$ui"
+  main-audit:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    timeout-minutes: 2
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          prs="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq 'length')"
+          if [ "$prs" = "0" ]; then
+            echo "::error::Commit $GITHUB_SHA reached main without a pull request. Main deploys to production through Workers Builds: review this commit now (ADR-192)."
+            exit 1
+          fi
+          echo "Commit $GITHUB_SHA came from a pull request."
   check:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '24'
       - run: npm run check
@@ -116,7 +156,7 @@ jobs:
         run: PGLITE_MODULE_URL="file://$RUNNER_TEMP/mlos-pg/node_modules/@electric-sql/pglite/dist/index.js" node scripts/data-api-grants-db-check.js
       - run: npm run demo
       - name: Preserve allowlisted static preview bundle
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: learner-static-preview
           path: dist-pages/
@@ -124,13 +164,14 @@ jobs:
           retention-days: 7
   webkit:
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    # macOS minutes count 10x on a private repository: monthly and manual runs only (ADR-192).
+    if: needs.changes.outputs.full == 'true'
     # Native macOS WebKit provides composited screenshots closest to Safari.
     runs-on: macos-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '24'
       - name: Install isolated WebKit verification tools
@@ -180,7 +221,7 @@ jobs:
             done
           fi
           BROWSER_ENGINE=webkit AXE_CORE_PATH="$RUNNER_TEMP/mlos-webkit/node_modules/axe-core/axe.min.js" A11Y_REPORT_DIR="$RUNNER_TEMP/mlos-webkit-screenshots" PLAYWRIGHT_MODULE_URL="file://$RUNNER_TEMP/mlos-webkit/node_modules/playwright/index.mjs" node scripts/accessibility-browser-check.js
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: webkit-ipad-preview
@@ -189,15 +230,15 @@ jobs:
           retention-days: 7
   browser:
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.ui == 'true'
     # Playwright 1.56.1 does not support the Ubuntu 26.04 image used by ubuntu-latest.
     # Pin to a supported LTS runner until the browser verification stack is upgraded.
     runs-on: ubuntu-24.04
     # ~11 min on main plus ~1.5 min accessibility audit; tool installs vary 2-7 min.
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '24'
       - name: Install isolated browser verification tools
@@ -281,7 +322,7 @@ jobs:
         run: PLAYWRIGHT_MODULE_URL="file://$RUNNER_TEMP/mlos-browser/node_modules/playwright/index.mjs" node scripts/references-browser-check.js
       - name: Verify hosted server health and security headers
         run: node scripts/server-health-check.js
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: responsive-preview

@@ -1,6 +1,6 @@
 # AI handoff — current state
 
-Checked: 2026-12-03T13:20Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
+Checked: 2026-12-04T20:55Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
 ## Owner standing instructions
 - **No-git rule (from 2026-11-25) lifted for landing the NMC work** on the owner's go-ahead 2026-12-03 18:27 IST ("Ok do recommend work if safe"): commit, push and a PR only; merging and deploying still need the owner. Checkpoint `54cb4eb` on `feat/nmc-prerequisite-phase-review`; landing branch `feat/nmc-foundation-landing` merges it into `main` `1a7e9ce`. Registry @38 (3,096 objectives, 1,730 concepts). Split identities accepted in production before the 28 Nov D1 copy: Surgery 74, Paediatrics 30, Medicine/OBG/Microbiology/Psychiatry/Community 47, round-2 29, Anaesthesiology 6.
@@ -9,7 +9,14 @@ Checked: 2026-12-03T13:20Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Faculty/clinical review is skipped by owner instruction (2026-11-17 19:29 IST). All objectives are AI-authored drafts; never describe them as clinically or faculty reviewed.
 - Learner publication only on explicit owner instruction.
 - Deploy via the Supabase MCP tools or, for edge functions, the manual workflow `deploy-supabase-function.yml` (ADR-140, owner 2026-11-19); do not work around environment permission checks.
-- Merge only after Workers Builds, check, browser and webkit all pass.
+- Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
+
+## Active task — private repository on GitHub Free (2026-12-05, Claude)
+- Branch `chore/free-private-repo-hardening` from `main` `f83ff2e`; ADR-192; PR #582 for the owner to merge (no merge or deploy by the agent). First commit `f661c4d`; review fixes in the next commit.
+- Verified: `npm test` and `npm run check` on Node 24 (counts in the PR); on PR #582 `check`, `browser` and Workers Builds passed. The red `snapshot / backup` is the old Supabase restore drill (stale `SUPABASE_DB_URL`), unrelated.
+- Main ruleset: owner imports `Protect main` (PR required, `check` and `browser` required, no force-push or deletion) while the repository is public; GitHub Free stops enforcing it once private, and `main-audit` takes over as an alarm.
+- Owner steps after merge: read the Security tab's secret alerts (free only while public), then Settings → Change visibility → Private; turn on "Automatically delete head branches"; delete Supabase secrets with the Supabase clean-up; check the Actions billing page after a week against the ADR-192 estimate.
+- Exact next action: owner reviews and merges the PR.
 
 ## Completed — UI & navigation polish pass (2026-12-02, Gemini)
 - Merged PRs #569–#576 into `main` (latest `5dae597`), covering global chrome cleanup (`#569`), Home & Account cleanup (`#570`), Study & Exam focus (`#571`), phone nav palette/resume/search fixes (`#572`), Account dropdown icons/email/groups/popover (`#573`), phone top bar & crumb (`#574`), phone area sheets & NeuralVault defaults (`#575`), and Account security anchor / `Exam goals` / `My Data` / `Palette` toggle / phone `Sign out` cleanup (`#576`).

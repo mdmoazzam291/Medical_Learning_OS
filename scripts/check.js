@@ -1,4 +1,5 @@
 import { checkServicePortability } from './lib/service-portability.js';
+import { checkSecrets } from './check-secrets.js';
 import { readdirSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { validateCatalog, selectPublishedQuestions } from '../src/domain/content.js';
@@ -34,6 +35,12 @@ for (const id of legacyDuplicateAdrIds) {
   }
 }
 
+const secrets = checkSecrets();
+if (secrets.findings.length) {
+  for (const f of secrets.findings) console.error(`Possible credential (${f.pattern}) at ${f.path}:${f.line}`);
+  throw new Error('Credential-pattern check failed: remove and rotate the value, or add a reviewed allowlist entry (ADR-192)');
+}
+
 const portability = checkServicePortability();
-console.log(`Syntax, draft catalog, decision-ledger and service-portability checks passed (${portability.services} services; ${portability.locations} coupling locations)`);
+console.log(`Syntax, draft catalog, decision-ledger, credential-pattern (${secrets.scanned} files) and service-portability checks passed (${portability.services} services; ${portability.locations} coupling locations)`);
 

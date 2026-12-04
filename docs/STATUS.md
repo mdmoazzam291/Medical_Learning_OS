@@ -10,6 +10,12 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-12-05 — Private repository on GitHub Free: CI budget and safeguards (ADR-192, Claude)
+- Owner: stay on Free while maximising privacy; one PR with the changes below (02:12 IST).
+- `ci.yml`: PRs run `check` (code changes) and Linux `browser` (page-affecting changes only); pushes to `main` run `check` plus `main-audit` (flags commits that bypass a PR); a weekly schedule runs `check` and `browser`; monthly and manual runs add macOS `webkit`.
+- New `scripts/check-secrets.js` in `npm run check` (passed on 1,895 tracked files) with tests; all actions pinned to commits; `.github/dependabot.yml` (monthly, grouped); PR template owner-authority checks; AGENTS.md owner-authority and privacy rules replace the 7 Nov autonomy clause; `content-inbox.yml` retired (inbox README and content contract marked). PR #582: `check`, `browser` and Workers Builds green; the red `snapshot / backup` is the old Supabase restore drill failing on a stale database password, unrelated.
+- Not done here (owner): switch visibility, read the Security tab's secret alerts first, delete unused Supabase secrets, turn on automatic deletion of merged branches. Remaining Supabase-only workflows go with the Supabase clean-up.
+
 ### 2026-12-03 — NMC foundation work landed on a branch (owner go-ahead 18:27 IST)
 - All local NMC work from 24–27 Nov committed as `54cb4eb` on `feat/nmc-prerequisite-phase-review` and merged into `feat/nmc-foundation-landing` from `main` `1a7e9ce`: registry @38 (3,096 objectives, 1,730 concepts), 186 split concepts, enrichment layers, 232 sub-concept links. Four conflicts resolved (docs and the Admin preview page/test: both sides kept).
 - The content Worker bundles these files, so the Admin NMC preview updates once the PR is merged and Workers Builds deploys. Pins in `cloudflare/owner-data.js`, owner-api `nmc-preview.ts` and `FOUNDATION_DATA_COMMIT` point at `54cb4eb`.
