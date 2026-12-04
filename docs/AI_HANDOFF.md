@@ -9,11 +9,12 @@ Checked: 2026-12-04T20:55Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Faculty/clinical review is skipped by owner instruction (2026-11-17 19:29 IST). All objectives are AI-authored drafts; never describe them as clinically or faculty reviewed.
 - Learner publication only on explicit owner instruction.
 - Deploy via the Supabase MCP tools or, for edge functions, the manual workflow `deploy-supabase-function.yml` (ADR-140, owner 2026-11-19); do not work around environment permission checks.
-- Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs weekly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
+- Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 
 ## Active task — private repository on GitHub Free (2026-12-05, Claude)
-- Branch `chore/free-private-repo-hardening` from `main` `f83ff2e`; ADR-192. PR opened for the owner to merge (no merge or deploy by the agent).
-- Verified locally: credential check passed on 1,891 tracked files; secret-scan tests 3/3; full `npm test` and `npm run check` results are in the PR.
+- Branch `chore/free-private-repo-hardening` from `main` `f83ff2e`; ADR-192; PR #582 for the owner to merge (no merge or deploy by the agent). First commit `f661c4d`; review fixes in the next commit.
+- Verified: `npm test` and `npm run check` on Node 24 (counts in the PR); on PR #582 `check`, `browser` and Workers Builds passed. The red `snapshot / backup` is the old Supabase restore drill (stale `SUPABASE_DB_URL`), unrelated.
+- Main ruleset: owner imports `Protect main` (PR required, `check` and `browser` required, no force-push or deletion) while the repository is public; GitHub Free stops enforcing it once private, and `main-audit` takes over as an alarm.
 - Owner steps after merge: read the Security tab's secret alerts (free only while public), then Settings → Change visibility → Private; turn on "Automatically delete head branches"; delete Supabase secrets with the Supabase clean-up; check the Actions billing page after a week against the ADR-192 estimate.
 - Exact next action: owner reviews and merges the PR.
 

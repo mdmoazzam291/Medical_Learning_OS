@@ -15,10 +15,20 @@ const cases = {
   'payment-live-key': sample('sk', '_live_', 'C'.repeat(24)),
   'email-api-key': sample('re', '_', 'Abcdefgh', '_', 'D'.repeat(20)),
   'database-secret-key': sample('sb', '_secret_', 'E'.repeat(24)),
+  'service-role-jwt': sample('ey', 'J', 'hbGciOiJIUzI1NiJ9', '.', 'ey', 'J', 'yb2xlIjoic2VydmljZV9yb2xlIn0', '.', 'F'.repeat(24)),
 };
 
+test('the service-role token is found at every base64 alignment of its payload', () => {
+  const payloads = ['', 'x', 'xy']
+    .map(pad => Buffer.from(`{"p":"${pad}","role":"service_role"}`).toString('base64url'));
+  for (const payload of payloads) {
+    const token = sample('ey', 'JhbGciOiJIUzI1NiJ9', '.', payload, '.', 'G'.repeat(24));
+    assert.ok(scanText(token, 't.js').some(f => f.pattern === 'service-role-jwt'), payload);
+  }
+});
+
 test('every credential pattern has a detecting sample', () => {
-  assert.deepEqual(Object.keys(cases).sort(), SECRET_PATTERNS.map(p => p.id).filter(id => id !== 'service-role-jwt').sort());
+  assert.deepEqual(Object.keys(cases).sort(), SECRET_PATTERNS.map(p => p.id).sort());
   for (const [id, text] of Object.entries(cases)) {
     const found = scanText(`const x = "${text}";`, 'f.js');
     assert.ok(found.some(f => f.pattern === id), `${id} not detected`);

@@ -12,8 +12,8 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ### 2026-12-05 — Private repository on GitHub Free: CI budget and safeguards (ADR-192, Claude)
 - Owner: stay on Free while maximising privacy; one PR with the changes below (02:12 IST).
-- `ci.yml`: PRs run `check` (code changes) and Linux `browser` (page-affecting changes only); pushes to `main` run `check` plus `main-audit` (flags commits that bypass a PR); weekly and manual runs add macOS `webkit`.
-- New `scripts/check-secrets.js` in `npm run check` (passed on 1,891 tracked files) with tests; all actions pinned to commits; `.github/dependabot.yml` (monthly, grouped); PR template owner-authority checks; AGENTS.md owner-authority and privacy rules replace the 7 Nov autonomy clause; `content-inbox.yml` retired.
+- `ci.yml`: PRs run `check` (code changes) and Linux `browser` (page-affecting changes only); pushes to `main` run `check` plus `main-audit` (flags commits that bypass a PR); a weekly schedule runs `check` and `browser`; monthly and manual runs add macOS `webkit`.
+- New `scripts/check-secrets.js` in `npm run check` (passed on 1,895 tracked files) with tests; all actions pinned to commits; `.github/dependabot.yml` (monthly, grouped); PR template owner-authority checks; AGENTS.md owner-authority and privacy rules replace the 7 Nov autonomy clause; `content-inbox.yml` retired (inbox README and content contract marked). PR #582: `check`, `browser` and Workers Builds green; the red `snapshot / backup` is the old Supabase restore drill failing on a stale database password, unrelated.
 - Not done here (owner): switch visibility, read the Security tab's secret alerts first, delete unused Supabase secrets, turn on automatic deletion of merged branches. Remaining Supabase-only workflows go with the Supabase clean-up.
 
 ### 2026-12-03 — NMC foundation work landed on a branch (owner go-ahead 18:27 IST)

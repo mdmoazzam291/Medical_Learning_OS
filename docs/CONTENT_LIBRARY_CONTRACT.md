@@ -22,7 +22,7 @@ Notes have one canonical concept owner. A note can explain questions linked to t
 
 When the user uploads content in a connected Medical Learning OS chat and identifies PYQ/platform/book origin, the handling agent extracts it into a manifest under `content/inbox/<importId>.json`, validates it, and commits it to this repository. Preserve user declarations and page/edition references. Missing source evidence, answers or category mappings must be surfaced, not invented. Do not commit credentials, patient data or private learner annotations.
 
-The main-branch inbox workflow stages these manifests into the app's admin inbox using the existing server-side database credential. Staging has no publication authority. Other chats/AI services require access to this repository or the authenticated intake endpoint; merely attaching a file in an unrelated chat does not synchronize it.
+The main-branch inbox workflow (retired by ADR-192 on 2026-12-05, because it wrote to the old Supabase content database; use the authenticated Admin intake) staged these manifests into the app's admin inbox using the existing server-side database credential. Staging has no publication authority. Other chats/AI services require access to this repository or the authenticated intake endpoint; merely attaching a file in an unrelated chat does not synchronize it.
 
 Manual admin JSON upload and repository delivery use the same manifest and database gate. Retries with identical import IDs/payloads reuse the receipt; a changed payload under the same ID is rejected.
 

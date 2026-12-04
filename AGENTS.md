@@ -15,7 +15,7 @@ AI never approves: an agent never records owner verification, expert review, att
 ## Repository privacy and the free plan (ADR-192)
 - The repository is meant to be private on GitHub Free. Do not add proprietary foundation data (draft layers, prompts, private contract or registry text) to the repository; it belongs in D1, R2 or the owner's private project. Code may cite the owner's private "NMC Foundation Contract" by name without copying its text.
 - Free private repositories have no branch rulesets and no hosted secret scanning. `npm run check` runs the credential-pattern check (`scripts/check-secrets.js`); CI's `main-audit` job flags any commit that reaches `main` without a pull request.
-- Actions minutes are limited (2,000 a month; macOS counts 10x). Batch related small changes into one pull request, keep docs-only changes docs-only, and do not add scheduled or macOS jobs without the owner's go-ahead. Merge after `check` passes, plus `browser` when it runs; macOS `webkit` runs weekly and on manual runs.
+- Actions minutes are limited (2,000 a month; macOS counts 10x). Batch related small changes into one pull request, keep docs-only changes docs-only, and do not add scheduled or macOS jobs without the owner's go-ahead. Merge after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs.
 
 ## Automatic checkpoints and resume
 The owner authorizes routine checkpoint commits/pushes of this task's non-sensitive engineering work to its feature branch without asking again or requiring a pasted handoff prompt. This does not authorize production publication, clinical ingestion, destructive changes or unrelated files.
