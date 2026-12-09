@@ -1050,6 +1050,9 @@
   "cloudflare/d1-content/0008_help_ask_counters.sql": [
     "cloudflare"
   ],
+  "cloudflare/d1-content/0009_staged_concept_batches.sql": [
+    "cloudflare"
+  ],
   "src/adapters/workers-ai-help.js": [
     "cloudflare"
   ],

@@ -42,6 +42,11 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Pushed as draft PR #536; owner-console data wired (`cloudflare/owner-data.js`); Worker bundles (~840 KB). Verified locally: `npm test` 1,942/1,942, `npm run check`.
 - Next: CI green; cutover workflow; merge on go-ahead.
 
+## 2026-12-09 — Staged concept batches for Admin acceptance (ADR-193, Claude)
+- Branch `feat/staged-concept-batches` from `main` `bb67c9c`. Migration `cloudflare/d1-content/0009_staged_concept_batches.sql` (not applied), staged-batch routes in `src/server/owner-d1-routes.js`, adapter `stagedConceptBatches()`, batch picker in `web/nmc-concept-batch-review.js`.
+- Verified locally: `npm test` (route test for list, digest check, missing/tampered/invalid ids, accept by id; picker escaping) and `npm run check`. Not yet: CI, owner merge, migration, staging, browser check of the picker.
+- Data (outside the repo): 20 inventory batches, 1,403 concepts, in Drive "Topic Inventories/Merged" (`Inventory concept batches v2.zip`); 63 meta/vague labels to be removed before staging.
+
 ## 2026-11-29 — Cloudflare D1 live; daily D1 backup (ADR-180–184, Claude)
 - Live 28 Nov: app API on api.medretica.com (Worker + D1, 86 tables); Supabase keeps sign-in. Fixes after owner device checks: library routes and review-api paths (ADR-181), owner NMC data bundled (ADR-182). Monitor moved to the Worker cron, Supabase job paused (ADR-183). Daily encrypted D1 backup to R2 with restore check, first run passed (ADR-184).
 - Verification: npm test 1,944/1,944, npm run check; CI tests pass, only artifact uploads fail (GitHub storage quota).
