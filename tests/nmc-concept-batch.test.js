@@ -148,3 +148,11 @@ test('committed subject-revision batch is valid, digest-pinned and evidence-back
  assert.equal(b.revisions.length,328);assert.equal(b.counts.addedSubjects,462);
  assert.ok(b.revisions.every(r=>r.evidenceCodes.length&&r.addSubjects.every(s=>!r.currentSubjects.includes(s))));
 });
+
+test('ADR-193: staged batch picker escapes ids and defaults to the pinned batch', async () => {
+  const { stagedPicker } = await import('../web/nmc-concept-batch-review.js');
+  assert.equal(stagedPicker([]), '');
+  const html = stagedPicker([{ batchId: 'nmc-a<b' }, { batchId: 'nmc-c', acceptedAt: '2026-12-09' }], 'nmc-c');
+  assert.match(html, /<option value="" >?Pinned batch|<option value="">Pinned batch/);
+  assert.match(html, /nmc-a&lt;b/); assert.match(html, /value="nmc-c" selected>nmc-c \(accepted\)/);
+});

@@ -6,7 +6,7 @@
 import { validateIdentityEdit, validateObjectiveEdit, sha256Text } from '../domain/foundation-edits.js';
 import { validateConceptAcceptance } from '../domain/concept-acceptance.js';
 import { validateConceptDraft } from '../domain/concept-drafts.js';
-import { parseAcceptRequest, batchAcceptInput, batchSummary, revisionAcceptInput, revisionSummary } from '../domain/nmc-concept-batch.js';
+import { parseAcceptRequest, batchAcceptInput, batchSummary, revisionAcceptInput, revisionSummary, validateBatch } from '../domain/nmc-concept-batch.js';
 import { parsePreviewFilters, previewPage } from '../domain/nmc-admin-learner-preview.js';
 import { reportRoutes, ReportError } from './owner-d1-reports.js';
 import { learnerRoutes, LearnerRouteError } from './owner-d1-learners.js';
@@ -120,16 +120,39 @@ export async function ownerRoutes(request, path, deps, auth, now, respond) {
 async function nmcPreviewRoutes(request, path, url, deps, actor, now, respond) {
   const db = deps.db;
   const sub = path.slice('/nmc-preview'.length) || '/';
+  // ADR-193: a batchId other than the pinned batch is read from content_concept_staged_batches and
+  // checked against its stored SHA-256 before use; a missing or altered staged batch fails closed.
+  const loadBatch = async (batchId) => {
+    const pinned = await deps.nmcBatch();
+    if (!batchId || batchId === pinned.batch.batchId) return pinned;
+    if (typeof batchId !== 'string' || !/^[a-z0-9][a-z0-9:._-]{0,119}$/.test(batchId)) fail(400, 'batch_invalid');
+    let row; try { row = await db.prepare('SELECT document, batch_sha256 FROM content_concept_staged_batches WHERE batch_id = ?').bind(batchId).first(); } catch { fail(503, 'batch_state_unavailable'); }
+    if (!row) fail(404, 'batch_not_found');
+    if (await sha256Text(row.document) !== row.batch_sha256) fail(409, 'batch_digest_mismatch');
+    let batch; try { batch = validateBatch(JSON.parse(row.document)); } catch { fail(409, 'batch_invalid'); }
+    if (batch.batchId !== batchId) fail(409, 'batch_invalid');
+    return { batch, sha256: row.batch_sha256, isRevision: false };
+  };
+  if (sub === '/staged-batches' && request.method === 'GET') {
+    if ([...url.searchParams.keys()].length) fail(400, 'batch_invalid');
+    let rows; try { rows = (await db.prepare('SELECT s.batch_id, s.staged_at, a.accepted_at, a.item_count FROM content_concept_staged_batches s LEFT JOIN content_concept_batch_acceptances a ON a.batch_id = s.batch_id ORDER BY s.batch_id').all()).results ?? []; } catch { fail(503, 'batch_state_unavailable'); }
+    return respond(200, { contractId: 'nmc-concept-staged-batches-v1', batches: rows.map((r) => ({ batchId: r.batch_id, stagedAt: r.staged_at, acceptedAt: r.accepted_at ?? null, items: r.item_count ?? null })) });
+  }
   if (sub === '/batch' && request.method === 'GET') {
-    const { batch, isRevision } = await deps.nmcBatch();
+    const keys = [...url.searchParams.keys()];
+    if (keys.some((k) => k !== 'batchId') || url.searchParams.getAll('batchId').length > 1) fail(400, 'batch_invalid');
+    const { batch, isRevision } = await loadBatch(url.searchParams.get('batchId'));
     const table = isRevision ? 'content_concept_revision_batches' : 'content_concept_batch_acceptances';
     let done; try { done = await db.prepare(`SELECT batch_id, accepted_at, item_count FROM ${table} WHERE batch_id = ?`).bind(batch.batchId).first(); } catch { fail(503, 'batch_state_unavailable'); }
     return respond(200, isRevision ? revisionSummary(batch, done ?? null) : batchSummary(batch, done ?? null));
   }
   if (sub === '/batch-accept' && request.method === 'POST') {
-    const { batch, sha256, isRevision } = await deps.nmcBatch();
+    const body = await jsonBody(request, 8192);
+    const requested = body && typeof body === 'object' && !Array.isArray(body) && typeof body.batchId === 'string' ? body.batchId : null;
+    let loaded; try { loaded = await loadBatch(requested); } catch (e) { if (e instanceof OwnerError && e.code === 'batch_not_found') fail(400, 'batch_accept_invalid'); throw e; }
+    const { batch, sha256, isRevision } = loaded;
     let decision;
-    try { decision = parseAcceptRequest(await jsonBody(request, 8192), batch.batchId); } catch (e) { if (e instanceof OwnerError) throw e; fail(400, 'batch_accept_invalid'); }
+    try { decision = parseAcceptRequest(body, batch.batchId); } catch { fail(400, 'batch_accept_invalid'); }
     try {
       return respond(200, isRevision
         ? await reviseConceptSubjects(db, { actor, input: revisionAcceptInput(batch, sha256, decision), now })
