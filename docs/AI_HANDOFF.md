@@ -11,7 +11,11 @@ Checked: 2026-12-04T20:55Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Deploy via the Supabase MCP tools or, for edge functions, the manual workflow `deploy-supabase-function.yml` (ADR-140, owner 2026-11-19); do not work around environment permission checks.
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 
-## Active task — staged concept batches (2026-12-09, Claude)
+## Active task — Admin batch upload (2026-12-10, Claude)
+- Checked 2026-12-10T09:45Z. #584 merged as `d7c83fd`; migration 0009 applied; pilot batch accepted (29 identities). Branch `feat/stage-batch-upload` from `d7c83fd`, ADR-194, PR for the owner. `npm test` 2,010/2,010 and `npm run check` pass locally.
+- Exact next action: CI → owner merges → owner uploads the 19 v3 batch files from Drive in Admin and accepts each.
+
+## Earlier task — staged concept batches (2026-12-09, Claude)
 - Checked 2026-12-09T16:20Z. Branch `feat/staged-concept-batches` from `main` `bb67c9c`; ADR-193; PR for the owner (no merge, migration or deploy by the agent).
 - Done: migration 0009 (D1 table `content_concept_staged_batches`), routes, adapter, Admin picker, tests. `npm test` and `npm run check` pass locally.
 - Owner steps, each needing go-ahead: merge → apply 0009 to live D1 → stage batches (agent can run the INSERTs on go-ahead) → review and accept each batch in Admin.

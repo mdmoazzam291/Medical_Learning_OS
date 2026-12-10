@@ -156,3 +156,8 @@ test('ADR-193: staged batch picker escapes ids and defaults to the pinned batch'
   assert.match(html, /<option value="" >?Pinned batch|<option value="">Pinned batch/);
   assert.match(html, /nmc-a&lt;b/); assert.match(html, /value="nmc-c" selected>nmc-c \(accepted\)/);
 });
+
+test('ADR-194: upload control accepts JSON files only', async () => {
+  const { uploadControl } = await import('../web/nmc-concept-batch-review.js');
+  assert.match(uploadControl, /type="file" accept="\.json,application\/json" multiple data-batch-file/);
+});

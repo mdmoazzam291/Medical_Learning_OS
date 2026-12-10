@@ -61,6 +61,7 @@ export function createCloudOwner({ projectUrl, apiUrl = projectUrl, publishableK
     contentCoverage(filters = {}) { return request('/content-coverage?' + new URLSearchParams(Object.entries(filters).filter(([,v]) => v !== '' && v != null))); },
     conceptBatch(batchId = null) { return request('/nmc-preview/batch' + (batchId ? '?batchId=' + encodeURIComponent(batchId) : '')); },
     stagedConceptBatches() { return request('/nmc-preview/staged-batches'); },
+    stageConceptBatch(batch) { return request('/nmc-preview/staged-batches', { method: 'POST', body: { batch } }); },
     acceptConceptBatch(input) { return request('/nmc-preview/batch-accept', {method: 'POST', body: input}); },
     adminLearnerPreview(filters = {}) { return request('/nmc-preview?' + new URLSearchParams(Object.entries(filters).filter(([,v]) => v !== '' && v != null))); },
     editConceptIdentity(input) { return request('/concept-identity-edits', {method: 'POST', body: input}); },

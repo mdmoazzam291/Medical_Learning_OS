@@ -42,6 +42,9 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Pushed as draft PR #536; owner-console data wired (`cloudflare/owner-data.js`); Worker bundles (~840 KB). Verified locally: `npm test` 1,942/1,942, `npm run check`.
 - Next: CI green; cutover workflow; merge on go-ahead.
 
+## 2026-12-10 — Admin batch upload (ADR-194, Claude)
+- First inventory batch accepted by the owner in production: `nmc-inventory-anaesthesia-concepts-v3-p1-20261209`, 29 identities (2026-12-10 09:27Z). Branch `feat/stage-batch-upload` from `main` `d7c83fd`: upload route, adapter, Admin file picker, tests. `npm test` 2,010/2,010 and `npm run check` pass locally. Not yet: CI, merge, owner upload of the remaining 19 batches (1,300 concepts, Drive "Topic Inventories/Merged").
+
 ## 2026-12-09 — Staged concept batches for Admin acceptance (ADR-193, Claude)
 - Branch `feat/staged-concept-batches` from `main` `bb67c9c`. Migration `cloudflare/d1-content/0009_staged_concept_batches.sql` (not applied), staged-batch routes in `src/server/owner-d1-routes.js`, adapter `stagedConceptBatches()`, batch picker in `web/nmc-concept-batch-review.js`.
 - Verified locally: `npm test` (route test for list, digest check, missing/tampered/invalid ids, accept by id; picker escaping) and `npm run check`. Not yet: CI, owner merge, migration, staging, browser check of the picker.

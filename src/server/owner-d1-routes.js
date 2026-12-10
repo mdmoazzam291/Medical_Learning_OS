@@ -138,6 +138,28 @@ async function nmcPreviewRoutes(request, path, url, deps, actor, now, respond) {
     let rows; try { rows = (await db.prepare('SELECT s.batch_id, s.staged_at, a.accepted_at, a.item_count FROM content_concept_staged_batches s LEFT JOIN content_concept_batch_acceptances a ON a.batch_id = s.batch_id ORDER BY s.batch_id').all()).results ?? []; } catch { fail(503, 'batch_state_unavailable'); }
     return respond(200, { contractId: 'nmc-concept-staged-batches-v1', batches: rows.map((r) => ({ batchId: r.batch_id, stagedAt: r.staged_at, acceptedAt: r.accepted_at ?? null, items: r.item_count ?? null })) });
   }
+  // ADR-194: Admin uploads a batch file to stage it. Staging creates no identity; the stored text is the
+  // canonical JSON of the validated batch and its SHA-256, so the accept route can recheck both.
+  if (sub === '/staged-batches' && request.method === 'POST') {
+    const body = await jsonBody(request, 1024 * 1024);
+    if (Object.keys(body).length !== 1 || !body.batch || typeof body.batch !== 'object') fail(400, 'batch_invalid');
+    let batch; try { batch = validateBatch(body.batch); } catch { fail(400, 'batch_invalid'); }
+    if (!/^[a-z0-9][a-z0-9:._-]{0,119}$/.test(batch.batchId) || !batch.concepts.length || batch.concepts.length > 300) fail(400, 'batch_invalid');
+    if (batch.learnerActivation !== false || batch.clinicalApproval !== false) fail(400, 'batch_invalid');
+    const text = JSON.stringify(body.batch);
+    const sha = await sha256Text(text);
+    try {
+      const done = await db.prepare('SELECT 1 FROM content_concept_batch_acceptances WHERE batch_id = ?').bind(batch.batchId).first();
+      if (done) fail(409, 'batch_already_accepted');
+      const existing = await db.prepare('SELECT batch_sha256 FROM content_concept_staged_batches WHERE batch_id = ?').bind(batch.batchId).first();
+      if (existing) {
+        if (existing.batch_sha256 === sha) return respond(200, { status: 'batch_already_staged', batchId: batch.batchId, sha256: sha, concepts: batch.concepts.length });
+        fail(409, 'batch_id_conflict');
+      }
+      await db.prepare('INSERT INTO content_concept_staged_batches (batch_id, batch_sha256, document, staged_by) VALUES (?, ?, ?, ?)').bind(batch.batchId, sha, text, actor).run();
+    } catch (e) { if (e instanceof OwnerError) throw e; fail(503, 'batch_state_unavailable'); }
+    return respond(201, { status: 'batch_staged', batchId: batch.batchId, sha256: sha, concepts: batch.concepts.length });
+  }
   if (sub === '/batch' && request.method === 'GET') {
     const keys = [...url.searchParams.keys()];
     if (keys.some((k) => k !== 'batchId') || url.searchParams.getAll('batchId').length > 1) fail(400, 'batch_invalid');
