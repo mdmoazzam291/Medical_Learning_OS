@@ -11,7 +11,11 @@ Checked: 2026-12-04T20:55Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Deploy via the Supabase MCP tools or, for edge functions, the manual workflow `deploy-supabase-function.yml` (ADR-140, owner 2026-11-19); do not work around environment permission checks.
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 
-## Active task — Admin batch upload (2026-12-10, Claude)
+## Active task — prerequisite drafts in D1 (2026-12-10, Claude)
+- Checked 2026-12-10T15:00Z. All 20 inventory batches accepted (1,326 identities). Branch `feat/prerequisite-drafts-d1` from `main`, ADR-195, PR for the owner. `npm test` 2,012/2,012, `npm run check` pass locally.
+- Exact next action: CI → owner merges → apply 0010 to live D1 (go-ahead) → owner uploads the CSV in Admin.
+
+## Earlier task — Admin batch upload (2026-12-10, Claude)
 - Checked 2026-12-10T09:45Z. #584 merged as `d7c83fd`; migration 0009 applied; pilot batch accepted (29 identities). Branch `feat/stage-batch-upload` from `d7c83fd`, ADR-194, PR for the owner. `npm test` 2,010/2,010 and `npm run check` pass locally.
 - Exact next action: CI → owner merges → owner uploads the 19 v3 batch files from Drive in Admin and accepts each.
 

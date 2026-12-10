@@ -161,3 +161,12 @@ test('ADR-194: upload control accepts JSON files only', async () => {
   const { uploadControl } = await import('../web/nmc-concept-batch-review.js');
   assert.match(uploadControl, /type="file" accept="\.json,application\/json" multiple data-batch-file/);
 });
+
+test('ADR-195: prerequisite CSV parsing handles quotes and escapes markup', async () => {
+  const { linksFromCsv, prerequisiteMarkup } = await import('../web/nmc-prerequisite-drafts.js');
+  const csv = 'subject,prerequisiteLabel,label,strength,reason,prerequisiteConceptId,conceptId\nx,A,B,essential,"Needs A, ""first""",C-a,C-b\r\n';
+  assert.deepEqual(linksFromCsv(csv), [{ prerequisiteConceptId: 'C-a', conceptId: 'C-b', strength: 'essential', reason: 'Needs A, "first"' }]);
+  assert.throws(() => linksFromCsv('a,b\n1,2'), /csv_columns_missing/);
+  const html = prerequisiteMarkup({ total: 1, q: '<x>', concept: { label: '<b>', after: [{ label: 'A<', strength: 'essential', reason: 'r' }], leadsTo: [] } });
+  assert.match(html, /&lt;b&gt;/); assert.doesNotMatch(html, /<b>/);
+});

@@ -1053,6 +1053,9 @@
   "cloudflare/d1-content/0009_staged_concept_batches.sql": [
     "cloudflare"
   ],
+  "cloudflare/d1-content/0010_concept_prerequisite_drafts.sql": [
+    "cloudflare"
+  ],
   "src/adapters/workers-ai-help.js": [
     "cloudflare"
   ],

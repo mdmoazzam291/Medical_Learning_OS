@@ -160,6 +160,62 @@ async function nmcPreviewRoutes(request, path, url, deps, actor, now, respond) {
     } catch (e) { if (e instanceof OwnerError) throw e; fail(503, 'batch_state_unavailable'); }
     return respond(201, { status: 'batch_staged', batchId: batch.batchId, sha256: sha, concepts: batch.concepts.length });
   }
+  // ADR-195: AI-draft prerequisite links stored in D1. Upload replaces rows by (prerequisite, concept);
+  // both ids must be accepted identities; cycles are refused. Read returns links for one concept.
+  if (sub === '/prerequisite-drafts' && request.method === 'POST') {
+    const body = await jsonBody(request, 2 * 1024 * 1024);
+    const links = body?.links, source = body?.source;
+    if (Object.keys(body).length !== 2 || !Array.isArray(links) || !links.length || links.length > 5000 || typeof source !== 'string' || !/^[a-z0-9][a-z0-9:._ -]{0,119}$/i.test(source)) fail(400, 'prerequisites_invalid');
+    const rows = links.map((l) => {
+      if (!l || typeof l !== 'object' || Object.keys(l).some((k) => !['prerequisiteConceptId', 'conceptId', 'strength', 'reason'].includes(k))) fail(400, 'prerequisites_invalid');
+      const { prerequisiteConceptId: a, conceptId: b, strength, reason } = l;
+      if (typeof a !== 'string' || typeof b !== 'string' || a === b || !/^C-[0-9a-f-]{36}$/.test(a) || !/^C-[0-9a-f-]{36}$/.test(b) || !['essential', 'helpful'].includes(strength) || typeof reason !== 'string' || !reason.trim() || reason.length > 400) fail(400, 'prerequisites_invalid');
+      return [a, b, strength, reason.trim()];
+    });
+    const ids = [...new Set(rows.flatMap((r) => [r[0], r[1]]))];
+    const known = new Set();
+    try {
+      for (let i = 0; i < ids.length; i += 90) {
+        const part = ids.slice(i, i + 90);
+        const res = await db.prepare(`SELECT DISTINCT concept_id FROM content_concept_identity_names WHERE concept_id IN (${part.map(() => '?').join(',')})`).bind(...part).all();
+        for (const r of res.results ?? []) known.add(r.concept_id);
+      }
+    } catch { fail(503, 'prerequisites_unavailable'); }
+    const unknown = ids.filter((x) => !known.has(x));
+    if (unknown.length) return respond(400, { error: 'prerequisites_unknown_concepts', unknown: unknown.slice(0, 20), count: unknown.length });
+    let existing; try { existing = (await db.prepare('SELECT prerequisite_concept_id a, concept_id b FROM content_concept_prerequisite_drafts').all()).results ?? []; } catch { fail(503, 'prerequisites_unavailable'); }
+    const graph = new Map();
+    const key = (a, b) => a + '>' + b;
+    const incoming = new Set(rows.map((r) => key(r[0], r[1])));
+    for (const e of existing) if (!incoming.has(key(e.a, e.b))) (graph.get(e.a) ?? graph.set(e.a, []).get(e.a)).push(e.b);
+    for (const r of rows) (graph.get(r[0]) ?? graph.set(r[0], []).get(r[0])).push(r[1]);
+    const state = new Map();
+    const cyclic = (u) => { state.set(u, 1); for (const v of graph.get(u) ?? []) { if (state.get(v) === 1) return true; if (!state.has(v) && cyclic(v)) return true; } state.set(u, 2); return false; };
+    for (const u of graph.keys()) if (!state.has(u) && cyclic(u)) fail(409, 'prerequisites_cycle');
+    try {
+      const stmt = db.prepare('INSERT OR REPLACE INTO content_concept_prerequisite_drafts (prerequisite_concept_id, concept_id, strength, reason, source, staged_by) VALUES (?, ?, ?, ?, ?, ?)');
+      for (let i = 0; i < rows.length; i += 100) await db.batch(rows.slice(i, i + 100).map((r) => stmt.bind(r[0], r[1], r[2], r[3], source, actor)));
+    } catch { fail(503, 'prerequisites_unavailable'); }
+    return respond(200, { status: 'prerequisites_staged', links: rows.length, source });
+  }
+  if (sub === '/prerequisite-drafts' && request.method === 'GET') {
+    const keys = [...url.searchParams.keys()];
+    if (keys.some((k) => k !== 'q') || url.searchParams.getAll('q').length > 1) fail(400, 'prerequisites_invalid');
+    const q = (url.searchParams.get('q') || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    try {
+      const total = (await db.prepare('SELECT count(*) n FROM content_concept_prerequisite_drafts').first())?.n ?? 0;
+      if (!q) return respond(200, { contractId: 'concept-prerequisite-drafts-v1', total, concept: null });
+      if (q.length > 240) fail(400, 'prerequisites_invalid');
+      const hit = await db.prepare('SELECT concept_id FROM content_concept_identity_names WHERE name_norm = ? LIMIT 1').bind(q).first();
+      if (!hit) return respond(200, { contractId: 'concept-prerequisite-drafts-v1', total, concept: null });
+      const id = hit.concept_id;
+      const label = `(SELECT json_extract(accepted_document,'$.label') FROM content_concept_current_identities i WHERE i.concept_id = %)`;
+      const after = (await db.prepare(`SELECT prerequisite_concept_id conceptId, ${label.replace('%', 'prerequisite_concept_id')} label, strength, reason FROM content_concept_prerequisite_drafts WHERE concept_id = ? ORDER BY strength, label`).bind(id).all()).results ?? [];
+      const leadsTo = (await db.prepare(`SELECT concept_id conceptId, ${label.replace('%', 'd.concept_id')} label, strength, reason FROM content_concept_prerequisite_drafts d WHERE prerequisite_concept_id = ? ORDER BY strength, label`).bind(id).all()).results ?? [];
+      const me = await db.prepare(`SELECT json_extract(accepted_document,'$.label') label FROM content_concept_current_identities WHERE concept_id = ?`).bind(id).first();
+      return respond(200, { contractId: 'concept-prerequisite-drafts-v1', total, concept: { conceptId: id, label: me?.label ?? q, after, leadsTo } });
+    } catch (e) { if (e instanceof OwnerError) throw e; fail(503, 'prerequisites_unavailable'); }
+  }
   if (sub === '/batch' && request.method === 'GET') {
     const keys = [...url.searchParams.keys()];
     if (keys.some((k) => k !== 'batchId') || url.searchParams.getAll('batchId').length > 1) fail(400, 'batch_invalid');
