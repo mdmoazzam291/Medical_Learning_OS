@@ -48,14 +48,3 @@ test('unmapped subjects are excluded, not matched',()=>{
  const r=matchQuestion({subjectLabel:'Dental',stem:'Brachial plexus',answer:'',explanation:'',topic:null},index);
  assert.equal(r.status,'excluded');assert.equal(r.subjectId,null);
 });
-
-test('mapping job is manual, main-only, confirmed, prints counts only, keeps reviewed rows',()=>{
- const wf=read('.github/workflows/map-dataset-concepts.yml'),script=read('scripts/map-dataset-concepts.js'),sql=read('supabase/migrations/20261120160000_dataset_concept_matches.sql');
- assert.match(wf,/workflow_dispatch:/);assert.doesNotMatch(wf,/\n  push:|\n  schedule:|pull_request/);
- assert.match(wf,/test "\$\{\{ inputs\.confirm \}\}" = "map"/);assert.match(wf,/refs\/heads\/main/);
- assert.doesNotMatch(wf,/\b(cat|head|tail|less)\b[^\n]*(questions|results|concepts)\.jsonl/);
- assert.match(wf,/where dataset_question_concept_matches\.review_decision is null/);
- assert.equal((script.match(/console\.log\(/g)||[]).length,1);assert.ok(script.includes('console.log(JSON.stringify({ batchId, matcher: MATCHER_VERSION, indexedNames: index.length, questionCount: out.length, ...counts }));'));
- assert.match(sql,/revoke all on table public\.dataset_question_concept_matches from public, anon, authenticated/);
- assert.match(sql,/check \(\(status = 'matched'\) = \(concept_id is not null\)\)/);
-});

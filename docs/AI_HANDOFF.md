@@ -87,7 +87,7 @@ Checked: 2026-12-04T20:55Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Not yet verified on the owner's own iPhone/iPad.
 - Follow-ups done in ADR-154 (#524). Separate: fix flaky `preparation-browser-check.js` 'Refresh session' wait (fails 5/6 locally on `9f81832`).
 
-## Active task — MedMCQA pilot import (2026-11-20, Claude)
+## Closed — MedMCQA pilot import (closed 2026-12-10 by ADR-196: will not be imported; code removed, staging tables dropped with owner go-ahead)
 - Owner decisions: rights not reviewed for questions now or in future (12:43 IST); unverified keys and no exam/year source acceptable (04:40 IST); audience Admin + owner first (12:43 IST).
 - PR #511 `feat/medmcqa-staging` (ADR-145): private `dataset_question_staging` table + manual `load-dataset-staging.yml`. PR #512 `feat/question-rights-waiver` (ADR-146): `owner_waived` rights status, automatic for question sources. Both: tests/check pass locally; **migrations not applied**. Both append to DECISIONS.md: rebase the second after the first merges.
 - Blocked on owner go-ahead for production DDL. **2026-11-27 ledger check:** `dataset_question_staging`, `question_rights_owner_waiver` and `question_admin_preview_audience` show as applied in the production migration ledger, so "migrations not applied" above is out of date; reconcile before acting. A rolled-back trial of the #512 migration was refused by the safety check (the script lacked a final ROLLBACK, so the refusal was correct); do not retry without go-ahead.
