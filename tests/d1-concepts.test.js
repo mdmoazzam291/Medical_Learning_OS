@@ -167,3 +167,26 @@ test('ADR-193: staged concept batches are listed, digest-checked and accepted by
   assert.equal(after.batches.find((b) => b.batchId === staged.batchId).items, 2);
   assert.equal((await (await call('GET', '/nmc-preview/batch')).json()).acceptance, null, 'pinned batch untouched');
 });
+
+test('ADR-194: Admin stages a batch by upload; idempotent, conflict-safe, then acceptable', async () => {
+  const d1 = await contentFixture();
+  const pilot = validateBatch(JSON.parse(readFileSync('docs/evidence/2026-11-16-nmc-physiology-concept-batch-v3.json', 'utf8')));
+  const deps = { db: d1, allowedOrigins: allowedOriginSet(''), now: () => NOW, authenticate: async () => ({ userId: ADMIN, aal: 'aal2', enrollmentRecommended: false }),
+    foundationData: async () => ({ pack: { objectives: [] } }), nmcBatch: async () => ({ batch: pilot, sha256: 'f'.repeat(64), isRevision: false }) };
+  const call = (method, path, body) => handleContentRequest(new Request(`https://w.example/functions/v1/owner-api${path}`, { method, headers: { 'content-type': 'application/json', authorization: 'Bearer t' }, body: body === undefined ? undefined : JSON.stringify(body) }), deps);
+  const err = async (res) => [res.status, (await res.json()).error];
+  const concepts = ['Uploaded concept one', 'Uploaded concept two'].map((label, i) => ({ conceptKey: 'nmc-concept:' + String(i).padStart(16, 'b'), existingConceptId: null, document: docOf(label), linkedCodes: [], reviewFlags: [] }));
+  const batch = { schemaVersion: 1, batchId: 'nmc-inventory-upload-v1', subjectId: 'physiology', counts: { concepts: 2, newConcepts: 2, reusedAcceptedIdentities: 0, objectives: 0 }, learnerActivation: false, clinicalApproval: false, concepts, objectives: [] };
+  const first = await call('POST', '/nmc-preview/staged-batches', { batch });
+  assert.equal(first.status, 201); const r1 = await first.json(); assert.equal(r1.status, 'batch_staged'); assert.equal(r1.concepts, 2);
+  assert.equal((await (await call('POST', '/nmc-preview/staged-batches', { batch })).json()).status, 'batch_already_staged');
+  assert.deepEqual(await err(await call('POST', '/nmc-preview/staged-batches', { batch: { ...batch, concepts: concepts.slice(0, 1), counts: { ...batch.counts, concepts: 1, newConcepts: 1 } } })), [409, 'batch_id_conflict']);
+  assert.deepEqual(await err(await call('POST', '/nmc-preview/staged-batches', { batch: { ...batch, batchId: 'x2', learnerActivation: true } })), [400, 'batch_invalid']);
+  assert.deepEqual(await err(await call('POST', '/nmc-preview/staged-batches', { batch, extra: 1 })), [400, 'batch_invalid']);
+  assert.deepEqual(await err(await call('POST', '/nmc-preview/staged-batches', { batch: { nope: 1 } })), [400, 'batch_invalid']);
+  const got = await (await call('GET', `/nmc-preview/batch?batchId=${batch.batchId}`)).json();
+  assert.equal(got.batchId, batch.batchId);
+  const ok = await (await call('POST', '/nmc-preview/batch-accept', { batchId: batch.batchId, requestId: crypto.randomUUID(), reviewNotes: NOTES, attested: true })).json();
+  assert.equal(ok.status, 'batch_accepted');
+  assert.deepEqual(await err(await call('POST', '/nmc-preview/staged-batches', { batch })), [409, 'batch_already_accepted']);
+});
