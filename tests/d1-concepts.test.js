@@ -190,3 +190,32 @@ test('ADR-194: Admin stages a batch by upload; idempotent, conflict-safe, then a
   assert.equal(ok.status, 'batch_accepted');
   assert.deepEqual(await err(await call('POST', '/nmc-preview/staged-batches', { batch })), [409, 'batch_already_accepted']);
 });
+
+test('ADR-195: prerequisite drafts upload validates ids, refuses cycles, and reads per concept', async () => {
+  const d1 = await contentFixture();
+  const pilot = validateBatch(JSON.parse(readFileSync('docs/evidence/2026-11-16-nmc-physiology-concept-batch-v3.json', 'utf8')));
+  const deps = { db: d1, allowedOrigins: allowedOriginSet(''), now: () => NOW, authenticate: async () => ({ userId: ADMIN, aal: 'aal2', enrollmentRecommended: false }),
+    foundationData: async () => ({ pack: { objectives: [] } }), nmcBatch: async () => ({ batch: pilot, sha256: 'f'.repeat(64), isRevision: false }) };
+  const call = (method, path, body) => handleContentRequest(new Request(`https://w.example/functions/v1/owner-api${path}`, { method, headers: { 'content-type': 'application/json', authorization: 'Bearer t' }, body: body === undefined ? undefined : JSON.stringify(body) }), deps);
+  const err = async (res) => [res.status, (await res.json()).error];
+  const concepts = ['Prereq alpha', 'Prereq beta', 'Prereq gamma'].map((label, i) => ({ conceptKey: 'nmc-concept:' + String(i).padStart(16, 'c'), existingConceptId: null, document: docOf(label), linkedCodes: [], reviewFlags: [] }));
+  const batch = { schemaVersion: 1, batchId: 'nmc-prereq-test-v1', subjectId: 'physiology', counts: { concepts: 3, newConcepts: 3, reusedAcceptedIdentities: 0, objectives: 0 }, learnerActivation: false, clinicalApproval: false, concepts, objectives: [] };
+  await call('POST', '/nmc-preview/staged-batches', { batch });
+  const acc = await (await call('POST', '/nmc-preview/batch-accept', { batchId: batch.batchId, requestId: crypto.randomUUID(), reviewNotes: NOTES, attested: true })).json();
+  const [a, b, c] = acc.receipts.map((r) => r.conceptId);
+  assert.ok(a && b && c);
+  const ok = await (await call('POST', '/nmc-preview/prerequisite-drafts', { source: 'test v1', links: [
+    { prerequisiteConceptId: a, conceptId: b, strength: 'essential', reason: 'Alpha first.' },
+    { prerequisiteConceptId: b, conceptId: c, strength: 'helpful', reason: 'Beta then gamma.' }] })).json();
+  assert.equal(ok.status, 'prerequisites_staged'); assert.equal(ok.links, 2);
+  assert.deepEqual(await err(await call('POST', '/nmc-preview/prerequisite-drafts', { source: 'x', links: [{ prerequisiteConceptId: c, conceptId: a, strength: 'helpful', reason: 'Loop.' }] })), [409, 'prerequisites_cycle']);
+  assert.deepEqual(await err(await call('POST', '/nmc-preview/prerequisite-drafts', { source: 'x', links: [{ prerequisiteConceptId: a, conceptId: 'C-00000000-0000-4000-8000-000000000000', strength: 'helpful', reason: 'Unknown.' }] })), [400, 'prerequisites_unknown_concepts']);
+  assert.deepEqual(await err(await call('POST', '/nmc-preview/prerequisite-drafts', { source: 'x', links: [{ prerequisiteConceptId: a, conceptId: a, strength: 'helpful', reason: 'Self.' }] })), [400, 'prerequisites_invalid']);
+  assert.deepEqual(await err(await call('POST', '/nmc-preview/prerequisite-drafts', { source: 'x', links: [{ prerequisiteConceptId: a, conceptId: b, strength: 'maybe', reason: 'Bad.' }] })), [400, 'prerequisites_invalid']);
+  const view = await (await call('GET', '/nmc-preview/prerequisite-drafts?q=prereq%20beta')).json();
+  assert.equal(view.total, 2); assert.equal(view.concept.label, 'Prereq beta');
+  assert.deepEqual(view.concept.after.map((x) => x.label), ['Prereq alpha']); assert.deepEqual(view.concept.leadsTo.map((x) => x.label), ['Prereq gamma']);
+  assert.equal((await (await call('GET', '/nmc-preview/prerequisite-drafts?q=nothing')).json()).concept, null);
+  assert.equal((await (await call('POST', '/nmc-preview/prerequisite-drafts', { source: 'test v2', links: [{ prerequisiteConceptId: a, conceptId: b, strength: 'helpful', reason: 'Re-upload replaces.' }] })).json()).links, 1);
+  assert.equal((await (await call('GET', '/nmc-preview/prerequisite-drafts')).json()).total, 2);
+});
