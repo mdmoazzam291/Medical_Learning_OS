@@ -81,9 +81,10 @@ function question(q, catalog) {
   if (q.conceptLinks.filter(l => l.role === 'primary').length !== 1) fail('Exactly one primary concept required');
   list(q.sourceIds, 'sourceIds'); unique(q.sourceIds, 'sourceId');
   // ADR-200 (with ADR-198): a recalled PYQ carries no sources, rights or reviews. It may sit as Admin preview
-  // (checked here as retired, see d1-catalog.js) but can never be verified or published on this path.
+  // (checked here as retired, see d1-catalog.js). ADR-204: it becomes `published` only through the owner's
+  // release route, which requires the owner's check on that exact version; it never enters review states.
   const recalled = q.provenance?.kind === 'recalled_pyq' && q.sourceIds.length === 0;
-  if (recalled && ['in_review', 'verified', 'published'].includes(q.status)) fail('Recalled questions need an owner release');
+  if (recalled && ['in_review', 'verified'].includes(q.status)) fail('Recalled questions need an owner release');
   if (!recalled && (!q.sourceIds.length || q.sourceIds.some(id => !catalog.sources.some(s => s.sourceId === id)))) {
     fail('Question must reference known sources');
   }
@@ -108,7 +109,8 @@ function question(q, catalog) {
   });
   const approved = reviewKinds.every(kind => q.reviews.some(r => r.kind === kind && r.decision === 'approved'));
   if (q.status === 'draft' && q.reviews.length) fail('Draft must not carry reviews');
-  if (['verified', 'published'].includes(q.status) && !approved) fail('All review gates must pass');
+  // ADR-204: a recalled question's release gate is the owner's check (route-enforced), not the review gates.
+  if (['verified', 'published'].includes(q.status) && !approved && !recalled) fail('All review gates must pass');
   if (['draft', 'in_review', 'verified'].includes(q.status) && q.publishedAt !== null) fail('Invalid publication timestamp');
   if (q.status === 'published' && q.publishedAt === null) fail('Publication timestamp required');
   if (q.publishedAt !== null) {

@@ -1,7 +1,7 @@
 // ADR-199: Admin-only recalled PYQ pilot. Upload checked question documents; list by subject; read one.
 // Nothing here reaches learners or the published catalogue.
 import { validateRecalledQuestion, RecalledQuestionError } from '../domain/recalled-question.js';
-import { promoteRecalledQuestions, RecalledReleaseError } from '../adapters/d1-recalled-release.js';
+import { promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck, releaseRecalledQuestions, undoRecalledRelease, recalledReleaseQueue } from '../adapters/d1-recalled-release.js';
 import { checkImageUpload, objectKey, MAX_IMAGE_BYTES } from '../domain/recalled-images.js';
 
 const sha256Hex = async (bytes) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -67,6 +67,52 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
       if (e?.status) throw e;
       fail(503, 'recalled_promote_unavailable');
     }
+  }
+  // ADR-202: owner edit → next Admin-preview version (one-line reason required); version history.
+  if (sub === '/recalled-questions/edit' && request.method === 'POST') {
+    const body = await jsonBody(request, 128 * 1024);
+    if (!body || Object.keys(body).sort().join() !== 'baseVersion,changes,questionId,reason') fail(400, 'recalled_edit_invalid');
+    try { return respond(200, await editRecalledQuestion(db, { ...body, actor, now })); }
+    catch (e) {
+      if (e instanceof RecalledReleaseError) fail(e.code === 'recalled_edit_not_found' ? 404 : ['recalled_edit_stale', 'recalled_edit_not_editable', 'recalled_promote_catalog_invalid'].includes(e.code) ? 409 : 400, e.code);
+      if (e?.status) throw e;
+      fail(503, 'recalled_edit_unavailable');
+    }
+  }
+  // ADR-203: the signed-in Admin's own "I've checked this" mark on the current version (publishes nothing).
+  if (sub === '/recalled-questions/check' && request.method === 'POST') {
+    const body = await jsonBody(request, 4096);
+    if (!body || Object.keys(body).sort().join() !== 'checked,questionVersionId') fail(400, 'recalled_check_invalid');
+    try { return respond(200, await setRecalledCheck(db, { ...body, actor, now })); }
+    catch (e) {
+      if (e instanceof RecalledReleaseError) fail(e.code === 'recalled_check_not_found' ? 404 : e.code === 'recalled_check_stale' ? 409 : 400, e.code);
+      if (e?.status) throw e;
+      fail(503, 'recalled_check_unavailable');
+    }
+  }
+  // ADR-204: release tray. Release needs the owner's check on that exact version; undo within 10 minutes.
+  if (sub === '/recalled-questions/release-queue' && request.method === 'GET') {
+    if (url.search) fail(400, 'query_not_supported');
+    try { return respond(200, await recalledReleaseQueue(db, { now })); } catch (e) { if (e?.status) throw e; fail(503, 'recalled_release_unavailable'); }
+  }
+  if ((sub === '/recalled-questions/release' || sub === '/recalled-questions/undo-release') && request.method === 'POST') {
+    const body = await jsonBody(request, 16 * 1024);
+    const release = sub.endsWith('/release');
+    if (!body || Object.keys(body).sort().join() !== (release ? 'confirm,questionVersionIds' : 'questionVersionId')) fail(400, 'recalled_release_invalid');
+    try {
+      const r = release ? await releaseRecalledQuestions(db, { ...body, actor, now }) : await undoRecalledRelease(db, { ...body, actor, now });
+      return respond(r.status === 'recalled_release_refused' ? 409 : 200, r);
+    } catch (e) {
+      if (e instanceof RecalledReleaseError) fail(['recalled_release_invalid', 'recalled_release_confirmation_required'].includes(e.code) ? 400 : 409, e.code);
+      if (e?.status) throw e;
+      fail(503, 'recalled_release_unavailable');
+    }
+  }
+  if (sub === '/recalled-questions/history' && request.method === 'GET') {
+    const keys = [...url.searchParams.keys()];
+    if (keys.length !== 1 || keys[0] !== 'id') fail(400, 'recalled_edit_invalid');
+    try { return respond(200, await recalledHistory(db, url.searchParams.get('id'))); }
+    catch (e) { if (e instanceof RecalledReleaseError) fail(400, e.code); if (e?.status) throw e; fail(503, 'recalled_edit_unavailable'); }
   }
   if (sub !== '/recalled-questions') return null;
   if (request.method === 'POST') {

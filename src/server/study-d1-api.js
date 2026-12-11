@@ -25,7 +25,7 @@ import { startSession, recordAttempt, advanceSession, cancelSession, requestQuot
 import { adminPreviewOnlyConceptIds } from '../domain/content-library.js';
 import { conceptWatchFor } from '../domain/concept-watch.js';
 import { recalledTeachingView, worthReviewing } from '../domain/recalled-release.js';
-import { readRecalledTeaching, readRecalledImages } from '../adapters/d1-recalled-release.js';
+import { readRecalledTeaching, readRecalledImages, readRecalledCheck } from '../adapters/d1-recalled-release.js';
 import { recordMemoryJudgment, startRecommendationSession, conceptEvidence, mistakeEvidence, fsrsShadowEvidence, schedulePolicyOutcomes, recommendationOutcomes, studyNowIntegrity } from '../adapters/d1-study-evidence.js';
 import { buildFsrsShadowSchedule, FSRS_SHADOW_ENGINE } from '../domain/fsrs-shadow-schedule.js';
 import { preparationQuestionScope } from '../domain/preparation-pathways.js';
@@ -1220,6 +1220,13 @@ export async function handleStudyRequest(request, deps) {
         try {
           const view = recalledTeachingView(await readRecalledTeaching(db, q.questionVersionId), { selectedOptionId: stored.selectedOptionId, answerOptionId: q.answerOptionId, options: q.options });
           if (view) extra.recalledTeaching = { ...view, explanationImages: (await readRecalledImages(db, q.questionVersionId)).explanation };
+          // ADR-202: the Admin may edit an Admin-preview recalled question; the server decides when the sheet shows.
+          if (view && q.status === 'admin_preview' && await isAdmin()) {
+            const raw = await readRecalledTeaching(db, q.questionVersionId);
+            extra.recalledEdit = { questionId: q.questionId, version: q.version, stem: q.stem, options: q.options.map((o) => ({ optionId: o.optionId, text: o.text })),
+              answerOptionId: q.answerOptionId, explanation: q.explanation, keyPoint: raw.keyPoint, whyCorrect: raw.whyCorrect, distractors: raw.distractors, taskType: raw.taskType,
+              questionVersionId: q.questionVersionId, check: await readRecalledCheck(db, q.questionVersionId) };
+          }
         } catch { console.warn(JSON.stringify({ event: 'recalled_teaching_deferred', code: 'recalled_teaching_read_failed' })); }
       }
       if (hasConfidence) {

@@ -28,11 +28,12 @@ test('ADR-200 entry: takes exam, year and label from the document and holds back
   assert.equal(recalledCatalogEntry(sampleDoc({ questionImages: [], concepts: [] }), { actor: ADMIN, now: NOW }).skip, 'primary_concept_missing');
 });
 
-test('ADR-200 validator: a recalled question without sources may be Admin preview but never verified or published', () => {
+test('ADR-200/204 validator: a recalled question without sources may be Admin preview or published, never in review', () => {
   const { question } = recalledCatalogEntry(sampleDoc({ questionImages: [] }), { actor: ADMIN, now: NOW });
   const cat = (q) => ({ schemaVersion: 1, concepts: [{ conceptId: q.conceptLinks[0].conceptId, label: 'X', aliases: [], subjectTags: [] }], sources: [], questions: [q] });
   assert.doesNotThrow(() => validateCatalog(cat({ ...question, status: 'retired' })));
-  assert.throws(() => validateCatalog(cat({ ...question, status: 'published' })), /owner release/);
+  assert.doesNotThrow(() => validateCatalog(cat({ ...question, status: 'published' })), 'ADR-204: published only via the owner release route');
+  assert.throws(() => validateCatalog(cat({ ...question, status: 'verified', publishedAt: null })), /owner release/);
   assert.throws(() => validateCatalog(cat({ ...question, status: 'retired', provenance: { kind: 'original', exam: null, year: null, evidence: 'x' } })), /known sources/);
 });
 
@@ -106,7 +107,14 @@ test('ADR-200 step 3 route: answering a recalled Admin-preview question returns 
   assert.equal(res.status, 200, JSON.stringify(res.body));
   assert.equal(res.body.recalledTeaching.label, 'Recalled · INI-CET 2021');
   assert.equal(res.body.recalledTeaching.chosenWrong.whyWrong, 'Not this one.');
-  assert.equal('recalledTeaching' in (d1.raw.prepare('SELECT receipt FROM study_attempts WHERE request_key = ?').get('r-recalled') ? JSON.parse(d1.raw.prepare('SELECT receipt FROM study_attempts WHERE request_key = ?').get('r-recalled').receipt) : {}), false);
+  const stored = d1.raw.prepare('SELECT receipt FROM study_attempts WHERE request_key = ?').get('r-recalled');
+  assert.ok(stored, 'the attempt is saved');
+  assert.equal('recalledTeaching' in JSON.parse(stored.receipt), false, 'teaching is read live, not stored in the receipt');
+  // ADR-202: the Admin gets the edit payload, built from the catalogue (no per-learner trace mark in the stem).
+  const catStem = d1.raw.prepare('SELECT stem FROM catalog_questions WHERE question_version_id = ?').get(QV).stem;
+  assert.deepEqual([res.body.recalledEdit.version, res.body.recalledEdit.stem, res.body.recalledEdit.distractors], [1, catStem, [{ option: wrong, whyWrong: 'Not this one.' }]]);
+  assert.equal(JSON.stringify(res.body.recalledEdit).includes('ai_draft'), false);
+  assert.deepEqual([res.body.recalledEdit.questionVersionId, res.body.recalledEdit.check.checked], [QV, false]);
   const replay = await call('POST', `/sessions/${sid}/answer`, { requestId: 'r-recalled', position: 0, optionId: wrong });
   assert.equal(replay.body.recalledTeaching.keyPoint, 'Key.');
 });
