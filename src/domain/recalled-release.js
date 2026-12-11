@@ -60,3 +60,6 @@ export function recalledTeachingView(t, { selectedOptionId, answerOptionId, opti
     taskType: t.taskType,
   };
 }
+
+// ADR-200: label rule lives in content-library.js (served to the browser); re-exported here.
+export { recalledLabel } from './content-library.js';

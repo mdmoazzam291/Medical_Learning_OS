@@ -69,7 +69,7 @@ test('ADR-200 route: promote is idempotent, Admin-only in the library and keeps 
   assert.deepEqual([...adminPreviewOnlyConceptIds(cat.body)].sort(), [a, b].sort());
   assert.equal(projectLibrary({ catalog: cat.body }).questions.length, 0);
   const admin = projectLibrary({ catalog: cat.body }, { includeAdminPreview: true });
-  assert.equal(admin.questions[0].audience, 'admin-preview'); assert.deepEqual(admin.questions[0].sourceIds, []);
+  assert.equal(admin.questions[0].audience, 'admin-preview'); assert.deepEqual(admin.questions[0].sourceIds, []); assert.equal(admin.questions[0].recalledLabel, 'Recalled · INI-CET 2021');
   const t = await readRecalledTeaching(d1, q1.id + '@1');
   assert.equal(t.label, 'Recalled · INI-CET 2021'); assert.equal(t.keyPoint, 'Remember one.'); assert.equal('method' in t, false);
 });
@@ -108,4 +108,12 @@ test('ADR-200 step 3 route: answering a recalled Admin-preview question returns 
   assert.equal('recalledTeaching' in (d1.raw.prepare('SELECT receipt FROM study_attempts WHERE request_key = ?').get('r-recalled') ? JSON.parse(d1.raw.prepare('SELECT receipt FROM study_attempts WHERE request_key = ?').get('r-recalled').receipt) : {}), false);
   const replay = await call('POST', `/sessions/${sid}/answer`, { requestId: 'r-recalled', position: 0, optionId: wrong });
   assert.equal(replay.body.recalledTeaching.keyPoint, 'Key.');
+});
+
+import { recalledLabel } from '../src/domain/recalled-release.js';
+test('ADR-200 label: only ADR-200 recalled provenance gives a Recalled label before answering', () => {
+  assert.equal(recalledLabel({ kind: 'recalled_pyq', exam: 'INI-CET', year: 2021, evidence: 'Recalled · INI-CET 2021' }), 'Recalled · INI-CET 2021');
+  assert.equal(recalledLabel({ kind: 'recalled_pyq', exam: 'NEET-PG', year: 2019, evidence: 'Imported source evidence' }), null);
+  assert.equal(recalledLabel({ kind: 'original', exam: null, year: null, evidence: 'Recalled-looking text' }), null);
+  assert.equal(recalledLabel(undefined), null);
 });

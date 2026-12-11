@@ -78,6 +78,11 @@ export function validateImport(m) {
   distinct(m.concepts,'conceptId');distinct(m.sources,'sourceId');distinct(m.questions,'questionId');distinct(m.notes,'noteId');
   return m;
 }
+// ADR-200: the "Recalled · exam year" label shown before answering. Only ADR-200 recalled questions carry
+// their label in provenance.evidence; any other provenance returns null and keeps its existing display.
+export function recalledLabel(provenance) {
+  return provenance?.kind === 'recalled_pyq' && typeof provenance.evidence === 'string' && /^Recalled\b/.test(provenance.evidence) ? provenance.evidence : null;
+}
 const emptyFacets=()=>Object.fromEntries(facets.map(f=>[f,[]]));
 // ADR-151: a concept reached only through Admin-preview questions is Admin-only wherever learners list or open
 // concepts (Vault list, search and detail). A published question or a published canonical note makes it visible.
@@ -102,7 +107,7 @@ export function projectLibrary({catalog={concepts:[],questions:[]},notes=[],ques
     const classification=structuredClone(meta.classification||emptyFacets());
     if(!classification.subjects.length) classification.subjects=unique(conceptLinks.flatMap(l=>catalog.concepts.find(c=>c.conceptId===l.conceptId)?.subjectTags||[]));
     const home=questionHome(origins);const collection=COLLECTIONS[home.platforms[0]]?{id:home.platforms[0],...COLLECTIONS[home.platforms[0]]}:null;
-    return {questionId:q.questionId,questionVersionId:q.questionVersionId,audience:q.status==='admin_preview'?'admin-preview':'all-learners',sourceIds:[...(q.sourceIds||[])],stem:q.stem,options:q.options.map(o=>({optionId:o.optionId,text:o.text})),conceptLinks,classification,origins,intelligence:learnerIntelligence(q,meta.intelligence),home,collection,observed:{attempts:Number(observed?.attempts||0),wrong:Number(observed?.wrong||0),latestCorrect:observed?.latest_correct??null,state:!observed?'unattempted':observed.latest_correct===true?'correct':'incorrect',repeatedWrong:Number(observed?.wrong||0)>=2}};
+    const recalled=recalledLabel(q.provenance);return {...(recalled?{recalledLabel:recalled}:{}),questionId:q.questionId,questionVersionId:q.questionVersionId,audience:q.status==='admin_preview'?'admin-preview':'all-learners',sourceIds:[...(q.sourceIds||[])],stem:q.stem,options:q.options.map(o=>({optionId:o.optionId,text:o.text})),conceptLinks,classification,origins,intelligence:learnerIntelligence(q,meta.intelligence),home,collection,observed:{attempts:Number(observed?.attempts||0),wrong:Number(observed?.wrong||0),latestCorrect:observed?.latest_correct??null,state:!observed?'unattempted':observed.latest_correct===true?'correct':'incorrect',repeatedWrong:Number(observed?.wrong||0)>=2}};
   });
   const publishedNotes=notes.filter(n=>n.status==='published').map(n=>({noteVersionId:n.id,conceptId:n.concept_id,title:n.title,sourceIds:[...(n.source_ids||[])],bodyMarkdown:n.body_markdown}));
   const reviewedMedicalRelationships=projectReviewedMedicalRelations({relations:medicalRelationships,concepts:catalog.concepts,sources:catalog.sources||[]});
