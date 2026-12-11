@@ -3,7 +3,7 @@
 import { validateRecalledQuestion, RecalledQuestionError } from '../domain/recalled-question.js';
 import { promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck, releaseRecalledQuestions, undoRecalledRelease, recalledReleaseQueue } from '../adapters/d1-recalled-release.js';
 import { setImageFlag, imageFlagged, flaggedImagePaths, RecalledImageFlagError } from '../adapters/d1-recalled-image-flags.js';
-import { checkImageUpload, objectKey, MAX_IMAGE_BYTES } from '../domain/recalled-images.js';
+import { checkImageUpload, objectKey, MAX_IMAGE_BYTES, newImagePath, sniffImageType } from '../domain/recalled-images.js';
 
 const sha256Hex = async (bytes) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
 
@@ -21,6 +21,34 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
       if (e?.status) throw e;
       fail(503, 'recalled_image_flag_unavailable');
     }
+  }
+  // ADR-207: the owner adds a new image (any of the four types). Stored by content hash; it is attached to a
+  // question only by an owner edit, which makes a new Admin-preview version.
+  if (sub === '/recalled-images/new' && request.method === 'POST') {
+    if (!media) fail(503, 'recalled_images_storage_unavailable');
+    if (url.search) fail(400, 'query_not_supported');
+    if (Number(request.headers.get('content-length') || 0) > MAX_IMAGE_BYTES) fail(413, 'recalled_image_size_invalid');
+    const bytes = new Uint8Array(await request.arrayBuffer());
+    if (bytes.byteLength < 1 || bytes.byteLength > MAX_IMAGE_BYTES) fail(413, 'recalled_image_size_invalid');
+    const mimeType = sniffImageType(bytes);
+    if (!mimeType) fail(400, 'recalled_image_type_mismatch');
+    const sha = await sha256Hex(bytes);
+    const assetPath = newImagePath(sha, mimeType);
+    const key = objectKey(assetPath);
+    let existing;
+    try { existing = await db.prepare('SELECT content_sha256 sha FROM content_recalled_question_images WHERE asset_path = ?').bind(assetPath).first(); }
+    catch { fail(503, 'recalled_images_unavailable'); }
+    if (existing) {
+      if (existing.sha !== sha) fail(409, 'recalled_image_in_use');
+      return respond(200, { status: 'recalled_image_exists', assetPath, mimeType, bytes: bytes.byteLength });
+    }
+    try { await media.put(key, bytes, { httpMetadata: { contentType: mimeType }, customMetadata: { sha256: sha } }); }
+    catch { fail(503, 'recalled_images_storage_unavailable'); }
+    try {
+      await db.prepare('INSERT INTO content_recalled_question_images (asset_path, object_key, mime_type, byte_size, content_sha256, uploaded_by, uploaded_at) VALUES (?,?,?,?,?,?,?)')
+        .bind(assetPath, key, mimeType, bytes.byteLength, sha, actor, now.toISOString()).run();
+    } catch { fail(503, 'recalled_images_unavailable'); }
+    return respond(200, { status: 'recalled_image_stored', assetPath, mimeType, bytes: bytes.byteLength });
   }
   if (sub === '/recalled-images') {
     if (request.method === 'GET') {
@@ -40,12 +68,14 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
     const assetPath = url.searchParams.get('path');
     if (Number(request.headers.get('content-length') || 0) > MAX_IMAGE_BYTES) fail(413, 'recalled_image_size_invalid');
     const bytes = new Uint8Array(await request.arrayBuffer());
-    const checked = checkImageUpload(assetPath, bytes);
-    if (checked.error) fail(checked.error === 'recalled_image_size_invalid' ? 413 : 400, checked.error);
+    const anyCheck = checkImageUpload(assetPath, bytes, { anyType: true });
+    if (anyCheck.error) fail(anyCheck.error === 'recalled_image_size_invalid' ? 413 : 400, anyCheck.error);
+    const exact = checkImageUpload(assetPath, bytes);
     let referenced;
     try {
       referenced = await db.prepare(`SELECT 1 FROM content_recalled_question_drafts d WHERE EXISTS (SELECT 1 FROM json_each(d.document, '$.questionImages') WHERE value = ?1)
-        OR EXISTS (SELECT 1 FROM json_each(d.document, '$.explanationImages') WHERE value = ?1) LIMIT 1`).bind(assetPath).first();
+        OR EXISTS (SELECT 1 FROM json_each(d.document, '$.explanationImages') WHERE value = ?1)
+        UNION ALL SELECT 1 FROM catalog_question_recalled_images WHERE asset_path = ?1 LIMIT 1`).bind(assetPath).first();
     } catch { fail(503, 'recalled_images_unavailable'); }
     if (!referenced) fail(404, 'recalled_image_not_referenced');
     const sha = await sha256Hex(bytes);
@@ -63,6 +93,9 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
         replacing = inUse.sha;
       }
     } catch (e) { if (e?.status) throw e; fail(503, 'recalled_images_unavailable'); }
+    // ADR-207: only a replacement of a flagged image may change the file type; the first upload must match.
+    if (exact.error && !replacing) fail(400, exact.error);
+    const checked = replacing ? anyCheck : exact;
     try { await media.put(key, bytes, { httpMetadata: { contentType: checked.mimeType }, customMetadata: { sha256: sha } }); }
     catch { fail(503, 'recalled_images_storage_unavailable'); }
     try {
@@ -95,7 +128,7 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
     if (!body || Object.keys(body).sort().join() !== 'baseVersion,changes,questionId,reason') fail(400, 'recalled_edit_invalid');
     try { return respond(200, await editRecalledQuestion(db, { ...body, actor, now })); }
     catch (e) {
-      if (e instanceof RecalledReleaseError) fail(e.code === 'recalled_edit_not_found' ? 404 : ['recalled_edit_stale', 'recalled_edit_not_editable', 'recalled_promote_catalog_invalid'].includes(e.code) ? 409 : 400, e.code);
+      if (e instanceof RecalledReleaseError) fail(e.code === 'recalled_edit_not_found' ? 404 : ['recalled_edit_stale', 'recalled_edit_not_editable', 'recalled_promote_catalog_invalid', 'recalled_edit_image_missing', 'recalled_edit_image_flagged'].includes(e.code) ? 409 : 400, e.code);
       if (e?.status) throw e;
       fail(503, 'recalled_edit_unavailable');
     }

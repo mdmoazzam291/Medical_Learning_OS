@@ -18,14 +18,24 @@ export function sniffImageType(bytes) {
 
 // Checks an upload: the path must be a recalled asset path, the bytes a real image whose type matches the
 // file extension, within the size limit. Returns { mimeType } or { error }.
-export function checkImageUpload(assetPath, bytes) {
+// ADR-207: `anyType` (a replacement of a flagged image) accepts any of the four types whatever the extension;
+// the stored type, not the path, decides how it is served.
+export function checkImageUpload(assetPath, bytes, { anyType = false } = {}) {
   if (typeof assetPath !== 'string' || !ASSET_PATH.test(assetPath)) return { error: 'recalled_image_path_invalid' };
   const size = bytes?.byteLength ?? 0;
   if (size < 1 || size > MAX_IMAGE_BYTES) return { error: 'recalled_image_size_invalid' };
   const sniffed = sniffImageType(bytes);
-  if (!sniffed || sniffed !== EXT[assetPath.split('.').pop()]) return { error: 'recalled_image_type_mismatch' };
+  if (!sniffed || (!anyType && sniffed !== EXT[assetPath.split('.').pop()])) return { error: 'recalled_image_type_mismatch' };
   return { mimeType: sniffed };
 }
+
+// ADR-207: a path for a new owner-added image, from its content hash, so the same file is stored once.
+const EXT_OF = { 'image/jpeg': 'jpeg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' };
+export function newImagePath(sha256Hex, mimeType) {
+  if (!/^[0-9a-f]{64}$/.test(sha256Hex) || !EXT_OF[mimeType]) return null;
+  return `assets/IMG-${sha256Hex.slice(0, 20)}.${EXT_OF[mimeType]}`;
+}
+export const MAX_IMAGES_PER_ROLE = 6;
 
 // Every image a recalled document refers to, in display order.
 export function documentImages(doc) {

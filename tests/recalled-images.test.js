@@ -81,4 +81,47 @@ test('ADR-201 routes: upload, status, promote with images, guarded re-upload, si
   assert.equal((await study(ADMIN, qs('explanation'))).status, 404, 'explanation images need an attempt (and this question has none)');
   assert.equal((await study(ADMIN, qs('prompt', 1))).status, 404);
   assert.equal((await study(ADMIN, 'questionVersionId=x')).status, 400);
+
+  // ADR-207: a flagged image may be replaced by another type; served with the new type.
+  const GIF = new Uint8Array([0x47, 0x49, 0x46, 0x38, 0x39, 0x61, 1, 0]);
+  assert.equal((await put(PATH, GIF)).status, 409, 'not flagged: no replacement');
+  await owner('POST', '/nmc-preview/recalled-images/flag', { assetPath: PATH, flagged: true });
+  assert.equal((await (await put(PATH, GIF)).json()).status, 'recalled_image_replaced');
+  assert.equal((await study(ADMIN, qs('prompt'))).headers.get('content-type'), 'image/gif');
+
+  // ADR-207: add a new image to the explanation through an owner edit (new version), then remove it.
+  const added = await (await owner('POST', '/nmc-preview/recalled-images/new', PNG, 'image/png')).json();
+  assert.equal(added.status, 'recalled_image_stored'); assert.match(added.assetPath, /^assets\/IMG-[0-9a-f]{20}\.png$/);
+  assert.equal((await (await owner('POST', '/nmc-preview/recalled-images/new', PNG, 'image/png')).json()).status, 'recalled_image_exists');
+  assert.equal((await owner('POST', '/nmc-preview/recalled-images/new', new Uint8Array([1, 2, 3]), 'image/png')).status, 400);
+  const edit = (images, baseVersion) => owner('POST', '/nmc-preview/recalled-questions/edit', { questionId: q.id, baseVersion, reason: 'Owner added an image to the explanation', changes: { images } });
+  const missing = await edit({ prompt: [PATH], explanation: ['assets/IMG-' + 'c'.repeat(20) + '.png'] }, 1);
+  assert.equal(missing.status, 409); assert.equal((await missing.json()).error, 'recalled_edit_image_missing');
+  const e2 = await (await edit({ prompt: [PATH], explanation: [added.assetPath] }, 1)).json();
+  assert.equal(e2.version, 2); assert.deepEqual(e2.changed, ['images']);
+  assert.equal(d1.raw.prepare("SELECT count(*) n FROM catalog_question_recalled_images WHERE question_version_id = ?").get(q.id + '@2').n, 2);
+  await owner('POST', '/nmc-preview/recalled-images/flag', { assetPath: added.assetPath, flagged: true });
+  assert.equal((await (await edit({ prompt: [PATH, added.assetPath], explanation: [added.assetPath] }, 2)).json()).error, 'recalled_edit_image_flagged');
+  const e3 = await (await edit({ prompt: [PATH], explanation: [] }, 2)).json();
+  assert.equal(e3.version, 3);
+  assert.equal(d1.raw.prepare("SELECT count(*) n FROM catalog_question_recalled_images WHERE question_version_id = ?").get(q.id + '@3').n, 1);
+});
+
+test('ADR-207: replacement may change type; owner adds and removes images through a new version', async () => {
+  const { checkImageUpload, newImagePath } = await import('../src/domain/recalled-images.js');
+  const GIF = new Uint8Array([0x47, 0x49, 0x46, 0x38, 0x39, 0x61, 1, 0]);
+  assert.equal(checkImageUpload(PATH, GIF).error, 'recalled_image_type_mismatch');
+  assert.deepEqual(checkImageUpload(PATH, GIF, { anyType: true }), { mimeType: 'image/gif' });
+  assert.equal(newImagePath('a'.repeat(64), 'image/gif'), 'assets/IMG-' + 'a'.repeat(20) + '.gif');
+  assert.equal(newImagePath('x', 'image/gif'), null);
+  const { applyRecalledEdit } = await import('../src/domain/recalled-edit.js');
+  const cur = { questionId: 'UPYQ-abcdef', questionVersionId: 'UPYQ-abcdef@1', version: 1, options: [{ optionId: 'a', text: 'x' }], answerOptionId: 'a', provenance: { kind: 'recalled_pyq' }, sourceIds: [] };
+  const t = { distractors: [] };
+  const P = 'assets/IMG-' + 'b'.repeat(20) + '.gif';
+  const opts = { actor: 'u', reason: 'Owner added an image', now: NOW, currentImages: { prompt: [], explanation: [] } };
+  const r = applyRecalledEdit(cur, t, { images: { prompt: [P], explanation: [] } }, opts);
+  assert.deepEqual(r.changed, ['images']); assert.deepEqual(r.images.prompt, [P]);
+  assert.throws(() => applyRecalledEdit(cur, t, { images: { prompt: [P, P], explanation: [] } }, opts), /recalled_edit_images_invalid/);
+  assert.throws(() => applyRecalledEdit(cur, t, { images: { prompt: Array.from({ length: 7 }, (_, i) => 'assets/IMG-' + String(i).repeat(20) + '.png'), explanation: [] } }, opts), /recalled_edit_images_invalid/);
+  assert.throws(() => applyRecalledEdit(cur, t, { images: { prompt: [], explanation: [] } }, opts), /recalled_edit_no_change/);
 });

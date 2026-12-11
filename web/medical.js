@@ -230,19 +230,68 @@ function recalledEditSheet(receipt) {
     (state.editError ? '<p role="alert">' + escape(state.editError) + '</p>' : '') + '</form></details>';
 }
 
-// ADR-206: per-image "needs replacing" flag (third-party artwork, watermarks). Blocks release until replaced.
+// ADR-206/207: per-image "needs replacing" flag, replacement (any image type), and adding or removing images.
+// Adding or removing saves a new Admin-preview version (ADR-202); learners see nothing until it is released.
+const IMAGE_ACCEPT = 'image/jpeg,image/png,image/webp,image/gif';
 function recalledImageFlags(d) {
   const images = Array.isArray(d.images) ? d.images : [];
-  if (!images.length) return '';
   const flags = state.imageFlags || {};
-  const rows = images.map(im => {
+  const busy = state.imageBusy ? ' disabled' : '';
+  const row = im => {
     const flagged = Object.prototype.hasOwnProperty.call(flags, im.assetPath) ? flags[im.assetPath] : im.needsReplacing;
     const name = (im.role === 'prompt' ? 'Question image ' : 'Explanation image ') + (im.position + 1);
     return '<li><strong>' + escape(name) + '</strong> · ' + (flagged ? 'needs replacing — release is blocked' : 'OK to use') +
-      ' <button type="button" class="secondary" data-action="recalled-image-flag" data-path="' + escape(im.assetPath) + '" data-flagged="' + (!flagged) + '"' + (state.imageBusy ? ' disabled' : '') + '>' + (flagged ? 'Clear flag' : 'Needs replacing') + '</button>' +
-      (flagged ? ' <label class="text-button">Upload replacement<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-replace-image="' + escape(im.assetPath) + '" hidden></label>' : '') + '</li>';
-  }).join('');
-  return '<div class="recalled-image-flags"><p class="muted">Images (Admin). Mark any image that is someone else\'s artwork or carries a watermark; it cannot be released until you upload your own or an openly licensed replacement.</p><ul>' + rows + '</ul></div>';
+      ' <button type="button" class="secondary" data-action="recalled-image-flag" data-path="' + escape(im.assetPath) + '" data-flagged="' + (!flagged) + '"' + busy + '>' + (flagged ? 'Clear flag' : 'Needs replacing') + '</button>' +
+      (flagged ? ' <label class="text-button">Upload replacement<input type="file" accept="' + IMAGE_ACCEPT + '" data-replace-image="' + escape(im.assetPath) + '" hidden></label>' : '') +
+      ' <button type="button" class="text-button" data-action="recalled-image-remove" data-role="' + im.role + '" data-pos="' + im.position + '"' + busy + '>Remove</button></li>';
+  };
+  const add = (role, label) => '<label class="secondary action-link">' + label + '<input type="file" accept="' + IMAGE_ACCEPT + '" data-add-image="' + role + '" hidden></label>';
+  return '<div class="recalled-image-flags" data-question-id="' + escape(d.questionId) + '" data-version="' + escape(d.version) + '"><p class="muted">Images (Admin). JPEG, PNG, WebP or GIF (GIFs play), up to 5 MB. Mark any image that is someone else\'s artwork or carries a watermark; it cannot be released until replaced. Adding or removing an image saves a new version.</p>' +
+    (images.length ? '<ul>' + images.map(row).join('') + '</ul>' : '<p>No images yet.</p>') +
+    '<p>' + add('prompt', 'Add image to question') + ' ' + add('explanation', 'Add image to explanation') + '</p></div>';
+}
+
+function currentImageLists() {
+  const imgs = state.receipt?.recalledEdit?.images || [];
+  return { prompt: imgs.filter(i => i.role === 'prompt').map(i => i.assetPath), explanation: imgs.filter(i => i.role === 'explanation').map(i => i.assetPath) };
+}
+
+async function saveImageLists(images, reason) {
+  const d = state.receipt?.recalledEdit;
+  if (!d) return;
+  const r = await owner.recalledEdit({ questionId: d.questionId, baseVersion: d.version, reason, changes: { images } });
+  state.editSaved = d.questionId + '@' + d.version;
+  state.editMessage = 'Saved as version ' + r.version + '. Open the question again to see it; your check mark applies per version.';
+  announce(state.editMessage);
+}
+
+async function addImage(input) {
+  const file = input.files?.[0];
+  const role = input.dataset.addImage;
+  if (!file || state.imageBusy || !['prompt', 'explanation'].includes(role)) return;
+  state.imageBusy = true; render();
+  try {
+    const stored = await owner.uploadRecalledImage(null, file);
+    const lists = currentImageLists();
+    if (lists[role].includes(stored.assetPath)) { announce('That image is already there.'); }
+    else {
+      lists[role] = [...lists[role], stored.assetPath];
+      await saveImageLists(lists, role === 'prompt' ? 'Owner added an image to the question' : 'Owner added an image to the explanation');
+    }
+  } catch (error) { announce(EDIT_ERRORS[error.code] || 'Image not added (' + (error.code || 'error') + ').'); }
+  state.imageBusy = false; render();
+}
+
+async function removeImage(button) {
+  if (state.imageBusy) return;
+  const role = button.dataset.role; const pos = Number(button.dataset.pos);
+  state.imageBusy = true; render();
+  try {
+    const lists = currentImageLists();
+    lists[role] = lists[role].filter((_, i) => i !== pos);
+    await saveImageLists(lists, role === 'prompt' ? 'Owner removed an image from the question' : 'Owner removed an image from the explanation');
+  } catch (error) { announce(EDIT_ERRORS[error.code] || 'Not saved (' + (error.code || 'error') + ').'); }
+  state.imageBusy = false; render();
 }
 
 async function toggleImageFlag(button) {
@@ -778,7 +827,7 @@ async function sendQuestionReport(form) {
   state.reporting = false; render();
 }
 
-const EDIT_ERRORS = { recalled_edit_stale: 'Someone saved a newer version. Reload the question and edit again.', recalled_edit_no_change: 'Nothing changed.', recalled_edit_reason_invalid: 'Give a one-line reason of 10–300 characters.', recalled_edit_not_editable: 'This question can no longer be edited here.' };
+const EDIT_ERRORS = { recalled_edit_stale: 'Someone saved a newer version. Reload the question and edit again.', recalled_edit_no_change: 'Nothing changed.', recalled_edit_reason_invalid: 'Give a one-line reason of 10–300 characters.', recalled_edit_not_editable: 'This question can no longer be edited here.', recalled_edit_image_flagged: 'That image is marked needs replacing; replace it first.', recalled_edit_images_invalid: 'At most 6 images each for question and explanation.', recalled_image_type_mismatch: 'Use a JPEG, PNG, WebP or GIF file.', recalled_image_size_invalid: 'The file must be 5 MB or smaller.' };
 async function saveRecalledEdit(form) {
   if (state.editBusy) return;
   const data = new FormData(form);
@@ -831,7 +880,9 @@ async function loadRecalledHistory(button) {
 
 root.addEventListener('change', event => {
   const input = event.target.closest?.('input[data-replace-image]');
-  if (input) replaceImage(input);
+  if (input) { replaceImage(input); return; }
+  const add = event.target.closest?.('input[data-add-image]');
+  if (add) addImage(add);
 });
 
 root.addEventListener('click', event => {
@@ -841,6 +892,7 @@ root.addEventListener('click', event => {
   if (target.dataset.action === 'recalled-check') { toggleRecalledCheck(target); return; }
   if (target.dataset.action === 'recalled-history') { loadRecalledHistory(target); return; }
   if (target.dataset.action === 'recalled-image-flag') { toggleImageFlag(target); return; }
+  if (target.dataset.action === 'recalled-image-remove') { removeImage(target); return; }
   if (target.dataset.action === 'browse-questions') {
     const browser = root.querySelector('.question-browser-list');
     if (browser) browser.open = true;

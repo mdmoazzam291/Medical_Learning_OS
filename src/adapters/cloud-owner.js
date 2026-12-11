@@ -73,10 +73,12 @@ export function createCloudOwner({ projectUrl, apiUrl = projectUrl, publishableK
     recalledImageFlag(input) { return request('/nmc-preview/recalled-images/flag', { method: 'POST', body: input }); },
     recalledImageStatus() { return request('/nmc-preview/recalled-images'); },
     // ADR-201: one image file per request, raw bytes; the path is the asset path used in the question files.
+    // ADR-207: assetPath null stores a new image (returns its assetPath) for an owner edit to attach.
     async uploadRecalledImage(assetPath, file, retry = true) {
       const session = await auth.getSession();
       if (!session?.accessToken) throw new CloudOwnerError(401, 'not_authenticated');
-      const response = await fetchFn(`${base}/functions/v1/owner-api/nmc-preview/recalled-images?path=${encodeURIComponent(assetPath)}`, {
+      const target = assetPath === null ? 'recalled-images/new' : `recalled-images?path=${encodeURIComponent(assetPath)}`;
+      const response = await fetchFn(`${base}/functions/v1/owner-api/nmc-preview/${target}`, {
         method: 'POST', headers: { apikey: publishableKey, Authorization: `Bearer ${session.accessToken}`, 'Content-Type': file.type || 'application/octet-stream' }, body: file });
       if (response.status === 401 && retry) {
         const refreshed = await auth.getSession({ forceRefresh: true });

@@ -9,6 +9,8 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-12 — Recalled images: any type, add and remove (ADR-207, Claude)
+- Branch `feat/recalled-image-add-any-type`. `npm test` 2,033/2,033, `npm run check`, six browser checks pass locally. Fixed during review: an unqualified column in a new flag lookup (now guarded). No migration. Not checked on devices.
 ## 2026-12-12 — Recalled image "needs replacing" flag (ADR-206, Claude)
 - Branch `feat/recalled-image-replace-flag`. Migration 0017 (not applied), flag route, release block, replacement upload, Admin buttons on the answer screen, tray count. `npm test` 2,032/2,032 and `npm run check` pass locally. Not checked on devices.
 - Next: owner merges → apply 0017 → flag watermarked images → upload replacements.

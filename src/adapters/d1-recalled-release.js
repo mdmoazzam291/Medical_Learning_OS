@@ -98,10 +98,20 @@ export async function editRecalledQuestion(db, { questionId, baseVersion, change
   if (!row) fail('recalled_edit_not_editable');
   const teaching = { label: row.label, recalledIn: JSON.parse(row.recalled_in), keyStatus: row.key_status, keyPoint: row.key_point, whyCorrect: row.why_correct,
     distractors: JSON.parse(row.distractors), taskType: row.task_type, method: row.method };
+  const imgRows = await all(db, 'SELECT role, asset_path FROM catalog_question_recalled_images WHERE question_version_id = ? ORDER BY role, position', latest.questionVersionId);
+  const currentImages = { prompt: imgRows.filter((r) => r.role === 'prompt').map((r) => r.asset_path), explanation: imgRows.filter((r) => r.role === 'explanation').map((r) => r.asset_path) };
   let next;
-  try { next = applyRecalledEdit(latest, teaching, changes, { actor, reason, now }); }
+  try { next = applyRecalledEdit(latest, teaching, changes, { actor, reason, now, currentImages }); }
   catch (e) { if (e instanceof RecalledEditError) fail(e.code); throw e; }
-  const { question: q, teaching: t, changed } = next;
+  const { question: q, teaching: t, images, changed } = next;
+  // ADR-207: every image in the new version must be a stored file that is not flagged "needs replacing".
+  if (changed.includes('images')) {
+    for (const p of new Set([...images.prompt, ...images.explanation])) {
+      const r = await db.prepare(`SELECT 1 ok, ${flaggedExpr('img.asset_path')} a FROM content_recalled_question_images img WHERE img.asset_path = ?`).bind(p).first();
+      if (!r) fail('recalled_edit_image_missing');
+      if (r.a === 'flagged') fail('recalled_edit_image_flagged');
+    }
+  }
   const body = { ...current.body, questions: [...current.body.questions.map((x) => (x.questionVersionId === latest.questionVersionId ? { ...x, status: 'retired' } : x)), q] };
   try { validateCatalog({ ...body, questions: body.questions.map((x) => (x.status === 'admin_preview' ? { ...x, status: 'retired' } : x)) }); }
   catch { fail('recalled_promote_catalog_invalid'); }
@@ -114,7 +124,7 @@ export async function editRecalledQuestion(db, { questionId, baseVersion, change
     ...q.conceptLinks.map((l, k) => db.prepare('INSERT INTO catalog_question_concepts (question_version_id, position, concept_id, role) VALUES (?,?,?,?)').bind(q.questionVersionId, k, l.conceptId, l.role)),
     db.prepare('INSERT INTO catalog_question_teaching (question_version_id, label, recalled_in, key_status, key_point, why_correct, distractors, task_type, method, created_by, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
       .bind(q.questionVersionId, t.label, JSON.stringify(t.recalledIn), t.keyStatus, t.keyPoint, t.whyCorrect, JSON.stringify(t.distractors), t.taskType, t.method, actor, at),
-    db.prepare('INSERT INTO catalog_question_recalled_images (question_version_id, role, position, asset_path) SELECT ?, role, position, asset_path FROM catalog_question_recalled_images WHERE question_version_id = ?').bind(q.questionVersionId, latest.questionVersionId),
+    ...['prompt', 'explanation'].flatMap((role) => images[role].map((p, k) => db.prepare('INSERT INTO catalog_question_recalled_images (question_version_id, role, position, asset_path) VALUES (?,?,?,?)').bind(q.questionVersionId, role, k, p))),
     db.prepare('UPDATE catalog_meta SET version = version + 1, updated_at = ? WHERE id = 1').bind(at),
   ]);
   return { status: 'recalled_edited', questionId, questionVersionId: q.questionVersionId, version: q.version, supersedes: q.supersedes, changed };
