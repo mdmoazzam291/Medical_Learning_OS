@@ -318,7 +318,7 @@ function studyView() {
   const canonicalTeaching = answered ? canonicalTeachingFeedback(receipt) : null;
   const cueCopy = answered ? (receipt?.revisionCues || session.revisionCues || []).map(c => '<details><summary>Revision cue · not full-question evidence</summary><p>' + escape(c.stem) + '</p></details>').join('') : '';
   const answerExplanation = answered
-    ? recalledTeachingFeedback(receipt) + (canonicalTeaching || (
+    ? (receipt?.worthReviewing === true ? '<div class="worth-reviewing" role="note"><strong>Worth reviewing.</strong> You felt sure, but this answer was wrong. These are the errors most worth fixing.</div>' : '') + recalledTeachingFeedback(receipt) + (canonicalTeaching || (
         '<div><h2>Reasoning</h2><p>' + escape(receipt.explanation || '') + '</p></div>'
       ) + conceptWatchFeedback(receipt))
     : '';

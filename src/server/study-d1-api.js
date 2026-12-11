@@ -24,7 +24,7 @@ import { startSession, recordAttempt, advanceSession, cancelSession, requestQuot
   recordScheduleDecision, recordRecommendationTransport, recordAnswerConfidence, mediaPrompt, adminStatus } from '../adapters/d1-study.js';
 import { adminPreviewOnlyConceptIds } from '../domain/content-library.js';
 import { conceptWatchFor } from '../domain/concept-watch.js';
-import { recalledTeachingView } from '../domain/recalled-release.js';
+import { recalledTeachingView, worthReviewing } from '../domain/recalled-release.js';
 import { readRecalledTeaching } from '../adapters/d1-recalled-release.js';
 import { recordMemoryJudgment, startRecommendationSession, conceptEvidence, mistakeEvidence, fsrsShadowEvidence, schedulePolicyOutcomes, recommendationOutcomes, studyNowIntegrity } from '../adapters/d1-study-evidence.js';
 import { buildFsrsShadowSchedule, FSRS_SHADOW_ENGINE } from '../domain/fsrs-shadow-schedule.js';
@@ -1210,6 +1210,8 @@ export async function handleStudyRequest(request, deps) {
           try { const r = await recordAnswerConfidence(db, { learner, session: s.id, confidence: input.confidence, now: now() }); answerConfidence = r?.error ? { saved: false, code: String(r.error) } : { saved: true, code: null }; }
           catch { answerConfidence = { saved: false, code: 'answer_confidence_write_failed' }; }
         }
+        // Step 5: confident but wrong. Display only; scoring, revision and mastery are unchanged.
+        if (worthReviewing({ correct: stored?.event?.correct, confidence: input.confidence, confidenceSaved: answerConfidence.saved })) extra.worthReviewing = true;
         return respond(200, { ...stored, ...extra, answerConfidence });
       }
       return respond(200, { ...stored, ...extra });

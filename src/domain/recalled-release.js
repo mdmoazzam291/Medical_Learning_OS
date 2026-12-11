@@ -63,3 +63,10 @@ export function recalledTeachingView(t, { selectedOptionId, answerOptionId, opti
 
 // ADR-200: label rule lives in content-library.js (served to the browser); re-exported here.
 export { recalledLabel } from './content-library.js';
+
+// Design step 5: a wrong answer given with high confidence is flagged "Worth reviewing". Observational only:
+// it changes no score, schedule or mastery estimate. Needs a saved confidence; no confidence means no flag.
+export const CONFIDENT = new Set(['fairly_sure', 'certain']);
+export function worthReviewing({ correct, confidence, confidenceSaved }) {
+  return correct === false && confidenceSaved === true && CONFIDENT.has(confidence);
+}

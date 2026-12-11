@@ -117,3 +117,29 @@ test('ADR-200 label: only ADR-200 recalled provenance gives a Recalled label bef
   assert.equal(recalledLabel({ kind: 'original', exam: null, year: null, evidence: 'Recalled-looking text' }), null);
   assert.equal(recalledLabel(undefined), null);
 });
+
+import { worthReviewing } from '../src/domain/recalled-release.js';
+test('step 5 rule: only a saved confident wrong answer is Worth reviewing', () => {
+  assert.equal(worthReviewing({ correct: false, confidence: 'certain', confidenceSaved: true }), true);
+  assert.equal(worthReviewing({ correct: false, confidence: 'fairly_sure', confidenceSaved: true }), true);
+  assert.equal(worthReviewing({ correct: false, confidence: 'unsure', confidenceSaved: true }), false);
+  assert.equal(worthReviewing({ correct: true, confidence: 'certain', confidenceSaved: true }), false);
+  assert.equal(worthReviewing({ correct: false, confidence: 'certain', confidenceSaved: false }), false);
+});
+
+test('step 5 route: confident wrong answer returns worthReviewing; guesses do not; Admin needs no beta grant', async () => {
+  clock.at = new Date('2026-12-11T10:00:00.000Z');
+  const { d1, call } = await setup({ status: 'admin_preview', learner: ADMIN });
+  const q = d1.raw.prepare('SELECT options, answer_option_id FROM catalog_questions WHERE question_version_id = ?').get(QV);
+  const wrong = JSON.parse(q.options).find((o) => o.optionId !== q.answer_option_id).optionId;
+  d1.raw.prepare("INSERT INTO owner_feature_flags (feature_key, audience, description, mapped_surface) VALUES ('answer_confidence_capture', 'beta', 'Confidence', 'study')").run();
+  const answer = async (key, confidence) => {
+    const sid = crypto.randomUUID();
+    await startSession(d1, { learner: ADMIN, id: sid, ids: [QV], started: clock.at.toISOString(), now: clock.at });
+    return (await call('POST', `/sessions/${sid}/answer`, { requestId: key, position: 0, optionId: wrong, confidence })).body;
+  };
+  // The Admin account counts as beta: confidence is saved with no access change.
+  const sure = await answer('w1', 'certain');
+  assert.equal(sure.answerConfidence.saved, true); assert.equal(sure.worthReviewing, true);
+  assert.equal('worthReviewing' in (await answer('w2', 'guess')), false);
+});

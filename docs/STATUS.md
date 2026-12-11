@@ -15,7 +15,8 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Verified locally (Node 22.23; CI uses 24): `npm test` 2,018/2,018, `npm run check` pass.
 - Step 3: answer response carries `recalledTeaching`; Study answer screen shows it above the reasoning (`web/medical.js`, `web/styles.css`). `npm test` 2,020/2,020, `npm run check` pass.
 - Pre-answer label: Library cards and Study header show "Recalled · exam year" (`recalledLabel`). `npm test` 2,021/2,021, `npm run check` pass.
-- Not done: migration 0013 not applied; promote not run; screens not checked on phone/tablet/desktop (needs promoted questions on a signed-in Admin session); steps 5–8.
+- Step 5 (part): "Worth reviewing" for confident wrong answers (display only). `npm test` 2,023/2,023, `npm run check` pass.
+- Not done: migration 0013 not applied; promote not run; screens not checked on devices; concept retest (awaiting owner decision); steps 6–8.
 
 
 ### 2026-12-05 — Private repository on GitHub Free: CI budget and safeguards (ADR-192, Claude)
