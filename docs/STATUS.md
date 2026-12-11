@@ -9,6 +9,11 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-11 — Recalled-question images (ADR-201, Claude)
+- Branch `feat/recalled-question-images`, stacked on `feat/learner-preview-recalled` (#592). Design step 7.
+- Added: migration 0014; `src/domain/recalled-images.js`; Admin image upload + status routes and panel picker; promote waits for images and records them; `GET /study-api/recalled-images` (signed-in, attempt needed for explanation images); Study shows question and explanation images from blob URLs; R2 binding `RECALLED_MEDIA` in `wrangler.content.jsonc`; services.json records the store.
+- Verified locally: `npm test` 2,026/2,026, `npm run check` pass. Not done: bucket not created; 0014 not applied; images not uploaded; no device check; bucket not in the daily backup.
+
 ## 2026-12-11 — Recalled questions: promote to Admin preview (ADR-200, Claude)
 - Branch `feat/learner-preview-recalled` (from `main` `e76c3d6`). PR A step 1 of the recalled learner-preview design.
 - Added: migration 0013 `catalog_question_teaching`; `src/domain/recalled-release.js`; `src/adapters/d1-recalled-release.js`; route `POST /owner-api/nmc-preview/recalled-questions/promote`; narrow recalled exemption in `validateCatalog` (never publishable); tests `tests/recalled-release.test.js`.

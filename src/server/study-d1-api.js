@@ -25,7 +25,7 @@ import { startSession, recordAttempt, advanceSession, cancelSession, requestQuot
 import { adminPreviewOnlyConceptIds } from '../domain/content-library.js';
 import { conceptWatchFor } from '../domain/concept-watch.js';
 import { recalledTeachingView, worthReviewing } from '../domain/recalled-release.js';
-import { readRecalledTeaching } from '../adapters/d1-recalled-release.js';
+import { readRecalledTeaching, readRecalledImages } from '../adapters/d1-recalled-release.js';
 import { recordMemoryJudgment, startRecommendationSession, conceptEvidence, mistakeEvidence, fsrsShadowEvidence, schedulePolicyOutcomes, recommendationOutcomes, studyNowIntegrity } from '../adapters/d1-study-evidence.js';
 import { buildFsrsShadowSchedule, FSRS_SHADOW_ENGINE } from '../domain/fsrs-shadow-schedule.js';
 import { preparationQuestionScope } from '../domain/preparation-pathways.js';
@@ -371,7 +371,8 @@ export async function handleStudyRequest(request, deps) {
           ...(presentation ? { stem: presentation.stem, options: presentation.options, representation: presentation.representation, variantId: presentation.variantId, variantVersion: presentation.variantVersion, sourceQuestionId: q.questionId, sourceQuestionVersionId: q.questionVersionId } : { representation: 'original' }),
           // Invisible per-learner trace mark (ADR-143); visible text is unchanged.
           stem: embedWatermark(presentation ? presentation.stem : q.stem, await watermarkCode(learner, deps.watermarkSalt || 'medretica-watermark-v1')),
-          media: media.media, visualInteraction: media.visualInteraction },
+          media: media.media, visualInteraction: media.visualInteraction,
+          ...(q.provenance?.kind === 'recalled_pyq' ? { recalledImages: { prompt: (await readRecalledImages(db, q.questionVersionId)).prompt } } : {}) },
         receipt, revisionCues, memoryJudgment, recommendationContext };
     };
 
@@ -1046,6 +1047,27 @@ export async function handleStudyRequest(request, deps) {
       return respond(200, await learnerMedia(qv));
     }
 
+    // ADR-201: recalled-question images, fetched by the signed-in app (no public links). A prompt image needs
+    // a question the caller may see; an explanation image also needs the caller's own attempt on it.
+    if (request.method === 'GET' && path === '/recalled-images') {
+      const keys = [...url.searchParams.keys()].sort().join(',');
+      if (keys !== 'position,questionVersionId,role') fail(400, 'recalled_image_invalid');
+      const qv = identifier(url.searchParams.get('questionVersionId'));
+      const role = url.searchParams.get('role');
+      const position = integer(Number(url.searchParams.get('position')), 0, 19);
+      if (!['prompt', 'explanation'].includes(role)) fail(400, 'recalled_image_invalid');
+      if (!deps.recalledMedia) fail(503, 'recalled_images_storage_unavailable');
+      const { body } = await catalog();
+      const q = body.questions.find((x) => x.questionVersionId === qv && (x.status === 'published' || x.status === 'admin_preview'));
+      if (!q || (q.status === 'admin_preview' && !(await isAdmin()))) fail(404, 'recalled_image_not_found');
+      if (role === 'explanation' && !(await one("SELECT 1 AS ok FROM study_attempts WHERE learner_id = ? AND json_extract(event, '$.questionVersionId') = ? LIMIT 1", learner, qv))) fail(404, 'recalled_image_not_found');
+      const row = await one('SELECT i.object_key, i.mime_type FROM catalog_question_recalled_images c JOIN content_recalled_question_images i ON i.asset_path = c.asset_path WHERE c.question_version_id = ? AND c.role = ? AND c.position = ?', qv, role, position);
+      if (!row) fail(404, 'recalled_image_not_found');
+      let obj; try { obj = await deps.recalledMedia.get(row.object_key); } catch { obj = null; }
+      if (!obj) fail(503, 'recalled_image_unavailable');
+      return new Response(obj.body, { status: 200, headers: { ...corsHeaders(origin, allowed), 'Content-Type': row.mime_type, 'Cache-Control': 'private, max-age=900', 'X-Content-Type-Options': 'nosniff' } });
+    }
+
     // In-review questions count only for internal testers, and only when the latest AI-test review of
     // each kind approved the current review target (study-api internalVisualQuestionReady).
     const internalVisualQuestionReady = async (question, body) => {
@@ -1197,7 +1219,7 @@ export async function handleStudyRequest(request, deps) {
       if (q.provenance?.kind === 'recalled_pyq') {
         try {
           const view = recalledTeachingView(await readRecalledTeaching(db, q.questionVersionId), { selectedOptionId: stored.selectedOptionId, answerOptionId: q.answerOptionId, options: q.options });
-          if (view) extra.recalledTeaching = view;
+          if (view) extra.recalledTeaching = { ...view, explanationImages: (await readRecalledImages(db, q.questionVersionId)).explanation };
         } catch { console.warn(JSON.stringify({ event: 'recalled_teaching_deferred', code: 'recalled_teaching_read_failed' })); }
       }
       if (hasConfidence) {

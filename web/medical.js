@@ -80,6 +80,31 @@ function safeMediaUrl(value) {
   }
 }
 
+// ADR-201: recalled-question images are fetched with the signed-in session and shown from blob URLs.
+const recalledImageCache = new Map();
+function recalledImageSlots(questionVersionId, role, count) {
+  const n = Number.isInteger(count) ? Math.min(count, 20) : 0;
+  if (!questionVersionId || n < 1) return '';
+  let out = '';
+  for (let i = 0; i < n; i++) out += '<figure class="question-media"><img data-recalled-image data-qv="' + escape(questionVersionId) + '" data-role="' + role + '" data-pos="' + i + '" alt="' + (role === 'prompt' ? 'Question image ' : 'Explanation image ') + (i + 1) + '" decoding="async"></figure>';
+  return '<div class="question-media-list" aria-label="' + (role === 'prompt' ? 'Question images' : 'Explanation images') + '">' + out + '</div>';
+}
+function hydrateRecalledImages() {
+  if (typeof root.querySelectorAll !== 'function') return;
+  for (const img of root.querySelectorAll('img[data-recalled-image]')) {
+    const key = img.dataset.qv + '|' + img.dataset.role + '|' + img.dataset.pos;
+    const show = url => { if (img.isConnected) img.src = url; };
+    const fail = () => { if (img.isConnected) img.closest('figure').innerHTML = '<div class="question-media-unavailable" role="status"><strong>Image unavailable.</strong><span>Try again later.</span></div>'; };
+    let entry = recalledImageCache.get(key);
+    if (!entry) {
+      entry = cloud.recalledImage(img.dataset.qv, img.dataset.role, Number(img.dataset.pos)).then(blob => URL.createObjectURL(blob));
+      entry.catch(() => recalledImageCache.delete(key));
+      recalledImageCache.set(key, entry);
+    }
+    entry.then(show, fail);
+  }
+}
+
 function questionMedia(media) {
   if (!Array.isArray(media) || !media.length) return '';
   const items = media.map((item, index) => {
@@ -170,7 +195,8 @@ function recalledTeachingFeedback(receipt) {
   return '<div class="recalled-teaching"><span class="eyebrow">' + escape(t.label) + '</span><p class="muted">' + escape(t.keyNote) + '</p>' +
     (t.keyPoint ? '<p class="recalled-key-point"><strong>Key point:</strong> ' + escape(t.keyPoint) + '</p>' : '') + chosen +
     (t.whyCorrect ? '<p><strong>Why the answer is right:</strong> ' + escape(t.whyCorrect) + '</p>' : '') +
-    (others ? '<details><summary>Other options</summary><ul>' + others + '</ul></details>' : '') + '</div>';
+    (others ? '<details><summary>Other options</summary><ul>' + others + '</ul></details>' : '') +
+    recalledImageSlots(receipt?.event?.questionVersionId, 'explanation', t.explanationImages) + '</div>';
 }
 
 function signedOut() {
@@ -345,12 +371,13 @@ function studyView() {
 
   const pct = session.total ? Math.round(((session.position + 1) / session.total) * 100) : 0;
   const repLabel = q.representation === 'concise-practice' ? 'CONCISE PRACTICE · ADAPTED FROM ORIGINAL' : 'ORIGINAL QUESTION';
-  return '<main id="main" class="account-page study-active-page"><div class="study-progress-bar"><a class="text-button" href="/web/medical.html">← Study overview</a><div class="study-progress-meta"><span class="study-progress-count">Question ' + (session.position + 1) + ' of ' + session.total + '</span><div class="study-progress-track" aria-hidden="true"><span class="study-progress-fill" style="width:' + pct + '%"></span></div></div><span class="eyebrow study-task-tag">' + taskLabel + '</span></div><section class="panel study">' + taskNote + '<form id="medical-answer-form" data-attempt-key="' + escape(session.sessionId + ':' + session.position + ':' + q.questionVersionId) + '">' + questionMedia(q.media) + '<fieldset ' + (answered || state.busy ? 'disabled' : '') + '><legend>' + escape(q.stem) + '</legend><div class="options">' + options + '</div></fieldset>' + feedback + cueCopy + '</form>' + reportBlock + '<div class="study-meta-footer"><p class="eyebrow study-representation">' + repLabel + '</p><p class="muted">' + escape(entryLabel) + ' · Server scored. Answer keys and explanations are revealed only after the server records the attempt.</p></div></section></main>';
+  return '<main id="main" class="account-page study-active-page"><div class="study-progress-bar"><a class="text-button" href="/web/medical.html">← Study overview</a><div class="study-progress-meta"><span class="study-progress-count">Question ' + (session.position + 1) + ' of ' + session.total + '</span><div class="study-progress-track" aria-hidden="true"><span class="study-progress-fill" style="width:' + pct + '%"></span></div></div><span class="eyebrow study-task-tag">' + taskLabel + '</span></div><section class="panel study">' + taskNote + '<form id="medical-answer-form" data-attempt-key="' + escape(session.sessionId + ':' + session.position + ':' + q.questionVersionId) + '">' + questionMedia(q.media) + recalledImageSlots(q.questionVersionId, 'prompt', q.recalledImages?.prompt) + '<fieldset ' + (answered || state.busy ? 'disabled' : '') + '><legend>' + escape(q.stem) + '</legend><div class="options">' + options + '</div></fieldset>' + feedback + cueCopy + '</form>' + reportBlock + '<div class="study-meta-footer"><p class="eyebrow study-representation">' + repLabel + '</p><p class="muted">' + escape(entryLabel) + ' · Server scored. Answer keys and explanations are revealed only after the server records the attempt.</p></div></section></main>';
 }
 
 function render() {
   if (!state.user) root.innerHTML = signedOut();
   else root.innerHTML = state.session ? studyView() : overview();
+  if (state.user && state.session) hydrateRecalledImages();
   if (state.user && state.session) syncStudyResume({ userId: state.user.id, session: state.session, summaryShown: Boolean(state.sessionSummary) });
 }
 

@@ -1,18 +1,21 @@
 // ADR-200: turn one stored recalled PYQ document (ADR-199) into a learner-catalogue question held as
 // admin_preview, plus its teaching row. Pure: no database, UI or provider code.
 import { practiceEligible } from './recalled-question.js';
+import { documentImages } from './recalled-images.js';
 
 export const RECALLED_CHANGE_REASON = 'Recalled PYQ promoted to Admin preview (ADR-200)';
 
 // Returns { question, teaching } or { skip: reason }. Nothing is invented: exam, year and label come from
 // the uploaded document; a question with no explanation, no primary concept or a question image is held back.
-export function recalledCatalogEntry(doc, { actor, now }) {
+// `uploaded` is the set of image asset paths already stored (ADR-201); a question waits until all of its
+// images are uploaded, so a stem never refers to an image the learner cannot see.
+export function recalledCatalogEntry(doc, { actor, now, uploaded = new Set() }) {
   if (!practiceEligible(doc)) return { skip: 'not_practice_eligible' };
   const primary = doc.concepts.filter((c) => c.role === 'primary');
   if (primary.length !== 1) return { skip: 'primary_concept_missing' };
   if (typeof doc.explanation !== 'string' || !doc.explanation.trim()) return { skip: 'explanation_missing' };
-  // Images are not served yet (design step 7): a stem that refers to an unseen image would mislead.
-  if (doc.questionImages.length) return { skip: 'question_images_pending' };
+  const images = documentImages(doc);
+  if (images.some((i) => !uploaded.has(i.assetPath))) return { skip: 'images_pending' };
   const first = doc.recalledIn[0];
   const year = Math.min(...first.years.map(Number));
   const links = [...primary, ...doc.concepts.filter((c) => c.role === 'secondary')].map((c) => ({ conceptId: c.conceptId, role: c.role }));
@@ -26,6 +29,7 @@ export function recalledCatalogEntry(doc, { actor, now }) {
       provenance: { kind: 'recalled_pyq', exam: first.exam, year, evidence: doc.label },
       status: 'admin_preview', reviews: [], publishedAt: now.toISOString(),
     },
+    images,
     teaching: {
       label: doc.label, recalledIn: doc.recalledIn,
       keyStatus: e?.keyCheck === 'agrees' ? 'ai_check_agrees' : 'recalled_unverified',

@@ -63,6 +63,21 @@ export function createCloudOwner({ projectUrl, apiUrl = projectUrl, publishableK
     stagedConceptBatches() { return request('/nmc-preview/staged-batches'); },
     prerequisiteDrafts(q = '') { return request('/nmc-preview/prerequisite-drafts' + (q ? '?q=' + encodeURIComponent(q) : '')); },
     recalledQuestions(query = {}) { const q = new URLSearchParams(Object.entries(query).filter(([, v]) => v)).toString(); return request('/nmc-preview/recalled-questions' + (q ? '?' + q : '')); },
+    recalledImageStatus() { return request('/nmc-preview/recalled-images'); },
+    // ADR-201: one image file per request, raw bytes; the path is the asset path used in the question files.
+    async uploadRecalledImage(assetPath, file, retry = true) {
+      const session = await auth.getSession();
+      if (!session?.accessToken) throw new CloudOwnerError(401, 'not_authenticated');
+      const response = await fetchFn(`${base}/functions/v1/owner-api/nmc-preview/recalled-images?path=${encodeURIComponent(assetPath)}`, {
+        method: 'POST', headers: { apikey: publishableKey, Authorization: `Bearer ${session.accessToken}`, 'Content-Type': file.type || 'application/octet-stream' }, body: file });
+      if (response.status === 401 && retry) {
+        const refreshed = await auth.getSession({ forceRefresh: true });
+        if (refreshed?.accessToken && refreshed.accessToken !== session.accessToken) return this.uploadRecalledImage(assetPath, file, false);
+      }
+      let payload = null; try { payload = await response.json(); } catch {}
+      if (!response.ok) throw new CloudOwnerError(response.status, payload?.error || 'cloud_request_failed');
+      return payload;
+    },
     stageRecalledQuestions(questions, source) { return request('/nmc-preview/recalled-questions', { method: 'POST', body: { questions, source } }); },
     stageParentDrafts(links, source) { return request('/nmc-preview/parent-drafts', { method: 'POST', body: { links, source } }); },
     stagePrerequisiteDrafts(links, source) { return request('/nmc-preview/prerequisite-drafts', { method: 'POST', body: { links, source } }); },

@@ -60,4 +60,4 @@ PR C (later): the same edit/release pattern for concepts, notes, prerequisite an
   exam/year come from the document's first `recalledIn` entry.
 - Confidence: stored per attempt by `recordAnswerConfidence` when `answer_confidence_capture` is on (step 4 needs only the flag for the Admin). Re-marking: open, PR B.
 
-PR A steps 1, 3 and 5 (Worth reviewing) built, with the Recalled label before answering. Step 6 (Report a problem) built. Concept retest awaits an owner decision. Next: step 7 (images).
+PR A steps 1, 3 and 5 (Worth reviewing) built, with the Recalled label before answering. Step 6 (Report a problem) built. Concept retest awaits an owner decision. Step 7 (images, ADR-201) built on `feat/recalled-question-images`, stacked on #592. Next: step 8 then PR B.
