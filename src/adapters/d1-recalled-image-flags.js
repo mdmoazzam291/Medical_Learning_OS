@@ -1,6 +1,7 @@
 // ADR-206: "image needs replacing" flags on recalled-question images. Append-only events; latest action wins.
 const LATEST = `(SELECT action FROM content_recalled_image_flag_events e WHERE e.asset_path = %s ORDER BY e.id DESC LIMIT 1)`;
-export const flaggedExpr = (col) => LATEST.replace('%s', col);
+// The column must be table-qualified: inside the subquery a bare asset_path would mean the event's own column.
+export const flaggedExpr = (col) => { if (!/^[a-z_]+\.asset_path$/.test(col)) throw new Error('flaggedExpr needs a qualified column'); return LATEST.replace('%s', col); };
 const PATH = /^assets\/IMG-[A-Za-z0-9._-]{1,52}$/;
 
 export class RecalledImageFlagError extends Error { constructor(code) { super(code); this.code = code; } }

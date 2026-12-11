@@ -1,6 +1,8 @@
 // PR B step 1 (ADR-202): the owner's edit of an Admin-preview recalled question becomes a new question version.
 // Pure: no database, UI or provider code. Concept links, tags and images are carried over unchanged here.
-export const EDIT_FIELDS = ['stem', 'options', 'answerOptionId', 'explanation', 'keyPoint', 'whyCorrect', 'distractors', 'taskType'];
+export const EDIT_FIELDS = ['stem', 'options', 'answerOptionId', 'explanation', 'keyPoint', 'whyCorrect', 'distractors', 'taskType', 'images'];
+const IMG = /^assets\/IMG-[0-9a-f]{12,40}\.(jpe?g|png|webp|gif)$/;
+const MAX_PER_ROLE = 6;
 const TASKS = ['recall', 'mechanism', 'application', 'image_interpretation', 'calculation', 'management_next_step'];
 export class RecalledEditError extends Error { constructor(code) { super(code); this.code = code; } }
 const fail = (code) => { throw new RecalledEditError(code); };
@@ -15,7 +17,9 @@ export function checkReason(reason) {
 
 // current: catalog question (current version); teaching: its teaching row view; changes: the edited fields.
 // Returns { question, teaching, changed } for the next version. Option ids are fixed; their text may change.
-export function applyRecalledEdit(current, teaching, changes, { actor, reason, now }) {
+// images (ADR-207): { prompt: [assetPath], explanation: [assetPath] } in display order; `currentImages` is the same
+// shape for the current version. Checking that each file exists is the adapter's job.
+export function applyRecalledEdit(current, teaching, changes, { actor, reason, now, currentImages = { prompt: [], explanation: [] } }) {
   if (!changes || typeof changes !== 'object' || Array.isArray(changes)) fail('recalled_edit_invalid');
   const keys = Object.keys(changes);
   if (!keys.length || keys.some((k) => !EDIT_FIELDS.includes(k))) fail('recalled_edit_invalid');
@@ -37,9 +41,17 @@ export function applyRecalledEdit(current, teaching, changes, { actor, reason, n
       || new Set(d.map((x) => x.option)).size !== d.length) fail('recalled_edit_teaching_invalid');
     t.distractors = d.map((x) => ({ option: x.option, whyWrong: x.whyWrong }));
   }
+  let images = currentImages;
+  if ('images' in changes) {
+    const im = changes.images;
+    if (!im || typeof im !== 'object' || Array.isArray(im) || Object.keys(im).sort().join() !== 'explanation,prompt'
+      || ['prompt', 'explanation'].some((r) => !Array.isArray(im[r]) || im[r].length > MAX_PER_ROLE || im[r].some((x) => typeof x !== 'string' || !IMG.test(x)) || new Set(im[r]).size !== im[r].length)) fail('recalled_edit_images_invalid');
+    images = { prompt: [...im.prompt], explanation: [...im.explanation] };
+  }
   // A "why wrong" note never stays on the option that is now the key.
   t.distractors = t.distractors.filter((x) => x.option !== q.answerOptionId);
   const changed = EDIT_FIELDS.filter((f) => {
+    if (f === 'images') return JSON.stringify(images) !== JSON.stringify(currentImages);
     const before = ['keyPoint', 'whyCorrect', 'distractors', 'taskType'].includes(f) ? teaching[f] : current[f];
     const after = ['keyPoint', 'whyCorrect', 'distractors', 'taskType'].includes(f) ? t[f] : q[f];
     return JSON.stringify(before) !== JSON.stringify(after);
@@ -50,5 +62,5 @@ export function applyRecalledEdit(current, teaching, changes, { actor, reason, n
   const version = current.version + 1;
   Object.assign(q, { version, questionVersionId: `${current.questionId}@${version}`, supersedes: current.questionVersionId, authorId: actor, changeReason: checkReason(reason),
     status: 'admin_preview', reviews: [], publishedAt: now.toISOString() });
-  return { question: q, teaching: t, changed };
+  return { question: q, teaching: t, images, changed };
 }
