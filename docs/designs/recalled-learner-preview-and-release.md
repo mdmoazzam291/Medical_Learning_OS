@@ -51,7 +51,13 @@ The owner edits it in place and releases one item ("Release now") or many (Relea
 8. Not instant-releasable: disputed/incomplete questions, concept identity changes (stricter confirmation).
 PR C (later): the same edit/release pattern for concepts, notes, prerequisite and parent links.
 
-## Open checks before coding
-- How `catalog_concepts` rows map to accepted identities, and how a concept is marked admin-preview.
-- Whether the learner catalogue snapshot requires at least one source per question.
-- The attempt table that stores confidence, and how re-marking is replayed.
+## Open checks — resolved 2026-12-11 (ADR-200)
+- Concepts: `catalog_concepts` has no audience flag. A concept is Admin-only when every question linking it is
+  `admin_preview` (`adminPreviewOnlyConceptIds`, ADR-151). Promote adds a row per missing identity from its accepted
+  document (label, aliases, subjects).
+- Sources: yes — `validateCatalog` (run on every catalogue read, admin_preview checked as retired) required a source,
+  approved reviews and PYQ exam/year. ADR-200 adds a narrow recalled exemption that can never reach `published`;
+  exam/year come from the document's first `recalledIn` entry.
+- Confidence and re-marking: still open; belongs to steps 3–5 (check `/answer-confidence` storage before step 4).
+
+PR A step 1 built (promote route + teaching table, migration 0013). Next: step 3 (answer screen serves teaching).

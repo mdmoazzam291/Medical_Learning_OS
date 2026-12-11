@@ -1061,5 +1061,8 @@
   ],
   "cloudflare/d1-content/0012_recalled_question_drafts.sql": [
     "cloudflare"
+  ],
+  "cloudflare/d1-content/0013_recalled_question_teaching.sql": [
+    "cloudflare"
   ]
 }

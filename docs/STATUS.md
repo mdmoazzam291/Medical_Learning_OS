@@ -9,6 +9,12 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-11 — Recalled questions: promote to Admin preview (ADR-200, Claude)
+- Branch `feat/learner-preview-recalled` (from `main` `e76c3d6`). PR A step 1 of the recalled learner-preview design.
+- Added: migration 0013 `catalog_question_teaching`; `src/domain/recalled-release.js`; `src/adapters/d1-recalled-release.js`; route `POST /owner-api/nmc-preview/recalled-questions/promote`; narrow recalled exemption in `validateCatalog` (never publishable); tests `tests/recalled-release.test.js`.
+- Verified locally (Node 22.23; CI uses 24): `npm test` 2,018/2,018, `npm run check` pass.
+- Not done: migration 0013 not applied to live D1; promote not run; learner answer screen (step 3) onward.
+
 
 ### 2026-12-05 — Private repository on GitHub Free: CI budget and safeguards (ADR-192, Claude)
 - Owner: stay on Free while maximising privacy; one PR with the changes below (02:12 IST).
