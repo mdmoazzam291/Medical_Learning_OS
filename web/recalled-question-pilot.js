@@ -38,7 +38,7 @@ const RELEASE_ALL = 'RELEASE TO ALL LEARNERS';
 export function releaseTrayMarkup(state) {
   const q = state.queue, item = (x, btn) => '<li><span class="muted">' + e(x.label || '') + '</span> ' + e(x.stem) + (btn || '') + '</li>';
   return '<section class="rq-tray"><h4>Learner release</h4>' +
-    '<p>' + e(q.releasedTotal) + ' released to learners · ' + e(q.ready.length) + ' checked and ready · ' + e(q.notChecked.length) + ' not checked yet.</p>' +
+    '<p>' + e(q.releasedTotal) + ' released to learners · ' + e(q.ready.length) + ' checked and ready · ' + e(q.notChecked.length) + ' not checked yet' + (Array.isArray(q.imageNeedsReplacing) && q.imageNeedsReplacing.length ? ' · ' + e(q.imageNeedsReplacing.length) + ' blocked: image needs replacing' : '') + '.</p>' +
     '<p><button type="button" data-rq-promote>Move new questions into my Study screens</button> <span class="muted">(Admin preview only; learners see nothing)</span></p>' +
     (q.undoable.length ? '<h5>Released in the last 10 minutes</h5><ul>' + q.undoable.map((x) => item(x, ' <button type="button" data-rq-undo="' + e(x.questionVersionId) + '">Undo</button>')).join('') + '</ul>' : '') +
     (q.ready.length ? '<h5>Checked by you — ready to release</h5><ul>' + q.ready.map((x) => item(x, ' <button type="button" data-rq-release="' + e(x.questionVersionId) + '">Release to all learners</button>')).join('') + '</ul>' +

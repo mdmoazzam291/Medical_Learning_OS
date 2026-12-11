@@ -26,6 +26,7 @@ import { adminPreviewOnlyConceptIds } from '../domain/content-library.js';
 import { conceptWatchFor } from '../domain/concept-watch.js';
 import { recalledTeachingView, worthReviewing } from '../domain/recalled-release.js';
 import { readRecalledTeaching, readRecalledImages, readRecalledCheck } from '../adapters/d1-recalled-release.js';
+import { questionImagesWithFlags } from '../adapters/d1-recalled-image-flags.js';
 import { recordMemoryJudgment, startRecommendationSession, conceptEvidence, mistakeEvidence, fsrsShadowEvidence, schedulePolicyOutcomes, recommendationOutcomes, studyNowIntegrity } from '../adapters/d1-study-evidence.js';
 import { buildFsrsShadowSchedule, FSRS_SHADOW_ENGINE } from '../domain/fsrs-shadow-schedule.js';
 import { preparationQuestionScope } from '../domain/preparation-pathways.js';
@@ -1232,7 +1233,8 @@ export async function handleStudyRequest(request, deps) {
             const raw = await readRecalledTeaching(db, q.questionVersionId);
             extra.recalledEdit = { questionId: q.questionId, version: q.version, stem: q.stem, options: q.options.map((o) => ({ optionId: o.optionId, text: o.text })),
               answerOptionId: q.answerOptionId, explanation: q.explanation, keyPoint: raw.keyPoint, whyCorrect: raw.whyCorrect, distractors: raw.distractors, taskType: raw.taskType,
-              questionVersionId: q.questionVersionId, check: await readRecalledCheck(db, q.questionVersionId) };
+              questionVersionId: q.questionVersionId, check: await readRecalledCheck(db, q.questionVersionId),
+              images: await questionImagesWithFlags(db, q.questionVersionId) };
           }
         } catch { console.warn(JSON.stringify({ event: 'recalled_teaching_deferred', code: 'recalled_teaching_read_failed' })); }
       }

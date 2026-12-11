@@ -215,7 +215,7 @@ function recalledEditSheet(receipt) {
     '<button type="button" class="secondary" data-action="recalled-check" data-qv="' + escape(d.questionVersionId) + '" data-checked="' + (!check.checked) + '"' + (state.checkBusy ? ' disabled' : '') + '>' + (check.checked ? 'Remove my check' : "I've checked this version") + '</button>' +
     ' <button type="button" class="text-button" data-action="recalled-history" data-question-id="' + escape(d.questionId) + '">Version history</button>' +
     (history ? '<ol class="recalled-history">' + history.map(v => '<li>Version ' + escape(v.version) + ' · ' + escape(v.status === 'admin_preview' ? 'current (Admin preview)' : v.status) + ' · ' + escape(v.reason) + '</li>').join('') + '</ol>' : '') + '</div>';
-  return checkBlock + '<details class="recalled-edit"' + (state.editOpen ? ' open' : '') + '><summary>Edit this question (Admin)</summary>' +
+  return checkBlock + recalledImageFlags(d) + '<details class="recalled-edit"' + (state.editOpen ? ' open' : '') + '><summary>Edit this question (Admin)</summary>' +
     '<form id="recalled-edit-form" data-question-id="' + escape(d.questionId) + '" data-version="' + escape(d.version) + '">' +
     '<p class="muted">Saves version ' + escape(d.version + 1) + ' for Admin preview. Learners see nothing until you release it.</p>' +
     field('Question', 'stem', d.stem, 4) +
@@ -228,6 +228,45 @@ function recalledEditSheet(receipt) {
     '<label>Reason for the change (one line, required)<input name="reason" required minlength="10" maxlength="300"></label>' +
     '<button class="primary" type="submit"' + (state.editBusy ? ' disabled' : '') + '>Save new version</button>' +
     (state.editError ? '<p role="alert">' + escape(state.editError) + '</p>' : '') + '</form></details>';
+}
+
+// ADR-206: per-image "needs replacing" flag (third-party artwork, watermarks). Blocks release until replaced.
+function recalledImageFlags(d) {
+  const images = Array.isArray(d.images) ? d.images : [];
+  if (!images.length) return '';
+  const flags = state.imageFlags || {};
+  const rows = images.map(im => {
+    const flagged = Object.prototype.hasOwnProperty.call(flags, im.assetPath) ? flags[im.assetPath] : im.needsReplacing;
+    const name = (im.role === 'prompt' ? 'Question image ' : 'Explanation image ') + (im.position + 1);
+    return '<li><strong>' + escape(name) + '</strong> · ' + (flagged ? 'needs replacing — release is blocked' : 'OK to use') +
+      ' <button type="button" class="secondary" data-action="recalled-image-flag" data-path="' + escape(im.assetPath) + '" data-flagged="' + (!flagged) + '"' + (state.imageBusy ? ' disabled' : '') + '>' + (flagged ? 'Clear flag' : 'Needs replacing') + '</button>' +
+      (flagged ? ' <label class="text-button">Upload replacement<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-replace-image="' + escape(im.assetPath) + '" hidden></label>' : '') + '</li>';
+  }).join('');
+  return '<div class="recalled-image-flags"><p class="muted">Images (Admin). Mark any image that is someone else\'s artwork or carries a watermark; it cannot be released until you upload your own or an openly licensed replacement.</p><ul>' + rows + '</ul></div>';
+}
+
+async function toggleImageFlag(button) {
+  if (state.imageBusy) return;
+  state.imageBusy = true; render();
+  try {
+    const r = await owner.recalledImageFlag({ assetPath: button.dataset.path, flagged: button.dataset.flagged === 'true' });
+    state.imageFlags = { ...(state.imageFlags || {}), [r.assetPath]: r.needsReplacing };
+    announce(r.needsReplacing ? 'Marked as needs replacing. Release is blocked for questions using it.' : 'Flag cleared.');
+  } catch (error) { announce('Not saved (' + (error.code || 'error') + ').'); }
+  state.imageBusy = false; render();
+}
+
+async function replaceImage(input) {
+  const file = input.files?.[0];
+  if (!file || state.imageBusy) return;
+  state.imageBusy = true; render();
+  try {
+    await owner.uploadRecalledImage(input.dataset.replaceImage, file);
+    state.imageFlags = { ...(state.imageFlags || {}), [input.dataset.replaceImage]: false };
+    recalledImageCache.clear();
+    announce('Image replaced. Reload the question to see it.');
+  } catch (error) { announce('Replacement not saved (' + (error.code || 'error') + ').'); }
+  state.imageBusy = false; render();
 }
 
 function signedOut() {
@@ -790,12 +829,18 @@ async function loadRecalledHistory(button) {
   render();
 }
 
+root.addEventListener('change', event => {
+  const input = event.target.closest?.('input[data-replace-image]');
+  if (input) replaceImage(input);
+});
+
 root.addEventListener('click', event => {
   const target = event.target.closest('[data-action]');
   if (!target) return;
   event.preventDefault();
   if (target.dataset.action === 'recalled-check') { toggleRecalledCheck(target); return; }
   if (target.dataset.action === 'recalled-history') { loadRecalledHistory(target); return; }
+  if (target.dataset.action === 'recalled-image-flag') { toggleImageFlag(target); return; }
   if (target.dataset.action === 'browse-questions') {
     const browser = root.querySelector('.question-browser-list');
     if (browser) browser.open = true;
