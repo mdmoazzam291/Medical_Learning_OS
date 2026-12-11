@@ -1070,5 +1070,8 @@
   ],
   "cloudflare/d1-content/0015_recalled_question_checks.sql": [
     "cloudflare"
+  ],
+  "cloudflare/d1-content/0016_recalled_question_releases.sql": [
+    "cloudflare"
   ]
 }

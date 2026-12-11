@@ -144,3 +144,77 @@ export async function setRecalledCheck(db, { questionVersionId, checked, actor, 
   }
   return { contractId: 'recalled-question-check-v1', questionVersionId, ...(await readRecalledCheck(db, questionVersionId)) };
 }
+
+// ADR-204: release to all learners. Every version must be the current Admin-preview recalled version, checked by
+// the owner (latest check event), from a practice-eligible upload. All-or-nothing: any refusal writes nothing.
+export const RELEASE_ALL_CONFIRMATION = 'RELEASE TO ALL LEARNERS';
+export const UNDO_WINDOW_MS = 10 * 60 * 1000;
+const QV_ID = /^UPYQ-[0-9a-f]{6,34}@[1-9][0-9]{0,5}$/;
+async function releaseState(db, qv) {
+  const r = await db.prepare('SELECT action, recorded_at FROM content_recalled_question_release_events WHERE question_version_id = ? ORDER BY id DESC LIMIT 1').bind(qv).first();
+  return r ?? null;
+}
+export async function releaseRecalledQuestions(db, { questionVersionIds, confirm, actor, now }) {
+  if (!Array.isArray(questionVersionIds) || !questionVersionIds.length || questionVersionIds.length > PROMOTE_LIMIT
+    || questionVersionIds.some((x) => typeof x !== 'string' || !QV_ID.test(x)) || new Set(questionVersionIds).size !== questionVersionIds.length) fail('recalled_release_invalid');
+  if (confirm !== (questionVersionIds.length === 1 ? 'release' : RELEASE_ALL_CONFIRMATION)) fail('recalled_release_confirmation_required');
+  const refused = [];
+  for (const qv of questionVersionIds) {
+    const q = await db.prepare('SELECT question_id, version, status, provenance FROM catalog_questions WHERE question_version_id = ?').bind(qv).first();
+    if (!q) { refused.push({ id: qv, reason: 'not_found' }); continue; }
+    const latest = (await db.prepare('SELECT max(version) v FROM catalog_questions WHERE question_id = ?').bind(q.question_id).first()).v;
+    const sources = (await db.prepare('SELECT count(*) n FROM catalog_question_sources WHERE question_version_id = ?').bind(qv).first()).n;
+    if (q.version !== latest || q.status !== 'admin_preview' || JSON.parse(q.provenance).kind !== 'recalled_pyq' || sources) { refused.push({ id: qv, reason: 'not_current_preview' }); continue; }
+    if (!(await readRecalledCheck(db, qv)).checked) { refused.push({ id: qv, reason: 'not_checked' }); continue; }
+    const d = await db.prepare('SELECT practice_eligible FROM content_recalled_question_drafts WHERE question_id = ?').bind(q.question_id).first();
+    if (d?.practice_eligible !== 1) refused.push({ id: qv, reason: 'not_practice_eligible' });
+  }
+  if (refused.length) return { status: 'recalled_release_refused', error: 'recalled_release_refused', refused };
+  const at = now.toISOString();
+  const current = await readCatalogFresh(db);
+  const ids = new Set(questionVersionIds);
+  const body = { ...current.body, questions: current.body.questions.map((x) => (ids.has(x.questionVersionId) ? { ...x, status: 'published', publishedAt: at } : x)) };
+  try { validateCatalog({ ...body, questions: body.questions.map((x) => (x.status === 'admin_preview' ? { ...x, status: 'retired' } : x)) }); }
+  catch { fail('recalled_promote_catalog_invalid'); }
+  await db.batch([
+    ...questionVersionIds.flatMap((qv) => [
+      db.prepare("UPDATE catalog_questions SET status = 'published', published_at = ? WHERE question_version_id = ? AND status = 'admin_preview'").bind(at, qv),
+      db.prepare("INSERT INTO content_recalled_question_release_events (question_version_id, action, actor_id, recorded_at) VALUES (?, 'released', ?, ?)").bind(qv, actor, at)]),
+    db.prepare('UPDATE catalog_meta SET version = version + 1, updated_at = ? WHERE id = 1').bind(at),
+  ]);
+  return { status: 'recalled_released', released: questionVersionIds, undoUntil: new Date(now.getTime() + UNDO_WINDOW_MS).toISOString() };
+}
+
+// Undo within 10 minutes: back to Admin preview. Attempts learners made meanwhile stay tied to this version.
+export async function undoRecalledRelease(db, { questionVersionId, actor, now }) {
+  if (typeof questionVersionId !== 'string' || !QV_ID.test(questionVersionId)) fail('recalled_release_invalid');
+  const last = await releaseState(db, questionVersionId);
+  const q = await db.prepare('SELECT status FROM catalog_questions WHERE question_version_id = ?').bind(questionVersionId).first();
+  if (!last || last.action !== 'released' || q?.status !== 'published') fail('recalled_undo_not_available');
+  if (now.getTime() - Date.parse(last.recorded_at) > UNDO_WINDOW_MS) fail('recalled_undo_expired');
+  const at = now.toISOString();
+  await db.batch([
+    db.prepare("UPDATE catalog_questions SET status = 'admin_preview' WHERE question_version_id = ? AND status = 'published'").bind(questionVersionId),
+    db.prepare("INSERT INTO content_recalled_question_release_events (question_version_id, action, actor_id, recorded_at) VALUES (?, 'undone', ?, ?)").bind(questionVersionId, actor, at),
+    db.prepare('UPDATE catalog_meta SET version = version + 1, updated_at = ? WHERE id = 1').bind(at),
+  ]);
+  return { status: 'recalled_release_undone', questionVersionId };
+}
+
+// The release tray: current Admin-preview recalled versions (checked or not) and releases still undoable.
+export async function recalledReleaseQueue(db, { now }) {
+  const rows = await all(db, `SELECT q.question_version_id qv, q.question_id id, q.version, substr(q.stem, 1, 140) stem, t.label,
+      (SELECT action FROM content_recalled_question_check_events c WHERE c.question_version_id = q.question_version_id ORDER BY c.id DESC LIMIT 1) chk
+    FROM catalog_questions q JOIN catalog_question_teaching t ON t.question_version_id = q.question_version_id
+    WHERE q.status = 'admin_preview' AND json_extract(q.provenance, '$.kind') = 'recalled_pyq' ORDER BY q.question_id LIMIT 500`);
+  const since = new Date(now.getTime() - UNDO_WINDOW_MS).toISOString();
+  const recent = await all(db, `SELECT e.question_version_id qv, e.recorded_at at, substr(q.stem, 1, 140) stem FROM content_recalled_question_release_events e
+    JOIN catalog_questions q ON q.question_version_id = e.question_version_id
+    WHERE e.action = 'released' AND e.recorded_at >= ? AND q.status = 'published'
+      AND e.id = (SELECT max(id) FROM content_recalled_question_release_events x WHERE x.question_version_id = e.question_version_id) ORDER BY e.id DESC`, since);
+  const released = (await db.prepare("SELECT count(*) n FROM catalog_questions WHERE status = 'published' AND json_extract(provenance, '$.kind') = 'recalled_pyq'").first()).n;
+  return { contractId: 'recalled-release-queue-v1', releasedTotal: released,
+    ready: rows.filter((r) => r.chk === 'checked').map((r) => ({ questionVersionId: r.qv, label: r.label, stem: r.stem })),
+    notChecked: rows.filter((r) => r.chk !== 'checked').map((r) => ({ questionVersionId: r.qv, label: r.label, stem: r.stem })),
+    undoable: recent.map((r) => ({ questionVersionId: r.qv, stem: r.stem, undoUntil: new Date(Date.parse(r.at) + UNDO_WINDOW_MS).toISOString() })) };
+}

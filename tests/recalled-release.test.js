@@ -28,11 +28,12 @@ test('ADR-200 entry: takes exam, year and label from the document and holds back
   assert.equal(recalledCatalogEntry(sampleDoc({ questionImages: [], concepts: [] }), { actor: ADMIN, now: NOW }).skip, 'primary_concept_missing');
 });
 
-test('ADR-200 validator: a recalled question without sources may be Admin preview but never verified or published', () => {
+test('ADR-200/204 validator: a recalled question without sources may be Admin preview or published, never in review', () => {
   const { question } = recalledCatalogEntry(sampleDoc({ questionImages: [] }), { actor: ADMIN, now: NOW });
   const cat = (q) => ({ schemaVersion: 1, concepts: [{ conceptId: q.conceptLinks[0].conceptId, label: 'X', aliases: [], subjectTags: [] }], sources: [], questions: [q] });
   assert.doesNotThrow(() => validateCatalog(cat({ ...question, status: 'retired' })));
-  assert.throws(() => validateCatalog(cat({ ...question, status: 'published' })), /owner release/);
+  assert.doesNotThrow(() => validateCatalog(cat({ ...question, status: 'published' })), 'ADR-204: published only via the owner release route');
+  assert.throws(() => validateCatalog(cat({ ...question, status: 'verified', publishedAt: null })), /owner release/);
   assert.throws(() => validateCatalog(cat({ ...question, status: 'retired', provenance: { kind: 'original', exam: null, year: null, evidence: 'x' } })), /known sources/);
 });
 

@@ -33,10 +33,25 @@ export function questionMarkup(q, s) {
   return out + '<p><button type="button" data-rq-next>Next question</button></p></article>';
 }
 
+// ADR-204: move eligible questions into the Admin's Study screens, then release checked versions to all learners.
+const RELEASE_ALL = 'RELEASE TO ALL LEARNERS';
+export function releaseTrayMarkup(state) {
+  const q = state.queue, item = (x, btn) => '<li><span class="muted">' + e(x.label || '') + '</span> ' + e(x.stem) + (btn || '') + '</li>';
+  return '<section class="rq-tray"><h4>Learner release</h4>' +
+    '<p>' + e(q.releasedTotal) + ' released to learners · ' + e(q.ready.length) + ' checked and ready · ' + e(q.notChecked.length) + ' not checked yet.</p>' +
+    '<p><button type="button" data-rq-promote>Move new questions into my Study screens</button> <span class="muted">(Admin preview only; learners see nothing)</span></p>' +
+    (q.undoable.length ? '<h5>Released in the last 10 minutes</h5><ul>' + q.undoable.map((x) => item(x, ' <button type="button" data-rq-undo="' + e(x.questionVersionId) + '">Undo</button>')).join('') + '</ul>' : '') +
+    (q.ready.length ? '<h5>Checked by you — ready to release</h5><ul>' + q.ready.map((x) => item(x, ' <button type="button" data-rq-release="' + e(x.questionVersionId) + '">Release to all learners</button>')).join('') + '</ul>' +
+      (q.ready.length > 1 ? '<label>Release all ' + e(q.ready.length) + ': type <b>' + RELEASE_ALL + '</b> <input data-rq-confirm autocomplete="off"></label> <button type="button" data-rq-release-all>Release all</button>' : '') : '<p>No checked questions yet. Answer a question in Study and tap “I’ve checked this version”.</p>') +
+    (state.pendingRelease ? '<p role="alert">Release “' + e(state.pendingRelease.stem) + '” to all learners? <button type="button" data-rq-release-yes>Yes, release</button> <button type="button" data-rq-release-no>Cancel</button></p>' : '') +
+    '</section>';
+}
+
 export function pilotMarkup(state) {
   const subjects = state.subjects || [];
   return '<h3>Recalled questions (pilot)</h3><p>Admin only; not published. Teaching notes are internal drafts.</p>' +
     '<label>Upload question file (.json) <input type="file" accept=".json,application/json" data-rq-file multiple></label>' +
+    (state.queue ? releaseTrayMarkup(state) : '') +
     (state.images ? '<label>Upload images (IMG-….jpeg etc., file names unchanged) <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-rq-images multiple></label>' +
       '<p>Images: ' + e(state.images.uploaded) + ' of ' + e(state.images.referenced) + ' uploaded' + (state.images.missing?.length ? ' · missing: ' + e(state.images.missing.slice(0, 5).map((p) => p.replace('assets/', '')).join(', ')) + (state.images.missing.length > 5 ? '…' : '') : '') + '</p>' : '') +
     '<p role="status">' + e(state.message || '') + '</p>' +
@@ -46,13 +61,20 @@ export function pilotMarkup(state) {
 }
 
 // ADR-201: uploadImage(assetPath, file) and imageStatus() are optional; without them the image controls are hidden.
-export function mountRecalledPilot({ root, load, stage, uploadImage = null, imageStatus = null, random = Math.random }) {
-  let state = { images: null, subjects: [], subject: null, list: [], question: null, confidence: null, choice: null, showAll: false, message: '' }, disposed = false;
+export function mountRecalledPilot({ root, load, stage, uploadImage = null, imageStatus = null, queue = null, promote = null, release = null, undo = null, random = Math.random }) {
+  let state = { images: null, queue: null, pendingRelease: null, busy: false, subjects: [], subject: null, list: [], question: null, confidence: null, choice: null, showAll: false, message: '' }, disposed = false;
   const render = () => { if (!disposed) root.innerHTML = pilotMarkup(state); };
   async function refresh() {
     try { state.subjects = (await load({})).subjects; } catch (err) { state.message = 'Could not load (' + (err?.code || err?.message || 'error') + ').'; }
     if (imageStatus) { try { state.images = await imageStatus(); } catch { state.images = null; } }
+    if (queue) { try { state.queue = await queue(); } catch { state.queue = null; } }
     render();
+  }
+  const errText = (err) => err?.code === 'recalled_release_refused' ? 'Some were not ready (check each version first). The list is refreshed.' : (err?.code || err?.message || 'error');
+  async function act(fn, done) {
+    if (state.busy) return; state.busy = true; state.message = 'Working…'; render();
+    try { state.message = done(await fn()); } catch (err) { state.message = 'Not done: ' + errText(err); }
+    state.busy = false; state.pendingRelease = null; await refresh();
   }
   async function uploadImages(files) {
     let stored = 0; const failed = [];
@@ -92,6 +114,19 @@ export function mountRecalledPilot({ root, load, stage, uploadImage = null, imag
     const s = ev.target.closest('[data-rq-subject]'); if (s) return pickSubject(s.getAttribute('data-rq-subject'));
     const c = ev.target.closest('[data-rq-choose]'); if (c && state.confidence && !state.choice) { state.choice = c.getAttribute('data-rq-choose'); return render(); }
     if (ev.target.closest('[data-rq-next]')) return next();
+    if (ev.target.closest('[data-rq-promote]') && promote) return act(promote, (r) => 'Moved ' + r.promoted.length + ' into your Study screens' + (r.skipped.length ? '; ' + r.skipped.length + ' waiting (' + [...new Set(r.skipped.map((x) => x.reason))].join(', ') + ')' : '') + '.');
+    const rel = ev.target.closest('[data-rq-release]');
+    if (rel && release) { const id = rel.getAttribute('data-rq-release'); state.pendingRelease = { id, stem: state.queue.ready.find((x) => x.questionVersionId === id)?.stem || id }; return render(); }
+    if (ev.target.closest('[data-rq-release-no]')) { state.pendingRelease = null; return render(); }
+    if (ev.target.closest('[data-rq-release-yes]') && state.pendingRelease) { const id = state.pendingRelease.id; return act(() => release([id], 'release'), () => 'Released to all learners. You can undo for 10 minutes.'); }
+    if (ev.target.closest('[data-rq-release-all]') && release) {
+      const typed = root.querySelector('[data-rq-confirm]')?.value || '';
+      if (typed !== RELEASE_ALL) { state.message = 'Type ' + RELEASE_ALL + ' exactly to release all.'; return render(); }
+      const ids = state.queue.ready.map((x) => x.questionVersionId);
+      return act(() => release(ids, RELEASE_ALL), (r) => 'Released ' + r.released.length + ' to all learners. You can undo each for 10 minutes.');
+    }
+    const u = ev.target.closest('[data-rq-undo]');
+    if (u && undo) return act(() => undo(u.getAttribute('data-rq-undo')), () => 'Undone: back to Admin preview.');
   };
   const change = (ev) => {
     if (ev.target.matches('[data-rq-file]') && ev.target.files?.length) return upload([...ev.target.files]);

@@ -1,7 +1,7 @@
 // ADR-199: Admin-only recalled PYQ pilot. Upload checked question documents; list by subject; read one.
 // Nothing here reaches learners or the published catalogue.
 import { validateRecalledQuestion, RecalledQuestionError } from '../domain/recalled-question.js';
-import { promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck } from '../adapters/d1-recalled-release.js';
+import { promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck, releaseRecalledQuestions, undoRecalledRelease, recalledReleaseQueue } from '../adapters/d1-recalled-release.js';
 import { checkImageUpload, objectKey, MAX_IMAGE_BYTES } from '../domain/recalled-images.js';
 
 const sha256Hex = async (bytes) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -88,6 +88,24 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
       if (e instanceof RecalledReleaseError) fail(e.code === 'recalled_check_not_found' ? 404 : e.code === 'recalled_check_stale' ? 409 : 400, e.code);
       if (e?.status) throw e;
       fail(503, 'recalled_check_unavailable');
+    }
+  }
+  // ADR-204: release tray. Release needs the owner's check on that exact version; undo within 10 minutes.
+  if (sub === '/recalled-questions/release-queue' && request.method === 'GET') {
+    if (url.search) fail(400, 'query_not_supported');
+    try { return respond(200, await recalledReleaseQueue(db, { now })); } catch (e) { if (e?.status) throw e; fail(503, 'recalled_release_unavailable'); }
+  }
+  if ((sub === '/recalled-questions/release' || sub === '/recalled-questions/undo-release') && request.method === 'POST') {
+    const body = await jsonBody(request, 16 * 1024);
+    const release = sub.endsWith('/release');
+    if (!body || Object.keys(body).sort().join() !== (release ? 'confirm,questionVersionIds' : 'questionVersionId')) fail(400, 'recalled_release_invalid');
+    try {
+      const r = release ? await releaseRecalledQuestions(db, { ...body, actor, now }) : await undoRecalledRelease(db, { ...body, actor, now });
+      return respond(r.status === 'recalled_release_refused' ? 409 : 200, r);
+    } catch (e) {
+      if (e instanceof RecalledReleaseError) fail(['recalled_release_invalid', 'recalled_release_confirmation_required'].includes(e.code) ? 400 : 409, e.code);
+      if (e?.status) throw e;
+      fail(503, 'recalled_release_unavailable');
     }
   }
   if (sub === '/recalled-questions/history' && request.method === 'GET') {

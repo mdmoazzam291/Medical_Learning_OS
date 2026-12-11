@@ -14,7 +14,8 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Added: `src/domain/recalled-edit.js`; edit and history routes; tests `tests/recalled-edit.test.js`. `npm test` 2,028/2,028, `npm run check` pass.
 - Edit sheet on the Study answer screen (Admin only, server-decided; catalogue values so no trace mark is saved). Hardened a step-3 test that could pass without its attempt row. `npm test` 2,028/2,028, `npm run check` and the public-home browser check (local Chrome, 2/2) pass.
 - ADR-203: owner's "I've checked this" mark (migration 0015, append-only) and version history in the Study Admin area. `npm test` 2,028/2,028, `npm run check`, public-home browser check pass.
-- Not done: release tray (awaiting the owner's release rule), undo, hide, re-marking, View as learner; nothing seen on a device. No PR yet.
+- ADR-204 release to all learners (owner check required, confirmations, 10-minute undo; migration 0016) and Admin tray with promote button. ADR-205 records concept retest option B (not built). `npm test` 2,029/2,029, `npm run check`, public-home and content-coverage browser checks pass.
+- Not done: edit of released questions, re-marking, hide, View as learner, concept retest; nothing seen on a device.
 
 ## 2026-12-11 — Recalled-question images (ADR-201, Claude)
 - Branch `feat/recalled-question-images`, stacked on `feat/learner-preview-recalled` (#592). Design step 7.
