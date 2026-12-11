@@ -160,6 +160,19 @@ function conceptWatchFeedback(receipt) {
     (mis ? '<ul>' + mis + '</ul>' : '') + (conf ? '<ul>' + conf + '</ul>' : '') + '</div>';
 }
 
+// ADR-200: recalled-question teaching after an answer. Never names how the text was made.
+function recalledTeachingFeedback(receipt) {
+  const t = receipt?.recalledTeaching;
+  if (t?.contractId !== 'recalled-teaching-v1') return '';
+  const opt = o => '<strong>' + escape((o.optionId || '').toUpperCase()) + (o.text ? '. ' + escape(o.text) : '') + '</strong>';
+  const chosen = t.chosenWrong ? '<div class="recalled-chosen"><h3>Why your choice is wrong</h3><p>' + opt(t.chosenWrong) + (t.chosenWrong.whyWrong ? ' — ' + escape(t.chosenWrong.whyWrong) : '') + '</p></div>' : '';
+  const others = (Array.isArray(t.otherOptions) ? t.otherOptions : []).filter(o => o.whyWrong).map(o => '<li>' + opt(o) + ' — ' + escape(o.whyWrong) + '</li>').join('');
+  return '<div class="recalled-teaching"><span class="eyebrow">' + escape(t.label) + '</span><p class="muted">' + escape(t.keyNote) + '</p>' +
+    (t.keyPoint ? '<p class="recalled-key-point"><strong>Key point:</strong> ' + escape(t.keyPoint) + '</p>' : '') + chosen +
+    (t.whyCorrect ? '<p><strong>Why the answer is right:</strong> ' + escape(t.whyCorrect) + '</p>' : '') +
+    (others ? '<details><summary>Other options</summary><ul>' + others + '</ul></details>' : '') + '</div>';
+}
+
 function signedOut() {
   return guestPage('study', location.pathname + location.search);
 }
@@ -305,9 +318,9 @@ function studyView() {
   const canonicalTeaching = answered ? canonicalTeachingFeedback(receipt) : null;
   const cueCopy = answered ? (receipt?.revisionCues || session.revisionCues || []).map(c => '<details><summary>Revision cue · not full-question evidence</summary><p>' + escape(c.stem) + '</p></details>').join('') : '';
   const answerExplanation = answered
-    ? canonicalTeaching || (
+    ? recalledTeachingFeedback(receipt) + (canonicalTeaching || (
         '<div><h2>Reasoning</h2><p>' + escape(receipt.explanation || '') + '</p></div>'
-      ) + conceptWatchFeedback(receipt)
+      ) + conceptWatchFeedback(receipt))
     : '';
   const visualEvidence = answered && receipt?.visualDetection
     ? '<div class="visual-evidence-status"><strong>Visual recognition evidence saved.</strong><span>Image-specific evidence is stored separately from your scored question attempt.</span></div>'

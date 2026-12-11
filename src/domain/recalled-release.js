@@ -43,3 +43,20 @@ export function catalogConceptFromIdentity(conceptId, accepted) {
   if (!label) return null;
   return { conceptId, label, aliases: clean(accepted.aliases).filter((a) => a !== label), subjectTags: clean(accepted.classification?.subjects) };
 }
+
+// ADR-200 step 3: what the answer screen shows after a recalled question is answered. Built from the stored
+// teaching row; the selected option's "why wrong" is pulled out so the learner sees their own error first.
+// `method` never leaves the server, and nothing here says how the text was made.
+export function recalledTeachingView(t, { selectedOptionId, answerOptionId, options }) {
+  if (!t) return null;
+  const text = (id) => options.find((o) => o.optionId === id)?.text ?? null;
+  const wrong = new Map(t.distractors.map((d) => [d.option, d.whyWrong]));
+  const chosenWrong = selectedOptionId !== answerOptionId ? { optionId: selectedOptionId, text: text(selectedOptionId), whyWrong: wrong.get(selectedOptionId) ?? null } : null;
+  return {
+    contractId: 'recalled-teaching-v1', label: t.label, recalledIn: t.recalledIn,
+    keyNote: t.keyStatus === 'ai_check_agrees' ? 'Recalled key, checked against the explanation; not an official key.' : 'Recalled key; not verified.',
+    keyPoint: t.keyPoint, whyCorrect: t.whyCorrect, chosenWrong,
+    otherOptions: t.distractors.filter((d) => d.option !== selectedOptionId).map((d) => ({ optionId: d.option, text: text(d.option), whyWrong: d.whyWrong })),
+    taskType: t.taskType,
+  };
+}

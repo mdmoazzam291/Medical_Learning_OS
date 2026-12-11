@@ -73,3 +73,39 @@ test('ADR-200 route: promote is idempotent, Admin-only in the library and keeps 
   const t = await readRecalledTeaching(d1, q1.id + '@1');
   assert.equal(t.label, 'Recalled · INI-CET 2021'); assert.equal(t.keyPoint, 'Remember one.'); assert.equal('method' in t, false);
 });
+
+import { recalledTeachingView } from '../src/domain/recalled-release.js';
+import { setup, clock, QV } from './helpers/study-route-fixture.js';
+import { startSession } from '../src/adapters/d1-study.js';
+
+test('ADR-200 step 3 view: the chosen wrong option comes first and nothing names how the text was made', () => {
+  const t = { label: 'Recalled · INI-CET 2021', recalledIn: [{ exam: 'INI-CET', years: ['2021'] }], keyStatus: 'recalled_unverified', keyPoint: 'K', whyCorrect: 'W',
+    distractors: [{ option: 'b', whyWrong: 'Not b.' }, { option: 'c', whyWrong: 'Not c.' }], taskType: 'recall' };
+  const options = [{ optionId: 'a', text: 'A' }, { optionId: 'b', text: 'B' }, { optionId: 'c', text: 'C' }];
+  const v = recalledTeachingView(t, { selectedOptionId: 'b', answerOptionId: 'a', options });
+  assert.deepEqual(v.chosenWrong, { optionId: 'b', text: 'B', whyWrong: 'Not b.' });
+  assert.deepEqual(v.otherOptions.map((o) => o.optionId), ['c']);
+  assert.equal(v.keyNote, 'Recalled key; not verified.');
+  assert.doesNotMatch(JSON.stringify(v), /ai|draft|method/i);
+  assert.equal(recalledTeachingView(t, { selectedOptionId: 'a', answerOptionId: 'a', options }).chosenWrong, null);
+  assert.equal(recalledTeachingView(null, { selectedOptionId: 'a', answerOptionId: 'a', options }), null);
+});
+
+test('ADR-200 step 3 route: answering a recalled Admin-preview question returns its teaching', async () => {
+  clock.at = new Date('2026-12-11T10:00:00.000Z');
+  const { d1, call } = await setup({ status: 'admin_preview', learner: ADMIN });
+  const q = d1.raw.prepare('SELECT options, answer_option_id FROM catalog_questions WHERE question_version_id = ?').get(QV);
+  const wrong = JSON.parse(q.options).find((o) => o.optionId !== q.answer_option_id).optionId;
+  d1.raw.prepare("UPDATE catalog_questions SET provenance = ? WHERE question_version_id = ?").run(JSON.stringify({ kind: 'recalled_pyq', exam: 'INI-CET', year: 2021, evidence: 'Recalled · INI-CET 2021' }), QV);
+  d1.raw.prepare("INSERT INTO catalog_question_teaching (question_version_id, label, recalled_in, key_status, key_point, why_correct, distractors, task_type, method, created_by) VALUES (?, 'Recalled · INI-CET 2021', ?, 'recalled_unverified', 'Key.', 'Why.', ?, 'recall', 'ai_draft', ?)")
+    .run(QV, JSON.stringify([{ exam: 'INI-CET', years: ['2021'] }]), JSON.stringify([{ option: wrong, whyWrong: 'Not this one.' }]), ADMIN);
+  const sid = crypto.randomUUID();
+  await startSession(d1, { learner: ADMIN, id: sid, ids: [QV], started: clock.at.toISOString(), now: clock.at });
+  const res = await call('POST', `/sessions/${sid}/answer`, { requestId: 'r-recalled', position: 0, optionId: wrong });
+  assert.equal(res.status, 200, JSON.stringify(res.body));
+  assert.equal(res.body.recalledTeaching.label, 'Recalled · INI-CET 2021');
+  assert.equal(res.body.recalledTeaching.chosenWrong.whyWrong, 'Not this one.');
+  assert.equal('recalledTeaching' in (d1.raw.prepare('SELECT receipt FROM study_attempts WHERE request_key = ?').get('r-recalled') ? JSON.parse(d1.raw.prepare('SELECT receipt FROM study_attempts WHERE request_key = ?').get('r-recalled').receipt) : {}), false);
+  const replay = await call('POST', `/sessions/${sid}/answer`, { requestId: 'r-recalled', position: 0, optionId: wrong });
+  assert.equal(replay.body.recalledTeaching.keyPoint, 'Key.');
+});

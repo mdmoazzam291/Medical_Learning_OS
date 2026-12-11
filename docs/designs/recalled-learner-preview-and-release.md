@@ -58,6 +58,6 @@ PR C (later): the same edit/release pattern for concepts, notes, prerequisite an
 - Sources: yes — `validateCatalog` (run on every catalogue read, admin_preview checked as retired) required a source,
   approved reviews and PYQ exam/year. ADR-200 adds a narrow recalled exemption that can never reach `published`;
   exam/year come from the document's first `recalledIn` entry.
-- Confidence and re-marking: still open; belongs to steps 3–5 (check `/answer-confidence` storage before step 4).
+- Confidence: stored per attempt by `recordAnswerConfidence` when `answer_confidence_capture` is on (step 4 needs only the flag for the Admin). Re-marking: open, PR B.
 
-PR A step 1 built (promote route + teaching table, migration 0013). Next: step 3 (answer screen serves teaching).
+PR A steps 1 and 3 built. Next: pre-answer Recalled label in Library/Study, then step 5 (Worth reviewing + retest).

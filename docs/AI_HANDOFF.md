@@ -12,9 +12,9 @@ Checked: 2026-12-04T20:55Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 
 ## Active task — recalled questions in learner screens + edit/release (2026-12-11, Claude)
-- Checked 2026-12-11T12:05Z. Owner: "Go A+B with additions" (16:56 IST). Branch `feat/learner-preview-recalled` from `main` `e76c3d6`. Design: `docs/designs/recalled-learner-preview-and-release.md` (open checks resolved).
-- Done: PR A step 1 (ADR-200): migration 0013 `catalog_question_teaching`, promote route, recalled exemption in `validateCatalog` (never publishable). `npm test` 2,018/2,018 and `npm run check` pass locally (Node 22). Not applied/run on live D1.
-- Exact next action: step 3 — serve teaching fields after an answer in the learner answer screen (Admin preview), then step 4 (confirm where `/answer-confidence` stores confidence). Open the PR when PR A is usable end to end. Each merge, migration and promote run needs the owner's go-ahead.
+- Checked 2026-12-11T12:45Z. Owner: "Go A+B with additions" (16:56 IST). Branch `feat/learner-preview-recalled` from `main` `e76c3d6`. Design: `docs/designs/recalled-learner-preview-and-release.md`.
+- Done (ADR-200): step 1 — migration 0013 `catalog_question_teaching`, promote route, recalled exemption in `validateCatalog` (never publishable); step 3 — answer response `recalledTeaching` + Study answer screen block. `npm test` 2,020/2,020, `npm run check` pass locally (Node 22). Nothing applied/run on live D1; UI not checked on devices.
+- Exact next action: pre-answer "Recalled · exam year" label in Library cards and the Study question (replace the exam-slug origin line for recalled questions), then step 5 (Worth reviewing + 2–3 day concept retest). Then open the PR A pull request. Each merge, migration and promote run needs the owner's go-ahead.
 
 ## Done — recalled PYQ pilot import (2026-12-11, Claude)
 - #590 merged `5763f02` (ADR-198), #591 merged `e76c3d6` (ADR-199); migration 0012 applied to live D1; owner uploaded the Anaesthesia pilot (100 questions, 90 in practice).
