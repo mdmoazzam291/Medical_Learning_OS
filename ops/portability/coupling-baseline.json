@@ -17,15 +17,6 @@
     "github",
     "supabase"
   ],
-  ".github/workflows/load-dataset-staging.yml": [
-    "github",
-    "huggingface",
-    "supabase"
-  ],
-  ".github/workflows/map-dataset-concepts.yml": [
-    "github",
-    "supabase"
-  ],
   ".github/workflows/nmc-hosted-staging-preflight.yml": [
     "supabase"
   ],
@@ -188,9 +179,6 @@
     "supabase"
   ],
   "scripts/live-concept-drafts-http-check.mjs": [
-    "supabase"
-  ],
-  "scripts/load-dataset-staging.py": [
     "supabase"
   ],
   "scripts/medical-relationship-browser-check.js": [
@@ -743,6 +731,9 @@
     "supabase"
   ],
   "supabase/migrations/20261120160000_dataset_concept_matches.sql": [
+    "supabase"
+  ],
+  "supabase/migrations/20261210160000_drop_dataset_staging.sql": [
     "supabase"
   ],
   "supabase/migrations/20261122010000_retire_learning_event_stream_v1.sql": [

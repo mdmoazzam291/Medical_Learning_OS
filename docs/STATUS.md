@@ -42,6 +42,9 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Pushed as draft PR #536; owner-console data wired (`cloudflare/owner-data.js`); Worker bundles (~840 KB). Verified locally: `npm test` 1,942/1,942, `npm run check`.
 - Next: CI green; cutover workflow; merge on go-ahead.
 
+## 2026-12-10 — MedMCQA removed (ADR-196, Claude)
+- Owner decision: no MedMCQA import. Branch `chore/remove-medmcqa`: workflows, scripts, tests and Hugging Face service entry removed; Supabase drop migration added (not applied). `npm test` 2,009/2,009 and `npm run check` pass locally.
+
 ## 2026-12-10 — Prerequisite drafts in D1 (ADR-195, Claude)
 - Branch `feat/prerequisite-drafts-d1`: migration 0010 (not applied), upload/read routes, Admin panel, tests. `npm test` 2,012/2,012 and `npm run check` pass locally. Data (outside the repo): `Concept prerequisite drafts v2.csv` in Drive (3,048 links for the 1,326 inventory concepts, checked by fresh agents with planted wrong links). Not yet: CI, merge, migration, owner upload.
 
