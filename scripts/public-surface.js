@@ -4,7 +4,7 @@ export const publicFiles = Object.freeze([
   'web/nmc-admin-overlay.js',
   'web/nmc-admin-overlay-boot.js',
   'web/nmc-admin-overlay.css',
-  'web/nmc-concept-batch-review.js', 'web/nmc-prerequisite-drafts.js',
+  'web/nmc-concept-batch-review.js', 'web/nmc-prerequisite-drafts.js', 'web/recalled-question-pilot.js',
   'web/nmc-catalogue.html',
   'web/nmc-catalogue.js',
   'web/nmc-catalogue.css',

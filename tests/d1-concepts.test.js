@@ -2,6 +2,7 @@
 // scripts/d1-concepts-parity-db-check.js (PGlite); these tests pin production-only behaviour,
 // race handling, batch size and the routes. Synthetic content and the pinned Physiology pilot batch.
 import test from 'node:test';
+import { sampleDoc } from './helpers/recalled-question-sample.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -227,4 +228,19 @@ test('ADR-195: prerequisite drafts upload validates ids, refuses cycles, and rea
   assert.equal(pv.parent.label, 'Prereq alpha'); assert.deepEqual(pv.children.map((x) => x.label), ['Prereq gamma']);
   assert.equal((await (await call('POST', '/nmc-preview/parent-drafts', { source: 'p v2', links: [{ conceptId: c, parentConceptId: a }] })).json()).links, 1);
   assert.deepEqual((await (await call('GET', '/nmc-preview/prerequisite-drafts?q=prereq%20alpha')).json()).concept.children.map((x) => x.label).sort(), ['Prereq beta', 'Prereq gamma']);
+  // ADR-199 recalled question pilot
+  const q1 = sampleDoc({ concepts: [{ conceptId: a, role: 'primary', fit: 'exact', testedPoint: 'x' }, { conceptId: b, role: 'secondary', fit: 'contains', testedPoint: null }] });
+  const q2 = sampleDoc({ id: 'UPYQ-1111111111aaaaaaaaaa', concepts: [{ conceptId: a, role: 'primary', fit: 'contains', testedPoint: null }], enrichment: { ...q1.enrichment, keyCheck: 'disagrees', keyCheckReason: 'Two options true.' } });
+  const up = await (await call('POST', '/nmc-preview/recalled-questions', { source: 'pilot v1', questions: [q1, q2] })).json();
+  assert.deepEqual([up.questions, up.eligible], [2, 1]);
+  assert.deepEqual(await err(await call('POST', '/nmc-preview/recalled-questions', { source: 'x', questions: [{ ...q1, label: 'Official 2021' }] })), [400, 'recalled_questions_invalid']);
+  assert.deepEqual(await err(await call('POST', '/nmc-preview/recalled-questions', { source: 'x', questions: [sampleDoc({ concepts: [{ conceptId: 'C-00000000-0000-4000-8000-000000000000', role: 'primary', fit: 'exact', testedPoint: null }] })] })), [400, 'recalled_questions_unknown_concepts']);
+  assert.deepEqual((await (await call('GET', '/nmc-preview/recalled-questions')).json()).subjects, [{ subject: 'Anaesthesia', total: 2, eligible: 1 }]);
+  const listed = (await (await call('GET', '/nmc-preview/recalled-questions?subject=Anaesthesia')).json()).questions;
+  assert.deepEqual(listed.map((x) => [x.eligible, x.concept]), [[true, 'Prereq alpha'], [false, 'Prereq alpha']]);
+  const one = (await (await call('GET', '/nmc-preview/recalled-questions?id=' + q1.id)).json()).question;
+  assert.equal(one.askedWithConcept, 2); assert.equal(one.concepts.find((x) => x.role === 'secondary').label, 'Prereq beta'); assert.equal(one.practiceEligible, true);
+  await call('POST', '/nmc-preview/recalled-questions', { source: 'pilot v2', questions: [{ ...q1, concepts: [{ conceptId: b, role: 'primary', fit: 'exact', testedPoint: null }] }] });
+  assert.equal((await (await call('GET', '/nmc-preview/recalled-questions?id=' + q1.id)).json()).question.concepts.length, 1);
+  assert.equal((await call('GET', '/nmc-preview/recalled-questions?id=UPYQ-ffffffffffffffffffff')).status, 404);
 });

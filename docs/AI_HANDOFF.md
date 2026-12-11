@@ -11,7 +11,11 @@ Checked: 2026-12-04T20:55Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Deploy via the Supabase MCP tools or, for edge functions, the manual workflow `deploy-supabase-function.yml` (ADR-140, owner 2026-11-19); do not work around environment permission checks.
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 
-## Active task — concept parent drafts in D1 (2026-12-11, Claude)
+## Active task — recalled PYQ pilot import (2026-12-11, Claude)
+- Checked 2026-12-11T09:40Z. Branch `feat/recalled-question-pilot-import` from `main` `96420a3`; ADR-199; PR for the owner. #590 (ADR-198 contract) still open: rebase whichever merges second (both append to DECISIONS/STATUS).
+- Exact next action: CI → owner merges → apply 0012 to live D1 (go-ahead) → owner uploads the pilot file from Drive in Admin. Then: images in R2 (next PR).
+
+## Earlier task — concept parent drafts in D1 (2026-12-11, Claude)
 - Checked 2026-12-11T03:10Z. #587 merged (`ccaff24`), 0010 applied, 3,048 prerequisite links uploaded by the owner. #588 merged (`78e4d14`); Supabase drop migration not applied yet. Branch `feat/concept-parent-drafts`, ADR-197, PR for the owner.
 - Exact next action: CI → owner merges → apply 0011 → owner uploads `Concept parent drafts v1.csv`.
 

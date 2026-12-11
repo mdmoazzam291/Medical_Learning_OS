@@ -1058,5 +1058,8 @@
   ],
   "web/pwa-register.js": [
     "github"
+  ],
+  "cloudflare/d1-content/0012_recalled_question_drafts.sql": [
+    "cloudflare"
   ]
 }

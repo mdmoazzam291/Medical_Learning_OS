@@ -379,6 +379,7 @@ function dashboardMarkup(data) {
       <section id="owner-learner-preview" class="concept-editor" aria-label="NMC objectives learner preview (Admin only)"></section>
       <section id="owner-concept-batch" class="concept-editor" aria-label="Canonical concept batch review"></section>
       <section id="owner-prerequisite-drafts" class="concept-editor" aria-label="Prerequisite drafts"></section>
+      <section id="owner-recalled-pilot" class="concept-editor" aria-label="Recalled questions pilot"></section>
     </section>
 
     <section id="owner-coverage" class="panel" data-admin-panel="coverage" hidden aria-label="Content Inventory">
