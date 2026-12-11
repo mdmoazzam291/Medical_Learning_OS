@@ -66,8 +66,9 @@ export function mountRecalledPilot({ root, load, stage, uploadImage = null, imag
   const render = () => { if (!disposed) root.innerHTML = pilotMarkup(state); };
   async function refresh() {
     try { state.subjects = (await load({})).subjects; } catch (err) { state.message = 'Could not load (' + (err?.code || err?.message || 'error') + ').'; }
-    if (imageStatus) { try { state.images = await imageStatus(); } catch { state.images = null; } }
-    if (queue) { try { state.queue = await queue(); } catch { state.queue = null; } }
+    if (imageStatus) { try { const im = await imageStatus(); state.images = im && Number.isInteger(im.referenced) && Array.isArray(im.missing) ? im : null; } catch { state.images = null; } }
+    // Show the tray only for a well-formed reply; an outage or an older server leaves it hidden instead of breaking the page.
+    if (queue) { try { const q = await queue(); state.queue = q && ['ready', 'notChecked', 'undoable'].every((k) => Array.isArray(q[k])) ? q : null; } catch { state.queue = null; } }
     render();
   }
   const errText = (err) => err?.code === 'recalled_release_refused' ? 'Some were not ready (check each version first). The list is refreshed.' : (err?.code || err?.message || 'error');
