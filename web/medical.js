@@ -234,6 +234,14 @@ function signedOut() {
   return guestPage('study', location.pathname + location.search);
 }
 
+// ADR-205: a different question on a concept you answered confidently but wrongly a few days ago.
+function retestBlock() {
+  const list = Array.isArray(state.retest) ? state.retest.slice(0, 3) : [];
+  if (!list.length || state.loading) return '';
+  return '<section class="panel study-retest" aria-labelledby="study-retest-title"><span class="eyebrow">WORTH ANOTHER TRY</span><h2 id="study-retest-title">Try a different question on these.</h2><p class="muted">You felt sure but missed these a few days ago. A new question shows whether the idea has stuck.</p><ul>' +
+    list.map(x => '<li><strong>' + escape(x.conceptLabel || 'This concept') + '</strong> · <a href="/web/library.html?' + new URLSearchParams({ concept: x.conceptId }).toString() + '#question-' + encodeURIComponent(x.questionId) + '">Try another question →</a></li>').join('') + '</ul></section>';
+}
+
 function overview() {
   const p = state.progress;
   const revision = state.revision;
@@ -264,7 +272,7 @@ function overview() {
   const examPanel = '<aside class="panel study-exam-link"><span class="eyebrow">EXAMS</span><h2>Practice the exam flow.</h2><p>' + (exam ? exam.eligibleUniqueQuestions + ' / ' + exam.requiredUniqueQuestions + ' unique reviewed questions ready.' : 'Exam readiness is temporarily unavailable.') + '</p><a class="text-button" href="/web/exam.html">Open Exam Mode →</a><details><summary>Full-mock content readiness</summary><p>' + (exam ? exam.ready ? 'Enough questions are ready for a full mock.' : exam.shortage + ' more distinct published questions are required before a full mock can start.' : 'The QBank and Study Now remain available.') + '</p><p class="muted">Practice questions may not match the real exam’s subject mix.</p></details></aside>';
   const content = state.loading || !state.questionsAvailable ? '' : '<div class="metrics study-snapshot"><div><strong>' + (p?.attempts ?? '—') + '</strong><span>Saved attempts</span></div><div><strong>' + (p?.correct ?? '—') + '</strong><span>Correct</span></div><div><strong>' + state.questions.length + '</strong><span>Reviewed questions</span></div></div>' + (!p ? '<p class="muted">Progress totals are temporarily unavailable. Your saved answers are unchanged.</p>' : '') +
     '<div class="study-library-layout"><section id="question-browser" class="panel"><span class="eyebrow">QUESTION BROWSER</span><h2 tabindex="-1" id="question-browser-title">Reviewed QBank</h2><p>Browse without starting a session. Open a QBank session to work through up to 15 reviewed questions; an unfinished session continues first.</p><button class="secondary" type="button" data-action="start" ' + (state.questions.length && !state.busy ? '' : 'disabled') + '>Open QBank session →</button><details class="question-browser-list"' + (!hasWork ? ' open' : '') + '><summary>Browse ' + state.questions.length + ' reviewed question' + (state.questions.length === 1 ? '' : 's') + '</summary><div class="question-list">' + (list || '<div class="empty"><h3>No published medical questions.</h3><p>Draft and in-review content are excluded.</p></div>') + '</div></details></section>' + examPanel + '</div>';
-  return '<main id="main" class="account-page study-entry-page"><div class="study-entry-topbar"><a class="text-button" href="/">← Home</a><div><a class="text-button" href="/web/vault.html">Vault</a><a class="text-button" href="/web/library.html">Notes / Graph</a><a class="text-button" href="/web/account.html">Account</a></div></div><div class="page-heading"><div><span class="eyebrow">STUDY</span><h1>Your study workspace.</h1><p>One session at a time, with your answers saved as you go.</p></div></div><section class="panel study-entry-card" aria-labelledby="study-entry-title" aria-busy="' + (state.loading || state.busy) + '"><span class="eyebrow">YOUR NEXT SESSION</span><h2 id="study-entry-title">' + escape(heading) + '</h2>' + (!state.loading && !state.busy ? '<p>' + escape(description) + '</p>' : '') + durationPicker + action + '<small>Due reviews show what to revisit, not how well you know it.</small></section>' + failure + content + '</main>';
+  return '<main id="main" class="account-page study-entry-page"><div class="study-entry-topbar"><a class="text-button" href="/">← Home</a><div><a class="text-button" href="/web/vault.html">Vault</a><a class="text-button" href="/web/library.html">Notes / Graph</a><a class="text-button" href="/web/account.html">Account</a></div></div><div class="page-heading"><div><span class="eyebrow">STUDY</span><h1>Your study workspace.</h1><p>One session at a time, with your answers saved as you go.</p></div></div><section class="panel study-entry-card" aria-labelledby="study-entry-title" aria-busy="' + (state.loading || state.busy) + '"><span class="eyebrow">YOUR NEXT SESSION</span><h2 id="study-entry-title">' + escape(heading) + '</h2>' + (!state.loading && !state.busy ? '<p>' + escape(description) + '</p>' : '') + durationPicker + action + '<small>Due reviews show what to revisit, not how well you know it.</small></section>' + retestBlock() + failure + content + '</main>';
 }
 
 function completionSummary() {
@@ -428,6 +436,8 @@ async function loadOverview() {
       render();
       return;
     }
+    // ADR-205: optional "Worth another try" suggestions; a failure only hides them.
+    if (typeof cloud.retestSuggestions === 'function') cloud.retestSuggestions().then(r => { state.retest = Array.isArray(r?.suggestions) ? r.suggestions : []; render(); }, () => { state.retest = []; });
     const [questionRead, progressRead] = await Promise.allSettled([cloud.questions('all'), cloud.progress()]);
     if (questionRead.status === 'rejected') throw questionRead.reason;
     const questions = questionRead.value;
