@@ -1073,5 +1073,8 @@
   ],
   "cloudflare/d1-content/0016_recalled_question_releases.sql": [
     "cloudflare"
+  ],
+  "cloudflare/d1-content/0017_recalled_image_flags.sql": [
+    "cloudflare"
   ]
 }

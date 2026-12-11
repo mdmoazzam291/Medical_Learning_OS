@@ -70,6 +70,7 @@ export function createCloudOwner({ projectUrl, apiUrl = projectUrl, publishableK
     undoRecalledRelease(questionVersionId) { return request('/nmc-preview/recalled-questions/undo-release', { method: 'POST', body: { questionVersionId } }); },
     recalledCheck(input) { return request('/nmc-preview/recalled-questions/check', { method: 'POST', body: input }); },
     recalledHistory(questionId) { return request('/nmc-preview/recalled-questions/history?id=' + encodeURIComponent(questionId)); },
+    recalledImageFlag(input) { return request('/nmc-preview/recalled-images/flag', { method: 'POST', body: input }); },
     recalledImageStatus() { return request('/nmc-preview/recalled-images'); },
     // ADR-201: one image file per request, raw bytes; the path is the asset path used in the question files.
     async uploadRecalledImage(assetPath, file, retry = true) {

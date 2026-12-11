@@ -9,6 +9,9 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-12 — Recalled image "needs replacing" flag (ADR-206, Claude)
+- Branch `feat/recalled-image-replace-flag`. Migration 0017 (not applied), flag route, release block, replacement upload, Admin buttons on the answer screen, tray count. `npm test` 2,032/2,032 and `npm run check` pass locally. Not checked on devices.
+- Next: owner merges → apply 0017 → flag watermarked images → upload replacements.
 ## 2026-12-11 — Recalled questions: owner edit as new version (ADR-202, Claude)
 - Branch `feat/recalled-edit-release`, stacked on `feat/recalled-question-images` (#593). PR B items 1–2, server side.
 - Added: `src/domain/recalled-edit.js`; edit and history routes; tests `tests/recalled-edit.test.js`. `npm test` 2,028/2,028, `npm run check` pass.

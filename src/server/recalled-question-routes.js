@@ -2,6 +2,7 @@
 // Nothing here reaches learners or the published catalogue.
 import { validateRecalledQuestion, RecalledQuestionError } from '../domain/recalled-question.js';
 import { promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck, releaseRecalledQuestions, undoRecalledRelease, recalledReleaseQueue } from '../adapters/d1-recalled-release.js';
+import { setImageFlag, imageFlagged, flaggedImagePaths, RecalledImageFlagError } from '../adapters/d1-recalled-image-flags.js';
 import { checkImageUpload, objectKey, MAX_IMAGE_BYTES } from '../domain/recalled-images.js';
 
 const sha256Hex = async (bytes) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -10,6 +11,17 @@ const LABEL = (col) => `(SELECT json_extract(accepted_document,'$.label') FROM c
 
 export async function recalledQuestionRoutes(request, sub, url, db, actor, respond, fail, jsonBody, now = new Date(), media = null) {
   // ADR-201: image upload (raw bytes, one file per request) and upload status. Bytes go to the private R2 bucket.
+  // ADR-206: the owner's "image needs replacing" flag; blocks release of any version showing the image.
+  if (sub === '/recalled-images/flag' && request.method === 'POST') {
+    const body = await jsonBody(request, 4096);
+    if (!body || !['assetPath,flagged', 'assetPath,flagged,note'].includes(Object.keys(body).sort().join())) fail(400, 'recalled_image_flag_invalid');
+    try { return respond(200, await setImageFlag(db, { note: null, ...body, actor, now })); }
+    catch (e) {
+      if (e instanceof RecalledImageFlagError) fail(e.code === 'recalled_image_flag_not_found' ? 404 : 400, e.code);
+      if (e?.status) throw e;
+      fail(503, 'recalled_image_flag_unavailable');
+    }
+  }
   if (sub === '/recalled-images') {
     if (request.method === 'GET') {
       if (url.search) fail(400, 'query_not_supported');
@@ -18,7 +30,7 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
           UNION SELECT DISTINCT j.value FROM content_recalled_question_drafts d, json_each(d.document, '$.explanationImages') j`).all()).results.map((r) => r.p);
         const have = new Set((await db.prepare('SELECT asset_path FROM content_recalled_question_images').all()).results.map((r) => r.asset_path));
         const missing = referenced.filter((p) => !have.has(p)).sort();
-        return respond(200, { contractId: 'recalled-images-status-v1', referenced: referenced.length, uploaded: referenced.length - missing.length, missing: missing.slice(0, 5000) });
+        return respond(200, { contractId: 'recalled-images-status-v1', referenced: referenced.length, uploaded: referenced.length - missing.length, missing: missing.slice(0, 5000), needsReplacing: await flaggedImagePaths(db) });
       } catch { fail(503, 'recalled_images_unavailable'); }
     }
     if (request.method !== 'POST') return null;
@@ -39,19 +51,28 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
     const sha = await sha256Hex(bytes);
     const key = objectKey(assetPath);
     // An image already shown by a promoted question version is not replaced silently (edits come with PR B).
-    let inUse;
-    try { inUse = await db.prepare(`SELECT i.content_sha256 sha FROM content_recalled_question_images i WHERE i.asset_path = ?
-      AND EXISTS (SELECT 1 FROM catalog_question_recalled_images c WHERE c.asset_path = i.asset_path)`).bind(assetPath).first(); }
-    catch { fail(503, 'recalled_images_unavailable'); }
-    if (inUse && inUse.sha !== sha) fail(409, 'recalled_image_in_use');
+    // ADR-206: it may be replaced once the owner has flagged it "needs replacing" and no released version shows it.
+    let inUse, replacing = null;
+    try {
+      inUse = await db.prepare(`SELECT i.content_sha256 sha FROM content_recalled_question_images i WHERE i.asset_path = ?
+        AND EXISTS (SELECT 1 FROM catalog_question_recalled_images c WHERE c.asset_path = i.asset_path)`).bind(assetPath).first();
+      if (inUse && inUse.sha !== sha) {
+        const published = await db.prepare(`SELECT 1 FROM catalog_question_recalled_images c JOIN catalog_questions q ON q.question_version_id = c.question_version_id
+          WHERE c.asset_path = ? AND q.status = 'published' LIMIT 1`).bind(assetPath).first();
+        if (published || !(await imageFlagged(db, assetPath))) fail(409, 'recalled_image_in_use');
+        replacing = inUse.sha;
+      }
+    } catch (e) { if (e?.status) throw e; fail(503, 'recalled_images_unavailable'); }
     try { await media.put(key, bytes, { httpMetadata: { contentType: checked.mimeType }, customMetadata: { sha256: sha } }); }
     catch { fail(503, 'recalled_images_storage_unavailable'); }
     try {
       await db.prepare(`INSERT INTO content_recalled_question_images (asset_path, object_key, mime_type, byte_size, content_sha256, uploaded_by, uploaded_at) VALUES (?,?,?,?,?,?,?)
         ON CONFLICT (asset_path) DO UPDATE SET mime_type = excluded.mime_type, byte_size = excluded.byte_size, content_sha256 = excluded.content_sha256, uploaded_by = excluded.uploaded_by, uploaded_at = excluded.uploaded_at`)
         .bind(assetPath, key, checked.mimeType, bytes.byteLength, sha, actor, now.toISOString()).run();
+      if (replacing) await db.prepare("INSERT INTO content_recalled_image_flag_events (asset_path, action, previous_sha256, actor_id, recorded_at) VALUES (?, 'replaced', ?, ?, ?)")
+        .bind(assetPath, replacing, actor, now.toISOString()).run();
     } catch { fail(503, 'recalled_images_unavailable'); }
-    return respond(200, { status: 'recalled_image_stored', assetPath, bytes: bytes.byteLength, sha256: sha });
+    return respond(200, { status: replacing ? 'recalled_image_replaced' : 'recalled_image_stored', assetPath, bytes: bytes.byteLength, sha256: sha });
   }
   // ADR-200: promote stored questions into the learner catalogue as admin_preview (Admin only).
   if (sub === '/recalled-questions/promote') {

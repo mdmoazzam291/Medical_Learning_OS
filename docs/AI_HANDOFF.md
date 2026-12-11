@@ -11,7 +11,10 @@ Checked: 2026-12-04T20:55Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Deploy via the Supabase MCP tools or, for edge functions, the manual workflow `deploy-supabase-function.yml` (ADR-140, owner 2026-11-19); do not work around environment permission checks.
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 
-## Active task — recalled questions in learner screens + edit/release (2026-12-11, Claude)
+## Active task — recalled image replace flag (2026-12-12, Claude)
+- Checked 2026-12-11T19:40Z. #597 merged `43be457` (image CSP, open-session continue). Branch `feat/recalled-image-replace-flag` from `main`, ADR-206. Exact next action: CI → owner merges → apply 0017 (go-ahead) → owner flags third-party images and uploads replacements. #595 still needs a `/retest-suggestions` stub and rebase.
+
+## Earlier — recalled questions in learner screens + edit/release (2026-12-11, Claude)
 - Checked 2026-12-11T13:20Z. Owner: "Go A+B with additions" (16:56 IST). Branch `feat/learner-preview-recalled` from `main` `e76c3d6`. Design: `docs/designs/recalled-learner-preview-and-release.md`.
 - Done (ADR-200): step 1 — migration 0013 `catalog_question_teaching`, promote route, recalled exemption in `validateCatalog` (never publishable); step 3 — answer response `recalledTeaching` + Study answer screen block; Recalled label before answering in Library and Study; step 5 "Worth reviewing" (display only); step 6 "Report a problem" (existing reports + triage; Admin may report preview questions). `npm test` 2,024/2,024, `npm run check` pass locally (Node 22). Nothing applied/run on live D1; UI not checked on devices.
 - Blocker: concept retest needs an owner decision (second scheduling rule beside the per-question revision schedule; see ADR-200).

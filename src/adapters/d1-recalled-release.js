@@ -4,6 +4,7 @@
 // Idempotent per question id: a question already in catalog_questions is reported and left alone.
 import { validateCatalog } from '../domain/content.js';
 import { readCatalogFresh } from './d1-catalog.js';
+import { questionImagesWithFlags, flaggedExpr } from './d1-recalled-image-flags.js';
 import { recalledCatalogEntry, catalogConceptFromIdentity } from '../domain/recalled-release.js';
 import { applyRecalledEdit, RecalledEditError } from '../domain/recalled-edit.js';
 
@@ -166,6 +167,7 @@ export async function releaseRecalledQuestions(db, { questionVersionIds, confirm
     const sources = (await db.prepare('SELECT count(*) n FROM catalog_question_sources WHERE question_version_id = ?').bind(qv).first()).n;
     if (q.version !== latest || q.status !== 'admin_preview' || JSON.parse(q.provenance).kind !== 'recalled_pyq' || sources) { refused.push({ id: qv, reason: 'not_current_preview' }); continue; }
     if (!(await readRecalledCheck(db, qv)).checked) { refused.push({ id: qv, reason: 'not_checked' }); continue; }
+    if ((await questionImagesWithFlags(db, qv)).some((i) => i.needsReplacing)) { refused.push({ id: qv, reason: 'image_needs_replacing' }); continue; }
     const d = await db.prepare('SELECT practice_eligible FROM content_recalled_question_drafts WHERE question_id = ?').bind(q.question_id).first();
     if (d?.practice_eligible !== 1) refused.push({ id: qv, reason: 'not_practice_eligible' });
   }
@@ -204,7 +206,8 @@ export async function undoRecalledRelease(db, { questionVersionId, actor, now })
 // The release tray: current Admin-preview recalled versions (checked or not) and releases still undoable.
 export async function recalledReleaseQueue(db, { now }) {
   const rows = await all(db, `SELECT q.question_version_id qv, q.question_id id, q.version, substr(q.stem, 1, 140) stem, t.label,
-      (SELECT action FROM content_recalled_question_check_events c WHERE c.question_version_id = q.question_version_id ORDER BY c.id DESC LIMIT 1) chk
+      (SELECT action FROM content_recalled_question_check_events c WHERE c.question_version_id = q.question_version_id ORDER BY c.id DESC LIMIT 1) chk,
+      EXISTS (SELECT 1 FROM catalog_question_recalled_images ri WHERE ri.question_version_id = q.question_version_id AND ${flaggedExpr('ri.asset_path')} = 'flagged') img
     FROM catalog_questions q JOIN catalog_question_teaching t ON t.question_version_id = q.question_version_id
     WHERE q.status = 'admin_preview' AND json_extract(q.provenance, '$.kind') = 'recalled_pyq' ORDER BY q.question_id LIMIT 500`);
   const since = new Date(now.getTime() - UNDO_WINDOW_MS).toISOString();
@@ -214,7 +217,8 @@ export async function recalledReleaseQueue(db, { now }) {
       AND e.id = (SELECT max(id) FROM content_recalled_question_release_events x WHERE x.question_version_id = e.question_version_id) ORDER BY e.id DESC`, since);
   const released = (await db.prepare("SELECT count(*) n FROM catalog_questions WHERE status = 'published' AND json_extract(provenance, '$.kind') = 'recalled_pyq'").first()).n;
   return { contractId: 'recalled-release-queue-v1', releasedTotal: released,
-    ready: rows.filter((r) => r.chk === 'checked').map((r) => ({ questionVersionId: r.qv, label: r.label, stem: r.stem })),
-    notChecked: rows.filter((r) => r.chk !== 'checked').map((r) => ({ questionVersionId: r.qv, label: r.label, stem: r.stem })),
+    ready: rows.filter((r) => r.chk === 'checked' && !r.img).map((r) => ({ questionVersionId: r.qv, label: r.label, stem: r.stem })),
+    notChecked: rows.filter((r) => r.chk !== 'checked' && !r.img).map((r) => ({ questionVersionId: r.qv, label: r.label, stem: r.stem })),
+    imageNeedsReplacing: rows.filter((r) => r.img).map((r) => ({ questionVersionId: r.qv, label: r.label, stem: r.stem })),
     undoable: recent.map((r) => ({ questionVersionId: r.qv, stem: r.stem, undoUntil: new Date(Date.parse(r.at) + UNDO_WINDOW_MS).toISOString() })) };
 }

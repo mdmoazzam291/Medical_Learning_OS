@@ -40,7 +40,7 @@ test('ADR-201 routes: upload, status, promote with images, guarded re-upload, si
   const q = sampleDoc({ concepts: [{ conceptId: a, role: 'primary', fit: 'exact', testedPoint: null }] });
   await owner('POST', '/nmc-preview/recalled-questions', { source: 'pilot v1', questions: [q] });
 
-  assert.deepEqual(await (await owner('GET', '/nmc-preview/recalled-images')).json(), { contractId: 'recalled-images-status-v1', referenced: 1, uploaded: 0, missing: [PATH] });
+  assert.deepEqual(await (await owner('GET', '/nmc-preview/recalled-images')).json(), { contractId: 'recalled-images-status-v1', referenced: 1, uploaded: 0, missing: [PATH], needsReplacing: [] });
   const put = (path, bytes) => owner('POST', '/nmc-preview/recalled-images?path=' + encodeURIComponent(path), bytes, 'image/jpeg');
   assert.equal((await (await put(PATH, PNG)).json()).error, 'recalled_image_type_mismatch');
   assert.equal((await put('assets/IMG-ffffffffffffffffffff.jpeg', JPEG)).status, 404);
@@ -53,12 +53,30 @@ test('ADR-201 routes: upload, status, promote with images, guarded re-upload, si
   assert.equal((await put(PATH, JPEG2)).status, 409, 'an image shown by a promoted question is not silently replaced');
   assert.equal((await put(PATH, JPEG)).status, 200, 'identical bytes may be uploaded again');
 
+  // ADR-206: flag → release blocked → replacement allowed (records 'replaced', lifts the flag).
+  const flag = (body) => owner('POST', '/nmc-preview/recalled-images/flag', body);
+  assert.equal((await flag({ assetPath: PATH, flagged: 'yes' })).status, 400);
+  assert.equal((await flag({ assetPath: 'assets/IMG-ffffffffffffffffffff.jpeg', flagged: true })).status, 404);
+  assert.equal((await (await flag({ assetPath: PATH, flagged: true, note: 'Third-party watermark' })).json()).needsReplacing, true);
+  assert.deepEqual((await (await owner('GET', '/nmc-preview/recalled-images')).json()).needsReplacing, [PATH]);
+  await owner('POST', '/nmc-preview/recalled-questions/check', { questionVersionId: q.id + '@1', checked: true });
+  const refused = await (await owner('POST', '/nmc-preview/recalled-questions/release', { questionVersionIds: [q.id + '@1'], confirm: 'release' })).json();
+  assert.equal(refused.refused[0].reason, 'image_needs_replacing');
+  const tray = await (await owner('GET', '/nmc-preview/recalled-questions/release-queue')).json();
+  assert.equal(tray.ready.length, 0); assert.equal(tray.imageNeedsReplacing.length, 1);
+  const rep = await (await put(PATH, JPEG2)).json();
+  assert.equal(rep.status, 'recalled_image_replaced');
+  assert.deepEqual((await (await owner('GET', '/nmc-preview/recalled-images')).json()).needsReplacing, []);
+  assert.equal(d1.raw.prepare("SELECT count(*) n FROM content_recalled_image_flag_events WHERE action = 'replaced'").get().n, 1);
+  assert.throws(() => d1.raw.prepare('DELETE FROM content_recalled_image_flag_events').run(), /append_only/);
+  assert.equal((await put(PATH, JPEG)).status, 409, 'without a new flag the image is not replaced again');
+
   const study = (user, query) => handleStudyRequest(new Request(`https://w.example/functions/v1/study-api/recalled-images?${query}`, { headers: { authorization: 'Bearer t' } }),
     { db: d1, recalledMedia: media, allowedOrigins: studyOriginSet(''), now: () => NOW, authenticate: async () => ({ userId: user }) });
   const qs = (role, position = 0) => new URLSearchParams({ questionVersionId: q.id + '@1', role, position: String(position) }).toString();
   const img = await study(ADMIN, qs('prompt'));
   assert.equal(img.status, 200); assert.equal(img.headers.get('content-type'), 'image/jpeg'); assert.match(img.headers.get('cache-control'), /private/);
-  assert.deepEqual(new Uint8Array(await img.arrayBuffer()), JPEG);
+  assert.deepEqual(new Uint8Array(await img.arrayBuffer()), JPEG2, 'the replacement is what is served');
   assert.equal((await study(L, qs('prompt'))).status, 404, 'a learner cannot fetch an Admin-preview image');
   assert.equal((await study(ADMIN, qs('explanation'))).status, 404, 'explanation images need an attempt (and this question has none)');
   assert.equal((await study(ADMIN, qs('prompt', 1))).status, 404);
