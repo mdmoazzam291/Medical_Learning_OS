@@ -24,6 +24,7 @@ import { startSession, recordAttempt, advanceSession, cancelSession, requestQuot
   recordScheduleDecision, recordRecommendationTransport, recordAnswerConfidence, mediaPrompt, adminStatus } from '../adapters/d1-study.js';
 import { adminPreviewOnlyConceptIds } from '../domain/content-library.js';
 import { conceptWatchFor } from '../domain/concept-watch.js';
+import { retestSuggestions } from '../domain/concept-retest.js';
 import { recalledTeachingView, worthReviewing } from '../domain/recalled-release.js';
 import { readRecalledTeaching, readRecalledImages, readRecalledCheck } from '../adapters/d1-recalled-release.js';
 import { recordMemoryJudgment, startRecommendationSession, conceptEvidence, mistakeEvidence, fsrsShadowEvidence, schedulePolicyOutcomes, recommendationOutcomes, studyNowIntegrity } from '../adapters/d1-study-evidence.js';
@@ -449,6 +450,23 @@ export async function handleStudyRequest(request, deps) {
       const shadowSchedule = buildFsrsShadowSchedule(evidence, liveRows, generatedAt, deps.fsrsLib);
       return respond(200, { generatedAt, mode: 'shadow-scheduler', schedulerControl: false, candidateEngine: FSRS_SHADOW_ENGINE, livePolicyId: evidence.livePolicyId ?? 'bootstrap-binary-v1',
         evidence, shadowSchedule, shadowScheduleReason: !evidence.hasReplayableEvidence ? 'no_real_memory_ratings' : shadowSchedule?.itemCount > 0 ? 'real_memory_ratings_replayed' : 'no_fully_rated_question_history' });
+    }
+
+    // ADR-205: "Worth another try" — a different question on a concept answered confidently but wrongly 2–14 days
+    // ago and not revisited since. Derived from saved attempts and confidence only; changes nothing.
+    if (request.method === 'GET' && path === '/retest-suggestions') {
+      if (url.search) fail(400, 'query_not_supported');
+      const { body } = await catalog();
+      const admin = await isAdmin();
+      const visible = [...published(body), ...(admin ? adminPreview(body) : [])];
+      const questions = visible.map((q) => ({ questionId: q.questionId, questionVersionId: q.questionVersionId, conceptId: q.conceptLinks?.find((l) => l.role === 'primary')?.conceptId ?? null }));
+      const idOf = new Map((body.questions ?? []).map((q) => [q.questionVersionId, q.questionId]));
+      const rows = await allRows('SELECT a.event, c.confidence FROM study_attempts a JOIN study_answer_confidence_events c ON c.attempt_id = a.id WHERE a.learner_id = ? AND c.learner_id = ?', learner, learner);
+      const misses = rows.map((r) => { const e = doc(r.event); return { questionVersionId: e?.questionVersionId, conceptId: e?.conceptId, occurredAt: e?.occurredAt, correct: e?.correct, confidence: r.confidence }; });
+      const attempts = (await originalEvents()).map((e) => ({ conceptId: e?.conceptId, occurredAt: e?.occurredAt }));
+      const labels = new Map((body.concepts ?? []).map((c) => [c.conceptId, c.label]));
+      const list = retestSuggestions({ misses, attempts, questions, questionIdOf: (qv) => idOf.get(qv) ?? null, now: now() });
+      return respond(200, { contractId: 'concept-retest-suggestions-v1', suggestions: list.map((x) => ({ ...x, conceptLabel: labels.get(x.conceptId) ?? null })) });
     }
 
     if (request.method === 'GET' && path === '/progress') {

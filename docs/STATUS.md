@@ -9,6 +9,12 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-11 — Recalled questions live for the Admin; concept retest (ADR-200–205, Claude)
+- Owner "Do all" (20:11 IST): migrations 0013–0016 applied to live D1; R2 bucket `mlos-recalled-media` created (private); #592 merged `fb1fe09`, #593 merged `34871f5`, #594 merged `eaf07f5`; Workers Builds deployed each (API 401 signed out; new web files served).
+- Fixed on #594 before merge: the Admin panel broke on a malformed release-queue reply (CI fixture); it now ignores replies without the expected shape. CI `browser` failures on `preparation-browser-check.js` "Refresh session" are the known flake (fails on `main` too, ~1 in 2 locally); the button sometimes stays disabled — needs its own fix.
+- Branch `feat/concept-retest-suggestion` from `eaf07f5`: ADR-205 option B built. `npm test` 2,031/2,031, `npm run check`, Study browser checks pass.
+- Owner next: tap "Move new questions into my Study screens" in Admin (needs the signed-in Admin); upload images; check and release.
+
 ## 2026-12-11 — Recalled questions: owner edit as new version (ADR-202, Claude)
 - Branch `feat/recalled-edit-release`, stacked on `feat/recalled-question-images` (#593). PR B items 1–2, server side.
 - Added: `src/domain/recalled-edit.js`; edit and history routes; tests `tests/recalled-edit.test.js`. `npm test` 2,028/2,028, `npm run check` pass.
