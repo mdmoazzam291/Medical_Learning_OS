@@ -2112,3 +2112,8 @@ Owner instruction (2026-11-18 01:47 IST): mark the foundation complete and keep 
 ## ADR-196 — MedMCQA will not be imported (10 December 2026)
 - **Owner:** "We will not import medmcqa so delete from everywhere" (2026-12-10 21:29 IST). Supersedes ADR-145, ADR-146's question-source waiver use for MedMCQA, ADR-150's dataset mapping job and ADR-177's staging plan.
 - **Decision:** remove the manual load and mapping workflows, their scripts and tests, and the Hugging Face service entry. Add Supabase migration `20261210160000_drop_dataset_staging.sql` dropping `dataset_question_staging` and `dataset_question_concept_matches` (public dataset rows only; applied with owner go-ahead). The applied creation migrations stay in history. The NMC concept matcher (ADR-150) stays for future question sources.
+
+## ADR-197 — AI-draft concept parents stored in D1 (11 December 2026)
+- **Owner:** "yes if safe" (2026-12-11 08:29 IST) to loading the parent-child drafts into Admin.
+- **Decision:** migration `0011` adds `content_concept_parent_drafts` (one optional parent per concept, ADR-144). `POST /owner-api/nmc-preview/parent-drafts` `{ links: [{conceptId, parentConceptId}], source }`: both ids must be accepted identities; self links, duplicate children and parent-chain loops (with stored rows) are refused; a concept's parent is replaced on re-upload. The prerequisite lookup also returns "Part of" and "Sub-topics". The Admin Prerequisite drafts panel gains a parent CSV upload.
+- **Not changed:** the bundled NMC hierarchy; no learner exposure; drafts stay AI drafts.

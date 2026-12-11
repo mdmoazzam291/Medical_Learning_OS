@@ -218,4 +218,13 @@ test('ADR-195: prerequisite drafts upload validates ids, refuses cycles, and rea
   assert.equal((await (await call('GET', '/nmc-preview/prerequisite-drafts?q=nothing')).json()).concept, null);
   assert.equal((await (await call('POST', '/nmc-preview/prerequisite-drafts', { source: 'test v2', links: [{ prerequisiteConceptId: a, conceptId: b, strength: 'helpful', reason: 'Re-upload replaces.' }] })).json()).links, 1);
   assert.equal((await (await call('GET', '/nmc-preview/prerequisite-drafts')).json()).total, 2);
+  // ADR-197 parents
+  assert.equal((await (await call('POST', '/nmc-preview/parent-drafts', { source: 'p v1', links: [{ conceptId: b, parentConceptId: a }, { conceptId: c, parentConceptId: b }] })).json()).links, 2);
+  assert.deepEqual(await err(await call('POST', '/nmc-preview/parent-drafts', { source: 'x', links: [{ conceptId: a, parentConceptId: c }] })), [409, 'parents_cycle']);
+  assert.deepEqual(await err(await call('POST', '/nmc-preview/parent-drafts', { source: 'x', links: [{ conceptId: a, parentConceptId: a }] })), [400, 'parents_invalid']);
+  assert.deepEqual(await err(await call('POST', '/nmc-preview/parent-drafts', { source: 'x', links: [{ conceptId: a, parentConceptId: 'C-00000000-0000-4000-8000-000000000000' }] })), [400, 'parents_unknown_concepts']);
+  const pv = (await (await call('GET', '/nmc-preview/prerequisite-drafts?q=prereq%20beta')).json()).concept;
+  assert.equal(pv.parent.label, 'Prereq alpha'); assert.deepEqual(pv.children.map((x) => x.label), ['Prereq gamma']);
+  assert.equal((await (await call('POST', '/nmc-preview/parent-drafts', { source: 'p v2', links: [{ conceptId: c, parentConceptId: a }] })).json()).links, 1);
+  assert.deepEqual((await (await call('GET', '/nmc-preview/prerequisite-drafts?q=prereq%20alpha')).json()).concept.children.map((x) => x.label).sort(), ['Prereq beta', 'Prereq gamma']);
 });

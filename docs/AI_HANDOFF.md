@@ -11,7 +11,11 @@ Checked: 2026-12-04T20:55Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Deploy via the Supabase MCP tools or, for edge functions, the manual workflow `deploy-supabase-function.yml` (ADR-140, owner 2026-11-19); do not work around environment permission checks.
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 
-## Active task — prerequisite drafts in D1 (2026-12-10, Claude)
+## Active task — concept parent drafts in D1 (2026-12-11, Claude)
+- Checked 2026-12-11T03:10Z. #587 merged (`ccaff24`), 0010 applied, 3,048 prerequisite links uploaded by the owner. #588 merged (`78e4d14`); Supabase drop migration not applied yet. Branch `feat/concept-parent-drafts`, ADR-197, PR for the owner.
+- Exact next action: CI → owner merges → apply 0011 → owner uploads `Concept parent drafts v1.csv`.
+
+## Earlier task — prerequisite drafts in D1 (2026-12-10, Claude)
 - Checked 2026-12-10T15:00Z. All 20 inventory batches accepted (1,326 identities). Branch `feat/prerequisite-drafts-d1` from `main`, ADR-195, PR for the owner. `npm test` 2,012/2,012, `npm run check` pass locally.
 - Exact next action: CI → owner merges → apply 0010 to live D1 (go-ahead) → owner uploads the CSV in Admin.
 

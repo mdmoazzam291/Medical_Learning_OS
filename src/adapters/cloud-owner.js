@@ -62,6 +62,7 @@ export function createCloudOwner({ projectUrl, apiUrl = projectUrl, publishableK
     conceptBatch(batchId = null) { return request('/nmc-preview/batch' + (batchId ? '?batchId=' + encodeURIComponent(batchId) : '')); },
     stagedConceptBatches() { return request('/nmc-preview/staged-batches'); },
     prerequisiteDrafts(q = '') { return request('/nmc-preview/prerequisite-drafts' + (q ? '?q=' + encodeURIComponent(q) : '')); },
+    stageParentDrafts(links, source) { return request('/nmc-preview/parent-drafts', { method: 'POST', body: { links, source } }); },
     stagePrerequisiteDrafts(links, source) { return request('/nmc-preview/prerequisite-drafts', { method: 'POST', body: { links, source } }); },
     stageConceptBatch(batch) { return request('/nmc-preview/staged-batches', { method: 'POST', body: { batch } }); },
     acceptConceptBatch(input) { return request('/nmc-preview/batch-accept', {method: 'POST', body: input}); },

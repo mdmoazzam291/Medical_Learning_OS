@@ -42,6 +42,9 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Pushed as draft PR #536; owner-console data wired (`cloudflare/owner-data.js`); Worker bundles (~840 KB). Verified locally: `npm test` 1,942/1,942, `npm run check`.
 - Next: CI green; cutover workflow; merge on go-ahead.
 
+## 2026-12-11 — Concept parent drafts in D1 (ADR-197, Claude)
+- Branch `feat/concept-parent-drafts`: migration 0011 (not applied), upload route, Part of / Sub-topics in the lookup, Admin parent CSV upload, tests. `npm test` 2,010/2,010 and `npm run check` pass locally. Data: `Concept parent drafts v1.csv` in Drive (223 links). #588 (MedMCQA removal) merged as `78e4d14`.
+
 ## 2026-12-10 — MedMCQA removed (ADR-196, Claude)
 - Owner decision: no MedMCQA import. Branch `chore/remove-medmcqa`: workflows, scripts, tests and Hugging Face service entry removed; Supabase drop migration added (not applied). `npm test` 2,009/2,009 and `npm run check` pass locally.
 
