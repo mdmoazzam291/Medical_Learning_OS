@@ -1,7 +1,7 @@
 // ADR-199: Admin-only recalled PYQ pilot. Upload checked question documents; list by subject; read one.
 // Nothing here reaches learners or the published catalogue.
 import { validateRecalledQuestion, RecalledQuestionError } from '../domain/recalled-question.js';
-import { promoteRecalledQuestions, RecalledReleaseError } from '../adapters/d1-recalled-release.js';
+import { promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory } from '../adapters/d1-recalled-release.js';
 import { checkImageUpload, objectKey, MAX_IMAGE_BYTES } from '../domain/recalled-images.js';
 
 const sha256Hex = async (bytes) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -67,6 +67,23 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
       if (e?.status) throw e;
       fail(503, 'recalled_promote_unavailable');
     }
+  }
+  // ADR-202: owner edit → next Admin-preview version (one-line reason required); version history.
+  if (sub === '/recalled-questions/edit' && request.method === 'POST') {
+    const body = await jsonBody(request, 128 * 1024);
+    if (!body || Object.keys(body).sort().join() !== 'baseVersion,changes,questionId,reason') fail(400, 'recalled_edit_invalid');
+    try { return respond(200, await editRecalledQuestion(db, { ...body, actor, now })); }
+    catch (e) {
+      if (e instanceof RecalledReleaseError) fail(e.code === 'recalled_edit_not_found' ? 404 : ['recalled_edit_stale', 'recalled_edit_not_editable', 'recalled_promote_catalog_invalid'].includes(e.code) ? 409 : 400, e.code);
+      if (e?.status) throw e;
+      fail(503, 'recalled_edit_unavailable');
+    }
+  }
+  if (sub === '/recalled-questions/history' && request.method === 'GET') {
+    const keys = [...url.searchParams.keys()];
+    if (keys.length !== 1 || keys[0] !== 'id') fail(400, 'recalled_edit_invalid');
+    try { return respond(200, await recalledHistory(db, url.searchParams.get('id'))); }
+    catch (e) { if (e instanceof RecalledReleaseError) fail(400, e.code); if (e?.status) throw e; fail(503, 'recalled_edit_unavailable'); }
   }
   if (sub !== '/recalled-questions') return null;
   if (request.method === 'POST') {

@@ -9,6 +9,11 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-11 — Recalled questions: owner edit as new version (ADR-202, Claude)
+- Branch `feat/recalled-edit-release`, stacked on `feat/recalled-question-images` (#593). PR B items 1–2, server side.
+- Added: `src/domain/recalled-edit.js`; edit and history routes; tests `tests/recalled-edit.test.js`. `npm test` 2,028/2,028, `npm run check` pass.
+- Not done: edit sheet UI; release tray and the rest of PR B. No PR yet.
+
 ## 2026-12-11 — Recalled-question images (ADR-201, Claude)
 - Branch `feat/recalled-question-images`, stacked on `feat/learner-preview-recalled` (#592). Design step 7.
 - Added: migration 0014; `src/domain/recalled-images.js`; Admin image upload + status routes and panel picker; promote waits for images and records them; `GET /study-api/recalled-images` (signed-in, attempt needed for explanation images); Study shows question and explanation images from blob URLs; R2 binding `RECALLED_MEDIA` in `wrangler.content.jsonc`; services.json records the store.
