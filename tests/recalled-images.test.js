@@ -77,6 +77,10 @@ test('ADR-201 routes: upload, status, promote with images, guarded re-upload, si
   const img = await study(ADMIN, qs('prompt'));
   assert.equal(img.status, 200); assert.equal(img.headers.get('content-type'), 'image/jpeg'); assert.match(img.headers.get('cache-control'), /private/);
   assert.deepEqual(new Uint8Array(await img.arrayBuffer()), JPEG2, 'the replacement is what is served');
+  const etag = img.headers.get('etag'); assert.match(etag, /^"[0-9a-f]{64}"$/); assert.match(img.headers.get('cache-control'), /no-cache/);
+  const again = await handleStudyRequest(new Request(`https://w.example/functions/v1/study-api/recalled-images?${qs('prompt')}`, { headers: { authorization: 'Bearer t', 'if-none-match': etag } }),
+    { db: d1, recalledMedia: media, allowedOrigins: studyOriginSet(''), now: () => NOW, authenticate: async () => ({ userId: ADMIN }) });
+  assert.equal(again.status, 304, 'unchanged file revalidates without sending bytes');
   assert.equal((await study(L, qs('prompt'))).status, 404, 'a learner cannot fetch an Admin-preview image');
   assert.equal((await study(ADMIN, qs('explanation'))).status, 404, 'explanation images need an attempt (and this question has none)');
   assert.equal((await study(ADMIN, qs('prompt', 1))).status, 404);
@@ -105,6 +109,13 @@ test('ADR-201 routes: upload, status, promote with images, guarded re-upload, si
   const e3 = await (await edit({ prompt: [PATH], explanation: [] }, 2)).json();
   assert.equal(e3.version, 3);
   assert.equal(d1.raw.prepare("SELECT count(*) n FROM catalog_question_recalled_images WHERE question_version_id = ?").get(q.id + '@3').n, 1);
+
+  // ADR-208: real SQL for the shared count, and Library carries image counts for the current version.
+  const { questionImagesWithFlags } = await import('../src/adapters/d1-recalled-image-flags.js');
+  assert.deepEqual((await questionImagesWithFlags(d1, q.id + '@3')).map((i) => i.sharedWith), [0], 'retired versions of the same question do not count');
+  const lib = await (await handleContentRequest(new Request('https://w.example/functions/v1/content-library-api/library', { headers: { authorization: 'Bearer t' } }), deps)).json();
+  const card = lib.questions.find((x) => x.questionId === q.id);
+  assert.ok(card, 'Admin sees the preview question in Library'); assert.deepEqual(card.recalledImages, { prompt: 1, explanation: 0 });
 });
 
 test('ADR-207: replacement may change type; owner adds and removes images through a new version', async () => {
@@ -124,4 +135,11 @@ test('ADR-207: replacement may change type; owner adds and removes images throug
   assert.throws(() => applyRecalledEdit(cur, t, { images: { prompt: [P, P], explanation: [] } }, opts), /recalled_edit_images_invalid/);
   assert.throws(() => applyRecalledEdit(cur, t, { images: { prompt: Array.from({ length: 7 }, (_, i) => 'assets/IMG-' + String(i).repeat(20) + '.png'), explanation: [] } }, opts), /recalled_edit_images_invalid/);
   assert.throws(() => applyRecalledEdit(cur, t, { images: { prompt: [], explanation: [] } }, opts), /recalled_edit_no_change/);
+});
+
+test('ADR-208: shared image count excludes this question and retired versions', async () => {
+  const { questionImagesWithFlags } = await import('../src/adapters/d1-recalled-image-flags.js');
+  const rows = { 'A@2': [{ role: 'prompt', position: 0, p: 'assets/IMG-' + 'a'.repeat(20) + '.png', a: null, shared: 1 }] };
+  const db = { prepare: (sql) => ({ bind: (qv) => ({ all: async () => { assert.match(sql, /q2\.status <> 'retired'/); assert.match(sql, /q2\.question_id <>/); return { results: rows[qv] }; } }) }) };
+  assert.deepEqual(await questionImagesWithFlags(db, 'A@2'), [{ role: 'prompt', position: 0, assetPath: 'assets/IMG-' + 'a'.repeat(20) + '.png', needsReplacing: false, sharedWith: 1 }]);
 });

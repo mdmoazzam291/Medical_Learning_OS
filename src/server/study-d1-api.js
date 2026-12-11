@@ -1069,11 +1069,16 @@ export async function handleStudyRequest(request, deps) {
       const q = body.questions.find((x) => x.questionVersionId === qv && (x.status === 'published' || x.status === 'admin_preview'));
       if (!q || (q.status === 'admin_preview' && !(await isAdmin()))) fail(404, 'recalled_image_not_found');
       if (role === 'explanation' && !(await one("SELECT 1 AS ok FROM study_attempts WHERE learner_id = ? AND json_extract(event, '$.questionVersionId') = ? LIMIT 1", learner, qv))) fail(404, 'recalled_image_not_found');
-      const row = await one('SELECT i.object_key, i.mime_type FROM catalog_question_recalled_images c JOIN content_recalled_question_images i ON i.asset_path = c.asset_path WHERE c.question_version_id = ? AND c.role = ? AND c.position = ?', qv, role, position);
+      const row = await one('SELECT i.object_key, i.mime_type, i.content_sha256 FROM catalog_question_recalled_images c JOIN content_recalled_question_images i ON i.asset_path = c.asset_path WHERE c.question_version_id = ? AND c.role = ? AND c.position = ?', qv, role, position);
       if (!row) fail(404, 'recalled_image_not_found');
+      // ADR-208: a replaced file keeps its slot, so the browser must revalidate (ETag = content hash) instead of
+      // showing the old picture from its cache.
+      const etag = '"' + row.content_sha256 + '"';
+      const cacheHeaders = { ...corsHeaders(origin, allowed), 'Cache-Control': 'private, no-cache', ETag: etag, 'X-Content-Type-Options': 'nosniff' };
+      if (request.headers.get('if-none-match') === etag) return new Response(null, { status: 304, headers: cacheHeaders });
       let obj; try { obj = await deps.recalledMedia.get(row.object_key); } catch { obj = null; }
       if (!obj) fail(503, 'recalled_image_unavailable');
-      return new Response(obj.body, { status: 200, headers: { ...corsHeaders(origin, allowed), 'Content-Type': row.mime_type, 'Cache-Control': 'private, max-age=900', 'X-Content-Type-Options': 'nosniff' } });
+      return new Response(obj.body, { status: 200, headers: { ...cacheHeaders, 'Content-Type': row.mime_type } });
     }
 
     // In-review questions count only for internal testers, and only when the latest AI-test review of

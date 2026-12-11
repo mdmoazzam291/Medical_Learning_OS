@@ -242,7 +242,9 @@ function recalledImageFlags(d) {
     const name = (im.role === 'prompt' ? 'Question image ' : 'Explanation image ') + (im.position + 1);
     return '<li><strong>' + escape(name) + '</strong> · ' + (flagged ? 'needs replacing — release is blocked' : 'OK to use') +
       ' <button type="button" class="secondary" data-action="recalled-image-flag" data-path="' + escape(im.assetPath) + '" data-flagged="' + (!flagged) + '"' + busy + '>' + (flagged ? 'Clear flag' : 'Needs replacing') + '</button>' +
-      (flagged ? ' <label class="text-button">Upload replacement<input type="file" accept="' + IMAGE_ACCEPT + '" data-replace-image="' + escape(im.assetPath) + '" hidden></label>' : '') +
+      (im.sharedWith ? '<br><span class="muted">Also used in ' + escape(im.sharedWith) + ' other question' + (im.sharedWith === 1 ? '' : 's') + '. Upload replacement changes it there too; use "Replace only here" to change just this question.</span><br>' : '') +
+      (flagged ? ' <label class="text-button">Upload replacement' + (im.sharedWith ? ' (everywhere)' : '') + '<input type="file" accept="' + IMAGE_ACCEPT + '" data-replace-image="' + escape(im.assetPath) + '" hidden></label>' : '') +
+      (im.sharedWith ? ' <label class="text-button">Replace only here<input type="file" accept="' + IMAGE_ACCEPT + '" data-replace-here="' + im.role + ':' + im.position + '" hidden></label>' : '') +
       ' <button type="button" class="text-button" data-action="recalled-image-remove" data-role="' + im.role + '" data-pos="' + im.position + '"' + busy + '>Remove</button></li>';
   };
   const add = (role, label) => '<label class="secondary action-link">' + label + '<input type="file" accept="' + IMAGE_ACCEPT + '" data-add-image="' + role + '" hidden></label>';
@@ -279,6 +281,24 @@ async function addImage(input) {
       await saveImageLists(lists, role === 'prompt' ? 'Owner added an image to the question' : 'Owner added an image to the explanation');
     }
   } catch (error) { announce(EDIT_ERRORS[error.code] || 'Image not added (' + (error.code || 'error') + ').'); }
+  state.imageBusy = false; render();
+}
+
+async function replaceHere(input) {
+  const file = input.files?.[0];
+  const [role, posText] = String(input.dataset.replaceHere).split(':');
+  const pos = Number(posText);
+  if (!file || state.imageBusy || !['prompt', 'explanation'].includes(role)) return;
+  state.imageBusy = true; render();
+  try {
+    const stored = await owner.uploadRecalledImage(null, file);
+    const lists = currentImageLists();
+    if (lists[role].includes(stored.assetPath)) announce('That image is already in this question.');
+    else {
+      lists[role] = lists[role].map((p, i) => (i === pos ? stored.assetPath : p));
+      await saveImageLists(lists, role === 'prompt' ? 'Owner replaced a question image in this question only' : 'Owner replaced an explanation image in this question only');
+    }
+  } catch (error) { announce(EDIT_ERRORS[error.code] || 'Image not replaced (' + (error.code || 'error') + ').'); }
   state.imageBusy = false; render();
 }
 
@@ -882,7 +902,9 @@ root.addEventListener('change', event => {
   const input = event.target.closest?.('input[data-replace-image]');
   if (input) { replaceImage(input); return; }
   const add = event.target.closest?.('input[data-add-image]');
-  if (add) addImage(add);
+  if (add) { addImage(add); return; }
+  const here = event.target.closest?.('input[data-replace-here]');
+  if (here) replaceHere(here);
 });
 
 root.addEventListener('click', event => {

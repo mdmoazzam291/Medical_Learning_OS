@@ -7,9 +7,40 @@ import { workspaceMarkup } from '/web/library-workspace-view.js';
 import { escape as e, auth, request } from '/web/content-library-client.js';
 import { createCloudStudy } from '/src/adapters/cloud-study.js';
 import { cloudConfig } from '/web/cloud-config.js';
+
+// ADR-208: recalled-question images in Library cards, fetched with the signed-in session (no public links).
+// Question images show straight away; explanation images only after the learner has answered (the server checks).
+const libraryImageCache = new Map();
+function librarySlots(qv, role, n) {
+  let out = '';
+  for (let i = 0; i < Math.min(n, 6); i++) out += '<figure class="question-media library-question-media"><img data-library-image data-qv="' + e(qv) + '" data-role="' + role + '" data-pos="' + i + '" alt="' + (role === 'prompt' ? 'Question image ' : 'Explanation image ') + (i + 1) + '" decoding="async"></figure>';
+  return out;
+}
 export function setupLibraryWorkspaces({ root, state, change, render, remember }) {
   const panes = workspaceControls({root,render,navigate(overrides,search){const next=libraryRouteState(search ?? new URL(transitionContext(location.search,overrides),location.origin).search);change(next);remember(true);render();}});
   const storage = deviceCollections(), cloud = createCloudStudy({ ...cloudConfig, auth });
+  const hydrate = (scope) => {
+    for (const img of scope.querySelectorAll('img[data-library-image]:not([src])')) {
+      const key = img.dataset.qv + '|' + img.dataset.role + '|' + img.dataset.pos;
+      let entry = libraryImageCache.get(key);
+      if (!entry) {
+        entry = cloud.recalledImage(img.dataset.qv, img.dataset.role, Number(img.dataset.pos)).then(blob => URL.createObjectURL(blob));
+        entry.catch(() => libraryImageCache.delete(key));
+        libraryImageCache.set(key, entry);
+      }
+      entry.then(url => { if (img.isConnected) img.src = url; }, () => { if (img.isConnected) img.closest('figure')?.remove(); });
+    }
+  };
+  const libraryImages = (card, q) => {
+    const { prompt = 0, explanation = 0 } = q.recalledImages || {};
+    const stem = card.querySelector('h3');
+    if (prompt && stem) stem.insertAdjacentHTML('afterend', '<div class="question-media-list" aria-label="Question images">' + librarySlots(q.questionVersionId, 'prompt', prompt) + '</div>');
+    if (explanation) {
+      const answered = Number(q.observed?.attempts || 0) > 0;
+      card.insertAdjacentHTML('beforeend', '<details class="library-explanation-images"><summary>Explanation images (' + explanation + ')</summary>' +
+        (answered ? '<div class="question-media-list">' + librarySlots(q.questionVersionId, 'explanation', explanation) + '</div>' : '<p class="muted">Answer this question once to see its explanation images.</p>') + '</details>');
+    }
+  };
   let device = storage.read(), compare = [], recallIndex = 0, activeRecallId = null, viewer = null, requestId = 0, pending = false;
   const recallStates = new Map();
   const clearViewer = () => { viewer = null; requestId += 1; };
@@ -45,12 +76,14 @@ export function setupLibraryWorkspaces({ root, state, change, render, remember }
     root.querySelector('#library-status').insertAdjacentHTML('afterend', workspaceMarkup(s.view, s.view==='compare'?selectWorkspace(s.library,{...s.options,filters:{...s.filters,concept:''}}):data, { ...s.options, limit, filters: s.filters, library: s.library, compare, recallIndex, recallReveal: recall.revealed, recallDraft: recall.draft, device, persistence: storage.persistence }));
     for (const card of root.querySelectorAll('[data-question-card]')) {
       const q = data.questions.find(q => q.questionId === card.dataset.questionCard);
+      if (q?.recalledImages) libraryImages(card, q);
       if (q) card.insertAdjacentHTML('beforeend', '<div class="workspace-chips"><button data-one-study="' + e(q.questionVersionId) + '" ' + (pending ? 'disabled' : '') + '>Practice original question</button>' + bookmark('question', q.questionId) + '</div>');
     }
     for (const card of root.querySelectorAll('[data-note-card]')) card.insertAdjacentHTML('beforeend', bookmark('note', card.dataset.noteCard));
     root.querySelector('.library-tabs')?.remove();
     root.innerHTML=workspaceFrame(s,root.innerHTML,{search:location.search,...panes.state()});
     panes.afterRender();
+    for (const list of root.querySelectorAll('[aria-label="Question images"]')) hydrate(list);
     if (viewer && ['media', 'atlas', 'images'].includes(s.view)) renderViewer();
   }
   function renderViewer() {
@@ -80,6 +113,10 @@ export function setupLibraryWorkspaces({ root, state, change, render, remember }
     } catch (error) { pending = false; render(); root.querySelector('#library-status').textContent = error.message; }
   }
   const update = value => { const previousView = state().view, previousScope = state().options.scope; change(value); remember(Boolean(value.view && value.view !== previousView || value.options?.scope !== undefined && value.options.scope !== previousScope)); render(); };
+  root.addEventListener('toggle', event => {
+    const d = event.target;
+    if (d?.classList?.contains('library-explanation-images') && d.open) hydrate(d);
+  }, true);
   root.addEventListener('change', event => {
     if (event.target.dataset.workspaceOption) {const key=event.target.dataset.workspaceOption;update(libraryRouteState(new URL(transitionContext(location.search,{[key]:event.target.value}),location.origin).search));root.querySelector('[data-workspace-option="'+key+'"]')?.focus();}
     if (event.target.hasAttribute('data-compare')) { compare[Number(event.target.dataset.compare)] = event.target.value; render(); }

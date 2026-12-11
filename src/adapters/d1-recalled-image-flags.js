@@ -13,9 +13,13 @@ export async function imageFlagged(db, assetPath) {
 
 // Images a question version shows, with their flag state (for the Admin answer screen).
 export async function questionImagesWithFlags(db, questionVersionId) {
-  const rows = (await db.prepare(`SELECT c.role, c.position, c.asset_path p, ${flaggedExpr('c.asset_path')} a FROM catalog_question_recalled_images c
-    WHERE c.question_version_id = ? ORDER BY c.role DESC, c.position`).bind(questionVersionId).all()).results ?? [];
-  return rows.map((r) => ({ role: r.role, position: r.position, assetPath: r.p, needsReplacing: r.a === 'flagged' }));
+  // sharedWith (ADR-208): other questions whose current (non-retired) version shows the same file; replacing the
+  // file changes it there too.
+  const rows = (await db.prepare(`SELECT c.role, c.position, c.asset_path p, ${flaggedExpr('c.asset_path')} a,
+      (SELECT count(DISTINCT q2.question_id) FROM catalog_question_recalled_images c2 JOIN catalog_questions q2 ON q2.question_version_id = c2.question_version_id
+        WHERE c2.asset_path = c.asset_path AND q2.status <> 'retired' AND q2.question_id <> (SELECT question_id FROM catalog_questions WHERE question_version_id = c.question_version_id)) shared
+    FROM catalog_question_recalled_images c WHERE c.question_version_id = ? ORDER BY c.role DESC, c.position`).bind(questionVersionId).all()).results ?? [];
+  return rows.map((r) => ({ role: r.role, position: r.position, assetPath: r.p, needsReplacing: r.a === 'flagged', sharedWith: Number(r.shared) || 0 }));
 }
 
 export async function setImageFlag(db, { assetPath, flagged, note = null, actor, now }) {
