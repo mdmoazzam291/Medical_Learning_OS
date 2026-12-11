@@ -1,7 +1,7 @@
 // ADR-199: Admin-only recalled PYQ pilot. Upload checked question documents; list by subject; read one.
 // Nothing here reaches learners or the published catalogue.
 import { validateRecalledQuestion, RecalledQuestionError } from '../domain/recalled-question.js';
-import { promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory } from '../adapters/d1-recalled-release.js';
+import { promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck } from '../adapters/d1-recalled-release.js';
 import { checkImageUpload, objectKey, MAX_IMAGE_BYTES } from '../domain/recalled-images.js';
 
 const sha256Hex = async (bytes) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -77,6 +77,17 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
       if (e instanceof RecalledReleaseError) fail(e.code === 'recalled_edit_not_found' ? 404 : ['recalled_edit_stale', 'recalled_edit_not_editable', 'recalled_promote_catalog_invalid'].includes(e.code) ? 409 : 400, e.code);
       if (e?.status) throw e;
       fail(503, 'recalled_edit_unavailable');
+    }
+  }
+  // ADR-203: the signed-in Admin's own "I've checked this" mark on the current version (publishes nothing).
+  if (sub === '/recalled-questions/check' && request.method === 'POST') {
+    const body = await jsonBody(request, 4096);
+    if (!body || Object.keys(body).sort().join() !== 'checked,questionVersionId') fail(400, 'recalled_check_invalid');
+    try { return respond(200, await setRecalledCheck(db, { ...body, actor, now })); }
+    catch (e) {
+      if (e instanceof RecalledReleaseError) fail(e.code === 'recalled_check_not_found' ? 404 : e.code === 'recalled_check_stale' ? 409 : 400, e.code);
+      if (e?.status) throw e;
+      fail(503, 'recalled_check_unavailable');
     }
   }
   if (sub === '/recalled-questions/history' && request.method === 'GET') {

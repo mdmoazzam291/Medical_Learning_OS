@@ -113,6 +113,7 @@ test('ADR-200 step 3 route: answering a recalled Admin-preview question returns 
   const catStem = d1.raw.prepare('SELECT stem FROM catalog_questions WHERE question_version_id = ?').get(QV).stem;
   assert.deepEqual([res.body.recalledEdit.version, res.body.recalledEdit.stem, res.body.recalledEdit.distractors], [1, catStem, [{ option: wrong, whyWrong: 'Not this one.' }]]);
   assert.equal(JSON.stringify(res.body.recalledEdit).includes('ai_draft'), false);
+  assert.deepEqual([res.body.recalledEdit.questionVersionId, res.body.recalledEdit.check.checked], [QV, false]);
   const replay = await call('POST', `/sessions/${sid}/answer`, { requestId: 'r-recalled', position: 0, optionId: wrong });
   assert.equal(replay.body.recalledTeaching.keyPoint, 'Key.');
 });

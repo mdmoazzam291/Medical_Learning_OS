@@ -57,6 +57,21 @@ test('ADR-202 routes: edit saves version 2, retires version 1, keeps images and 
   const lib = projectLibrary({ catalog: cat }, { includeAdminPreview: true });
   assert.deepEqual(lib.questions.map((x) => [x.questionVersionId, x.stem]), [[q.id + '@2', 'Corrected synthetic stem?']]);
   assert.equal(d1.raw.prepare('SELECT key_point FROM catalog_question_teaching WHERE question_version_id = ?').get(q.id + '@2').key_point, 'Remember one.');
+  // ADR-203: the owner's check mark is per version and append-only.
+  const check = (qv, checked) => call('POST', '/nmc-preview/recalled-questions/check', { questionVersionId: qv, checked });
+  assert.deepEqual((await (await check(q.id + '@1', true)).json()).error, 'recalled_check_stale', 'a retired version cannot be checked');
+  const on = await (await check(q.id + '@2', true)).json();
+  assert.deepEqual([on.checked, on.by], [true, ADMIN]);
+  assert.equal((await (await check(q.id + '@2', true)).json()).checked, true, 'checking twice records nothing new');
+  assert.equal(d1.raw.prepare('SELECT count(*) n FROM content_recalled_question_check_events').get().n, 1);
+  assert.equal((await (await check(q.id + '@2', false)).json()).checked, false);
+  assert.throws(() => d1.raw.prepare('DELETE FROM content_recalled_question_check_events').run(), /append_only/);
+  assert.equal((await check('UPYQ-9999999999@1', true)).status, 404);
+  assert.equal((await call('POST', '/nmc-preview/recalled-questions/check', { questionVersionId: q.id + '@2' })).status, 400);
+  await check(q.id + '@2', true);
+  await call('POST', '/nmc-preview/recalled-questions/edit', { questionId: q.id, baseVersion: 2, reason: REASON, changes: { stem: 'Third synthetic stem?' } });
+  const { readRecalledCheck } = await import('../src/adapters/d1-recalled-release.js');
+  assert.equal((await readRecalledCheck(d1, q.id + '@3')).checked, false, 'a new version starts unchecked');
   const h = await (await call('GET', '/nmc-preview/recalled-questions/history?id=' + q.id)).json();
-  assert.deepEqual(h.versions.map((v) => [v.version, v.status, v.reason, v.authorId]), [[2, 'admin_preview', REASON, ADMIN], [1, 'retired', 'Recalled PYQ promoted to Admin preview (ADR-200)', ADMIN]]);
+  assert.deepEqual(h.versions.map((v) => [v.version, v.status, v.reason, v.authorId]), [[3, 'admin_preview', REASON, ADMIN], [2, 'retired', REASON, ADMIN], [1, 'retired', 'Recalled PYQ promoted to Admin preview (ADR-200)', ADMIN]]);
 });

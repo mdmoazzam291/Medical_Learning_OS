@@ -64,6 +64,7 @@ export function createCloudOwner({ projectUrl, apiUrl = projectUrl, publishableK
     prerequisiteDrafts(q = '') { return request('/nmc-preview/prerequisite-drafts' + (q ? '?q=' + encodeURIComponent(q) : '')); },
     recalledQuestions(query = {}) { const q = new URLSearchParams(Object.entries(query).filter(([, v]) => v)).toString(); return request('/nmc-preview/recalled-questions' + (q ? '?' + q : '')); },
     recalledEdit(input) { return request('/nmc-preview/recalled-questions/edit', { method: 'POST', body: input }); },
+    recalledCheck(input) { return request('/nmc-preview/recalled-questions/check', { method: 'POST', body: input }); },
     recalledHistory(questionId) { return request('/nmc-preview/recalled-questions/history?id=' + encodeURIComponent(questionId)); },
     recalledImageStatus() { return request('/nmc-preview/recalled-images'); },
     // ADR-201: one image file per request, raw bytes; the path is the asset path used in the question files.

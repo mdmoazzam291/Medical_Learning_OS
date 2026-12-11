@@ -1067,5 +1067,8 @@
   ],
   "cloudflare/d1-content/0014_recalled_question_images.sql": [
     "cloudflare"
+  ],
+  "cloudflare/d1-content/0015_recalled_question_checks.sql": [
+    "cloudflare"
   ]
 }

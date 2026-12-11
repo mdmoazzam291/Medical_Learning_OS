@@ -125,3 +125,22 @@ export async function recalledHistory(db, questionId) {
   const rows = await all(db, 'SELECT question_version_id, version, author_id, change_reason, status, published_at FROM catalog_questions WHERE question_id = ? ORDER BY version DESC', questionId);
   return { contractId: 'recalled-question-history-v1', questionId, versions: rows.map((r) => ({ questionVersionId: r.question_version_id, version: r.version, authorId: r.author_id, reason: r.change_reason, status: r.status, at: r.published_at })) };
 }
+
+// ADR-203: owner's "I've checked this" mark. The version must be the current Admin-preview recalled version.
+export async function readRecalledCheck(db, questionVersionId) {
+  const r = await db.prepare('SELECT action, actor_id, recorded_at FROM content_recalled_question_check_events WHERE question_version_id = ? ORDER BY id DESC LIMIT 1').bind(questionVersionId).first();
+  return r?.action === 'checked' ? { checked: true, by: r.actor_id, at: r.recorded_at } : { checked: false, by: null, at: null };
+}
+export async function setRecalledCheck(db, { questionVersionId, checked, actor, now }) {
+  if (typeof questionVersionId !== 'string' || !/^UPYQ-[0-9a-f]{6,34}@[1-9][0-9]{0,5}$/.test(questionVersionId) || typeof checked !== 'boolean') fail('recalled_check_invalid');
+  const q = await db.prepare('SELECT question_id, status, provenance FROM catalog_questions WHERE question_version_id = ?').bind(questionVersionId).first();
+  if (!q) fail('recalled_check_not_found');
+  const latest = await db.prepare('SELECT max(version) v FROM catalog_questions WHERE question_id = ?').bind(q.question_id).first();
+  if (q.status !== 'admin_preview' || JSON.parse(q.provenance).kind !== 'recalled_pyq' || `${q.question_id}@${latest.v}` !== questionVersionId) fail('recalled_check_stale');
+  const current = await readRecalledCheck(db, questionVersionId);
+  if (current.checked !== checked) {
+    await db.prepare('INSERT INTO content_recalled_question_check_events (question_version_id, action, actor_id, recorded_at) VALUES (?,?,?,?)')
+      .bind(questionVersionId, checked ? 'checked' : 'unchecked', actor, now.toISOString()).run();
+  }
+  return { contractId: 'recalled-question-check-v1', questionVersionId, ...(await readRecalledCheck(db, questionVersionId)) };
+}

@@ -209,7 +209,13 @@ function recalledEditSheet(receipt) {
   if (state.editSaved === d.questionId + '@' + d.version) return '<div class="recalled-edit" role="status"><strong>' + escape(state.editMessage || 'Saved.') + '</strong></div>';
   const why = new Map((d.distractors || []).map(x => [x.option, x.whyWrong]));
   const field = (label, name, value, rows) => '<label>' + label + (rows ? '<textarea name="' + name + '" rows="' + rows + '">' + escape(value || '') + '</textarea>' : '<input name="' + name + '" value="' + escape(value || '') + '">') + '</label>';
-  return '<details class="recalled-edit"' + (state.editOpen ? ' open' : '') + '><summary>Edit this question (Admin)</summary>' +
+  const check = state.recalledCheck?.questionVersionId === d.questionVersionId ? state.recalledCheck : (d.check || { checked: false });
+  const history = state.recalledHistory?.questionId === d.questionId ? state.recalledHistory.versions : null;
+  const checkBlock = '<div class="recalled-check"><p>' + (check.checked ? '<strong>You checked this version</strong>' + (check.at ? ' on ' + escape(new Date(check.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })) : '') + '.' : 'Not checked by you yet.') + '</p>' +
+    '<button type="button" class="secondary" data-action="recalled-check" data-qv="' + escape(d.questionVersionId) + '" data-checked="' + (!check.checked) + '"' + (state.checkBusy ? ' disabled' : '') + '>' + (check.checked ? 'Remove my check' : "I've checked this version") + '</button>' +
+    ' <button type="button" class="text-button" data-action="recalled-history" data-question-id="' + escape(d.questionId) + '">Version history</button>' +
+    (history ? '<ol class="recalled-history">' + history.map(v => '<li>Version ' + escape(v.version) + ' · ' + escape(v.status === 'admin_preview' ? 'current (Admin preview)' : v.status) + ' · ' + escape(v.reason) + '</li>').join('') + '</ol>' : '') + '</div>';
+  return checkBlock + '<details class="recalled-edit"' + (state.editOpen ? ' open' : '') + '><summary>Edit this question (Admin)</summary>' +
     '<form id="recalled-edit-form" data-question-id="' + escape(d.questionId) + '" data-version="' + escape(d.version) + '">' +
     '<p class="muted">Saves version ' + escape(d.version + 1) + ' for Admin preview. Learners see nothing until you release it.</p>' +
     field('Question', 'stem', d.stem, 4) +
@@ -757,10 +763,30 @@ root.addEventListener('submit', event => {
   answerCurrent();
 });
 
+// ADR-203: the Admin's own "I've checked this" mark (publishes nothing) and version history.
+async function toggleRecalledCheck(button) {
+  if (state.checkBusy) return;
+  state.checkBusy = true; render();
+  try {
+    state.recalledCheck = await owner.recalledCheck({ questionVersionId: button.dataset.qv, checked: button.dataset.checked === 'true' });
+    announce(state.recalledCheck.checked ? 'Marked as checked by you.' : 'Your check was removed.');
+  } catch (error) {
+    announce(error.code === 'recalled_check_stale' ? 'A newer version exists. Reload the question.' : 'Not saved (' + (error.code || 'error') + ').');
+  }
+  state.checkBusy = false; render();
+}
+async function loadRecalledHistory(button) {
+  try { const h = await owner.recalledHistory(button.dataset.questionId); state.recalledHistory = { questionId: h.questionId, versions: h.versions }; }
+  catch (error) { announce('History unavailable (' + (error.code || 'error') + ').'); }
+  render();
+}
+
 root.addEventListener('click', event => {
   const target = event.target.closest('[data-action]');
   if (!target) return;
   event.preventDefault();
+  if (target.dataset.action === 'recalled-check') { toggleRecalledCheck(target); return; }
+  if (target.dataset.action === 'recalled-history') { loadRecalledHistory(target); return; }
   if (target.dataset.action === 'browse-questions') {
     const browser = root.querySelector('.question-browser-list');
     if (browser) browser.open = true;
