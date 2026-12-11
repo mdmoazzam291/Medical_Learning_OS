@@ -157,11 +157,13 @@ jobs:
       - run: npm run demo
       - name: Preserve allowlisted static preview bundle
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        # Convenience copy only (nothing downloads it): a full artifact quota must not fail `check`.
+        continue-on-error: true
         with:
           name: learner-static-preview
           path: dist-pages/
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 1
   webkit:
     needs: changes
     # macOS minutes count 10x on a private repository: monthly and manual runs only (ADR-192).
@@ -221,13 +223,15 @@ jobs:
             done
           fi
           BROWSER_ENGINE=webkit AXE_CORE_PATH="$RUNNER_TEMP/mlos-webkit/node_modules/axe-core/axe.min.js" A11Y_REPORT_DIR="$RUNNER_TEMP/mlos-webkit-screenshots" PLAYWRIGHT_MODULE_URL="file://$RUNNER_TEMP/mlos-webkit/node_modules/playwright/index.mjs" node scripts/accessibility-browser-check.js
+      # Screenshots only when a check failed (they were ~54 MB per run and filled the artifact quota).
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        if: always()
+        if: failure()
+        continue-on-error: true
         with:
           name: webkit-ipad-preview
           path: ${{ runner.temp }}/mlos-webkit-screenshots
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: 3
   browser:
     needs: changes
     if: needs.changes.outputs.ui == 'true'
@@ -322,10 +326,12 @@ jobs:
         run: PLAYWRIGHT_MODULE_URL="file://$RUNNER_TEMP/mlos-browser/node_modules/playwright/index.mjs" node scripts/references-browser-check.js
       - name: Verify hosted server health and security headers
         run: node scripts/server-health-check.js
+      # Screenshots only when a check failed (they were ~54 MB per run and filled the artifact quota).
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        if: always()
+        if: failure()
+        continue-on-error: true
         with:
           name: responsive-preview
           path: ${{ runner.temp }}/mlos-screenshots
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: 3

@@ -181,6 +181,11 @@
 @media(max-width:700px){.guest-page{padding-top:20px}.guest-page h1{font-size:1.75rem}.guest-actions{gap:10px}}
 
 /* Admin-only AI-draft "watch out" block after a wrong answer (concept-watch-v1). */
+.question-report { margin: 1rem 0; }
+.question-report form { display: grid; gap: .5rem; margin-top: .5rem; }
+.worth-reviewing { margin-bottom: .75rem; padding: .6rem .9rem; border-radius: 6px; background: var(--warn-bg, #fff4e0); border: 1px solid var(--warn-line, #e6b866); }
+.recalled-teaching { margin-bottom: 1rem; padding: .75rem 1rem; border-left: 3px solid var(--accent, #3a6ea5); border-radius: 6px; }
+.recalled-teaching h3 { font-size: 1rem; margin: .5rem 0 .25rem; }
 .concept-watch { margin-top: 1rem; padding: .75rem 1rem; border: 1px dashed var(--line, #c9c2b3); border-radius: 10px; }
 .concept-watch ul { margin: .5rem 0 0; padding-left: 1.1rem; }
 .concept-watch li { margin: .4rem 0; line-height: 1.45; }

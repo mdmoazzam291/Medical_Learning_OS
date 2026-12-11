@@ -9,6 +9,16 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-11 — Recalled questions: promote to Admin preview (ADR-200, Claude)
+- Branch `feat/learner-preview-recalled` (from `main` `e76c3d6`). PR A step 1 of the recalled learner-preview design.
+- Added: migration 0013 `catalog_question_teaching`; `src/domain/recalled-release.js`; `src/adapters/d1-recalled-release.js`; route `POST /owner-api/nmc-preview/recalled-questions/promote`; narrow recalled exemption in `validateCatalog` (never publishable); tests `tests/recalled-release.test.js`.
+- Verified locally (Node 22.23; CI uses 24): `npm test` 2,018/2,018, `npm run check` pass.
+- Step 3: answer response carries `recalledTeaching`; Study answer screen shows it above the reasoning (`web/medical.js`, `web/styles.css`). `npm test` 2,020/2,020, `npm run check` pass.
+- Pre-answer label: Library cards and Study header show "Recalled · exam year" (`recalledLabel`). `npm test` 2,021/2,021, `npm run check` pass.
+- Step 5 (part): "Worth reviewing" for confident wrong answers (display only). `npm test` 2,023/2,023, `npm run check` pass.
+- Step 6: "Report a problem" on the Study answer screen → existing learner reports and Admin triage (Admin may report preview questions). `npm test` 2,024/2,024, `npm run check` pass.
+- Not done: migration 0013 not applied; promote not run; screens not checked on devices; concept retest (awaiting owner decision); steps 7–8.
+
 
 ### 2026-12-05 — Private repository on GitHub Free: CI budget and safeguards (ADR-192, Claude)
 - Owner: stay on Free while maximising privacy; one PR with the changes below (02:12 IST).

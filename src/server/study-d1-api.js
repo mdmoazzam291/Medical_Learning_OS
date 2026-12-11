@@ -24,6 +24,8 @@ import { startSession, recordAttempt, advanceSession, cancelSession, requestQuot
   recordScheduleDecision, recordRecommendationTransport, recordAnswerConfidence, mediaPrompt, adminStatus } from '../adapters/d1-study.js';
 import { adminPreviewOnlyConceptIds } from '../domain/content-library.js';
 import { conceptWatchFor } from '../domain/concept-watch.js';
+import { recalledTeachingView, worthReviewing } from '../domain/recalled-release.js';
+import { readRecalledTeaching } from '../adapters/d1-recalled-release.js';
 import { recordMemoryJudgment, startRecommendationSession, conceptEvidence, mistakeEvidence, fsrsShadowEvidence, schedulePolicyOutcomes, recommendationOutcomes, studyNowIntegrity } from '../adapters/d1-study-evidence.js';
 import { buildFsrsShadowSchedule, FSRS_SHADOW_ENGINE } from '../domain/fsrs-shadow-schedule.js';
 import { preparationQuestionScope } from '../domain/preparation-pathways.js';
@@ -928,7 +930,7 @@ export async function handleStudyRequest(request, deps) {
       if (details !== null && details.length > 4000) fail(400, 'learner_content_report_invalid');
       const correctionAnnotationId = input.correctionAnnotationId === undefined || input.correctionAnnotationId === null ? null : identifier(input.correctionAnnotationId);
       let data;
-      try { data = await reportContentIssue(db, { learner, conceptId, targetType, targetId, reportKind, details, correctionAnnotationId, shareCorrection: input.shareCorrection, now: now() }); } catch (error) {
+      try { data = await reportContentIssue(db, { learner, conceptId, targetType, targetId, reportKind, details, correctionAnnotationId, shareCorrection: input.shareCorrection, now: now(), includeAdminPreview: targetType === 'question_version' && await isAdmin() }); } catch (error) {
         const message = String(error?.message || '');
         if (message.includes('neural_correction_target_unavailable')) fail(409, 'content_report_target_unavailable');
         if (message.includes('learner_content_report_')) fail(400, message.match(/learner_content_report_[a-z_]+/)?.[0] || 'learner_content_report_invalid');
@@ -1191,6 +1193,13 @@ export async function handleStudyRequest(request, deps) {
         if (w && await isAdmin()) watch = w;
       }
       const extra = watch ? { conceptWatch: watch } : {};
+      // ADR-200: recalled questions carry teaching fields, read live (not stored in the receipt) so later edits show.
+      if (q.provenance?.kind === 'recalled_pyq') {
+        try {
+          const view = recalledTeachingView(await readRecalledTeaching(db, q.questionVersionId), { selectedOptionId: stored.selectedOptionId, answerOptionId: q.answerOptionId, options: q.options });
+          if (view) extra.recalledTeaching = view;
+        } catch { console.warn(JSON.stringify({ event: 'recalled_teaching_deferred', code: 'recalled_teaching_read_failed' })); }
+      }
       if (hasConfidence) {
         // Observational only: recorded after the attempt, scoring and revision; never changes them.
         let answerConfidence;
@@ -1201,6 +1210,8 @@ export async function handleStudyRequest(request, deps) {
           try { const r = await recordAnswerConfidence(db, { learner, session: s.id, confidence: input.confidence, now: now() }); answerConfidence = r?.error ? { saved: false, code: String(r.error) } : { saved: true, code: null }; }
           catch { answerConfidence = { saved: false, code: 'answer_confidence_write_failed' }; }
         }
+        // Step 5: confident but wrong. Display only; scoring, revision and mastery are unchanged.
+        if (worthReviewing({ correct: stored?.event?.correct, confidence: input.confidence, confidenceSaved: answerConfidence.saved })) extra.worthReviewing = true;
         return respond(200, { ...stored, ...extra, answerConfidence });
       }
       return respond(200, { ...stored, ...extra });

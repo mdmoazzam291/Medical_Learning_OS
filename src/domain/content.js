@@ -80,7 +80,11 @@ function question(q, catalog) {
   unique(q.conceptLinks.map(l => `${l.conceptId}\0${l.role}`), 'concept link');
   if (q.conceptLinks.filter(l => l.role === 'primary').length !== 1) fail('Exactly one primary concept required');
   list(q.sourceIds, 'sourceIds'); unique(q.sourceIds, 'sourceId');
-  if (!q.sourceIds.length || q.sourceIds.some(id => !catalog.sources.some(s => s.sourceId === id))) {
+  // ADR-200 (with ADR-198): a recalled PYQ carries no sources, rights or reviews. It may sit as Admin preview
+  // (checked here as retired, see d1-catalog.js) but can never be verified or published on this path.
+  const recalled = q.provenance?.kind === 'recalled_pyq' && q.sourceIds.length === 0;
+  if (recalled && ['in_review', 'verified', 'published'].includes(q.status)) fail('Recalled questions need an owner release');
+  if (!recalled && (!q.sourceIds.length || q.sourceIds.some(id => !catalog.sources.some(s => s.sourceId === id)))) {
     fail('Question must reference known sources');
   }
   shape(q.provenance, ['kind', 'exam', 'year', 'evidence']);
@@ -109,6 +113,7 @@ function question(q, catalog) {
   if (q.status === 'published' && q.publishedAt === null) fail('Publication timestamp required');
   if (q.publishedAt !== null) {
     timestamp(q.publishedAt);
+    if (recalled) return;
     if (!approved || q.reviews.some(r => r.reviewedAt > q.publishedAt)) fail('Invalid publication chronology');
     if (q.sourceIds.some(id => catalog.sources.find(s => s.sourceId === id).rights.status === 'unknown')) {
       fail('Unresolved source rights');

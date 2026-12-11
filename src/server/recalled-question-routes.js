@@ -1,10 +1,26 @@
 // ADR-199: Admin-only recalled PYQ pilot. Upload checked question documents; list by subject; read one.
 // Nothing here reaches learners or the published catalogue.
 import { validateRecalledQuestion, RecalledQuestionError } from '../domain/recalled-question.js';
+import { promoteRecalledQuestions, RecalledReleaseError } from '../adapters/d1-recalled-release.js';
 
 const LABEL = (col) => `(SELECT json_extract(accepted_document,'$.label') FROM content_concept_current_identities i WHERE i.concept_id = ${col})`;
 
-export async function recalledQuestionRoutes(request, sub, url, db, actor, respond, fail, jsonBody) {
+export async function recalledQuestionRoutes(request, sub, url, db, actor, respond, fail, jsonBody, now = new Date()) {
+  // ADR-200: promote stored questions into the learner catalogue as admin_preview (Admin only).
+  if (sub === '/recalled-questions/promote') {
+    if (request.method !== 'POST') return null;
+    const body = await jsonBody(request, 64 * 1024);
+    const keys = Object.keys(body ?? {});
+    if (!body || keys.some((k) => k !== 'ids')) fail(400, 'recalled_promote_invalid');
+    try {
+      const r = await promoteRecalledQuestions(db, { ids: keys.length ? body.ids : null, actor, now });
+      return respond(r.status === 'recalled_promote_unknown' ? 404 : 200, r);
+    } catch (e) {
+      if (e instanceof RecalledReleaseError) fail(e.code === 'recalled_promote_invalid' ? 400 : 409, e.code);
+      if (e?.status) throw e;
+      fail(503, 'recalled_promote_unavailable');
+    }
+  }
   if (sub !== '/recalled-questions') return null;
   if (request.method === 'POST') {
     const body = await jsonBody(request, 3 * 1024 * 1024);

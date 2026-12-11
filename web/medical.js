@@ -160,6 +160,19 @@ function conceptWatchFeedback(receipt) {
     (mis ? '<ul>' + mis + '</ul>' : '') + (conf ? '<ul>' + conf + '</ul>' : '') + '</div>';
 }
 
+// ADR-200: recalled-question teaching after an answer. Never names how the text was made.
+function recalledTeachingFeedback(receipt) {
+  const t = receipt?.recalledTeaching;
+  if (t?.contractId !== 'recalled-teaching-v1') return '';
+  const opt = o => '<strong>' + escape((o.optionId || '').toUpperCase()) + (o.text ? '. ' + escape(o.text) : '') + '</strong>';
+  const chosen = t.chosenWrong ? '<div class="recalled-chosen"><h3>Why your choice is wrong</h3><p>' + opt(t.chosenWrong) + (t.chosenWrong.whyWrong ? ' — ' + escape(t.chosenWrong.whyWrong) : '') + '</p></div>' : '';
+  const others = (Array.isArray(t.otherOptions) ? t.otherOptions : []).filter(o => o.whyWrong).map(o => '<li>' + opt(o) + ' — ' + escape(o.whyWrong) + '</li>').join('');
+  return '<div class="recalled-teaching"><span class="eyebrow">' + escape(t.label) + '</span><p class="muted">' + escape(t.keyNote) + '</p>' +
+    (t.keyPoint ? '<p class="recalled-key-point"><strong>Key point:</strong> ' + escape(t.keyPoint) + '</p>' : '') + chosen +
+    (t.whyCorrect ? '<p><strong>Why the answer is right:</strong> ' + escape(t.whyCorrect) + '</p>' : '') +
+    (others ? '<details><summary>Other options</summary><ul>' + others + '</ul></details>' : '') + '</div>';
+}
+
 function signedOut() {
   return guestPage('study', location.pathname + location.search);
 }
@@ -305,9 +318,9 @@ function studyView() {
   const canonicalTeaching = answered ? canonicalTeachingFeedback(receipt) : null;
   const cueCopy = answered ? (receipt?.revisionCues || session.revisionCues || []).map(c => '<details><summary>Revision cue · not full-question evidence</summary><p>' + escape(c.stem) + '</p></details>').join('') : '';
   const answerExplanation = answered
-    ? canonicalTeaching || (
+    ? (receipt?.worthReviewing === true ? '<div class="worth-reviewing" role="note"><strong>Worth reviewing.</strong> You felt sure, but this answer was wrong. These are the errors most worth fixing.</div>' : '') + recalledTeachingFeedback(receipt) + (canonicalTeaching || (
         '<div><h2>Reasoning</h2><p>' + escape(receipt.explanation || '') + '</p></div>'
-      ) + conceptWatchFeedback(receipt)
+      ) + conceptWatchFeedback(receipt))
     : '';
   const visualEvidence = answered && receipt?.visualDetection
     ? '<div class="visual-evidence-status"><strong>Visual recognition evidence saved.</strong><span>Image-specific evidence is stored separately from your scored question attempt.</span></div>'
@@ -315,15 +328,24 @@ function studyView() {
   const feedback = answered
     ? '<section class="answer-feedback" aria-labelledby="answer-feedback-title"><div class="answer-outcome ' + (receipt.event?.correct ? 'answer-correct' : 'answer-incorrect') + '"><span class="eyebrow">ANSWER SAVED</span><h2 id="answer-feedback-title" tabindex="-1">' + (receipt.event?.correct ? 'Correct.' : 'Incorrect. Review the reasoning.') + '</h2><p>Your answer is recorded. Continue when you are ready.</p></div><div class="explanation">' + answerExplanation + '<details class="answer-sources"><summary>Sources' + (Array.isArray(receipt.sources) && receipt.sources.length ? ' (' + receipt.sources.length + ')' : '') + '</summary><p>' + (Array.isArray(receipt.sources) && receipt.sources.length ? receipt.sources.map(safeSourceLink).join(' · ') : 'No source links returned.') + '</p></details>' + visualEvidence + '</div><div class="feedback-context">' + recommendationBanner + vaultLink + '</div>' + memoryPrompt + '<div class="study-continue"><button class="primary" type="button" data-action="next" ' + (state.busy ? 'disabled' : '') + '>' + (session.position + 1 >= session.total ? 'Finish session →' : 'Next question →') + '</button><small>Recall rating is optional.</small></div></section>'
     : '<button class="primary" type="submit" ' + (!selected || state.busy ? 'disabled' : '') + '>Check answer →</button>';
+  // ADR-200 step 6: report a problem with this question version (existing learner reports → Admin triage).
+  const REPORT_KINDS = [['incorrect', 'Answer key or explanation is wrong'], ['ambiguous', 'More than one answer fits'], ['outdated', 'Out of date (guidance changed)'], ['missing_context', 'Something is missing (for example an image)'], ['other', 'Other']];
+  const reportBlock = answered && primaryConceptId
+    ? '<details class="question-report"' + (state.reportOpen === q.questionVersionId ? ' open' : '') + '><summary>Report a problem with this question</summary>' + (state.reported === q.questionVersionId
+      ? '<p role="status">Report sent. Thank you.</p>'
+      : '<form id="question-report-form" data-target-id="' + escape(q.questionVersionId) + '" data-concept-id="' + escape(primaryConceptId) + '"><label>What is wrong?<select name="reportKind" required>' + REPORT_KINDS.map(([v, l]) => '<option value="' + v + '">' + escape(l) + '</option>').join('') + '</select></label><label>Details (optional)<textarea name="details" maxlength="4000" rows="3"></textarea></label><button class="secondary" type="submit" ' + (state.reporting ? 'disabled' : '') + '>Send report</button>' + (state.reportError ? '<p class="muted" role="alert">' + escape(state.reportError) + '</p>' : '') + '</form>') + '</details>'
+    : '';
   const entryLabel = { new: 'New recommended session', resumed: 'Continuing saved session', saved: 'Saved session', opened: 'Session opened' }[state.sessionEntry] || 'Study session';
-  const taskLabel = visualDetection ? 'IMAGE RECOGNITION · SERVER SCORED' : 'MEDICAL QBANK';
+  // ADR-200: recalled questions show their "Recalled · exam year" label before answering (same rule as recalledLabel).
+  const recalled = q.provenance?.kind === 'recalled_pyq' && typeof q.provenance.evidence === 'string' && /^Recalled\b/.test(q.provenance.evidence) ? q.provenance.evidence : null;
+  const taskLabel = visualDetection ? 'IMAGE RECOGNITION · SERVER SCORED' : recalled ? escape(recalled) : 'MEDICAL QBANK';
   const taskNote = visualDetection
     ? '<p class="visual-task-note">Recognition task. Your option is scored on the server; image evidence is recorded only after the canonical attempt is accepted.</p>'
     : '';
 
   const pct = session.total ? Math.round(((session.position + 1) / session.total) * 100) : 0;
   const repLabel = q.representation === 'concise-practice' ? 'CONCISE PRACTICE · ADAPTED FROM ORIGINAL' : 'ORIGINAL QUESTION';
-  return '<main id="main" class="account-page study-active-page"><div class="study-progress-bar"><a class="text-button" href="/web/medical.html">← Study overview</a><div class="study-progress-meta"><span class="study-progress-count">Question ' + (session.position + 1) + ' of ' + session.total + '</span><div class="study-progress-track" aria-hidden="true"><span class="study-progress-fill" style="width:' + pct + '%"></span></div></div><span class="eyebrow study-task-tag">' + taskLabel + '</span></div><section class="panel study">' + taskNote + '<form id="medical-answer-form" data-attempt-key="' + escape(session.sessionId + ':' + session.position + ':' + q.questionVersionId) + '">' + questionMedia(q.media) + '<fieldset ' + (answered || state.busy ? 'disabled' : '') + '><legend>' + escape(q.stem) + '</legend><div class="options">' + options + '</div></fieldset>' + feedback + cueCopy + '</form><div class="study-meta-footer"><p class="eyebrow study-representation">' + repLabel + '</p><p class="muted">' + escape(entryLabel) + ' · Server scored. Answer keys and explanations are revealed only after the server records the attempt.</p></div></section></main>';
+  return '<main id="main" class="account-page study-active-page"><div class="study-progress-bar"><a class="text-button" href="/web/medical.html">← Study overview</a><div class="study-progress-meta"><span class="study-progress-count">Question ' + (session.position + 1) + ' of ' + session.total + '</span><div class="study-progress-track" aria-hidden="true"><span class="study-progress-fill" style="width:' + pct + '%"></span></div></div><span class="eyebrow study-task-tag">' + taskLabel + '</span></div><section class="panel study">' + taskNote + '<form id="medical-answer-form" data-attempt-key="' + escape(session.sessionId + ':' + session.position + ':' + q.questionVersionId) + '">' + questionMedia(q.media) + '<fieldset ' + (answered || state.busy ? 'disabled' : '') + '><legend>' + escape(q.stem) + '</legend><div class="options">' + options + '</div></fieldset>' + feedback + cueCopy + '</form>' + reportBlock + '<div class="study-meta-footer"><p class="eyebrow study-representation">' + repLabel + '</p><p class="muted">' + escape(entryLabel) + ' · Server scored. Answer keys and explanations are revealed only after the server records the attempt.</p></div></section></main>';
 }
 
 function render() {
@@ -634,7 +656,24 @@ root.addEventListener('change', event => {
   render();
 });
 
+async function sendQuestionReport(form) {
+  if (state.reporting) return;
+  const data = new FormData(form);
+  const targetId = form.dataset.targetId;
+  state.reporting = true; state.reportError = null; state.reportOpen = targetId; render();
+  try {
+    await cloud.reportContentIssue({ conceptId: form.dataset.conceptId, targetType: 'question_version', targetId,
+      reportKind: String(data.get('reportKind') || ''), details: String(data.get('details') || '').trim() || null, shareCorrection: false });
+    state.reported = targetId; announce('Report sent. Thank you.');
+  } catch (error) {
+    if (error.code === 'learner_content_report_already_submitted') { state.reported = targetId; announce('You already reported this kind of problem for this question.'); }
+    else { reportUnexpected(error, 'report_question'); state.reportError = 'The report was not sent. Try again.'; announce(state.reportError); }
+  }
+  state.reporting = false; render();
+}
+
 root.addEventListener('submit', event => {
+  if (event.target.id === 'question-report-form') { event.preventDefault(); sendQuestionReport(event.target); return; }
   if (event.target.id !== 'medical-answer-form') return;
   event.preventDefault();
   answerCurrent();
