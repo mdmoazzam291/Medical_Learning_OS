@@ -42,6 +42,10 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Pushed as draft PR #536; owner-console data wired (`cloudflare/owner-data.js`); Worker bundles (~840 KB). Verified locally: `npm test` 1,942/1,942, `npm run check`.
 - Next: CI green; cutover workflow; merge on go-ahead.
 
+## 2026-12-11 — Recalled PYQ pilot import (ADR-199, Claude)
+- Migration 0012 (two D1 tables), `/owner-api/nmc-preview/recalled-questions` (POST upload, GET subjects / subject list / one question), Admin "Recalled questions (pilot)" practice panel, local builder script, tests. `npm test` 2,015/2,015 and `npm run check` pass locally.
+- Pilot data (private, in Drive): Anaesthesia 100 questions from V25, 90 in practice (3 keys disputed, 3 unjudged, 4 incomplete). Images not shown yet (next PR).
+- Next: owner merges → apply 0012 (go-ahead) → owner uploads `recalled-anaesthesia-01.json` in Admin → practise 3–4 days.
 ## 2026-12-11 — Recalled PYQ policy (ADR-198, Claude)
 - Contract and AGENTS updated: PYQs labelled Recalled; no provenance or rights for PYQs. Private V24 file (5,285 recalled questions) built outside the repo in Drive. Docs-only change.
 

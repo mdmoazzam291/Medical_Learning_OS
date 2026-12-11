@@ -10,6 +10,7 @@ import { parseAcceptRequest, batchAcceptInput, batchSummary, revisionAcceptInput
 import { parsePreviewFilters, previewPage } from '../domain/nmc-admin-learner-preview.js';
 import { reportRoutes, ReportError } from './owner-d1-reports.js';
 import { learnerRoutes, LearnerRouteError } from './owner-d1-learners.js';
+import { recalledQuestionRoutes } from './recalled-question-routes.js';
 import { ConceptError, editConceptIdentity, reviseObjectiveWording, acceptConceptDraft, saveConceptDraft, inspectConceptDrafts, acceptConceptBatch, reviseConceptSubjects } from '../adapters/d1-concepts.js';
 
 export class OwnerError extends Error { constructor(status, code) { super(code); this.status = status; this.code = code; } }
@@ -120,6 +121,8 @@ export async function ownerRoutes(request, path, deps, auth, now, respond) {
 async function nmcPreviewRoutes(request, path, url, deps, actor, now, respond) {
   const db = deps.db;
   const sub = path.slice('/nmc-preview'.length) || '/';
+  const recalled = await recalledQuestionRoutes(request, sub, url, db, actor, respond, fail, jsonBody);
+  if (recalled) return recalled;
   // ADR-193: a batchId other than the pinned batch is read from content_concept_staged_batches and
   // checked against its stored SHA-256 before use; a missing or altered staged batch fails closed.
   const loadBatch = async (batchId) => {
