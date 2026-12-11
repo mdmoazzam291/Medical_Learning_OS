@@ -100,6 +100,8 @@ try {
         assert.equal(await page.getByText('Your scheduled reviews are up to date.').count(), 0);
         await page.goto(`${origin}/web/medical.html`);
         await page.locator('#study-entry-title').waitFor();
+        // The overview first shows "Finding your next step…" while it loads; read it after loading finishes.
+        await page.waitForFunction(() => !document.querySelector('#medical-app')?.innerText.includes('Finding your next step'), null, { timeout: 15000 });
         assert.match(await page.locator('#medical-app').innerText(), /0|No|available/);
       }
       await context.close();
