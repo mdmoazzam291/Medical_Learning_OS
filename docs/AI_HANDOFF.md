@@ -11,7 +11,14 @@ Checked: 2026-12-04T20:55Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Deploy via the Supabase MCP tools or, for edge functions, the manual workflow `deploy-supabase-function.yml` (ADR-140, owner 2026-11-19); do not work around environment permission checks.
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 
-## Active task — recalled PYQ pilot import (2026-12-11, Claude)
+## Active task — recalled questions in learner screens + edit/release (2026-12-11, Claude)
+- Checked 2026-12-11T11:35Z. Owner: "Go A+B with additions" (16:56 IST). Branch `feat/learner-preview-recalled` from `main` `e76c3d6`. Design and verified findings: `docs/designs/recalled-learner-preview-and-release.md`. No code yet.
+- Exact next action: resolve the three "open checks" in the design doc, then build PR A step 1 (promote route + teaching table, migration 0013) with tests. Each merge, migration and promote run needs the owner's go-ahead.
+
+## Done — recalled PYQ pilot import (2026-12-11, Claude)
+- #590 merged `5763f02` (ADR-198), #591 merged `e76c3d6` (ADR-199); migration 0012 applied to live D1; owner uploaded the Anaesthesia pilot (100 questions, 90 in practice).
+
+## Earlier — recalled PYQ pilot import (2026-12-11, Claude)
 - Checked 2026-12-11T09:40Z. Branch `feat/recalled-question-pilot-import` from `main` `96420a3`; ADR-199; PR for the owner. #590 (ADR-198 contract) still open: rebase whichever merges second (both append to DECISIONS/STATUS).
 - Exact next action: CI → owner merges → apply 0012 to live D1 (go-ahead) → owner uploads the pilot file from Drive in Admin. Then: images in R2 (next PR).
 
