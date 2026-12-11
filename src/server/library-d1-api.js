@@ -74,7 +74,15 @@ export async function handleLibraryLearnerRequest(request, path, deps, respond) 
     let snapshot; try { snapshot = await librarySnapshot(deps.db, learner); } catch { fail(500, 'library_read_unavailable'); }
     const includeAdminPreview = hasAdminPreview(snapshot) && await isAdmin();
     if (request.method === 'GET' && path === '/library') {
-      return respond(200, { ...projectLibrary(snapshot, { includeAdminPreview }), preparation: preparationContext(preparationCurriculum, auth.userMetadata?.mlos_preparation_profile) });
+      const projected = projectLibrary(snapshot, { includeAdminPreview });
+      // ADR-208: image counts for recalled questions, so Library can show them (bytes still come from study-api).
+      try {
+        const rows = (await deps.db.prepare('SELECT question_version_id qv, role, count(*) n FROM catalog_question_recalled_images GROUP BY question_version_id, role').all()).results ?? [];
+        const counts = new Map();
+        for (const r of rows) { const c = counts.get(r.qv) || { prompt: 0, explanation: 0 }; c[r.role] = Number(r.n); counts.set(r.qv, c); }
+        projected.questions = projected.questions.map((q) => (counts.has(q.questionVersionId) ? { ...q, recalledImages: counts.get(q.questionVersionId) } : q));
+      } catch { /* images are optional in Library */ }
+      return respond(200, { ...projected, preparation: preparationContext(preparationCurriculum, auth.userMetadata?.mlos_preparation_profile) });
     }
     if (request.method === 'POST' && path === '/study') {
       if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type') || '')) fail(415, 'json_required');

@@ -11,8 +11,8 @@ Checked: 2026-12-04T20:55Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Deploy via the Supabase MCP tools or, for edge functions, the manual workflow `deploy-supabase-function.yml` (ADR-140, owner 2026-11-19); do not work around environment permission checks.
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 
-## Active task — recalled images: any type, add/remove (2026-12-12, Claude)
-- Checked 2026-12-11T21:30Z. Branch `feat/recalled-image-add-any-type` from `main`, ADR-207, no migration. Exact next action: CI → owner merges → device check (add a GIF to an explanation, remove it).
+## Active task — shared images + Library images (2026-12-12, Claude)
+- Checked 2026-12-11T22:10Z. #600 merged `e426143` (ADR-207). Branch `fix/shared-image-and-library-images`, ADR-208, no migration. Exact next action: CI → owner merges → device check (Library card shows question image; "Also used in" note).
 
 ## Earlier — recalled image replace flag (2026-12-12, Claude)
 - Checked 2026-12-11T19:40Z. #597 merged `43be457` (image CSP, open-session continue). Branch `feat/recalled-image-replace-flag` from `main`, ADR-206. Exact next action: CI → owner merges → apply 0017 (go-ahead) → owner flags third-party images and uploads replacements. #595 still needs a `/retest-suggestions` stub and rebase.

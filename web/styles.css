@@ -32,10 +32,11 @@
 .question-media-list{display:grid;gap:14px;margin:0 0 24px}
 .question-media{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0d1210}
 .question-media img{display:block;width:100%;max-height:560px;object-fit:contain;background:#0d1210}
+.library-question-media img{max-height:320px}
 .question-media figcaption{padding:10px 12px;background:var(--surface);color:var(--muted);font-size:.75rem;text-transform:capitalize}
 .question-media-unavailable{display:grid;gap:5px;padding:18px;border:1px solid var(--danger);border-radius:10px;background:var(--surface)}
 .question-media-unavailable span{color:var(--muted);font-size:.875rem}
-@media(max-width:650px){.question-media img{max-height:420px}.question-media-list{margin-bottom:18px}}
+@media(max-width:650px){.question-media img{max-height:420px}.library-question-media img{max-height:260px}.question-media-list{margin-bottom:18px}}
 
 
 /* M08 Exam Mode */
