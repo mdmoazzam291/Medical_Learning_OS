@@ -43,7 +43,9 @@ export async function catalogConcept(db, conceptId) {
 }
 
 // ---- neural_correction_target_snapshot -----------------------------------------------------------
-export async function correctionTarget(db, { conceptId, targetType, targetId }) {
+// includeAdminPreview (ADR-200): set only by the server after its own Admin check, so the Admin can report
+// Admin-preview questions. Learners keep the published-only rule.
+export async function correctionTarget(db, { conceptId, targetType, targetId, includeAdminPreview = false }) {
   if (conceptId == null || !ID.test(conceptId) || !['canonical_note', 'question_version'].includes(targetType) || targetId == null || !TARGET_ID.test(targetId)) raise('neural_correction_target_invalid');
   if (targetType === 'canonical_note') {
     const note = await first(db, "SELECT id, concept_id, content_sha256, title FROM neural_canonical_note_versions WHERE id = ? AND concept_id = ? AND status = 'published' LIMIT 1", targetId, conceptId);
@@ -51,7 +53,7 @@ export async function correctionTarget(db, { conceptId, targetType, targetId }) 
     return asRpc({ targetType: 'canonical_note', targetId: note.id, conceptId: note.concept_id, targetSha256: note.content_sha256, label: note.title });
   }
   const { body } = await readCatalog(db);
-  const q = body.questions.find((x) => x.questionVersionId === targetId && x.status === 'published'
+  const q = body.questions.find((x) => x.questionVersionId === targetId && (x.status === 'published' || (includeAdminPreview === true && x.status === 'admin_preview'))
     && (x.conceptLinks ?? []).some((link) => link.role === 'primary' && link.conceptId === conceptId));
   if (!q) raise('neural_correction_target_unavailable');
   // sha256 of the catalog question's jsonb text, as Postgres hashes v_question::text.
@@ -88,10 +90,10 @@ export async function createPersonalCorrection(db, { learner, conceptId, targetT
 
 // ---- neural_report_content_issue -------------------------------------------------------------------
 const REPORT_KINDS = ['incorrect', 'outdated', 'ambiguous', 'missing_context', 'other'];
-export async function reportContentIssue(db, { learner, conceptId, targetType, targetId, reportKind, details = null, correctionAnnotationId = null, shareCorrection, now = new Date(), newId = () => crypto.randomUUID() }) {
+export async function reportContentIssue(db, { learner, conceptId, targetType, targetId, reportKind, details = null, correctionAnnotationId = null, shareCorrection, now = new Date(), newId = () => crypto.randomUUID(), includeAdminPreview = false }) {
   const l = uuid(learner); const correctionId = uuid(correctionAnnotationId);
   if (l === null || !REPORT_KINDS.includes(reportKind) || (details !== null && !(btrimLength(details) >= 1 && btrimLength(details) <= 4000))) raise('learner_content_report_invalid');
-  const target = await correctionTarget(db, { conceptId, targetType, targetId });
+  const target = await correctionTarget(db, { conceptId, targetType, targetId, includeAdminPreview });
   let suggestion = null;
   if (shareCorrection) {
     if (correctionId === null) raise('learner_content_report_correction_required');

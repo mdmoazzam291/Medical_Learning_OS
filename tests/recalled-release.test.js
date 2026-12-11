@@ -143,3 +143,19 @@ test('step 5 route: confident wrong answer returns worthReviewing; guesses do no
   assert.equal(sure.answerConfidence.saved, true); assert.equal(sure.worthReviewing, true);
   assert.equal('worthReviewing' in (await answer('w2', 'guess')), false);
 });
+
+import { L } from './helpers/study-route-fixture.js';
+test('step 6: the Admin can report an Admin-preview question; a learner cannot target it', async () => {
+  clock.at = new Date('2026-12-11T10:00:00.000Z');
+  for (const [user, status] of [[ADMIN, 200], [L, 409]]) {
+    const { d1, call } = await setup({ status: 'admin_preview', learner: user });
+    const conceptId = d1.raw.prepare("SELECT concept_id FROM catalog_question_concepts WHERE question_version_id = ? AND role = 'primary'").get(QV).concept_id;
+    const body = { conceptId, targetType: 'question_version', targetId: QV, reportKind: 'ambiguous', details: 'Two options fit.', shareCorrection: false };
+    const r = await call('POST', '/content-reports', body);
+    assert.equal(r.status, status, `${user}: ${JSON.stringify(r.body)}`);
+    if (status === 200) {
+      assert.equal(r.body.canonicalAuthority, false);
+      assert.equal((await call('POST', '/content-reports', body)).body.error, 'learner_content_report_already_submitted');
+    } else assert.equal(r.body.error, 'content_report_target_unavailable');
+  }
+});

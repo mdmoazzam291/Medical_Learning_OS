@@ -930,7 +930,7 @@ export async function handleStudyRequest(request, deps) {
       if (details !== null && details.length > 4000) fail(400, 'learner_content_report_invalid');
       const correctionAnnotationId = input.correctionAnnotationId === undefined || input.correctionAnnotationId === null ? null : identifier(input.correctionAnnotationId);
       let data;
-      try { data = await reportContentIssue(db, { learner, conceptId, targetType, targetId, reportKind, details, correctionAnnotationId, shareCorrection: input.shareCorrection, now: now() }); } catch (error) {
+      try { data = await reportContentIssue(db, { learner, conceptId, targetType, targetId, reportKind, details, correctionAnnotationId, shareCorrection: input.shareCorrection, now: now(), includeAdminPreview: targetType === 'question_version' && await isAdmin() }); } catch (error) {
         const message = String(error?.message || '');
         if (message.includes('neural_correction_target_unavailable')) fail(409, 'content_report_target_unavailable');
         if (message.includes('learner_content_report_')) fail(400, message.match(/learner_content_report_[a-z_]+/)?.[0] || 'learner_content_report_invalid');

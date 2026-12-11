@@ -185,7 +185,7 @@ export async function researchRoutes(request, path, deps, auth, now, respond) {
         let targetState = 'unavailable'; let target = null; let targetSources = [];
         if (row.target_type === 'question_version') {
           const question = questions.find((x) => x?.questionVersionId === row.target_id) ?? null;
-          if (question) { targetState = question.status === 'published' ? 'current' : 'superseded'; targetSources = sources.filter((s) => Array.isArray(question.sourceIds) && question.sourceIds.includes(s?.sourceId)); }
+          if (question) { targetState = ['published', 'admin_preview'].includes(question.status) ? 'current' : 'superseded'; targetSources = sources.filter((s) => Array.isArray(question.sourceIds) && question.sourceIds.includes(s?.sourceId)); }
           target = { question };
         } else {
           const note = notesById.get(String(row.target_id)) ?? null;
