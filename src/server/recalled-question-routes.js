@@ -18,7 +18,7 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
           UNION SELECT DISTINCT j.value FROM content_recalled_question_drafts d, json_each(d.document, '$.explanationImages') j`).all()).results.map((r) => r.p);
         const have = new Set((await db.prepare('SELECT asset_path FROM content_recalled_question_images').all()).results.map((r) => r.asset_path));
         const missing = referenced.filter((p) => !have.has(p)).sort();
-        return respond(200, { contractId: 'recalled-images-status-v1', referenced: referenced.length, uploaded: referenced.length - missing.length, missing: missing.slice(0, 100) });
+        return respond(200, { contractId: 'recalled-images-status-v1', referenced: referenced.length, uploaded: referenced.length - missing.length, missing: missing.slice(0, 5000) });
       } catch { fail(503, 'recalled_images_unavailable'); }
     }
     if (request.method !== 'POST') return null;

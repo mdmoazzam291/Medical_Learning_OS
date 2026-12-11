@@ -52,7 +52,7 @@ export function pilotMarkup(state) {
   return '<h3>Recalled questions (pilot)</h3><p>Admin only; not published. Teaching notes are internal drafts.</p>' +
     '<label>Upload question file (.json) <input type="file" accept=".json,application/json" data-rq-file multiple></label>' +
     (state.queue ? releaseTrayMarkup(state) : '') +
-    (state.images ? '<label>Upload images (IMG-….jpeg etc., file names unchanged) <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-rq-images multiple></label>' +
+    (state.images ? '<label>Upload images (select whole unzipped folders; only needed IMG-… files are sent) <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-rq-images multiple></label>' +
       '<p>Images: ' + e(state.images.uploaded) + ' of ' + e(state.images.referenced) + ' uploaded' + (state.images.missing?.length ? ' · missing: ' + e(state.images.missing.slice(0, 5).map((p) => p.replace('assets/', '')).join(', ')) + (state.images.missing.length > 5 ? '…' : '') : '') + '</p>' : '') +
     '<p role="status">' + e(state.message || '') + '</p>' +
     (subjects.length ? '<p>' + subjects.map((s) => '<button type="button" class="link-button" data-rq-subject="' + e(s.subject) + '">' + e(s.subject) + '</button> (' + e(s.eligible) + ' of ' + e(s.total) + ' in practice)').join(' · ') + '</p>' : '<p>No questions uploaded yet.</p>') +
@@ -77,13 +77,19 @@ export function mountRecalledPilot({ root, load, stage, uploadImage = null, imag
     try { state.message = done(await fn()); } catch (err) { state.message = 'Not done: ' + errText(err); }
     state.busy = false; state.pendingRelease = null; await refresh();
   }
-  async function uploadImages(files) {
+  async function uploadImages(picked) {
+    // Upload only images a stored question still needs, so a whole unzipped folder can be selected at once.
+    // If the missing list is incomplete, fall back to uploading every picked file.
+    const im = state.images, need = im && Array.isArray(im.missing) && im.missing.length === im.referenced - im.uploaded ? new Set(im.missing.map((p) => p.replace(/^assets\//, ''))) : null;
+    const files = need ? picked.filter((f) => need.has(f.name)) : picked;
+    const skipped = picked.length - files.length;
+    if (!files.length) { state.message = 'None of the ' + picked.length + ' selected files are needed' + (im && im.uploaded === im.referenced ? ' (all images are uploaded).' : '. Check the file names.'); return render(); }
     let stored = 0; const failed = [];
     for (const f of files) {
       state.message = 'Uploading ' + f.name + '…'; render();
       try { await uploadImage('assets/' + f.name, f); stored++; } catch (err) { failed.push(f.name + ' (' + (err?.code || err?.message || 'error') + ')'); }
     }
-    state.message = 'Stored ' + stored + ' image' + (stored === 1 ? '' : 's') + '.' + (failed.length ? ' Not stored: ' + failed.slice(0, 5).join(', ') + (failed.length > 5 ? '…' : '') : '');
+    state.message = 'Stored ' + stored + ' image' + (stored === 1 ? '' : 's') + '.' + (skipped ? ' Skipped ' + skipped + ' not needed.' : '') + (failed.length ? ' Not stored: ' + failed.slice(0, 5).join(', ') + (failed.length > 5 ? '…' : '') : '');
     await refresh();
   }
   async function next() {
