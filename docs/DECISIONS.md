@@ -2117,3 +2117,9 @@ Owner instruction (2026-11-18 01:47 IST): mark the foundation complete and keep 
 - **Owner:** "yes if safe" (2026-12-11 08:29 IST) to loading the parent-child drafts into Admin.
 - **Decision:** migration `0011` adds `content_concept_parent_drafts` (one optional parent per concept, ADR-144). `POST /owner-api/nmc-preview/parent-drafts` `{ links: [{conceptId, parentConceptId}], source }`: both ids must be accepted identities; self links, duplicate children and parent-chain loops (with stored rows) are refused; a concept's parent is replaced on re-upload. The prerequisite lookup also returns "Part of" and "Sub-topics". The Admin Prerequisite drafts panel gains a parent CSV upload.
 - **Not changed:** the bundled NMC hierarchy; no learner exposure; drafts stay AI drafts.
+
+## ADR-198 — PYQs are labelled Recalled; no provenance or rights for PYQs (11 December 2026)
+- **Owner:** "All of these questions are recalled Questions and none of that is official so label it as Recalled … remove other tag such as ed 8"; "for pyq there is no rights issue so delete it and update in contract that pyq does not require provenance or rights" (2026-12-11 09:02 and 09:08 IST).
+- **Decision:** every PYQ carries `recall_status: recalled`, a "Recalled · <exam> <years>" label and an unverified-key note. Source provenance, compilation/edition/page identifiers and rights status are not stored or shown for PYQs, and rights review does not block their import. `docs/CONTENT_LIBRARY_CONTRACT.md` and `AGENTS.md` updated. Non-PYQ material keeps its provenance and rights rules.
+- **Still required:** never present recalled years as official or invent exams/years; check keys and explanations before learner release.
+- **Recorded risk (agent, not owner):** explanations and images in the private set come from commercial compilations; the owner accepts that risk.

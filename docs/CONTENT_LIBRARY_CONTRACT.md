@@ -2,6 +2,10 @@
 
 Accepted user requirements: 2026-10-04 (Asia/Kolkata). Read this before importing or classifying any content.
 
+## Recalled PYQs (owner decision 2026-12-11, ADR-198)
+
+Every PYQ in Medical Learning OS is a **recalled** question; none is an official paper. Label each one "Recalled" with the exam and year(s) it was recalled from (for example "Recalled · INI-CET 2021"), show "Recalled question — not an official paper. Answer key not verified." and treat the answer key as a recalled, unverified key. PYQs need no source provenance, rights review or source evidence: do not store or display compilation, edition, book, page or source-file identifiers for them, and do not block their import on rights. Never present a recalled year as official, and never invent an exam or year that was not recalled. Clinical correctness of keys and explanations still needs checking before learner release. Non-PYQ material (notes, books, platform Qbanks) keeps the provenance and rights rules below.
+
 ## Identity and exclusive display
 
 One canonical question owns its versions and learning history. Source occurrences are metadata, not question copies. A question with an approved PYQ occurrence belongs only to PYQ collections, never to a coaching Qbank. Repeated years/sessions and different entrance exams remain separate occurrences on that same question. A combined selection counts that question once.
@@ -33,7 +37,7 @@ Required top-level fields: `schemaVersion: 1`, `importId`, `concepts`, `sources`
 - Concept: `conceptId`, `label`, `aliases`, `subjectTags`, `classification` (all five facets).
 - Source: `sourceId`, `title`, `url` (HTTPS URL or null), `version`, `evidence` (book edition/page or equivalent provenance).
 - Question: `questionId`, `stem`, `options` (`optionId`, `text`), `answerOptionId`, `explanation`, `conceptLinks` (`conceptId`, `role`), `sourceIds`, `origins`, `classification`.
-- PYQ origin: `kind: pyq`, `examId`, `year`, `session`, `evidence`. These are uploader declarations until the administrator reviews them.
+- PYQ origin: `kind: pyq`, `examId`, `year`, `session`. Recalled, not official; no `evidence` or source provenance is required (ADR-198).
 - Platform origin: `kind: platform`, `platformId`, `edition`, `evidence`.
 - Note: `noteId`, `conceptId`, `title`, `bodyMarkdown`, `sourceIds`, `provenance` (`kind: ai_generated_original | licensed_adaptation`, `evidence`). Imported external/AI authorship remains in provenance; the authenticated administrator is the accountable curator, not a fabricated source author.
 - Note/question link: `noteId`, `questionId`, `relation: explains | contrasts | prerequisite`, `section` (string, empty for whole note).
