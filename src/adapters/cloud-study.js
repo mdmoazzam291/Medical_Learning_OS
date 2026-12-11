@@ -235,6 +235,7 @@ export function createCloudStudy({ projectUrl, apiUrl = projectUrl, publishableK
       });
     },
     next(id, position) { return request(`/sessions/${encodeURIComponent(id)}/next`, { method: 'POST', body: { position } }); },
+    openSession() { return request('/sessions/open'); },
     cancel(id) { return request(`/sessions/${encodeURIComponent(id)}/cancel`, { method: 'POST', body: {} }); },
     bookmark(questionVersionId, bookmarked) {
       return request('/bookmarks', { method: 'POST', body: { questionVersionId, bookmarked } });

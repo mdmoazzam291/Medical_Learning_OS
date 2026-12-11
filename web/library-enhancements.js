@@ -58,13 +58,24 @@ export function setupLibraryWorkspaces({ root, state, change, render, remember }
     const safe = ref => { try { const url = new URL(ref); return url.protocol === 'https:' && [cloudConfig.projectUrl, location.origin].includes(url.origin) ? url.href : null; } catch { return null; } };
     target.innerHTML = '<section class="panel"><h2>Original media</h2>' + (viewer.loading ? '<p>Loading prompt media…</p>' : viewer.error ? '<p>' + e(viewer.error) + '</p><button data-media="' + e(viewer.questionVersionId) + '">Retry original media</button>' : viewer.media.length ? '<div class="media-canvas media-zoom-' + viewer.zoom + ' media-rotate-' + viewer.rotation + '">' + viewer.media.map((m, i) => safe(m.deliveryRef) ? '<figure><img src="' + e(safe(m.deliveryRef)) + '" alt="Original ' + e(m.modality || 'medical') + ' visual ' + (i + 1) + '" referrerpolicy="no-referrer"><figcaption ' + (viewer.labels ? '' : 'hidden') + '>' + e(m.modality || 'Medical visual') + ' · ' + e(m.mediaAssetVersionId) + '</figcaption></figure>' : '<p>Verified delivery is unavailable for this asset.</p>').join('') + '</div><div class="workspace-chips"><button data-media-control="zoom">Zoom</button><button data-media-control="rotate">Rotate 2D image</button><button data-media-control="labels" aria-pressed="' + viewer.labels + '">Asset labels</button><button data-media-control="reset">Reset</button></div>' : '<p>No published prompt media for this question.</p>') + (state().view === 'images' && !viewer.loading && !viewer.error ? '<label>Your interpretation<textarea data-image-draft ' + (viewer.committed ? 'readonly' : '') + '>' + e(viewer.draft || '') + '</textarea></label><button data-image-commit ' + (viewer.committed || !viewer.draft?.trim() ? 'disabled' : '') + '>Commit interpretation</button><p class="muted">Interpretation stays in page memory. Answers and explanations are revealed by scored Study after an accepted attempt.</p>' + (viewer.committed ? '<button data-one-study="' + e(viewer.questionVersionId) + '">Open scored image practice</button>' : '') : '') + '</section>';
   }
+  // End the unfinished session (its saved answers are kept), then start the chosen question.
+  async function endAndPractice(sessionId, questionVersionId) {
+    if (pending) return;
+    try { await cloud.cancel(sessionId); } catch (error) { root.querySelector('#library-status').textContent = 'Could not end the session: ' + (error.code || error.message); return; }
+    return practice(questionVersionId);
+  }
   async function practice(questionVersionId) {
     if (pending || state().busy) return;
     pending = true; render();
     try {
       const result = await request('/study', { questionVersionIds: [questionVersionId] });
       const href = '/web/medical.html?resume=' + encodeURIComponent(result.sessionId);
-      if (result.resumedExisting) { pending = false; render(); root.querySelector('#library-status').innerHTML = 'You have an unfinished session. <a href="' + e(href) + '">Continue unfinished session</a>'; }
+      if (result.resumedExisting) {
+        pending = false; render();
+        const status = root.querySelector('#library-status');
+        status.innerHTML = '<strong>You have an unfinished session.</strong> <a class="secondary action-link" href="' + e(href) + '">Continue it</a> <button type="button" data-end-and-practice="' + e(questionVersionId) + '" data-open-session="' + e(result.sessionId) + '">End it and start this question</button>';
+        status.scrollIntoView?.({ block: 'center', behavior: 'smooth' }); status.querySelector('a')?.focus();
+      }
       else location.assign(href);
     } catch (error) { pending = false; render(); root.querySelector('#library-status').textContent = error.message; }
   }
@@ -97,6 +108,7 @@ export function setupLibraryWorkspaces({ root, state, change, render, remember }
     if (t.hasAttribute('data-reveal-recall')) { const recall = recallState(); recall.revealed = !recall.revealed; render(); }
     if (t.dataset.recallStep) { const notes = current().notes; recallIndex = Math.min(Math.max(0, recallIndex + Number(t.dataset.recallStep)), Math.max(0, notes.length - 1)); activeRecallId = notes[recallIndex]?.noteVersionId || null; render(); }
     if (t.dataset.oneStudy) return practice(t.dataset.oneStudy);
+    if (t.dataset.endAndPractice) return endAndPractice(t.dataset.openSession, t.dataset.endAndPractice);
     if (t.dataset.media) {
       const id = ++requestId;
       viewer = { questionVersionId: t.dataset.media, loading: true, media: [], zoom: 0, rotation: 0, labels: true, draft: '', committed: false }; renderViewer();
