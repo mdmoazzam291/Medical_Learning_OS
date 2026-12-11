@@ -2,6 +2,7 @@ import { guestPage } from '/web/guest-view.js';
 import { syncStudyResume } from '/web/study-resume.js';
 import { createSupabaseAuth } from '/src/adapters/supabase-auth.js';
 import { createCloudStudy } from '/src/adapters/cloud-study.js';
+import { createCloudOwner } from '/src/adapters/cloud-owner.js';
 import { cloudConfig } from '/web/cloud-config.js';
 import { errorMonitor } from '/web/monitoring.js';
 
@@ -10,6 +11,7 @@ const notice = document.querySelector('#notice');
 const escape = text => String(text ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const auth = createSupabaseAuth({ ...cloudConfig });
 const cloud = createCloudStudy({ ...cloudConfig, auth });
+const owner = createCloudOwner({ ...cloudConfig, auth }); // ADR-202 Admin edit only; the server checks Admin
 const requestedStudyNowValue = Number(new URLSearchParams(location.search).get('studyNow'));
 let requestedStudyNowMinutes = [5, 10, 15, 20, 30, 60, 120].includes(requestedStudyNowValue) ? requestedStudyNowValue : null;
 const requestedResumeId = new URLSearchParams(location.search).get('resume');
@@ -199,6 +201,29 @@ function recalledTeachingFeedback(receipt) {
     recalledImageSlots(receipt?.event?.questionVersionId, 'explanation', t.explanationImages) + '</div>';
 }
 
+// ADR-202: Admin edit sheet for an Admin-preview recalled question. Shown only when the server sends recalledEdit.
+const TASK_TYPES = [['', 'Not set'], ['recall', 'Recall'], ['mechanism', 'Mechanism'], ['application', 'Application'], ['image_interpretation', 'Image interpretation'], ['calculation', 'Calculation'], ['management_next_step', 'Management / next step']];
+function recalledEditSheet(receipt) {
+  const d = receipt?.recalledEdit;
+  if (!d || !Array.isArray(d.options)) return '';
+  if (state.editSaved === d.questionId + '@' + d.version) return '<div class="recalled-edit" role="status"><strong>' + escape(state.editMessage || 'Saved.') + '</strong></div>';
+  const why = new Map((d.distractors || []).map(x => [x.option, x.whyWrong]));
+  const field = (label, name, value, rows) => '<label>' + label + (rows ? '<textarea name="' + name + '" rows="' + rows + '">' + escape(value || '') + '</textarea>' : '<input name="' + name + '" value="' + escape(value || '') + '">') + '</label>';
+  return '<details class="recalled-edit"' + (state.editOpen ? ' open' : '') + '><summary>Edit this question (Admin)</summary>' +
+    '<form id="recalled-edit-form" data-question-id="' + escape(d.questionId) + '" data-version="' + escape(d.version) + '">' +
+    '<p class="muted">Saves version ' + escape(d.version + 1) + ' for Admin preview. Learners see nothing until you release it.</p>' +
+    field('Question', 'stem', d.stem, 4) +
+    d.options.map(o => field('Option ' + escape(o.optionId.toUpperCase()), 'option:' + o.optionId, o.text, 0)).join('') +
+    '<label>Answer key<select name="answerOptionId">' + d.options.map(o => '<option value="' + escape(o.optionId) + '"' + (o.optionId === d.answerOptionId ? ' selected' : '') + '>' + escape(o.optionId.toUpperCase()) + '</option>').join('') + '</select></label>' +
+    field('Key point', 'keyPoint', d.keyPoint, 2) + field('Why the answer is right', 'whyCorrect', d.whyCorrect, 2) +
+    d.options.map(o => field('Why ' + escape(o.optionId.toUpperCase()) + ' is wrong (leave empty for the key)', 'why:' + o.optionId, why.get(o.optionId), 2)).join('') +
+    field('Explanation', 'explanation', d.explanation, 6) +
+    '<label>Task type<select name="taskType">' + TASK_TYPES.map(([v, l]) => '<option value="' + v + '"' + ((d.taskType || '') === v ? ' selected' : '') + '>' + escape(l) + '</option>').join('') + '</select></label>' +
+    '<label>Reason for the change (one line, required)<input name="reason" required minlength="10" maxlength="300"></label>' +
+    '<button class="primary" type="submit"' + (state.editBusy ? ' disabled' : '') + '>Save new version</button>' +
+    (state.editError ? '<p role="alert">' + escape(state.editError) + '</p>' : '') + '</form></details>';
+}
+
 function signedOut() {
   return guestPage('study', location.pathname + location.search);
 }
@@ -371,7 +396,7 @@ function studyView() {
 
   const pct = session.total ? Math.round(((session.position + 1) / session.total) * 100) : 0;
   const repLabel = q.representation === 'concise-practice' ? 'CONCISE PRACTICE · ADAPTED FROM ORIGINAL' : 'ORIGINAL QUESTION';
-  return '<main id="main" class="account-page study-active-page"><div class="study-progress-bar"><a class="text-button" href="/web/medical.html">← Study overview</a><div class="study-progress-meta"><span class="study-progress-count">Question ' + (session.position + 1) + ' of ' + session.total + '</span><div class="study-progress-track" aria-hidden="true"><span class="study-progress-fill" style="width:' + pct + '%"></span></div></div><span class="eyebrow study-task-tag">' + taskLabel + '</span></div><section class="panel study">' + taskNote + '<form id="medical-answer-form" data-attempt-key="' + escape(session.sessionId + ':' + session.position + ':' + q.questionVersionId) + '">' + questionMedia(q.media) + recalledImageSlots(q.questionVersionId, 'prompt', q.recalledImages?.prompt) + '<fieldset ' + (answered || state.busy ? 'disabled' : '') + '><legend>' + escape(q.stem) + '</legend><div class="options">' + options + '</div></fieldset>' + feedback + cueCopy + '</form>' + reportBlock + '<div class="study-meta-footer"><p class="eyebrow study-representation">' + repLabel + '</p><p class="muted">' + escape(entryLabel) + ' · Server scored. Answer keys and explanations are revealed only after the server records the attempt.</p></div></section></main>';
+  return '<main id="main" class="account-page study-active-page"><div class="study-progress-bar"><a class="text-button" href="/web/medical.html">← Study overview</a><div class="study-progress-meta"><span class="study-progress-count">Question ' + (session.position + 1) + ' of ' + session.total + '</span><div class="study-progress-track" aria-hidden="true"><span class="study-progress-fill" style="width:' + pct + '%"></span></div></div><span class="eyebrow study-task-tag">' + taskLabel + '</span></div><section class="panel study">' + taskNote + '<form id="medical-answer-form" data-attempt-key="' + escape(session.sessionId + ':' + session.position + ':' + q.questionVersionId) + '">' + questionMedia(q.media) + recalledImageSlots(q.questionVersionId, 'prompt', q.recalledImages?.prompt) + '<fieldset ' + (answered || state.busy ? 'disabled' : '') + '><legend>' + escape(q.stem) + '</legend><div class="options">' + options + '</div></fieldset>' + feedback + cueCopy + '</form>' + reportBlock + (answered ? recalledEditSheet(receipt) : '') + '<div class="study-meta-footer"><p class="eyebrow study-representation">' + repLabel + '</p><p class="muted">' + escape(entryLabel) + ' · Server scored. Answer keys and explanations are revealed only after the server records the attempt.</p></div></section></main>';
 }
 
 function render() {
@@ -699,7 +724,33 @@ async function sendQuestionReport(form) {
   state.reporting = false; render();
 }
 
+const EDIT_ERRORS = { recalled_edit_stale: 'Someone saved a newer version. Reload the question and edit again.', recalled_edit_no_change: 'Nothing changed.', recalled_edit_reason_invalid: 'Give a one-line reason of 10–300 characters.', recalled_edit_not_editable: 'This question can no longer be edited here.' };
+async function saveRecalledEdit(form) {
+  if (state.editBusy) return;
+  const data = new FormData(form);
+  const val = k => String(data.get(k) ?? '');
+  const orNull = k => val(k).trim() ? val(k) : null;
+  const key = val('answerOptionId');
+  const changes = {
+    stem: val('stem'), explanation: val('explanation'), answerOptionId: key, keyPoint: orNull('keyPoint'), whyCorrect: orNull('whyCorrect'), taskType: val('taskType') || null,
+    options: [...form.querySelectorAll('[name^="option:"]')].map(i => ({ optionId: i.name.slice(7), text: i.value })),
+    distractors: [...form.querySelectorAll('[name^="why:"]')].map(i => ({ option: i.name.slice(4), whyWrong: i.value })).filter(x => x.option !== key && x.whyWrong.trim())
+  };
+  state.editBusy = true; state.editError = null; state.editOpen = true; render();
+  try {
+    const r = await owner.recalledEdit({ questionId: form.dataset.questionId, baseVersion: Number(form.dataset.version), reason: val('reason').trim(), changes });
+    state.editSaved = form.dataset.questionId + '@' + form.dataset.version;
+    state.editMessage = 'Saved as version ' + r.version + ' (changed: ' + r.changed.join(', ') + '). It shows the next time this question opens.';
+    announce(state.editMessage);
+  } catch (error) {
+    state.editError = EDIT_ERRORS[error.code] || 'Not saved (' + (error.code || 'error') + ').';
+    announce(state.editError);
+  }
+  state.editBusy = false; render();
+}
+
 root.addEventListener('submit', event => {
+  if (event.target.id === 'recalled-edit-form') { event.preventDefault(); saveRecalledEdit(event.target); return; }
   if (event.target.id === 'question-report-form') { event.preventDefault(); sendQuestionReport(event.target); return; }
   if (event.target.id !== 'medical-answer-form') return;
   event.preventDefault();

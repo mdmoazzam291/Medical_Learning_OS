@@ -106,7 +106,13 @@ test('ADR-200 step 3 route: answering a recalled Admin-preview question returns 
   assert.equal(res.status, 200, JSON.stringify(res.body));
   assert.equal(res.body.recalledTeaching.label, 'Recalled · INI-CET 2021');
   assert.equal(res.body.recalledTeaching.chosenWrong.whyWrong, 'Not this one.');
-  assert.equal('recalledTeaching' in (d1.raw.prepare('SELECT receipt FROM study_attempts WHERE request_key = ?').get('r-recalled') ? JSON.parse(d1.raw.prepare('SELECT receipt FROM study_attempts WHERE request_key = ?').get('r-recalled').receipt) : {}), false);
+  const stored = d1.raw.prepare('SELECT receipt FROM study_attempts WHERE request_key = ?').get('r-recalled');
+  assert.ok(stored, 'the attempt is saved');
+  assert.equal('recalledTeaching' in JSON.parse(stored.receipt), false, 'teaching is read live, not stored in the receipt');
+  // ADR-202: the Admin gets the edit payload, built from the catalogue (no per-learner trace mark in the stem).
+  const catStem = d1.raw.prepare('SELECT stem FROM catalog_questions WHERE question_version_id = ?').get(QV).stem;
+  assert.deepEqual([res.body.recalledEdit.version, res.body.recalledEdit.stem, res.body.recalledEdit.distractors], [1, catStem, [{ option: wrong, whyWrong: 'Not this one.' }]]);
+  assert.equal(JSON.stringify(res.body.recalledEdit).includes('ai_draft'), false);
   const replay = await call('POST', `/sessions/${sid}/answer`, { requestId: 'r-recalled', position: 0, optionId: wrong });
   assert.equal(replay.body.recalledTeaching.keyPoint, 'Key.');
 });
