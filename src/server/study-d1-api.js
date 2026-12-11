@@ -451,6 +451,13 @@ export async function handleStudyRequest(request, deps) {
         evidence, shadowSchedule, shadowScheduleReason: !evidence.hasReplayableEvidence ? 'no_real_memory_ratings' : shadowSchedule?.itemCount > 0 ? 'real_memory_ratings_replayed' : 'no_fully_rated_question_history' });
     }
 
+    // The learner's unfinished session, if any, so Study and Library can always offer "Continue" (read only).
+    if (request.method === 'GET' && path === '/sessions/open') {
+      if (url.search) fail(400, 'query_not_supported');
+      const r = await one('SELECT id, position, question_version_ids FROM study_sessions WHERE learner_id = ? AND closed = 0', learner);
+      return respond(200, { contractId: 'study-open-session-v1', session: r ? { sessionId: r.id, position: Number(r.position), total: doc(r.question_version_ids)?.length ?? 0 } : null });
+    }
+
     if (request.method === 'GET' && path === '/progress') {
       if (url.search) fail(400, 'query_not_supported');
       return respond(200, summarize(await originalEvents()));

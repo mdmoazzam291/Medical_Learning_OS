@@ -234,6 +234,13 @@ function signedOut() {
   return guestPage('study', location.pathname + location.search);
 }
 
+function openSessionBlock() {
+  const o = state.openSession;
+  if (!o?.sessionId || state.loading) return '';
+  const where = o.total ? 'Question ' + Math.min(o.position + 1, o.total) + ' of ' + o.total : 'In progress';
+  return '<section class="panel study-open-session" aria-labelledby="study-open-title"><span class="eyebrow">UNFINISHED SESSION</span><h2 id="study-open-title">Continue where you left off.</h2><p>' + escape(where) + '. Finish it to start a new session.</p><a class="primary action-link" href="/web/medical.html?resume=' + encodeURIComponent(o.sessionId) + '">Continue session →</a></section>';
+}
+
 function overview() {
   const p = state.progress;
   const revision = state.revision;
@@ -264,7 +271,7 @@ function overview() {
   const examPanel = '<aside class="panel study-exam-link"><span class="eyebrow">EXAMS</span><h2>Practice the exam flow.</h2><p>' + (exam ? exam.eligibleUniqueQuestions + ' / ' + exam.requiredUniqueQuestions + ' unique reviewed questions ready.' : 'Exam readiness is temporarily unavailable.') + '</p><a class="text-button" href="/web/exam.html">Open Exam Mode →</a><details><summary>Full-mock content readiness</summary><p>' + (exam ? exam.ready ? 'Enough questions are ready for a full mock.' : exam.shortage + ' more distinct published questions are required before a full mock can start.' : 'The QBank and Study Now remain available.') + '</p><p class="muted">Practice questions may not match the real exam’s subject mix.</p></details></aside>';
   const content = state.loading || !state.questionsAvailable ? '' : '<div class="metrics study-snapshot"><div><strong>' + (p?.attempts ?? '—') + '</strong><span>Saved attempts</span></div><div><strong>' + (p?.correct ?? '—') + '</strong><span>Correct</span></div><div><strong>' + state.questions.length + '</strong><span>Reviewed questions</span></div></div>' + (!p ? '<p class="muted">Progress totals are temporarily unavailable. Your saved answers are unchanged.</p>' : '') +
     '<div class="study-library-layout"><section id="question-browser" class="panel"><span class="eyebrow">QUESTION BROWSER</span><h2 tabindex="-1" id="question-browser-title">Reviewed QBank</h2><p>Browse without starting a session. Open a QBank session to work through up to 15 reviewed questions; an unfinished session continues first.</p><button class="secondary" type="button" data-action="start" ' + (state.questions.length && !state.busy ? '' : 'disabled') + '>Open QBank session →</button><details class="question-browser-list"' + (!hasWork ? ' open' : '') + '><summary>Browse ' + state.questions.length + ' reviewed question' + (state.questions.length === 1 ? '' : 's') + '</summary><div class="question-list">' + (list || '<div class="empty"><h3>No published medical questions.</h3><p>Draft and in-review content are excluded.</p></div>') + '</div></details></section>' + examPanel + '</div>';
-  return '<main id="main" class="account-page study-entry-page"><div class="study-entry-topbar"><a class="text-button" href="/">← Home</a><div><a class="text-button" href="/web/vault.html">Vault</a><a class="text-button" href="/web/library.html">Notes / Graph</a><a class="text-button" href="/web/account.html">Account</a></div></div><div class="page-heading"><div><span class="eyebrow">STUDY</span><h1>Your study workspace.</h1><p>One session at a time, with your answers saved as you go.</p></div></div><section class="panel study-entry-card" aria-labelledby="study-entry-title" aria-busy="' + (state.loading || state.busy) + '"><span class="eyebrow">YOUR NEXT SESSION</span><h2 id="study-entry-title">' + escape(heading) + '</h2>' + (!state.loading && !state.busy ? '<p>' + escape(description) + '</p>' : '') + durationPicker + action + '<small>Due reviews show what to revisit, not how well you know it.</small></section>' + failure + content + '</main>';
+  return '<main id="main" class="account-page study-entry-page"><div class="study-entry-topbar"><a class="text-button" href="/">← Home</a><div><a class="text-button" href="/web/vault.html">Vault</a><a class="text-button" href="/web/library.html">Notes / Graph</a><a class="text-button" href="/web/account.html">Account</a></div></div><div class="page-heading"><div><span class="eyebrow">STUDY</span><h1>Your study workspace.</h1><p>One session at a time, with your answers saved as you go.</p></div></div><section class="panel study-entry-card" aria-labelledby="study-entry-title" aria-busy="' + (state.loading || state.busy) + '"><span class="eyebrow">YOUR NEXT SESSION</span><h2 id="study-entry-title">' + escape(heading) + '</h2>' + (!state.loading && !state.busy ? '<p>' + escape(description) + '</p>' : '') + durationPicker + action + '<small>Due reviews show what to revisit, not how well you know it.</small></section>' + openSessionBlock() + failure + content + '</main>';
 }
 
 function completionSummary() {
@@ -428,6 +435,8 @@ async function loadOverview() {
       render();
       return;
     }
+    // An unfinished session is always offered, whatever is published (a failure only hides the banner).
+    if (typeof cloud.openSession === 'function') cloud.openSession().then(r => { state.openSession = r?.session || null; render(); }, () => { state.openSession = null; });
     const [questionRead, progressRead] = await Promise.allSettled([cloud.questions('all'), cloud.progress()]);
     if (questionRead.status === 'rejected') throw questionRead.reason;
     const questions = questionRead.value;
