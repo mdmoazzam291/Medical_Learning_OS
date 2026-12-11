@@ -24,11 +24,12 @@ export async function promoteRecalledQuestions(db, { ids = null, actor, now }) {
     const found = new Set(drafts.map((d) => d.question_id));
     return { status: 'recalled_promote_unknown', unknown: ids.filter((x) => !found.has(x)) };
   }
+  const uploaded = new Set((await all(db, 'SELECT asset_path FROM content_recalled_question_images')).map((r) => r.asset_path));
   const existing = new Set(drafts.length ? (await all(db, `SELECT DISTINCT question_id FROM catalog_questions WHERE question_id IN (${inList(drafts.length)})`, ...drafts.map((d) => d.question_id))).map((r) => r.question_id) : []);
   const skipped = [], entries = [];
   for (const d of drafts) {
     if (existing.has(d.question_id)) { skipped.push({ id: d.question_id, reason: 'already_promoted' }); continue; }
-    const r = recalledCatalogEntry(JSON.parse(d.document), { actor, now });
+    const r = recalledCatalogEntry(JSON.parse(d.document), { actor, now, uploaded });
     if (r.skip) skipped.push({ id: d.question_id, reason: r.skip }); else entries.push(r);
   }
   if (!entries.length) return { status: 'recalled_promoted', promoted: [], newConcepts: 0, skipped };
@@ -54,12 +55,13 @@ export async function promoteRecalledQuestions(db, { ids = null, actor, now }) {
   const questionPos = (await db.prepare('SELECT coalesce(max(position), -1) + 1 AS p FROM catalog_questions').first()).p;
   newConcepts.forEach((c, i) => st.push(db.prepare('INSERT INTO catalog_concepts (concept_id, position, label, aliases, subject_tags) VALUES (?,?,?,?,?)')
     .bind(c.conceptId, conceptPos + i, c.label, JSON.stringify(c.aliases), JSON.stringify(c.subjectTags))));
-  entries.forEach(({ question: q, teaching: t }, i) => {
+  entries.forEach(({ question: q, teaching: t, images }, i) => {
     st.push(db.prepare('INSERT INTO catalog_questions (question_version_id, position, question_id, version, supersedes, author_id, change_reason, stem, options, answer_option_id, explanation, provenance, status, published_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
       .bind(q.questionVersionId, questionPos + i, q.questionId, q.version, q.supersedes, q.authorId, q.changeReason, q.stem, JSON.stringify(q.options), q.answerOptionId, q.explanation, JSON.stringify(q.provenance), q.status, q.publishedAt));
     q.conceptLinks.forEach((l, k) => st.push(db.prepare('INSERT INTO catalog_question_concepts (question_version_id, position, concept_id, role) VALUES (?,?,?,?)').bind(q.questionVersionId, k, l.conceptId, l.role)));
     st.push(db.prepare('INSERT INTO catalog_question_teaching (question_version_id, label, recalled_in, key_status, key_point, why_correct, distractors, task_type, method, created_by, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
       .bind(q.questionVersionId, t.label, JSON.stringify(t.recalledIn), t.keyStatus, t.keyPoint, t.whyCorrect, JSON.stringify(t.distractors), t.taskType, t.method, actor, now.toISOString()));
+    images.forEach((im) => st.push(db.prepare('INSERT INTO catalog_question_recalled_images (question_version_id, role, position, asset_path) VALUES (?,?,?,?)').bind(q.questionVersionId, im.role, im.position, im.assetPath)));
   });
   st.push(db.prepare('UPDATE catalog_meta SET version = version + 1, updated_at = ? WHERE id = 1').bind(now.toISOString()));
   await db.batch(st);
@@ -71,4 +73,10 @@ export async function readRecalledTeaching(db, questionVersionId) {
   const r = await db.prepare('SELECT label, recalled_in, key_status, key_point, why_correct, distractors, task_type FROM catalog_question_teaching WHERE question_version_id = ?').bind(questionVersionId).first();
   if (!r) return null;
   return { label: r.label, recalledIn: JSON.parse(r.recalled_in), keyStatus: r.key_status, keyPoint: r.key_point, whyCorrect: r.why_correct, distractors: JSON.parse(r.distractors), taskType: r.task_type };
+}
+
+// ADR-201: images a question version shows, by role, in order.
+export async function readRecalledImages(db, questionVersionId) {
+  const rows = await all(db, 'SELECT role, position FROM catalog_question_recalled_images WHERE question_version_id = ? ORDER BY role, position', questionVersionId);
+  return { prompt: rows.filter((r) => r.role === 'prompt').length, explanation: rows.filter((r) => r.role === 'explanation').length };
 }

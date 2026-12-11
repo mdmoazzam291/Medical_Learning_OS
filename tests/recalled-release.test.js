@@ -21,7 +21,8 @@ test('ADR-200 entry: takes exam, year and label from the document and holds back
   assert.deepEqual(ok.question.provenance, { kind: 'recalled_pyq', exam: 'INI-CET', year: 2021, evidence: 'Recalled · INI-CET 2021' });
   assert.equal(ok.question.status, 'admin_preview'); assert.deepEqual(ok.question.sourceIds, []);
   assert.equal(ok.teaching.keyStatus, 'ai_check_agrees'); assert.deepEqual(ok.teaching.distractors, [{ option: 'b', whyWrong: 'Not two.' }]);
-  assert.equal(recalledCatalogEntry(sampleDoc(), { actor: ADMIN, now: NOW }).skip, 'question_images_pending');
+  assert.equal(recalledCatalogEntry(sampleDoc(), { actor: ADMIN, now: NOW }).skip, 'images_pending');
+  assert.deepEqual(recalledCatalogEntry(sampleDoc(), { actor: ADMIN, now: NOW, uploaded: new Set(['assets/IMG-826b23d39e5683e8eac5.jpeg']) }).images, [{ role: 'prompt', position: 0, assetPath: 'assets/IMG-826b23d39e5683e8eac5.jpeg' }]);
   assert.equal(recalledCatalogEntry(sampleDoc({ questionImages: [], explanation: null }), { actor: ADMIN, now: NOW }).skip, 'explanation_missing');
   assert.equal(recalledCatalogEntry(sampleDoc({ questionImages: [], completeness: 'incomplete' }), { actor: ADMIN, now: NOW }).skip, 'not_practice_eligible');
   assert.equal(recalledCatalogEntry(sampleDoc({ questionImages: [], concepts: [] }), { actor: ADMIN, now: NOW }).skip, 'primary_concept_missing');
@@ -58,7 +59,7 @@ test('ADR-200 route: promote is idempotent, Admin-only in the library and keeps 
 
   const r = await (await call('POST', '/nmc-preview/recalled-questions/promote', {})).json();
   assert.deepEqual(r.promoted, [q1.id]); assert.equal(r.newConcepts, 2);
-  assert.deepEqual(r.skipped, [{ id: q2.id, reason: 'question_images_pending' }]); // q3 is not practice-eligible, so not picked
+  assert.deepEqual(r.skipped, [{ id: q2.id, reason: 'images_pending' }]); // q3 is not practice-eligible, so not picked
   const again = await (await call('POST', '/nmc-preview/recalled-questions/promote', { ids: [q1.id, q3.id] })).json();
   assert.deepEqual(again.promoted, []); assert.deepEqual(again.skipped, [{ id: q1.id, reason: 'already_promoted' }, { id: q3.id, reason: 'not_practice_eligible' }]);
 

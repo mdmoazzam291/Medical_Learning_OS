@@ -48,12 +48,13 @@ export default {
     if (segments.includes('study-api')) {
       fsrsLib ??= (await import('./fsrs-lib.js')).fsrsLib;
       return handleStudyRequest(request, { db: env.CONTENT_DB, identity, keyFor, supabaseUrl: env.SUPABASE_URL,
-        watermarkSalt: env.MLOS_WATERMARK_SALT, allowedOrigins: studyOriginSet(env.MLOS_ALLOWED_ORIGINS), fsrsLib, conceptWatch });
+        watermarkSalt: env.MLOS_WATERMARK_SALT, allowedOrigins: studyOriginSet(env.MLOS_ALLOWED_ORIGINS), fsrsLib, conceptWatch, recalledMedia: env.RECALLED_MEDIA ?? null });
     }
     owner ??= ownerData();
     return handleContentRequest(request, {
       ...owner,
       db: env.CONTENT_DB,
+      recalledMedia: env.RECALLED_MEDIA ?? null, // ADR-201 private image bucket
       identity,
       signin: signinFor(env),
       watermarkSalt: env.MLOS_WATERMARK_SALT,

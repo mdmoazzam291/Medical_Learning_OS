@@ -37,16 +37,32 @@ export function pilotMarkup(state) {
   const subjects = state.subjects || [];
   return '<h3>Recalled questions (pilot)</h3><p>Admin only; not published. Teaching notes are internal drafts.</p>' +
     '<label>Upload question file (.json) <input type="file" accept=".json,application/json" data-rq-file multiple></label>' +
+    (state.images ? '<label>Upload images (IMG-….jpeg etc., file names unchanged) <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-rq-images multiple></label>' +
+      '<p>Images: ' + e(state.images.uploaded) + ' of ' + e(state.images.referenced) + ' uploaded' + (state.images.missing?.length ? ' · missing: ' + e(state.images.missing.slice(0, 5).map((p) => p.replace('assets/', '')).join(', ')) + (state.images.missing.length > 5 ? '…' : '') : '') + '</p>' : '') +
     '<p role="status">' + e(state.message || '') + '</p>' +
     (subjects.length ? '<p>' + subjects.map((s) => '<button type="button" class="link-button" data-rq-subject="' + e(s.subject) + '">' + e(s.subject) + '</button> (' + e(s.eligible) + ' of ' + e(s.total) + ' in practice)').join(' · ') + '</p>' : '<p>No questions uploaded yet.</p>') +
     (state.subject ? '<label><input type="checkbox" data-rq-all' + (state.showAll ? ' checked' : '') + '> Include questions held out of practice</label>' : '') +
     (state.question ? questionMarkup(state.question, state) : '');
 }
 
-export function mountRecalledPilot({ root, load, stage, random = Math.random }) {
-  let state = { subjects: [], subject: null, list: [], question: null, confidence: null, choice: null, showAll: false, message: '' }, disposed = false;
+// ADR-201: uploadImage(assetPath, file) and imageStatus() are optional; without them the image controls are hidden.
+export function mountRecalledPilot({ root, load, stage, uploadImage = null, imageStatus = null, random = Math.random }) {
+  let state = { images: null, subjects: [], subject: null, list: [], question: null, confidence: null, choice: null, showAll: false, message: '' }, disposed = false;
   const render = () => { if (!disposed) root.innerHTML = pilotMarkup(state); };
-  async function refresh() { try { state.subjects = (await load({})).subjects; } catch (err) { state.message = 'Could not load (' + (err?.code || err?.message || 'error') + ').'; } render(); }
+  async function refresh() {
+    try { state.subjects = (await load({})).subjects; } catch (err) { state.message = 'Could not load (' + (err?.code || err?.message || 'error') + ').'; }
+    if (imageStatus) { try { state.images = await imageStatus(); } catch { state.images = null; } }
+    render();
+  }
+  async function uploadImages(files) {
+    let stored = 0; const failed = [];
+    for (const f of files) {
+      state.message = 'Uploading ' + f.name + '…'; render();
+      try { await uploadImage('assets/' + f.name, f); stored++; } catch (err) { failed.push(f.name + ' (' + (err?.code || err?.message || 'error') + ')'); }
+    }
+    state.message = 'Stored ' + stored + ' image' + (stored === 1 ? '' : 's') + '.' + (failed.length ? ' Not stored: ' + failed.slice(0, 5).join(', ') + (failed.length > 5 ? '…' : '') : '');
+    await refresh();
+  }
   async function next() {
     const pool = state.list.filter((x) => state.showAll || x.eligible);
     if (!pool.length) { state.question = null; state.message = 'No questions to show.'; return render(); }
@@ -79,6 +95,7 @@ export function mountRecalledPilot({ root, load, stage, random = Math.random }) 
   };
   const change = (ev) => {
     if (ev.target.matches('[data-rq-file]') && ev.target.files?.length) return upload([...ev.target.files]);
+    if (ev.target.matches('[data-rq-images]') && ev.target.files?.length && uploadImage) return uploadImages([...ev.target.files]);
     if (ev.target.name === 'rq-conf') { state.confidence = ev.target.value; return render(); }
     if (ev.target.matches('[data-rq-all]')) { state.showAll = ev.target.checked; return render(); }
   };

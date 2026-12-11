@@ -2,10 +2,57 @@
 // Nothing here reaches learners or the published catalogue.
 import { validateRecalledQuestion, RecalledQuestionError } from '../domain/recalled-question.js';
 import { promoteRecalledQuestions, RecalledReleaseError } from '../adapters/d1-recalled-release.js';
+import { checkImageUpload, objectKey, MAX_IMAGE_BYTES } from '../domain/recalled-images.js';
+
+const sha256Hex = async (bytes) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
 
 const LABEL = (col) => `(SELECT json_extract(accepted_document,'$.label') FROM content_concept_current_identities i WHERE i.concept_id = ${col})`;
 
-export async function recalledQuestionRoutes(request, sub, url, db, actor, respond, fail, jsonBody, now = new Date()) {
+export async function recalledQuestionRoutes(request, sub, url, db, actor, respond, fail, jsonBody, now = new Date(), media = null) {
+  // ADR-201: image upload (raw bytes, one file per request) and upload status. Bytes go to the private R2 bucket.
+  if (sub === '/recalled-images') {
+    if (request.method === 'GET') {
+      if (url.search) fail(400, 'query_not_supported');
+      try {
+        const referenced = (await db.prepare(`SELECT DISTINCT j.value AS p FROM content_recalled_question_drafts d, json_each(d.document, '$.questionImages') j
+          UNION SELECT DISTINCT j.value FROM content_recalled_question_drafts d, json_each(d.document, '$.explanationImages') j`).all()).results.map((r) => r.p);
+        const have = new Set((await db.prepare('SELECT asset_path FROM content_recalled_question_images').all()).results.map((r) => r.asset_path));
+        const missing = referenced.filter((p) => !have.has(p)).sort();
+        return respond(200, { contractId: 'recalled-images-status-v1', referenced: referenced.length, uploaded: referenced.length - missing.length, missing: missing.slice(0, 100) });
+      } catch { fail(503, 'recalled_images_unavailable'); }
+    }
+    if (request.method !== 'POST') return null;
+    if (!media) fail(503, 'recalled_images_storage_unavailable');
+    const keys = [...url.searchParams.keys()];
+    if (keys.length !== 1 || keys[0] !== 'path') fail(400, 'recalled_image_path_invalid');
+    const assetPath = url.searchParams.get('path');
+    if (Number(request.headers.get('content-length') || 0) > MAX_IMAGE_BYTES) fail(413, 'recalled_image_size_invalid');
+    const bytes = new Uint8Array(await request.arrayBuffer());
+    const checked = checkImageUpload(assetPath, bytes);
+    if (checked.error) fail(checked.error === 'recalled_image_size_invalid' ? 413 : 400, checked.error);
+    let referenced;
+    try {
+      referenced = await db.prepare(`SELECT 1 FROM content_recalled_question_drafts d WHERE EXISTS (SELECT 1 FROM json_each(d.document, '$.questionImages') WHERE value = ?1)
+        OR EXISTS (SELECT 1 FROM json_each(d.document, '$.explanationImages') WHERE value = ?1) LIMIT 1`).bind(assetPath).first();
+    } catch { fail(503, 'recalled_images_unavailable'); }
+    if (!referenced) fail(404, 'recalled_image_not_referenced');
+    const sha = await sha256Hex(bytes);
+    const key = objectKey(assetPath);
+    // An image already shown by a promoted question version is not replaced silently (edits come with PR B).
+    let inUse;
+    try { inUse = await db.prepare(`SELECT i.content_sha256 sha FROM content_recalled_question_images i WHERE i.asset_path = ?
+      AND EXISTS (SELECT 1 FROM catalog_question_recalled_images c WHERE c.asset_path = i.asset_path)`).bind(assetPath).first(); }
+    catch { fail(503, 'recalled_images_unavailable'); }
+    if (inUse && inUse.sha !== sha) fail(409, 'recalled_image_in_use');
+    try { await media.put(key, bytes, { httpMetadata: { contentType: checked.mimeType }, customMetadata: { sha256: sha } }); }
+    catch { fail(503, 'recalled_images_storage_unavailable'); }
+    try {
+      await db.prepare(`INSERT INTO content_recalled_question_images (asset_path, object_key, mime_type, byte_size, content_sha256, uploaded_by, uploaded_at) VALUES (?,?,?,?,?,?,?)
+        ON CONFLICT (asset_path) DO UPDATE SET mime_type = excluded.mime_type, byte_size = excluded.byte_size, content_sha256 = excluded.content_sha256, uploaded_by = excluded.uploaded_by, uploaded_at = excluded.uploaded_at`)
+        .bind(assetPath, key, checked.mimeType, bytes.byteLength, sha, actor, now.toISOString()).run();
+    } catch { fail(503, 'recalled_images_unavailable'); }
+    return respond(200, { status: 'recalled_image_stored', assetPath, bytes: bytes.byteLength, sha256: sha });
+  }
   // ADR-200: promote stored questions into the learner catalogue as admin_preview (Admin only).
   if (sub === '/recalled-questions/promote') {
     if (request.method !== 'POST') return null;

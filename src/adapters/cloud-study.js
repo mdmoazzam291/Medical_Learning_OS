@@ -50,6 +50,19 @@ export function createCloudStudy({ projectUrl, apiUrl = projectUrl, publishableK
 
   return {
     questions(filter = 'all') { return request(`/questions?filter=${encodeURIComponent(filter)}`); },
+    // ADR-201: recalled-question image as a Blob, fetched with the signed-in session (no public links).
+    async recalledImage(questionVersionId, role, position, retry = true) {
+      const session = await auth.getSession();
+      if (!session?.accessToken) throw new CloudStudyError(401, 'not_authenticated');
+      const q = new URLSearchParams({ questionVersionId, role, position: String(position) });
+      const response = await fetchFn(`${base}/functions/v1/study-api/recalled-images?${q}`, { headers: { apikey: publishableKey, Authorization: `Bearer ${session.accessToken}` } });
+      if (response.status === 401 && retry) {
+        const refreshed = await auth.getSession({ forceRefresh: true });
+        if (refreshed?.accessToken && refreshed.accessToken !== session.accessToken) return this.recalledImage(questionVersionId, role, position, false);
+      }
+      if (!response.ok) { let code = 'recalled_image_unavailable'; try { code = (await response.json()).error || code; } catch {} throw new CloudStudyError(response.status, code); }
+      return response.blob();
+    },
     mediaPrompt(questionVersionId) {
       return request(`/media?questionVersionId=${encodeURIComponent(questionVersionId)}`);
     },
