@@ -170,3 +170,11 @@ test('ADR-195: prerequisite CSV parsing handles quotes and escapes markup', asyn
   const html = prerequisiteMarkup({ total: 1, q: '<x>', concept: { label: '<b>', after: [{ label: 'A<', strength: 'essential', reason: 'r' }], leadsTo: [] } });
   assert.match(html, /&lt;b&gt;/); assert.doesNotMatch(html, /<b>/);
 });
+
+test('ADR-197: parent CSV parsing and Part of markup', async () => {
+  const { parentsFromCsv, prerequisiteMarkup } = await import('../web/nmc-prerequisite-drafts.js');
+  assert.deepEqual(parentsFromCsv('conceptId,label,parentConceptId,parentLabel\nC-a,A,C-b,B\n'), [{ conceptId: 'C-a', parentConceptId: 'C-b' }]);
+  assert.throws(() => parentsFromCsv('x,y\n1,2'), /csv_columns_missing/);
+  const html = prerequisiteMarkup({ total: 0, concept: { label: 'A', after: [], leadsTo: [], parent: { label: 'P<' }, children: [{ label: 'K' }] } });
+  assert.match(html, /Part of:.*P&lt;/); assert.match(html, /Sub-topics:.*K/);
+});

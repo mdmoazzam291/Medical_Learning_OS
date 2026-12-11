@@ -43,7 +43,7 @@ test('generated D1 files match a fresh build from the Postgres snapshot', () => 
 
 test('every table and column in scope exists in the D1 schema', () => {
   const d1 = createD1();
-  const tables = d1.raw.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT IN ('mlos_privacy_erasure_mode', 'mlos_batch_assertions', 'mlos_catalog_generation', 'mlos_help_ask_counters', 'content_concept_staged_batches', 'content_concept_prerequisite_drafts') AND name NOT LIKE 'catalog\\_%' ESCAPE '\\' ORDER BY name").all().map((r) => r.name);
+  const tables = d1.raw.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT IN ('mlos_privacy_erasure_mode', 'mlos_batch_assertions', 'mlos_catalog_generation', 'mlos_help_ask_counters', 'content_concept_staged_batches', 'content_concept_prerequisite_drafts', 'content_concept_parent_drafts') AND name NOT LIKE 'catalog\\_%' ESCAPE '\\' ORDER BY name").all().map((r) => r.name);
   const kept = snapshot.tables.filter((t) => !REPLACED[t.t]);
   assert.deepEqual(tables, kept.map((t) => t.t).sort());
   for (const t of kept) {

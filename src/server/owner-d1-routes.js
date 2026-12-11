@@ -198,6 +198,39 @@ async function nmcPreviewRoutes(request, path, url, deps, actor, now, respond) {
     } catch { fail(503, 'prerequisites_unavailable'); }
     return respond(200, { status: 'prerequisites_staged', links: rows.length, source });
   }
+  // ADR-197: single-parent drafts. Upload replaces a concept's parent; ids must be accepted identities;
+  // parent chains must not loop.
+  if (sub === '/parent-drafts' && request.method === 'POST') {
+    const body = await jsonBody(request, 1024 * 1024);
+    const links = body?.links, source = body?.source;
+    if (Object.keys(body).length !== 2 || !Array.isArray(links) || !links.length || links.length > 5000 || typeof source !== 'string' || !/^[a-z0-9][a-z0-9:._ -]{0,119}$/i.test(source)) fail(400, 'parents_invalid');
+    const idRe = /^C-[0-9a-f-]{36}$/;
+    const rows = links.map((l) => {
+      if (!l || typeof l !== 'object' || Object.keys(l).some((k) => !['conceptId', 'parentConceptId'].includes(k)) || !idRe.test(l.conceptId) || !idRe.test(l.parentConceptId) || l.conceptId === l.parentConceptId) fail(400, 'parents_invalid');
+      return [l.conceptId, l.parentConceptId];
+    });
+    if (new Set(rows.map((r) => r[0])).size !== rows.length) fail(400, 'parents_invalid');
+    const ids = [...new Set(rows.flat())];
+    const known = new Set();
+    try {
+      for (let i = 0; i < ids.length; i += 90) {
+        const part = ids.slice(i, i + 90);
+        const res = await db.prepare(`SELECT DISTINCT concept_id FROM content_concept_identity_names WHERE concept_id IN (${part.map(() => '?').join(',')})`).bind(...part).all();
+        for (const r of res.results ?? []) known.add(r.concept_id);
+      }
+    } catch { fail(503, 'parents_unavailable'); }
+    const unknown = ids.filter((x) => !known.has(x));
+    if (unknown.length) return respond(400, { error: 'parents_unknown_concepts', unknown: unknown.slice(0, 20), count: unknown.length });
+    let existing; try { existing = (await db.prepare('SELECT concept_id c, parent_concept_id p FROM content_concept_parent_drafts').all()).results ?? []; } catch { fail(503, 'parents_unavailable'); }
+    const parent = new Map(existing.map((e) => [e.c, e.p]));
+    for (const [c, p] of rows) parent.set(c, p);
+    for (const start of parent.keys()) { const seen = new Set(); let c = start; while (parent.has(c)) { if (seen.has(c)) fail(409, 'parents_cycle'); seen.add(c); c = parent.get(c); } }
+    try {
+      const stmt = db.prepare('INSERT OR REPLACE INTO content_concept_parent_drafts (concept_id, parent_concept_id, source, staged_by) VALUES (?, ?, ?, ?)');
+      for (let i = 0; i < rows.length; i += 100) await db.batch(rows.slice(i, i + 100).map((r) => stmt.bind(r[0], r[1], source, actor)));
+    } catch { fail(503, 'parents_unavailable'); }
+    return respond(200, { status: 'parents_staged', links: rows.length, source });
+  }
   if (sub === '/prerequisite-drafts' && request.method === 'GET') {
     const keys = [...url.searchParams.keys()];
     if (keys.some((k) => k !== 'q') || url.searchParams.getAll('q').length > 1) fail(400, 'prerequisites_invalid');
@@ -213,7 +246,9 @@ async function nmcPreviewRoutes(request, path, url, deps, actor, now, respond) {
       const after = (await db.prepare(`SELECT prerequisite_concept_id conceptId, ${label.replace('%', 'prerequisite_concept_id')} label, strength, reason FROM content_concept_prerequisite_drafts WHERE concept_id = ? ORDER BY strength, label`).bind(id).all()).results ?? [];
       const leadsTo = (await db.prepare(`SELECT concept_id conceptId, ${label.replace('%', 'd.concept_id')} label, strength, reason FROM content_concept_prerequisite_drafts d WHERE prerequisite_concept_id = ? ORDER BY strength, label`).bind(id).all()).results ?? [];
       const me = await db.prepare(`SELECT json_extract(accepted_document,'$.label') label FROM content_concept_current_identities WHERE concept_id = ?`).bind(id).first();
-      return respond(200, { contractId: 'concept-prerequisite-drafts-v1', total, concept: { conceptId: id, label: me?.label ?? q, after, leadsTo } });
+      const parentRow = await db.prepare(`SELECT parent_concept_id conceptId, ${label.replace('%', 'parent_concept_id')} label FROM content_concept_parent_drafts WHERE concept_id = ?`).bind(id).first();
+      const children = (await db.prepare(`SELECT d.concept_id conceptId, ${label.replace('%', 'd.concept_id')} label FROM content_concept_parent_drafts d WHERE parent_concept_id = ? ORDER BY label`).bind(id).all()).results ?? [];
+      return respond(200, { contractId: 'concept-prerequisite-drafts-v1', total, concept: { conceptId: id, label: me?.label ?? q, after, leadsTo, parent: parentRow ?? null, children } });
     } catch (e) { if (e instanceof OwnerError) throw e; fail(503, 'prerequisites_unavailable'); }
   }
   if (sub === '/batch' && request.method === 'GET') {
