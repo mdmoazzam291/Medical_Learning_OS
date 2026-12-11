@@ -12,7 +12,7 @@ Checked: 2026-12-04T20:55Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 
 ## Active task — recalled image replace flag (2026-12-12, Claude)
-- Checked 2026-12-11T19:40Z. #597 merged `43be457` (image CSP, open-session continue). Branch `feat/recalled-image-replace-flag` from `main`, ADR-206. Exact next action: CI → owner merges → apply 0017 (go-ahead) → owner flags third-party images and uploads replacements. #595 still needs a `/retest-suggestions` stub and rebase.
+- Checked 2026-12-11T19:40Z. #597 merged `43be457` (image CSP, open-session continue). Branch `feat/recalled-image-replace-flag` from `main`, ADR-206. 2026-12-12 ~01:45 IST (owner "Yes if safe"): 0017 applied to live D1 first (table, index, 2 triggers verified), then #598 merged `25c1205`; Workers Builds and check passed; the release-queue SQL runs on live data (90 preview, 0 blocked). Exact next action: owner flags third-party images on device and uploads replacements; device check of the answer screen and release tray. #595 still needs a `/retest-suggestions` stub and rebase.
 
 ## Earlier — recalled questions in learner screens + edit/release (2026-12-11, Claude)
 - Checked 2026-12-11T13:20Z. Owner: "Go A+B with additions" (16:56 IST). Branch `feat/learner-preview-recalled` from `main` `e76c3d6`. Design: `docs/designs/recalled-learner-preview-and-release.md`.
