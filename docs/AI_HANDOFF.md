@@ -11,7 +11,10 @@ Checked: 2026-12-04T20:55Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Deploy via the Supabase MCP tools or, for edge functions, the manual workflow `deploy-supabase-function.yml` (ADR-140, owner 2026-11-19); do not work around environment permission checks.
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 
-## Active task — shared images + Library images (2026-12-12, Claude)
+## Active task — answer screen clarity + Biome (2026-12-12, Claude)
+- Checked 2026-12-11T22:55Z. Branch `fix/answer-screen-clarity-biome` from `main` `9ad1b65`, ADR-209, no migration, web CSS + CI only. Exact next action: CI → owner merges → device check of a wrong answer; owner decides slashed zero in question text.
+
+## Earlier — shared images + Library images (2026-12-12, Claude)
 - Checked 2026-12-11T22:10Z. #600 merged `e426143` (ADR-207). Branch `fix/shared-image-and-library-images`, ADR-208, no migration. Exact next action: CI → owner merges → device check (Library card shows question image; "Also used in" note).
 
 ## Earlier — recalled image replace flag (2026-12-12, Claude)

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "files": {
+    "includes": [
+      "**/*.js",
+      "**/*.css",
+      "!**/node_modules",
+      "!**/*.min.js",
+      "!data",
+      "!content",
+      "!tests",
+      "!ops",
+      "!android-twa",
+      "!examples"
+    ]
+  },
+  "formatter": {
+    "enabled": false
+  },
+  "assist": {
+    "enabled": false
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "none",
+      "correctness": {
+        "noUnreachable": "error",
+        "noUnusedImports": "warn",
+        "noUnusedVariables": "warn",
+        "noInvalidUseBeforeDeclaration": "error",
+        "noConstAssign": "error",
+        "noUnknownProperty": "error",
+        "noInvalidGridAreas": "error"
+      },
+      "suspicious": {
+        "noDuplicateProperties": "error",
+        "noDuplicateObjectKeys": "error",
+        "noDuplicateCase": "error",
+        "noDuplicateParameters": "error",
+        "noDuplicateClassMembers": "error",
+        "noDuplicateSelectorsKeyframeBlock": "error",
+        "noSelfCompare": "error",
+        "noCompareNegZero": "error",
+        "noFallthroughSwitchClause": "error",
+        "noDebugger": "error",
+        "noShorthandPropertyOverrides": "error",
+        "noImportantInKeyframe": "error"
+      }
+    }
+  }
+}

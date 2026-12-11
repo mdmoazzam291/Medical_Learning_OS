@@ -400,6 +400,7 @@ body[data-nav-collapsed=true] .mlos-nav-pill{position:fixed;left:50%;bottom:calc
 @media (prefers-reduced-motion:reduce){.mlos-header,.mlos-tabbar,.mlos-resume{transition:none}}
 #mlos-area-sheet[hidden]{display:none}
 .mlos-sheet-backdrop{position:fixed;left:0;right:0;top:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:44;border:0;padding:0;background:rgba(10,20,16,.4);cursor:default}
+/* biome-ignore lint/suspicious/noDuplicateProperties: 100vh is the fallback for browsers without dvh. */
 .mlos-sheet{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:column;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);background:var(--surface);color:var(--ink);border-radius:22px 22px 0 0;box-shadow:0 -12px 32px rgba(0,0,0,.2)}
 .mlos-sheet-head{flex-shrink:0;padding:8px 16px 10px;border-bottom:1px solid var(--line)}
 .mlos-sheet-grip{display:block;width:40px;height:5px;margin:0 auto 8px;border-radius:3px;background:var(--line)}
