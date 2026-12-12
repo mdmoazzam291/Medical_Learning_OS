@@ -9,6 +9,8 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-12 — Loading skeletons, shared error block, learner wording (ADR-213, Claude)
+- Branch `feat/learner-loading-error-states` from `main` `f71fe16` (#605 merged). Home and Study: content-shaped skeletons, one error/empty block with Retry and links, developer wording rewritten, no error codes in notices. `npm test` 2,039/2,039, `npm run check`, Biome pass locally. Browser checks not run locally (no browser in this workspace); not yet seen on the owner's devices.
 ## 2026-12-12 — PWA taps, load speed, stuck Account refresh (ADR-212, Claude)
 - Branch `perf/pwa-tap-and-load`. #604 (ADR-211) merged `465c612` and deployed. `npm test` 2,036/2,036, `npm run check`, Biome, preparation browser check 8/8, built-bundle Chrome check pass. Not yet measured on the owner's iPhone/iPad.
 ## 2026-12-12 — One explanation, no technical footer, entities decoded at intake (ADR-211, Claude)

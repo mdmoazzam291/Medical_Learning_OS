@@ -26,7 +26,7 @@ test('medical learner page uses authenticated cloud study and server scoring', a
 test('cloud account routes authenticated learners into the beta Study surface without demo gating', async () => {
   const source = await readFile(new URL('../web/account.js', import.meta.url), 'utf8');
   assert.match(source, /\/web\/medical\.html/);
-  assert.match(source, /Only published, reviewed question versions enter the learner path/);
+  assert.match(source, /You only study questions that have been published for learners/);
   assert.doesNotMatch(source, /const medicalAction = count \?/);
   assert.doesNotMatch(source, /local demo/i);
 });
@@ -183,9 +183,10 @@ test('visual detection affordance remains evidence language rather than mastery 
     readFile(new URL('../web/medical.js', import.meta.url), 'utf8'),
     readFile(new URL('../web/styles.css', import.meta.url), 'utf8')
   ]);
-  assert.match(source, /IMAGE RECOGNITION · SERVER SCORED/);
-  assert.match(source, /Visual recognition evidence saved/);
-  assert.match(source, /stored separately from your scored question attempt/);
+  assert.match(source, /'IMAGE QUESTION'/);
+  assert.match(source, /Image answer saved/);
+  // ADR-213: learner wording, no internal terms.
+  assert.doesNotMatch(source, /canonical attempt|SERVER SCORED|evidence saved/);
   assert.match(css, /\.visual-task-note/);
   assert.match(css, /\.visual-evidence-status/);
 });
@@ -198,8 +199,9 @@ test('production public surface exposes Exam Mode assets for browser acceptance'
 test('completed Study Now session verifies recommendation to authoritative reschedule chain without making mastery claims', async () => {
   const source = await readFile(new URL('../web/medical.js', import.meta.url), 'utf8');
   assert.match(source, /cloud\.studyNowIntegrity\(\)/);
-  assert.match(source, /Study Now loop verified/);
-  assert.match(source, /authoritative reschedule evidence/);
-  assert.match(source, /Hosted browser answer evidence is also present/);
-  assert.doesNotMatch(source, /Study Now loop verified[\s\S]{0,300}mastery/i);
+  assert.match(source, /data-study-now-chain="complete"/);
+  assert.match(source, /data-hosted-evidence=/);
+  assert.match(source, /Every answer is saved and scheduled/);
+  assert.doesNotMatch(source, /Every answer is saved and scheduled[\s\S]{0,300}mastery/i);
+  assert.doesNotMatch(source, /authoritative reschedule|integrity reconciliation|Hosted browser answer evidence/);
 });

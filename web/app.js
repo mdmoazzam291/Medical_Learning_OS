@@ -8,6 +8,7 @@ import { createCloudStudy } from '/src/adapters/cloud-study.js';
 import { createCloudReview } from '/src/adapters/cloud-review.js';
 import { cloudConfig } from '/web/cloud-config.js';
 import { errorMonitor } from '/web/monitoring.js';
+import { skeleton, stateBlock } from '/web/learner-states.js';
 
 const app = document.querySelector('#app');
 const notice = document.querySelector('#notice');
@@ -73,13 +74,26 @@ function home() {
         : unseen ? 'Reviewed questions are available for your next study session.'
           : nextDue ? 'Your next scheduled review is ' + nextDue + '. You can browse the QBank in the meantime.' : 'Browse reviewed questions or revisit a concept in your Vault.';
   const durations = hasWork && !state.loading ? '<fieldset class="duration-picker"><legend>How much time do you have?</legend><div class="duration-options">' + [5, 10, 15, 20, 30, 60, 120].map(minutes => '<button type="button" data-action="duration" data-minutes="' + minutes + '" aria-pressed="' + (studyMinutes === minutes) + '">' + minutes + ' min</button>').join('') + '</div></fieldset>' : '';
-  const action = state.loading ? '<p role="status">Loading your learner state…</p>'
-    : noContent ? '<a class="primary action-link" href="/web/nmc-catalogue.html">Explore the NMC curriculum →</a> <a class="secondary action-link" href="/web/account.html">Set exam goals</a>'
+  const action = noContent ? '<a class="primary action-link" href="/web/nmc-catalogue.html">Explore the NMC curriculum →</a> <a class="secondary action-link" href="/web/account.html">Set exam goals</a>'
     : '<a class="primary action-link study-start" data-study-start href="' + (hasWork ? '/web/medical.html?studyNow=' + studyMinutes : '/web/medical.html') + '">' + (hasWork ? 'Start ' + studyMinutes + ' min →' : 'Open Study →') + '</a>';
-  const error = state.error ? '<section class="panel" role="status"><h2>Some study information is unavailable.</h2><p>Your saved answers are unaffected. Try loading this page again.</p><button class="secondary" data-action="reload">Retry</button></section>' : '';
   const exam = state.exam;
   const scheduleHint = nextDue ? '<small>Next scheduled review: ' + escape(nextDue) + '</small>' : '';
-  return '<main id="main" tabindex="-1"><div class="page-heading"><div><span class="eyebrow">YOUR LEARNING WORKSPACE</span><h1>What should you study next?</h1><p>A clear next step, at your pace.</p></div></div><section class="hero study-next" id="study-next" aria-labelledby="study-next-title"><div><span class="eyebrow">STUDY NOW</span><h2 id="study-next-title">' + escape(heading) + '</h2><p>' + escape(reason) + '</p>' + durations + action + (noContent ? '' : '<small>Study Now resumes unfinished work when available. Future reviews stay on their schedule.</small>') + scheduleHint + '</div></section>' + error + '<section class="panel learning-snapshot" aria-label="Learning snapshot"><div class="metrics"><div><strong>' + (due ?? '—') + '</strong><span>Due reviews</span></div><div><strong>' + (state.progress ? (p.attempts ?? 0) : '—') + '</strong><span>Saved attempts</span></div><div><strong>' + (state.questions?.length ?? '—') + '</strong><span>Reviewed questions</span></div></div></section><div class="two-column"><section class="panel"><span class="eyebrow">NEURALVAULT</span><h2>Connect the concepts.</h2><p>Revisit a concept and keep your private notes alongside reviewed knowledge.</p><a class="secondary action-link" href="/web/vault.html">Open Vault →</a></section><section class="panel"><span class="eyebrow">EXAMS</span><h2>Practice the exam flow.</h2><p>' + (exam ? exam.ready ? 'Your reviewed question pool is ready for a full mock.' : 'Check available practice and full-mock readiness in Exams.' : 'Open Exams to check available practice.') + '</p><a class="secondary action-link" href="/web/exam.html">Open Exams →</a></section></div><p class="muted">Saved attempts show how much you have practised, not how well you know a topic.</p></main>';
+  // ADR-213: what happened, Retry, and where to go instead.
+  const error = state.error ? stateBlock({
+    title: 'Some study information is unavailable.',
+    detail: 'Part of your progress or review schedule did not load, usually because of a brief connection problem. Your saved answers are unaffected.',
+    retry: { action: 'reload', label: 'Retry' },
+    // The Study Now card above already links to Study, so the way out here is Library.
+    links: [{ href: '/web/library.html', label: 'Open Library →' }]
+  }) : '';
+  // ADR-213: while loading, show the shape of the card instead of a "Loading…" line.
+  const nextStep = state.loading
+    ? '<div><span class="eyebrow">STUDY NOW</span><h2 id="study-next-title" class="mlos-sr-only">' + escape(heading) + '</h2>' + skeleton('next-step', 'Reading your saved progress and review schedule…') + '</div>'
+    : '<div><span class="eyebrow">STUDY NOW</span><h2 id="study-next-title">' + escape(heading) + '</h2><p>' + escape(reason) + '</p>' + durations + action + (noContent ? '' : '<small>Study Now resumes unfinished work when available. Future reviews stay on their schedule.</small>') + scheduleHint + '</div>';
+  const snapshot = state.loading
+    ? skeleton('metrics')
+    : '<div class="metrics"><div><strong>' + (due ?? '—') + '</strong><span>Due reviews</span></div><div><strong>' + (state.progress ? (p.attempts ?? 0) : '—') + '</strong><span>Saved attempts</span></div><div><strong>' + (state.questions?.length ?? '—') + '</strong><span>Reviewed questions</span></div></div>';
+  return '<main id="main" tabindex="-1"><div class="page-heading"><div><span class="eyebrow">YOUR LEARNING WORKSPACE</span><h1>What should you study next?</h1><p>A clear next step, at your pace.</p></div></div><section class="hero study-next" id="study-next" aria-labelledby="study-next-title" aria-busy="' + state.loading + '">' + nextStep + '</section>' + error + '<section class="panel learning-snapshot" aria-label="Learning snapshot">' + snapshot + '</section><div class="two-column"><section class="panel"><span class="eyebrow">NEURALVAULT</span><h2>Connect the concepts.</h2><p>Revisit a concept and keep your private notes alongside reviewed knowledge.</p><a class="secondary action-link" href="/web/vault.html">Open Vault →</a></section><section class="panel"><span class="eyebrow">EXAMS</span><h2>Practice the exam flow.</h2><p>' + (exam ? exam.ready ? 'Your reviewed question pool is ready for a full mock.' : 'Check available practice and full-mock readiness in Exams.' : 'Open Exams to check available practice.') + '</p><a class="secondary action-link" href="/web/exam.html">Open Exams →</a></section></div><p class="muted">Saved attempts show how much you have practised, not how well you know a topic.</p></main>';
 }
 
 function render() {
@@ -88,7 +102,12 @@ function render() {
   const recovery = auth.currentUser()
     ? 'Your saved login is kept. Retry when the connection is available.'
     : 'This session is no longer available. Sign in again or retry.';
-  app.innerHTML = state.user ? home() : signedOut() + (state.error ? '<section class="panel" role="status"><h2>Your workspace could not be loaded.</h2><p>' + recovery + '</p><button class="secondary" data-action="reload">Retry</button></section>' : '');
+  app.innerHTML = state.user ? home() : signedOut() + (state.error ? stateBlock({
+    title: 'Your workspace could not be loaded.',
+    detail: recovery,
+    retry: { action: 'reload', label: 'Retry' },
+    links: [{ href: '/web/account.html', label: auth.currentUser() ? 'Open Account →' : 'Sign in again →' }]
+  }) : '');
 }
 
 async function loadHome() {
