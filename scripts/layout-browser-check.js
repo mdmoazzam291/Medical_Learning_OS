@@ -72,7 +72,7 @@ function routeApi(page, state) {
     if (path === '/vault/concepts') return fulfill({ catalogVersion: 1, concepts });
     if (path?.startsWith('/vault/concepts/')) {
       const id = decodeURIComponent(path.split('/').at(-1));
-      return fulfill({ concept: concepts.find(c => c.conceptId === id) || concepts[0], canonicalNote: { noteVersionId: '11111111-1111-4111-8111-111111111112', version: 1, title: 'Synthetic concept reading surface', bodyMarkdown: library.notes[0].bodyMarkdown, sourceIds: [] }, annotations: [], questions: [] });
+      return fulfill({ concept: concepts.find(c => c.conceptId === id) || concepts[0], canonicalNote: { noteVersionId: '11111111-1111-4111-8111-111111111112', version: 1, title: 'Synthetic concept reading surface', bodyMarkdown: library.notes[0].bodyMarkdown, contentSha256: 'e'.repeat(64), sourceIds: [] }, annotations: [] });
     }
     return fulfill({ error: 'not_found' }, 404);
   });
