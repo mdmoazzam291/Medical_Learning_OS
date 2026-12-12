@@ -42,7 +42,7 @@ const question = {
   sources: [], media: []
 };
 const receipt = { event: { eventId: 'layout-attempt', correct: false, conceptId }, selectedOptionId: 'b', answerOptionId: 'a', explanation: 'This nonclinical fixture asks for the first option. The explanation is long enough to show how a paragraph of teaching text sits beside or below the question at each size, and that its lines stay at a comfortable reading length.', sources: [] };
-const concepts = Array.from({ length: 9 }, (_, i) => ({ conceptId: i ? 'interface:layout-' + i : conceptId, label: i ? 'Synthetic layout concept ' + i : 'Layout fixture concept', aliases: [], subjectTags: ['Interface fixture'], annotationCount: 0 }));
+const concepts = Array.from({ length: 9 }, (_, i) => ({ conceptId: i ? 'interface:layout-' + i : conceptId, label: i ? 'Synthetic layout concept ' + i : 'Layout fixture concept', aliases: [], subjectTags: ['Interface fixture'], annotationCount: 0, ...(i ? {} : { canonicalNote: { noteVersionId: '11111111-1111-4111-8111-111111111112' } }) }));
 const facets = { subjects: ['medicine'], systems: ['synthetic-system'], organs: [], domains: [], tasks: ['diagnosis'] };
 const library = {
   concepts: concepts.map(c => ({ conceptId: c.conceptId, label: c.label, aliases: [], classification: facets })),
@@ -60,7 +60,7 @@ function routeApi(page, state) {
     if (url.pathname.includes('/auth/v1/')) return fulfill({ error: 'not_used' }, 404);
     if (url.pathname.endsWith('/review-api/me')) return fulfill({ isAdmin: false });
     if (url.pathname.endsWith('/content-library-api/library')) return fulfill(library);
-    if (path === '/progress') return fulfill({ error: 'progress_unavailable' }, 503);
+    if (path === '/progress') return fulfill({ attempts: 4, correct: 3, accuracy: 0.75, concepts: [] });
     if (path === '/questions') return fulfill({ questions: [question] });
     if (path === '/revision/due') return fulfill({ dueCount: 3, unseenCount: 12, items: [] });
     if (path?.startsWith('/exam-simulator/readiness')) return fulfill({ eligibleUniqueQuestions: 1, requiredUniqueQuestions: 180, shortage: 179, ready: false });
@@ -83,7 +83,7 @@ const signedIn = () => localStorage.setItem('mlos-supabase-auth-v1', JSON.string
 // Each page: where to go, whether signed in, and what to do before the screenshot.
 const PAGES = [
   { id: 'public-home', url: '/', signedIn: false, ready: p => p.getByRole('heading', { name: 'Your Medical Learning Operating System.' }).waitFor() },
-  { id: 'home', url: '/', ready: p => p.getByRole('link', { name: /^Start \d+ min$/ }).first().waitFor() },
+  { id: 'home', url: '/', ready: p => p.getByRole('link', { name: /^(Start \d+ min|Open Study)/ }).first().waitFor() },
   { id: 'study-question', url: '/web/medical.html?studyNow=10', ready: p => p.getByText('Question 1 of 1', { exact: false }).waitFor() },
   { id: 'study-answer', url: '/web/medical.html?studyNow=10', ready: async p => {
     await p.getByText('Question 1 of 1', { exact: false }).waitFor();

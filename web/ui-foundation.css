@@ -190,6 +190,8 @@ body.mlos-app .account-page .page-heading [data-action="signout"]{background:tra
 .study-progress-count{font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
 .study-progress-track{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
 .study-progress-fill{display:block;height:100%;border-radius:999px;background:var(--forest);transition:width .2s ease}
+/* Progress fill widths in 5% steps for the Study bar and the phone resume bar (classes, because the CSP blocks style attributes). */
+.progress-width-0{width:0%}.progress-width-5{width:5%}.progress-width-10{width:10%}.progress-width-15{width:15%}.progress-width-20{width:20%}.progress-width-25{width:25%}.progress-width-30{width:30%}.progress-width-35{width:35%}.progress-width-40{width:40%}.progress-width-45{width:45%}.progress-width-50{width:50%}.progress-width-55{width:55%}.progress-width-60{width:60%}.progress-width-65{width:65%}.progress-width-70{width:70%}.progress-width-75{width:75%}.progress-width-80{width:80%}.progress-width-85{width:85%}.progress-width-90{width:90%}.progress-width-95{width:95%}.progress-width-100{width:100%}
 .study-active-page .panel.study{margin-top:0}
 .study-active-page .study fieldset{margin:10px 0 22px}
 .study-meta-footer{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
