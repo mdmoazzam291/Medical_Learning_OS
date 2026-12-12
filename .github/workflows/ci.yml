@@ -83,6 +83,10 @@ jobs:
         with:
           node-version: '24'
       - run: npm run check
+      - name: Lint for likely bugs (Biome; fails on errors only, ADR-209)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/mlos-biome" --no-audit --no-fund @biomejs/biome@2.6.10
+          "$RUNNER_TEMP/mlos-biome/node_modules/.bin/biome" lint --diagnostic-level=error --max-diagnostics=50 .
       - run: npm run build:pages
       - run: npm test
       - name: Verify endocarditis draft components and learning bundle

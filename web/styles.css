@@ -195,3 +195,19 @@
 .concept-watch { margin-top: 1rem; padding: .75rem 1rem; border: 1px dashed var(--line, #c9c2b3); border-radius: 10px; }
 .concept-watch ul { margin: .5rem 0 0; padding-left: 1.1rem; }
 .concept-watch li { margin: .4rem 0; line-height: 1.45; }
+/* ADR-209: answer screen clarity. One colour rule for results (green = correct, red = your wrong answer),
+   other options fade, recalled teaching sits flat inside the explanation instead of a box in a box,
+   and its repeated "Recalled · exam" label is hidden (the task tag at the top already shows it). */
+#medical-app .options{gap:10px}
+#medical-app fieldset:disabled .option{cursor:default}
+#medical-app fieldset:disabled .option:not(.correct):not(.chosen-incorrect){color:var(--muted);border-style:dashed}
+#medical-app .option.correct{border:2px solid var(--correct,#267346);background:color-mix(in srgb,var(--correct,#267346) 9%,var(--surface))}
+#medical-app .option.correct b{color:var(--correct,#267346)}
+#medical-app .option.correct b::before{content:"\2713\20" / ""}
+#medical-app .option.chosen-incorrect{border:2px solid var(--incorrect,#b13d43);background:color-mix(in srgb,var(--incorrect,#b13d43) 8%,var(--surface))}
+#medical-app .option.chosen-incorrect b{color:var(--incorrect,#b13d43)}
+#medical-app .option.chosen-incorrect b::before{content:"\2717\20" / ""}
+#medical-app .option.chosen-incorrect input{accent-color:var(--incorrect,#b13d43)}
+#medical-app .explanation .recalled-teaching{border-left:0;border-radius:0;padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid var(--line)}
+#medical-app .explanation .recalled-teaching>.eyebrow{display:none}
+#medical-app .explanation .recalled-teaching>.muted:first-of-type{font-size:.8125rem;margin-top:0}
