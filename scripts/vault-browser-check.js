@@ -52,7 +52,7 @@ try {
     await page.goto(origin + '/web/vault.html?concept=' + encodeURIComponent(conceptId) + '&returnSession=vault-fixture&from=study-now&reason=due-revision');
     await page.getByRole('heading', { name: 'Connecting a concept', exact: true }).waitFor();
     assert.equal(await page.locator('h1').count(), 1);
-    assert.equal(await page.locator('#vault-concept-browser').getAttribute('open') !== null, width >= 600);
+    assert.equal(await page.locator('#vault-concept-browser').getAttribute('open') !== null, width >= 1280);
     assert.equal(await page.locator('.personal-correction-composer').getAttribute('open'), null);
     assert.equal(await page.evaluate(() => window.fixtureInjected), undefined);
     assert.equal(await page.locator('#reviewed-note pre.vault-markdown').count(),0);
@@ -96,7 +96,7 @@ try {
     // post-delete concept reload to render the empty note composer before starting
     // another interaction, otherwise the search can race the asynchronous reload.
     await page.getByLabel('Add a personal note').waitFor();
-    if (width < 600) await page.locator('#vault-concept-browser > summary').click();
+    if (width < 1280) await page.locator('#vault-concept-browser > summary').click();
     await page.getByLabel('Search NeuralVault').fill('empty');
     const searchStarted = page.waitForRequest(request => new URL(request.url()).pathname.endsWith('/vault/search'));
     await page.getByRole('button', { name: 'Search', exact: true }).click();

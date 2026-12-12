@@ -98,7 +98,7 @@ const PAGES = [
   } },
   { id: 'library', url: '/web/library.html' },
   { id: 'vault', url: '/web/vault.html?concept=' + encodeURIComponent(conceptId), ready: p => p.getByRole('heading', { name: concepts[0].label, exact: true }).waitFor() },
-  { id: 'nmc-topics', url: '/web/nmc-catalogue.html' },
+  { id: 'nmc-topics', url: '/web/nmc-catalogue.html', ready: p => p.locator('#nmc-results>.nmc-topic').first().waitFor() },
   { id: 'account', url: '/web/account.html' },
   { id: 'exam', url: '/web/exam.html' }
 ];
@@ -197,6 +197,32 @@ async function studyShape(page) {
   });
 }
 
+// ADR-217: card grids, list + detail and sticky offsets on Home, Library, NeuralVault and NMC Topics.
+async function pageShape(page) {
+  return page.evaluate(() => {
+    const visible = el => Boolean(el) && getComputedStyle(el).display !== "none" && el.getBoundingClientRect().width > 0;
+    const box = el => el.getBoundingClientRect();
+    const columns = el => visible(el) ? getComputedStyle(el).gridTemplateColumns.split(" ").filter(Boolean).length : 0;
+    const filters = document.querySelector(".nmc-filters");
+    const index = document.querySelector(".vault-index"), detail = document.querySelector(".vault-detail");
+    const explorer = document.querySelector(".cw-explorer"), main = document.querySelector(".cw-main");
+    const snapshot = document.querySelector(".home-cards>.learning-snapshot");
+    const topics = [...document.querySelectorAll("#nmc-results>.nmc-topic")].slice(0, 3).map(t => Math.round(box(t).top));
+    return {
+      // The navigation pads the page by the top bar's height; sticky panels should start there.
+      pageTop: parseFloat(getComputedStyle(document.querySelector(".mlos-app") || document.body).paddingTop) || 0,
+      homeColumns: columns(document.querySelector(".home-cards")),
+      snapshotFullRow: visible(snapshot) ? getComputedStyle(snapshot).gridColumnStart === "1" && getComputedStyle(snapshot).gridColumnEnd === "-1" : null,
+      nmcColumns: columns(document.querySelector("#nmc-results")),
+      nmcTopics: topics.length,
+      nmcFirstRowTops: [...new Set(topics)].length,
+      nmcFilterTop: filters ? parseFloat(getComputedStyle(filters).top) : null,
+      vault: visible(index) && visible(detail) ? (box(index).right <= box(detail).left + 1 && box(index).top < box(detail).bottom ? "side-by-side" : box(index).bottom <= box(detail).top + 1 ? "stacked" : "overlap") : null,
+      library: visible(explorer) && visible(main) ? (box(explorer).right <= box(main).left + 1 ? "side-by-side" : "other") : null
+    };
+  });
+}
+
 // ADR-215: which navigation each size gets. Phone portrait: bottom tab bar. Phone landscape: one
 // slim top bar (≤48px) with icon-only workspace links. Tablet and desktop: top bar, no tab bar.
 async function navigationShape(page) {
@@ -266,6 +292,25 @@ try {
             if (width < 900 && !study.stacked) fail(where, 'below 900px the explanation should sit below the question');
             if (width >= 900 && (study.questionCh > 71 || study.feedbackCh > 71)) fail(where, 'Study columns are ' + study.questionCh + 'ch and ' + study.feedbackCh + 'ch wide (limit 70ch)');
           }
+        }
+        if (['home', 'library', 'vault', 'nmc-topics'].includes(def.id) && !zoom) {
+          const shape = await pageShape(page);
+          row.shape = shape;
+          const cols = width < 600 ? 1 : width < 1280 ? 2 : 3;
+          if (def.id === 'home') {
+            if (shape.homeColumns !== cols) fail(where, 'Home cards are in ' + shape.homeColumns + ' column(s); expected ' + cols);
+            if (cols === 2 && !shape.snapshotFullRow) fail(where, 'with two columns the learning snapshot should take the full row');
+          }
+          if (def.id === 'nmc-topics') {
+            if (shape.nmcColumns !== cols) fail(where, 'NMC topic cards are in ' + shape.nmcColumns + ' column(s); expected ' + cols);
+            if (cols === 3 && shape.nmcTopics >= 3 && shape.nmcFirstRowTops !== 1) fail(where, 'the first three NMC topic cards should share one row at 3 columns');
+            if (shape.nmcFilterTop !== null && Math.abs(shape.nmcFilterTop - shape.pageTop) > 1) fail(where, 'NMC search sticks at ' + shape.nmcFilterTop + 'px; the top bar ends at ' + shape.pageTop + 'px');
+          }
+          if (def.id === 'vault') {
+            const expected = width >= 1280 ? 'side-by-side' : 'stacked';
+            if (shape.vault !== expected) fail(where, 'NeuralVault concept list and note are ' + shape.vault + '; expected ' + expected);
+          }
+          if (def.id === 'library' && width >= 1280 && shape.library !== 'side-by-side') fail(where, 'Library explorer and concept should sit side by side from 1280px (got ' + shape.library + ')');
         }
         if (name === 'phone-landscape') {
           const type = await shortHeightType(page);
@@ -358,4 +403,4 @@ if (failures.length) {
   console.error('Layout check failed:\n- ' + failures.join('\n- '));
   process.exit(1);
 }
-console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study above the fold at 844×390, Study columns, sticky Check answer, option height, image viewer and navigation shape per size. Screenshots in ' + outDir);
+console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study above the fold at 844×390, Study columns, sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets and navigation shape per size. Screenshots in ' + outDir);

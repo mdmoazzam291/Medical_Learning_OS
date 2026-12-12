@@ -37,7 +37,7 @@ try {
     await page.getByLabel('Your note', { exact: true }).fill('My pending edit');
     assert.equal(writes.length, 0);
     // Search redraw and clearing search cannot erase either form.
-    if (width < 600) await page.locator('#vault-concept-browser > summary').click();
+    if (width < 1280) await page.locator('#vault-concept-browser > summary').click();
     await page.getByLabel('Search NeuralVault').fill('fixture');
     await page.getByRole('button', { name: 'Search', exact: true }).click();
     await page.getByRole('button', { name: 'Clear', exact: true }).waitFor();
@@ -48,7 +48,7 @@ try {
     await page.getByRole('heading', { name: 'Fixture beta', exact: true }).waitFor();
     assert.equal(await page.getByLabel('Add a personal note').inputValue(), '');
     assert.match(await page.locator('[data-vault-draft-count]').innerText(), /2 unsaved drafts/);
-    if (width < 600) await page.locator('#vault-concept-browser > summary').click();
+    if (width < 1280) await page.locator('#vault-concept-browser > summary').click();
     await page.getByRole('button', { name: 'Fixture alpha', exact: false }).click();
     await page.getByRole('heading', { name: 'Fixture alpha', exact: true }).waitFor();
     assert.equal(await page.getByLabel('Your note', { exact: true }).inputValue(), 'My pending edit');
@@ -65,7 +65,7 @@ try {
     await page.getByRole('button', { name: 'Dismiss message', exact: true }).click();
     assert.equal(writes.at(-1).body.expectedRevision, 1);
     annotation = { ...annotation, revision: 2, bodyMarkdown: 'Saved on another device' };
-    if (width < 600) await page.locator('#vault-concept-browser > summary').click();
+    if (width < 1280) await page.locator('#vault-concept-browser > summary').click();
     await page.getByRole('button', { name: 'Fixture alpha', exact: false }).click();
     await page.getByText('The saved version changed.', { exact: false }).waitFor();
     assert.equal(await page.getByRole('button', { name: 'Save changes', exact: true }).isEnabled(), false);
@@ -103,7 +103,7 @@ try {
     // A removed target must leave a recoverable copy, not an invisible draft.
     await page.getByLabel('Your note', { exact: true }).fill('Recover this orphaned edit');
     annotation = null;
-    if (width < 600) await page.locator('#vault-concept-browser > summary').click();
+    if (width < 1280) await page.locator('#vault-concept-browser > summary').click();
     await page.getByRole('button', { name: 'Fixture alpha', exact: false }).click();
     await page.getByLabel('Recovered unsaved draft').waitFor();
     assert.equal(await page.getByLabel('Recovered unsaved draft').inputValue(), 'Recover this orphaned edit');
