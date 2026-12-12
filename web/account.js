@@ -163,6 +163,15 @@ async function loadReviewerAccess(generation, learnerId) {
   }
 }
 
+// ADR-212: the newest load may stop early when the signed-in identity changed under it. It must still clear
+// "Refreshing…" and redraw; otherwise the page keeps a disabled Refresh button with nothing left to finish it.
+function settleAbandonedLoad(generation) {
+  if (generation !== accountLoadGeneration) return;
+  state = { ...state, loading: false };
+  if (preparationState.loading) preparationState = { ...preparationState, loading: false };
+  render();
+}
+
 async function loadCloud({ forceRefresh = false } = {}) {
   const withTimeout = (promise, timeoutMs, code) => {
     let timer;
@@ -189,7 +198,9 @@ async function loadCloud({ forceRefresh = false } = {}) {
   }
   if (generation !== accountLoadGeneration) return;
   if (!session?.user) { state = signedOutState(); render(); return; }
-  if (auth.currentUser()?.id !== session.user.id) return;
+  // ADR-212: this load is the newest one, so if it stops here it must clear any "Refreshing…" state left by an
+  // older load it superseded; otherwise the page stays disabled forever.
+  if (auth.currentUser()?.id !== session.user.id) { settleAbandonedLoad(generation); return; }
   if (state.user?.id !== session.user.id) {
     preparationState = {profile:null,loading:true,saving:false,error:null};
     state = {...state,progress:null,questions:null,retentionConsent:null,retentionSaving:false,recoveryMode:false,isAdmin:false,reviewKinds:[]};
@@ -220,7 +231,8 @@ async function loadCloud({ forceRefresh = false } = {}) {
     cloud.questions('all'),
     cloud.retentionProbeConsent()
   ]);
-  if (generation !== accountLoadGeneration || auth.currentUser()?.id !== session.user.id || state.user?.id !== session.user.id) return;
+  if (generation !== accountLoadGeneration) return;
+  if (auth.currentUser()?.id !== session.user.id || state.user?.id !== session.user.id) { settleAbandonedLoad(generation); return; }
   const projectionErrors = {
     progress: projectionError(progressResult),
     questions: projectionError(questionsResult),
@@ -240,7 +252,8 @@ async function loadCloud({ forceRefresh = false } = {}) {
     projectionErrors
   };
   await loadReviewerAccess(generation, session.user.id);
-  if (generation !== accountLoadGeneration || auth.currentUser()?.id !== session.user.id || state.user?.id !== session.user.id) return;
+  if (generation !== accountLoadGeneration) return;
+  if (auth.currentUser()?.id !== session.user.id || state.user?.id !== session.user.id) { settleAbandonedLoad(generation); return; }
   if (forceRefresh) {
     announce(Object.values(projectionErrors).some(Boolean)
       ? 'Session refresh verified. Available cloud data reloaded; one or more account projections remain temporarily unavailable.'

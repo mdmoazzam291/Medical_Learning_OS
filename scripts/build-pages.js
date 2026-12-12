@@ -1,4 +1,4 @@
-import { copyFile, mkdir, rm, stat, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { publicFiles } from './public-surface.js';
@@ -6,16 +6,63 @@ import { publicFiles } from './public-surface.js';
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const defaultOutput = join(repoRoot, 'dist-pages');
 
+// ADR-212: every file here is public static code (learner data comes only from the API, which keeps its own
+// no-store). "no-cache" lets browsers keep a copy but check it on every load (a tiny 304 when unchanged), so a
+// deploy is still seen at once, and it keeps pages eligible for the instant back/forward cache. Fonts and icons
+// change rarely and get a long cache.
 const securityHeaders = `/*
-  Cache-Control: no-store
+  Cache-Control: no-cache
   X-Content-Type-Options: nosniff
   Content-Security-Policy: default-src 'self'; script-src 'self' https://js.sentry-cdn.com https://browser.sentry-cdn.com https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' blob: https://iyapppmeieqhflnzslao.supabase.co; connect-src 'self' https://iyapppmeieqhflnzslao.supabase.co https://api.medretica.com https://o4512152153751552.ingest.us.sentry.io https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+/web/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=31536000
+/web/*.png
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/web/*.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 `;
 
 const productionOrigin = 'https://iyapppmeieqhflnzslao.supabase.co';
 const stagingOrigin = 'https://vwtdwafjrraptrgeshzt.supabase.co';
 
 const redirects = `/oauth/consent /web/oauth-consent.html 200\n`;
+
+// ADR-212: pages load their code as ES modules that import more modules (31 files, 4 levels deep on Study).
+// Listing the whole static import graph as <link rel="modulepreload"> lets the browser fetch every file in one
+// round instead of discovering them level by level.
+const IMPORT_RE = /(?:^|[;\n])\s*(?:import|export)\s+(?:[^'";]*?\sfrom\s*)?['"]([^'"]+)['"]/g;
+export async function moduleGraph(outputDirectory, entries) {
+  const seen = new Set();
+  const visit = async (urlPath) => {
+    if (seen.has(urlPath)) return;
+    seen.add(urlPath);
+    let source;
+    try { source = await readFile(resolve(outputDirectory, '.' + urlPath), 'utf8'); } catch { return; }
+    for (const match of source.matchAll(IMPORT_RE)) {
+      const spec = match[1];
+      if (!spec.startsWith('.') && !spec.startsWith('/')) continue;
+      const next = new URL(spec, 'https://x' + urlPath).pathname;
+      if (next.endsWith('.js')) await visit(next);
+    }
+  };
+  for (const entry of entries) await visit(entry);
+  return [...seen];
+}
+
+async function addModulePreloads(outputDirectory, htmlPath) {
+  const file = resolve(outputDirectory, htmlPath);
+  const html = await readFile(file, 'utf8');
+  if (html.includes('rel="modulepreload"') || !html.includes('</head>')) return 0;
+  const entries = [...html.matchAll(/<script type="module" src="(\/[^"?#]+\.js)"><\/script>/g)].map((m) => m[1]);
+  if (!entries.length) return 0;
+  const graph = await moduleGraph(outputDirectory, entries);
+  const links = graph.map((path) => '<link rel="modulepreload" href="' + path + '">').join('');
+  await writeFile(file, html.replace('</head>', links + '</head>'), 'utf8');
+  return graph.length;
+}
 
 async function copyPublicFile(relativePath, outputDirectory) {
   const source = resolve(repoRoot, relativePath);
@@ -53,6 +100,8 @@ export async function buildPages({
     const config = { projectUrl: stagingOrigin, publishableKey: stagingPublishableKey };
     await writeFile(resolve(output, 'web/cloud-config.js'), 'export const cloudConfig = ' + JSON.stringify(config, null, 2) + ';\n', 'utf8');
   }
+  const htmlFiles = ['index.html', ...(await readdir(resolve(output, 'web'))).filter((f) => f.endsWith('.html')).map((f) => 'web/' + f)];
+  for (const htmlPath of htmlFiles) await addModulePreloads(output, htmlPath);
   const headers = staging ? securityHeaders.replaceAll(productionOrigin, stagingOrigin) : securityHeaders;
   await writeFile(resolve(output, '_headers'), headers, 'utf8');
   await writeFile(resolve(output, '_redirects'), redirects, 'utf8');
