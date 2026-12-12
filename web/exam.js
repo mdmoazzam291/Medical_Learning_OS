@@ -116,7 +116,7 @@ function homeView() {
         testing: true
       })
     : '';
-  return '<main id="main" class="exam-page"><a class="text-button" href="/web/medical.html">← Medical study</a><div class="page-heading"><div><span class="eyebrow">EXAM MODE</span><h1>Practice the exam with timed, locked sections.</h1><p>' + escape(state.user?.email || 'Authenticated learner') + ' · Timed sections follow the exam rules. You cannot return to a section after it closes.</p></div><span class="badge">M08</span></div>' + loading + error + '<div class="exam-readiness-grid">' + production + internal + '</div><section class="panel"><h2>Before you start</h2><p>NEET-PG 2026 ruleset: 180 questions, five locked sections, 42 minutes per section. Time does not carry forward and closed sections cannot be reopened.</p><p class="muted">The official timer controls when each section closes and calculates your final score.</p></section></main>';
+  return '<main id="main" class="exam-page"><a class="text-button" href="/web/medical.html">← Medical study</a><div class="page-heading"><div><span class="eyebrow">EXAM MODE</span><h1>Practice the exam with timed, locked sections.</h1><p>Timed sections follow the exam rules. You cannot return to a section after it closes.</p></div></div>' + loading + error + '<div class="exam-readiness-grid">' + production + internal + '</div><section class="panel"><h2>Before you start</h2><p>NEET-PG 2026 ruleset: 180 questions, five locked sections, 42 minutes per section. Time does not carry forward and closed sections cannot be reopened.</p><p class="muted">The official timer controls when each section closes and calculates your final score.</p></section></main>';
 }
 
 function currentQuestion() {

@@ -25,6 +25,8 @@ test('card grids are 1, 2 and 3 columns at the ADR-214 widths', async () => {
   assert.match(css, /@media \(min-width:600px\)\{\.card-grid\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}\}/);
   assert.match(css, /@media \(min-width:1280px\)\{\.card-grid\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)\}\}/);
   assert.match(css, /@media \(min-width:600px\) and \(max-width:1279\.98px\)\{\.home-cards>\.learning-snapshot\{grid-column:1 \/ -1\}\}/);
+  // From 1280px the snapshot keeps its third of the row and stacks its numbers as rows.
+  assert.match(css, /\.home-cards>\.learning-snapshot \.metrics\{grid-template-columns:minmax\(0,1fr\);gap:12px\}/);
   assert.match(css, /#nmc-results\{display:grid;grid-template-columns:minmax\(0,1fr\)/);
   assert.match(css, /@media \(min-width:600px\)\{#nmc-results\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}\}/);
   assert.match(css, /@media \(min-width:1280px\)\{#nmc-results\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)\}\.nmc-page\{max-width:var\(--container\)\}\}/);

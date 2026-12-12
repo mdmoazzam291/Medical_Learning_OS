@@ -84,7 +84,7 @@
 .mlos-nav-row{display:flex;align-items:center;gap:0}.mlos-nav-row>a{flex:1;min-width:0}.mlos-panel nav a span{display:inline;opacity:1}
 .mlos-pin{min-width:28px;min-height:36px;padding:7px 3px;background:transparent;border:0;color:var(--muted);flex-shrink:0}.mlos-pin .mlos-icon{width:16px;height:16px}.mlos-pin[aria-pressed="true"]{color:var(--accent);background:var(--soft)}
 .mlos-panel summary{cursor:pointer;min-height:44px;padding:10px 4px;list-style:none;display:flex;align-items:center;gap:8px;font-size:.75rem;font-weight:600;border-radius:8px}
-.mlos-panel summary::after{content:'›';margin-left:auto;font-size:1.125rem}.mlos-panel details[open]>summary::after{transform:rotate(90deg)}
+.mlos-panel summary::after{content:'›' / '';margin-left:auto;font-size:1.125rem}.mlos-panel details[open]>summary::after{transform:rotate(90deg)}
 .mlos-children{display:grid;gap:3px;margin:2px 0 9px 10px;padding-left:8px;border-left:1px solid var(--line)}
 .mlos-children a{min-height:38px;font-weight:400;line-height:1.45}
 .mlos-flyout{position:fixed;top:82px;left:70px;max-height:calc(100dvh - 96px);width:min(320px,calc(100vw - 82px));overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 16px 42px #0002;z-index:40;font-size:.875rem}
@@ -244,7 +244,7 @@
 .mlos-workspace-menu a[aria-current],.mlos-workspace-menu details[data-active="true"]>summary{background:var(--soft);color:var(--accent)}
 .mlos-workspace-menu a:hover,.mlos-workspace-menu button:hover,.mlos-workspace-menu summary:hover{background:var(--soft)}
 .mlos-workspace-menu summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 10px;cursor:pointer;list-style:none;border-radius:10px;font-size:.875rem;line-height:1.4}
-.mlos-workspace-menu summary::after{content:'›';margin-left:auto;font-size:1.125rem}
+.mlos-workspace-menu summary::after{content:'›' / '';margin-left:auto;font-size:1.125rem}
 .mlos-workspace-menu details[open]>summary::after{transform:rotate(90deg)}
 .mlos-workspace-menu .mlos-children{margin-left:6px;padding-left:6px}
 .mlos-workspace-menu .mlos-pin{min-height:44px;min-width:44px;padding:12px}

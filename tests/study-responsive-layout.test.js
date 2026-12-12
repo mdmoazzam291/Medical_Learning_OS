@@ -72,6 +72,8 @@ test('stylesheet: sticky Check answer on phones, two columns from 900px, 48px op
   assert.match(css, /@media \(max-width:599\.98px\)\{\n {2}\.study-check-bar\{position:sticky;bottom:var\(--safe-bottom\)/);
   assert.match(css, /body:has\(\.mlos-tabbar\):not\(\[data-nav-collapsed=true\]\) \.study-check-bar\{bottom:calc\(60px \+ var\(--safe-bottom\)\)\}/);
   assert.match(css, /@media \(min-width:900px\)\{\n {2}\.study-active-page\{max-width:min\(var\(--container\),calc\(2 \* var\(--measure\) \+ 12rem\)\)\}/);
+  // The options fieldset must be able to shrink below its min-content width, or it runs under the explanation.
+  assert.match(css, /#medical-answer-form fieldset,#medical-answer-form \.option,#medical-answer-form \.options\{min-width:0\}/);
   assert.match(css, /#medical-answer-form\{display:grid;grid-template-columns:minmax\(0,var\(--measure\)\) minmax\(0,var\(--measure\)\)/);
   assert.match(css, /#medical-answer-form\.study-answered>\.answer-feedback\{grid-column:2;grid-row:1 \/ span 2;margin-top:0\}/);
   // The phone-landscape (short height) block keeps the button in the page flow, so the stem and two options stay above the fold.
