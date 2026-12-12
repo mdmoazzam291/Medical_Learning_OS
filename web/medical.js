@@ -5,6 +5,7 @@ import { createCloudStudy } from '/src/adapters/cloud-study.js';
 import { createCloudOwner } from '/src/adapters/cloud-owner.js';
 import { cloudConfig } from '/web/cloud-config.js';
 import { errorMonitor } from '/web/monitoring.js';
+import { skeleton, stateBlock } from '/web/learner-states.js';
 
 const root = document.querySelector('#medical-app');
 const notice = document.querySelector('#notice');
@@ -380,26 +381,33 @@ function overview() {
       (revision.unseenCount ? ' ' + revision.unseenCount + ' unseen published question' + (revision.unseenCount === 1 ? ' is' : 's are') + ' available for new learning.' : '');
   const durationPicker = hasWork && !state.loading
     ? '<fieldset class="duration-picker"><legend>How much uninterrupted time do you have?</legend><div class="duration-options">' + [5, 10, 15, 20, 30, 60, 120].map(minutes => '<button type="button" data-action="duration" data-minutes="' + minutes + '" aria-pressed="' + (studyMinutes === minutes) + '" ' + (state.busy ? 'disabled' : '') + '>' + minutes + ' min</button>').join('') + '</div></fieldset>' : '';
-  const action = state.loading ? '<p role="status">Reading your saved progress and review schedule…</p>'
+  const action = state.loading ? skeleton('next-step', 'Reading your saved progress and review schedule…')
     : !state.questionsAvailable ? '<button class="primary" type="button" data-action="reload">Reload Study →</button>' : hasWork ? '<button class="primary" type="button" data-action="study-now" data-minutes="' + studyMinutes + '" ' + (state.busy ? 'disabled' : '') + '>Open ' + studyMinutes + ' min session →</button><p class="muted">Continue unfinished work if available; otherwise start a recommended session. Future reviews stay on their schedule.</p>'
       : noContent ? '<a class="primary action-link" href="/web/nmc-catalogue.html">Explore the NMC curriculum →</a>'
       : '<a class="primary action-link" href="#question-browser" data-action="browse-questions">Browse reviewed questions →</a>';
-  const failure = state.error ? '<section class="panel study-entry-error" role="status"><h2>Study could not open.</h2><p>Your saved answers are unchanged. Try again when you are ready.</p>' + (state.questionsAvailable ? '<button class="secondary" type="button" data-action="reload" ' + (state.busy ? 'disabled' : '') + '>Reload Study</button>' : '') + '</section>' : '';
+  // ADR-213: what happened, Retry (unless the main card already offers it), and where to go instead.
+  const failure = state.error ? stateBlock({
+    title: 'Study could not open.',
+    detail: 'Your session did not start, usually because of a brief connection problem. Your saved answers are unchanged.',
+    retry: state.questionsAvailable ? { action: 'reload', label: 'Reload Study', disabled: state.busy } : null,
+    links: [{ href: '/', label: 'Go to Home →' }, { href: '/web/library.html', label: 'Open Library →' }],
+    className: 'study-entry-error'
+  }) : '';
   const list = state.questions.map((q, index) =>
     '<article><span class="number">' + String(index + 1).padStart(2, '0') + '</span><div><span class="eyebrow">REVIEWED QUESTION</span><h3>' + escape(q.stem) + '</h3></div></article>'
   ).join('');
   const exam = state.examReadiness;
   const examPanel = '<aside class="panel study-exam-link"><span class="eyebrow">EXAMS</span><h2>Practice the exam flow.</h2><p>' + (exam ? exam.eligibleUniqueQuestions + ' / ' + exam.requiredUniqueQuestions + ' unique reviewed questions ready.' : 'Exam readiness is temporarily unavailable.') + '</p><a class="text-button" href="/web/exam.html">Open Exam Mode →</a><details><summary>Full-mock content readiness</summary><p>' + (exam ? exam.ready ? 'Enough questions are ready for a full mock.' : exam.shortage + ' more distinct published questions are required before a full mock can start.' : 'The QBank and Study Now remain available.') + '</p><p class="muted">Practice questions may not match the real exam’s subject mix.</p></details></aside>';
-  const content = state.loading || !state.questionsAvailable ? '' : '<div class="metrics study-snapshot"><div><strong>' + (p?.attempts ?? '—') + '</strong><span>Saved attempts</span></div><div><strong>' + (p?.correct ?? '—') + '</strong><span>Correct</span></div><div><strong>' + state.questions.length + '</strong><span>Reviewed questions</span></div></div>' + (!p ? '<p class="muted">Progress totals are temporarily unavailable. Your saved answers are unchanged.</p>' : '') +
+  const content = state.loading ? skeleton('metrics') : !state.questionsAvailable ? '' : '<div class="metrics study-snapshot"><div><strong>' + (p?.attempts ?? '—') + '</strong><span>Saved attempts</span></div><div><strong>' + (p?.correct ?? '—') + '</strong><span>Correct</span></div><div><strong>' + state.questions.length + '</strong><span>Reviewed questions</span></div></div>' + (!p ? '<p class="muted">Progress totals are temporarily unavailable. Your saved answers are unchanged.</p>' : '') +
     '<div class="study-library-layout"><section id="question-browser" class="panel"><span class="eyebrow">QUESTION BROWSER</span><h2 tabindex="-1" id="question-browser-title">Reviewed QBank</h2><p>Browse without starting a session. Open a QBank session to work through up to 15 reviewed questions; an unfinished session continues first.</p><button class="secondary" type="button" data-action="start" ' + (state.questions.length && !state.busy ? '' : 'disabled') + '>Open QBank session →</button><details class="question-browser-list"' + (!hasWork ? ' open' : '') + '><summary>Browse ' + state.questions.length + ' reviewed question' + (state.questions.length === 1 ? '' : 's') + '</summary><div class="question-list">' + (list || '<div class="empty"><h3>No published medical questions.</h3><p>Draft and in-review content are excluded.</p></div>') + '</div></details></section>' + examPanel + '</div>';
-  return '<main id="main" class="account-page study-entry-page"><div class="study-entry-topbar"><a class="text-button" href="/">← Home</a><div><a class="text-button" href="/web/vault.html">Vault</a><a class="text-button" href="/web/library.html">Notes / Graph</a><a class="text-button" href="/web/account.html">Account</a></div></div><div class="page-heading"><div><span class="eyebrow">STUDY</span><h1>Your study workspace.</h1><p>One session at a time, with your answers saved as you go.</p></div></div><section class="panel study-entry-card" aria-labelledby="study-entry-title" aria-busy="' + (state.loading || state.busy) + '"><span class="eyebrow">YOUR NEXT SESSION</span><h2 id="study-entry-title">' + escape(heading) + '</h2>' + (!state.loading && !state.busy ? '<p>' + escape(description) + '</p>' : '') + durationPicker + action + '<small>Due reviews show what to revisit, not how well you know it.</small></section>' + openSessionBlock() + failure + content + '</main>';
+  return '<main id="main" class="account-page study-entry-page"><div class="study-entry-topbar"><a class="text-button" href="/">← Home</a><div><a class="text-button" href="/web/vault.html">Vault</a><a class="text-button" href="/web/library.html">Notes / Graph</a><a class="text-button" href="/web/account.html">Account</a></div></div><div class="page-heading"><div><span class="eyebrow">STUDY</span><h1>Your study workspace.</h1><p>One session at a time, with your answers saved as you go.</p></div></div><section class="panel study-entry-card" aria-labelledby="study-entry-title" aria-busy="' + (state.loading || state.busy) + '"><span class="eyebrow">YOUR NEXT SESSION</span><h2 id="study-entry-title"' + (state.loading && !state.busy ? ' class="mlos-sr-only"' : '') + '>' + escape(heading) + '</h2>' + (!state.loading && !state.busy ? '<p>' + escape(description) + '</p>' : '') + durationPicker + action + (state.loading ? '' : '<small>Due reviews show what to revisit, not how well you know it.</small>') + '</section>' + openSessionBlock() + failure + content + '</main>';
 }
 
 function completionSummary() {
-  if (state.summaryLoading) return '<p role="status">Loading your session results…</p>';
+  if (state.summaryLoading) return skeleton('results', 'Loading your session results…');
   const s = state.sessionSummary;
   if (!s || s.sessionId !== state.session?.sessionId) {
-    return '<p>Your session is saved. Results are temporarily unavailable.</p><button class="secondary" type="button" data-action="retry-summary">Retry session results</button>';
+    return stateBlock({ title: 'Your results did not load.', detail: 'Your session and answers are saved. Only this summary is missing.', retry: { action: 'retry-summary', label: 'Retry session results' }, links: [{ href: '/#study-next', label: 'Plan my next session →' }] });
   }
   const concepts = s.concepts.filter(c => c.incorrectCount > 0);
   const repairs = concepts.length
@@ -426,25 +434,29 @@ function studyView() {
   const session = state.session;
   if (!session) return overview();
   if (session.resumePending || session.resumeUnavailable) {
-    return '<main id="main" class="account-page"><section class="panel"><h1>Return to study</h1>' + (session.resumePending ? '<p role="status">Opening your saved session…</p>' : '<p>Your session could not be opened. Your saved answers are unchanged.</p><button class="secondary" data-action="retry-resume">Retry saved session</button>') + '<a class="text-button" href="/web/medical.html">Open Study →</a></section></main>';
+    return '<main id="main" class="account-page"><h1>Return to study</h1>' + (session.resumePending
+      ? '<section class="panel study">' + skeleton('question', 'Opening your saved session…') + '</section>'
+      : stateBlock({ title: 'Your saved session could not be opened.', detail: 'Your saved answers are unchanged. This is usually a brief connection problem.', retry: { action: 'retry-resume', label: 'Retry saved session' }, links: [{ href: '/web/medical.html', label: 'Open Study →' }] })) + '</main>';
   }
   if (session.summaryPending || session.summaryUnavailable) {
-    return '<main id="main" class="account-page"><section class="panel"><h1>Session results</h1>' + (session.summaryPending ? '<p role="status">Loading saved session…</p>' : '<p>Session results are unavailable. Completion has not been confirmed here.</p><button class="secondary" data-action="retry-summary">Retry session results</button>') + '<a class="text-button" href="/web/medical.html">Back to medical QBank →</a></section></main>';
+    return '<main id="main" class="account-page"><h1>Session results</h1>' + (session.summaryPending
+      ? '<section class="panel">' + skeleton('results', 'Loading saved session…') + '</section>'
+      : stateBlock({ title: 'Your results did not load.', detail: 'Your answers are saved, but this page could not confirm that the session finished.', retry: { action: 'retry-summary', label: 'Retry session results' }, links: [{ href: '/web/medical.html', label: 'Open Study →' }] })) + '</main>';
   }
   if (session.closed) {
     const integrity = state.studyNowIntegrity?.latestRecommendation;
     const sameStudyNowSession = integrity?.sessionId === session.sessionId;
     const integrityCopy = sameStudyNowSession
       ? integrity.evidenceChainComplete
-        ? '<div class="memory-rating"><strong>Study Now loop verified.</strong><p class="muted">Recommended items, persisted answers and authoritative reschedule evidence are linked for this session.' +
-          (integrity.hostedM05cGateSatisfied ? ' Hosted browser answer evidence is also present.' : '') + '</p></div>'
-        : '<div class="memory-rating"><strong>Study evidence saved; integrity reconciliation is incomplete.</strong><p class="muted">' + escape((integrity.blockers || []).join(' · ')) + '</p></div>'
+        // ADR-213: learner wording; the evidence flags stay on data attributes for checks, not in the text.
+        ? '<div class="memory-rating" data-study-now-chain="complete" data-hosted-evidence="' + (integrity.hostedM05cGateSatisfied === true) + '"><strong>Every answer is saved and scheduled.</strong><p class="muted">Each question Study Now picked for this session has your saved answer and its next review time.</p></div>'
+        : '<div class="memory-rating" data-study-now-chain="incomplete"><strong>Your answers are saved.</strong><p class="muted">Some review times for this session are still being updated. Nothing you need to do.</p></div>'
       : '';
     const completionLabel = state.sessionSummary?.completedAllSelected === true ? 'MEDICAL SESSION COMPLETE' : 'MEDICAL SESSION CLOSED';
-    return '<main id="main" class="account-page"><a class="text-button" href="/web/account.html">← Cloud account</a><section class="panel completion"><span class="eyebrow">' + completionLabel + '</span><h1>Your session is saved.</h1>' + completionSummary() + integrityCopy + '<button class="text-button results-back" data-action="reload">Browse medical QBank →</button></section></main>';
+    return '<main id="main" class="account-page"><a class="text-button" href="/web/account.html">← Account</a><section class="panel completion"><span class="eyebrow">' + completionLabel + '</span><h1>Your session is saved.</h1>' + completionSummary() + integrityCopy + '<button class="text-button results-back" data-action="reload">Browse medical QBank →</button></section></main>';
   }
   if (!session.question) {
-    return '<main id="main" class="account-page"><a class="text-button" href="/web/account.html">← Cloud account</a><section class="panel"><h1>Question unavailable.</h1><p>' + escape(session.blocked || 'question_unavailable') + '</p></section></main>';
+    return '<main id="main" class="account-page"><a class="text-button" href="/web/medical.html">← Study</a><h1>Question unavailable.</h1>' + stateBlock({ title: 'This question cannot be shown right now.', detail: 'It may have been withdrawn or updated. Your other answers are saved.', links: [{ href: '/web/medical.html', label: 'Open Study →' }, { href: '/', label: 'Go to Home →' }] }) + '</main>';
   }
 
   const q = session.question;
@@ -463,8 +475,8 @@ function studyView() {
 
   const memoryPrompt = answered
     ? memoryJudgment
-      ? '<div class="memory-rating"><strong>Memory signal saved: ' + escape(memoryJudgment.ratingLabel) + '</strong><p class="muted">Self-reported recall evidence · optional · separate from correctness.</p></div>'
-      : '<details class="memory-rating recall-disclosure"><summary>Optional recall rating</summary><strong>How did recall feel before seeing the answer?</strong><p class="muted">Optional memory signal. It does not change your score or block Next.</p><div class="button-row">' + [[1, 'Again'], [2, 'Hard'], [3, 'Good'], [4, 'Easy']].map(([rating, label]) => '<button class="secondary" type="button" data-action="memory-rating" data-rating="' + rating + '" ' + (state.busy ? 'disabled' : '') + '>' + label + '</button>').join('') + '</div></details>'
+      ? '<div class="memory-rating"><strong>Recall rating saved: ' + escape(memoryJudgment.ratingLabel) + '</strong><p class="muted">Optional, and separate from whether your answer was correct.</p></div>'
+      : '<details class="memory-rating recall-disclosure"><summary>Optional recall rating</summary><strong>How did recall feel before seeing the answer?</strong><p class="muted">Optional. It does not change your score or block Next.</p><div class="button-row">' + [[1, 'Again'], [2, 'Hard'], [3, 'Good'], [4, 'Easy']].map(([rating, label]) => '<button class="secondary" type="button" data-action="memory-rating" data-rating="' + rating + '" ' + (state.busy ? 'disabled' : '') + '>' + label + '</button>').join('') + '</div></details>'
     : '';
 
   const primaryConceptId = q.conceptId || q.conceptLinks?.find(link => link?.role === 'primary')?.conceptId || null;
@@ -501,14 +513,14 @@ function studyView() {
     ? '<a class="secondary action-link concept-handoff" href="/web/vault.html?' + vaultParams.toString() + '">' + (recommendationReason ? 'Review concept / add private correction →' : 'Open concept / add private correction →') + '</a>'
     : '';
   const canonicalTeaching = answered ? canonicalTeachingFeedback(receipt) : null;
-  const cueCopy = answered ? (receipt?.revisionCues || session.revisionCues || []).map(c => '<details><summary>Revision cue · not full-question evidence</summary><p>' + escape(c.stem) + '</p></details>').join('') : '';
+  const cueCopy = answered ? (receipt?.revisionCues || session.revisionCues || []).map(c => '<details><summary>Quick revision cue (does not count as an answer)</summary><p>' + escape(c.stem) + '</p></details>').join('') : '';
   const answerExplanation = answered
     ? (receipt?.worthReviewing === true ? '<div class="worth-reviewing" role="note"><strong>Worth reviewing.</strong> You felt sure, but this answer was wrong. These are the errors most worth fixing.</div>' : '') + recalledTeachingFeedback(receipt) + (canonicalTeaching || (
         reasoningBlock(receipt)
       ) + conceptWatchFeedback(receipt))
     : '';
   const visualEvidence = answered && receipt?.visualDetection
-    ? '<div class="visual-evidence-status"><strong>Visual recognition evidence saved.</strong><span>Image-specific evidence is stored separately from your scored question attempt.</span></div>'
+    ? '<div class="visual-evidence-status"><strong>Image answer saved.</strong><span>Your image answer is saved with this question.</span></div>'
     : '';
   const feedback = answered
     ? '<section class="answer-feedback" aria-labelledby="answer-feedback-title"><div class="answer-outcome ' + (receipt.event?.correct ? 'answer-correct' : 'answer-incorrect') + '"><span class="eyebrow">ANSWER SAVED</span><h2 id="answer-feedback-title" tabindex="-1">' + (receipt.event?.correct ? 'Correct.' : 'Incorrect. Review the reasoning.') + '</h2><p>Your answer is recorded. Continue when you are ready.</p></div><div class="explanation">' + answerExplanation + '<details class="answer-sources"><summary>Sources' + (Array.isArray(receipt.sources) && receipt.sources.length ? ' (' + receipt.sources.length + ')' : '') + '</summary><p>' + (Array.isArray(receipt.sources) && receipt.sources.length ? receipt.sources.map(safeSourceLink).join(' · ') : 'No source links returned.') + '</p></details>' + visualEvidence + '</div><div class="feedback-context">' + recommendationBanner + vaultLink + '</div>' + memoryPrompt + '<div class="study-continue"><button class="primary" type="button" data-action="next" ' + (state.busy ? 'disabled' : '') + '>' + (session.position + 1 >= session.total ? 'Finish session →' : 'Next question →') + '</button><small>Recall rating is optional.</small></div></section>'
@@ -522,9 +534,9 @@ function studyView() {
     : '';
   // ADR-200: recalled questions show their "Recalled · exam year" label before answering (same rule as recalledLabel).
   const recalled = q.provenance?.kind === 'recalled_pyq' && typeof q.provenance.evidence === 'string' && /^Recalled\b/.test(q.provenance.evidence) ? q.provenance.evidence : null;
-  const taskLabel = visualDetection ? 'IMAGE RECOGNITION · SERVER SCORED' : recalled ? escape(recalled) : 'MEDICAL QBANK';
+  const taskLabel = visualDetection ? 'IMAGE QUESTION' : recalled ? escape(recalled) : 'MEDICAL QBANK';
   const taskNote = visualDetection
-    ? '<p class="visual-task-note">Recognition task. Your option is scored on the server; image evidence is recorded only after the canonical attempt is accepted.</p>'
+    ? '<p class="visual-task-note">Image question. Look at the image first, then choose the best answer.</p>'
     : '';
 
   const pct = session.total ? Math.round(((session.position + 1) / session.total) * 100) : 0;
@@ -690,7 +702,7 @@ async function startStudyNow(availableMinutes) {
   } catch (error) {
     reportUnexpected(error, 'start_study_now');
     state = { ...state, busy: false, error: error.code || error.message || 'study_now_failed' };
-    announce('Study Now could not start: ' + state.error + '.');
+    announce('Study Now could not start. Check your connection, then try again.');
   }
   render();
 }
@@ -716,7 +728,7 @@ async function startSession() {
   } catch (error) {
     reportUnexpected(error, 'start_session');
     state = { ...state, busy: false, error: error.code || error.message || 'study_start_failed' };
-    announce('Medical session could not start: ' + state.error + '.');
+    announce('The session could not start. Check your connection, then try again.');
   }
   render();
 }
@@ -762,7 +774,7 @@ async function answerCurrent() {
   } catch (error) {
     reportUnexpected(error, visualDetectionDescriptor(session?.question) ? 'record_visual_detection' : 'record_answer');
     state = { ...state, busy: false, error: error.code || error.message || 'answer_write_failed' };
-    announce('Answer was not confirmed: ' + state.error + '. Your selection is preserved; retry uses the same idempotency key.');
+    announce('Your answer was not saved yet. Your choice is kept, so tap Check answer again; it will not be counted twice.');
   }
   render();
   if (state.receipt) document.querySelector('#answer-feedback-title')?.focus?.();
@@ -791,7 +803,7 @@ async function recordMemoryRating(rating) {
   } catch (error) {
     reportUnexpected(error, 'record_memory_judgment');
     state = { ...state, busy: false, error: error.code || error.message || 'memory_judgment_failed' };
-    announce('Memory signal was not saved: ' + state.error + '. You can continue without it.');
+    announce('Your recall rating was not saved. You can continue without it.');
   }
   render();
 }
@@ -832,7 +844,7 @@ async function nextQuestion() {
   } catch (error) {
     reportUnexpected(error, 'advance_session');
     state = { ...state, busy: false, error: error.code || error.message || 'study_advance_failed' };
-    announce('Session did not advance: ' + state.error + '. Retry is safe.');
+    announce('The next question did not load. Tap the button again; nothing is lost.');
   }
   render();
 }

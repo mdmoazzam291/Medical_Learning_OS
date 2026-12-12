@@ -1,6 +1,6 @@
 # AI handoff — current state
 
-Checked: 2026-12-04T20:55Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
+Checked: 2026-12-12T12:10Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
 ## Owner standing instructions
 - **No-git rule (from 2026-11-25) lifted for landing the NMC work** on the owner's go-ahead 2026-12-03 18:27 IST ("Ok do recommend work if safe"): commit, push and a PR only; merging and deploying still need the owner. Checkpoint `54cb4eb` on `feat/nmc-prerequisite-phase-review`; landing branch `feat/nmc-foundation-landing` merges it into `main` `1a7e9ce`. Registry @38 (3,096 objectives, 1,730 concepts). Split identities accepted in production before the 28 Nov D1 copy: Surgery 74, Paediatrics 30, Medicine/OBG/Microbiology/Psychiatry/Community 47, round-2 29, Anaesthesiology 6.
@@ -11,7 +11,13 @@ Checked: 2026-12-04T20:55Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Deploy via the Supabase MCP tools or, for edge functions, the manual workflow `deploy-supabase-function.yml` (ADR-140, owner 2026-11-19); do not work around environment permission checks.
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 
-## Active task — PWA taps + load speed (2026-12-12, Claude)
+## Active task — loading skeletons, shared error block, learner wording (2026-12-12, Claude)
+- Checked 2026-12-12T12:10Z. Owner tasks from the Tasks page (8 tasks, one PR). #605 (ADR-212) merged `f71fe16`. Branch `feat/learner-loading-error-states`, ADR-213, no migration, no server change.
+- Done: `web/learner-states.js` (skeleton + stateBlock), used on Home (`web/app.js`) and Study (`web/medical.js`, `web/medical.html`); learner wording in Study notices, completion note, image questions, confidence prompt and the Account line. Tests updated where they pinned old wording; `tests/learner-states.test.js` added. `npm test` 2,039/2,039, `npm run check`, Biome pass locally (Node 24).
+- Not done here: browser checks and before/after screenshots (no browser available in this workspace: Playwright's download host is blocked and installing another Chromium build was refused). CI `browser` runs the checks.
+- Exact next action: CI (check, browser, Workers Builds) → owner reviews and merges → owner checks Home and Study on phone and desktop.
+
+## Earlier — PWA taps + load speed (2026-12-12, Claude)
 - Checked 2026-12-12T09:30Z. #604 (ADR-211) merged `465c612`. Branch `perf/pwa-tap-and-load`, ADR-212, no migration. Exact next action: CI → owner merges → owner checks taps and loading in the installed app (after one reload so the new service worker activates). Open: slashed zero; full offline app shell (deferred: version-skew risk).
 
 ## Earlier — shared images + Library images (2026-12-12, Claude)

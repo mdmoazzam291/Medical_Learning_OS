@@ -91,7 +91,7 @@ try {
     await page.getByText('Continuing saved session', { exact: false }).waitFor();
     await page.getByRole('heading', { name: 'Correct.', exact: true }).waitFor();
     await page.getByText('CONCISE PRACTICE · ADAPTED FROM ORIGINAL', { exact: true }).waitFor();
-    await page.getByText('Revision cue · not full-question evidence', { exact: true }).waitFor();
+    await page.getByText('Quick revision cue (does not count as an answer)', { exact: true }).waitFor();
     await page.reload();
     await page.getByRole('heading', { name: 'Correct.', exact: true }).waitFor();
     await page.getByText('CONCISE PRACTICE · ADAPTED FROM ORIGINAL', { exact: true }).waitFor();

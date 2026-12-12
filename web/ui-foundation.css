@@ -154,3 +154,20 @@ body.mlos-app .account-page .page-heading [data-action="signout"]{background:tra
   .study-active-page .option,.exam-question .option{min-height:56px;padding:12px 14px}
   .study-progress-bar .study-task-tag{display:none}
 }
+
+/* ADR-213: loading skeletons shaped like the content they stand in for, and one error/empty block. */
+.skeleton{display:block;margin:4px 0}
+.skeleton-shapes{display:flex;flex-direction:column;gap:12px}
+.skeleton-line,.skeleton-button,.skeleton-option{display:block;height:14px;border-radius:7px;background:var(--line);animation:mlos-skeleton-pulse 1.4s ease-in-out infinite}
+.skeleton-eyebrow{height:10px}
+.skeleton-heading{height:26px;border-radius:9px;margin-bottom:4px}
+.skeleton-number{height:30px}
+.skeleton-button{width:190px;max-width:100%;height:46px;border-radius:999px;margin-top:8px}
+.skeleton-option{width:100%;height:52px;border-radius:12px}
+.skeleton-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.skeleton-metrics>span{display:flex;flex-direction:column;gap:8px}
+@keyframes mlos-skeleton-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.skeleton-line,.skeleton-button,.skeleton-option{animation:none}}
+.state-block h2{margin-top:0}
+.state-block-error{border-left:4px solid var(--danger)}
+.state-block-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px}

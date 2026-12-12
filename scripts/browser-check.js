@@ -403,8 +403,8 @@ try {
   await page.locator('input[name="answer"][value="a"]').check();
   await page.getByRole('button', { name: 'Check answer' }).click();
   await page.getByRole('button', { name: 'Finish session →' }).click();
-  await page.getByText('Study Now loop verified.', { exact: true }).waitFor();
-  assert.match(await page.locator('.completion').innerText(), /Hosted browser answer evidence is also present/);
+  await page.getByText('Every answer is saved and scheduled.', { exact: true }).waitFor();
+  assert.equal(await page.locator('.completion [data-study-now-chain="complete"]').getAttribute('data-hosted-evidence'), 'true');
   await page.getByRole('heading', { name: 'This session', exact: true }).waitFor();
   assert.match(await page.locator('.session-results').innerText(), /1 \/ 1/);
   assert.match(await page.locator('.session-results').innerText(), /Next review:/);

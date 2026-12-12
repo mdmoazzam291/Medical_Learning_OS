@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createContext, runInContext } from 'node:vm';
+import * as learnerStates from '../web/learner-states.js';
 
 const source = (await readFile(new URL('../web/medical.js', import.meta.url), 'utf8'))
   .replace(/^import .*;\n/gm, '')
@@ -26,7 +27,8 @@ function harness(cloud) {
     createCloudOwner: () => ({}), // ADR-202 Admin edit client; unused by these tests
     cloudConfig: {}, localStorage: {}, URL, URLSearchParams, syncStudyResume: () => {},
     location: { search: '', href: 'https://example.invalid/web/medical.html' }, history: { replaceState() {} },
-    errorMonitor: { capture: (error, metadata) => monitored.push({ error, metadata }) }
+    errorMonitor: { capture: (error, metadata) => monitored.push({ error, metadata }) },
+    ...learnerStates
   });
   runInContext(source, context);
   context.testSession = structuredClone(session);
@@ -79,7 +81,7 @@ test('confirmed completion still reads integrity when progress projection fails'
   assert.equal(h.state().session.closed, true);
   assert.equal(h.state().error, null);
   assert.equal(integrityReads, 1);
-  assert.match(h.root.innerHTML, /Study Now loop verified/);
+  assert.match(h.root.innerHTML, /data-study-now-chain="complete" data-hosted-evidence="true"/);
   assert.match(h.notice.textContent, /Session complete/);
   assert.doesNotMatch(h.notice.textContent, /did not advance|retry/i);
 });
@@ -98,7 +100,7 @@ test('unavailable completion projections cannot undo server-confirmed closure or
   assert.equal(h.state().studyNowIntegrity, null);
   assert.match(h.root.innerHTML, /MEDICAL SESSION CLOSED/);
   assert.doesNotMatch(h.root.innerHTML, /MEDICAL SESSION COMPLETE/);
-  assert.doesNotMatch(h.root.innerHTML, /Study Now loop verified/);
+  assert.doesNotMatch(h.root.innerHTML, /data-study-now-chain/);
   assert.equal(h.monitored.length, 3);
 });
 
@@ -113,7 +115,8 @@ test('actual answer-write failure preserves selection and retains the idempotent
   assert.equal(h.state().selectedOptionId, 'a');
   assert.equal(h.state().busy, false);
   assert.equal(progressReads, 0);
-  assert.match(h.notice.textContent, /Answer was not confirmed.*same idempotency key/);
+  assert.match(h.notice.textContent, /answer was not saved yet.*will not be counted twice/);
+  assert.doesNotMatch(h.notice.textContent, /answer_write_failed|idempotency/);
 });
 
 test('actual advance failure preserves answered slot for a safe retry', async () => {
@@ -123,7 +126,7 @@ test('actual advance failure preserves answered slot for a safe retry', async ()
   assert.equal(h.state().session.closed, false);
   assert.equal(h.state().receipt.event.eventId, receipt.event.eventId);
   assert.equal(h.state().busy, false);
-  assert.match(h.notice.textContent, /Session did not advance.*Retry is safe/);
+  assert.match(h.notice.textContent, /next question did not load.*nothing is lost/);
 });
 
 test('confirmed advance clears the answered-earlier notice before showing an unanswered item', async () => {
@@ -143,7 +146,7 @@ test('failed summary restore does not claim a session finished or expose questio
   const h = harness({ sessionSummary: async () => { throw Object.assign(new Error('not found'), { status: 404 }); } });
   await runInContext("loadSessionSummary('other-session', true)", h.context);
   assert.equal(h.state().session.closed, undefined);
-  assert.match(h.root.innerHTML, /Completion has not been confirmed here/);
+  assert.match(h.root.innerHTML, /could not confirm that the session finished/);
   assert.doesNotMatch(h.root.innerHTML, /MEDICAL SESSION COMPLETE|Synthetic test question/);
 });
 
