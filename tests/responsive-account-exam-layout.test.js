@@ -24,7 +24,8 @@ test('Exam puts the timer card and the navigator in one sticky side column on ta
   assert.match(exam, /<main id="main" class="exam-page exam-active"><div class="exam-layout"><div class="exam-rail"><div class="exam-topbar">/);
   assert.ok(exam.indexOf('<div class="exam-rail">') < exam.indexOf('<aside class="exam-palette panel"'));
   assert.ok(exam.indexOf('</aside></div><section class="panel exam-question"') > 0, 'the rail closes after the navigator, before the question');
-  assert.match(css, /@media \(min-width:600px\) and \(min-height:500\.02px\)\{[^@]*?\.exam-rail\{position:sticky;top:calc\(var\(--page-top\) \+ 16px\);[^}]*max-height:calc\(100dvh - var\(--page-top\) - 32px\);overflow-y:auto/s);
+  assert.match(css, /@media \(min-width:600px\) and \(min-height:500\.02px\)\{[^@]*?\.exam-rail\{position:sticky;top:calc\(var\(--page-top\) \+ 16px\);[^}]*max-height:calc\(100dvh - var\(--page-top\) - 11rem\);overflow-y:auto/s);
+  assert.match(css, /\.exam-rail>\.exam-topbar\{position:sticky;top:0;z-index:1\}/);
   assert.match(css, /\.exam-question fieldset\{max-width:var\(--measure\)\}/);
 });
 

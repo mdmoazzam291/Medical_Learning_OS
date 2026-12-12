@@ -351,7 +351,12 @@ body.mlos-app[data-admin-workspace="true"]{--page-top:108px}
    the navigator opens as a bottom sheet from its "Questions" button. */
 @media (min-width:600px) and (min-height:500.02px){
   .exam-layout{grid-template-columns:clamp(15rem,26vw,19rem) minmax(0,1fr)}
-  .exam-rail{position:sticky;top:calc(var(--page-top) + 16px);display:grid;gap:var(--space-gap);align-content:start;max-height:calc(100dvh - var(--page-top) - 32px);overflow-y:auto;overscroll-behavior:contain}
+  .exam-rail{position:sticky;top:calc(var(--page-top) + 16px);display:grid;gap:var(--space-gap);align-content:start;max-height:calc(100dvh - var(--page-top) - 11rem);overflow-y:auto;overscroll-behavior:contain}
+  /* A sticky column cannot stay in view when it is the tallest thing in its row (it ends where the
+     row ends, above the page's bottom padding and footer). 11rem leaves room for the 16px gap, that
+     padding and the footer, so the column never makes the page scroll past it; past that height it
+     scrolls on its own, with the timer card pinned at its top. */
+  .exam-rail>.exam-topbar{position:sticky;top:0;z-index:1}
   .exam-topbar{position:static;grid-template-columns:1fr;gap:12px;margin:0;padding:var(--space-card);border:1px solid var(--line);border-radius:12px;background:var(--surface)}
   .exam-timer{text-align:left}
   .exam-topbar .exam-topbar-actions{justify-content:stretch}
