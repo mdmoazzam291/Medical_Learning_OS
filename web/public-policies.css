@@ -15,3 +15,5 @@
 .help-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
 .help-chip { min-height: 44px; padding: 0 .9rem; border-radius: 999px; border: 1px solid var(--line, #d8d2c4); background: transparent; color: inherit; font: inherit; font-size: .9375rem; cursor: pointer; }
 .help-chip:active { transform: scale(.97); }
+/* 404 page: the header uses the text column width so the logo lines up with the heading. */
+.not-found-page .policy-header{max-width:860px}

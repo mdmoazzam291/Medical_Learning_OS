@@ -25,6 +25,9 @@ test('static server answers an unknown address with an HTML 404 page', async t =
   assert.match(response.headers.get('content-security-policy'), /style-src 'self'/);
   const body = await response.text();
   assert.match(body, /<h1>Page not found<\/h1>/);
+  // The logo mark is drawn by navigation.css; without it the brand shows an empty gap.
+  assert.match(body, /href="\/web\/navigation\.css"/);
+  assert.match(body, /class="policy-document not-found-page"/);
   assert.match(body, /href="\/"/);
   assert.doesNotMatch(body, /style=|<script/, 'no inline style or script, so the page CSP holds');
   const head = await fetch(base + '/missing', { method: 'HEAD' });

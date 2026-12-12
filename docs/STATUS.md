@@ -9,6 +9,11 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-13 — 404 page header lines up with its text (Claude)
+- Checked on the live site after #612: the 404 page's logo mark was missing (the page did not load `web/navigation.css`, which draws it), leaving an empty gap, and its header used the 1100 px header width while the text uses 860 px.
+- `scripts/serve.js`: the 404 page now loads `navigation.css` like the policy pages and has the body class `not-found-page`. `web/public-policies.css`: `.not-found-page .policy-header{max-width:860px}`, so the logo and heading share one left edge. Other policy pages are unchanged.
+- `tests/serve-not-found.test.js` asserts both. `npm test` and `npm run check` pass.
+
 ## 2026-12-13 — Fixes from the signed-in site review (Claude)
 - Owner asked to implement the 13 December review change list safely. Branch `claude/apply-review-fixes` from `main` `5b6dfad`; only changes that need no owner decision and touch no file in open PRs #595 or #517.
 - Study answer screen: the options fieldset can shrink (`min-width:0`), so options no longer run under the explanation from 900px (seen live at 1366px); ADR-216's 900px two-column layout is kept. Answered, unpicked options keep a solid edge (fade by colour only, ADR-209).
