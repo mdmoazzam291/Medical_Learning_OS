@@ -140,7 +140,7 @@ try {
     await failed.page.getByRole('radio', { name: /First option/ }).check();
     await failed.page.getByRole('radio', { name: 'Unsure', exact: true }).check();
     await failed.page.getByRole('button', { name: 'Check answer' }).click();
-    await failed.page.getByText(/Answer was not confirmed:/).waitFor();
+    await failed.page.getByText(/Your answer was not saved yet/).waitFor();
     assert.deepEqual(failed.state.confidenceWrites, [], 'failed answers cannot create confidence evidence');
     assert.equal(await failed.page.getByRole('radio', { name: 'Unsure', exact: true }).isChecked(), true,
       'retry must preserve the learner confidence choice');

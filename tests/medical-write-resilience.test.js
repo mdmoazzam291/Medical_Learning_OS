@@ -59,7 +59,7 @@ test('accepted answer survives progress failure and still accepts an optional me
   assert.equal(h.state().progress.attempts, 2);
   assert.match(h.root.innerHTML, /Finish session/);
   assert.match(h.notice.textContent, /Answer saved/);
-  assert.doesNotMatch(h.notice.textContent, /not confirmed|retry/i);
+  assert.doesNotMatch(h.notice.textContent, /not saved yet|again/i);
   assert.equal(h.monitored[0].metadata.operation, 'refresh_progress_after_write');
   await runInContext('recordMemoryRating(3)', h.context);
   assert.equal(ratings, 1);
@@ -83,7 +83,7 @@ test('confirmed completion still reads integrity when progress projection fails'
   assert.equal(integrityReads, 1);
   assert.match(h.root.innerHTML, /data-study-now-chain="complete" data-hosted-evidence="true"/);
   assert.match(h.notice.textContent, /Session complete/);
-  assert.doesNotMatch(h.notice.textContent, /did not advance|retry/i);
+  assert.doesNotMatch(h.notice.textContent, /did not load|again/i);
 });
 
 test('unavailable completion projections cannot undo server-confirmed closure or invent integrity', async () => {
@@ -161,7 +161,7 @@ test('summary outage cannot undo acknowledged closure and offers a read-only ret
   assert.equal(h.state().session.closed, true);
   assert.equal(h.state().error, null);
   assert.match(h.root.innerHTML, /Retry session results/);
-  assert.doesNotMatch(h.notice.textContent, /did not advance/);
+  assert.doesNotMatch(h.notice.textContent, /did not load/);
 });
 
 test('Vault return restores the server cursor and receipt without answer/advance writes', async () => {
