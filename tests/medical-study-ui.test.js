@@ -15,7 +15,11 @@ test('medical learner page uses authenticated cloud study and server scoring', a
   assert.match(source, /'medical:' \+ session\.sessionId \+ ':' \+ session\.position/);
   assert.match(source, /receipt\.answerOptionId/);
   assert.match(source, /String\.fromCharCode\(65 \+ index\)/);
-  assert.match(source, /Answer keys and explanations are revealed only after the server records the attempt/);
+  // ADR-211: the technical "ORIGINAL QUESTION · Server scored" footer is gone; only concise practice keeps a label.
+  assert.match(source, /q\.representation === 'concise-practice' \? '<div class="study-meta-footer">/);
+  assert.doesNotMatch(source, /Server scored\. Answer keys/);
+  assert.match(source, /function reasoningBlock\(receipt\)/);
+  assert.match(source, /<summary>Full explanation<\/summary>/);
   assert.doesNotMatch(source, /learnerId\s*:/);
 });
 
