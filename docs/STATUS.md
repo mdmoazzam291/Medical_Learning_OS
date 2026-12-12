@@ -9,6 +9,8 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-12 — Responsive layout step 5: Account and Exam (ADR-218, Claude)
+- Step 4 merged as #610 (`d5dc0b6`) on the owner's explicit go-ahead ("Merge if safe and do next", after CI passed); production Workers Builds passed. Branch `feat/responsive-account-exam` from `d5dc0b6`. Account: section menu in a sticky side column from 900px, chips below that. Exam: timer card and question navigator in one sticky side column on tablet and desktop; on phones a sticky timer bar and a bottom-sheet navigator opened from "Questions". `npm test` 2,057/2,057, `npm run check`, Biome pass locally (Node 24). Browser checks run in CI only (no local browser).
 ## 2026-12-12 — Responsive layout step 4: Home, Library, NeuralVault, NMC Topics (ADR-217, Claude)
 - Step 3 merged as #609 (`f904af1`) on the owner's explicit go-ahead ("Merge if safe and move to next", after CI passed). Branch `feat/responsive-home-library` from `f904af1`. Home and NMC Topics cards in 1/2/3-column grids; NMC topic references and the Vault concept list follow their own width (container queries); Vault list and note side by side from 1280px, collapsible list above the note below that; sticky panels use `--page-top`. `npm test` 2,054/2,054, `npm run check`, Biome pass locally (Node 24). Browser checks run in CI only (no local browser).
 ## 2026-12-12 — Responsive layout step 3: Study (ADR-216, Claude)

@@ -198,12 +198,6 @@ body.mlos-app .account-page .page-heading [data-action="signout"]{background:tra
 .study-meta-footer p{margin:4px 0}
 .exam-topbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .exam-palette-jump{display:none}
-@media (max-width:899.98px){
-  .exam-question{order:-1}
-  .exam-palette{max-height:240px;overflow-y:auto;scroll-margin-top:90px}
-  .exam-palette-jump{display:inline-flex;font-size:.875rem;padding:8px 12px}
-  .exam-topbar .exam-topbar-actions{grid-column:1/-1;justify-content:space-between}
-}
 @media (max-width:599.98px){
   .study-active-page .option,.exam-question .option{min-height:56px;padding:12px 14px}
   .study-progress-bar .study-task-tag{display:none}
@@ -334,3 +328,64 @@ body.mlos-app[data-admin-workspace="true"]{--page-top:108px}
 /* Library: the explorer and context panes stay below the top bar while they stick. */
 .cw-explorer,.cw-context{top:calc(var(--page-top) + 16px);max-height:calc(100dvh - var(--page-top) - 32px)}
 .canonical-note-content .canonical-note-heading{scroll-margin-top:calc(var(--page-top) + 16px)}
+
+/* ADR-218 — Account and Exam at every size (responsive step 5).
+   Account: from 900px the section menu sits in a sticky column at the side; below 900px it stays
+   a row of chips above the sections. A container query keeps the sign-in and two-step panels in one
+   column until the sections column is wide enough for two. */
+.account-sections{container:account-sections / inline-size;min-width:0}
+.account-sections [id]{scroll-margin-top:calc(var(--page-top) + 16px)}
+@container account-sections (max-width:719.98px){.account-security-grid{grid-template-columns:1fr}}
+@media (min-width:900px){
+  .account-page:has(>.account-layout){max-width:min(var(--container),78rem)}
+  .account-layout{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:var(--space-gap);align-items:start}
+  .account-jump-nav{position:sticky;top:calc(var(--page-top) + 16px);flex-direction:column;flex-wrap:nowrap;gap:2px;margin:0;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  .account-jump-nav a{justify-content:flex-start;border-color:transparent;border-radius:8px;background:transparent}
+  .account-jump-nav a:hover{background:var(--soft)}
+}
+
+/* Exam: the timer and the question navigator stay in view while the learner scrolls a question.
+   Tablet and desktop (600px wide and taller than 500px): one sticky column at the side holds the
+   timer card and the navigator; it scrolls on its own if the window is short.
+   Phone (narrower than 600px, or short in landscape): the timer bar sticks under the top bar and
+   the navigator opens as a bottom sheet from its "Questions" button. */
+@media (min-width:600px) and (min-height:500.02px){
+  .exam-layout{grid-template-columns:clamp(15rem,26vw,19rem) minmax(0,1fr)}
+  .exam-rail{position:sticky;top:calc(var(--page-top) + 16px);display:grid;gap:var(--space-gap);align-content:start;max-height:calc(100dvh - var(--page-top) - 11rem);overflow-y:auto;overscroll-behavior:contain}
+  /* A sticky column cannot stay in view when it is the tallest thing in its row (it ends where the
+     row ends, above the page's bottom padding and footer). 11rem leaves room for the 16px gap, that
+     padding and the footer, so the column never makes the page scroll past it; past that height it
+     scrolls on its own, with the timer card pinned at its top. */
+  .exam-rail>.exam-topbar{position:sticky;top:0;z-index:1}
+  .exam-topbar{position:static;grid-template-columns:1fr;gap:12px;margin:0;padding:var(--space-card);border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  .exam-timer{text-align:left}
+  .exam-topbar .exam-topbar-actions{justify-content:stretch}
+  .exam-topbar .exam-topbar-actions [data-action="abandon"]{flex:1}
+  .exam-palette{position:static;margin:0}
+  .exam-palette-grid{grid-template-columns:repeat(auto-fill,minmax(2.75rem,1fr))}
+  .exam-palette-button{min-height:44px}
+}
+@media (max-width:599.98px),(max-height:500px){
+  .exam-layout{grid-template-columns:1fr;gap:var(--space-gap)}
+  .exam-rail{display:contents}
+  .exam-palette{display:none}
+  .exam-topbar{position:sticky;top:var(--page-top);z-index:4;grid-template-columns:minmax(0,1fr) auto;margin:0;padding:8px 0 10px}
+  .exam-topbar .exam-topbar-actions{grid-column:1/-1;justify-content:space-between}
+  .exam-palette-jump{display:inline-flex;font-size:.875rem;padding:8px 12px}
+}
+@media (max-height:500px){
+  .exam-topbar{grid-template-columns:minmax(0,1fr) auto auto;gap:12px;padding:4px 0 6px}
+  .exam-timer span,.exam-timer small{display:none}
+  .exam-timer strong{font-size:1.25rem}
+  .exam-topbar .exam-topbar-actions{grid-column:auto;flex-wrap:nowrap}
+  .exam-active{padding-top:8px;padding-bottom:12px}
+}
+/* The question keeps a reading width; wide screens give the space to the side column, not to longer lines. */
+.exam-question fieldset{max-width:var(--measure)}
+.exam-sheet{position:fixed;inset:auto 0 0;box-sizing:border-box;width:100%;max-width:none;max-height:min(85dvh,36rem);margin:0;padding:16px max(16px,var(--safe-right)) calc(16px + var(--safe-bottom)) max(16px,var(--safe-left));border:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;background:var(--surface);color:var(--ink);overflow-y:auto}
+.exam-sheet::backdrop{background:rgba(13,18,16,.45)}
+.exam-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.exam-sheet-head h2{margin:0;font-size:var(--text-h2)}
+.exam-sheet .exam-palette-grid{grid-template-columns:repeat(6,1fr);gap:8px;margin:16px 0}
+.exam-sheet .exam-palette-button{min-height:44px}
+@media (max-height:500px){.exam-sheet .exam-palette-grid{grid-template-columns:repeat(12,1fr)}}

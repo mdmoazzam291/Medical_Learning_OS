@@ -28,6 +28,7 @@ let state = {
   autopsy: null,
   autopsyError: null,
   questionIndex: 0,
+  paletteOpen: false,
   serverOffsetMs: 0,
   error: null
 };
@@ -146,6 +147,18 @@ function paletteButton(question, index) {
   return '<button type="button" class="' + classes.join(' ') + '" data-action="jump" data-index="' + index + '" aria-label="Question ' + (index + 1) + ', ' + status.join(', ') + '"' + current + '>' + (index + 1) + '</button>';
 }
 
+const PALETTE_LEGEND = '<div class="exam-legend"><span><i class="answered" aria-hidden="true"></i>Answered</span><span><i class="review" aria-hidden="true"></i>Review</span><span><i aria-hidden="true"></i>Unanswered</span></div>';
+
+// ADR-218: on a phone (narrow, or short in landscape) the question navigator opens as a bottom
+// sheet from the "Questions" button instead of taking space on the page. It is a modal <dialog>,
+// so the page behind it is inert and Escape closes it. It is rendered only while open.
+const PALETTE_SHEET_QUERY = '(max-width: 599.98px), (max-height: 500px)';
+
+function paletteSheet(section, palette) {
+  const label = escape(section.label || section.sectionId);
+  return '<dialog class="exam-sheet" id="exam-palette-sheet" aria-labelledby="exam-sheet-title"><div class="exam-sheet-head"><h2 id="exam-sheet-title">Questions · ' + label + '</h2><button type="button" class="secondary" data-action="close-palette">Close</button></div><div class="exam-palette-grid" aria-label="Question navigation">' + palette + '</div>' + PALETTE_LEGEND + '</dialog>';
+}
+
 function runView() {
   const run = state.run;
   const section = run?.currentSection;
@@ -166,7 +179,7 @@ function runView() {
   const total = questions.length;
   const reviewLabel = response.markedForReview ? 'Unmark review' : 'Mark for review';
   const questionStatus = response.markedForReview ? 'REVIEW' : response.optionId !== null ? 'ANSWERED' : 'UNANSWERED';
-  return '<main id="main" class="exam-page exam-active"><div class="exam-topbar"><div><span class="eyebrow">' + mode + '</span><strong>' + escape(section.label || section.sectionId) + '</strong></div><div class="exam-timer"><span>Section time remaining</span><strong id="exam-countdown" role="timer" aria-live="off" aria-label="Section time remaining">--:--</strong><small>Server authoritative</small></div><div class="exam-topbar-actions"><a class="secondary action-link exam-palette-jump" href="#exam-palette">Questions (' + position + '/' + total + ') ↓</a><button class="danger-outline" data-action="abandon" ' + (state.busy ? 'disabled' : '') + '>Abandon mock</button></div></div><div class="exam-layout"><aside class="exam-palette panel" id="exam-palette" aria-label="Current section question palette"><div class="section-heading"><div><span class="eyebrow">CURRENT SECTION</span><h2>' + escape(section.label || section.sectionId) + '</h2></div><span class="badge">' + total + ' Q</span></div><div class="exam-palette-grid" aria-label="Question navigation">' + palette + '</div><div class="exam-legend"><span><i class="answered" aria-hidden="true"></i>Answered</span><span><i class="review" aria-hidden="true"></i>Review</span><span><i aria-hidden="true"></i>Unanswered</span></div><p class="muted">You may move within this section. The next section opens only when the server timer closes this one.</p></aside><section class="panel exam-question" aria-labelledby="exam-question-stem"><div class="section-heading"><div><span class="eyebrow" id="exam-question-position">QUESTION ' + position + ' OF ' + total + '</span><small>' + escape(q.questionVersionId) + '</small></div><span class="badge">' + questionStatus + '</span></div>' + questionMedia(q.media) + '<fieldset aria-describedby="exam-question-position exam-autosave-note" ' + (state.busy ? 'disabled' : '') + '><legend id="exam-question-stem" tabindex="-1">' + escape(q.stem) + '</legend><div class="options">' + options + '</div></fieldset><div class="exam-question-actions"><button class="secondary" data-action="clear-answer" ' + (response.optionId === null || state.busy ? 'disabled' : '') + '>Clear response</button><button class="secondary" data-action="toggle-review" ' + (state.busy ? 'disabled' : '') + '>' + reviewLabel + '</button></div><div class="exam-navigation"><button class="secondary" data-action="previous" ' + (state.questionIndex === 0 || state.busy ? 'disabled' : '') + '>← Previous</button><span class="muted" id="exam-autosave-note">Answers autosave immediately. No answer key is shown during the exam.</span><button class="primary" data-action="next-question" ' + (state.questionIndex >= total - 1 || state.busy ? 'disabled' : '') + '>Next →</button></div></section></div></main>';
+  return '<main id="main" class="exam-page exam-active"><div class="exam-layout"><div class="exam-rail"><div class="exam-topbar"><div><span class="eyebrow">' + mode + '</span><strong>' + escape(section.label || section.sectionId) + '</strong></div><div class="exam-timer"><span>Section time remaining</span><strong id="exam-countdown" role="timer" aria-live="off" aria-label="Section time remaining">--:--</strong><small>Server authoritative</small></div><div class="exam-topbar-actions"><button type="button" class="secondary exam-palette-jump" data-action="open-palette" aria-haspopup="dialog">Questions (' + position + '/' + total + ')</button><button class="danger-outline" data-action="abandon" ' + (state.busy ? 'disabled' : '') + '>Abandon mock</button></div></div><aside class="exam-palette panel" id="exam-palette" aria-label="Current section question palette"><div class="section-heading"><div><span class="eyebrow">CURRENT SECTION</span><h2>' + escape(section.label || section.sectionId) + '</h2></div><span class="badge">' + total + ' Q</span></div><div class="exam-palette-grid" aria-label="Question navigation">' + palette + '</div>' + PALETTE_LEGEND + '<p class="muted">You may move within this section. The next section opens only when the server timer closes this one.</p></aside></div><section class="panel exam-question" aria-labelledby="exam-question-stem"><div class="section-heading"><div><span class="eyebrow" id="exam-question-position">QUESTION ' + position + ' OF ' + total + '</span><small>' + escape(q.questionVersionId) + '</small></div><span class="badge">' + questionStatus + '</span></div>' + questionMedia(q.media) + '<fieldset aria-describedby="exam-question-position exam-autosave-note" ' + (state.busy ? 'disabled' : '') + '><legend id="exam-question-stem" tabindex="-1">' + escape(q.stem) + '</legend><div class="options">' + options + '</div></fieldset><div class="exam-question-actions"><button class="secondary" data-action="clear-answer" ' + (response.optionId === null || state.busy ? 'disabled' : '') + '>Clear response</button><button class="secondary" data-action="toggle-review" ' + (state.busy ? 'disabled' : '') + '>' + reviewLabel + '</button></div><div class="exam-navigation"><button class="secondary" data-action="previous" ' + (state.questionIndex === 0 || state.busy ? 'disabled' : '') + '>← Previous</button><span class="muted" id="exam-autosave-note">Answers autosave immediately. No answer key is shown during the exam.</span><button class="primary" data-action="next-question" ' + (state.questionIndex >= total - 1 || state.busy ? 'disabled' : '') + '>Next →</button></div></section></div>' + (state.paletteOpen ? paletteSheet(section, palette) : '') + '</main>';
 }
 
 function autopsyView(autopsy) {
@@ -205,10 +218,11 @@ function cancelledView() {
   return '<main id="main" class="exam-page"><a class="text-button" href="/web/medical.html">← Medical study</a><section class="panel completion"><span class="eyebrow">MOCK ENDED</span><h1>No completion score was created.</h1><p>' + escape(reason) + '</p><p class="muted">Recorded answers remain in the exam-run ledger, but a cancelled run is not treated as a completed GT and receives no GT Autopsy.</p><button class="primary" data-action="exam-home">Return to Exam Mode →</button></section></main>';
 }
 
-function restoreFocus({ focusQuestion = false, focusAction = null, focusOptionId } = {}) {
-  if (!focusQuestion && !focusAction && focusOptionId === undefined) return;
+function restoreFocus({ focusQuestion = false, focusAction = null, focusOptionId, focusSheet = false } = {}) {
+  if (!focusQuestion && !focusAction && focusOptionId === undefined && !focusSheet) return;
   requestAnimationFrame(() => {
     let target = null;
+    if (focusSheet) target = root.querySelector('dialog.exam-sheet [aria-current="true"]');
     if (focusOptionId !== undefined && focusOptionId !== null) {
       target = Array.from(root.querySelectorAll('input[name="exam-answer"]')).find(input => input.value === focusOptionId) || null;
     }
@@ -224,6 +238,8 @@ function render(focus = {}) {
   else if (state.run?.status === 'completed') root.innerHTML = completedView();
   else if (state.run?.status === 'cancelled') root.innerHTML = cancelledView();
   else root.innerHTML = homeView();
+  const sheet = root.querySelector('dialog.exam-sheet');
+  if (sheet && !sheet.open) sheet.showModal();
   scheduleClock();
   restoreFocus(focus);
 }
@@ -483,7 +499,37 @@ root.addEventListener('change', event => {
   setAnswer(input.value);
 });
 
+function closePaletteSheet() {
+  if (!state.paletteOpen) return;
+  state.paletteOpen = false;
+  render({ focusAction:'open-palette' });
+}
+
+// Escape on the sheet: close it through state so the next render does not reopen it.
+root.addEventListener('cancel', event => {
+  if (!event.target.matches?.('dialog.exam-sheet')) return;
+  event.preventDefault();
+  closePaletteSheet();
+}, true);
+
+// If the browser closes the sheet itself, keep state in step so the next render does not reopen it.
+root.addEventListener('close', event => {
+  if (event.target.matches?.('dialog.exam-sheet')) closePaletteSheet();
+}, true);
+
+// The sheet is for phones only; if the window grows past that, close it and show the side navigator.
+const paletteSheetMedia = globalThis.matchMedia?.(PALETTE_SHEET_QUERY);
+paletteSheetMedia?.addEventListener?.('change', () => {
+  if (!paletteSheetMedia.matches) closePaletteSheet();
+});
+
 root.addEventListener('click', event => {
+  // A click on the sheet's backdrop (outside the sheet's box) closes it.
+  if (event.target.matches?.('dialog.exam-sheet')) {
+    const box = event.target.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) closePaletteSheet();
+    return;
+  }
   const target = event.target.closest('[data-action]');
   if (!target) return;
   event.preventDefault();
@@ -503,10 +549,16 @@ root.addEventListener('click', event => {
     state.questionIndex = Math.min(Math.max(0, total - 1), state.questionIndex + 1);
     render({ focusQuestion:true });
   }
+  if (action === 'open-palette' && state.run?.status === 'in_progress') {
+    state.paletteOpen = true;
+    render({ focusSheet:true });
+  }
+  if (action === 'close-palette') closePaletteSheet();
   if (action === 'jump') {
     const index = Number(target.dataset.index);
     if (Number.isInteger(index) && index >= 0 && index < (state.run?.currentSection?.questions?.length ?? 0)) {
       state.questionIndex = index;
+      state.paletteOpen = false;
       render({ focusQuestion:true });
     }
   }
@@ -518,7 +570,7 @@ root.addEventListener('click', event => {
       const url = new URL(location.href); url.searchParams.delete('run');
       history.replaceState(null, '', url.pathname + url.search + url.hash);
     }
-    state = { ...state, run:null, autopsy:null, autopsyError:null, questionIndex:0, error:null };
+    state = { ...state, run:null, autopsy:null, autopsyError:null, questionIndex:0, paletteOpen:false, error:null };
     loadReadiness().then(render);
   }
 });

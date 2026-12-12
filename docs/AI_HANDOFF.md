@@ -11,11 +11,17 @@ Checked: 2026-12-12T13:40Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Deploy via the Supabase MCP tools or, for edge functions, the manual workflow `deploy-supabase-function.yml` (ADR-140, owner 2026-11-19); do not work around environment permission checks.
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 
-## Active task — responsive learner pages, step 4 of 5: Home, Library, NeuralVault, NMC Topics (2026-12-12, Claude)
+## Active task — responsive learner pages, step 5 of 5: Account and Exam (2026-12-12, Claude)
+- Step 4 (ADR-217) merged as #610 `d5dc0b6` on the owner's explicit "Merge if safe and do next" after CI passed; production deploy passed.
+- Step 5 (ADR-218): branch `feat/responsive-account-exam` from `d5dc0b6`. `web/account.js` wraps the menu and sections in `.account-layout` / `.account-sections`; `web/exam.js` puts the timer bar and navigator in `.exam-rail`, the "Questions" control is a button (`data-action="open-palette"`) and `paletteSheet()` renders a `<dialog class="exam-sheet">` while `state.paletteOpen` (sheet query `PALETTE_SHEET_QUERY`). CSS in the ADR-218 block at the end of `web/ui-foundation.css`.
+- Tests: `tests/responsive-account-exam-layout.test.js`; layout check `accountExamShape()` and the `exam-active` page; `scripts/exam-browser-check.js` sheet checks and phone landscape.
+- Exact next action: CI (check, browser incl. layout and exam checks, Workers Builds) → owner reviews and merges (only on an explicit go-ahead naming this PR). This is the last step of the responsive work.
+
+## Earlier — responsive learner pages, step 4 of 5: Home, Library, NeuralVault, NMC Topics (2026-12-12, Claude; #610 merged `d5dc0b6`)
 - Step 3 (ADR-216) merged as #609 `f904af1` on the owner's explicit "Merge if safe and move to next" after CI passed.
 - Step 4 (ADR-217): branch `feat/responsive-home-library` from `f904af1`. `.card-grid` (1/2/3 columns at 600/1280px) in `web/ui-foundation.css`; Home (`web/app.js`) wraps snapshot + NeuralVault + Exams in `card-grid home-cards` and `main.home-page`; NMC `#nmc-results` grid, page 1440px from 1280px, `.nmc-topic` container query for references; Vault side by side from 1280px (`VAULT_SIDE_BY_SIDE` in `web/vault.js`), list container query; `--page-top` sticky offsets (NMC search, Library panes, Vault list, note headings).
 - Tests: `tests/responsive-cards-layout.test.js`; layout check `pageShape()` per size; Vault, Vault drafts and UX journey browser checks open the concept browser below 1280px.
-- Exact next action: CI (check, browser incl. layout check, Workers Builds) → owner reviews and merges (only on an explicit go-ahead naming this PR) → start step 5 (Account section menu at the side from 900px; Exam timer and navigator always visible, navigator as a bottom sheet on phone).
+- Outcome: CI passed (check, browser incl. layout check, Workers Builds); merged on the owner's go-ahead.
 
 ## Earlier — responsive learner pages, step 3 of 5: Study (2026-12-12, Claude; #609 merged `f904af1`)
 - Step 2 (ADR-215) merged as #608 `cb69567` on the owner's explicit "Merge if safe" after CI passed; production deploy passed.
