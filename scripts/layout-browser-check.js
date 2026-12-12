@@ -1,0 +1,219 @@
+// ADR-214: responsive layout check and screenshots for the learner pages.
+// Every page is opened at the six sizes the owner checks (phone, tablet and desktop, in
+// portrait and landscape) with a synthetic signed-in learner. For each page and size it checks:
+//   - no sideways scrolling;
+//   - no sideways scrolling at 200% zoom (the same CSS width as a desktop window zoomed to 200%);
+//   - keyboard focus is visible on the first focused control;
+//   - running text stays within 76 characters per line (the measure is 70ch);
+//   - no inline style was blocked by the site's CSP (style-src 'self').
+// With "reduce motion" on, transitions and animations must be off.
+// Screenshots (one per page and size, plus one contact sheet per page) go to SCREENSHOT_DIR/layout.
+// Runs against the local server (`npm start`, which sends the production CSP).
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE_URL || 'playwright');
+const origin = process.env.APP_URL || 'http://127.0.0.1:3000';
+const outDir = join(process.env.SCREENSHOT_DIR || 'layout-screenshots', 'layout');
+await mkdir(outDir, { recursive: true });
+
+export const SIZES = [
+  ['phone-portrait', 390, 844],
+  ['phone-landscape', 844, 390],
+  ['tablet-portrait', 820, 1180],
+  ['tablet-landscape', 1180, 820],
+  ['laptop', 1366, 768],
+  ['desktop', 1920, 1080]
+];
+// 200% zoom halves the CSS width and height of the window.
+const ZOOM_SIZES = [['laptop-zoom-200', 683, 384], ['desktop-zoom-200', 960, 540]];
+
+const conceptId = 'interface:layout';
+const sessionId = 'layout-session';
+const question = {
+  questionVersionId: 'interface:layout@1', conceptId,
+  stem: 'Synthetic layout fixture: a question stem long enough to wrap across more than one line on a phone, so the reading width and the option spacing can be seen at every size.',
+  options: [
+    { optionId: 'a', text: 'First synthetic option' },
+    { optionId: 'b', text: 'Second synthetic option, written a little longer so it wraps on a narrow phone' },
+    { optionId: 'c', text: 'Third synthetic option' },
+    { optionId: 'd', text: 'Fourth synthetic option' }
+  ],
+  sources: [], media: []
+};
+const receipt = { event: { eventId: 'layout-attempt', correct: false, conceptId }, selectedOptionId: 'b', answerOptionId: 'a', explanation: 'This nonclinical fixture asks for the first option. The explanation is long enough to show how a paragraph of teaching text sits beside or below the question at each size, and that its lines stay at a comfortable reading length.', sources: [] };
+const concepts = Array.from({ length: 9 }, (_, i) => ({ conceptId: i ? 'interface:layout-' + i : conceptId, label: i ? 'Synthetic layout concept ' + i : 'Layout fixture concept', aliases: [], subjectTags: ['Interface fixture'], annotationCount: 0 }));
+const facets = { subjects: ['medicine'], systems: ['synthetic-system'], organs: [], domains: [], tasks: ['diagnosis'] };
+const library = {
+  concepts: concepts.map(c => ({ conceptId: c.conceptId, label: c.label, aliases: [], classification: facets })),
+  questions: concepts.map((c, i) => ({ questionId: 'q' + i, questionVersionId: 'q' + i + '@1', stem: 'Synthetic prompt ' + i, options: [{ optionId: 'a', text: 'Alpha' }, { optionId: 'b', text: 'Beta' }], conceptLinks: [{ conceptId: c.conceptId, role: 'primary' }], classification: facets, home: { kind: 'original', exams: [], platforms: [] }, origins: [], observed: { state: 'unattempted', attempts: 0, wrong: 0 }, sourceIds: [], intelligence: { presentation: [], qualifiers: [], responseFormat: 'single-best-answer' } })),
+  notes: [{ noteVersionId: 'n@1', conceptId, title: 'Synthetic note', bodyMarkdown: '## Core\nEngineering fixture only. A paragraph long enough to wrap so the reading measure can be seen on wide screens, where it should stay near seventy characters per line rather than stretching across the whole window.', sourceIds: [] }],
+  sources: [], links: [], masteryInference: false
+};
+
+function routeApi(page, state) {
+  return page.route(/^https:\/\/(iyapppmeieqhflnzslao\.supabase\.co|api\.medretica\.com)\//, async route => {
+    const request = route.request();
+    const url = new URL(request.url());
+    const path = url.pathname.split('/functions/v1/study-api')[1];
+    const fulfill = (body, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
+    if (url.pathname.includes('/auth/v1/')) return fulfill({ error: 'not_used' }, 404);
+    if (url.pathname.endsWith('/review-api/me')) return fulfill({ isAdmin: false });
+    if (url.pathname.endsWith('/content-library-api/library')) return fulfill(library);
+    if (path === '/progress') return fulfill({ error: 'progress_unavailable' }, 503);
+    if (path === '/questions') return fulfill({ questions: [question] });
+    if (path === '/revision/due') return fulfill({ dueCount: 3, unseenCount: 12, items: [] });
+    if (path?.startsWith('/exam-simulator/readiness')) return fulfill({ eligibleUniqueQuestions: 1, requiredUniqueQuestions: 180, shortage: 179, ready: false });
+    const session = () => ({ sessionId, position: 0, total: 1, closed: false, question, receipt: state.answered ? receipt : null, memoryJudgment: null, recommendationContext: { reason: 'due' } });
+    if (path === '/study-now/start') return fulfill({ plan: { resumedExisting: false }, session: session() });
+    if (path === '/sessions/' + sessionId) return fulfill(session());
+    if (path === '/sessions/' + sessionId + '/answer') { state.answered = true; return fulfill(receipt); }
+    if (path === '/study-now/integrity') return fulfill({ latestRecommendation: null });
+    if (path === '/vault/concepts') return fulfill({ catalogVersion: 1, concepts });
+    if (path?.startsWith('/vault/concepts/')) {
+      const id = decodeURIComponent(path.split('/').at(-1));
+      return fulfill({ concept: concepts.find(c => c.conceptId === id) || concepts[0], canonicalNote: { noteVersionId: '11111111-1111-4111-8111-111111111112', version: 1, title: 'Synthetic concept reading surface', bodyMarkdown: library.notes[0].bodyMarkdown, sourceIds: [] }, annotations: [], questions: [] });
+    }
+    return fulfill({ error: 'not_found' }, 404);
+  });
+}
+
+const signedIn = () => localStorage.setItem('mlos-supabase-auth-v1', JSON.stringify({ accessToken: 'jwt-test', refreshToken: 'refresh-test', expiresAt: 2100000000, user: { id: '11111111-1111-4111-8111-111111111111', email: 'learner@example.com', app_metadata: { provider: 'email', providers: ['email'] } } }));
+
+// Each page: where to go, whether signed in, and what to do before the screenshot.
+const PAGES = [
+  { id: 'public-home', url: '/', signedIn: false, ready: p => p.getByRole('heading', { name: 'Your Medical Learning Operating System.' }).waitFor() },
+  { id: 'home', url: '/', ready: p => p.getByRole('link', { name: /^Start \d+ min$/ }).first().waitFor() },
+  { id: 'study-question', url: '/web/medical.html?studyNow=10', ready: p => p.getByText('Question 1 of 1', { exact: false }).waitFor() },
+  { id: 'study-answer', url: '/web/medical.html?studyNow=10', ready: async p => {
+    await p.getByText('Question 1 of 1', { exact: false }).waitFor();
+    await p.locator('input[name="answer"][value="b"]').check();
+    await p.getByRole('button', { name: 'Check answer' }).click();
+    await p.getByRole('heading', { name: 'Incorrect. Review the reasoning.' }).waitFor();
+  } },
+  { id: 'library', url: '/web/library.html' },
+  { id: 'vault', url: '/web/vault.html?concept=' + encodeURIComponent(conceptId), ready: p => p.getByRole('heading', { name: concepts[0].label, exact: true }).waitFor() },
+  { id: 'nmc-topics', url: '/web/nmc-catalogue.html' },
+  { id: 'account', url: '/web/account.html' },
+  { id: 'exam', url: '/web/exam.html' }
+];
+
+const failures = [];
+const report = [];
+const fail = (where, message) => { failures.push(where + ': ' + message); };
+
+async function settle(page) {
+  await page.waitForLoadState('networkidle').catch(() => {});
+  const dismiss = page.getByRole('button', { name: 'Dismiss message' });
+  if (await dismiss.count()) await dismiss.first().click().catch(() => {});
+  await page.evaluate(() => document.fonts?.ready).catch(() => {});
+  await page.evaluate(() => { document.activeElement?.blur?.(); window.scrollTo(0, 0); });
+}
+
+async function measure(page) {
+  return page.evaluate(() => {
+    const overflow = document.documentElement.scrollWidth - innerWidth;
+    let widest = 0; let widestText = '';
+    for (const p of document.querySelectorAll('main p, main li')) {
+      const r = p.getBoundingClientRect();
+      if (!r.width || p.closest('[hidden],nav,.mlos-tabbar,.public-policy-footer') || p.textContent.trim().length < 80) continue;
+      const probe = document.createElement('span');
+      probe.textContent = '0'.repeat(20);
+      probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap';
+      p.appendChild(probe);
+      const ch = probe.getBoundingClientRect().width / 20;
+      probe.remove();
+      const cs = getComputedStyle(p);
+      const content = r.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const chars = content / ch;
+      if (chars > widest) { widest = chars; widestText = p.textContent.trim().slice(0, 60); }
+    }
+    return { overflow, widestCh: Math.round(widest), widestText };
+  });
+}
+
+async function focusCheck(page) {
+  await page.evaluate(() => { document.activeElement?.blur?.(); window.scrollTo(0, 0); });
+  for (let i = 0; i < 2; i++) await page.keyboard.press('Tab');
+  return page.evaluate(() => {
+    const el = document.activeElement;
+    if (!el || el === document.body) return { ok: false, what: 'nothing focused' };
+    const cs = getComputedStyle(el);
+    const outline = cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2;
+    const ring = cs.boxShadow && cs.boxShadow !== 'none';
+    return { ok: outline || ring, what: el.tagName.toLowerCase() + (el.className ? '.' + String(el.className).split(' ')[0] : '') };
+  });
+}
+
+const browser = await chromium.launch({ headless: true });
+try {
+  for (const def of PAGES) {
+    const shots = [];
+    for (const [name, width, height] of [...SIZES, ...ZOOM_SIZES]) {
+      const zoom = name.includes('zoom');
+      const where = def.id + ' @ ' + name + ' (' + width + '×' + height + ')';
+      const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: zoom ? 2 : 1, hasTouch: width < 900 });
+      if (def.signedIn !== false) await context.addInitScript(signedIn);
+      const page = await context.newPage();
+      const cspBlocked = [];
+      page.on('console', m => { if (/Refused to apply inline style|style-src/.test(m.text())) cspBlocked.push(m.text().slice(0, 160)); });
+      const state = { answered: false };
+      await routeApi(page, state);
+      try {
+        await page.goto(origin + def.url);
+        if (def.ready) await def.ready(page); else await page.locator('main').first().waitFor();
+        await settle(page);
+        const m = await measure(page);
+        const row = { page: def.id, size: name, width, height, ...m };
+        if (m.overflow > 1) fail(where, 'scrolls sideways by ' + m.overflow + 'px');
+        if (m.widestCh > 76) fail(where, 'text line is ' + m.widestCh + ' characters wide ("' + m.widestText + '…")');
+        if (cspBlocked.length) fail(where, 'CSP blocked an inline style: ' + cspBlocked[0]);
+        if (!zoom) {
+          const file = join(outDir, def.id + '-' + name + '.png');
+          await page.screenshot({ path: file, fullPage: false, animations: 'disabled' });
+          shots.push({ name, width, height, file });
+          const focus = await focusCheck(page);
+          row.focus = focus.what;
+          if (!focus.ok) fail(where, 'keyboard focus not visible on ' + focus.what);
+        }
+        report.push(row);
+      } catch (error) {
+        fail(where, 'did not load: ' + error.message.split('\n')[0]);
+        await page.screenshot({ path: join(outDir, 'failed-' + def.id + '-' + name + '.png') }).catch(() => {});
+      }
+      await context.close();
+    }
+    // Contact sheet: the six sizes side by side, scaled to the same height.
+    if (shots.length) {
+      const sheet = await browser.newPage({ viewport: { width: 1800, height: 600 } });
+      const tiles = await Promise.all(shots.map(async s => '<figure><img src="data:image/png;base64,' + (await readFile(s.file)).toString('base64') + '"><figcaption>' + s.name + ' ' + s.width + '×' + s.height + '</figcaption></figure>'));
+      await sheet.setContent('<!doctype html><style>body{margin:0;padding:12px;font:14px system-ui;background:#e9ece8}h1{font-size:16px;margin:0 0 8px}main{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}figure{margin:0;background:#fff;padding:6px;border-radius:6px}img{display:block;height:380px;width:auto;border:1px solid #ccc}figcaption{margin-top:4px}</style><h1>' + def.id + '</h1><main>' + tiles.join('') + '</main>');
+      await sheet.screenshot({ path: join(outDir, 'sheet-' + def.id + '.png'), fullPage: true });
+      await sheet.close();
+    }
+  }
+
+  // "Reduce motion": transitions and animations are off.
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  await context.addInitScript(signedIn);
+  const page = await context.newPage();
+  await routeApi(page, { answered: false });
+  await page.goto(origin + '/');
+  await page.locator('main').first().waitFor();
+  const motion = await page.evaluate(() => [...document.querySelectorAll('button, a, .skeleton-line')].slice(0, 40).map(el => {
+    const cs = getComputedStyle(el);
+    const longest = v => Math.max(0, ...v.split(',').map(t => parseFloat(t) * (t.trim().endsWith('ms') ? 0.001 : 1)));
+    return Math.max(longest(cs.transitionDuration), longest(cs.animationDuration));
+  }));
+  if (motion.some(seconds => seconds > 0.001)) fail('reduce motion', 'a transition or animation still runs (' + Math.max(...motion) + 's)');
+  await context.close();
+} finally {
+  await browser.close();
+}
+
+await writeFile(join(outDir, 'layout-report.json'), JSON.stringify({ sizes: SIZES, zoom: ZOOM_SIZES, rows: report, failures }, null, 2));
+if (failures.length) {
+  console.error('Layout check failed:\n- ' + failures.join('\n- '));
+  process.exit(1);
+}
+console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP and reduce motion. Screenshots in ' + outDir);

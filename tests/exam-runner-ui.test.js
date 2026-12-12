@@ -80,8 +80,8 @@ test('Exam Mode has a dedicated responsive shell', () => {
   assert.match(css, /\.exam-layout\{display:grid/);
   assert.match(css, /grid-template-columns:300px minmax\(0,1fr\)/);
   assert.match(css, /\.exam-palette-grid/);
-  assert.match(css, /@media\(max-width:900px\).*\.exam-layout\{grid-template-columns:1fr\}/s);
-  assert.match(css, /@media\(max-width:650px\).*\.exam-palette-grid\{grid-template-columns:repeat\(6,1fr\)/s);
+  assert.match(css, /@media \(max-width:899\.98px\).*\.exam-layout\{grid-template-columns:1fr\}/s);
+  assert.match(css, /@media \(max-width:599\.98px\).*\.exam-palette-grid\{grid-template-columns:repeat\(6,1fr\)/s);
 });
 
 

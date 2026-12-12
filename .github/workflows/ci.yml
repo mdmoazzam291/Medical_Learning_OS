@@ -328,6 +328,25 @@ jobs:
         run: PLAYWRIGHT_MODULE_URL="file://$RUNNER_TEMP/mlos-browser/node_modules/playwright/index.mjs" node scripts/retention-origin-browser-check.js
       - name: Verify claim-first References workspace
         run: PLAYWRIGHT_MODULE_URL="file://$RUNNER_TEMP/mlos-browser/node_modules/playwright/index.mjs" node scripts/references-browser-check.js
+      - name: Responsive layout at six sizes, 200% zoom, focus, reading measure and reduce motion (ADR-214)
+        run: |
+          if ! curl --fail --silent http://127.0.0.1:3000/ > /dev/null; then
+            npm start > "$RUNNER_TEMP/mlos-layout-server.log" 2>&1 &
+            for attempt in 1 2 3 4 5; do
+              if curl --fail --silent http://127.0.0.1:3000/ > /dev/null; then break; fi
+              sleep 1
+            done
+          fi
+          PLAYWRIGHT_MODULE_URL="file://$RUNNER_TEMP/mlos-browser/node_modules/playwright/index.mjs" SCREENSHOT_DIR="$RUNNER_TEMP/mlos-layout" node scripts/layout-browser-check.js
+      # Layout screenshots for the pull request (about 5 MB, kept 3 days), also when the check fails.
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always() && github.event_name == 'pull_request'
+        continue-on-error: true
+        with:
+          name: layout-screenshots
+          path: ${{ runner.temp }}/mlos-layout
+          if-no-files-found: ignore
+          retention-days: 3
       - name: Verify hosted server health and security headers
         run: node scripts/server-health-check.js
       # Screenshots only when a check failed (they were ~54 MB per run and filled the artifact quota).

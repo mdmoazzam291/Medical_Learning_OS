@@ -9,6 +9,8 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-12 — Responsive layout step 1: layout tokens (ADR-214, Claude)
+- Branch `feat/responsive-layout-tokens` from `main` `8925536` (#606 merged). Four width ranges, fluid type and spacing, `100dvh`, safe areas, 1440px container, reduce motion; new six-size layout check with screenshots in CI. `npm test` 2,041/2,041, `npm run check`, Biome pass locally (Node 24). Browser and layout checks run in CI only (no browser in this workspace). Steps 2–5 (navigation, Study, Home/Library/Vault/NMC, Account/Exam) follow after the owner merges each step.
 ## 2026-12-12 — Loading skeletons, shared error block, learner wording (ADR-213, Claude)
 - Branch `feat/learner-loading-error-states` from `main` `f71fe16` (#605 merged). Home and Study: content-shaped skeletons, one error/empty block with Retry and links, developer wording rewritten, no error codes in notices. `npm test` 2,039/2,039, `npm run check`, Biome pass locally. Browser checks not run locally (no browser in this workspace); not yet seen on the owner's devices.
 ## 2026-12-12 — PWA taps, load speed, stuck Account refresh (ADR-212, Claude)

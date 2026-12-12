@@ -45,7 +45,7 @@ test('#5 Account dropdown includes 1-tap Sage/Lavender Palette pill and controll
 
 test('#6 tones down in-page Account Sign out on desktop (keeping browser-check hook) and hides it on phone', () => {
   assert.match(uiCss, /body\.mlos-app \.account-page \.page-heading \[data-action="signout"\]\{background:transparent;border:0;color:var\(--muted\)/);
-  assert.match(uiCss, /@media \(max-width:700px\)\{body\.mlos-app \.account-page \.page-heading \[data-action="signout"\]\{display:none\}\}/);
+  assert.match(uiCss, /@media \(max-width:599\.98px\)\{body\.mlos-app \.account-page \.page-heading \[data-action="signout"\]\{display:none\}\}/);
 });
 
 test('#7 unifies Plans and Help under Account sections and routeIdentity', () => {

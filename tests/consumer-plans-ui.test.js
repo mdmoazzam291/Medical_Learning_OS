@@ -29,5 +29,5 @@ test('plan cards use permanent palette tokens and do not force glass onto readin
   assert.match(css, /var\(--surface\)/);
   assert.match(css, /var\(--card/);
   assert.doesNotMatch(css, /backdrop-filter|#[a-f0-9]{6}/i);
-  assert.match(css, /@media\(max-width:700px\)/);
+  assert.match(css, /@media \(max-width:599\.98px\)/);
 });

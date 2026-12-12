@@ -125,7 +125,7 @@ test('medical image layout remains responsive and bounded', async () => {
   assert.match(css, /\.question-media img/);
   assert.match(css, /object-fit:contain/);
   assert.match(css, /max-height:560px/);
-  assert.match(css, /@media\(max-width:650px\).*\.question-media img\{max-height:420px\}/s);
+  assert.match(css, /@media \(max-width:599\.98px\).*\.question-media img\{max-height:420px\}/s);
 });
 
 test('medical overview links to dedicated Exam Mode without embedding exam state machine', async () => {
