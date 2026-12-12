@@ -71,7 +71,7 @@ const browser = await engines[engine].launch({ headless: process.env.NAVIGATION_
 try {
   const layouts = engine === 'webkit' ? [['ipad-portrait', 820, 1180], ['ipad-landscape', 1180, 820], ['ipad-split', 620, 1024]] : [['phone', 390, 844], ['tablet', 820, 1180], ['desktop', 1440, 1000]];
   for (const [name, width, height] of layouts) {
-    const touch = engine === 'webkit' || width < 1050;
+    const touch = engine === 'webkit' || width < 900;
     const context = await browser.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: engine === 'webkit', deviceScaleFactor: engine === 'webkit' ? 2 : 1 });
     const activate = async locator => {
       await page.waitForLoadState('networkidle');
@@ -92,8 +92,8 @@ try {
     }, user);
     const page = await context.newPage(); page.on('pageerror', error => { errors.push(error.message); console.error('Navigation page error', name, page.url(), error.message); });
     const openTools = async () => {
-      await page.waitForFunction(value => document.body?.dataset.navigationLayout === (value <= 700 ? 'phone' : 'top') && (value <= 700 || Boolean(document.querySelector('.mlos-header>.mlos-master-nav'))), page.viewportSize().width);
-      if (page.viewportSize().width <= 700) {
+      await page.waitForFunction(value => document.body?.dataset.navigationLayout === (value < 600 ? 'phone' : 'top') && (value < 600 || Boolean(document.querySelector('.mlos-header>.mlos-master-nav'))), page.viewportSize().width);
+      if (page.viewportSize().width < 600) {
         // Authorization can replace the learner shell with the Admin shell after
         // layout readiness. Resolve the current control when it becomes actionable.
         if (await page.locator('.mlos-panel[hidden]').count()) {
@@ -114,11 +114,11 @@ try {
       await trigger.click();
       await page.locator('#mlos-workspace-menu').waitFor({ state: 'visible' });
     };
-    const closeTools = async () => { if (page.viewportSize().width <= 700) { if (!(await page.locator('.mlos-panel[hidden]').count()) && await page.evaluate(() => document.body.dataset.phoneAreaNav === 'true')) { await page.keyboard.press('Escape'); await page.locator('.mlos-panel[hidden]').waitFor({ state: 'attached' }); } else if (!(await page.locator('.mlos-panel[hidden]').count())) await page.getByRole('button', { name: await page.locator('.mlos-admin-toolbar').count() ? /^Admin tools$/ : /^.+: collapse navigation$/ }).click(); } else await page.keyboard.press('Escape'); };
+    const closeTools = async () => { if (page.viewportSize().width < 600) { if (!(await page.locator('.mlos-panel[hidden]').count()) && await page.evaluate(() => document.body.dataset.phoneAreaNav === 'true')) { await page.keyboard.press('Escape'); await page.locator('.mlos-panel[hidden]').waitFor({ state: 'attached' }); } else if (!(await page.locator('.mlos-panel[hidden]').count())) await page.getByRole('button', { name: await page.locator('.mlos-admin-toolbar').count() ? /^Admin tools$/ : /^.+: collapse navigation$/ }).click(); } else await page.keyboard.press('Escape'); };
     // Phone pin buttons are temporarily hidden by design. Seed/toggle the existing
-    // persisted preference in the test harness; real pin clicks remain tested above 700px.
+    // persisted preference in the test harness; real pin clicks remain tested from 600px.
     const togglePinForNavigationTest = async key => {
-      if (page.viewportSize().width > 700) return activate(page.locator('#mlos-local-nav [data-pin="' + key + '"]'));
+      if (page.viewportSize().width >= 600) return activate(page.locator('#mlos-local-nav [data-pin="' + key + '"]'));
       await page.evaluate(pinKey => {
         const existing = JSON.parse(localStorage.getItem('mlos-navigation-v1'));
         const pins = existing.pins.includes(pinKey)
@@ -203,7 +203,7 @@ try {
     });
     // Regression: Glass must produce perceptible transparency in both the header
     // and contextual menu. Merely declaring a blur on near-opaque paint is insufficient.
-    if (width > 700) {
+    if (width >= 600) {
       await go(origin + '/web/workspace.html?master=account&section=preferences');
       await page.getByLabel('Surface style', { exact: true }).selectOption('glass');
       await go(origin + '/web/library.html?view=subjects'); await openTools();
@@ -285,23 +285,23 @@ try {
       await activate(adminEntry);
     };
     await adminEntry.waitFor({ state: 'attached' });
-    assert.deepEqual(await mainNav.getByRole('link', { includeHidden: true }).evaluateAll(links => links.map(l => l.getAttribute('aria-label'))), width <= 700 ? ['Home', 'Study', 'Library', 'Exams'] : ['Home', 'Study', 'Library', 'Exams', 'Master Admin']);
+    assert.deepEqual(await mainNav.getByRole('link', { includeHidden: true }).evaluateAll(links => links.map(l => l.getAttribute('aria-label'))), width < 600 ? ['Home', 'Study', 'Library', 'Exams'] : ['Home', 'Study', 'Library', 'Exams', 'Master Admin']);
     assert.equal(await page.evaluate(() => document.body.dataset.rail), 'collapsed');
 
     assert.equal(await page.locator('[data-subject]').count(), 19);
     assert.equal(new URL(page.url()).pathname, '/web/library');
     assert.equal(await mainNav.getByRole('link', { includeHidden: true, name: 'Library', exact: true }).getAttribute('aria-current'), 'page');
-    if (width > 700) {
+    if (width >= 600) {
     const rowPositions = await mainNav.getByRole('link', { includeHidden: true }).evaluateAll(links => links.map(l => Math.round(l.getBoundingClientRect().top)));
     assert.equal(new Set(rowPositions).size, 1);
-    } else if (width <= 700) {
+    } else if (width < 600) {
       assert.equal(await page.locator('.mlos-panel').isVisible(), false);
       assert.equal(await page.evaluate(() => getComputedStyle(document.body).paddingLeft), '0px');
       assert.equal(await page.locator('.mlos-header').evaluate(node => node.getBoundingClientRect().height), 56);
       assert.equal(await page.locator('main').first().evaluate(node => node.getBoundingClientRect().width), await page.evaluate(() => document.documentElement.clientWidth));
       assert.equal(await page.getByRole('link', { name: 'Master Admin', exact: true }).count(), 0, 'admin master stays out of the closed phone header');
     }
-    if (width <= 700) {
+    if (width < 600) {
       for (const phoneWidth of [320, 375, 390, 430]) {
         await page.setViewportSize({ width: phoneWidth, height });
         await page.waitForFunction(() => Boolean(document.querySelector('.mlos-mobile-menu')));
@@ -361,7 +361,7 @@ try {
       assert.equal(await page.locator('[data-workspace-menu="library"]').evaluate(node => document.activeElement === node), true);
       assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('mlos-navigation-v1')).expanded), desktopExpanded);
     }
-    for (const testWidth of [701, 744, 768, 820, 999, 1000, 1050, 1051, 1180, 1440]) {
+    for (const testWidth of [600, 620, 667, 744, 768, 820, 899, 900, 1000, 1180, 1279, 1280, 1440]) {
       await page.setViewportSize({ width: testWidth, height: 1000 });
       await page.waitForFunction(value => document.body.dataset.navigationLayout === 'top' && Boolean(document.querySelector('.mlos-header>.mlos-master-nav')), testWidth);
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -375,9 +375,31 @@ try {
       assert.equal(await workspaces.evaluateAll(nodes => nodes.every(n => getComputedStyle(n.querySelector('span')).display !== 'none')), true, 'workspace labels remain visible ' + testWidth);
       assert.equal(await page.locator('.mlos-header [data-master],.mlos-header [data-workspace-menu]').evaluateAll(nodes => nodes.every(n => { const r = n.getBoundingClientRect(); return r.width >= 44 && r.height >= 44; })), true, 'separate touch destinations and disclosures remain usable ' + testWidth);
     }
+    // ADR-215: phones turned sideways get one slim top bar (≤48px) with icon-only workspace links
+    // that keep their names and 44px targets, and no bottom tab bar.
+    for (const [shortWidth, shortHeight] of [[640, 360], [667, 375], [844, 390], [932, 430]]) {
+      await page.setViewportSize({ width: shortWidth, height: shortHeight });
+      await page.waitForFunction(() => document.body.dataset.navigationLayout === 'top' && Boolean(document.querySelector('.mlos-header>.mlos-master-nav')));
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      const slim = await page.evaluate(() => {
+        const header = document.querySelector('.mlos-header').getBoundingClientRect();
+        const links = [...document.querySelectorAll('.mlos-header .mlos-master-nav [data-master]')];
+        const controls = [...document.querySelectorAll('.mlos-header a,.mlos-header button,.mlos-header summary')].filter(n => n.getClientRects().length && !n.closest('.mlos-account-menu'));
+        return {
+          headerHeight: Math.round(header.height), overflow: document.documentElement.scrollWidth > innerWidth,
+          tabbar: Boolean(document.querySelector('.mlos-tabbar')) && getComputedStyle(document.querySelector('.mlos-tabbar')).display !== 'none',
+          iconOnly: links.length === 5 && links.every(n => getComputedStyle(n.querySelector('span')).display === 'none' && n.getAttribute('aria-label') && n.querySelector('svg,.mlos-icon')?.getClientRects().length),
+          targets: [...document.querySelectorAll('.mlos-header .mlos-master-nav [data-master],.mlos-header .mlos-master-nav [data-workspace-menu]')].filter(n => { const r = n.getBoundingClientRect(); return !(r.width >= 44 && r.height >= 44 && r.bottom <= header.bottom + 0.5); }).map(n => { const r = n.getBoundingClientRect(); return (n.getAttribute('aria-label') || n.textContent.trim()) + ' ' + Math.round(r.width) + '×' + Math.round(r.height) + ' bottom ' + Math.round(r.bottom); }),
+          outside: controls.filter(n => { const r = n.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth; }).map(n => n.getAttribute('aria-label') || n.textContent.trim())
+        };
+      });
+      if (process.env.SCREENSHOT_DIR) await page.screenshot({ path: join(process.env.SCREENSHOT_DIR, 'navigation-slim-' + shortWidth + 'x' + shortHeight + '-' + name + '.png'), fullPage: false });
+      assert.deepEqual(slim, { headerHeight: Math.min(48, slim.headerHeight), overflow: false, tabbar: false, iconOnly: true, targets: [], outside: [] }, 'slim landscape bar at ' + shortWidth + '×' + shortHeight);
+      assert.ok(slim.headerHeight <= 48 && slim.headerHeight >= 44, 'slim bar height ' + slim.headerHeight + ' at ' + shortWidth + '×' + shortHeight);
+    }
     await page.setViewportSize({ width, height });
     await page.evaluate(prefs => window.dispatchEvent(new CustomEvent('mlos:preferences', { detail: { prefs } })), savedLayout);
-    await page.waitForFunction(value => document.body?.dataset.navigationLayout === (value <= 700 ? 'phone' : 'top') && document.body.dataset.rail === 'collapsed', width);
+    await page.waitForFunction(value => document.body?.dataset.navigationLayout === (value < 600 ? 'phone' : 'top') && document.body.dataset.rail === 'collapsed', width);
     await activate(page.getByLabel('Account menu', { exact: true }));
     const accountMenu = page.getByRole('navigation', { name: 'Account navigation', exact: true });
     for (const label of ['Profile', 'Preferences', 'Account & Security']) {
@@ -391,20 +413,21 @@ try {
     assert.equal(await page.getByLabel('Account menu', { exact: true }).evaluate(node => document.activeElement === node), true);
     await openTools();
     assert.equal(await page.locator('#mlos-local-nav').evaluate(node => getComputedStyle(node).display), 'grid');
-    if (width > 700) assert.equal(await page.locator('main').first().evaluate(node => node.inert || Boolean(node.closest('[inert]'))), false, 'top menu leaves the learning canvas usable');
+    if (width >= 600) assert.equal(await page.locator('main').first().evaluate(node => node.inert || Boolean(node.closest('[inert]'))), false, 'top menu leaves the learning canvas usable');
     await activate(page.locator('#mlos-local-nav > details[data-group="library:subjects"] > summary'));
     await activate(page.locator('#mlos-local-nav details[data-group="library:subjects:index"] > summary'));
     await activate(page.locator('#mlos-local-nav > details[data-group="library:references"] > summary'));
     assert.equal(await page.locator('#mlos-local-nav > details[data-group="library:subjects"]').getAttribute('open'), '');
     assert.equal(await page.locator('#mlos-local-nav > details[data-group="library:references"]').getAttribute('open'), '');
-    if (width > 700) assert.equal(await page.locator('#mlos-workspace-menu').evaluate(node => { const r = node.getBoundingClientRect(); return r.top >= 56 && r.bottom <= innerHeight && node.scrollHeight > node.clientHeight; }), true, 'long independent indexes scroll inside the viewport');
+    if (width >= 600) assert.equal(await page.locator('#mlos-workspace-menu').evaluate(node => { const r = node.getBoundingClientRect(); return r.top >= 56 && r.bottom <= innerHeight && node.scrollHeight > node.clientHeight; }), true, 'long independent indexes scroll inside the viewport');
     if (process.env.SCREENSHOT_DIR) await page.screenshot({ path: join(process.env.SCREENSHOT_DIR, 'navigation-library-index-' + name + '.png'), fullPage: false });
     await togglePinForNavigationTest('library:subjects');
     assert.equal(await page.getByRole('navigation', { name: 'Pinned shortcuts', includeHidden: true }).count(), 0, 'same-workspace pin does not duplicate its destination');
     await page.keyboard.press('Control+k');
     await page.getByRole('searchbox', { name: 'Search all published content', exact: true }).fill('Preserved search');
     // ADR-155: inside the phone learning areas the appearance switch lives in the account menu.
-    if (await page.evaluate(() => document.body.dataset.phoneAreaNav === 'true')) {
+    // ADR-215: on small tablets (600–899px) the switch also lives in the account menu.
+    if (await page.evaluate(() => document.body.dataset.phoneAreaNav === 'true' || (document.body.dataset.navigationLayout === 'top' && innerWidth < 900))) {
       await page.getByLabel('Account menu', { exact: true }).click();
       await page.getByRole('button', { name: 'Dark mode: off', exact: true }).click();
       await page.keyboard.press('Control+k');
@@ -417,7 +440,7 @@ try {
     await reload(); await page.getByRole('heading', { name: 'Subjects & Topics', exact: true }).waitFor();
     assert.equal(await page.evaluate(() => document.documentElement.dataset.appearance), 'dark');
     assert.equal(await page.evaluate(() => document.body.dataset.rail), 'collapsed');
-    if (width > 1050) await closeTools();
+    if (width >= 900) await closeTools();
     await activate(mainNav.getByRole('link', { includeHidden: true, name: 'Study', exact: true }));
     await page.getByRole('heading', { name: 'Your study workspace.', exact: true }).waitFor();
     await openTools();
@@ -433,7 +456,7 @@ try {
     await activate(page.getByRole('navigation', { name: 'Account navigation', exact: true }).getByRole('link', { name: 'Profile', exact: true }));
     await page.getByRole('heading', { name: 'Your Medretica account.', exact: true }).waitFor();
     await adminEntry.waitFor({ state: 'attached' });
-    if (width > 1050 && await page.evaluate(() => document.body.dataset.rail === 'expanded')) await closeTools();
+    if (width >= 900 && await page.evaluate(() => document.body.dataset.rail === 'expanded')) await closeTools();
     await activate(page.locator('#mlos-local-nav a[href="/web/account.html#research"]'));
     await page.waitForFunction(() => location.hash === '#research');
     await openTools();
@@ -449,7 +472,7 @@ try {
     assert.deepEqual(await page.locator('[data-admin-panel]:visible').evaluateAll(nodes => nodes.map(node => node.dataset.adminPanel)), ['overview']);
     assert.match(await page.locator('#owner-home').innerText(), /Urgent actions/);
     assert.equal(await page.locator('#owner-home form').count(), 0);
-    if (width <= 700) {
+    if (width < 600) {
       await openTools();
       await page.setViewportSize({ width: 820, height });
       await page.locator('.mlos-admin-toolbar [data-workspace-menu="admin"]').waitFor();
@@ -457,7 +480,7 @@ try {
       await page.setViewportSize({ width, height });
       await page.waitForFunction(() => document.body.dataset.navigationLayout === 'phone' && Boolean(document.querySelector('aside')));
     }
-    assert.equal(await page.locator('aside').count(), width <= 700 ? 1 : 0, 'only phone navigation reserves an aside');
+    assert.equal(await page.locator('aside').count(), width < 600 ? 1 : 0, 'only phone navigation reserves an aside');
     assert.equal(await page.locator('header').count(), 1, 'only one shared Admin header');
     assert.equal(await page.locator('.mlos-admin-toolbar').evaluate(node => Math.abs(node.getBoundingClientRect().top - document.querySelector('.mlos-header').getBoundingClientRect().bottom) < 1), true, 'Admin toolbar starts directly below the global header');
     assert.equal(await adminEntry.getAttribute('aria-current'), 'page');
@@ -546,7 +569,7 @@ try {
       return location.hash === '#owner-features' && rect && rect.top >= document.querySelector('.mlos-header').getBoundingClientRect().bottom && rect.top < innerHeight;
     });
     assert.equal(await page.locator('#owner-learner-query').inputValue(), 'Unsent navigation draft', 'same-page Admin navigation preserves owner drafts');
-    if (width <= 1050) await openTools();
+    if (width < 900) await openTools();
     assert.equal(await page.locator('#mlos-local-nav a[aria-current="page"]').getAttribute('href'), '/web/admin.html#owner-features');
     await page.locator('#owner-features').scrollIntoViewIfNeeded();
     await activate(page.locator('#mlos-local-nav a[href="/web/admin.html#owner-features"]'));
@@ -590,7 +613,7 @@ try {
       await page.getByRole('heading', { name: 'Admin access unavailable', exact: true }).waitFor();
       assert.equal(await adminEntry.count(), 0);
       accessStatus = 200; projectionUnavailable = true;
-      if (width <= 1050 && await page.evaluate(() => document.body.dataset.rail === 'expanded')) await closeTools();
+      if (width < 900 && await page.evaluate(() => document.body.dataset.rail === 'expanded')) await closeTools();
       await activate(page.locator('[data-action="reload"]'));
       await settleAdmin();
       await go(origin + '/web/admin.html#research-gate');
@@ -611,7 +634,7 @@ try {
       await go(origin + '/web/admin.html#owner-users');
       await page.getByRole('heading', { name: 'Owner data unavailable', exact: true }).waitFor();
       assert.equal(dashboardReads, beforeOutage + 1, 'failed dashboard waits for an explicit Retry');
-      if (width <= 1050 && await page.evaluate(() => document.body.dataset.rail === 'expanded')) await closeTools();
+      if (width < 900 && await page.evaluate(() => document.body.dataset.rail === 'expanded')) await closeTools();
       dashboardUnavailable = false;
       await activate(page.locator('[data-owner-dashboard-retry]'));
       await page.locator('#owner-users').waitFor();
@@ -647,7 +670,7 @@ try {
     assert.equal(await page.getByLabel('Import manifest JSON', { exact: true }).inputValue(), 'Unsent synthetic intake draft');
     await adminEntry.waitFor({ state: 'attached' });
     if (await page.evaluate(() => document.body.dataset.rail === 'collapsed')) {
-      if (width > 700) assert.equal(await page.locator('#mlos-local-nav details[data-group="admin:content"]').getAttribute('data-active'), 'true');
+      if (width >= 600) assert.equal(await page.locator('#mlos-local-nav details[data-group="admin:content"]').getAttribute('data-active'), 'true');
       await openTools();
     }
     const contentGroup = page.locator('#mlos-local-nav details[data-group="admin:content"]');
@@ -657,7 +680,7 @@ try {
     await page.waitForURL('**/web/review?workspace=references');
     await adminEntry.waitFor({ state: 'attached' });
     if (await page.evaluate(() => document.body.dataset.rail === 'collapsed')) {
-      if (width > 700) assert.equal(await page.locator('#mlos-local-nav details[data-group="admin:content"]').getAttribute('data-active'), 'true');
+      if (width >= 600) assert.equal(await page.locator('#mlos-local-nav details[data-group="admin:content"]').getAttribute('data-active'), 'true');
       await openTools();
     }
     const reviewGroup = page.locator('#mlos-local-nav details[data-group="admin:content"]');
@@ -699,7 +722,8 @@ try {
     await go(origin + '/web/library.html?view=recall');
     await page.getByLabel('Your recall', { exact: true }).fill('Unsaved self-review');
     if (await page.evaluate(() => document.body.dataset.rail === 'collapsed')) await openTools();
-    if (await page.evaluate(() => document.body.dataset.phoneAreaNav === 'true')) {
+    // ADR-215: on small tablets (600–899px) the switch also lives in the account menu.
+    if (await page.evaluate(() => document.body.dataset.phoneAreaNav === 'true' || (document.body.dataset.navigationLayout === 'top' && innerWidth < 900))) {
       await page.getByLabel('Account menu', { exact: true }).click();
       await page.getByRole('button', { name: 'Dark mode: on', exact: true }).click();
     } else await page.getByRole('button', { name: 'Switch to light appearance', exact: true }).click();
@@ -736,7 +760,7 @@ try {
     await page.getByRole('heading', { name: 'Appearance and navigation', exact: true }).waitFor();
     if (await page.evaluate(() => document.body.dataset.rail === 'collapsed')) await openTools();
     await togglePinForNavigationTest('account:data');
-    if (width <= 1050) await closeTools();
+    if (width < 900) await closeTools();
     await page.getByLabel('Appearance', { exact: true }).selectOption('dark');
     assert.equal(await page.evaluate(() => document.documentElement.dataset.appearance), 'dark');
     assert.equal(await page.evaluate(() => document.body.dataset.rail), 'collapsed');
@@ -767,12 +791,12 @@ try {
         });
         assert.equal(actual.surfaceStyle, surfaceStyle); assert.equal(actual.palette, palette); assert.equal(actual.theme, theme);
         assert.equal(actual.overflow, false); assert.equal(actual.padding, '0px'); assert.equal(actual.readingBlur, true);
-        if (width > 700 && surfaceStyle === 'glass') { assert.notEqual(actual.navColor, 'rgb(255, 255, 255)'); assert.notEqual(actual.blur, 'none'); }
+        if (width >= 600 && surfaceStyle === 'glass') { assert.notEqual(actual.navColor, 'rgb(255, 255, 255)'); assert.notEqual(actual.blur, 'none'); }
         else assert.equal(actual.blur, 'none');
         if (process.env.SCREENSHOT_DIR) await page.screenshot({ path: join(process.env.SCREENSHOT_DIR, 'surface-' + surfaceStyle + '-' + palette + '-' + theme + '-' + name + '-' + (destination === '/' ? 'home' : destination.includes('medical') ? 'study' : destination.includes('admin') ? 'admin' : 'library') + '.png'), fullPage: surfaceStyle !== 'glass' });
         if (destination.includes('library')) {
           await openTools();
-          if (width > 700 && surfaceStyle === 'glass') {
+          if (width >= 600 && surfaceStyle === 'glass') {
             const paint = await page.evaluate(navigationPaint);
             assert.ok(paint.menu.base < .85 && paint.menu.maximum < .90, 'contextual Glass stays translucent in ' + palette + '/' + theme);
             assert.notEqual(paint.menu.blur, 'none');
@@ -786,11 +810,11 @@ try {
     }
     // Exercise the fallback cascade in real CSSOM: force the reduced-transparency
     // media branch, then omit the supports branch as an older renderer would.
-    if (width > 700) {
+    if (width >= 600) {
       const fallbacks = await page.evaluate(() => {
         const root = document.documentElement, saved = { ...root.dataset };
         const sheet = [...document.styleSheets].find(s => s.href?.endsWith('/web/navigation.css'));
-        const glass = [...sheet.cssRules].find(r => r.type === CSSRule.MEDIA_RULE && /min-width:\s*701px/.test(r.conditionText) && r.cssText.includes('--nav-tint'));
+        const glass = [...sheet.cssRules].find(r => r.type === CSSRule.MEDIA_RULE && /min-width:\s*600px/.test(r.conditionText) && r.cssText.includes('--nav-tint'));
         const supportsIndex = [...glass.cssRules].findIndex(r => r.type === CSSRule.SUPPORTS_RULE);
         const supportsText = glass.cssRules[supportsIndex].cssText;
         const reduced = [...glass.cssRules].find(r => r.type === CSSRule.MEDIA_RULE && r.conditionText.includes('prefers-reduced-transparency'));
@@ -817,7 +841,7 @@ try {
     await go(origin + '/web/library.html?view=subjects'); await openTools();
     for (const master of MASTERS) {
       if (master.id === 'account') continue;
-      if (width <= 700) continue; // phone catalog already covered by unchanged drawer and the existing route sweep
+      if (width < 600) continue; // phone catalog already covered by unchanged drawer and the existing route sweep
       const currentMenu = page.locator('#mlos-workspace-menu');
       if (master.id === 'admin') { await enterAdmin(); await page.getByRole('heading', { name: 'Overview', exact: true }).waitFor(); await settleAdmin(); await openTools(); }
       else await page.locator('.mlos-header [data-workspace-menu="' + master.id + '"]').click();
@@ -901,7 +925,7 @@ try {
     assert.equal(new URL(page.url()).searchParams.get('reference'), 'labs-diagnostics');
     await page.goForward();
     await page.getByRole('heading', { name: 'Concept Notes', exact: true }).waitFor();
-    if (width < 1050) {
+    if (width < 900) {
       assert.equal(await page.locator('#cw-pane-dialog').evaluate(node=>node.open),false,'Global search starts without a Library pane');
       await activate(page.getByRole('button', { name: 'Search all published content', exact: true }));
       assert.equal(await page.locator('#cw-pane-dialog').evaluate(node=>node.open),false,'Global search must not open an underlying Library pane');
@@ -992,7 +1016,7 @@ try {
     assert.equal(new URL(page.url()).searchParams.get('build'), null);
     await activate(page.getByRole('navigation', { name: 'Pinned shortcuts', includeHidden: true }).getByRole('link', { name: 'Questions', exact: true, includeHidden: true }));
     await page.getByRole('heading', { name: 'Build Session', exact: true }).waitFor();
-    if (width <= 1050 && await page.evaluate(() => document.body.dataset.rail === 'expanded')) await closeTools();
+    if (width < 900 && await page.evaluate(() => document.body.dataset.rail === 'expanded')) await closeTools();
     await page.getByLabel('Question count', { exact: true }).selectOption('1');
     await reload(); await page.getByRole('heading', { name: 'Build Session', exact: true }).waitFor();
     assert.equal(await page.getByLabel('Question count', { exact: true }).inputValue(), '1');

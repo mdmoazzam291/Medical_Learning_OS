@@ -7,7 +7,7 @@ import * as view from '../web/navigation-view.js';
 const { navigationMarkup, flyoutMarkup, workspaceMenuMarkup, isPublicGuestNavigation } = view;
 import { mutatePreference } from '../web/navigation-preferences.js';
 const source = (await readFile(new URL('../web/navigation.js', import.meta.url), 'utf8')).replace(/^import .*;\n/gm, '');
-function open({ ready = true, width = 620 } = {}) {
+function open({ ready = true, width = 390 } = {}) {
   const shellHandlers = {}, docHandlers = {}, windowHandlers = {}, classes = new Set(), targets = {};
   const input = { value: '', focus() {} }, flyout = { hidden: true };
   const menu = { hidden: true, innerHTML: '', style: {}, getBoundingClientRect: () => ({ width: 360, height: 300 }), querySelector: () => null };
@@ -192,7 +192,7 @@ test('rotation keeps legacy expanded preference without reopening a desktop rail
 });
 
 test('search opens at the exact compact CSS breakpoint instead of submitting a hidden field', () => {
-  const h = open({ width: 1050 }); let prevented = false;
+  const h = open({ width: 1599 }); let prevented = false;
   h.shellHandlers.submit({ target: { matches: () => true }, preventDefault() { prevented = true; } });
   assert.equal(prevented, true);
   assert.equal(h.classes.has('mlos-search-open'), true);
@@ -285,9 +285,20 @@ test('tablet rotation returns focus to the same visible workspace disclosure', (
   assert.equal(focused, true);
 });
 
+// ADR-215: the navigation edges match the CSS ranges (ADR-214): phone below 600px, top bar from 600px.
+test('navigation switches between phone and top layouts exactly at 600px', () => {
+  assert.equal(open({ width: 599 }).body.dataset.navigationLayout, 'phone');
+  assert.equal(open({ width: 600 }).body.dataset.navigationLayout, 'top');
+  const h = open({ width: 599 });
+  assert.match(h.shell.innerHTML, /class="mlos-tabbar"/);
+  h.context.innerWidth = 600; h.windowHandlers.resize();
+  assert.equal(h.body.dataset.navigationLayout, 'top');
+  assert.doesNotMatch(h.shell.innerHTML, /class="mlos-tabbar"/);
+});
+
 // The portrait tablet must expose the same workspaces as landscape, not a launcher.
 test('tablet portrait and landscape retain all top workspace links', () => {
-  for (const width of [701, 744, 768, 820, 999, 1180]) {
+  for (const width of [600, 620, 744, 768, 820, 899, 900, 1180]) {
     const h = open({ width });
     h.windowHandlers['mlos:access']({ detail: { isAdmin: true } });
     const header = h.shell.innerHTML.split('</header>')[0];

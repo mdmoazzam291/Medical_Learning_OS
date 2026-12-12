@@ -46,7 +46,7 @@ try {
       await page.getByLabel('Open public menu',{exact:true}).click();
       assert.ok(await page.getByRole('navigation',{name:'Public menu',exact:true}).getByRole('link',{name:'Preferences',exact:true}).isVisible());
       assert.deepEqual(await page.getByRole('navigation',{name:'Public menu',exact:true}).getByRole('link').allTextContents(),['Explore Medretica','Preferences']);
-      assert.equal(await page.getByRole('navigation',{name:'Public navigation',exact:true}).getByRole('link').count(),width>1050?1:0);
+      assert.equal(await page.getByRole('navigation',{name:'Public navigation',exact:true}).getByRole('link').count(),width>=900?1:0);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'open menu overflows '+width);
       await page.keyboard.press('Escape');
       assert.ok(await page.getByLabel('Open public menu',{exact:true}).evaluate(node => node === document.activeElement));
