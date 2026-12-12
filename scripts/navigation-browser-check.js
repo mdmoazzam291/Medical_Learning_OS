@@ -426,7 +426,8 @@ try {
     await page.keyboard.press('Control+k');
     await page.getByRole('searchbox', { name: 'Search all published content', exact: true }).fill('Preserved search');
     // ADR-155: inside the phone learning areas the appearance switch lives in the account menu.
-    if (await page.evaluate(() => document.body.dataset.phoneAreaNav === 'true')) {
+    // ADR-215: on small tablets (600–899px) the switch also lives in the account menu.
+    if (await page.evaluate(() => document.body.dataset.phoneAreaNav === 'true' || (document.body.dataset.navigationLayout === 'top' && innerWidth < 900))) {
       await page.getByLabel('Account menu', { exact: true }).click();
       await page.getByRole('button', { name: 'Dark mode: off', exact: true }).click();
       await page.keyboard.press('Control+k');
@@ -721,7 +722,8 @@ try {
     await go(origin + '/web/library.html?view=recall');
     await page.getByLabel('Your recall', { exact: true }).fill('Unsaved self-review');
     if (await page.evaluate(() => document.body.dataset.rail === 'collapsed')) await openTools();
-    if (await page.evaluate(() => document.body.dataset.phoneAreaNav === 'true')) {
+    // ADR-215: on small tablets (600–899px) the switch also lives in the account menu.
+    if (await page.evaluate(() => document.body.dataset.phoneAreaNav === 'true' || (document.body.dataset.navigationLayout === 'top' && innerWidth < 900))) {
       await page.getByLabel('Account menu', { exact: true }).click();
       await page.getByRole('button', { name: 'Dark mode: on', exact: true }).click();
     } else await page.getByRole('button', { name: 'Switch to light appearance', exact: true }).click();
