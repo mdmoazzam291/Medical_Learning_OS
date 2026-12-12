@@ -14,11 +14,11 @@ test('active QBank Study uses a single compact progress strip and moves secondar
   assert.match(css, /\.study-active-page \.option,\.exam-question \.option\{min-height:56px/);
 });
 
-test('Exam Mode puts the active question before the palette on mobile/tablet and offers a palette jump link', async () => {
+test('Exam Mode keeps the question navigator reachable: a side column on tablet/desktop, a bottom sheet on phone (ADR-218)', async () => {
   const exam = await read('web/exam.js');
   const css = await read('web/ui-foundation.css');
   assert.match(exam, /id="exam-palette"/);
-  assert.match(exam, /class="secondary action-link exam-palette-jump" href="#exam-palette"/);
-  assert.match(css, /@media \(max-width:899\.98px\)\{[^}]*\.exam-question\{order:-1\}/s);
-  assert.match(css, /\.exam-palette\{max-height:240px;overflow-y:auto/);
+  assert.match(exam, /class="secondary exam-palette-jump" data-action="open-palette" aria-haspopup="dialog"/);
+  assert.match(css, /@media \(max-width:599\.98px\),\(max-height:500px\)\{\n  \.exam-layout\{grid-template-columns:1fr;gap:var\(--space-gap\)\}\n  \.exam-rail\{display:contents\}\n  \.exam-palette\{display:none\}/);
+  assert.match(css, /\.exam-rail\{position:sticky;top:calc\(var\(--page-top\) \+ 16px\)/);
 });

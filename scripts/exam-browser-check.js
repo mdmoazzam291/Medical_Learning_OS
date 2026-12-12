@@ -6,9 +6,52 @@ const origin = process.env.APP_URL || 'http://127.0.0.1:3000';
 
 const widths = [
   ['phone', 390, 844],
+  ['phone-landscape', 844, 390],
   ['tablet', 820, 1180],
   ['desktop', 1440, 1000]
 ];
+
+// ADR-218: phones (narrower than 600px, or short in landscape) open the question navigator as a
+// bottom sheet; tablet and desktop keep it in a sticky side column with the timer.
+const usesSheet = (width, height) => width < 600 || height <= 500;
+
+// Runs fn with the navigator on screen: on a phone it opens the sheet first and closes it after.
+async function withNavigator(page, sheet, fn) {
+  if (sheet) {
+    await page.locator('.exam-palette-jump').click();
+    await page.locator('dialog.exam-sheet[open]').waitFor();
+  }
+  const result = await fn();
+  if (sheet && await page.locator('dialog.exam-sheet[open]').count()) {
+    await page.keyboard.press('Escape');
+    await page.locator('dialog.exam-sheet').waitFor({ state:'detached' });
+  }
+  return result;
+}
+
+// The timer, and the navigator (or on a phone its "Questions" button), stay in view below the
+// top bar after scrolling to the end of the question.
+async function timerAndNavigatorInView(page, sheet, label) {
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(100);
+  const view = await page.evaluate(() => {
+    const header = document.querySelector('.mlos-header');
+    const top = header && getComputedStyle(header).display !== 'none' ? header.getBoundingClientRect().bottom : 0;
+    const inView = selector => {
+      const el = document.querySelector(selector);
+      if (!el || getComputedStyle(el).display === 'none') return false;
+      const r = el.getBoundingClientRect();
+      return r.height > 0 && r.top >= top - 1 && r.bottom <= innerHeight + 1;
+    };
+    const grid = document.querySelector('.exam-palette .exam-palette-grid');
+    const gridTop = grid ? grid.getBoundingClientRect().top : -1;
+    return { scrolled: scrollY, timer: inView('#exam-countdown'), jump: inView('.exam-palette-jump'), navigator: gridTop >= top - 1 && gridTop < innerHeight - 44 };
+  });
+  assert.equal(view.timer, true, label + ' timer is not in view after scrolling: ' + JSON.stringify(view));
+  if (sheet) assert.equal(view.jump, true, label + ' "Questions" button is not in view after scrolling: ' + JSON.stringify(view));
+  else assert.equal(view.navigator, true, label + ' question navigator is not in view after scrolling: ' + JSON.stringify(view));
+  await page.evaluate(() => window.scrollTo(0, 0));
+}
 
 function questions() {
   return Array.from({ length: 36 }, (_, index) => ({
@@ -270,31 +313,70 @@ try {
     await page.getByRole('button', { name:/Start internal test mock/ }).click();
     await page.getByText('INTERNAL ENGINEERING TEST', { exact:true }).waitFor();
     await page.getByText('QUESTION 1 OF 36', { exact:true }).waitFor();
+    const sheet = usesSheet(width, height);
     assert.equal(await page.locator('.exam-palette-button').count(), 36);
-    assert.equal(await page.getByRole('button', { name:'Question 1, unanswered' }).getAttribute('aria-current'), 'true');
     assert.equal(await page.locator('#exam-countdown').getAttribute('role'), 'timer');
     assert.equal(await page.locator('#exam-countdown').getAttribute('aria-live'), 'off');
     assert.equal(await page.locator('#exam-question-stem').getAttribute('tabindex'), '-1');
     await waitForActive(page, { id:'exam-question-stem' });
     await noHorizontalOverflow(page, name + ' active');
+    assert.equal(await page.locator('.exam-palette-jump').isVisible(), sheet, name + ' "Questions" button should show only on a phone');
+    assert.equal(await page.locator('#exam-palette').isVisible(), !sheet, name + ' side navigator should show only on tablet and desktop');
+    await timerAndNavigatorInView(page, sheet, name);
+    await withNavigator(page, sheet, async () => {
+      assert.equal(await page.getByRole('button', { name:'Question 1, unanswered' }).getAttribute('aria-current'), 'true');
+    });
+
+    if (sheet) {
+      // The sheet: a modal at the bottom of the screen, focus on the current question, 44px targets,
+      // and Escape and Close both return focus to the "Questions" button.
+      await page.locator('.exam-palette-jump').click();
+      const dialog = page.locator('dialog.exam-sheet[open]');
+      await dialog.waitFor();
+      await page.waitForFunction(() => document.activeElement?.matches?.('dialog.exam-sheet [aria-current="true"]'));
+      const box = await page.evaluate(() => {
+        const r = document.querySelector('dialog.exam-sheet').getBoundingClientRect();
+        const buttons = [...document.querySelectorAll('dialog.exam-sheet .exam-palette-button')].map(b => b.getBoundingClientRect().height);
+        return { top: r.top, bottom: r.bottom, innerHeight, shortest: Math.min(...buttons), modal: document.querySelector('dialog.exam-sheet').matches(':modal') };
+      });
+      assert.ok(box.modal && box.top >= 0 && Math.abs(box.bottom - box.innerHeight) <= 1, name + ' sheet should be a modal at the bottom of the screen: ' + JSON.stringify(box));
+      assert.ok(box.shortest >= 44, name + ' sheet question buttons are ' + box.shortest + 'px tall (need 44px)');
+      await noHorizontalOverflow(page, name + ' sheet');
+      await page.keyboard.press('Escape');
+      await page.locator('dialog.exam-sheet').waitFor({ state:'detached' });
+      await waitForActive(page, { action:'open-palette' });
+      await page.locator('.exam-palette-jump').click();
+      await dialog.waitFor();
+      await dialog.getByRole('button', { name:'Close' }).click();
+      await page.locator('dialog.exam-sheet').waitFor({ state:'detached' });
+      await waitForActive(page, { action:'open-palette' });
+    }
 
     await page.getByRole('radio').nth(1).check();
-    await page.getByRole('button', { name:'Question 1, answered' }).waitFor();
     assert.equal(await page.getByRole('radio').nth(1).isChecked(), true);
     await waitForActive(page, { value:'b' });
+    await withNavigator(page, sheet, () => page.getByRole('button', { name:'Question 1, answered' }).waitFor());
     await page.getByRole('button', { name:'Mark for review' }).click();
     await page.getByRole('button', { name:'Unmark review' }).waitFor();
-    await page.getByRole('button', { name:'Question 1, answered, marked for review' }).waitFor();
     await waitForActive(page, { action:'toggle-review' });
+    await withNavigator(page, sheet, () => page.getByRole('button', { name:'Question 1, answered, marked for review' }).waitFor());
     assert.deepEqual(mutations.slice(0, 2), ['answer','review']);
     assert.doesNotMatch(await page.locator('body').innerText(), /Correct answer/i);
 
     await page.getByRole('button', { name:'Next →' }).click();
     await page.getByText('QUESTION 2 OF 36', { exact:true }).waitFor();
     await waitForActive(page, { id:'exam-question-stem' });
-    assert.equal(await page.getByRole('button', { name:'Question 2, unanswered' }).getAttribute('aria-current'), 'true');
+    await withNavigator(page, sheet, async () => {
+      assert.equal(await page.getByRole('button', { name:'Question 2, unanswered' }).getAttribute('aria-current'), 'true');
+    });
+    if (sheet) {
+      await page.locator('.exam-palette-jump').click();
+      await page.locator('dialog.exam-sheet[open]').waitFor();
+    }
+    // Choosing a question closes the sheet and moves focus to the new question.
     await page.getByRole('button', { name:'Question 36, unanswered' }).click();
     await page.getByText('QUESTION 36 OF 36', { exact:true }).waitFor();
+    assert.equal(await page.locator('dialog.exam-sheet').count(), 0);
     await waitForActive(page, { id:'exam-question-stem' });
     assert.equal(await page.getByRole('button', { name:'Next →' }).isDisabled(), true);
     await page.getByRole('button', { name:'← Previous' }).click();
@@ -341,7 +423,7 @@ try {
   }
 
   assert.deepEqual(errors, []);
-  console.log('Exam Mode phone/tablet/desktop interaction, persistence, focus continuity, autopsy resume and cancellation checks passed');
+  console.log('Exam Mode phone/phone-landscape/tablet/desktop interaction, timer and navigator in view, bottom-sheet navigator, persistence, focus continuity, autopsy resume and cancellation checks passed');
 } finally {
   await browser.close();
 }

@@ -55,6 +55,21 @@ const library = {
 const FIXTURE_IMAGE_URL = 'https://iyapppmeieqhflnzslao.supabase.co/storage/v1/object/public/layout/layout-fixture.png';
 const FIXTURE_PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAAAAACRn/EaAAAADklEQVR4nGNoAAIGOAEALQ8GAa0C414AAAAASUVORK5CYII=';
 
+// ADR-218: an internal engineering mock in progress, for the active Exam layout (36 questions, one section).
+function examRun() {
+  const now = Date.now();
+  const questions = Array.from({ length: 36 }, (_, i) => ({ questionVersionId: 'exam:layout:q' + (i + 1) + '@1', stem: 'Synthetic exam layout question ' + (i + 1) + ': a stem long enough to wrap on a phone so the reading width can be seen?', options: ['A', 'B', 'C', 'D'].map((l, j) => ({ optionId: 'abcd'[j], text: 'Synthetic option ' + l })), media: [] }));
+  return {
+    contractId: 'exam-run-view-v1', runId: '33333333-3333-4333-8333-333333333333', examId: 'neet-pg', ruleSetId: 'neet-pg:2026@1', engineId: 'locked-section-v1',
+    revision: 0, status: 'in_progress', startedAt: new Date(now - 5000).toISOString(), scheduledEndAt: new Date(now + 3_600_000).toISOString(), completedAt: null,
+    serverNow: new Date(now).toISOString(), caveats: ['layout fixture'], assembly: { testingOnly: true, productionEquivalent: false }, termination: null, resumedExisting: true,
+    progress: { currentSectionIndex: 0, sectionCount: 5, completedSections: 0, currentSectionId: 'A' },
+    currentSection: { sectionId: 'A', label: 'Section A', scheduledStartAt: new Date(now - 5000).toISOString(), scheduledEndAt: new Date(now + 2_520_000).toISOString(), closedAt: null, questions,
+      responses: Object.fromEntries(questions.map(q => [q.questionVersionId, { optionId: null, markedForReview: false, answeredAt: null, updatedAt: null }])) },
+    receipt: null
+  };
+}
+
 function routeApi(page, state) {
   return page.route(/^https:\/\/(iyapppmeieqhflnzslao\.supabase\.co|api\.medretica\.com)\//, async route => {
     const request = route.request();
@@ -68,6 +83,7 @@ function routeApi(page, state) {
     if (path === '/progress') return fulfill({ attempts: 4, correct: 3, accuracy: 0.75, concepts: [] });
     if (path === '/questions') return fulfill({ questions: [question] });
     if (path === '/revision/due') return fulfill({ dueCount: 3, unseenCount: 12, items: [] });
+    if (state.exam && path?.startsWith('/exam-simulator/runs/')) return fulfill(state.examRun ||= examRun());
     if (path?.startsWith('/exam-simulator/readiness')) return fulfill({ eligibleUniqueQuestions: 1, requiredUniqueQuestions: 180, shortage: 179, ready: false });
     const session = () => ({ sessionId, position: 0, total: 1, closed: false, question: state.media ? { ...question, media: [{ modality: 'radiograph', deliveryRef: FIXTURE_IMAGE_URL }] } : question, receipt: state.answered ? receipt : null, memoryJudgment: null, recommendationContext: { reason: 'due' } });
     if (path === '/study-now/start') return fulfill({ plan: { resumedExisting: false }, session: session() });
@@ -100,8 +116,12 @@ const PAGES = [
   { id: 'vault', url: '/web/vault.html?concept=' + encodeURIComponent(conceptId), ready: p => p.getByRole('heading', { name: concepts[0].label, exact: true }).waitFor() },
   { id: 'nmc-topics', url: '/web/nmc-catalogue.html', ready: p => p.locator('#nmc-results>.nmc-topic').first().waitFor() },
   { id: 'account', url: '/web/account.html' },
-  { id: 'exam', url: '/web/exam.html' }
+  { id: 'exam', url: '/web/exam.html' },
+  { id: 'exam-active', url: '/web/exam.html', state: { exam: true }, ready: p => p.getByText('QUESTION 1 OF 36', { exact: true }).waitFor() }
 ];
+
+// ADR-218: phones (narrower than 600px, or short in landscape) open the Exam navigator as a bottom sheet.
+const usesSheet = (width, height) => width < 600 || height <= 500;
 
 const failures = [];
 const report = [];
@@ -223,6 +243,40 @@ async function pageShape(page) {
   });
 }
 
+// ADR-218: Account's section menu (side column from 900px, chips above the sections below that) and
+// the active Exam: after scrolling to the end, the timer and the navigator (on a phone, its
+// "Questions" button) are still in view below the top bar.
+async function accountExamShape(page) {
+  return page.evaluate(async () => {
+    const header = document.querySelector('.mlos-header');
+    const top = header && getComputedStyle(header).display !== 'none' ? header.getBoundingClientRect().bottom : 0;
+    const nav = document.querySelector('.account-jump-nav'), sections = document.querySelector('.account-sections');
+    let account = null;
+    if (nav && sections) {
+      const n = nav.getBoundingClientRect(), s = sections.getBoundingClientRect();
+      account = { side: n.right <= s.left + 1 && n.top < s.bottom, above: n.bottom <= s.top + 1, sticky: getComputedStyle(nav).position === 'sticky', stickyTop: parseFloat(getComputedStyle(nav).top) || 0 };
+    }
+    let exam = null;
+    if (document.querySelector('main.exam-active')) {
+      window.scrollTo(0, document.documentElement.scrollHeight);
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const inView = el => { if (!el || getComputedStyle(el).display === 'none') return false; const r = el.getBoundingClientRect(); return r.height > 0 && r.top >= top - 1 && r.bottom <= innerHeight + 1; };
+      const grid = document.querySelector('.exam-palette .exam-palette-grid');
+      const gridTop = grid && getComputedStyle(document.querySelector('.exam-palette')).display !== 'none' ? grid.getBoundingClientRect().top : -1;
+      const fieldset = document.querySelector('.exam-question fieldset');
+      const probe = document.createElement('span');
+      probe.textContent = '0'.repeat(20);
+      probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap';
+      fieldset.appendChild(probe);
+      const ch = probe.getBoundingClientRect().width / 20;
+      probe.remove();
+      exam = { scrolled: Math.round(scrollY), timer: inView(document.querySelector('#exam-countdown')), jump: inView(document.querySelector('.exam-palette-jump')), navigator: gridTop >= top - 1 && gridTop < innerHeight - 44, questionCh: ch ? Math.round(fieldset.getBoundingClientRect().width / ch) : 0 };
+      window.scrollTo(0, 0);
+    }
+    return { account, exam, pageTop: Math.round(top) };
+  });
+}
+
 // ADR-215: which navigation each size gets. Phone portrait: bottom tab bar. Phone landscape: one
 // slim top bar (≤48px) with icon-only workspace links. Tablet and desktop: top bar, no tab bar.
 async function navigationShape(page) {
@@ -264,7 +318,7 @@ try {
       const page = await context.newPage();
       const cspBlocked = [];
       page.on('console', m => { if (/Refused to apply inline style|style-src/.test(m.text())) cspBlocked.push(m.text().slice(0, 160)); });
-      const state = { answered: false };
+      const state = { answered: false, ...def.state };
       await routeApi(page, state);
       try {
         await page.goto(origin + def.url);
@@ -278,7 +332,9 @@ try {
         if (def.signedIn !== false && !zoom) {
           const nav = await navigationShape(page);
           row.nav = nav;
-          if (name === 'phone-portrait' && (nav.layout !== 'phone' || !nav.tabbar)) fail(where, 'phone portrait should keep the bottom tab bar (layout ' + nav.layout + ', tab bar ' + nav.tabbar + ')');
+          // An exam in progress hides the tab bar so a tap cannot leave the timed section by accident.
+          if (def.id === 'exam-active' && nav.tabbar) fail(where, 'the tab bar should stay hidden during an exam');
+          if (name === 'phone-portrait' && def.id !== 'exam-active' && (nav.layout !== 'phone' || !nav.tabbar)) fail(where, 'phone portrait should keep the bottom tab bar (layout ' + nav.layout + ', tab bar ' + nav.tabbar + ')');
           if (name === 'phone-landscape' && (nav.layout !== 'top' || nav.tabbar || nav.headerHeight > 48 || !nav.iconOnly)) fail(where, 'phone landscape should have one slim top bar ≤48px with icon-only links (layout ' + nav.layout + ', header ' + nav.headerHeight + 'px, tab bar ' + nav.tabbar + ', icon-only ' + nav.iconOnly + ')');
           if (!name.startsWith('phone') && (nav.layout !== 'top' || nav.tabbar)) fail(where, 'tablet and desktop should use top navigation with no bottom bar (layout ' + nav.layout + ', tab bar ' + nav.tabbar + ')');
         }
@@ -311,6 +367,22 @@ try {
             if (shape.vault !== expected) fail(where, 'NeuralVault concept list and note are ' + shape.vault + '; expected ' + expected);
           }
           if (def.id === 'library' && width >= 1280 && shape.library !== 'side-by-side') fail(where, 'Library explorer and concept should sit side by side from 1280px (got ' + shape.library + ')');
+        }
+        if (def.id === 'account' && !zoom) {
+          const { account, pageTop } = await accountExamShape(page);
+          row.account = account;
+          if (!account) fail(where, 'Account section menu not found');
+          else if (width >= 900 && (!account.side || !account.sticky || Math.abs(account.stickyTop - pageTop - 16) > 1)) fail(where, 'from 900px the Account section menu should be a sticky column at the side, 16px below the top bar (' + JSON.stringify(account) + ', top bar ends at ' + pageTop + 'px)');
+          else if (width < 900 && !account.above) fail(where, 'below 900px the Account section menu should sit above the sections (' + JSON.stringify(account) + ')');
+        }
+        if (def.id === 'exam-active') {
+          const { exam } = await accountExamShape(page);
+          row.exam = exam;
+          const sheet = usesSheet(width, height);
+          if (!exam?.timer) fail(where, 'the Exam timer is not in view after scrolling (' + JSON.stringify(exam) + ')');
+          if (sheet && !exam?.jump) fail(where, 'on a phone the Exam "Questions" button should stay in view (' + JSON.stringify(exam) + ')');
+          if (!sheet && !exam?.navigator) fail(where, 'on tablet and desktop the Exam question navigator should stay in view (' + JSON.stringify(exam) + ')');
+          if (exam && exam.questionCh > 71) fail(where, 'the Exam question is ' + exam.questionCh + 'ch wide (limit 70ch)');
         }
         if (name === 'phone-landscape') {
           const type = await shortHeightType(page);
@@ -403,4 +475,4 @@ if (failures.length) {
   console.error('Layout check failed:\n- ' + failures.join('\n- '));
   process.exit(1);
 }
-console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study above the fold at 844×390, Study columns, sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets and navigation shape per size. Screenshots in ' + outDir);
+console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study above the fold at 844×390, Study columns, sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);
