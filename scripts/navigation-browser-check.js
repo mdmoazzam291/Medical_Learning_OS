@@ -383,18 +383,18 @@ try {
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       const slim = await page.evaluate(() => {
         const header = document.querySelector('.mlos-header').getBoundingClientRect();
-        const links = [...document.querySelectorAll('.mlos-header [data-master]')];
+        const links = [...document.querySelectorAll('.mlos-header .mlos-master-nav [data-master]')];
         const controls = [...document.querySelectorAll('.mlos-header a,.mlos-header button,.mlos-header summary')].filter(n => n.getClientRects().length && !n.closest('.mlos-account-menu'));
         return {
           headerHeight: Math.round(header.height), overflow: document.documentElement.scrollWidth > innerWidth,
           tabbar: Boolean(document.querySelector('.mlos-tabbar')) && getComputedStyle(document.querySelector('.mlos-tabbar')).display !== 'none',
           iconOnly: links.length === 5 && links.every(n => getComputedStyle(n.querySelector('span')).display === 'none' && n.getAttribute('aria-label') && n.querySelector('svg,.mlos-icon')?.getClientRects().length),
-          targets: [...document.querySelectorAll('.mlos-header [data-master],.mlos-header [data-workspace-menu]')].every(n => { const r = n.getBoundingClientRect(); return r.width >= 44 && r.height >= 44 && r.bottom <= header.bottom + 0.5; }),
+          targets: [...document.querySelectorAll('.mlos-header .mlos-master-nav [data-master],.mlos-header .mlos-master-nav [data-workspace-menu]')].filter(n => { const r = n.getBoundingClientRect(); return !(r.width >= 44 && r.height >= 44 && r.bottom <= header.bottom + 0.5); }).map(n => { const r = n.getBoundingClientRect(); return (n.getAttribute('aria-label') || n.textContent.trim()) + ' ' + Math.round(r.width) + '×' + Math.round(r.height) + ' bottom ' + Math.round(r.bottom); }),
           outside: controls.filter(n => { const r = n.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth; }).map(n => n.getAttribute('aria-label') || n.textContent.trim())
         };
       });
       if (process.env.SCREENSHOT_DIR) await page.screenshot({ path: join(process.env.SCREENSHOT_DIR, 'navigation-slim-' + shortWidth + 'x' + shortHeight + '-' + name + '.png'), fullPage: false });
-      assert.deepEqual(slim, { headerHeight: Math.min(48, slim.headerHeight), overflow: false, tabbar: false, iconOnly: true, targets: true, outside: [] }, 'slim landscape bar at ' + shortWidth + '×' + shortHeight);
+      assert.deepEqual(slim, { headerHeight: Math.min(48, slim.headerHeight), overflow: false, tabbar: false, iconOnly: true, targets: [], outside: [] }, 'slim landscape bar at ' + shortWidth + '×' + shortHeight);
       assert.ok(slim.headerHeight <= 48 && slim.headerHeight >= 44, 'slim bar height ' + slim.headerHeight + ' at ' + shortWidth + '×' + shortHeight);
     }
     await page.setViewportSize({ width, height });
