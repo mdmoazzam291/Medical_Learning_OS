@@ -63,7 +63,7 @@ test('question images fit the column and offer a larger view to touch, mouse and
   assert.match(source, /event\.target\.closest\?\.\('\.study \.question-media img\[src\]'\)/);
   assert.match(source, /viewer\.className = 'media-viewer'/);
   assert.match(source, /<form method="dialog" class="media-viewer-bar"><button class="secondary" type="submit">Close<\/button><\/form>/);
-  assert.match(css, /\.question-media img\{max-width:100%;height:auto;cursor:zoom-in\}/);
+  assert.match(css, /\.question-media img\{max-width:100%;height:auto\}\n\.study \.question-media img\{cursor:zoom-in\}/);
   assert.match(css, /\.media-viewer-image\{[^}]*object-fit:contain;touch-action:pinch-zoom\}/);
 });
 
