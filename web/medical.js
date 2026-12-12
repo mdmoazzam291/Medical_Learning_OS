@@ -86,13 +86,35 @@ function safeMediaUrl(value) {
   }
 }
 
+// ADR-216: every question or explanation image fits its column and opens larger on tap (the image
+// itself, or this button for keyboard and screen-reader users).
+const zoomButton = '<button type="button" class="text-button media-zoom" data-action="zoom-media">Open image larger</button>';
+function openMediaViewer(img) {
+  const src = img?.currentSrc || img?.src;
+  if (!src || typeof document === 'undefined' || typeof document.createElement !== 'function') return;
+  let viewer = document.querySelector('dialog.media-viewer');
+  if (!viewer) {
+    viewer = document.createElement('dialog');
+    viewer.className = 'media-viewer';
+    viewer.innerHTML = '<form method="dialog" class="media-viewer-bar"><button class="secondary" type="submit">Close</button></form><img class="media-viewer-image" alt="" referrerpolicy="no-referrer">';
+    // A tap on the dark area around the image closes it, like the Close button and Escape.
+    viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+    document.body.appendChild(viewer);
+  }
+  const big = viewer.querySelector('img');
+  big.src = src;
+  big.alt = img.alt || '';
+  viewer.setAttribute('aria-label', (img.alt || 'Image') + ', larger');
+  if (typeof viewer.showModal === 'function') viewer.showModal(); else viewer.setAttribute('open', '');
+}
+
 // ADR-201: recalled-question images are fetched with the signed-in session and shown from blob URLs.
 const recalledImageCache = new Map();
 function recalledImageSlots(questionVersionId, role, count) {
   const n = Number.isInteger(count) ? Math.min(count, 20) : 0;
   if (!questionVersionId || n < 1) return '';
   let out = '';
-  for (let i = 0; i < n; i++) out += '<figure class="question-media"><img data-recalled-image data-qv="' + escape(questionVersionId) + '" data-role="' + role + '" data-pos="' + i + '" alt="' + (role === 'prompt' ? 'Question image ' : 'Explanation image ') + (i + 1) + '" decoding="async"></figure>';
+  for (let i = 0; i < n; i++) out += '<figure class="question-media"><img data-recalled-image data-qv="' + escape(questionVersionId) + '" data-role="' + role + '" data-pos="' + i + '" alt="' + (role === 'prompt' ? 'Question image ' : 'Explanation image ') + (i + 1) + '" decoding="async">' + zoomButton + '</figure>';
   return '<div class="question-media-list" aria-label="' + (role === 'prompt' ? 'Question images' : 'Explanation images') + '">' + out + '</div>';
 }
 function hydrateRecalledImages() {
@@ -120,7 +142,7 @@ function questionMedia(media) {
     if (!url) {
       return '<div class="question-media-unavailable" role="status"><strong>Image unavailable.</strong><span>This question requires a verified media delivery URL.</span></div>';
     }
-    return '<figure class="question-media"><img src="' + escape(url) + '" alt="' + escape(label) + '" loading="eager" decoding="async" referrerpolicy="no-referrer"><figcaption>' + modality + ' · blind first look</figcaption></figure>';
+    return '<figure class="question-media"><img src="' + escape(url) + '" alt="' + escape(label) + '" loading="eager" decoding="async" referrerpolicy="no-referrer"><figcaption>' + modality + ' · blind first look</figcaption>' + zoomButton + '</figure>';
   }).join('');
   return '<div class="question-media-list" aria-label="Question media">' + items + '</div>';
 }
@@ -434,7 +456,8 @@ function studyView() {
   const session = state.session;
   if (!session) return overview();
   if (session.resumePending || session.resumeUnavailable) {
-    return '<main id="main" class="account-page"><h1>Return to study</h1>' + (session.resumePending
+    // ADR-216: shaped like the question column it stands in for, at the same width.
+    return '<main id="main" class="account-page study-active-page study-resume-page"><h1>Return to study</h1>' + (session.resumePending
       ? '<section class="panel study">' + skeleton('question', 'Opening your saved session…') + '</section>'
       : stateBlock({ title: 'Your saved session could not be opened.', detail: 'Your saved answers are unchanged. This is usually a brief connection problem.', retry: { action: 'retry-resume', label: 'Retry saved session' }, links: [{ href: '/web/medical.html', label: 'Open Study →' }] })) + '</main>';
   }
@@ -524,7 +547,7 @@ function studyView() {
     : '';
   const feedback = answered
     ? '<section class="answer-feedback" aria-labelledby="answer-feedback-title"><div class="answer-outcome ' + (receipt.event?.correct ? 'answer-correct' : 'answer-incorrect') + '"><span class="eyebrow">ANSWER SAVED</span><h2 id="answer-feedback-title" tabindex="-1">' + (receipt.event?.correct ? 'Correct.' : 'Incorrect. Review the reasoning.') + '</h2><p>Your answer is recorded. Continue when you are ready.</p></div><div class="explanation">' + answerExplanation + '<details class="answer-sources"><summary>Sources' + (Array.isArray(receipt.sources) && receipt.sources.length ? ' (' + receipt.sources.length + ')' : '') + '</summary><p>' + (Array.isArray(receipt.sources) && receipt.sources.length ? receipt.sources.map(safeSourceLink).join(' · ') : 'No source links returned.') + '</p></details>' + visualEvidence + '</div><div class="feedback-context">' + recommendationBanner + vaultLink + '</div>' + memoryPrompt + '<div class="study-continue"><button class="primary" type="button" data-action="next" ' + (state.busy ? 'disabled' : '') + '>' + (session.position + 1 >= session.total ? 'Finish session →' : 'Next question →') + '</button><small>Recall rating is optional.</small></div></section>'
-    : '<button class="primary" type="submit" ' + (!selected || state.busy ? 'disabled' : '') + '>Check answer →</button>';
+    : '<div class="study-check-bar"><button class="primary" type="submit" ' + (!selected || state.busy ? 'disabled' : '') + '>Check answer →</button></div>';
   // ADR-200 step 6: report a problem with this question version (existing learner reports → Admin triage).
   const REPORT_KINDS = [['incorrect', 'Answer key or explanation is wrong'], ['ambiguous', 'More than one answer fits'], ['outdated', 'Out of date (guidance changed)'], ['missing_context', 'Something is missing (for example an image)'], ['other', 'Other']];
   const reportBlock = answered && primaryConceptId
@@ -543,7 +566,7 @@ function studyView() {
   const pct = session.total ? Math.round(((session.position + 1) / session.total) * 20) * 5 : 0;
   const entryLabel = { new: 'New recommended session', resumed: 'Continuing saved session', saved: 'Saved session', opened: 'Session opened' }[state.sessionEntry] || 'Study session';
   const repLabel = q.representation === 'concise-practice' ? 'CONCISE PRACTICE · ADAPTED FROM ORIGINAL' : 'ORIGINAL QUESTION';
-  return '<main id="main" class="account-page study-active-page"><div class="study-progress-bar"><a class="text-button" href="/web/medical.html">← Study overview</a><div class="study-progress-meta"><span class="study-progress-count">Question ' + (session.position + 1) + ' of ' + session.total + '</span><div class="study-progress-track" aria-hidden="true"><span class="study-progress-fill progress-width-' + pct + '"></span></div></div><span class="eyebrow study-task-tag">' + taskLabel + '</span></div><section class="panel study">' + taskNote + '<form id="medical-answer-form" data-attempt-key="' + escape(session.sessionId + ':' + session.position + ':' + q.questionVersionId) + '">' + questionMedia(q.media) + recalledImageSlots(q.questionVersionId, 'prompt', q.recalledImages?.prompt) + '<fieldset ' + (answered || state.busy ? 'disabled' : '') + '><legend>' + escapeText(q.stem) + '</legend><div class="options">' + options + '</div></fieldset>' + feedback + cueCopy + '</form>' + reportBlock + (answered ? recalledEditSheet(receipt) : '') + '<div class="study-meta-footer">' + (q.representation === 'concise-practice' ? '<p class="eyebrow study-representation">' + repLabel + '</p>' : '') + '<p class="muted">' + escape(entryLabel) + '</p></div></section></main>';
+  return '<main id="main" class="account-page study-active-page"><div class="study-progress-bar"><a class="text-button" href="/web/medical.html">← Study overview</a><div class="study-progress-meta"><span class="study-progress-count">Question ' + (session.position + 1) + ' of ' + session.total + '</span><div class="study-progress-track" aria-hidden="true"><span class="study-progress-fill progress-width-' + pct + '"></span></div></div><span class="eyebrow study-task-tag">' + taskLabel + '</span></div><section class="panel study">' + taskNote + '<form id="medical-answer-form"' + (answered ? ' class="study-answered"' : '') + ' data-attempt-key="' + escape(session.sessionId + ':' + session.position + ':' + q.questionVersionId) + '"><div class="study-question">' + questionMedia(q.media) + recalledImageSlots(q.questionVersionId, 'prompt', q.recalledImages?.prompt) + '<fieldset ' + (answered || state.busy ? 'disabled' : '') + '><legend>' + escapeText(q.stem) + '</legend><div class="options">' + options + '</div></fieldset></div>' + feedback + (cueCopy ? '<div class="study-cues">' + cueCopy + '</div>' : '') + '</form>' + reportBlock + (answered ? recalledEditSheet(receipt) : '') + '<div class="study-meta-footer">' + (q.representation === 'concise-practice' ? '<p class="eyebrow study-representation">' + repLabel + '</p>' : '') + '<p class="muted">' + escape(entryLabel) + '</p></div></section></main>';
 }
 
 function render() {
@@ -934,9 +957,12 @@ root.addEventListener('change', event => {
 });
 
 root.addEventListener('click', event => {
+  const tappedImage = event.target.closest?.('.study .question-media img[src]');
+  if (tappedImage) { openMediaViewer(tappedImage); return; }
   const target = event.target.closest('[data-action]');
   if (!target) return;
   event.preventDefault();
+  if (target.dataset.action === 'zoom-media') { openMediaViewer(target.closest('figure')?.querySelector('img')); return; }
   if (target.dataset.action === 'recalled-check') { toggleRecalledCheck(target); return; }
   if (target.dataset.action === 'recalled-history') { loadRecalledHistory(target); return; }
   if (target.dataset.action === 'recalled-image-flag') { toggleImageFlag(target); return; }

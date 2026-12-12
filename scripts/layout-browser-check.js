@@ -51,12 +51,17 @@ const library = {
   sources: [], links: [], masteryInference: false
 };
 
+// ADR-216: a small synthetic image for the Study image check (a grey 4×3 PNG; no clinical content).
+const FIXTURE_IMAGE_URL = 'https://iyapppmeieqhflnzslao.supabase.co/storage/v1/object/public/layout/layout-fixture.png';
+const FIXTURE_PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAAAAACRn/EaAAAADklEQVR4nGNoAAIGOAEALQ8GAa0C414AAAAASUVORK5CYII=';
+
 function routeApi(page, state) {
   return page.route(/^https:\/\/(iyapppmeieqhflnzslao\.supabase\.co|api\.medretica\.com)\//, async route => {
     const request = route.request();
     const url = new URL(request.url());
     const path = url.pathname.split('/functions/v1/study-api')[1];
     const fulfill = (body, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
+    if (url.pathname.endsWith('/layout-fixture.png')) return route.fulfill({ status: 200, contentType: 'image/png', body: Buffer.from(FIXTURE_PNG, 'base64') });
     if (url.pathname.includes('/auth/v1/')) return fulfill({ error: 'not_used' }, 404);
     if (url.pathname.endsWith('/review-api/me')) return fulfill({ isAdmin: false });
     if (url.pathname.endsWith('/content-library-api/library')) return fulfill(library);
@@ -64,7 +69,7 @@ function routeApi(page, state) {
     if (path === '/questions') return fulfill({ questions: [question] });
     if (path === '/revision/due') return fulfill({ dueCount: 3, unseenCount: 12, items: [] });
     if (path?.startsWith('/exam-simulator/readiness')) return fulfill({ eligibleUniqueQuestions: 1, requiredUniqueQuestions: 180, shortage: 179, ready: false });
-    const session = () => ({ sessionId, position: 0, total: 1, closed: false, question, receipt: state.answered ? receipt : null, memoryJudgment: null, recommendationContext: { reason: 'due' } });
+    const session = () => ({ sessionId, position: 0, total: 1, closed: false, question: state.media ? { ...question, media: [{ modality: 'radiograph', deliveryRef: FIXTURE_IMAGE_URL }] } : question, receipt: state.answered ? receipt : null, memoryJudgment: null, recommendationContext: { reason: 'due' } });
     if (path === '/study-now/start') return fulfill({ plan: { resumedExisting: false }, session: session() });
     if (path === '/sessions/' + sessionId) return fulfill(session());
     if (path === '/sessions/' + sessionId + '/answer') { state.answered = true; return fulfill(receipt); }
@@ -161,6 +166,37 @@ async function aboveFold(page) {
   });
 }
 
+// ADR-216: Study's shape at each size. Options are at least 48px tall; on a phone the Check answer
+// button is sticky and visible above the tab bar; from 900px wide, after answering, the question
+// column is on the left and the explanation on the right, each no wider than 70ch.
+async function studyShape(page) {
+  return page.evaluate(() => {
+    const box = el => el ? el.getBoundingClientRect() : null;
+    const form = document.querySelector('#medical-answer-form');
+    const probe = document.createElement('span');
+    probe.textContent = '0'.repeat(20);
+    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap';
+    form?.appendChild(probe);
+    const ch = probe.getBoundingClientRect().width / 20;
+    probe.remove();
+    const question = box(document.querySelector('.study-question'));
+    const feedback = box(document.querySelector('#medical-answer-form .answer-feedback'));
+    const bar = document.querySelector('.study-check-bar');
+    const button = box(bar?.querySelector('button'));
+    const tabbar = document.querySelector('.mlos-tabbar');
+    const tabTop = tabbar && getComputedStyle(tabbar).display !== 'none' ? tabbar.getBoundingClientRect().top : innerHeight;
+    return {
+      shortestOption: Math.round(Math.min(...[...document.querySelectorAll('.study .option')].map(o => o.getBoundingClientRect().height))),
+      sticky: bar ? getComputedStyle(bar).position === 'sticky' : null,
+      buttonVisible: button ? button.top >= 0 && button.bottom <= tabTop + 1 : null,
+      sideBySide: Boolean(question && feedback && feedback.left >= question.right - 1 && feedback.top < question.bottom),
+      stacked: Boolean(question && feedback && feedback.top >= question.bottom - 1),
+      questionCh: question ? Math.round(question.width / ch) : 0,
+      feedbackCh: feedback ? Math.round(feedback.width / ch) : 0
+    };
+  });
+}
+
 // ADR-215: which navigation each size gets. Phone portrait: bottom tab bar. Phone landscape: one
 // slim top bar (≤48px) with icon-only workspace links. Tablet and desktop: top bar, no tab bar.
 async function navigationShape(page) {
@@ -220,6 +256,17 @@ try {
           if (name === 'phone-landscape' && (nav.layout !== 'top' || nav.tabbar || nav.headerHeight > 48 || !nav.iconOnly)) fail(where, 'phone landscape should have one slim top bar ≤48px with icon-only links (layout ' + nav.layout + ', header ' + nav.headerHeight + 'px, tab bar ' + nav.tabbar + ', icon-only ' + nav.iconOnly + ')');
           if (!name.startsWith('phone') && (nav.layout !== 'top' || nav.tabbar)) fail(where, 'tablet and desktop should use top navigation with no bottom bar (layout ' + nav.layout + ', tab bar ' + nav.tabbar + ')');
         }
+        if (def.id.startsWith('study-') && !zoom) {
+          const study = await studyShape(page);
+          row.study = study;
+          if (study.shortestOption < 48) fail(where, 'an answer option is ' + study.shortestOption + 'px tall (need at least 48px)');
+          if (def.id === 'study-question' && name === 'phone-portrait' && (!study.sticky || !study.buttonVisible)) fail(where, 'Check answer should be sticky and visible above the tab bar (sticky ' + study.sticky + ', visible ' + study.buttonVisible + ')');
+          if (def.id === 'study-answer') {
+            if (width >= 900 && !study.sideBySide) fail(where, 'from 900px the explanation should sit to the right of the question after answering');
+            if (width < 900 && !study.stacked) fail(where, 'below 900px the explanation should sit below the question');
+            if (width >= 900 && (study.questionCh > 71 || study.feedbackCh > 71)) fail(where, 'Study columns are ' + study.questionCh + 'ch and ' + study.feedbackCh + 'ch wide (limit 70ch)');
+          }
+        }
         if (name === 'phone-landscape') {
           const type = await shortHeightType(page);
           row.type = type;
@@ -256,6 +303,38 @@ try {
     }
   }
 
+  // ADR-216: a Study image fits the question column on a phone and opens larger, from the image
+  // itself and from its "Open image larger" button, and closes with Close and with Escape.
+  {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
+    await context.addInitScript(signedIn);
+    const page = await context.newPage();
+    await routeApi(page, { answered: false, media: true });
+    await page.goto(origin + '/web/medical.html?studyNow=10');
+    await page.getByText('Question 1 of 1', { exact: false }).waitFor();
+    const image = page.locator('.study-question .question-media img');
+    await image.waitFor();
+    await page.waitForFunction(() => { const img = document.querySelector('.study-question .question-media img'); return img?.complete && img.naturalWidth > 0; });
+    const fit = await page.evaluate(() => {
+      const img = document.querySelector('.study-question .question-media img').getBoundingClientRect();
+      const column = document.querySelector('.study-question').getBoundingClientRect();
+      return { fits: img.left >= column.left - 1 && img.right <= column.right + 1, overflow: document.documentElement.scrollWidth - innerWidth };
+    });
+    if (!fit.fits || fit.overflow > 1) fail('study image @ 390×844', 'image does not fit the question column (overflow ' + fit.overflow + 'px)');
+    const viewer = page.locator('dialog.media-viewer');
+    await page.getByRole('button', { name: 'Open image larger' }).click();
+    await viewer.waitFor({ state: 'visible' });
+    const big = await page.evaluate(() => { const r = document.querySelector('dialog.media-viewer img').getBoundingClientRect(); return { width: Math.round(r.width), inView: r.top >= 0 && r.bottom <= innerHeight + 1, src: document.querySelector('dialog.media-viewer img').src }; });
+    if (!big.inView || big.width < 300 || !big.src.endsWith('/layout-fixture.png')) fail('study image @ 390×844', 'the larger image did not open full width inside the screen (' + JSON.stringify(big) + ')');
+    await page.keyboard.press('Escape');
+    await viewer.waitFor({ state: 'hidden' });
+    await image.click();
+    await viewer.waitFor({ state: 'visible' });
+    await viewer.getByRole('button', { name: 'Close' }).click();
+    await viewer.waitFor({ state: 'hidden' });
+    await context.close();
+  }
+
   // "Reduce motion": transitions and animations are off.
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   await context.addInitScript(signedIn);
@@ -279,4 +358,4 @@ if (failures.length) {
   console.error('Layout check failed:\n- ' + failures.join('\n- '));
   process.exit(1);
 }
-console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study above the fold at 844×390 and navigation shape per size. Screenshots in ' + outDir);
+console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study above the fold at 844×390, Study columns, sticky Check answer, option height, image viewer and navigation shape per size. Screenshots in ' + outDir);
