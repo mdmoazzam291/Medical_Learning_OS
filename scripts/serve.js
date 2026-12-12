@@ -14,6 +14,18 @@ const securityHeaders = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
 };
 
+const pageCsp = "default-src 'self'; script-src 'self' https://js.sentry-cdn.com https://browser.sentry-cdn.com https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' blob: https://iyapppmeieqhflnzslao.supabase.co; connect-src 'self' https://iyapppmeieqhflnzslao.supabase.co https://api.medretica.com https://o4512152153751552.ingest.us.sentry.io https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";
+
+// Unknown addresses get a page, not a bare body: with nosniff and no Content-Type the
+// browser downloaded "Not found" as a file. No inline styles or scripts, so pageCsp holds.
+const notFoundPage = '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
+  '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex">' +
+  '<title>Page not found · Medretica</title><link rel="icon" href="/web/favicon.svg?v=medretica-2" type="image/svg+xml">' +
+  '<link rel="stylesheet" href="/web/styles.css"><link rel="stylesheet" href="/web/public-policies.css"><link rel="stylesheet" href="/web/ui-foundation.css"></head>' +
+  '<body class="policy-document"><header class="policy-header"><a class="policy-brand" href="/" aria-label="Medretica Home"><span class="mlos-brand-mark" aria-hidden="true"></span><span class="policy-brand-copy">Medretica</span></a></header>' +
+  '<main id="main" class="policy-main"><h1>Page not found</h1><p class="policy-lede">This address does not match a Medretica page. It may have been mistyped or moved.</p>' +
+  '<p><a href="/">Go to Home</a> · <a href="/web/library.html?view=questions">Search questions</a> · <a href="/web/help.html">Help</a></p></main></body></html>';
+
 const server = createServer(async (req, res) => {
   Object.entries(securityHeaders).forEach(([key, value]) => res.setHeader(key, value));
   try {
@@ -66,15 +78,20 @@ const server = createServer(async (req, res) => {
         ? 'web/oauth-consent.html'
         : pathname.slice(1);
     if (!publicFileSet.has(path)) {
-      res.writeHead(404);
-      return res.end('Not found');
+      res.writeHead(404, {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-store',
+        ...securityHeaders,
+        'Content-Security-Policy': pageCsp
+      });
+      return res.end(req.method === 'HEAD' ? undefined : notFoundPage);
     }
     const data = await readFile(fileURLToPath(new URL(path, root)));
     res.writeHead(200, {
       'Content-Type': path.endsWith('.woff2') ? types.woff2 : `${types[path.split('.').pop()]}; charset=utf-8`,
       'Cache-Control': 'no-store',
       ...securityHeaders,
-      'Content-Security-Policy': "default-src 'self'; script-src 'self' https://js.sentry-cdn.com https://browser.sentry-cdn.com https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' blob: https://iyapppmeieqhflnzslao.supabase.co; connect-src 'self' https://iyapppmeieqhflnzslao.supabase.co https://api.medretica.com https://o4512152153751552.ingest.us.sentry.io https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+      'Content-Security-Policy': pageCsp
     });
     res.end(req.method === 'HEAD' ? undefined : data);
   } catch {

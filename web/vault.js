@@ -256,14 +256,18 @@ function detailPanel() {
 
 function signedIn() {
   const visibleConcepts = Array.isArray(state.searchResults) ? state.searchResults : state.concepts;
+  // While the concept index is still loading, say so instead of claiming the Vault is empty.
+  const indexLoading = state.loading && !state.concepts.length && !Array.isArray(state.searchResults);
   const list = visibleConcepts.length
     ? visibleConcepts.map(conceptButton).join('')
-    : '<p class="muted">' + (state.searchResults ? 'No NeuralVault matches.' : 'No canonical concepts are available yet.') + '</p>';
+    : indexLoading
+      ? '<p class="muted" role="status" data-vault-index-loading>Loading concepts…</p>'
+      : '<p class="muted">' + (state.searchResults ? 'No NeuralVault matches.' : 'No canonical concepts are available yet.') + '</p>';
   const error = state.error ? '<section class="panel" role="status"><p>The last action could not finish. Your unsaved drafts remain in this page. Try the action again.</p></section>' : '';
   return '<main id="main" class="vault-page">' +
     '<div class="vault-topbar"><a class="text-button" href="/">← Home</a><div>' + (returnSessionId ? '<a class="secondary action-link" href="/web/medical.html?resume=' + encodeURIComponent(returnSessionId) + '">← Return to study</a>' : '<a class="text-button" href="/web/medical.html">Study</a>') + '<a class="text-button" href="/web/library.html">Notes / Graph</a><a class="text-button" href="/web/account.html">Account</a></div></div>' +
     '<div class="vault-workspace-label"><span class="eyebrow">NEURALVAULT</span><p>Reviewed knowledge and your personal workspace.</p><p data-vault-draft-count role="status" hidden></p></div>' + error +
-    '<div class="vault-layout"><aside class="vault-index panel" aria-label="Concept browser"><details id="vault-concept-browser"' + (state.conceptBrowserOpen ? ' open' : '') + '><summary>Browse concepts <span class="muted">(' + visibleConcepts.length + ')</span></summary><form id="vault-search-form"><label>Search NeuralVault<input name="q" type="search" minlength="2" maxlength="120" value="' + escape(state.searchQuery) + '" placeholder="Concept, alias, note, or your annotation"></label><div class="button-row"><button class="secondary" type="submit"' + (state.busy ? ' disabled' : '') + '>Search</button>' + (state.searchResults ? '<button class="text-button" type="button" data-action="clear-search"' + (state.busy ? ' disabled' : '') + '>Clear</button>' : '') + '</div></form><div class="vault-concept-list">' + list + '</div></details></aside><section class="vault-detail" aria-label="Concept workspace" aria-busy="' + state.loading + '">' + (state.loading ? '<section class="panel"><p>Loading concept…</p></section>' : detailPanel()) + '</section></div></main>';
+    '<div class="vault-layout"><aside class="vault-index panel" aria-label="Concept browser"><details id="vault-concept-browser"' + (state.conceptBrowserOpen ? ' open' : '') + '><summary>Browse concepts <span class="muted">(' + (indexLoading ? '…' : visibleConcepts.length) + ')</span></summary><form id="vault-search-form"><label>Search NeuralVault<input name="q" type="search" minlength="2" maxlength="120" value="' + escape(state.searchQuery) + '" placeholder="Concept, alias, note, or your annotation"></label><div class="button-row"><button class="secondary" type="submit"' + (state.busy ? ' disabled' : '') + '>Search</button>' + (state.searchResults ? '<button class="text-button" type="button" data-action="clear-search"' + (state.busy ? ' disabled' : '') + '>Clear</button>' : '') + '</div></form><div class="vault-concept-list">' + list + '</div></details></aside><section class="vault-detail" aria-label="Concept workspace" aria-busy="' + state.loading + '">' + (state.loading ? '<section class="panel"><p>Loading concept…</p></section>' : detailPanel()) + '</section></div></main>';
 }
 
 function render() {

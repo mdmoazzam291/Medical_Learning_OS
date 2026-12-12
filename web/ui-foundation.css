@@ -246,10 +246,13 @@ body.mlos-app .account-page .page-heading [data-action="signout"]{background:tra
   .study-check-bar .primary{width:100%}
   .study-active-page .skeleton-option{height:56px}
 }
+/* A fieldset defaults to min-width:min-content, which kept the options wider than their grid
+   column and ran them under the explanation (seen at 1366px, 13 Dec 2026). */
+#medical-answer-form fieldset,#medical-answer-form .option,#medical-answer-form .options{min-width:0}
 @media (min-width:900px){
   .study-active-page{max-width:min(var(--container),calc(2 * var(--measure) + 12rem))}
   #medical-answer-form{display:grid;grid-template-columns:minmax(0,var(--measure)) minmax(0,var(--measure));column-gap:clamp(1.5rem,3vw,3rem);align-items:start}
-  #medical-answer-form>*{grid-column:1}
+  #medical-answer-form>*{grid-column:1;min-width:0}
   #medical-answer-form.study-answered>.answer-feedback{grid-column:2;grid-row:1 / span 2;margin-top:0}
   #medical-answer-form.study-answered .study-question fieldset{margin-bottom:0}
   /* ADR-213 shapes follow the column they stand in for. */
@@ -302,7 +305,8 @@ body.mlos-app[data-admin-workspace="true"]{--page-top:108px}
 @media (min-width:1280px){.card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* Home: snapshot, NeuralVault and Exams. With two columns the snapshot takes the full row. */
 .home-cards{margin:0 0 var(--space-gap)}
-@media (min-width:600px) and (max-width:1279.98px){.home-cards>.learning-snapshot{grid-column:1 / -1}}
+/* The snapshot's three numbers need the full row at every width; the two link cards share the row below. */
+@media (min-width:600px){.card-grid.home-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.home-cards>.learning-snapshot{grid-column:1 / -1}}
 /* NMC Topics: topic cards in a grid; a card's references follow the card's own width. */
 #nmc-results{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-gap);align-items:start;margin:.6rem 0}
 #nmc-results>*{margin:0;min-width:0}
@@ -389,3 +393,19 @@ body.mlos-app[data-admin-workspace="true"]{--page-top:108px}
 .exam-sheet .exam-palette-grid{grid-template-columns:repeat(6,1fr);gap:8px;margin:16px 0}
 .exam-sheet .exam-palette-button{min-height:44px}
 @media (max-height:500px){.exam-sheet .exam-palette-grid{grid-template-columns:repeat(12,1fr)}}
+
+/* Review fixes (13 Dec 2026) */
+/* Skip link: above the fixed header (z-index 30) when focused. */
+.skip:focus{z-index:60}
+/* One weight for card and section headings: the font loads 400 and 700 only. */
+.hero h2,.vault-reading h2,.study-entry-card h2{font-weight:700}
+/* Answered options: unpicked ones fade by colour only; a dashed edge read as disabled. */
+#medical-app fieldset:disabled .option:not(.correct):not(.chosen-incorrect){border-style:solid}
+/* One page frame: Vault and Exams share Home's container width and left edge. */
+.mlos-app main.vault-page,.mlos-app main.exam-page{max-width:var(--container)}
+@media (max-width:599.98px){
+  /* Stacked buttons in the Study now card need space between them. */
+  .hero.study-next .action-link+.action-link{margin-top:10px}
+  /* Phones: the breadcrumb already names the area, so the Home eyebrow is dropped. */
+  .home-page>.page-heading .eyebrow{display:none}
+}

@@ -9,6 +9,15 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-13 — Fixes from the signed-in site review (Claude)
+- Owner asked to implement the 13 December review change list safely. Branch `claude/apply-review-fixes` from `main` `5b6dfad`; only changes that need no owner decision and touch no file in open PRs #595 or #517.
+- Study answer screen: the options fieldset can shrink (`min-width:0`), so options no longer run under the explanation from 900px (seen live at 1366px); ADR-216's 900px two-column layout is kept. Answered, unpicked options keep a solid edge (fade by colour only, ADR-209).
+- Home: the snapshot numbers take the full row from 600px and the NeuralVault and Exams cards share the next row; card headings at 700; phone gap between stacked Study now buttons; Home eyebrow hidden on phones.
+- Navigation: the shell is inserted after "Skip to content", so the skip link is the first Tab stop, and it sits above the fixed header when focused; menu chevrons are hidden from screen readers (`content:'›' / ''`).
+- NeuralVault shows "Loading concepts…" and "(…)" instead of an empty Vault while the index loads; Vault and Exams use the shared container width; Exams drops the "M08" badge and the learner's email from its heading.
+- `scripts/serve.js`: unknown addresses get an HTML 404 page (Content-Type, CSP, no inline style) instead of a bare body the browser downloaded.
+- Held, not changed: phone tabs returning to the last page and the resume bar (both ADR-155 decisions), stat numbers' system font (ADR-155), study time options, footer caution, area colours, Study screen items (wait on #595), sitemap/og:image/manifest (wait on #517).
+- Tests: `tests/review-fixes-dec13.test.js`, `tests/serve-not-found.test.js`, updated `tests/responsive-cards-layout.test.js` and `tests/study-responsive-layout.test.js`. `npm test` 2,063/2,063 and `npm run check` pass locally (Node 22). The six-size layout browser check could not run here (no browser download allowed); it runs in CI on a pull request.
 ## 2026-12-12 — Responsive layout step 5: Account and Exam (ADR-218, Claude)
 - Step 4 merged as #610 (`d5dc0b6`) on the owner's explicit go-ahead ("Merge if safe and do next", after CI passed); production Workers Builds passed. Branch `feat/responsive-account-exam` from `d5dc0b6`. Account: section menu in a sticky side column from 900px, chips below that. Exam: timer card and question navigator in one sticky side column on tablet and desktop; on phones a sticky timer bar and a bottom-sheet navigator opened from "Questions". `npm test` 2,057/2,057, `npm run check`, Biome pass locally (Node 24). Browser checks run in CI only (no local browser).
 ## 2026-12-12 — Responsive layout step 4: Home, Library, NeuralVault, NMC Topics (ADR-217, Claude)

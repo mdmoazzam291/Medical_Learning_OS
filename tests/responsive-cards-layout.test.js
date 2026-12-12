@@ -24,7 +24,8 @@ test('card grids are 1, 2 and 3 columns at the ADR-214 widths', async () => {
   assert.match(css, /\.card-grid\{display:grid;grid-template-columns:minmax\(0,1fr\)/);
   assert.match(css, /@media \(min-width:600px\)\{\.card-grid\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}\}/);
   assert.match(css, /@media \(min-width:1280px\)\{\.card-grid\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)\}\}/);
-  assert.match(css, /@media \(min-width:600px\) and \(max-width:1279\.98px\)\{\.home-cards>\.learning-snapshot\{grid-column:1 \/ -1\}\}/);
+  // Home: the snapshot's numbers take the full row at every width from 600px; the two link cards share the next row.
+  assert.match(css, /@media \(min-width:600px\)\{\.card-grid\.home-cards\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}\.home-cards>\.learning-snapshot\{grid-column:1 \/ -1\}\}/);
   assert.match(css, /#nmc-results\{display:grid;grid-template-columns:minmax\(0,1fr\)/);
   assert.match(css, /@media \(min-width:600px\)\{#nmc-results\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}\}/);
   assert.match(css, /@media \(min-width:1280px\)\{#nmc-results\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)\}\.nmc-page\{max-width:var\(--container\)\}\}/);

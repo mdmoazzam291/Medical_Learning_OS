@@ -35,7 +35,9 @@ function restoreAdminTarget(event) {
 }
 const shell = document.createElement('div');
 shell.id = 'mlos-navigation';
-document.body.prepend(shell);
+// The page's "Skip to content" link stays first in the tab order, before the header.
+const skipLink = document.querySelector('body > a.skip');
+if (typeof skipLink?.after === 'function') skipLink.after(shell); else document.body.prepend(shell);
 document.body.classList.add('mlos-app');
 function applyAppearance() {
   document.documentElement.dataset.appearance = prefs.theme;
