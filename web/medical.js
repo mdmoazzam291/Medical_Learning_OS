@@ -8,6 +8,8 @@ import { errorMonitor } from '/web/monitoring.js';
 
 const root = document.querySelector('#medical-app');
 const notice = document.querySelector('#notice');
+// Imported explanations can arrive already HTML-encoded (e.g. "&gt;200 ng/mL"); decode the basic entities once before escaping (ADR-210).
+const decodeBasicEntities = text => String(text ?? '').replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (m, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", nbsp: ' ' }[e]));
 const escape = text => String(text ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const auth = createSupabaseAuth({ ...cloudConfig });
 const cloud = createCloudStudy({ ...cloudConfig, auth });
@@ -491,7 +493,7 @@ function studyView() {
   const cueCopy = answered ? (receipt?.revisionCues || session.revisionCues || []).map(c => '<details><summary>Revision cue · not full-question evidence</summary><p>' + escape(c.stem) + '</p></details>').join('') : '';
   const answerExplanation = answered
     ? (receipt?.worthReviewing === true ? '<div class="worth-reviewing" role="note"><strong>Worth reviewing.</strong> You felt sure, but this answer was wrong. These are the errors most worth fixing.</div>' : '') + recalledTeachingFeedback(receipt) + (canonicalTeaching || (
-        '<div><h2>Reasoning</h2><p>' + escape(receipt.explanation || '') + '</p></div>'
+        '<div><h2>Reasoning</h2><p>' + escape(decodeBasicEntities(receipt.explanation || '')) + '</p></div>'
       ) + conceptWatchFeedback(receipt))
     : '';
   const visualEvidence = answered && receipt?.visualDetection

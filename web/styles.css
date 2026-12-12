@@ -211,3 +211,15 @@
 #medical-app .explanation .recalled-teaching{border-left:0;border-radius:0;padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid var(--line)}
 #medical-app .explanation .recalled-teaching>.eyebrow{display:none}
 #medical-app .explanation .recalled-teaching>.muted:first-of-type{font-size:.8125rem;margin-top:0}
+/* ADR-210: desktop study layout. The generic ".account-page form label" margin and the global full-width input
+   rule were leaking into answer options (extra 28px gaps) and the confidence prompt (radio drawn full-width above
+   its label). Confidence choices become one row of chips. */
+#medical-app label.option{margin:0}
+#medical-app .answer-confidence-beta{border:0;padding:0;margin:20px 0 0}
+#medical-app .answer-confidence-beta legend{font-size:1.125rem;font-weight:700;padding:0}
+#medical-app .answer-confidence-beta .button-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#medical-app .answer-confidence-beta label.confidence-choice{display:inline-flex;align-items:center;gap:8px;margin:0;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-weight:600}
+#medical-app .answer-confidence-beta label.confidence-choice input{display:inline-block;width:18px;min-height:18px;height:18px;margin:0;padding:0;accent-color:var(--accent,#493d82)}
+#medical-app .answer-confidence-beta label.confidence-choice:has(input:checked){border-color:var(--accent,#493d82);background:color-mix(in srgb,var(--accent,#493d82) 10%,var(--surface))}
+#medical-app .answer-confidence-beta label.confidence-choice:has(input:focus-visible){outline:2px solid var(--accent,#493d82);outline-offset:2px}
+@media(min-width:651px){#medical-app .options .option{font-size:1rem}}
