@@ -370,7 +370,7 @@ body.mlos-app[data-admin-workspace="true"]{--page-top:108px}
 }
 @media (max-height:500px){
   .exam-topbar{grid-template-columns:minmax(0,1fr) auto auto;gap:12px;padding:4px 0 6px}
-  .exam-topbar .eyebrow,.exam-timer span,.exam-timer small{display:none}
+  .exam-timer span,.exam-timer small{display:none}
   .exam-timer strong{font-size:1.25rem}
   .exam-topbar .exam-topbar-actions{grid-column:auto;flex-wrap:nowrap}
   .exam-active{padding-top:8px;padding-bottom:12px}
