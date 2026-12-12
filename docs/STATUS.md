@@ -9,6 +9,8 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-12 — Desktop study layout fixes (ADR-210, Claude)
+- Branch `fix/desktop-study-layout`. #602 (ADR-209) merged as `05c6b70` on owner go-ahead and deployed. Owner desktop check found option gaps, broken confidence radios and "&gt;" in explanations; fixed. Desktop (1366px) before/after render checked with a static copy; not yet on the owner's screen.
 ## 2026-12-12 — Answer screen clarity + Biome lint (ADR-209, Claude)
 - Branch `fix/answer-screen-clarity-biome`. CSS-only answer-screen fixes; Biome lint step in CI `check`. `npm test` 2,034/2,034, `npm run check`, Biome (errors) pass locally. Before/after phone render checked with a static copy of the answer markup in Chrome; not yet checked on the owner's devices or the live signed-in flow.
 - Next: CI → owner merges → device check of a wrong answer on iPhone/iPad; owner decides the slashed-zero question.
