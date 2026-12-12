@@ -440,7 +440,7 @@ body[data-nav-collapsed=true] .mlos-nav-pill{position:fixed;left:50%;bottom:calc
    glass header keeps its look with a much cheaper blur (32px + saturate is recomputed on every scroll frame and
    tap on phones and tablets), and sits on its own compositor layer. */
 a,button,input,label,select,summary,textarea,[role="button"],[role="tab"],[role="menuitem"]{touch-action:manipulation}
-@media (hover:none) and (pointer:coarse){
+@media (hover:none) and (pointer:coarse) and (prefers-reduced-transparency:no-preference){
  :root[data-surface-style="glass"] .mlos-header-top::before,
  :root[data-surface-style="glass"] .mlos-workspace-menu,
  :root[data-surface-style="glass"] .mlos-account-menu,
