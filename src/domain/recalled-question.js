@@ -1,3 +1,4 @@
+import { decodeBasicEntities } from './html-entities.js';
 // ADR-198/199: shape of one recalled PYQ document (format mlos-recalled-question-v1) and the rule that
 // decides whether it may be practised. Pure functions: no database, UI or provider code.
 export const RECALLED_QUESTION_FORMAT = 'mlos-recalled-question-v1';
@@ -24,7 +25,24 @@ export function practiceEligible(doc) {
   return !doc.enrichment || doc.enrichment.keyCheck === 'agrees';
 }
 
-export function validateRecalledQuestion(doc) {
+// Decode HTML entities in learner-visible text before validating and storing (ADR-211).
+export function decodeRecalledText(doc) {
+  if (!doc || typeof doc !== 'object' || Array.isArray(doc)) return doc;
+  const d = decodeBasicEntities;
+  const out = { ...doc };
+  for (const f of ['stem', 'explanation', 'holdReason']) if (typeof out[f] === 'string') out[f] = d(out[f]);
+  if (Array.isArray(out.options)) out.options = out.options.map((o) => (o && typeof o === 'object' && typeof o.text === 'string' ? { ...o, text: d(o.text) } : o));
+  if (out.enrichment && typeof out.enrichment === 'object') {
+    const e = { ...out.enrichment };
+    for (const f of ['keyPoint', 'whyCorrect', 'keyCheckReason']) if (typeof e[f] === 'string') e[f] = d(e[f]);
+    if (Array.isArray(e.distractors)) e.distractors = e.distractors.map((x) => (x && typeof x === 'object' && typeof x.whyWrong === 'string' ? { ...x, whyWrong: d(x.whyWrong) } : x));
+    out.enrichment = e;
+  }
+  return out;
+}
+
+export function validateRecalledQuestion(input) {
+  const doc = decodeRecalledText(input);
   need(only(doc, ['format', 'id', 'subject', 'label', 'recalledIn', 'stem', 'options', 'answerKey', 'explanation', 'questionImages', 'explanationImages', 'completeness', 'holdReason', 'concepts', 'enrichment']), 'keys');
   need(doc.format === RECALLED_QUESTION_FORMAT, 'format');
   need(typeof doc.id === 'string' && /^UPYQ-[0-9a-f]{6,34}$/.test(doc.id), 'id');

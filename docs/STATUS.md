@@ -9,6 +9,8 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-12 — One explanation, no technical footer, entities decoded at intake (ADR-211, Claude)
+- Branch `fix/explanation-and-intake-entities`. #603 (ADR-210) merged `eac3e64` on owner go-ahead and deployed. `npm test` 2,036/2,036 (new `tests/html-entities.test.js`), `npm run check`, Biome pass locally. Not yet checked on the owner's screen.
 ## 2026-12-12 — Desktop study layout fixes (ADR-210, Claude)
 - Branch `fix/desktop-study-layout`. #602 (ADR-209) merged as `05c6b70` on owner go-ahead and deployed. Owner desktop check found option gaps, broken confidence radios and "&gt;" in explanations; fixed. Desktop (1366px) before/after render checked with a static copy; not yet on the owner's screen.
 ## 2026-12-12 — Answer screen clarity + Biome lint (ADR-209, Claude)
