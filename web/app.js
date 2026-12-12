@@ -83,7 +83,8 @@ function home() {
     title: 'Some study information is unavailable.',
     detail: 'Part of your progress or review schedule did not load, usually because of a brief connection problem. Your saved answers are unaffected.',
     retry: { action: 'reload', label: 'Retry' },
-    links: [{ href: '/web/medical.html', label: 'Open Study →' }, { href: '/web/library.html', label: 'Open Library →' }]
+    // The Study Now card above already links to Study, so the way out here is Library.
+    links: [{ href: '/web/library.html', label: 'Open Library →' }]
   }) : '';
   // ADR-213: while loading, show the shape of the card instead of a "Loading…" line.
   const nextStep = state.loading
