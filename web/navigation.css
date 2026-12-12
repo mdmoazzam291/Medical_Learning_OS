@@ -281,6 +281,14 @@
   :root[data-surface-style="glass"] .mlos-header-top .mlos-master-item[data-active="true"],
   :root[data-surface-style="glass"] .mlos-header-top .mlos-master-item>button[aria-expanded="true"]{background:color-mix(in srgb,var(--soft) 38%,transparent)}
  }
+ /* ADR-212: cheaper glass blur on touch screens; placed before the reduced-transparency rule so that rule still wins. */
+ @media (hover:none) and (pointer:coarse){
+  :root[data-surface-style="glass"] .mlos-header-top::before,
+  :root[data-surface-style="glass"] .mlos-workspace-menu,
+  :root[data-surface-style="glass"] .mlos-account-menu,
+  :root[data-surface-style="glass"] .mlos-search-open .mlos-search{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  :root[data-surface-style="glass"] .mlos-header-top::before{transform:translateZ(0)}
+ }
  @media(prefers-reduced-transparency:reduce){
   :root[data-surface-style="glass"] .mlos-header-top{background:var(--nav-tint);border-color:var(--nav-edge);box-shadow:0 4px 18px #0001}
   :root[data-surface-style="glass"] .mlos-header-top::before{content:none}
@@ -440,10 +448,3 @@ body[data-nav-collapsed=true] .mlos-nav-pill{position:fixed;left:50%;bottom:calc
    glass header keeps its look with a much cheaper blur (32px + saturate is recomputed on every scroll frame and
    tap on phones and tablets), and sits on its own compositor layer. */
 a,button,input,label,select,summary,textarea,[role="button"],[role="tab"],[role="menuitem"]{touch-action:manipulation}
-@media (hover:none) and (pointer:coarse) and (prefers-reduced-transparency:no-preference){
- :root[data-surface-style="glass"] .mlos-header-top::before,
- :root[data-surface-style="glass"] .mlos-workspace-menu,
- :root[data-surface-style="glass"] .mlos-account-menu,
- :root[data-surface-style="glass"] .mlos-search-open .mlos-search{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
- :root[data-surface-style="glass"] .mlos-header-top::before{transform:translateZ(0)}
-}
