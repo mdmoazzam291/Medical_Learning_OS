@@ -436,3 +436,14 @@ body[data-nav-collapsed=true] .mlos-nav-pill{position:fixed;left:50%;bottom:calc
 .mlos-search-suggestions a span{font-size:.75rem;color:var(--muted)}
 .mlos-search-suggestions p{margin:6px 16px 0;font-size:.875rem;color:var(--muted)}
 @media (min-width:701px){.mlos-crumb,.mlos-resume,.mlos-nav-pill,#mlos-area-sheet,.mlos-search-suggestions{display:none!important}}
+/* ADR-212: tap responsiveness. "manipulation" removes the double-tap-zoom wait on controls. On touch screens the
+   glass header keeps its look with a much cheaper blur (32px + saturate is recomputed on every scroll frame and
+   tap on phones and tablets), and sits on its own compositor layer. */
+a,button,input,label,select,summary,textarea,[role="button"],[role="tab"],[role="menuitem"]{touch-action:manipulation}
+@media (hover:none) and (pointer:coarse){
+ :root[data-surface-style="glass"] .mlos-header-top::before,
+ :root[data-surface-style="glass"] .mlos-workspace-menu,
+ :root[data-surface-style="glass"] .mlos-account-menu,
+ :root[data-surface-style="glass"] .mlos-search-open .mlos-search{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+ :root[data-surface-style="glass"] .mlos-header-top::before{transform:translateZ(0)}
+}

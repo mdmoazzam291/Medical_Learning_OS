@@ -9,6 +9,8 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-12 — PWA taps, load speed, stuck Account refresh (ADR-212, Claude)
+- Branch `perf/pwa-tap-and-load`. #604 (ADR-211) merged `465c612` and deployed. `npm test` 2,036/2,036, `npm run check`, Biome, preparation browser check 8/8, built-bundle Chrome check pass. Not yet measured on the owner's iPhone/iPad.
 ## 2026-12-12 — One explanation, no technical footer, entities decoded at intake (ADR-211, Claude)
 - Branch `fix/explanation-and-intake-entities`. #603 (ADR-210) merged `eac3e64` on owner go-ahead and deployed. `npm test` 2,036/2,036 (new `tests/html-entities.test.js`), `npm run check`, Biome pass locally. Not yet checked on the owner's screen.
 ## 2026-12-12 — Desktop study layout fixes (ADR-210, Claude)

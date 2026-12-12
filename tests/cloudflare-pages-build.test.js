@@ -32,7 +32,8 @@ test('Cloudflare Pages bundle exposes only the explicit learner public surface',
 
     const rootIndex = await readFile(join(output, 'index.html'), 'utf8');
     const canonicalIndex = await readFile(join(repoRoot, 'web/index.html'), 'utf8');
-    assert.equal(rootIndex, canonicalIndex);
+    // ADR-212: the only build change to a page is the added modulepreload links.
+    assert.equal(rootIndex.replace(/<link rel="modulepreload" href="[^"]+">/g, ''), canonicalIndex);
 
     for (const forbidden of [
       '.env', '.env.example', 'package.json', 'render.yaml', 'docs/ARCHITECTURE.md',
@@ -52,7 +53,13 @@ test('Pages bundle preserves security headers and only the required static rewri
     const headers = await readFile(join(output, '_headers'), 'utf8');
     const redirects = await readFile(join(output, '_redirects'), 'utf8');
 
-    assert.match(headers, /Cache-Control: no-store/);
+    // ADR-212: public static files revalidate on every load; fonts and icons get a long cache.
+    assert.match(headers, /^\/\*\n  Cache-Control: no-cache$/m);
+    assert.doesNotMatch(headers, /no-store/);
+    assert.match(headers, /\/web\/fonts\/\*\n  ! Cache-Control\n  Cache-Control: public, max-age=2592000/);
+    const study = await readFile(join(output, 'web/medical.html'), 'utf8');
+    assert.match(study, /<link rel="modulepreload" href="\/web\/medical\.js">/);
+    assert.ok((study.match(/rel="modulepreload"/g) || []).length >= 10);
     assert.match(headers, /X-Content-Type-Options: nosniff/);
     assert.match(headers, /frame-ancestors 'none'/);
     assert.match(headers, /https:\/\/iyapppmeieqhflnzslao\.supabase\.co/);

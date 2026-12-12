@@ -11,8 +11,8 @@ Checked: 2026-12-04T20:55Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Deploy via the Supabase MCP tools or, for edge functions, the manual workflow `deploy-supabase-function.yml` (ADR-140, owner 2026-11-19); do not work around environment permission checks.
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 
-## Active task — explanation + intake entities (2026-12-12, Claude)
-- Checked 2026-12-12T07:55Z. #603 (ADR-210) merged `eac3e64` and deployed. Branch `fix/explanation-and-intake-entities`, ADR-211, no migration. Exact next action: CI → owner merges → owner checks a wrong answer (Full explanation collapsed, no footer). Open: slashed zero.
+## Active task — PWA taps + load speed (2026-12-12, Claude)
+- Checked 2026-12-12T09:30Z. #604 (ADR-211) merged `465c612`. Branch `perf/pwa-tap-and-load`, ADR-212, no migration. Exact next action: CI → owner merges → owner checks taps and loading in the installed app (after one reload so the new service worker activates). Open: slashed zero; full offline app shell (deferred: version-skew risk).
 
 ## Earlier — shared images + Library images (2026-12-12, Claude)
 - Checked 2026-12-11T22:10Z. #600 merged `e426143` (ADR-207). Branch `fix/shared-image-and-library-images`, ADR-208, no migration. Exact next action: CI → owner merges → device check (Library card shows question image; "Also used in" note).
