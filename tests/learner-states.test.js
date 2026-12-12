@@ -40,3 +40,12 @@ test('Home and Study use the shared blocks and no plain "Loading…" lines (ADR-
   // Learners never see raw error codes in Study notices.
   assert.doesNotMatch(study, /announce\('[^']*: ' \+ state\.error/);
 });
+
+test('skeletons use width classes, never inline styles (CSP style-src self)', async () => {
+  const { skeleton } = await import('../web/learner-states.js');
+  for (const shape of ['next-step', 'metrics', 'question', 'results']) {
+    const html = skeleton(shape, 'x');
+    assert.doesNotMatch(html, /style=/);
+    for (const m of html.matchAll(/skeleton-w(\d+)/g)) assert.ok([28, 35, 40, 55, 64, 70, 80, 85, 92, 96].includes(Number(m[1])), m[0]);
+  }
+});

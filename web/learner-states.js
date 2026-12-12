@@ -3,16 +3,17 @@
 
 const escape = text => String(text ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-const line = (width, extra = '') => '<span class="skeleton-line' + (extra ? ' ' + extra : '') + '" style="width:' + width + '"></span>';
+// Widths are classes, not inline styles: the site CSP (style-src 'self') blocks style attributes.
+const line = (width, extra = '') => '<span class="skeleton-line skeleton-w' + parseInt(width, 10) + (extra ? ' ' + extra : '') + '"></span>';
 const SHAPES = {
   // A "next step" card: eyebrow, heading, two lines of reason, one action button.
   'next-step': () => line('28%', 'skeleton-eyebrow') + line('70%', 'skeleton-heading') + line('92%') + line('64%') + '<span class="skeleton-button"></span>',
   // The three-number snapshot row (due reviews, attempts, questions).
-  metrics: () => '<span class="skeleton-metrics">' + [0, 1, 2].map(() => '<span>' + line('40%', 'skeleton-number') + line('70%') + '</span>').join('') + '</span>',
+  metrics: () => '<span class="skeleton-metric-row">' + [0, 1, 2].map(() => '<span>' + line('40%', 'skeleton-number') + line('70%') + '</span>').join('') + '</span>',
   // A saved session reopening: progress line, question stem, four options.
   question: () => line('35%', 'skeleton-eyebrow') + line('96%', 'skeleton-heading') + line('80%') + [0, 1, 2, 3].map(() => '<span class="skeleton-option"></span>').join(''),
   // Session results: three numbers and two lines.
-  results: () => '<span class="skeleton-metrics">' + [0, 1, 2].map(() => '<span>' + line('40%', 'skeleton-number') + line('70%') + '</span>').join('') + '</span>' + line('85%') + line('55%')
+  results: () => '<span class="skeleton-metric-row">' + [0, 1, 2].map(() => '<span>' + line('40%', 'skeleton-number') + line('70%') + '</span>').join('') + '</span>' + line('85%') + line('55%')
 };
 
 // label is read to screen readers (and stays in innerText for tests); the shapes are decorative.
