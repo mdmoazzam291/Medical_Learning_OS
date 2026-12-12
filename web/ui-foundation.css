@@ -305,8 +305,14 @@ body.mlos-app[data-admin-workspace="true"]{--page-top:108px}
 @media (min-width:1280px){.card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* Home: snapshot, NeuralVault and Exams. With two columns the snapshot takes the full row. */
 .home-cards{margin:0 0 var(--space-gap)}
-/* The snapshot's three numbers need the full row at every width; the two link cards share the row below. */
-@media (min-width:600px){.card-grid.home-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.home-cards>.learning-snapshot{grid-column:1 / -1}}
+@media (min-width:600px) and (max-width:1279.98px){.home-cards>.learning-snapshot{grid-column:1 / -1}}
+/* From 1280px the snapshot is one of three cards (ADR-217): its three numbers stack as rows
+   (number beside its label) instead of squeezing into three narrow columns with wrapped labels. */
+@media (min-width:1280px){
+  .home-cards>.learning-snapshot .metrics{grid-template-columns:minmax(0,1fr);gap:12px}
+  .home-cards>.learning-snapshot .metrics>div{display:flex;align-items:baseline;gap:12px;padding:0;border:0}
+  .home-cards>.learning-snapshot .metrics span{margin-top:0}
+}
 /* NMC Topics: topic cards in a grid; a card's references follow the card's own width. */
 #nmc-results{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-gap);align-items:start;margin:.6rem 0}
 #nmc-results>*{margin:0;min-width:0}

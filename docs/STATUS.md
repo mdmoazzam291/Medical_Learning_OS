@@ -12,7 +12,7 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 ## 2026-12-13 — Fixes from the signed-in site review (Claude)
 - Owner asked to implement the 13 December review change list safely. Branch `claude/apply-review-fixes` from `main` `5b6dfad`; only changes that need no owner decision and touch no file in open PRs #595 or #517.
 - Study answer screen: the options fieldset can shrink (`min-width:0`), so options no longer run under the explanation from 900px (seen live at 1366px); ADR-216's 900px two-column layout is kept. Answered, unpicked options keep a solid edge (fade by colour only, ADR-209).
-- Home: the snapshot numbers take the full row from 600px and the NeuralVault and Exams cards share the next row; card headings at 700; phone gap between stacked Study now buttons; Home eyebrow hidden on phones.
+- Home: from 1280px the snapshot keeps its third of the three-column row (ADR-217) and stacks its numbers as rows instead of three squeezed columns; card headings at 700; phone gap between stacked Study now buttons; Home eyebrow hidden on phones.
 - Navigation: the shell is inserted after "Skip to content", so the skip link is the first Tab stop, and it sits above the fixed header when focused; menu chevrons are hidden from screen readers (`content:'›' / ''`).
 - NeuralVault shows "Loading concepts…" and "(…)" instead of an empty Vault while the index loads; Vault and Exams use the shared container width; Exams drops the "M08" badge and the learner's email from its heading.
 - `scripts/serve.js`: unknown addresses get an HTML 404 page (Content-Type, CSP, no inline style) instead of a bare body the browser downloaded.
