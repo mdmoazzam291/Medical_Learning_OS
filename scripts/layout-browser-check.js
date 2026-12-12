@@ -132,6 +132,35 @@ async function measure(page) {
   });
 }
 
+// Phone landscape (short height): type stays capped, so body ≤16px, h1 ≤24px, h2 ≤20px and the
+// question stem ≤18px whatever the width-based tokens would give an 844px-wide screen.
+async function shortHeightType(page) {
+  return page.evaluate(() => {
+    const shown = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !el.closest('[hidden]'); };
+    const largest = selector => Math.max(0, ...[...document.querySelectorAll(selector)].filter(shown).map(el => parseFloat(getComputedStyle(el).fontSize)));
+    return { body: parseFloat(getComputedStyle(document.body).fontSize), h1: largest('main h1'), h2: largest('main h2'), stem: largest('.study legend, .exam-question legend') };
+  });
+}
+
+// Study at 844×390: the stem and at least two options sit between the fixed top bar and any fixed bottom bar.
+async function aboveFold(page) {
+  return page.evaluate(() => {
+    let top = 0; let bottom = innerHeight;
+    for (const el of document.querySelectorAll('body *')) {
+      const cs = getComputedStyle(el);
+      if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden') continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < innerWidth / 2 || !r.height) continue;
+      if (r.top <= 1 && r.bottom < innerHeight / 2) top = Math.max(top, r.bottom);
+      else if (r.bottom >= innerHeight - 1 && r.top > innerHeight / 2) bottom = Math.min(bottom, r.top);
+    }
+    const inView = el => { const r = el.getBoundingClientRect(); return r.height > 0 && r.top >= top - 1 && r.bottom <= bottom + 1; };
+    const stem = document.querySelector('.study legend');
+    const options = [...document.querySelectorAll('.study .option')].filter(inView).length;
+    return { stem: !!stem && inView(stem), options, top: Math.round(top), bottom: Math.round(bottom) };
+  });
+}
+
 async function focusCheck(page) {
   await page.evaluate(() => { document.activeElement?.blur?.(); window.scrollTo(0, 0); });
   for (let i = 0; i < 2; i++) await page.keyboard.press('Tab');
@@ -168,6 +197,17 @@ try {
         if (m.overflow > 1) fail(where, 'scrolls sideways by ' + m.overflow + 'px');
         if (m.widestCh > 76) fail(where, 'text line is ' + m.widestCh + ' characters wide ("' + m.widestText + '…")');
         if (cspBlocked.length) fail(where, 'CSP blocked an inline style: ' + cspBlocked[0]);
+        if (name === 'phone-landscape') {
+          const type = await shortHeightType(page);
+          row.type = type;
+          const caps = { body: 16, h1: 24, h2: 20, stem: 18 };
+          for (const [key, cap] of Object.entries(caps)) if (type[key] > cap + 0.5) fail(where, key + ' text is ' + type[key] + 'px; short-height cap is ' + cap + 'px');
+          if (def.id === 'study-question') {
+            const fold = await aboveFold(page);
+            row.fold = fold;
+            if (!fold.stem || fold.options < 2) fail(where, 'question stem ' + (fold.stem ? 'and ' : 'not visible; ') + fold.options + ' option(s) visible without scrolling between ' + fold.top + 'px and ' + fold.bottom + 'px (need the stem and 2)');
+          }
+        }
         if (!zoom) {
           const file = join(outDir, def.id + '-' + name + '.png');
           await page.screenshot({ path: file, fullPage: false, animations: 'disabled' });
@@ -216,4 +256,4 @@ if (failures.length) {
   console.error('Layout check failed:\n- ' + failures.join('\n- '));
   process.exit(1);
 }
-console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP and reduce motion. Screenshots in ' + outDir);
+console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps and Study above the fold at 844×390. Screenshots in ' + outDir);
