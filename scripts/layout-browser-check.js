@@ -161,6 +161,22 @@ async function aboveFold(page) {
   });
 }
 
+// ADR-215: which navigation each size gets. Phone portrait: bottom tab bar. Phone landscape: one
+// slim top bar (≤48px) with icon-only workspace links. Tablet and desktop: top bar, no tab bar.
+async function navigationShape(page) {
+  return page.evaluate(() => {
+    const header = document.querySelector('.mlos-header');
+    const tabbar = document.querySelector('.mlos-tabbar');
+    const links = [...document.querySelectorAll('.mlos-header [data-master]')];
+    return {
+      layout: document.body.dataset.navigationLayout || '',
+      headerHeight: header ? Math.round(header.getBoundingClientRect().height) : 0,
+      tabbar: Boolean(tabbar) && getComputedStyle(tabbar).display !== 'none',
+      iconOnly: links.length > 0 && links.every(a => getComputedStyle(a.querySelector('span')).display === 'none' && Boolean(a.getAttribute('aria-label')))
+    };
+  });
+}
+
 async function focusCheck(page) {
   await page.evaluate(() => { document.activeElement?.blur?.(); window.scrollTo(0, 0); });
   for (let i = 0; i < 2; i++) await page.keyboard.press('Tab');
@@ -197,6 +213,13 @@ try {
         if (m.overflow > 1) fail(where, 'scrolls sideways by ' + m.overflow + 'px');
         if (m.widestCh > 76) fail(where, 'text line is ' + m.widestCh + ' characters wide ("' + m.widestText + '…")');
         if (cspBlocked.length) fail(where, 'CSP blocked an inline style: ' + cspBlocked[0]);
+        if (def.signedIn !== false && !zoom) {
+          const nav = await navigationShape(page);
+          row.nav = nav;
+          if (name === 'phone-portrait' && (nav.layout !== 'phone' || !nav.tabbar)) fail(where, 'phone portrait should keep the bottom tab bar (layout ' + nav.layout + ', tab bar ' + nav.tabbar + ')');
+          if (name === 'phone-landscape' && (nav.layout !== 'top' || nav.tabbar || nav.headerHeight > 48 || !nav.iconOnly)) fail(where, 'phone landscape should have one slim top bar ≤48px with icon-only links (layout ' + nav.layout + ', header ' + nav.headerHeight + 'px, tab bar ' + nav.tabbar + ', icon-only ' + nav.iconOnly + ')');
+          if (!name.startsWith('phone') && (nav.layout !== 'top' || nav.tabbar)) fail(where, 'tablet and desktop should use top navigation with no bottom bar (layout ' + nav.layout + ', tab bar ' + nav.tabbar + ')');
+        }
         if (name === 'phone-landscape') {
           const type = await shortHeightType(page);
           row.type = type;
@@ -256,4 +279,4 @@ if (failures.length) {
   console.error('Layout check failed:\n- ' + failures.join('\n- '));
   process.exit(1);
 }
-console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps and Study above the fold at 844×390. Screenshots in ' + outDir);
+console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study above the fold at 844×390 and navigation shape per size. Screenshots in ' + outDir);

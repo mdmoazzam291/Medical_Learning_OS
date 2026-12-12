@@ -77,7 +77,7 @@ try {
       await page.evaluate(async admin => {
         const { navigationMarkup } = await import('/web/navigation-view.js');
         const prefs = JSON.parse(localStorage.getItem('mlos-navigation-v1'));
-        document.getElementById('mlos-navigation').innerHTML = navigationMarkup({ master: admin ? 'admin' : 'home', section: '', prefs, isAdmin: admin, signedIn: true, phone: innerWidth <= 700 });
+        document.getElementById('mlos-navigation').innerHTML = navigationMarkup({ master: admin ? 'admin' : 'home', section: '', prefs, isAdmin: admin, signedIn: true, phone: innerWidth < 600 });
       }, isAdmin);
       const paint = await page.evaluate(brandPaint);
       assert.deepEqual(paint.main, paint.accent); assert.ok(paint.contrast >= 3); checks++;

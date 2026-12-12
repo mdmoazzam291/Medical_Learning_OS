@@ -8,7 +8,9 @@ import { cloudConfig } from '/web/cloud-config.js';
 import '/web/phone-navigation.js';
 const store = preferenceStore();
 const navigationAuth = createSupabaseAuth(cloudConfig);
-let compact = innerWidth <= 1050, phone = innerWidth <= 700, drawerOpen = false;
+// ADR-215: the same width ranges as the CSS (ADR-214). Phone below 600px; small tablet 600–899px.
+const isPhoneWidth = () => innerWidth < 600, isCompactWidth = () => innerWidth < 900;
+let compact = isCompactWidth(), phone = isPhoneWidth(), drawerOpen = false;
 let workspaceOpener = null, workspaceMaster = null, workspaceReturnFocus = null;
 let navigationUser = navigationAuth.currentUser();
 const expanded = () => compact ? drawerOpen : prefs.expanded;
@@ -274,7 +276,7 @@ function syncRoute(event) {
 for (const event of ['mlos:route', 'popstate', 'hashchange']) window.addEventListener(event, syncRoute);
 window.addEventListener('mlos:preferences', event => { const next = event.detail?.prefs ? store.write(event.detail.prefs) : store.read(); if (JSON.stringify(next) !== JSON.stringify(prefs)) { prefs = next; render(); } });
 window.addEventListener('resize', () => {
-  const next = innerWidth <= 1050, nextPhone = innerWidth <= 700;
+  const next = isCompactWidth(), nextPhone = isPhoneWidth();
   if (next === compact && nextPhone === phone) { closeWorkspaceMenu(true); return; }
   const adminDrawer = phone && drawerOpen && identity.master === 'admin' && isAdmin;
   const returnMaster = workspaceMaster || (adminDrawer ? 'admin' : null), returnFocus = Boolean(workspaceOpener) || adminDrawer;
