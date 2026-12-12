@@ -11,11 +11,17 @@ Checked: 2026-12-12T13:40Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Deploy via the Supabase MCP tools or, for edge functions, the manual workflow `deploy-supabase-function.yml` (ADR-140, owner 2026-11-19); do not work around environment permission checks.
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 
-## Active task — responsive learner pages, step 3 of 5: Study (2026-12-12, Claude)
+## Active task — responsive learner pages, step 4 of 5: Home, Library, NeuralVault, NMC Topics (2026-12-12, Claude)
+- Step 3 (ADR-216) merged as #609 `f904af1` on the owner's explicit "Merge if safe and move to next" after CI passed.
+- Step 4 (ADR-217): branch `feat/responsive-home-library` from `f904af1`. `.card-grid` (1/2/3 columns at 600/1280px) in `web/ui-foundation.css`; Home (`web/app.js`) wraps snapshot + NeuralVault + Exams in `card-grid home-cards` and `main.home-page`; NMC `#nmc-results` grid, page 1440px from 1280px, `.nmc-topic` container query for references; Vault side by side from 1280px (`VAULT_SIDE_BY_SIDE` in `web/vault.js`), list container query; `--page-top` sticky offsets (NMC search, Library panes, Vault list, note headings).
+- Tests: `tests/responsive-cards-layout.test.js`; layout check `pageShape()` per size; Vault, Vault drafts and UX journey browser checks open the concept browser below 1280px.
+- Exact next action: CI (check, browser incl. layout check, Workers Builds) → owner reviews and merges (only on an explicit go-ahead naming this PR) → start step 5 (Account section menu at the side from 900px; Exam timer and navigator always visible, navigator as a bottom sheet on phone).
+
+## Earlier — responsive learner pages, step 3 of 5: Study (2026-12-12, Claude; #609 merged `f904af1`)
 - Step 2 (ADR-215) merged as #608 `cb69567` on the owner's explicit "Merge if safe" after CI passed; production deploy passed.
 - Step 3 (ADR-216): branch `feat/responsive-study` from `cb69567`. `web/medical.js`: `.study-question` wraps images + fieldset, `.study-check-bar` wraps Check answer, `.study-cues` wraps revision cues, form gets `study-answered`; image "Open image larger" button + tap on image opens a `<dialog class="media-viewer">`; resume skeleton/error use `study-active-page`. `web/ui-foundation.css` ADR-216 block after the ADR-213 block: 48px options, phone sticky bar (60px + safe inset above the tab bar, 0 when the tab bar is collapsed), ≥900px two-column grid `minmax(0,var(--measure))` ×2, page `max-width:min(1440px, 140ch + 12rem)`.
 - Tests: `tests/study-responsive-layout.test.js`; layout check `studyShape()` per size plus an image viewer scenario at 390×844 (synthetic 4×3 PNG routed from the Supabase host).
-- Exact next action: CI (check, browser incl. layout check, Workers Builds) → owner reviews and merges (only on an explicit go-ahead naming this PR) → start step 4 (Home, Library, NeuralVault, NMC Topics).
+- Outcome: CI passed (check, browser incl. layout check, Workers Builds); merged on the owner's go-ahead.
 
 ## Earlier — responsive learner pages, step 2 of 5: navigation (2026-12-12, Claude; #608 merged `cb69567`)
 - Step 1 (ADR-214) merged as #607 `27fb61c` and deployed; the owner kept it live (they had meant to merge after step 2; confirm the exact PR and timing before any future merge).

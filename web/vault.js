@@ -47,6 +47,10 @@ const initialEntryContext = initialParams.get('from') === 'study-now' && initial
   ? { source: 'study-now', conceptId: initialConceptId, reason: initialEntryReason }
   : null;
 
+// ADR-217: the concept list and the note sit side by side from 1280px wide; below that the list
+// is a collapsible block above the note that starts closed and closes again when a concept is picked.
+const VAULT_SIDE_BY_SIDE = '(min-width: 1280px)';
+
 let state = {
   user: auth.currentUser(),
   loading: false,
@@ -56,7 +60,7 @@ let state = {
   entryContext: initialEntryContext,
   correctionTarget: initialCorrectionTarget,
   detail: null,
-  conceptBrowserOpen: window.matchMedia('(min-width: 600px)').matches,
+  conceptBrowserOpen: window.matchMedia(VAULT_SIDE_BY_SIDE).matches,
   searchQuery: '',
   searchResults: null,
   busy: false,
@@ -350,7 +354,7 @@ root.addEventListener('click', event => {
 
   if (target.dataset.action === 'select-concept') {
     if (state.busy) return;
-    if (!window.matchMedia('(min-width: 600px)').matches) state.conceptBrowserOpen = false;
+    if (!window.matchMedia(VAULT_SIDE_BY_SIDE).matches) state.conceptBrowserOpen = false;
     loadDetail(target.dataset.conceptId, true);
   }
 

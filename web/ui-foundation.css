@@ -290,3 +290,47 @@ body.mlos-app .account-page .page-heading [data-action="signout"]{background:tra
   #medical-app .options{gap:8px}
   .study-active-page .option,.exam-question .option{min-height:48px;padding:8px 12px}
 }
+
+/* ADR-217 — Home, Library, NeuralVault and NMC Topics at every size (responsive step 4).
+   Card grids: 1 column on phones, 2 from 600px, 3 from 1280px. Where a card's own width decides its
+   inside (the Vault concept list, an NMC topic's references), a container query reads that width.
+   Wide screens add columns, never longer lines: reading text keeps --measure.
+   Sticky panels and jump targets sit below the fixed top bar (--page-top) instead of fixed pixels. */
+:root{--page-top:56px}
+body.mlos-app[data-admin-workspace="true"]{--page-top:108px}
+@media (max-height:500px) and (orientation:landscape){
+  :root{--page-top:48px}
+  body.mlos-app[data-admin-workspace="true"]{--page-top:100px}
+}
+.card-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-gap);align-items:stretch}
+.card-grid>*{margin:0;min-width:0}
+@media (min-width:600px){.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1280px){.card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Home: snapshot, NeuralVault and Exams. With two columns the snapshot takes the full row. */
+.home-cards{margin:0 0 var(--space-gap)}
+@media (min-width:600px) and (max-width:1279.98px){.home-cards>.learning-snapshot{grid-column:1 / -1}}
+/* NMC Topics: topic cards in a grid; a card's references follow the card's own width. */
+#nmc-results{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-gap);align-items:start;margin:.6rem 0}
+#nmc-results>*{margin:0;min-width:0}
+#nmc-results>:not(.nmc-topic){grid-column:1 / -1}
+.nmc-topic{container-type:inline-size}
+.nmc-references{grid-template-columns:minmax(0,1fr)}
+@container (min-width:440px){.nmc-references{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:600px){#nmc-results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1280px){#nmc-results{grid-template-columns:repeat(3,minmax(0,1fr))}.nmc-page{max-width:var(--container)}}
+.nmc-filters{top:var(--page-top)}
+/* NeuralVault: concept list and note side by side from 1280px; below that the list is a
+   collapsible block above the note, and its concepts flow into as many columns as fit. */
+.vault-index{container:vault-index / inline-size}
+.vault-concept-list{grid-template-columns:minmax(0,1fr)}
+@container vault-index (min-width:520px){.vault-concept-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container vault-index (min-width:860px){.vault-concept-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1279.98px){
+  .vault-layout{grid-template-columns:minmax(0,1fr)}
+  .vault-index{position:static;max-height:none;overflow:visible}
+}
+@media (min-width:1280px){.vault-index{top:calc(var(--page-top) + 16px);max-height:calc(100dvh - var(--page-top) - 32px)}}
+.vault-detail [id]{scroll-margin-top:calc(var(--page-top) + 16px)}
+/* Library: the explorer and context panes stay below the top bar while they stick. */
+.cw-explorer,.cw-context{top:calc(var(--page-top) + 16px);max-height:calc(100dvh - var(--page-top) - 32px)}
+.canonical-note-content .canonical-note-heading{scroll-margin-top:calc(var(--page-top) + 16px)}
