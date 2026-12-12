@@ -19,6 +19,6 @@ test('Exam Mode puts the active question before the palette on mobile/tablet and
   const css = await read('web/ui-foundation.css');
   assert.match(exam, /id="exam-palette"/);
   assert.match(exam, /class="secondary action-link exam-palette-jump" href="#exam-palette"/);
-  assert.match(css, /@media \(max-width:900px\)\{[^}]*\.exam-question\{order:-1\}/s);
+  assert.match(css, /@media \(max-width:899\.98px\)\{[^}]*\.exam-question\{order:-1\}/s);
   assert.match(css, /\.exam-palette\{max-height:240px;overflow-y:auto/);
 });

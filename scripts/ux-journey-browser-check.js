@@ -126,9 +126,9 @@ try {
     await page.goto(origin + '/web/vault.html?concept=' + encodeURIComponent(conceptId));
     await page.getByRole('heading', { name: concepts[0].label, exact: true }).waitFor();
     slowAlternate = new Promise(resolve => { releaseAlternate = resolve; });
-    if (width <= 800) await page.locator('#vault-concept-browser > summary').click();
+    if (width < 600) await page.locator('#vault-concept-browser > summary').click();
     await page.getByRole('button', { name: concepts[1].label, exact: false }).click();
-    if (width <= 800) await page.locator('#vault-concept-browser > summary').click();
+    if (width < 600) await page.locator('#vault-concept-browser > summary').click();
     await page.getByRole('button', { name: concepts[0].label, exact: false }).click();
     await page.getByRole('heading', { name: concepts[0].label, exact: true }).waitFor();
     const delayedResponse = page.waitForResponse(response => response.url().endsWith('/vault/concepts/' + encodeURIComponent(alternateId)));

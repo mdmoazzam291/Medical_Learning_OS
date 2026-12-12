@@ -56,7 +56,7 @@ let state = {
   entryContext: initialEntryContext,
   correctionTarget: initialCorrectionTarget,
   detail: null,
-  conceptBrowserOpen: window.matchMedia('(min-width: 801px)').matches,
+  conceptBrowserOpen: window.matchMedia('(min-width: 600px)').matches,
   searchQuery: '',
   searchResults: null,
   busy: false,
@@ -350,7 +350,7 @@ root.addEventListener('click', event => {
 
   if (target.dataset.action === 'select-concept') {
     if (state.busy) return;
-    if (!window.matchMedia('(min-width: 801px)').matches) state.conceptBrowserOpen = false;
+    if (!window.matchMedia('(min-width: 600px)').matches) state.conceptBrowserOpen = false;
     loadDetail(target.dataset.conceptId, true);
   }
 

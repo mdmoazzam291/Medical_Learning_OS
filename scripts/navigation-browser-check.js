@@ -846,7 +846,8 @@ try {
           primary: getComputedStyle(document.documentElement).getPropertyValue('--forest').trim(),
           overflow: document.documentElement.scrollWidth > innerWidth
         }));
-        assert.deepEqual(actual, { palette, bg: background, ink, primary, overflow: false }, destination + ' ' + palette);
+        const wide = actual.overflow ? await page.evaluate(() => [...document.querySelectorAll('body *')].filter(node => node.getBoundingClientRect().right > innerWidth + 1).slice(-6).map(node => node.tagName.toLowerCase() + (node.id ? '#' + node.id : '') + (typeof node.className === 'string' && node.className ? '.' + node.className.trim().split(/\s+/).join('.') : '') + ' right=' + Math.round(node.getBoundingClientRect().right))) : [];
+        assert.deepEqual(actual, { palette, bg: background, ink, primary, overflow: false }, destination + ' ' + palette + ' at ' + width + 'px' + (wide.length ? ' widest: ' + wide.join(', ') : ''));
         if (destination === '/') assert.ok((await page.locator('.hero').first().evaluate(node => getComputedStyle(node).backgroundImage)).includes(firstStop));
       }
       await go(origin + '/web/workspace.html?master=account&section=preferences');

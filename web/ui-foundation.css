@@ -4,19 +4,67 @@
 @font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url("/web/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2")}
 @font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url("/web/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2")}
 
-:root{--font:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--measure:70ch;font-family:var(--font);font-size:16px}
+/* ADR-214 — Layout tokens. Four width ranges replace the old ad-hoc breakpoints in every
+   stylesheet except navigation.css (its own step). CSS cannot name a media query yet, so
+   every sheet writes these exact values:
+     phone                          <600px     @media (max-width:599.98px)
+     small tablet                   600–899px  @media (min-width:600px) and (max-width:899.98px)
+     large tablet / small laptop    900–1279px @media (min-width:900px) and (max-width:1279.98px)
+     desktop                        ≥1280px    @media (min-width:1280px)
+     short height (phone landscape)            @media (max-height:500px)
+   "Up to" a range uses max-width:599.98px / 899.98px / 1279.98px ("from" uses 600/900/1280px).
+   Type and spacing are fluid between 390px and 1280–1440px, so they need no breakpoints.
+   Wide screens get more columns, never longer lines: reading text stays within --measure. */
+:root{
+  --font:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --measure:70ch;
+  --container:1440px;
+  /* Type: body 16→18px, h1 24→36px, h2 20→28px (390px → 1280px wide); small text never below 14px. */
+  --text-body:clamp(1rem,.945rem + .225vw,1.125rem);
+  --text-h1:clamp(1.5rem,1.171rem + 1.348vw,2.25rem);
+  --text-h2:clamp(1.25rem,1.031rem + .899vw,1.75rem);
+  --text-small:.875rem;
+  /* Spacing (390px → 1440px wide): page sides 16→40px, page top/bottom 16→28px,
+     card padding 16→28px, hero padding 24→44px, gaps 12→20px. */
+  --space-page:clamp(1rem,.444rem + 2.286vw,2.5rem);
+  --space-page-block:clamp(1rem,.721rem + 1.143vw,1.75rem);
+  --space-card:clamp(1rem,.721rem + 1.143vw,1.75rem);
+  --space-hero:clamp(1.5rem,1.036rem + 1.905vw,2.75rem);
+  --space-gap:clamp(.75rem,.564rem + .762vw,1.25rem);
+  /* Notches, the home indicator and landscape side insets (pages set viewport-fit=cover). */
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-right:env(safe-area-inset-right,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px);
+  font-family:var(--font);
+  font-size:100%
+}
 body,button,input,select,textarea{font-family:var(--font)}
 h1,h2,h3,h4,.hero h2,.session-card,.cw-concept-heading h2{font-family:var(--font)}
 /* Numbers line up in stats and counts. */
 strong,.metrics,.schedule-count{font-variant-numeric:tabular-nums}
 
+/* Fluid type: page-specific sizes (set with a class) still win over these defaults. */
+body{font-size:var(--text-body)}
+h1{font-size:var(--text-h1)}
+h2{font-size:var(--text-h2)}
+
+/* Page container and fluid spacing. Side insets keep content clear of a landscape notch;
+   fixed bars draw their own background into the inset with a transparent border. */
+body{padding-left:var(--safe-left);padding-right:var(--safe-right)}
+.mlos-header,.mlos-tabbar{border-left:var(--safe-left) solid transparent;border-right:var(--safe-right) solid transparent}
+main{max-width:var(--container);padding:var(--space-page-block) var(--space-page) calc(var(--space-page-block) + 12px)}
+.panel{padding:var(--space-card)}
+.hero{padding:var(--space-hero);gap:var(--space-gap)}
+.two-column{gap:var(--space-gap)}
+
 /* iPhone Safari zooms into any text field below 16px. */
 input,select,textarea,input[type=search]{font-size:16px!important}
 
-/* Small labels stay readable: 12px floor, calmer letter-spacing. */
-.eyebrow,.cw-eyebrow,.account-kicker{font-size:.75rem!important;letter-spacing:.08em}
-small,.muted{font-size:.875rem}
-.badge{font-size:.75rem}
+/* Small labels stay readable: 14px floor, calmer letter-spacing. */
+.eyebrow,.cw-eyebrow,.account-kicker{font-size:var(--text-small)!important;letter-spacing:.08em}
+small,.muted{font-size:var(--text-small)}
+.badge{font-size:var(--text-small)}
 
 /* Reading measure: running text never stretches past ~70 characters. */
 main p,.library-note-body,.vault-markdown,.canonical-note-body,.policy-page li{max-width:var(--measure)}
@@ -32,9 +80,9 @@ a.text-button,.study-entry-topbar a,.vault-topbar a,.library-intro+p a,.workspac
 .learning-snapshot .metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
 .learning-snapshot .metrics>div{min-width:0}
 .learning-snapshot .metrics span{font-size:.875rem;margin-top:4px}
-@media (max-width:700px){
+@media (max-width:599.98px){
   .learning-snapshot .metrics strong{font-size:1.375rem}
-  .learning-snapshot .metrics span{font-size:.75rem}
+  .learning-snapshot .metrics span{font-size:var(--text-small)}
   .learning-snapshot .metrics>div{border-left:0!important;padding-left:0!important}
   .hero.study-next .action-link,.hero.study-next a.button,.hero.study-next>div>a{width:100%;justify-content:center}
 }
@@ -50,14 +98,14 @@ a.text-button,.study-entry-topbar a,.vault-topbar a,.library-intro+p a,.workspac
 .preparation-focus{padding-top:12px;padding-bottom:12px}
 .cw-concept-heading{padding-bottom:4px}
 .cw-concept-heading small{display:none}
-@media (max-width:700px){
+@media (max-width:599.98px){
   .library-actions>button{flex:1 1 calc(50% - 10px)}
   .library-actions>a{flex-basis:100%}
 }
 
 /* Vault: the concept index only sticks when the screen is tall enough to hold it. */
 @media (max-height:700px){.vault-index{position:static!important;max-height:none!important}}
-@media (max-height:700px) and (min-width:801px){.cw-explorer,.cw-context{position:static!important;max-height:none!important}}
+@media (max-height:700px) and (min-width:900px){.cw-explorer,.cw-context{position:static!important;max-height:none!important}}
 
 /* Navigation: submenu arrows recede until hovered or focused. */
 .mlos-master-item>button{opacity:.55}
@@ -65,14 +113,14 @@ a.text-button,.study-entry-topbar a,.vault-topbar a,.library-intro+p a,.workspac
 
 /* Phone landscape: shorter header leaves room for content. */
 @media (max-height:500px) and (orientation:landscape){
-  .page-heading h1,main>h1{font-size:1.75rem;margin:6px 0}
+  .page-heading h1,main>h1{font-size:var(--text-h1);margin:6px 0}
   .page-heading p,.library-intro{margin:4px 0}
 }
 
 /* ADR-154 — Phone: "Search & filters" opens as a bottom sheet over the page,
    so concept notes are not pushed down. Tap the sheet's header to close. */
-@media (max-width:700px){
-  details.cw-filter-disclosure[open]{position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:80vh;overflow:auto;margin:0;background:var(--surface);border-radius:18px 18px 0 0;border:1px solid var(--line);padding:0 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -12px 32px rgba(0,0,0,.18)}
+@media (max-width:599.98px){
+  details.cw-filter-disclosure[open]{position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:80dvh;overflow:auto;margin:0;background:var(--surface);border-radius:18px 18px 0 0;border:1px solid var(--line);padding:0 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -12px 32px rgba(0,0,0,.18)}
   details.cw-filter-disclosure[open]>summary{position:sticky;top:0;z-index:1;background:var(--surface);font-weight:700;justify-content:space-between}
   details.cw-filter-disclosure[open]>summary::after{content:"Done";margin-left:auto;padding:6px 14px;border-radius:999px;background:var(--forest);color:var(--surface);font-size:.875rem}
   details.cw-filter-disclosure[open]>summary{display:flex;align-items:center}
@@ -103,12 +151,12 @@ body.mlos-app .vault-topbar a.text-button{display:none}
 
 /* Compact signed-in utility footer: keep all policy links visible and accessible,
    without the tall marketing block on active study/vault/exam workspaces. */
-body.mlos-app[data-public-navigation="false"] .public-policy-footer{max-width:1260px;padding:10px 24px 16px;font-size:.75rem;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px}
+body.mlos-app[data-public-navigation="false"] .public-policy-footer{max-width:var(--container);padding:10px 24px 16px;font-size:var(--text-small);color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px}
 body.mlos-app[data-public-navigation="false"] .public-policy-footer p{margin:0;font-size:inherit;color:var(--muted)}
 body.mlos-app[data-public-navigation="false"] .public-policy-footer nav{margin:0;gap:0 14px;align-items:center}
 body.mlos-app[data-public-navigation="false"] .public-policy-footer nav a{color:var(--muted);text-decoration:none}
 body.mlos-app[data-public-navigation="false"] .public-policy-footer nav a:hover{color:var(--ink);text-decoration:underline}
-@media (max-width:700px){
+@media (max-width:599.98px){
   body.mlos-app[data-public-navigation="false"] .public-policy-footer{padding:10px 16px 14px;gap:4px 12px}
   body.mlos-app[data-public-navigation="false"] .public-policy-footer nav{display:flex;flex-wrap:wrap;gap:0 14px}
 }
@@ -120,7 +168,11 @@ body.mlos-app[data-public-navigation="false"] .public-policy-footer nav a:hover{
 body.mlos-app .account-quick-links,
 body.mlos-app>footer.account-page:not([data-public-policies]){display:none}
 body.mlos-app .account-page .page-heading [data-action="signout"]{background:transparent;border:0;color:var(--muted);padding:6px 10px;font-weight:500}
-@media (max-width:700px){body.mlos-app .account-page .page-heading [data-action="signout"]{display:none}}
+@media (max-width:599.98px){body.mlos-app .account-page .page-heading [data-action="signout"]{display:none}}
+/* A heading beside its badges wraps under them instead of pushing the page sideways. */
+.section-heading{flex-wrap:wrap}
+.section-heading>*{min-width:0}
+@media (max-width:599.98px){.badge{max-width:100%;white-space:normal;overflow-wrap:anywhere}}
 .account-jump-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .account-jump-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:.875rem;font-weight:600;text-decoration:none}
 .account-jump-nav a:hover{background:var(--soft)}
@@ -138,19 +190,21 @@ body.mlos-app .account-page .page-heading [data-action="signout"]{background:tra
 .study-progress-count{font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
 .study-progress-track{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
 .study-progress-fill{display:block;height:100%;border-radius:999px;background:var(--forest);transition:width .2s ease}
+/* Progress fill widths in 5% steps for the Study bar and the phone resume bar (classes, because the CSP blocks style attributes). */
+.progress-width-0{width:0%}.progress-width-5{width:5%}.progress-width-10{width:10%}.progress-width-15{width:15%}.progress-width-20{width:20%}.progress-width-25{width:25%}.progress-width-30{width:30%}.progress-width-35{width:35%}.progress-width-40{width:40%}.progress-width-45{width:45%}.progress-width-50{width:50%}.progress-width-55{width:55%}.progress-width-60{width:60%}.progress-width-65{width:65%}.progress-width-70{width:70%}.progress-width-75{width:75%}.progress-width-80{width:80%}.progress-width-85{width:85%}.progress-width-90{width:90%}.progress-width-95{width:95%}.progress-width-100{width:100%}
 .study-active-page .panel.study{margin-top:0}
 .study-active-page .study fieldset{margin:10px 0 22px}
 .study-meta-footer{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
 .study-meta-footer p{margin:4px 0}
 .exam-topbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .exam-palette-jump{display:none}
-@media (max-width:900px){
+@media (max-width:899.98px){
   .exam-question{order:-1}
   .exam-palette{max-height:240px;overflow-y:auto;scroll-margin-top:90px}
   .exam-palette-jump{display:inline-flex;font-size:.875rem;padding:8px 12px}
   .exam-topbar .exam-topbar-actions{grid-column:1/-1;justify-content:space-between}
 }
-@media (max-width:700px){
+@media (max-width:599.98px){
   .study-active-page .option,.exam-question .option{min-height:56px;padding:12px 14px}
   .study-progress-bar .study-task-tag{display:none}
 }
@@ -172,3 +226,31 @@ body.mlos-app .account-page .page-heading [data-action="signout"]{background:tra
 .state-block h2{margin-top:0}
 .state-block-error{border-left:4px solid var(--danger)}
 .state-block-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px}
+
+/* ADR-214: "Reduce motion" turns off animation and smooth scrolling everywhere, not only per component.
+   Focus stays visible: the outline is never removed, only recoloured by page sheets. */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* ADR-214: phones in landscape (short height) give the content the height. The width-based
+   type tokens would otherwise reach near-desktop sizes on an 844px-wide, 390px-tall phone,
+   so type is capped here: body 16px, h1 24px, h2 20px, question stem 18px. Page headings that
+   set their own size are listed so the cap holds for them too. */
+@media (max-height:500px){
+  :root{--text-body:1rem;--text-h1:1.5rem;--text-h2:1.25rem}
+  main{padding-top:max(8px,var(--safe-top));padding-bottom:12px}
+  .panel{padding:var(--space-gap)}
+  .guest-page h1,.vault-concept-heading h1,.mlos-app .page-heading h1,.consumer-plans h1,.policy-main h1{font-size:var(--text-h1)}
+  .hero h2,.public-home .hero h2,.mlos-app .hero h2,.cw-concept-heading h2,.home-shell .study-next h2,.study-entry-card h2,.vault-reading h2,.countdown h2,.policy-main h2,#medical-app .answer-outcome h2{font-size:var(--text-h2)}
+  .study legend,.exam-question legend{font-size:1.125rem;line-height:1.4;margin-bottom:10px}
+  /* Study: a one-line progress row and compact options, so the stem and two options fit above the fold. */
+  .mlos-app .study-active-page,.study-active-page{padding-top:max(8px,var(--safe-top))}
+  .study-progress-bar{flex-wrap:nowrap;gap:8px;margin:0 0 6px}
+  .study-progress-bar .text-button{padding:4px 8px}
+  .study-progress-bar .study-task-tag{display:none}
+  .study-progress-meta{gap:4px}
+  .study-active-page .study fieldset{margin:4px 0 12px}
+  #medical-app .options{gap:8px}
+  .study-active-page .option,.exam-question .option{min-height:48px;padding:8px 12px}
+}

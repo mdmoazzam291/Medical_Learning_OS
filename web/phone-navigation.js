@@ -78,8 +78,9 @@ function renderResume() {
   if (!record || read(DISMISSED_KEY, '') === record.sessionId) return;
   const bar = document.createElement('div');
   bar.className = 'mlos-resume';
-  const pct = Math.round(Math.min(1, record.position / record.total) * 100);
-  bar.innerHTML = '<a href="' + esc(record.href) + '"><span class="mlos-resume-play" aria-hidden="true">▶</span><span><strong>Resume study session</strong><span>Question ' + (record.position + 1) + ' of ' + record.total + '</span></span></a><button type="button" data-resume-dismiss="' + esc(record.sessionId) + '" aria-label="Hide resume bar">✕</button><span class="mlos-resume-progress" aria-hidden="true" style="width:' + pct + '%"></span>';
+  // The page CSP blocks style attributes, so the width comes from a class in 5% steps.
+  const pct = Math.round(Math.min(1, record.position / record.total) * 20) * 5;
+  bar.innerHTML = '<a href="' + esc(record.href) + '"><span class="mlos-resume-play" aria-hidden="true">▶</span><span><strong>Resume study session</strong><span>Question ' + (record.position + 1) + ' of ' + record.total + '</span></span></a><button type="button" data-resume-dismiss="' + esc(record.sessionId) + '" aria-label="Hide resume bar">✕</button><span class="mlos-resume-progress progress-width-' + pct + '" aria-hidden="true"></span>';
   root.querySelector('.mlos-tabbar')?.before(bar);
 }
 
