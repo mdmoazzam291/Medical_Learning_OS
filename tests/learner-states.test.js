@@ -49,3 +49,9 @@ test('skeletons use width classes, never inline styles (CSP style-src self)', as
     for (const m of html.matchAll(/skeleton-w(\d+)/g)) assert.ok([28, 35, 40, 55, 64, 70, 80, 85, 92, 96].includes(Number(m[1])), m[0]);
   }
 });
+
+test('medical.html static skeleton has no inline styles (CSP style-src self)', async () => {
+  const html = await readFile(new URL('../web/medical.html', import.meta.url), 'utf8');
+  assert.match(html, /data-skeleton/);
+  assert.doesNotMatch(html, /style="/);
+});
