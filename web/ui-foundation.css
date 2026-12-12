@@ -169,6 +169,10 @@ body.mlos-app .account-quick-links,
 body.mlos-app>footer.account-page:not([data-public-policies]){display:none}
 body.mlos-app .account-page .page-heading [data-action="signout"]{background:transparent;border:0;color:var(--muted);padding:6px 10px;font-weight:500}
 @media (max-width:599.98px){body.mlos-app .account-page .page-heading [data-action="signout"]{display:none}}
+/* A heading beside its badges wraps under them instead of pushing the page sideways. */
+.section-heading{flex-wrap:wrap}
+.section-heading>*{min-width:0}
+@media (max-width:599.98px){.badge{max-width:100%;white-space:normal;overflow-wrap:anywhere}}
 .account-jump-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .account-jump-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:.875rem;font-weight:600;text-decoration:none}
 .account-jump-nav a:hover{background:var(--soft)}
