@@ -21,7 +21,7 @@ test('Account wraps its menu and sections so the menu can sit at the side from 9
 test('Exam puts the timer card and the navigator in one sticky side column on tablet and desktop', async () => {
   const exam = await read('web/exam.js');
   const css = await read('web/ui-foundation.css');
-  assert.match(exam, /<main id="main" class="exam-page exam-active"><div class="exam-layout"><div class="exam-rail"><div class="exam-topbar">/);
+  assert.match(exam, /<main id="main" class="exam-page exam-active"><h1 class="mlos-sr-only">Exam in progress<\/h1><div class="exam-layout"><div class="exam-rail"><div class="exam-topbar">/);
   assert.ok(exam.indexOf('<div class="exam-rail">') < exam.indexOf('<aside class="exam-palette panel"'));
   assert.ok(exam.indexOf('</aside></div><section class="panel exam-question"') > 0, 'the rail closes after the navigator, before the question');
   assert.match(css, /@media \(min-width:600px\) and \(min-height:500\.02px\)\{[^@]*?\.exam-rail\{position:sticky;top:calc\(var\(--page-top\) \+ 16px\);[^}]*max-height:calc\(100dvh - var\(--page-top\) - 11rem\);overflow-y:auto/s);

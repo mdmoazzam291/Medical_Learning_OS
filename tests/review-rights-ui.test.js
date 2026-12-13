@@ -76,7 +76,7 @@ test('review assist failure is nonblocking for authenticated review queues', asy
 
 test('normal question and note review is zero-typing while AI/source preflight stays non-authoritative', async () => {
   const source = await readFile(new URL('../web/review.js', import.meta.url), 'utf8');
-  assert.match(source, /ZERO-TYPING REVIEW/);
+  assert.match(source, /Zero-typing review/);
   assert.match(source, /quick-structured-review/);
   assert.match(source, /server generates the audit note/);
   assert.match(source, /recordStructuredBatch/);
@@ -97,7 +97,7 @@ test('source-policy assist prefills evidence but never selects or submits a righ
 test('reviewer UI renders exact visual target before a gate decision', async () => {
   const source = await readFile(new URL('../web/review.js', import.meta.url), 'utf8');
   assert.match(source, /function mediaReviewPanel\(item\)/);
-  assert.match(source, /MEDIA-BOUND REVIEW/);
+  assert.match(source, /Media-bound review/);
   assert.match(source, /Inspect the exact visual target/);
   assert.match(source, /packet\.targetSha256/);
   assert.match(source, /JSON\.stringify\(packet\.target/);
@@ -115,7 +115,7 @@ test('reviewer visual surface accepts only https signed media delivery', async (
 test('rights review compresses repeated source work into a source-first unique backlog', async () => {
   const source = await readFile(new URL('../web/review.js', import.meta.url), 'utf8');
   assert.match(source, /function rightsSourceBacklogPanel\(\)/);
-  assert.match(source, /SOURCE-FIRST RIGHTS/);
+  assert.match(source, /Source-first rights/);
   assert.match(source, /Resolve unique sources before repeated question review/);
   assert.match(source, /question-level Rights & provenance approval still remains separate/);
   assert.match(source, /new Map\(\)/);
@@ -141,7 +141,7 @@ test('References source focus narrows questions and notes without recording a sh
   const source = await readFile(new URL('../web/review.js', import.meta.url), 'utf8');
   assert.equal(publicFileSet.has('src/domain/references-source-focus.js'), true);
   assert.match(source, /function referencesSourcePanel\(\)/);
-  assert.match(source, /SOURCE-FOCUSED REFERENCES/);
+  assert.match(source, /Source-focused references/);
   assert.match(source, /filterReferencesBySource\(experimentItems, state\.referencesSourceId\)/);
   assert.match(source, /state\.referencesExperimentArm !== 'all'/);
   assert.match(source, /Shared inspection is not shared approval/);
@@ -151,7 +151,7 @@ test('References source focus narrows questions and notes without recording a sh
 
 test('reviewer UI triages learner reports without exposing learner identity or editing canonical content', async () => {
   const source = await readFile(new URL('../web/review.js', import.meta.url), 'utf8');
-  assert.match(source, /LEARNER REPORT TRIAGE/);
+  assert.match(source, /Learner report triage/);
   assert.match(source, /Learner identity is intentionally not exposed/);
   assert.match(source, /Report count is a prioritization signal only, never a vote on medical truth/);
   assert.match(source, /review\.learnerReports\(\)/);

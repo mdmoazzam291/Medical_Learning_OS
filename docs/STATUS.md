@@ -9,7 +9,11 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
-## 2026-12-13 — Readable colours in every palette, status bar follows the theme (ADR-229, Claude)
+## 2026-12-13 — Small capitals only in page headers, one h1, fixed-width numbers (ADR-230, Claude)
+- Visual brief section 4 on `feat/visual-section-4-type` (from `b767c94`). Small-capital labels go from 144 to 40, all directly above a page title; labels that carry meaning (reviewed, private, descriptive) stay as plain sentence-case lines. Timers, counts, scores and progress use fixed-width digits. NeuralVault and Library get the shared page header (eyebrow, title, one line), the concept name becomes a subheading, Study and Exam in progress get a hidden page title, and note headings no longer skip a level. Library's toggle says "Hide related context" / "Show related context"; Library labels no longer show question version IDs.
+- Checks: new `tests/typography-labels.test.js`; layout check audits headings, label placement, digits and the learner page header on every page and size (CI only).
+
+## 2026-12-13 — Readable colours in every palette, status bar follows the theme (ADR-229, Claude; merged as #623 `b767c94`)
 - Visual brief section 3 on `feat/visual-section-3-colour` (from `35ba65b`). Lavender grey text and lavender result colours are darker (all palettes now ≥4.5:1 for text on page, card and surface); the phone status bar follows the header in sage, lavender, light and dark instead of fixed dark green; recalled-question options say "✓ Correct answer" / "✗ Your answer" as well as showing a coloured border. Also fixes three details from the ADR-228 review (press now eases, "Loading…" and "Starting…" only on the pressed button).
 - Checks: new token contrast test; layout check audits text contrast on every signed-in page in both palettes, light and dark, and adds dark screenshot sheets (CI only).
 

@@ -16,7 +16,7 @@ test('medical learner page uses authenticated cloud study and server scoring', a
   assert.match(source, /receipt\.answerOptionId/);
   assert.match(source, /String\.fromCharCode\(65 \+ index\)/);
   // ADR-211: the technical "ORIGINAL QUESTION · Server scored" footer is gone; only concise practice keeps a label.
-  assert.match(source, /q\.representation === 'concise-practice' \? '<p class="eyebrow study-representation">/);
+  assert.match(source, /q\.representation === 'concise-practice' \? '<p class="card-label study-representation">/);
   assert.doesNotMatch(source, /Server scored\. Answer keys/);
   assert.match(source, /function reasoningBlock\(receipt\)/);
   assert.match(source, /<summary>Full explanation<\/summary>/);
@@ -142,7 +142,7 @@ test('incorrect-answer UI prefers validated canonical teaching receipt and keeps
   assert.match(source, /post-answer-canonical-v1/);
   assert.match(source, /grounded-teaching-output/);
   assert.match(source, /sourceMode !== 'canonical_fallback'/);
-  assert.match(source, /REVIEWED TEACHING/);
+  assert.match(source, /Reviewed teaching/);
   assert.match(source, /Quick retrieval/);
   assert.match(source, /canonicalTeaching \|\|/);
   assert.match(source, /receipt\.explanation/);
@@ -183,7 +183,7 @@ test('visual detection affordance remains evidence language rather than mastery 
     readFile(new URL('../web/medical.js', import.meta.url), 'utf8'),
     readFile(new URL('../web/styles.css', import.meta.url), 'utf8')
   ]);
-  assert.match(source, /'IMAGE QUESTION'/);
+  assert.match(source, /'Image question'/);
   assert.match(source, /Image answer saved/);
   // ADR-213: learner wording, no internal terms.
   assert.doesNotMatch(source, /canonical attempt|SERVER SCORED|evidence saved/);

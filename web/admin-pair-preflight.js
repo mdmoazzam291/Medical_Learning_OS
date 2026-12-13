@@ -62,9 +62,9 @@ function renderPreflight(form, preflight) {
   panel.className = 'review-packet pair-preflight';
   panel.dataset.pairPreflight = preflight.contractId;
 
-  const eyebrow = document.createElement('span');
-  eyebrow.className = 'eyebrow';
-  eyebrow.textContent = 'NON-AUTHORITATIVE PREFLIGHT';
+  const eyebrow = document.createElement('p');
+  eyebrow.className = 'card-label';
+  eyebrow.textContent = 'Non-authoritative preflight';
 
   const heading = document.createElement('h3');
   heading.textContent = preflight.title;

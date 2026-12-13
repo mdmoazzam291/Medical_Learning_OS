@@ -19,9 +19,9 @@ function graph(data){
 }
 function libraryGuest(active) {
   root.closest('main').classList.toggle('guest-page', active);
-  const title = document.querySelector('#library-title');
-  title.hidden = active;
-  if (title.nextElementSibling) title.nextElementSibling.hidden = active;
+  // ADR-230: the page header (eyebrow, title, description) hides as one block for guests.
+  const heading = document.querySelector('#library-title')?.closest('.page-heading');
+  if (heading) heading.hidden = active;
 }
 function render(){
   enhancements.beforeRender?.();

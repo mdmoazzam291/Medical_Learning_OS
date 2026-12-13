@@ -138,7 +138,7 @@ const PAGES = [
   { id: 'nmc-topics', url: '/web/nmc-catalogue.html', ready: p => p.locator('#nmc-results>.nmc-topic').first().waitFor() },
   { id: 'account', url: '/web/account.html' },
   { id: 'exam', url: '/web/exam.html' },
-  { id: 'exam-active', url: '/web/exam.html', state: { exam: true }, ready: p => p.getByText('QUESTION 1 OF 36', { exact: true }).waitFor() }
+  { id: 'exam-active', url: '/web/exam.html', state: { exam: true }, ready: p => p.getByText('Question 1 of 36', { exact: true }).waitFor() }
 ];
 
 // ADR-218: phones (narrower than 600px, or short in landscape) open the Exam navigator as a bottom sheet.
@@ -353,6 +353,7 @@ async function focusCheck(page) {
 
 const browser = await chromium.launch({ headless: true });
 try {
+  const typeCounts = [];
   for (const def of PAGES) {
     const shots = [];
     for (const [name, width, height] of [...SIZES, ...ZOOM_SIZES]) {
@@ -377,6 +378,30 @@ try {
         // ADR-226 (visual brief 0b): learners never see internal terms or IDs.
         const internal = await page.evaluate(() => { const t = [...document.querySelectorAll('main')].map(m => m.innerText).join('\n'); const hit = t.match(/\bcanonical\b|projection|Server authoritative|exam:layout:q\d+@|dossier|content API|Refresh session/i); return hit ? hit[0] + ' in "' + t.slice(Math.max(0, hit.index - 40), hit.index + 60).replace(/\s+/g, ' ') + '"' : ''; });
         if (internal) fail(where, 'shows an internal term to learners: ' + internal);
+        // ADR-230 (visual brief 4): one h1, headings in order, small capitals only in the page header,
+        // fixed-width digits where numbers change, and the shared page header on learner pages.
+        const type = await page.evaluate(() => {
+          const shown = el => el.checkVisibility ? el.checkVisibility() : el.getClientRects().length > 0;
+          const heads = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(h => shown(h) && !h.closest('[aria-hidden="true"],dialog:not([open])'));
+          const levels = heads.map(h => Number(h.tagName[1]));
+          const skips = [];
+          for (let i = 1; i < levels.length; i++) if (levels[i] > levels[i - 1] + 1) skips.push('h' + levels[i - 1] + ' "' + heads[i - 1].textContent.trim().slice(0, 30) + '" → h' + levels[i] + ' "' + heads[i].textContent.trim().slice(0, 30) + '"');
+          const eyebrows = [...document.querySelectorAll('.eyebrow')].filter(shown);
+          const strayEyebrows = eyebrows.filter(e => e.nextElementSibling?.tagName !== 'H1').map(e => e.textContent.trim().slice(0, 40));
+          const numeric = [...document.querySelectorAll('[role=timer],#exam-countdown,.study-progress-count,#exam-question-position,.metrics strong,.badge,.exam-palette-grid button')].filter(shown)
+            .filter(el => /\d/.test(el.textContent) && !getComputedStyle(el).fontVariantNumeric.includes('tabular-nums')).map(el => el.className + ' "' + el.textContent.trim().slice(0, 20) + '"');
+          const header = document.querySelector('main .page-heading');
+          return { h1: levels.filter(l => l === 1).length, first: levels[0] || 0, skips, strayEyebrows, numeric, eyebrowCount: eyebrows.length,
+            header: header ? { eyebrow: !!header.querySelector('.eyebrow'), h1: !!header.querySelector('h1'), p: !!header.querySelector('h1 ~ p') } : null };
+        });
+        if (type.h1 !== 1) fail(where, 'has ' + type.h1 + ' visible h1 headings (ADR-230 wants exactly one)');
+        if (type.first !== 1) fail(where, 'first heading is h' + type.first + ', not the page h1 (ADR-230)');
+        if (type.skips.length) fail(where, 'heading levels skip: ' + type.skips.slice(0, 3).join('; '));
+        if (type.strayEyebrows.length) fail(where, 'small-capital label outside the page header: ' + type.strayEyebrows.slice(0, 3).join(', '));
+        if (type.numeric.length) fail(where, 'changing numbers use proportional digits: ' + type.numeric.slice(0, 3).join(', '));
+        if (['home', 'home-new-learner', 'library', 'vault', 'exam', 'account'].includes(def.id) && !(type.header && type.header.h1 && type.header.p && (type.header.eyebrow)))
+          fail(where, 'learner page header is not eyebrow + h1 + one-line description: ' + JSON.stringify(type.header));
+        typeCounts.push(type.eyebrowCount);
         if (def.signedIn !== false && !zoom) {
           const nav = await navigationShape(page);
           row.nav = nav;
@@ -535,6 +560,8 @@ try {
       await sheet.close();
     }
   }
+  if (!typeCounts.length) fail('ADR-230 type audit', 'ran on no page');
+  console.log('ADR-230 type audit: ' + typeCounts.length + ' page loads, at most ' + Math.max(...typeCounts) + ' small-capital labels on one page');
 
   // ADR-216: a Study image fits the question column on a phone and opens larger, from the image
   // itself and from its "Open image larger" button, and closes with Close and with Escape.
@@ -858,4 +885,4 @@ if (failures.length) {
   console.error('Layout check failed:\n- ' + failures.join('\n- '));
   process.exit(1);
 }
-console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study (2 options) and Exam (3 options) above the fold at 844×390, formatted explanations with a sideways-scrolling table and an Other options list (ADR-227), pressed/focus/disabled/busy states, answer reveal and Vault selected bar (ADR-228), text contrast in sage and lavender, light and dark, with theme-color following the header (ADR-229), Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);
+console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study (2 options) and Exam (3 options) above the fold at 844×390, formatted explanations with a sideways-scrolling table and an Other options list (ADR-227), pressed/focus/disabled/busy states, answer reveal and Vault selected bar (ADR-228), text contrast in sage and lavender, light and dark, with theme-color following the header (ADR-229), one h1 and ordered headings, page-header-only small capitals, fixed-width changing numbers and the learner page header (ADR-230), Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);

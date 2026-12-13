@@ -1,6 +1,6 @@
 # AI handoff — current state
 
-Checked: 2026-12-13T19:00Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
+Checked: 2026-12-13T20:30Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
 ## Owner standing instructions
 - **No-git rule (from 2026-11-25) lifted for landing the NMC work** on the owner's go-ahead 2026-12-03 18:27 IST ("Ok do recommend work if safe"): commit, push and a PR only; merging and deploying still need the owner. Checkpoint `54cb4eb` on `feat/nmc-prerequisite-phase-review`; landing branch `feat/nmc-foundation-landing` merges it into `main` `1a7e9ce`. Registry @38 (3,096 objectives, 1,730 concepts). Split identities accepted in production before the 28 Nov D1 copy: Surgery 74, Paediatrics 30, Medicine/OBG/Microbiology/Psychiatry/Community 47, round-2 29, Anaesthesiology 6.
@@ -12,12 +12,19 @@ Checked: 2026-12-13T19:00Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 - Low-risk merge rule (ADR-224, owner 2026-12-13; in force only once its pull request is merged): a pull request touching only `web/*.css`, `docs/**`, or tests and browser checks for those files may be merged by an agent after CI passes, a review comment ending "Reviewed: OK to merge" from a Claude session that did not write it, and the owner's standing approval for that brief. Not low-risk: new or changed ADRs, owner standing instructions, content contracts, continuity, product principles, `docs/workflows/`, and pull requests that only change checks. Everything else needs the owner's go-ahead naming the pull request.
 
-## Active task — owner visual brief section 3: colour, contrast and theme (2026-12-13, Claude)
+## Active task — owner visual brief section 4: typography and labels (2026-12-13, Claude)
+- Checked 2026-12-13T20:30Z. Section 3 merged as #623 `b767c94`. Section 4 (ADR-230, amends ADR-226, ADR-214, ADR-217 and ADR-225): branch `feat/visual-section-4-type` from `b767c94`. Files: learner and staff views (`web/account.js`, `app.js`, `exam.js`, `medical.js`, `vault.js`, `index.html`, `library.html`, `library.js`, `preparation-view.js`, `two-factor-view.js`, `answer-calibration-view.js`, `oauth-consent.js`, `canonical-note-reader.js`, `workspace-view.js`, `library-workspace-view.js`, `content-workspace-view.js`, Admin, Review and Owner consoles), `web/ui-foundation.css` (ADR-230 block at the end), `web/styles.css`, `web/content-workspace.css`, `scripts/layout-browser-check.js` (heading, label, digit and page-header audit), three browser checks, `tests/typography-labels.test.js` and the tests that pinned the old capitals. `account.js#signedOut` and `account.html` untouched (frozen).
+- Exact next action: CI (the new heading and digit audit may list pages to fix) and screenshots → separate review → merge (owner's 16:32Z instruction) → section 5 (icons). Section 7 (PWA): the manifest's `theme_color` is still dark green. Open for the owner: the concept ID under Library's concept heading; captions and sources for recalled images.
+- Next ADR number: section 5 = ADR-231.
+
+- Merging as for sections 1 to 3 (owner, 13 Dec 2026 22:02 IST): CI green and a separate Claude review comment "Reviewed: OK to merge", then the agent merges.
+
+## Earlier — owner visual brief section 3: colour, contrast and theme (2026-12-13, Claude; #623 merged `b767c94`)
 - Checked 2026-12-13T19:00Z. Section 2 merged as #622 `35ba65b`. Section 3 (ADR-229, amends ADR-225, ADR-108 and ADR-228): branch `feat/visual-section-3-colour` from `35ba65b`. Files: `web/navigation.css` (lavender `--muted` and result colours), `web/appearance-boot.js` (status bar sync), 21 HTML pages plus `nmc-catalogue.html` (light/dark `theme-color`; `account.html` frozen, updated at runtime), `web/recalled-question-pilot.js` and `web/content-coverage.css` (words on right/wrong options), `web/library.css`, `web/styles.css`, `web/medical.js`, `web/exam.js`, `scripts/layout-browser-check.js` (contrast audit, dark sheets), tests.
 - Merging as for sections 1 and 2 (owner, 13 Dec 2026 22:02 IST): CI green and a separate Claude review comment "Reviewed: OK to merge", then the agent merges.
 - Open for the owner: captions and sources for recalled-question images need data; the concept ID under Library's concept heading (from 0b).
 - Exact next action: CI (the new contrast audit may list text to fix) and screenshots → separate review → merge → section 4 (typography and labels; ADR-230). Carry over to section 4: Library Activity "Question version" column and prerequisite "Evidence: <ID>". Section 7 (PWA): the manifest's `theme_color` is still dark green.
-- Next ADR number: section 4 = ADR-230.
+- Section 3 merged as #623 `b767c94`.
 
 ## Earlier — owner visual brief section 2: pressed, busy and saved states (2026-12-13, Claude; #622 merged `35ba65b`)
 - ADR-228: `web/feedback-states.js`, pressed/busy/saved states, 150–200ms motion behind no-preference, selected bar in Library and Vault. Merged by the agent after CI passed and a separate Claude review said OK; the review's three notes are fixed in ADR-229.

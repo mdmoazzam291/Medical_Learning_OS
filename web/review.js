@@ -145,7 +145,7 @@ function referencesExperimentPanel() {
         : '<p class="muted">Pilot results remain incomplete. Do not interpret partial timing as a workflow verdict.</p>');
 
   return '<section class="panel review-measurement-panel">' +
-    '<div class="section-heading"><div><span class="eyebrow">M02C REVIEW-WORKFLOW PILOT V2</span>' +
+    '<div class="section-heading"><div><p class="card-label">M02C review-workflow pilot V2</p>' +
     '<h2>Two-session atomic comparison</h2></div><span class="badge">Descriptive only · not causal</span></div>' +
     '<p>Inspect one seven-question arm at a time. Each item keeps its own approve/reject choice and immutable review receipt; one final human attestation submits the whole arm atomically and records one timing session.</p>' +
     '<div class="button-row">' +
@@ -189,7 +189,7 @@ function referencesBatchReviewPanel(items) {
       '</fieldset>';
   }).join('');
 
-  return '<section class="panel review-batch-panel"><div class="section-heading"><div><span class="eyebrow">ATOMIC HUMAN REVIEW</span>' +
+  return '<section class="panel review-batch-panel"><div class="section-heading"><div><p class="card-label">Atomic human review</p>' +
     '<h2>' + escape(config.label) + ' · 7 decisions, 1 submission</h2></div><span class="badge">No automatic approval</span></div>' +
     '<p>Inspect the source and all seven exact targets above. Choose each item independently. The database writes all seven immutable References receipts or none.</p>' +
     '<form class="references-batch-review-form" data-workflow-mode="' + escape(config.workflowMode) + '">' +
@@ -267,7 +267,7 @@ function mediaReviewPanel(item) {
   }).join('');
 
   const targetJson = escape(JSON.stringify(packet.target ?? [], null, 2));
-  return '<section class="review-section review-media-section"><div class="section-heading"><div><span class="eyebrow">MEDIA-BOUND REVIEW</span><h3>Inspect the exact visual target</h3></div><span class="badge">' + escape(gateLabel(packet.reviewKind || state.selectedKind)) + '</span></div><div class="review-media-grid">' + figures + '</div><div class="review-target-fingerprint"><span>Current target SHA-256</span><code>' + escape(packet.targetSha256 || 'unavailable') + '</code></div><details class="review-media-target"><summary>Exact gate-bound media metadata</summary><pre>' + targetJson + '</pre></details><p class="muted">Your decision is bound to this current media-aware target. Inspect the image and gate-specific metadata before approving.</p></section>';
+  return '<section class="review-section review-media-section"><div class="section-heading"><div><p class="card-label">Media-bound review</p><h3>Inspect the exact visual target</h3></div><span class="badge">' + escape(gateLabel(packet.reviewKind || state.selectedKind)) + '</span></div><div class="review-media-grid">' + figures + '</div><div class="review-target-fingerprint"><span>Current target SHA-256</span><code>' + escape(packet.targetSha256 || 'unavailable') + '</code></div><details class="review-media-target"><summary>Exact gate-bound media metadata</summary><pre>' + targetJson + '</pre></details><p class="muted">Your decision is bound to this current media-aware target. Inspect the image and gate-specific metadata before approving.</p></section>';
 }
 function gateLabel(kind) {
   return ({ medical: 'Medical accuracy', references: 'References', rights: 'Rights & provenance' })[kind] || kind;
@@ -296,7 +296,7 @@ function pipelinePanel() {
   const number = value => Number.isFinite(Number(value)) ? Number(value) : 0;
 
   return `<section class="panel">
-    <div class="section-heading"><div><span class="eyebrow">CONTENT PIPELINE</span><h2>Review backlog</h2></div><span class="badge">${escape(number(catalog.inReviewQuestions))} in review</span></div>
+    <div class="section-heading"><div><p class="card-label">Content pipeline</p><h2>Review backlog</h2></div><span class="badge">${escape(number(catalog.inReviewQuestions))} in review</span></div>
     <div class="review-metadata">
       <div><span>Medical pending</span><strong>${escape(number(outstanding.medical))}</strong></div>
       <div><span>References pending</span><strong>${escape(number(outstanding.references))}</strong></div>
@@ -342,7 +342,7 @@ function reviewAssistPanel(questionVersionId) {
   const draftButton = '';
 
   return `<section class="review-section review-assist">
-    <div class="section-heading"><div><span class="eyebrow">REVIEW ASSIST</span><h3>AI/source preflight</h3></div><span class="badge">Non-authoritative</span></div>
+    <div class="section-heading"><div><p class="card-label">Review assist</p><h3>AI/source preflight</h3></div><span class="badge">Non-authoritative</span></div>
     <p><strong>${escape(gate.result || 'preflight')}</strong> · ${escape(gate.summary || 'No summary recorded.')}</p>
     ${rightsLinks}
     ${draftButton}
@@ -367,7 +367,7 @@ function fullQuestionReviewBundlePanel(question, rightsReady) {
   if (!drafts.medical || !drafts.references || !drafts.rights) return '';
 
   return `<section class="review-section full-review-bundle">
-    <div class="section-heading"><div><span class="eyebrow">FULL REVIEW BUNDLE</span><h3>One click · three immutable gate receipts</h3></div><span class="badge">Human decision required</span></div>
+    <div class="section-heading"><div><p class="card-label">Full review bundle</p><h3>One click · three immutable gate receipts</h3></div><span class="badge">Human decision required</span></div>
     <p>Use this only after independently checking the clinical answer, source support, and rights/provenance for this exact version. No text entry is required. If any gate should fail, use the gate-specific Reject button instead.</p>
     <details><summary>Read the three preflight summaries</summary>
       <p><strong>Medical:</strong> ${escape(assist?.medical?.summary || '')}</p>
@@ -432,11 +432,11 @@ function rightsSourceBacklogPanel() {
       String(a.source?.sourceId || '').localeCompare(String(b.source?.sourceId || '')));
 
   if (!unresolved.length) {
-    return `<section class="panel"><div class="section-heading"><div><span class="eyebrow">SOURCE-FIRST RIGHTS</span><h2>Source rights resolved</h2></div><span class="badge">0 unresolved sources</span></div><p class="muted">Proceed with question-level provenance and rights decisions. Source resolution never approves a question gate by itself.</p></section>`;
+    return `<section class="panel"><div class="section-heading"><div><p class="card-label">Source-first rights</p><h2>Source rights resolved</h2></div><span class="badge">0 unresolved sources</span></div><p class="muted">Proceed with question-level provenance and rights decisions. Source resolution never approves a question gate by itself.</p></section>`;
   }
 
   const impactedQuestions = new Set(unresolved.flatMap(entry => [...entry.questionIds]));
-  return `<section class="panel"><div class="section-heading"><div><span class="eyebrow">SOURCE-FIRST RIGHTS</span><h2>Resolve unique sources before repeated question review</h2></div><span class="badge">${escape(unresolved.length)} unresolved source${unresolved.length === 1 ? '' : 's'}</span></div><p>${escape(impactedQuestions.size)} pending question${impactedQuestions.size === 1 ? '' : 's'} depend on these sources. Resolve each source once; question-level Rights & provenance approval still remains separate.</p><div class="source-list">${unresolved.map(entry => sourceCard(entry.source, { allowResolve: true, impactCount: entry.questionIds.size })).join('')}</div></section>`;
+  return `<section class="panel"><div class="section-heading"><div><p class="card-label">Source-first rights</p><h2>Resolve unique sources before repeated question review</h2></div><span class="badge">${escape(unresolved.length)} unresolved source${unresolved.length === 1 ? '' : 's'}</span></div><p>${escape(impactedQuestions.size)} pending question${impactedQuestions.size === 1 ? '' : 's'} depend on these sources. Resolve each source once; question-level Rights & provenance approval still remains separate.</p><div class="source-list">${unresolved.map(entry => sourceCard(entry.source, { allowResolve: true, impactCount: entry.questionIds.size })).join('')}</div></section>`;
 }
 
 function referencesSourcePanel() {
@@ -449,7 +449,7 @@ function referencesSourcePanel() {
     '<button type="button" class="' + (state.referencesSourceId === sourceId ? 'primary' : 'secondary') +
     '" data-action="references-source-focus" data-source-id="' + escape(sourceId || '') + '">' +
     escape(label) + ' · ' + escape(count) + '</button>';
-  return '<section class="panel references-source-panel"><div class="section-heading"><div><span class="eyebrow">SOURCE-FOCUSED REFERENCES</span>' +
+  return '<section class="panel references-source-panel"><div class="section-heading"><div><p class="card-label">Source-focused references</p>' +
     '<h2>Inspect a source once, then its linked targets</h2></div><span class="badge">' +
     escape(groups.length) + ' unique source versions</span></div>' +
     '<p>Choose a source to narrow the queue. Its original page and version are shown here; then check each question or note for exact claim support, wording, and scope. Switching sources records no decision.</p>' +
@@ -533,7 +533,7 @@ function structuredReviewControls(item) {
   const rightsReady = state.selectedKind !== 'rights' || itemRightsReady(item);
   const checked = state.selectedTargetIds.includes(targetId) ? 'checked' : '';
   return `<section class="review-section structured-review-controls">
-    <div class="section-heading"><div><span class="eyebrow">ZERO-TYPING REVIEW</span><h3>Decision</h3></div>
+    <div class="section-heading"><div><p class="card-label">Zero-typing review</p><h3>Decision</h3></div>
       <label><input type="checkbox" class="review-select" data-target-id="${escape(targetId)}" ${checked}> Select</label>
     </div>
     <div class="review-actions">
@@ -557,7 +557,7 @@ function masterReviewPanel() {
   const selected = state.selectedTargetIds.filter(id => reviewableIds.includes(id));
   const selectedAllApprovable = selected.length > 0 && selected.every(id => approvableIds.has(id));
   return `<section class="panel master-review-panel">
-    <div class="section-heading"><div><span class="eyebrow">MASTER REVIEW</span>
+    <div class="section-heading"><div><p class="card-label">Master review</p>
       <h2>Bulk decision controls</h2></div><span class="badge">${escape(reviewableIds.length)} reviewable · ${escape(selected.length)} selected</span></div>
     <p>Bulk actions affect only the current <strong>${escape(gateLabel(state.selectedKind))}</strong> gate and never publish content. Every target still receives its own immutable review receipt.</p>
     <div class="button-row">
@@ -589,7 +589,7 @@ function reviewItem(item, index) {
   const rightsReady = state.selectedKind !== 'rights' || itemRightsReady(item);
 
   return `<article class="review-card">
-    <div class="review-card-heading"><div><span class="eyebrow">TARGET ${index + 1}</span><h2>${escape(q.questionVersionId || 'Unknown version')}</h2></div><span class="badge">${escape(gateLabel(state.selectedKind))}</span></div>
+    <div class="review-card-heading"><div><p class="card-label">Target ${index + 1}</p><h2>${escape(q.questionVersionId || 'Unknown version')}</h2></div><span class="badge">${escape(gateLabel(state.selectedKind))}</span></div>
     <section class="review-section"><h3>Question</h3><p class="review-stem">${escape(q.stem || '')}</p><ol class="review-options">${options.map(option => `<li class="${option?.optionId === q.answerOptionId ? 'review-answer' : ''}"><span>${escape(option?.optionId || '')}</span>${escape(option?.text || '')}${option?.optionId === q.answerOptionId ? '<strong>Key</strong>' : ''}</li>`).join('')}</ol></section>
     ${mediaReviewPanel(item)}
     <section class="review-section"><h3>Explanation</h3><p>${escape(q.explanation || '')}</p></section>
@@ -611,7 +611,7 @@ function noteReviewItem(item, index) {
   const provenance = note?.provenance || {};
 
   return `<article class="review-card">
-    <div class="review-card-heading"><div><span class="eyebrow">NEURALVAULT TARGET ${index + 1}</span><h2>${escape(note.title || 'Untitled canonical note')}</h2><p class="muted">${escape(note.noteVersionId || '')} · concept ${escape(note.conceptId || '')} · v${escape(note.version || '?')}</p></div><span class="badge">${escape(gateLabel(state.selectedKind))}</span></div>
+    <div class="review-card-heading"><div><p class="card-label">NeuralVault target ${index + 1}</p><h2>${escape(note.title || 'Untitled canonical note')}</h2><p class="muted">${escape(note.noteVersionId || '')} · concept ${escape(note.conceptId || '')} · v${escape(note.version || '?')}</p></div><span class="badge">${escape(gateLabel(state.selectedKind))}</span></div>
     <section class="review-section"><h3>Canonical note body</h3><pre class="vault-markdown">${escape(note.bodyMarkdown || '')}</pre></section>
     <div class="review-metadata"><div><span>Concept</span><strong>${escape(note.conceptId || 'Unknown')}</strong></div><div><span>Version</span><strong>${escape(note.version || '?')}</strong></div><div><span>Fingerprint</span><strong>${escape((note.contentSha256 || '').slice(0, 16))}…</strong></div></div>
     <section class="review-section"><h3>Provenance</h3><p><strong>${escape(provenance.kind || 'unknown')}</strong></p><p>${escape(provenance.evidence || 'No provenance evidence recorded.')}</p></section>
@@ -644,7 +644,7 @@ function learnerReportTarget(group) {
           '<li><strong>' + escape(option.optionId || '') + '</strong> ' + escape(option.text || '') + '</li>'
         ).join('') + '</ol>'
       : '';
-    return '<div class="review-section"><span class="eyebrow">REPORTED QUESTION VERSION</span><h3>' +
+    return '<div class="review-section"><p class="card-label">Reported question version</p><h3>' +
       escape(q.stem || group.targetId) + '</h3>' + options +
       '<p><strong>Answer:</strong> ' + escape(q.answerOptionId || '—') + '</p>' +
       '<p><strong>Explanation:</strong> ' + escape(q.explanation || '—') + '</p></div>';
@@ -652,7 +652,7 @@ function learnerReportTarget(group) {
 
   const note = group?.target?.note;
   if (!note) return '<p class="muted">Original canonical note version is no longer available.</p>';
-  return '<div class="review-section"><span class="eyebrow">REPORTED CANONICAL NOTE VERSION</span><h3>' +
+  return '<div class="review-section"><p class="card-label">Reported canonical note version</p><h3>' +
     escape(note.title || group.targetId) + '</h3><pre class="vault-markdown">' +
     escape(note.bodyMarkdown || '') + '</pre></div>';
 }
@@ -708,7 +708,7 @@ function learnerReportGroupCard(group) {
 
   const reportCount = Number(group.reportCount || reports.length);
   return '<article class="panel learner-report-group">' +
-    '<div class="section-heading"><div><span class="eyebrow">LEARNER-REPORTED CONTENT ISSUE</span><h2>' +
+    '<div class="section-heading"><div><p class="card-label">Learner-reported content issue</p><h2>' +
       escape(group.targetId || 'Unknown target') +
     '</h2><p class="muted">' + escape(group.targetType || '') + ' · ' +
       escape(group.targetState || 'unavailable') + ' · SHA ' +
@@ -738,16 +738,16 @@ function learnerReportGroupCard(group) {
 
 function learnerReportPanel() {
   if (state.learnerReportError) {
-    return '<section class="panel"><div class="section-heading"><div><span class="eyebrow">LEARNER REPORT TRIAGE</span><h2>Report inbox temporarily unavailable.</h2></div><span class="badge">Nonblocking</span></div><p class="muted">Normal content review remains available. No stale report data is shown.</p></section>';
+    return '<section class="panel"><div class="section-heading"><div><p class="card-label">Learner report triage</p><h2>Report inbox temporarily unavailable.</h2></div><span class="badge">Nonblocking</span></div><p class="muted">Normal content review remains available. No stale report data is shown.</p></section>';
   }
 
   const groups = Array.isArray(state.learnerReportGroups) ? state.learnerReportGroups : [];
   if (!groups.length) {
-    return '<section class="panel"><div class="section-heading"><div><span class="eyebrow">LEARNER REPORT TRIAGE</span><h2>No open learner-reported content issues.</h2></div><span class="badge">0 open</span></div><p class="muted">Learner corrections remain private unless the learner explicitly submits a possible-error report.</p></section>';
+    return '<section class="panel"><div class="section-heading"><div><p class="card-label">Learner report triage</p><h2>No open learner-reported content issues.</h2></div><span class="badge">0 open</span></div><p class="muted">Learner corrections remain private unless the learner explicitly submits a possible-error report.</p></section>';
   }
 
   const reportCount = groups.reduce((sum, group) => sum + Number(group.reportCount || 0), 0);
-  return '<section class="panel"><div class="section-heading"><div><span class="eyebrow">LEARNER REPORT TRIAGE</span><h2>Inspect exact reported versions before routing corrections</h2></div><span class="badge">' +
+  return '<section class="panel"><div class="section-heading"><div><p class="card-label">Learner report triage</p><h2>Inspect exact reported versions before routing corrections</h2></div><span class="badge">' +
     escape(reportCount) + ' open report' + (reportCount === 1 ? '' : 's') +
     '</span></div><p>Repeated reports against the same exact target snapshot are grouped to reduce duplicate inspection. Report count is a prioritization signal only, never a vote on medical truth.</p></section>' +
     groups.map(learnerReportGroupCard).join('');

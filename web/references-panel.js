@@ -19,7 +19,7 @@ export function referencesPanel(workspace, error = null) {
     <ul>${group.questions.map(q => `<li>${escape(q.questionVersionId)} · ${escape(q.riskLane)} review</li>`).join('')}</ul>
   </article>`).join('');
   const mismatches = workspace.unavailable.map(q => `<li>${escape(q.questionVersionId)}: ${escape(q.reason)}</li>`).join('');
-  return `<section class="panel references-workspace"><span class="eyebrow">CLAIM-FIRST REFERENCES</span><h2>Inspect shared evidence before individual decisions</h2>
+  return `<section class="panel references-workspace"><p class="card-label">Claim-first references</p><h2>Inspect shared evidence before individual decisions</h2>
     <p>${workspace.uniqueClaimCount} exact claim binding(s) · ${workspace.claimQuestionLinks} claim/question links · ${workspace.questionCount} questions in this queue.</p>
     <p>Evidence inspection is reusable; question approval is not. Check every question's wording, answer, explanation and qualifications separately. These pilot claims may not cover every material assertion.</p>
     ${mismatches ? `<h3>Evidence needs reassessment</h3><ul>${mismatches}</ul>` : ''}

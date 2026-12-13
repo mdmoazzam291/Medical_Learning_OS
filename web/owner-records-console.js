@@ -47,7 +47,7 @@ const counts = map => {
 };
 
 function environmentBlock(label, env) {
-  return '<div class="review-packet"><span class="eyebrow">' + escape(label) + '</span>' +
+  return '<div class="review-packet"><p class="card-label">' + escape(label) + '</p>' +
     '<div class="owner-metrics"><div class="owner-metric"><span>Captured, last 30 days</span><strong>' + escape(formatInrMinor(env.capturedMinor30d)) + '</strong></div>' +
     '<div class="owner-metric"><span>Refunds / reversals, 30 days</span><strong>' + escape(env.refundedOrReversed30d) + '</strong></div>' +
     '<div class="owner-metric"><span>Webhooks needing attention</span><strong>' + escape(env.webhooksNeedingAttention) + '</strong></div></div>' +
@@ -66,7 +66,7 @@ export function billingMarkup(payload) {
       '</tbody></table></div>'
     : '<p class="muted">No payment records.</p>';
   return notice + '<p>Price offers: ' + escape(payload.offers?.total ?? 0) + ' · ' + counts(payload.offers?.byStatus) + '</p>' +
-    environmentBlock('PRODUCTION', payload.production || {}) + environmentBlock('SANDBOX (test money, never summed with production)', payload.sandbox || {}) +
+    environmentBlock('Production', payload.production || {}) + environmentBlock('Sandbox (test money, never summed with production)', payload.sandbox || {}) +
     '<h3>Recent payments</h3>' + recent;
 }
 
@@ -120,16 +120,16 @@ export function traceMarkup(result) {
 function panel(id, view, eyebrow, title, description, bodyId) {
   const section = document.createElement('section');
   section.id = id; section.className = 'panel'; section.dataset.adminPanel = view; section.hidden = true;
-  section.innerHTML = '<div class="section-heading"><div><span class="eyebrow">' + eyebrow + '</span><h2>' + title + '</h2><p>' + description + '</p></div><span class="badge">READ ONLY</span></div><div id="' + bodyId + '" aria-live="polite"><p class="muted">Loading…</p></div>';
+  section.innerHTML = '<div class="section-heading"><div><p class="card-label">' + eyebrow + '</p><h2>' + title + '</h2><p>' + description + '</p></div><span class="badge">READ ONLY</span></div><div id="' + bodyId + '" aria-live="polite"><p class="muted">Loading…</p></div>';
   return section;
 }
 
 async function mount() {
   const container = app?.querySelector('#owner-console');
   if (!container || app.querySelector('#owner-audit')) return;
-  const audit = panel('owner-audit', 'audit', 'GOVERNANCE', 'Admin audit log', 'Who changed learner access or feature gates, when, and why.', 'owner-audit-state');
-  const payments = panel('owner-payments', 'payments', 'BILLING', 'Billing ledger', 'Subscriptions, verified captures, refunds and webhooks that need attention.', 'owner-payments-state');
-  const signals = panel('owner-access-signals', 'signals', 'LEARNERS · ACCESS PROTECTION', 'Access signals', 'Learners whose behaviour looks automated or bulk-copying, with the evidence. Throttle or suspend from Manage learner.', 'owner-access-signals-state');
+  const audit = panel('owner-audit', 'audit', 'Governance', 'Admin audit log', 'Who changed learner access or feature gates, when, and why.', 'owner-audit-state');
+  const payments = panel('owner-payments', 'payments', 'Billing', 'Billing ledger', 'Subscriptions, verified captures, refunds and webhooks that need attention.', 'owner-payments-state');
+  const signals = panel('owner-access-signals', 'signals', 'Learners · access protection', 'Access signals', 'Learners whose behaviour looks automated or bulk-copying, with the evidence. Throttle or suspend from Manage learner.', 'owner-access-signals-state');
   signals.insertAdjacentHTML('beforeend', '<h3>Trace leaked question text</h3><form id="owner-trace-form" autocomplete="off"><label>Paste the leaked question text<textarea name="text" maxlength="6000" required></textarea></label><button class="secondary" type="submit">Find source account</button></form><div id="owner-trace-result" aria-live="polite"></div>');
   container.append(audit, payments, signals);
   window.dispatchEvent(new CustomEvent('mlos:admin-ready'));

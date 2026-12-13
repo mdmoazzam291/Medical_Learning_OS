@@ -52,7 +52,7 @@ test('client adapter sends no reviewer identity for full bundle', () => {
 });
 
 test('browser requires explicit human attestation and preserves gate-specific reject path', () => {
-  assert.match(ui, /FULL REVIEW BUNDLE/);
+  assert.match(ui, /Full review bundle/);
   assert.match(ui, /Human decision required/);
   assert.match(ui, /I independently inspected this exact question/);
   assert.match(ui, /Approve all 3 gates/);

@@ -11,5 +11,5 @@ async function open(search,{failure=false,guest=false}={}){
  vm.runInContext(source,context);await new Promise(r=>setImmediate(r));return {calls,html:root.innerHTML};
 }
 test('direct saved-review entry and reload preserve the exact attempt and activity page',async()=>{for(let i=0;i<2;i++){const p=await open('?master=home&section=recent&offset=50&attempt=a1');assert.deepEqual(p.calls,[['activity',50],['review','a1']]);assert.match(p.html,/Review unavailable/);assert.match(p.html,/offset=50/);}});
-test('review failure preserves activity and hides provider error details',async()=>{const p=await open('?attempt=a1',{failure:true});assert.match(p.html,/Review unavailable/);assert.match(p.html,/q@1/);assert.doesNotMatch(p.html,/private provider/);});
+test('review failure preserves activity and hides provider error details',async()=>{const p=await open('?attempt=a1',{failure:true});assert.match(p.html,/Review unavailable/);assert.match(p.html,/Question type/);assert.doesNotMatch(p.html,/q@1/);assert.doesNotMatch(p.html,/private provider/);});
 test('guest cannot trigger attempt retrieval',async()=>{const p=await open('?attempt=a1',{guest:true});assert.deepEqual(p.calls,[]);assert.match(p.html,/Sign in/);});

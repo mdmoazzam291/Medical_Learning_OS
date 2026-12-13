@@ -24,7 +24,7 @@ test('admin shows authorization only after canonical prerequisites', () => {
   assert.match(admin, /retention-probe-activation-authorization/);
   assert.match(admin, /activation-authorization-form/);
   assert.match(admin, /retention-probe-scheduler-kernel-ready/);
-  assert.match(admin, /SCHEDULER KERNEL READY · AUTOMATION OFF/);
+  assert.match(admin, /Scheduler kernel ready · automation off/);
   assert.match(admin, /There is no cron trigger, no Admin “run scheduler” button and no learner delivery surface yet/);
   assert.match(admin, /activation-revoke-form/);
 });

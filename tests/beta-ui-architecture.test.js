@@ -14,7 +14,7 @@ const [app, account, admin, serve, medical] = await Promise.all([
 test('root is the authenticated beta product, not the local demo', () => {
   assert.doesNotMatch(app, /demo-study|local-store|Demo QBank|LOCAL PREVIEW|Start demo/);
   assert.match(app, /YOUR LEARNING WORKSPACE/);
-  assert.match(app, /STUDY NOW/);
+  assert.match(app, /study-next-title/);
   assert.match(app, /\/web\/medical\.html/);
   assert.match(app, /\/web\/exam\.html/);
   assert.match(app, /\/web\/vault\.html/);
@@ -53,7 +53,8 @@ test('Study Now deep links are consumed once and scrubbed from the URL', () => {
 
 
 test('learner account exposes explicit optional retention opt-in without activation authority', () => {
-  assert.match(account, /OPTIONAL MEMORY CHECK STUDY/);
+  assert.match(account, /<section class="panel" id="research">/);
+  assert.match(account, /Optional memory check/);
   assert.match(account, /retention-optin-form/);
   assert.match(account, /Opt in to memory check study/);
   assert.match(account, /Leave the memory check study/);
@@ -79,7 +80,7 @@ test('account treats Google and password as methods on one verified-email learne
 test('password recovery returns to the same learner identity instead of creating an account', () => {
   assert.match(account, /recovery-request-form/);
   assert.match(account, /Send password reset link/);
-  assert.match(account, /PASSWORD RECOVERY/);
+  assert.match(account, /RECOVERY SESSION/);
   assert.match(account, /recovery-password-form/);
   assert.match(account, /callback\.type === 'recovery'/);
   assert.match(account, /auth\.setPassword/);
@@ -89,22 +90,22 @@ test('password recovery returns to the same learner identity instead of creating
 
 
 test('admin research gate prioritizes human M11c review and keeps scheduling separate', () => {
-  assert.match(admin, /RESEARCH GATE/);
+  assert.match(admin, /Research gate/);
   assert.match(admin, /Human pair validation is the next research gate/);
   assert.match(admin, /Review the blocking pair/);
   assert.match(admin, /At least one learner must currently opt in before authorization/);
   assert.match(admin, /Issue a bounded feasibility authorization/);
-  assert.match(admin, /SCHEDULER KERNEL READY · AUTOMATION OFF/);
+  assert.match(admin, /Scheduler kernel ready · automation off/);
   assert.match(admin, /There is no cron trigger, no Admin “run scheduler” button and no learner delivery surface yet/);
   assert.doesNotMatch(admin, />Activate probes</i);
 });
 
 
 test('admin feasibility analytics stay descriptive and separate from learner UX', () => {
-  assert.match(admin, /FEASIBILITY EVIDENCE · DESCRIPTIVE ONLY/);
+  assert.match(admin, /Feasibility evidence · descriptive only/);
   assert.match(admin, /No causal inference/);
   assert.match(admin, /No hypothesis testing/);
   assert.match(admin, /No mastery\/forgetting fitting/);
-  assert.doesNotMatch(account, /FEASIBILITY EVIDENCE · DESCRIPTIVE ONLY/);
-  assert.doesNotMatch(app, /FEASIBILITY EVIDENCE · DESCRIPTIVE ONLY/);
+  assert.doesNotMatch(account, /Feasibility evidence · descriptive only/);
+  assert.doesNotMatch(app, /Feasibility evidence · descriptive only/);
 });

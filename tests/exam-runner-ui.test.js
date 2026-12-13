@@ -53,7 +53,7 @@ test('Exam Mode preserves blind-first-look media safety', () => {
 });
 
 test('Exam Mode distinguishes internal engineering content from production', () => {
-  assert.match(source, /INTERNAL ENGINEERING TEST/);
+  assert.match(source, /Internal engineering test/);
   assert.match(source, /Engineering lane only/);
   assert.match(source, /run\??\.assembly\?\.testingOnly === true/);
   assert.match(source, /internal_exam_test_forbidden/);
@@ -62,7 +62,7 @@ test('Exam Mode distinguishes internal engineering content from production', () 
 
 test('completed exam loads descriptive GT Autopsy and cancelled exam does not', () => {
   assert.match(source, /cloud\.examRunAutopsy\(runId\)/);
-  assert.match(source, /GT AUTOPSY · DESCRIPTIVE V1/);
+  assert.match(source, /GT autopsy · descriptive V1/);
   assert.match(source, /does not infer mastery, fatigue, confidence or preventable marks/);
   assert.match(source, /No completion score was created/);
   assert.match(source, /receives no GT Autopsy/);

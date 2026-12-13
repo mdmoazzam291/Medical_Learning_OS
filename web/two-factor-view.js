@@ -10,7 +10,7 @@ export function codeField(autofocus = false) {
 
 // state: { loading, error, aal, factors, isAdmin, enrollment, busy }
 export function accountTwoFactorMarkup(state = {}) {
-  const head = (status, badge) => '<div class="section-heading"><div><span class="eyebrow" id="security">SIGN-IN &amp; SECURITY</span><h2>Two-factor sign-in: ' + escape(status) + '</h2>' +
+  const head = (status, badge) => '<div class="section-heading"><div><h2 id="security">Two-factor sign-in: ' + escape(status) + '</h2>' +
     '<p>After your password or Google sign-in, Medretica also asks for a 6-digit code from an authenticator app on your phone. Someone who learns your password still cannot open your account.</p></div><span class="badge">' + escape(badge) + '</span></div>';
   if (state.loading) return '<section class="panel" id="account-security">' + head('checking…', 'SECURITY') + '</section>';
   if (state.error) return '<section class="panel" id="account-security">' + head('unknown', 'SECURITY') + '<p class="muted">Two-factor status could not be loaded. Nothing was changed.</p><button class="text-button" type="button" data-two-factor="reload">Retry</button></section>';
@@ -44,7 +44,7 @@ export function signInCodePromptMarkup({ factors = [], busy = false, message = '
   const choose = verified.length > 1
     ? '<label>Device<select name="factorId">' + verified.map((f, i) => '<option value="' + escape(f.id) + '"' + (i === 0 ? ' selected' : '') + '>' + escape(f.friendlyName || 'Authenticator ' + (i + 1)) + '</option>').join('') + '</select></label>'
     : '<input type="hidden" name="factorId" value="' + escape(verified[0]?.id || '') + '">';
-  return '<div class="mfa-gate-card" role="document"><span class="eyebrow">TWO-FACTOR SIGN-IN</span><h2 id="mfa-gate-title">Enter your authenticator code</h2>' +
+  return '<div class="mfa-gate-card" role="document"><h2 id="mfa-gate-title">Enter your authenticator code</h2>' +
     '<p>Your account has two-factor sign-in turned on. Enter the 6-digit code from your authenticator app to continue.</p>' +
     '<form data-mfa-gate-form autocomplete="off">' + choose + codeField(true) +
     '<button class="primary" type="submit"' + (busy ? ' disabled' : '') + '>Continue</button></form>' +

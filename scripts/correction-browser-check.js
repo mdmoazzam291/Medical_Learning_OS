@@ -154,7 +154,7 @@ await page.goto(
 
 await page.getByRole('heading', { name: 'Anaphylaxis first-line treatment' }).waitFor();
 assert.match(await page.locator('.vault-detail').textContent(), /Canonical reviewed content: intramuscular epinephrine is first-line treatment/);
-assert.match(await page.locator('.vault-detail').textContent(), /PRIVATE CORRECTION OVERLAY/);
+assert.match(await page.locator('.vault-detail').textContent(), /Add a private correction/);
 
 const correctionText = 'My private wording: give IM epinephrine immediately.';
 const questionCorrection = page.locator('form[data-form="create-correction"][data-target-type="question_version"]');
@@ -165,7 +165,7 @@ await page.getByRole('alert').filter({ hasText: 'Private correction saved. The r
 assert.equal(correctionBodies.length, 1);
 assert.equal(correctionBodies[0].targetType, 'question_version');
 assert.equal(correctionBodies[0].targetId, questionVersionId);
-await page.getByText('MY CORRECTION · PRIVATE').waitFor();
+await page.getByText('My correction · private', { exact: true }).waitFor();
 assert.match(await page.locator('.personal-correction').textContent(), /Learner-only/);
 assert.match(await page.locator('.vault-detail').textContent(), /Canonical reviewed content: intramuscular epinephrine is first-line treatment/);
 assert.equal(await page.locator('.personal-correction textarea[name="bodyMarkdown"]').inputValue(), correctionText);
