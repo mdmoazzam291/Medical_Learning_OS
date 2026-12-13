@@ -11,12 +11,14 @@ Agents may draft, analyse, test and open pull requests on feature branches witho
 - deploys, GitHub or Cloudflare settings changes, and deleting branches, data or backups.
 
 ### Low-risk merge rule (owner, 13 December 2026; ADR-224)
-A pull request that changes only `web/*.css`, `docs/**`, or tests and browser checks for those files may be merged by an agent after all three of:
+A pull request that changes only `web/*.css`, `docs/**`, or tests and browser checks that check the CSS or docs change in the same pull request, may be merged by an agent after all three of:
 1. CI passes: `check`, `browser` and Workers Builds. A job that CI skips for the change under its own path rules (ADR-192: docs-only changes skip `check` and `browser`) counts as not failing; a failed or cancelled job blocks.
-2. Claude posts a review comment on the pull request ending "Reviewed: OK to merge".
+2. A Claude session other than the one that wrote the pull request posts a review comment on it that names the reviewing session and ends "Reviewed: OK to merge". An author never reviews its own pull request.
 3. The owner's standing approval for that brief. A brief that says never to merge, or to merge only on the owner's go-ahead, gives none.
 
-Everything else still needs the owner's explicit go-ahead naming the pull request: JavaScript, HTML, `sw.js`, `_headers`, CI workflows, `src/server`, `cloudflare/`, migrations, `data/`, content, sign-in and anything that deploys data. A pull request that mixes a low-risk file with any other file is not low-risk.
+Everything else still needs the owner's explicit go-ahead naming the pull request: JavaScript, HTML, `sw.js`, `_headers`, CI workflows, `src/server`, `cloudflare/`, migrations, `data/`, content, sign-in and anything that deploys data. A pull request that mixes a low-risk file with any other file is not low-risk. A pull request that only changes or removes tests or browser checks is not low-risk.
+
+These docs changes are not low-risk either and need the owner's go-ahead naming the pull request: adding or changing an ADR in `docs/DECISIONS.md` (adding an "Amended by" pointer for an ADR the owner already merged is fine), changing the owner standing instructions in `docs/AI_HANDOFF.md`, and changing `docs/CONTENT_LIBRARY_CONTRACT.md`, `docs/AI_CONTINUITY.md`, `docs/PRODUCT_PRINCIPLES.md` or anything in `docs/workflows/`. Status entries, handoff task notes, briefs and guides stay low-risk.
 
 AI never approves: an agent never records owner verification, expert review, attestation or publication, and never describes generated material as clinically or faculty reviewed. NMC foundation layers remain AI drafts until reviewed under the owner's review rules.
 
