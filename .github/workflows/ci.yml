@@ -346,6 +346,10 @@ jobs:
             done
           fi
           PLAYWRIGHT_MODULE_URL="file://$RUNNER_TEMP/mlos-browser/node_modules/playwright/index.mjs" SCREENSHOT_DIR="$RUNNER_TEMP/mlos-layout" node scripts/layout-browser-check.js
+      # ADR-233: redraw the installed-app shortcut icons and install screenshots into the layout zip
+      # (pwa/), so a change to them can be copied into web/ from the pull request's screenshot link.
+      - name: Draw installed-app shortcut icons and install screenshots (ADR-233)
+        run: PLAYWRIGHT_MODULE_URL="file://$RUNNER_TEMP/mlos-browser/node_modules/playwright/index.mjs" PWA_ASSETS_DIR="$RUNNER_TEMP/mlos-layout/layout" node scripts/pwa-assets-capture.js
       # Layout screenshots for the pull request, also when the check fails (ADR-219): contact sheets and a
       # zip of all screenshots go to the private R2 bucket mlos-ci-screenshots (objects deleted after 7
       # days) and one pull request comment carries 7-day links. Skipped with a notice when the secrets

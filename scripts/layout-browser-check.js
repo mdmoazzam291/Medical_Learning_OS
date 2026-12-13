@@ -640,6 +640,35 @@ try {
   }
   console.log('ADR-232 first-run audit: phone and desktop, done and skipped, goal saved, chosen time, never shown again');
 
+  // ADR-233: installed-app polish. The manifest's shortcut icons and install screenshots load at the sizes it
+  // states, its shortcuts open real pages, and app pages carry the iOS status bar tag.
+  {
+    const where = 'installed app (ADR-233)';
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await context.addInitScript(signedIn);
+    const page = await context.newPage();
+    await routeApi(page, { answered: false });
+    try {
+      await page.goto(origin + '/');
+      const style = await page.locator('meta[name="apple-mobile-web-app-status-bar-style"]').getAttribute('content');
+      if (style !== 'default') fail(where, 'iOS status bar style should be default, got ' + style);
+      const manifest = await page.evaluate(async () => (await fetch('/web/manifest.webmanifest')).json());
+      const images = [...manifest.shortcuts.flatMap(s => s.icons), ...manifest.screenshots];
+      for (const image of images) {
+        const size = await page.evaluate(src => new Promise(done => { const img = new Image(); img.onload = () => done(img.naturalWidth + 'x' + img.naturalHeight); img.onerror = () => done('missing'); img.src = src; }), image.src);
+        if (size !== image.sizes) fail(where, image.src + ' is ' + size + ', the manifest says ' + image.sizes);
+      }
+      for (const shortcut of manifest.shortcuts) {
+        const status = await page.evaluate(async url => (await fetch(url)).status, shortcut.url);
+        if (status !== 200) fail(where, shortcut.name + ' opens ' + shortcut.url + ' with ' + status);
+      }
+      console.log('ADR-233 installed-app audit: ' + manifest.shortcuts.length + ' shortcuts, ' + images.length + ' manifest images at their stated sizes, iOS status bar tag');
+    } catch (error) {
+      fail(where, error.message.split('\n')[0]);
+    }
+    await context.close();
+  }
+
   // ADR-216: a Study image fits the question column on a phone and opens larger, from the image
   // itself and from its "Open image larger" button, and closes with Close and with Escape.
   {
@@ -962,4 +991,4 @@ if (failures.length) {
   console.error('Layout check failed:\n- ' + failures.join('\n- '));
   process.exit(1);
 }
-console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study (2 options) and Exam (3 options) above the fold at 844×390, formatted explanations with a sideways-scrolling table and an Other options list (ADR-227), pressed/focus/disabled/busy states, answer reveal and Vault selected bar (ADR-228), text contrast in sage and lavender, light and dark, with theme-color following the header (ADR-229), one h1 and ordered headings, page-header-only small capitals, fixed-width changing numbers and the learner page header (ADR-230), icons at 16/20/24px with names on icon-only controls (ADR-231), shared empty states, the Library start state and the first run on Home (ADR-232), Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);
+console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study (2 options) and Exam (3 options) above the fold at 844×390, formatted explanations with a sideways-scrolling table and an Other options list (ADR-227), pressed/focus/disabled/busy states, answer reveal and Vault selected bar (ADR-228), text contrast in sage and lavender, light and dark, with theme-color following the header (ADR-229), one h1 and ordered headings, page-header-only small capitals, fixed-width changing numbers and the learner page header (ADR-230), icons at 16/20/24px with names on icon-only controls (ADR-231), shared empty states, the Library start state and the first run on Home (ADR-232), manifest shortcuts, install screenshots and the iOS status bar tag (ADR-233), Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);
