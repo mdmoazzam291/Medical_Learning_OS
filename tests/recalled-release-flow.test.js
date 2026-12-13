@@ -20,8 +20,9 @@ test('ADR-204: release needs the owner check and confirmation; undo works for 10
   const batch = { schemaVersion: 1, batchId: 'recalled-release-flow-v1', subjectId: 'physiology', counts: { concepts: 1, newConcepts: 1, reusedAcceptedIdentities: 0, objectives: 0 }, learnerActivation: false, clinicalApproval: false, concepts, objectives: [] };
   await call('POST', '/nmc-preview/staged-batches', { batch });
   const [a] = (await call('POST', '/nmc-preview/batch-accept', { batchId: batch.batchId, requestId: crypto.randomUUID(), reviewNotes: 'Owner reviewed identity and classification for this synthetic test.', attested: true })).body.receipts.map((r) => r.conceptId);
-  const q1 = sampleDoc({ questionImages: [], concepts: [{ conceptId: a, role: 'primary', fit: 'exact', testedPoint: null }] });
-  const q2 = sampleDoc({ id: 'UPYQ-2222222222bbbbbbbbbb', questionImages: [], concepts: [{ conceptId: a, role: 'primary', fit: 'exact', testedPoint: null }] });
+  // ADR-220: this flow is about the check and the confirmation, so its explanations are owner-written.
+  const q1 = sampleDoc({ explanationSource: { kind: 'owner-written' }, questionImages: [], concepts: [{ conceptId: a, role: 'primary', fit: 'exact', testedPoint: null }] });
+  const q2 = sampleDoc({ id: 'UPYQ-2222222222bbbbbbbbbb', explanationSource: { kind: 'owner-written' }, questionImages: [], concepts: [{ conceptId: a, role: 'primary', fit: 'exact', testedPoint: null }] });
   await call('POST', '/nmc-preview/recalled-questions', { source: 'pilot v1', questions: [q1, q2] });
   await call('POST', '/nmc-preview/recalled-questions/promote', {});
   const v1 = q1.id + '@1', v2 = q2.id + '@1';

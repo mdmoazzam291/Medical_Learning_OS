@@ -37,14 +37,21 @@ export function questionMarkup(q, s) {
 const RELEASE_ALL = 'RELEASE TO ALL LEARNERS';
 export function releaseTrayMarkup(state) {
   const q = state.queue, item = (x, btn) => '<li><span class="muted">' + e(x.label || '') + '</span> ' + e(x.stem) + (btn || '') + '</li>';
+  // ADR-220: versions blocked on their explanation source, and released ones that still are (warning only).
+  const notCleared = Array.isArray(q.explanationNotCleared) ? q.explanationNotCleared : [];
+  const releasedNotCleared = Number.isInteger(q.releasedExplanationNotCleared) ? q.releasedExplanationNotCleared : 0;
   return '<section class="rq-tray"><h4>Learner release</h4>' +
-    '<p>' + e(q.releasedTotal) + ' released to learners · ' + e(q.ready.length) + ' checked and ready · ' + e(q.notChecked.length) + ' not checked yet' + (Array.isArray(q.imageNeedsReplacing) && q.imageNeedsReplacing.length ? ' · ' + e(q.imageNeedsReplacing.length) + ' blocked: image needs replacing' : '') + '.</p>' +
-    '<p><button type="button" data-rq-promote>Move new questions into my Study screens</button> <span class="muted">(Admin preview only; learners see nothing)</span></p>' +
+    '<p>' + e(q.releasedTotal) + ' released to learners · ' + e(q.ready.length) + ' checked and ready · ' + e(q.notChecked.length) + ' not checked yet' + (Array.isArray(q.imageNeedsReplacing) && q.imageNeedsReplacing.length ? ' · ' + e(q.imageNeedsReplacing.length) + ' blocked: image needs replacing' : '') +
+      (notCleared.length ? ' · ' + e(notCleared.length) + ' blocked: explanation source not cleared' : '') + '.</p>' +
+    (releasedNotCleared ? '<p role="note">Warning: ' + e(releasedNotCleared) + ' released question' + (releasedNotCleared === 1 ? ' has an explanation source that is not cleared. It stays released' : 's have an explanation source that is not cleared. They stay released') + '; open each in Study to rewrite the explanation or record permission on a new version.</p>' : '') +
+    (Array.isArray(q.explanationNotCleared) ? '<label><input type="checkbox" data-rq-source-filter' + (state.sourceFilter ? ' checked' : '') + '> Show only: explanation source not cleared (' + e(notCleared.length) + ')</label>' : '') +
+    (state.sourceFilter ? '<h5>Explanation source not cleared</h5>' + (notCleared.length ? '<p class="muted">Open each in Study, then set the source or mark “Explanation rewritten” or “Permission recorded”.</p><ul>' + notCleared.map((x) => item(x, x.checked ? ' <span class="muted">(checked by you)</span>' : '')).join('') + '</ul>' : '<p>None in Admin preview.</p>') + '</section>' :
+      '<p><button type="button" data-rq-promote>Move new questions into my Study screens</button> <span class="muted">(Admin preview only; learners see nothing)</span></p>' +
     (q.undoable.length ? '<h5>Released in the last 10 minutes</h5><ul>' + q.undoable.map((x) => item(x, ' <button type="button" data-rq-undo="' + e(x.questionVersionId) + '">Undo</button>')).join('') + '</ul>' : '') +
     (q.ready.length ? '<h5>Checked by you — ready to release</h5><ul>' + q.ready.map((x) => item(x, ' <button type="button" data-rq-release="' + e(x.questionVersionId) + '">Release to all learners</button>')).join('') + '</ul>' +
       (q.ready.length > 1 ? '<label>Release all ' + e(q.ready.length) + ': type <b>' + RELEASE_ALL + '</b> <input data-rq-confirm autocomplete="off"></label> <button type="button" data-rq-release-all>Release all</button>' : '') : '<p>No checked questions yet. Answer a question in Study and tap “I’ve checked this version”.</p>') +
     (state.pendingRelease ? '<p role="alert">Release “' + e(state.pendingRelease.stem) + '” to all learners? <button type="button" data-rq-release-yes>Yes, release</button> <button type="button" data-rq-release-no>Cancel</button></p>' : '') +
-    '</section>';
+    '</section>');
 }
 
 export function pilotMarkup(state) {
@@ -62,7 +69,7 @@ export function pilotMarkup(state) {
 
 // ADR-201: uploadImage(assetPath, file) and imageStatus() are optional; without them the image controls are hidden.
 export function mountRecalledPilot({ root, load, stage, uploadImage = null, imageStatus = null, queue = null, promote = null, release = null, undo = null, random = Math.random }) {
-  let state = { images: null, queue: null, pendingRelease: null, busy: false, subjects: [], subject: null, list: [], question: null, confidence: null, choice: null, showAll: false, message: '' }, disposed = false;
+  let state = { images: null, queue: null, pendingRelease: null, sourceFilter: false, busy: false, subjects: [], subject: null, list: [], question: null, confidence: null, choice: null, showAll: false, message: '' }, disposed = false;
   const render = () => { if (!disposed) root.innerHTML = pilotMarkup(state); };
   async function refresh() {
     try { state.subjects = (await load({})).subjects; } catch (err) { state.message = 'Could not load (' + (err?.code || err?.message || 'error') + ').'; }
@@ -71,7 +78,7 @@ export function mountRecalledPilot({ root, load, stage, uploadImage = null, imag
     if (queue) { try { const q = await queue(); state.queue = q && ['ready', 'notChecked', 'undoable'].every((k) => Array.isArray(q[k])) ? q : null; } catch { state.queue = null; } }
     render();
   }
-  const errText = (err) => err?.code === 'recalled_release_refused' ? 'Some were not ready (check each version first). The list is refreshed.' : (err?.code || err?.message || 'error');
+  const errText = (err) => err?.code === 'recalled_release_refused' ? 'Some were not ready (check each version and clear its explanation source first). The list is refreshed.' : (err?.code || err?.message || 'error');
   async function act(fn, done) {
     if (state.busy) return; state.busy = true; state.message = 'Working…'; render();
     try { state.message = done(await fn()); } catch (err) { state.message = 'Not done: ' + errText(err); }
@@ -140,6 +147,7 @@ export function mountRecalledPilot({ root, load, stage, uploadImage = null, imag
     if (ev.target.matches('[data-rq-images]') && ev.target.files?.length && uploadImage) return uploadImages([...ev.target.files]);
     if (ev.target.name === 'rq-conf') { state.confidence = ev.target.value; return render(); }
     if (ev.target.matches('[data-rq-all]')) { state.showAll = ev.target.checked; return render(); }
+    if (ev.target.matches('[data-rq-source-filter]')) { state.sourceFilter = ev.target.checked; return render(); }
   };
   root.addEventListener('click', click); root.addEventListener('change', change); refresh();
   return () => { disposed = true; root.removeEventListener('click', click); root.removeEventListener('change', change); };

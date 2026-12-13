@@ -13,6 +13,37 @@ const str = (v, max, min = 1) => typeof v === 'string' && v.trim().length >= min
 const optStr = (v, max) => v === null || v === undefined || str(v, max);
 const only = (o, keys) => o && typeof o === 'object' && !Array.isArray(o) && Object.keys(o).every((k) => keys.includes(k));
 
+// ADR-220: where the explanation text came from. Optional on upload; missing means { kind: 'unknown' }. The question
+// itself still needs no source (ADR-198). Owner-written and AI-drafted explanations are cleared for release;
+// third-party and unknown ones are cleared only once the owner marks the version "explanation rewritten" or
+// "permission recorded" (ADR-220 release gate, same pattern as the ADR-206 image flag).
+export const EXPLANATION_SOURCE_KINDS = ['owner-written', 'ai-drafted', 'third-party', 'unknown'];
+export const EXPLANATION_CLEARANCES = ['explanation_rewritten', 'permission_recorded'];
+export const UNKNOWN_EXPLANATION_SOURCE = Object.freeze({ kind: 'unknown' });
+
+// Returns the normalized source, or null when the value is not a valid explanation source.
+export function normalizeExplanationSource(v) {
+  if (v === undefined || v === null) return { kind: 'unknown' };
+  if (!v || typeof v !== 'object' || Array.isArray(v) || !Object.keys(v).every((k) => ['kind', 'name', 'url', 'note'].includes(k))) return null;
+  if (!EXPLANATION_SOURCE_KINDS.includes(v.kind)) return null;
+  const out = { kind: v.kind };
+  for (const [k, max] of [['name', 120], ['url', 500], ['note', 300]]) {
+    if (v[k] === undefined || v[k] === null) continue;
+    if (typeof v[k] !== 'string' || !v[k].trim() || v[k].length > max || /[\r\n]/.test(v[k])) return null;
+    out[k] = v[k].trim();
+  }
+  if (out.url && !/^https:\/\/[^\s]+$/.test(out.url)) return null;
+  return out;
+}
+
+// True when release may go ahead as far as the explanation's source is concerned. `clearance` is the owner's
+// latest mark on that version (one of EXPLANATION_CLEARANCES) or null.
+export function explanationSourceCleared(source, clearance = null) {
+  const kind = source?.kind ?? 'unknown';
+  if (kind === 'owner-written' || kind === 'ai-drafted') return true;
+  return EXPLANATION_CLEARANCES.includes(clearance);
+}
+
 export class RecalledQuestionError extends Error {
   constructor(field) { super('recalled_question_invalid:' + field); this.field = field; }
 }
@@ -43,7 +74,7 @@ export function decodeRecalledText(doc) {
 
 export function validateRecalledQuestion(input) {
   const doc = decodeRecalledText(input);
-  need(only(doc, ['format', 'id', 'subject', 'label', 'recalledIn', 'stem', 'options', 'answerKey', 'explanation', 'questionImages', 'explanationImages', 'completeness', 'holdReason', 'concepts', 'enrichment']), 'keys');
+  need(only(doc, ['format', 'id', 'subject', 'label', 'recalledIn', 'stem', 'options', 'answerKey', 'explanation', 'questionImages', 'explanationImages', 'completeness', 'holdReason', 'concepts', 'enrichment', 'explanationSource']), 'keys');
   need(doc.format === RECALLED_QUESTION_FORMAT, 'format');
   need(typeof doc.id === 'string' && /^UPYQ-[0-9a-f]{6,34}$/.test(doc.id), 'id');
   need(str(doc.subject, 60), 'subject');
@@ -68,5 +99,7 @@ export function validateRecalledQuestion(input) {
     need(e.taskType === null || e.taskType === undefined || TASKS.includes(e.taskType), 'enrichment.taskType');
     need(Array.isArray(e.distractors) && e.distractors.length <= 5 && e.distractors.every((d) => only(d, ['option', 'whyWrong', 'misconceptionId', 'newMisconception']) && doc.options.some((o) => o.id === d.option) && d.option !== doc.answerKey && optStr(d.whyWrong, 300) && (d.misconceptionId === null || d.misconceptionId === undefined || /^mc:[0-9a-f]{16}$/.test(d.misconceptionId)) && optStr(d.newMisconception, 300)), 'enrichment.distractors');
   }
-  return { ...doc, practiceEligible: practiceEligible(doc) };
+  const explanationSource = normalizeExplanationSource(doc.explanationSource);
+  need(explanationSource !== null, 'explanationSource');
+  return { ...doc, explanationSource, practiceEligible: practiceEligible(doc) };
 }
