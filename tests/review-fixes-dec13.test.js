@@ -10,7 +10,9 @@ test('the navigation shell goes after "Skip to content", so the skip link is the
   assert.match(js, /const skipLink = document\.querySelector\('body > a\.skip'\);/);
   assert.match(js, /skipLink\.after\(shell\); else document\.body\.prepend\(shell\);/);
   const css = await read('web/ui-foundation.css');
-  assert.match(css, /\.skip:focus\{z-index:60\}/, 'the focused skip link sits above the fixed header (z-index 30)');
+  // ADR-225: named layers; --z-dialog (60) is above --z-header (30).
+  assert.match(css, /\.skip:focus\{z-index:var\(--z-dialog\)\}/, 'the focused skip link sits above the fixed header');
+  assert.match(css, /--z-header:30;[\s\S]*--z-dialog:60;/);
 });
 
 test('menu chevrons are decorative and not read out by screen readers', async () => {
