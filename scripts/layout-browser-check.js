@@ -654,6 +654,7 @@ try {
         let base = canvas; for (const l of layers.reverse()) base = over(l, base); return [base];
       };
       const found = new Map();
+      let checked = 0;
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) });
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {
         const el = node.parentElement;
@@ -666,6 +667,7 @@ try {
         if (opacity === 0) continue;
         const fg = parse(cs.color);
         if (!fg) continue;
+        checked += 1;
         const size = parseFloat(cs.fontSize);
         const large = size >= 24 || (size >= 18.66 && Number(cs.fontWeight) >= 700);
         const need = large ? 3 : 4.5;
@@ -675,8 +677,18 @@ try {
           if (!found.has(key)) found.set(key, key + ' ' + worst.toFixed(2) + ':1 (needs ' + need + ', colour ' + cs.color + ')');
         }
       }
-      return [...found.values()];
+      return { checked, problems: [...found.values()] };
     };
+    // The audit must catch faint text and pass plain text, or a pass means nothing.
+    {
+      const control = await browser.newPage();
+      await control.setContent('<!doctype html><style>body{background:#fff;color:#111;font:16px system-ui}.faint{color:#aaa}.big{color:#888;font-size:28px}.mixed{background:color-mix(in srgb,#000 2%,#fff);color:#959595}</style><p>Plain text</p><p class="faint">Faint text</p><p class="big">Large grey</p><p class="mixed">Mixed fill</p><button disabled class="faint">Disabled</button>');
+      const result = await control.evaluate(auditText);
+      const flagged = result.problems.join(' | ');
+      if (result.checked < 4 || !/Faint text/.test(flagged) || !/Mixed fill/.test(flagged) || /Plain text|Large grey|Disabled/.test(flagged)) fail('colour audit self-test', 'the contrast audit does not tell faint from plain text (' + result.checked + ' checked: ' + flagged + ')');
+      await control.close();
+    }
+    const auditCounts = [];
     for (const palette of ['sage_precision', 'lavender_precision']) {
       const shots = [];
       for (const theme of ['light', 'dark']) {
@@ -696,7 +708,10 @@ try {
               if (shown.appearance !== theme || shown.palette !== palette) fail(where, 'page shows ' + shown.palette + ' ' + shown.appearance);
               const surface = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--surface').trim().toUpperCase());
               if (!shown.themeColor.length || shown.themeColor.some(c => c.toUpperCase() !== surface)) fail(where, 'theme-color ' + shown.themeColor.join(', ') + ' does not match the header surface ' + surface);
-              for (const problem of (await page.evaluate(auditText)).slice(0, 12)) fail(where, 'hard to read: ' + problem);
+              const audit = await page.evaluate(auditText);
+              if (audit.checked < 10) fail(where, 'the contrast audit read only ' + audit.checked + ' pieces of text');
+              auditCounts.push(audit.checked);
+              for (const problem of audit.problems.slice(0, 12)) fail(where, 'hard to read: ' + problem);
               if (theme === 'dark' && size === 'phone') {
                 const file = join(outDir, 'dark-' + palette.split('_')[0] + '-' + def.id + '.png');
                 await page.screenshot({ path: file, fullPage: false, animations: 'disabled' });
@@ -717,6 +732,7 @@ try {
         await sheet.close();
       }
     }
+    console.log('ADR-229 contrast audit: ' + auditCounts.length + ' page loads, ' + auditCounts.reduce((a, b) => a + b, 0) + ' pieces of text checked (fewest on one page: ' + Math.min(...auditCounts) + ')');
   }
 
   // ADR-228 (visual brief 2): pressed, focus, disabled and busy states on Home and Study, the
