@@ -632,6 +632,9 @@ try {
     await routeApi(page, state);
     const scaleOf = sel => page.evaluate(s => { const t = getComputedStyle(document.querySelector(s)).transform; return t === 'none' ? 1 : new DOMMatrix(t).a; }, sel);
     const pressCheck = async (sel, label, expectPress = true) => {
+      // The Next button sits under the revealed explanation, below the fold at 390×844; a press outside the viewport hits nothing.
+      await page.locator(sel).first().scrollIntoViewIfNeeded();
+      await page.waitForTimeout(250);
       const box = await page.locator(sel).first().boundingBox();
       await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
       await page.mouse.down();
