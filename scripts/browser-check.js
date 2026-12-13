@@ -427,12 +427,12 @@ try {
   await page.goto(origin + '/web/admin.html#research-gate');
   await page.getByRole('heading', { name: 'Research Readiness', exact: true }).waitFor();
   await page.getByRole('heading', { name: 'Human pair validation is the next research gate.' }).waitFor();
-  await page.getByText('FEASIBILITY EVIDENCE · DESCRIPTIVE ONLY', { exact: true }).waitFor();
+  await page.getByText('Feasibility evidence · descriptive only', { exact: true }).waitFor();
   assert.match(await page.locator('#research-gate').innerText(), /Clean accuracy: not estimable yet/);
   assert.match(await page.locator('#research-gate').innerText(), /No causal inference/);
   assert.equal(await page.getByRole('button', { name: /activate/i }).count(), 0);
   await page.getByRole('heading', { name: 'emergency:anaphylaxis:first-line-treatment' }).waitFor();
-  assert.equal(await page.getByText('HUMAN REVIEW PACKET', { exact: true }).count(), 2);
+  assert.equal(await page.getByText('Human review packet', { exact: true }).count(), 2);
   assert.match(await page.locator('.transfer-pair-form').locator('..').innerText(), /CDC: Preventing and Managing Adverse Reactions/);
   const pairForm = page.locator('.transfer-pair-form');
   await pairForm.getByLabel('Decision').selectOption('validated');

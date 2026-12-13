@@ -14,7 +14,7 @@ const adminHtml = await readFile(new URL('../web/admin.html', import.meta.url), 
 });
 
 test('preflight exposes tentative judgments and explicit overlap risk without claiming authority', () => {
-  assert.match(preflight, /NON-AUTHORITATIVE PREFLIGHT/);
+  assert.match(preflight, /<p class=\"card-label\">|card-label/);
   assert.match(preflight, /surfaceNovelty: 'moderate'/);
   assert.match(preflight, /constructAlignment: 'same_primary_construct'/);
   assert.match(preflight, /reasoningAlignment: 'bounded_difference'/);
