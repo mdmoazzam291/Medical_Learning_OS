@@ -6,7 +6,8 @@
   ],
   ".github/workflows/ci.yml": [
     "cloudflare",
-    "github"
+    "github",
+    "r2-ci-screenshots"
   ],
   ".github/workflows/deploy-supabase-function.yml": [
     "github",
@@ -203,6 +204,11 @@
   ],
   "scripts/privacy-scope-db-check.js": [
     "supabase"
+  ],
+  "scripts/publish-layout-screenshots.js": [
+    "cloudflare",
+    "github",
+    "r2-ci-screenshots"
   ],
   "scripts/public-home-browser-check.js": [
     "supabase"

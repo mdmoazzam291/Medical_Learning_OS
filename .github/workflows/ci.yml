@@ -244,8 +244,16 @@ jobs:
     runs-on: ubuntu-24.04
     # ~11 min on main plus ~1.5 min accessibility audit; tool installs vary 2-7 min.
     timeout-minutes: 30
+    # pull-requests: write lets the screenshot step keep one comment up to date (ADR-219).
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # The job's token can write pull request comments; do not leave it in .git/config where the
+          # page and browser checks run.
+          persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '24'
@@ -338,7 +346,25 @@ jobs:
             done
           fi
           PLAYWRIGHT_MODULE_URL="file://$RUNNER_TEMP/mlos-browser/node_modules/playwright/index.mjs" SCREENSHOT_DIR="$RUNNER_TEMP/mlos-layout" node scripts/layout-browser-check.js
-      # Layout screenshots for the pull request (about 5 MB, kept 3 days), also when the check fails.
+      # Layout screenshots for the pull request, also when the check fails (ADR-219): contact sheets and a
+      # zip of all screenshots go to the private R2 bucket mlos-ci-screenshots (objects deleted after 7
+      # days) and one pull request comment carries 7-day links. Skipped with a notice when the secrets
+      # are absent (Dependabot, forked pull requests) or anything fails; it never fails the build.
+      - name: Publish layout screenshots to R2 and link them on the pull request (ADR-219)
+        if: always() && github.event_name == 'pull_request'
+        continue-on-error: true
+        env:
+          SCREENSHOT_ROOT: ${{ runner.temp }}/mlos-layout
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GITHUB_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_SCREENSHOTS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SCREENSHOTS_SECRET_ACCESS_KEY }}
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+        run: node scripts/publish-layout-screenshots.js
+      # Fallback copy (about 5 MB, kept 3 days) for when GitHub artifact storage has room again.
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always() && github.event_name == 'pull_request'
         continue-on-error: true
