@@ -9,6 +9,10 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-13 — CI layout screenshots go to Cloudflare R2 (ADR-219, Claude)
+- Owner brief item A. Every pull request since #611 failed to upload `layout-screenshots` ("Artifact storage quota has been hit"; the GitHub limit is account-wide). The owner created the private bucket `mlos-ci-screenshots` (7-day delete rule), a bucket-only Object Read & Write token and the secrets `R2_SCREENSHOTS_ACCESS_KEY_ID` / `R2_SCREENSHOTS_SECRET_ACCESS_KEY`.
+- Branch `ci/screenshots-to-r2` from `main` `03f3452`. New `scripts/publish-layout-screenshots.js`, run in the CI `browser` job after the layout check on pull requests: uploads the contact sheets and a zip of all screenshots to `pr-<number>/<run-id>/`, presigns 7-day links and keeps one pull request comment up to date. Skips with a notice when secrets are absent or anything fails; never fails the build. The artifact upload stays as a `continue-on-error` fallback. `browser` job: `pull-requests: write`, checkout without persisted credentials.
+- Registered as service `r2-ci-screenshots` (services.json, SERVICE_PORTABILITY.md, reviewed coupling baseline). New `tests/ci-screenshots-r2.test.js`. A simulated run with a stub AWS CLI and a local GitHub API posted, then updated, one comment; `aws s3 presign` argument parsing checked with AWS CLI 1.46 offline. The real upload, presigned links and secret names are verified by this pull request's own CI run.
 ## 2026-12-13 — 404 page header lines up with its text (Claude)
 - Checked on the live site after #612: the 404 page's logo mark was missing (the page did not load `web/navigation.css`, which draws it), leaving an empty gap, and its header used the 1100 px header width while the text uses 860 px.
 - `scripts/serve.js`: the 404 page now loads `navigation.css` like the policy pages and has the body class `not-found-page`. `web/public-policies.css`: `.not-found-page .policy-header{max-width:860px}`, so the logo and heading share one left edge. Other policy pages are unchanged.

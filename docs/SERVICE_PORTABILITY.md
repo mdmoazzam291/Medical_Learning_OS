@@ -42,6 +42,7 @@ To review changes, inspect `detectCoupling(implementationFiles(), services)` fro
 | Supabase Storage | Bucket/policy metadata **and actual object bytes** | SQL backup does not transfer the bytes |
 | Cloudflare frontend/Workers | Built static assets, runtime source, routes, headers/rewrites, bindings, schedules and DNS/TLS configuration | Web, heartbeat and sandbox are different applications; replacing static hosting does not replace APIs |
 | Cloudflare R2 | Every required object/key, bytes, checksums, MIME/custom metadata and access/retention policy | S3 compatibility is useful but feature behavior must be checked on target |
+| R2 CI screenshots (`mlos-ci-screenshots`, ADR-219) | Nothing: CI images of the synthetic test learner, rebuilt every run and deleted after 7 days. Exit: remove the CI step, delete the bucket, its API token and the two `R2_SCREENSHOTS_*` secrets | Never holds learner or production data; the GitHub artifact upload remains as fallback |
 | GitHub | Git branches/tags/history; issues/PRs/releases/controls and CI metadata separately | Git bundle/mirror excludes secret values and platform metadata |
 | Render fallback | Runtime/config and inventory of any actual persistent disk/state | Source still routes unmatched requests here; verify usage before removal |
 | Resend | Templates, sender/domain settings, suppression records and delivery semantics | Mailbox hosting and automated application delivery are different capabilities |

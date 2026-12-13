@@ -1,6 +1,6 @@
 # AI handoff — current state
 
-Checked: 2026-12-12T13:40Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
+Checked: 2026-12-13T10:40Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
 ## Owner standing instructions
 - **No-git rule (from 2026-11-25) lifted for landing the NMC work** on the owner's go-ahead 2026-12-03 18:27 IST ("Ok do recommend work if safe"): commit, push and a PR only; merging and deploying still need the owner. Checkpoint `54cb4eb` on `feat/nmc-prerequisite-phase-review`; landing branch `feat/nmc-foundation-landing` merges it into `main` `1a7e9ce`. Registry @38 (3,096 objectives, 1,730 concepts). Split identities accepted in production before the 28 Nov D1 copy: Surgery 74, Paediatrics 30, Medicine/OBG/Microbiology/Psychiatry/Community 47, round-2 29, Anaesthesiology 6.
@@ -11,7 +11,13 @@ Checked: 2026-12-12T13:40Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Deploy via the Supabase MCP tools or, for edge functions, the manual workflow `deploy-supabase-function.yml` (ADR-140, owner 2026-11-19); do not work around environment permission checks.
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 
-## Active task — responsive learner pages, step 5 of 5: Account and Exam (2026-12-12, Claude)
+## Active task — owner brief item A: CI layout screenshots to Cloudflare R2 (2026-12-13, Claude)
+- Owner brief (13 Dec 2026): one PR per lettered item, in order, each started only after the owner merges the previous one; one writer per branch; no inline style attributes; each PR passes `npm test`, `npm run check` and CI (check, browser, Workers Builds), adds the next ADR saying what it amends, and updates STATUS and this file. Never create Cloudflare resources, GitHub secrets or settings: ask the owner. Only item A has been given so far; later items come from the owner.
+- Item A (ADR-219): branch `ci/screenshots-to-r2` from `main` `03f3452`. `scripts/publish-layout-screenshots.js` + one `browser` step in `.github/workflows/ci.yml` (after the layout check, `always()` on pull requests, `continue-on-error`) upload contact sheets and a zip to `s3://mlos-ci-screenshots/pr-<n>/<run-id>/`, presign 7-day links and keep one PR comment (marker `<!-- mlos-ci-screenshots (ADR-219) -->`). Job permissions `contents: read`, `pull-requests: write`; checkout `persist-credentials: false`. Service `r2-ci-screenshots` registered; baseline reviewed. Test: `tests/ci-screenshots-r2.test.js`.
+- Owner did (13 Dec): bucket `mlos-ci-screenshots` (private, 7-day lifecycle), bucket-only token, secrets `R2_SCREENSHOTS_ACCESS_KEY_ID` and `R2_SCREENSHOTS_SECRET_ACCESS_KEY`; `CLOUDFLARE_ACCOUNT_ID` already existed. Owner still to look at GitHub Billing → Storage for what fills the quota.
+- Exact next action: CI on the PR (the first run confirms the secret names: a comment with working links should appear) → owner merges on an explicit go-ahead → wait for item B from the owner.
+
+## Earlier — responsive learner pages, step 5 of 5: Account and Exam (2026-12-12, Claude; #611 merged `5b6dfad`)
 - Step 4 (ADR-217) merged as #610 `d5dc0b6` on the owner's explicit "Merge if safe and do next" after CI passed; production deploy passed.
 - Step 5 (ADR-218): branch `feat/responsive-account-exam` from `d5dc0b6`. `web/account.js` wraps the menu and sections in `.account-layout` / `.account-sections`; `web/exam.js` puts the timer bar and navigator in `.exam-rail`, the "Questions" control is a button (`data-action="open-palette"`) and `paletteSheet()` renders a `<dialog class="exam-sheet">` while `state.paletteOpen` (sheet query `PALETTE_SHEET_QUERY`). CSS in the ADR-218 block at the end of `web/ui-foundation.css`.
 - Tests: `tests/responsive-account-exam-layout.test.js`; layout check `accountExamShape()` and the `exam-active` page; `scripts/exam-browser-check.js` sheet checks and phone landscape.
