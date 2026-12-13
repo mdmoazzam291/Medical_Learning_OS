@@ -6,9 +6,17 @@ Work only in Medical_Learning_OS. Do not access, copy, merge, or modify the sepa
 ## Owner authority (current; supersedes the 7 November 2026 autonomy instruction)
 
 Agents may draft, analyse, test and open pull requests on feature branches without asking. The following need the owner's explicit go-ahead for each change (owner rules of 2026-11-24 and 2026-12-05; ADR-192):
-- merging to `main` (every push to `main` deploys production through Cloudflare Workers Builds); agents never push to `main` directly;
+- merging to `main` (every push to `main` deploys production through Cloudflare Workers Builds), except a low-risk pull request under the rule below (ADR-224); agents never push to `main` directly;
 - D1 migrations, production data writes, concept-identity changes (create, split, merge, retire, rename) and learner publication;
 - deploys, GitHub or Cloudflare settings changes, and deleting branches, data or backups.
+
+### Low-risk merge rule (owner, 13 December 2026; ADR-224)
+A pull request that changes only `web/*.css`, `docs/**`, or tests and browser checks for those files may be merged by an agent after all three of:
+1. CI passes: `check`, `browser` and Workers Builds. A job that CI skips for the change under its own path rules (ADR-192: docs-only changes skip `check` and `browser`) counts as not failing; a failed or cancelled job blocks.
+2. Claude posts a review comment on the pull request ending "Reviewed: OK to merge".
+3. The owner's standing approval for that brief. A brief that says never to merge, or to merge only on the owner's go-ahead, gives none.
+
+Everything else still needs the owner's explicit go-ahead naming the pull request: JavaScript, HTML, `sw.js`, `_headers`, CI workflows, `src/server`, `cloudflare/`, migrations, `data/`, content, sign-in and anything that deploys data. A pull request that mixes a low-risk file with any other file is not low-risk.
 
 AI never approves: an agent never records owner verification, expert review, attestation or publication, and never describes generated material as clinically or faculty reviewed. NMC foundation layers remain AI drafts until reviewed under the owner's review rules.
 

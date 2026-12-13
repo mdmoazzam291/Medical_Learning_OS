@@ -1,6 +1,6 @@
 # AI handoff — current state
 
-Checked: 2026-12-13T10:40Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
+Checked: 2026-12-13T13:10Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
 ## Owner standing instructions
 - **No-git rule (from 2026-11-25) lifted for landing the NMC work** on the owner's go-ahead 2026-12-03 18:27 IST ("Ok do recommend work if safe"): commit, push and a PR only; merging and deploying still need the owner. Checkpoint `54cb4eb` on `feat/nmc-prerequisite-phase-review`; landing branch `feat/nmc-foundation-landing` merges it into `main` `1a7e9ce`. Registry @38 (3,096 objectives, 1,730 concepts). Split identities accepted in production before the 28 Nov D1 copy: Surgery 74, Paediatrics 30, Medicine/OBG/Microbiology/Psychiatry/Community 47, round-2 29, Anaesthesiology 6.
@@ -10,8 +10,15 @@ Checked: 2026-12-13T10:40Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Learner publication only on explicit owner instruction.
 - Deploy via the Supabase MCP tools or, for edge functions, the manual workflow `deploy-supabase-function.yml` (ADR-140, owner 2026-11-19); do not work around environment permission checks.
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
+- Low-risk merge rule (ADR-224, owner 2026-12-13; in force only once its pull request is merged): a pull request touching only `web/*.css`, `docs/**`, or tests and browser checks for those files may be merged by an agent after CI passes, Claude's review comment ending "Reviewed: OK to merge" and the owner's standing approval for that brief. Everything else needs the owner's go-ahead naming the pull request.
 
-## Active task — owner brief item D: learner calibration (2026-12-13, Claude)
+## Active task — owner brief item E: low-risk merge rule (2026-12-13, Claude)
+- Checked 2026-12-13T13:10Z. Owner brief (13 Dec 2026): one PR per lettered item, in order, each started only after the owner merges the previous one; one writer per branch; each change is the next ADR; never merge, deploy, run migrations or create Cloudflare resources, GitHub secrets or settings without the owner.
+- Item E (ADR-224, amends AGENTS.md owner authority and ADR-192): branch `docs/low-risk-merge-rule` from `main` `5a8f8d3` (#617 merged). Docs only: `AGENTS.md`, `docs/DECISIONS.md`, `docs/STATUS.md`, this file. CI skips `check` and `browser` for docs-only changes (ADR-192); `npm test` and `npm run check` run locally.
+- Open for the owner: the agent's readings listed in ADR-224 (skipped CI jobs, mixed pull requests, what counts as standing approval, `AGENTS.md` outside `docs/**`).
+- Exact next action: owner reviews and merges on an explicit go-ahead. This is the last item of the 13 December brief.
+
+## Earlier — owner brief item D: learner calibration (2026-12-13, Claude; #617 merged `5a8f8d3`)
 - Checked 2026-12-13T13:00Z. Owner brief (13 Dec 2026): one PR per lettered item, in order, each started only after the owner merges the previous one; one writer per branch; no inline style attributes; each PR passes `npm test`, `npm run check` and CI (check, browser, Workers Builds); each change is the next ADR; never merge, deploy, run migrations or create Cloudflare resources, GitHub secrets or settings without the owner.
 - Item D (ADR-223, amends the ADR-210 confidence wording): branch `feat/learner-calibration` from `main` `09cd650`. `src/domain/answer-calibration.js` (pure: first attempts, keys `reviewed`/`verified` only, Wilson 95%, ≥10 per level, ready at 50), `GET /answer-confidence/calibration` in `src/server/study-d1-api.js` (Worker only), `cloud.answerCalibration()`, `web/answer-calibration-view.js` (Account › Learning record and Home card), new prompt wording in `web/answer-confidence-beta.js`, CSS at the end of `web/ui-foundation.css`. Tests: `tests/answer-calibration.test.js`, route test in `tests/study-d1-routes.test.js`; layout check serves a 51-answer fixture and saves `calibration-home-<size>.png`. No migration.
 - Open for the owner: whether `ai-checked` keys should count (excluded for now).

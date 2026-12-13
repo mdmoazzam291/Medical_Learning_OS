@@ -9,6 +9,9 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-13 — Agents may merge low-risk pull requests on the owner's standing approval (ADR-224, Claude)
+- Owner brief item E, docs only. AGENTS.md gains a low-risk merge rule: a pull request that changes only `web/*.css`, `docs/**`, or tests and browser checks for those files may be merged by an agent after CI passes, Claude's review comment ending "Reviewed: OK to merge" and the owner's standing approval for that brief. Everything else still needs the owner's go-ahead naming the pull request.
+- Takes effect only when the owner merges it. The agent's readings (skipped CI jobs, mixed pull requests, what counts as standing approval) are listed in ADR-224 for the owner to confirm.
 ## 2026-12-13 — Learners see how well their confidence matches their results (ADR-223, Claude)
 - Per confidence level, from first attempts on questions with a confirmed answer key: right N of M times, the percentage and a 95% Wilson range. Shown in Account › Learning record and as a small Home card once 50 answers count; a level needs 10 answers. Computed on read; nothing stored, no migration.
 - Confidence prompt wording changed (amends ADR-210). Scoring, revision timing and Study Now unchanged.
