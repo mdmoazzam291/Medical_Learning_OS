@@ -536,6 +536,7 @@ button[aria-busy="true"]::after{content:"";display:inline-block;width:.45em;heig
 }
 
 /* ADR-230: small capitals only in page headers. Card labels are plain, sentence-case lines. */
+.page-heading[hidden]{display:none}
 .card-label{display:block;margin:0 0 6px;font-size:var(--text-small);font-weight:700;letter-spacing:0;line-height:1.5;color:var(--muted)}
 .exam-topbar .card-label,.study-progress-bar .card-label,.recalled-teaching>.card-label{margin:0}
 .ai-draft-heading strong{font-size:var(--text-small)}

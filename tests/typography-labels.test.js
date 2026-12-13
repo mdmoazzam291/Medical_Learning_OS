@@ -56,6 +56,8 @@ test('ADR-230: Library and NeuralVault use the shared page header; the concept n
   assert.doesNotMatch(vault, /<h1 id="concept-title"/);
   const libraryJs = await read('web/library.js');
   assert.match(libraryJs, /closest\('\.page-heading'\)/);
+  // The guest header hides with the hidden attribute; .page-heading sets display:flex, so it needs an explicit rule.
+  assert.match(await read('web/ui-foundation.css'), /\.page-heading\[hidden\]\{display:none\}/);
 });
 
 test('ADR-230: focused Study and Exam screens still have one page h1 for screen readers', async () => {
