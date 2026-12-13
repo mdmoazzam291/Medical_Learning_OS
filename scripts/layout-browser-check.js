@@ -468,7 +468,7 @@ try {
         const where = 'study digits @ ' + name + ' ' + theme;
         const context = await browser.newContext({ viewport: { width, height }, hasTouch: width < 900, colorScheme: theme });
         await context.addInitScript(signedIn);
-        await context.addInitScript((t) => localStorage.setItem('mlos-navigation-v1', JSON.stringify({ theme: t })), theme);
+        await context.addInitScript((t) => localStorage.setItem('mlos-navigation-v1', JSON.stringify({ version: 1, theme: t })), theme);
         const page = await context.newPage();
         await routeApi(page, { answered: false, digits: true });
         try {
@@ -484,9 +484,11 @@ try {
             return {
               stem: family('.study-question legend'), option: family('.study-question .option'), explanation: family('.study .explanation p'),
               progress: family('.study-progress-count'), outcome: family('.answer-outcome h2'),
+              appearance: document.documentElement.dataset.appearance,
               digitFaces: [...document.fonts].filter(f => f.family.replace(/"/g, '') === 'MLOS Digits').map(f => f.weight + ':' + f.status)
             };
           });
+          if (fonts.appearance !== theme) fail(where, 'page is in ' + fonts.appearance + ' appearance, not ' + theme);
           for (const key of ['stem', 'option', 'explanation']) if (!/^"?MLOS Digits"?,/.test(fonts[key] || '')) fail(where, key + ' does not use MLOS Digits (' + fonts[key] + ')');
           for (const key of ['progress', 'outcome']) if (/MLOS Digits/.test(fonts[key] || '')) fail(where, key + ' should keep the interface font (' + fonts[key] + ')');
           if (!fonts.digitFaces.some(f => f.endsWith(':loaded'))) fail(where, 'no system font was found for MLOS Digits (' + fonts.digitFaces.join(', ') + '); zeros stay slashed');
