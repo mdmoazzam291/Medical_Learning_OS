@@ -51,7 +51,11 @@ test('ADR-228 server-waiting buttons use the busy pattern on Study, Exam, Vault,
   assert.match(medical, /state\.busyAction = 'study-now';/);
   assert.match(medical, /state\.busyAction = 'start';/);
   assert.match(medical, /busyLabel\(state\.editBusy, 'Save new version', 'Saving…'\)/);
-  assert.match(exam, /busyLabel\(state\.busy, 'Start ' \+ \(testing \? 'internal test mock' : 'full mock'\) \+ ' →', 'Starting…'\)/);
+  // ADR-229 follow-up: only the pressed Exam start card says "Starting…", and Next says "Loading…" only when Next was pressed.
+  assert.match(exam, /busyLabel\(state\.busy && state\.busyStart === testing, 'Start ' \+ \(testing \? 'internal test mock' : 'full mock'\) \+ ' →', 'Starting…'\)/);
+  assert.match(exam, /state\.busyStart = testing;/);
+  assert.match(medical, /busyAttrs\(state\.busy && state\.busyAction === 'next', state\.busy\) \+ '>' \+ busyLabel\(state\.busy && state\.busyAction === 'next', /);
+  assert.match(medical, /state\.busyAction = 'next';/);
   for (const label of ['Save note', 'Save changes', 'Save my correction', 'Save private correction']) assert.match(vault, new RegExp("submitButton\\('(primary|secondary)', '[^']+'( \\+ [^,]+)?, '" + label + "'\\)"));
   assert.match(vault, /'Report a possible error in the reviewed note', 'Sending…'\)/);
   // Each failure path clears the busy form, so the button returns to normal on error.

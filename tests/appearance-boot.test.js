@@ -42,3 +42,33 @@ test('every page with shared navigation loads the boot script in <head> before s
   }
   assert.ok(checked >= 20, `expected the navigation pages to be checked, saw ${checked}`);
 });
+
+test('ADR-229 theme-color follows the saved palette and appearance once the page is parsed and on change', () => {
+  const dataset = {};
+  const metas = [0, 1].map(() => { const attrs = { content: '#FFFFFF' }; return { attrs, getAttribute: k => attrs[k], setAttribute: (k, v) => { attrs[k] = v; } }; });
+  let ready; let observer;
+  const document = { documentElement: { dataset }, querySelectorAll: () => metas, addEventListener: (type, fn) => { if (type === 'DOMContentLoaded') ready = fn; } };
+  class MutationObserver { constructor(fn) { observer = fn; } observe() {} }
+  const localStorage = { getItem: () => JSON.stringify({ palette: 'lavender_precision', theme: 'dark' }) };
+  vm.runInNewContext(source, { document, localStorage, JSON, MutationObserver });
+  ready();
+  assert.deepEqual(metas.map(m => m.attrs.content), ['#242229', '#242229']);
+  dataset.appearance = 'light';
+  observer();
+  assert.deepEqual(metas.map(m => m.attrs.content), ['#FFFFFF', '#FFFFFF']);
+  dataset.palette = 'sage_precision'; dataset.appearance = 'dark';
+  observer();
+  assert.deepEqual(metas.map(m => m.attrs.content), ['#213128', '#213128']);
+});
+
+test('ADR-229 every app page has light and dark theme-color variants instead of the fixed dark green', async () => {
+  const dir = new URL('../web/', import.meta.url);
+  for (const name of (await readdir(dir)).filter(n => n.endsWith('.html'))) {
+    const html = await readFile(new URL(name, dir), 'utf8');
+    // account.html is frozen by the sign-in baseline (public-guest-navigation.test.js); appearance-boot.js still updates its tag at runtime.
+    if (!html.includes('/web/appearance-boot.js') || name === 'account.html') continue;
+    assert.equal(html.includes('content="#183e34"'), false, name + ' still fixes theme-color to dark green');
+    assert.ok(html.includes('<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">'), name + ' needs a light theme-color');
+    assert.ok(html.includes('<meta name="theme-color" content="#213128" media="(prefers-color-scheme: dark)">'), name + ' needs a dark theme-color');
+  }
+});

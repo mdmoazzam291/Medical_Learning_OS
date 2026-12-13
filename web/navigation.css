@@ -16,8 +16,10 @@
 }
 :root[data-palette="lavender_precision"] {
  --bg:#DBD8E9;--sidebar:#FFFFFF;--surface:#FFFFFF;--card:#F7F7F7;
- --ink:#202020;--muted:#5A5A5A;--line:#ECECEC;--soft:#E1DDF8;
+ --ink:#202020;--muted:#525252;--line:#ECECEC;--soft:#E1DDF8;
  --forest:#373737;--accent:#493D82;--brand-accent:#9688E6;--active:#9589E8;
+ /* ADR-229: result colours one step darker on the lavender page background (4.1:1 → 4.7:1); same hues, dark mode unchanged. */
+ --correct:#236940;--incorrect:#A3383E;--due:#795614;
  --hero:linear-gradient(180deg,#978BE3 0%,#A297E9 20%,#B3ABEC 55%,#B9B3EE 78%,#CBC4F0 100%);
  --mint-fade:linear-gradient(135deg,#F7F7F7 0%,#FFFFFF 100%);
  --blue-fade:var(--mint-fade);--peach-fade:var(--mint-fade);--lilac-fade:var(--mint-fade);

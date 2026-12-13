@@ -21,6 +21,7 @@ let state = {
   user: auth.currentUser(),
   loading: false,
   busy: false,
+  busyStart: null,
   productionReadiness: null,
   productionReadinessError: null,
   testReadiness: null,
@@ -92,7 +93,7 @@ function readinessCard({ label, readiness, error, testing }) {
     ? 'Engineering lane only. AI-test-reviewed items remain non-production content.'
     : 'Only reviewed and published questions are included.';
   const action = ready
-    ? '<button class="primary" data-action="' + (testing ? 'start-test' : 'start-production') + '"' + busyAttrs(state.busy) + '>' + busyLabel(state.busy, 'Start ' + (testing ? 'internal test mock' : 'full mock') + ' →', 'Starting…') + '</button>'
+    ? '<button class="primary" data-action="' + (testing ? 'start-test' : 'start-production') + '"' + busyAttrs(state.busy && state.busyStart === testing, state.busy) + '>' + busyLabel(state.busy && state.busyStart === testing, 'Start ' + (testing ? 'internal test mock' : 'full mock') + ' →', 'Starting…') + '</button>'
     : '<button class="secondary" disabled>' + shortage + ' more eligible question' + (shortage === 1 ? '' : 's') + ' required</button>';
   return '<section class="panel exam-readiness-card"><span class="eyebrow">' + escape(label) + '</span><h2>' + count + ' / ' + required + ' questions ready</h2><p>' + (ready ? 'Enough questions are ready.' : 'Not enough reviewed questions yet for a full mock.') + '</p><p class="muted">' + escape(caveat) + '</p>' + action + '</section>';
 }
@@ -380,6 +381,7 @@ async function startRun(testing) {
   const label = testing ? 'internal engineering mock' : 'full mock';
   if (!window.confirm('Start the ' + label + '? Each section is locked to its server timer and cannot be reopened after it closes.')) return;
   state.busy = true;
+  state.busyStart = testing;
   render();
   try {
     const run = testing
