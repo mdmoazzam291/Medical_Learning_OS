@@ -29,10 +29,18 @@ export function skeleton(shape, label = '') {
 // What happened + Retry + where to go, in that order.
 // retry: { action, label, disabled? } renders a button with data-action (the page's click handler does the work).
 // links: [{ href, label }] give a way out that does not depend on the failed read.
-export function stateBlock({ kind = 'error', title, detail, retry = null, links = [], className = '' } = {}) {
+// ADR-232 (shared by Library, NeuralVault, NMC Topics, Exams and Account):
+// level: heading level, 2 (default) or 3 when the block sits under a page section's own h2.
+// compact: a quiet placeholder inside an existing panel or list (no panel chrome, no live region).
+// content: extra markup the caller has already escaped (for example a search form inside an empty state).
+export function stateBlock({ kind = 'error', title, detail, retry = null, links = [], className = '', level = 2, compact = false, content = '' } = {}) {
   const actions = (retry ? '<button class="secondary" type="button" data-action="' + escape(retry.action) + '"' + (retry.disabled ? ' disabled' : '') + '>' + escape(retry.label) + '</button>' : '') +
     links.map(link => '<a class="text-button" href="' + escape(link.href) + '">' + escape(link.label) + '</a>').join('');
-  return '<section class="panel state-block state-block-' + (kind === 'empty' ? 'empty' : 'error') + (className ? ' ' + escape(className) : '') + '" role="status">' +
-    '<h2>' + escape(title) + '</h2>' + (detail ? '<p>' + escape(detail) + '</p>' : '') +
-    (actions ? '<div class="state-block-actions">' + actions + '</div>' : '') + '</section>';
+  const tone = 'state-block-' + (kind === 'empty' ? 'empty' : 'error');
+  const extra = className ? ' ' + escape(className) : '';
+  const rest = (detail ? '<p>' + escape(detail) + '</p>' : '') + (content || '') + (actions ? '<div class="state-block-actions">' + actions + '</div>' : '');
+  if (compact) return '<div class="state-block state-block-compact ' + tone + extra + '"><p class="state-block-title">' + escape(title) + '</p>' + rest + '</div>';
+  const h = level === 3 ? 'h3' : 'h2';
+  return '<section class="panel state-block ' + tone + extra + '" role="status">' +
+    '<' + h + '>' + escape(title) + '</' + h + '>' + rest + '</section>';
 }

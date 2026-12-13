@@ -6,6 +6,7 @@ import { errorMonitor } from '/web/monitoring.js';
 import { createVaultDrafts } from '/web/vault-drafts.js';
 import { renderCanonicalNote, renderNoteOutline } from '/web/canonical-note-reader.js';
 import { busyAttrs, busyLabel, savedConfirmation } from '/web/feedback-states.js';
+import { stateBlock } from '/web/learner-states.js';
 
 const root = document.querySelector('#vault-app');
 const notice = document.querySelector('#notice');
@@ -253,7 +254,8 @@ function entryContextPanel() {
 
 function detailPanel() {
   const detail = state.detail;
-  if (!detail) return '<section class="panel empty"><h2>No concept selected</h2><p>Select a concept to open its NeuralVault workspace.</p></section>';
+  // ADR-232: NeuralVault empty and error states use the shared block.
+  if (!detail) return stateBlock({ kind: 'empty', className: 'empty', title: 'No concept selected', detail: 'Select a concept to open its NeuralVault workspace.' });
   const concept = detail.concept;
   const allAnnotations = detail.annotations || [];
   const notes = allAnnotations.filter(annotation => annotation.annotationKind !== 'correction');
@@ -261,10 +263,10 @@ function detailPanel() {
   const anchor = detail.canonicalNote?.noteVersionId || null;
   const noteList = notes.length
     ? notes.map(annotationCard).join('')
-    : '<p class="muted">No ordinary personal notes for this concept yet.</p>';
+    : stateBlock({ kind: 'empty', compact: true, title: 'No ordinary personal notes for this concept yet.', detail: 'Notes you add below are visible only to you.' });
   const correctionList = corrections.length
     ? corrections.map(correctionCard).join('')
-    : '<p class="muted">No private corrections for this concept yet.</p>';
+    : stateBlock({ kind: 'empty', compact: true, title: 'No private corrections for this concept yet.', detail: 'A correction sits beside the reviewed note; it never replaces it.' });
 
   return '<div>' +
     '<section class="vault-concept-heading"><h2 id="concept-title" tabindex="-1">' + escape(concept.label) + '</h2>' + ((concept.aliases || []).length ? '<p>' + escape(concept.aliases.join(' · ')) + '</p>' : '') + '<div class="vault-tags">' + (concept.subjectTags || []).map(tag => '<span class="badge">' + escape(tag) + '</span>').join('') + '</div></section>' +
@@ -284,8 +286,10 @@ function signedIn() {
     ? visibleConcepts.map(conceptButton).join('')
     : indexLoading
       ? '<p class="muted" role="status" data-vault-index-loading>Loading concepts…</p>'
-      : '<p class="muted">' + (state.searchResults ? 'No NeuralVault matches.' : 'No concepts are available yet.') + '</p>';
-  const error = state.error ? '<section class="panel" role="status"><p>The last action could not finish. Your unsaved drafts remain in this page. Try the action again.</p></section>' : '';
+      : state.searchResults
+        ? stateBlock({ kind: 'empty', compact: true, title: 'No NeuralVault matches.', detail: 'Try another concept name, alias or a phrase from your notes.' })
+        : stateBlock({ kind: 'empty', compact: true, title: 'No concepts are available yet.', detail: 'Concepts appear here after reviewed content is published.' });
+  const error = state.error ? stateBlock({ title: 'The last action could not finish.', detail: 'Your unsaved drafts remain in this page. Try the action again.' }) : '';
   return '<main id="main" class="vault-page">' +
     '<div class="vault-topbar"><a class="text-button" href="/">← Home</a><div>' + (returnSessionId ? '<a class="secondary action-link" href="/web/medical.html?resume=' + encodeURIComponent(returnSessionId) + '">← Return to study</a>' : '<a class="text-button" href="/web/medical.html">Study</a>') + '<a class="text-button" href="/web/library.html">Notes / Graph</a><a class="text-button" href="/web/account.html">Account</a></div></div>' +
     '<div class="page-heading vault-page-heading"><div><span class="eyebrow">NEURALVAULT</span><h1>Your concept workspace</h1><p>Reviewed knowledge and your personal notes, side by side.</p><p data-vault-draft-count role="status" hidden></p></div></div>' + error +

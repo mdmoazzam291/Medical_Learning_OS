@@ -93,6 +93,10 @@ try {
         await page.locator('#signin-form input[name="password"]').fill('synthetic-password-123');
         await page.locator('#signin-form button').click();
         await page.getByRole('heading', { name: 'What should you study next?' }).waitFor();
+        // ADR-232: a brand-new learner first sees the three-screen setup; skipping it never brings it back.
+        await page.getByRole('heading', { name: 'Set your exam and date', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Skip setup', exact: true }).click();
+        assert.equal(await page.evaluate(() => localStorage.getItem('mlos-first-run-v1')), 'skipped');
         // Nothing published in this fixture: Home must say so honestly and offer real next steps, not "up to date".
         await page.getByRole('heading', { name: 'Questions and notes are being prepared.' }).waitFor();
         assert.equal(await page.getByRole('link', { name: 'Explore the NMC curriculum →', exact: true }).getAttribute('href'), '/web/nmc-catalogue.html');

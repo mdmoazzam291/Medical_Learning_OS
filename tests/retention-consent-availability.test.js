@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
+import { stateBlock } from '../web/learner-states.js';
 
 const api = readFileSync(new URL('../supabase/functions/study-api/index.ts', import.meta.url), 'utf8');
 const account = readFileSync(new URL('../web/account.js', import.meta.url), 'utf8');
@@ -74,7 +75,7 @@ function accountHarness({ consent = inactive, retentionError = null, progressErr
   let html = '';
   const reported = [];
   const context = vm.createContext({
-    console, Promise, setTimeout, clearTimeout,
+    console, Promise, setTimeout, clearTimeout, stateBlock,
     auth: { currentUser: () => expired ? null : user, getSession: async () => expired ? null : { user }, preparationProfile: async () => null },
     cloud: {
       progress: async () => { if (progressError) throw progressError; return { attempts: 12, correct: 8 }; },
@@ -108,7 +109,7 @@ test('inactive pilot keeps loaded metrics visible without failure warnings or op
 test('genuine retention failures keep successful metrics and report unavailable consent', async () => {
   const h = accountHarness({ retentionError: Object.assign(new Error('offline'), { status: 503 }) }); await h.load();
   assert.match(h.html(), /<strong>12<\/strong><span>Recorded attempts/);
-  assert.match(h.html(), /Some of your record couldn’t load\. Try again\./);
+  assert.match(h.html(), /Some of your record couldn’t load\./);
   assert.match(h.html(), /We couldn’t check whether this study is available/);
   assert.doesNotMatch(h.html(), /retention-optin-form|withdraw-retention/);
   assert.deepEqual(h.reported, ['load_retention_consent']);
@@ -117,7 +118,7 @@ test('genuine retention failures keep successful metrics and report unavailable 
 test('unavailable progress remains unknown when the optional pilot is inactive', async () => {
   const h = accountHarness({ progressError: Object.assign(new Error('offline'), { status: 503 }) }); await h.load();
   assert.match(h.html(), /<strong>—<\/strong><span>Recorded attempts/);
-  assert.match(h.html(), /Some of your record couldn’t load\. Try again\./);
+  assert.match(h.html(), /Some of your record couldn’t load\./);
   assert.match(h.html(), /<strong>3<\/strong><span>Published questions/);
 });
 

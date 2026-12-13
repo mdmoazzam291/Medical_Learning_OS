@@ -8,6 +8,7 @@ import { cloudConfig } from '/web/cloud-config.js';
 import { errorMonitor } from '/web/monitoring.js';
 import '/web/account-two-factor.js';
 import '/web/mfa-gate.js';
+import { stateBlock } from '/web/learner-states.js';
 
 const root = document.querySelector('#account-app');
 const notice = document.querySelector('#notice');
@@ -78,7 +79,8 @@ function retentionPilotPanel() {
     return '<section class="panel" id="research"><h2>Optional memory check</h2><p class="muted" role="status">Checking study availability…</p></section>';
   }
   if (!consent || state.projectionErrors.retention) {
-    return '<section class="panel" id="research"><h2>Memory check study</h2><p class="muted">We couldn’t check whether this study is available. No memory check can be scheduled right now.</p><button class="text-button" data-action="refresh">Retry account data</button></section>';
+    // ADR-232: Account empty and error states use the shared block.
+    return '<section class="panel" id="research"><h2>Memory check study</h2>' + stateBlock({ compact: true, title: 'We couldn’t check whether this study is available.', detail: 'No memory check can be scheduled right now.', retry: { action: 'refresh', label: 'Retry account data' } }) + '</section>';
   }
 
   if (consent.availability === 'inactive') {
@@ -136,7 +138,7 @@ function signedIn() {
   const degraded = Object.values(state.projectionErrors).some(Boolean);
   const body = state.loading
     ? '<p>Loading your learning account…</p>'
-    : `<div class="metrics"><div><strong>${p ? (p.attempts ?? 0) : '—'}</strong><span>Recorded attempts</span></div><div><strong>${p ? (p.correct ?? 0) : '—'}</strong><span>Correct</span></div><div><strong>${count ?? '—'}</strong><span>Published questions</span></div></div>${degraded ? '<p class="muted">Some of your record couldn’t load. Try again.</p>' : ''}${calibrationRecordMarkup(state.calibration)}`;
+    : `<div class="metrics"><div><strong>${p ? (p.attempts ?? 0) : '—'}</strong><span>Recorded attempts</span></div><div><strong>${p ? (p.correct ?? 0) : '—'}</strong><span>Correct</span></div><div><strong>${count ?? '—'}</strong><span>Published questions</span></div></div>${degraded ? stateBlock({ compact: true, title: 'Some of your record couldn’t load.', detail: 'Your saved answers are unaffected. Try again.', retry: { action: 'refresh', label: 'Retry' } }) : ''}${calibrationRecordMarkup(state.calibration)}`;
   const admin = state.isAdmin
     ? `<section class="panel reviewer-access" id="account-admin"><div><h2>Content Admin Console</h2><p>This account is the beta content authority for Medical, References and Rights review. Learners do not receive these controls.</p></div><a class="secondary action-link" href="/web/admin.html">Open Admin Console →</a></section>`
     : '';

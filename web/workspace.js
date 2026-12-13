@@ -5,6 +5,7 @@ import { escapeText as e } from '/web/navigation-view.js';
 import { createSupabaseAuth } from '/src/adapters/supabase-auth.js';
 import { createCloudStudy } from '/src/adapters/cloud-study.js';
 import { cloudConfig } from '/web/cloud-config.js';
+import { stateBlock } from '/web/learner-states.js';
 const routed = routeIdentity(location.pathname, location.search);
 // Old GT Autopsy links (section=autopsy) highlight Past Runs but still show only completed runs.
 const identity = routed.master === 'exams' && new URLSearchParams(location.search).get('section') === 'autopsy' ? { ...routed, section: 'autopsy' } : routed, root = document.querySelector('#workspace-app');
@@ -42,12 +43,12 @@ async function load(offset = activityOffset()) {
     else if (section === 'rules') { data = await cloud.examSimulatorReadiness('neet-pg:2026@1'); try { const target = localStorage.getItem('mlos-personal-target-v1'); if (/^\d{4}-\d{2}-\d{2}$/.test(target || '') && Number.isFinite(Date.parse(target))) data.targetDate = target; } catch { /* Optional date. */ } }
     else throw new Error('Open the selected main workspace to continue.');
     render();
-  } catch (error) { root.innerHTML = '<section class="panel"><h2>This section could not be loaded.</h2><p>Your saved work is unaffected. Check your connection and try again.</p><p class="muted"><small>Reference: ' + e(error.message || 'unavailable') + '</small></p><button data-retry>Retry workspace</button><a href="/web/account.html">Account</a></section>'; }
+  } catch (error) { root.innerHTML = stateBlock({ title: 'This section could not be loaded.', detail: 'Your saved work is unaffected. Check your connection and try again.', content: '<p class="muted"><small>Reference: ' + e(error.message || 'unavailable') + '</small></p>', retry: { action: 'retry-workspace', label: 'Retry workspace' }, links: [{ href: '/web/account.html', label: 'Account' }] }); }
   finally { loading = false; }
 }
 root.addEventListener('click', async event => {
   const button = event.target.closest('button'); if (!button) return;
-  if (button.hasAttribute('data-retry')) return load();
+  if (button.hasAttribute('data-retry') || button.dataset.action === 'retry-workspace') return load();
   if (button.hasAttribute('data-more')) return load(Number(button.dataset.more));
   if (button.hasAttribute('data-export') && user) {
     button.disabled = true;
