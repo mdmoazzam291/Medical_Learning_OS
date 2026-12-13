@@ -20,7 +20,7 @@ test('canonical formatter never treats source HTML, attribute injection or unsaf
  const payload='# <img src=x onerror="alert(1)">\n\n## <script>window.stolen=1</script>\n' +
  '<img src=x onerror="window.injected=true"> [unsafe](javascript:alert(1)) ' +
  '[legit](https://example.org/a?x=1&y=2) ' +
- '**<svg onload=alert(1)>**\n\n' + String.fromCharCode(96).repeat(3) + 'html\n<script>attack()</script>\n' + String.fromCharCode(96).repeat(3);
+ '**<svg onload=alert(1)>**\n\n### Third heading\n\n' + String.fromCharCode(96).repeat(3) + 'html\n<script>attack()</script>\n' + String.fromCharCode(96).repeat(3);
  const r=renderCanonicalNote(payload,{idPrefix:'x" onmouseover="oops'});
  assert.doesNotMatch(r.html,/<script|<img|<svg/i);
  assert.match(r.html,/&lt;script&gt;/);
@@ -62,4 +62,10 @@ test('library reading views use summary cards; compare and skills keep the full 
   assert.doesNotMatch(lib, /renderCanonicalNote/);
   assert.match(ws, /const note = n => noteSummaryCard/);
   assert.equal((ws.match(/map\(noteFull\)/g) || []).length, 2);
+});
+test('the "On this page" outline appears only when a note has three or more headings (visual brief 0b)',()=>{
+ const two=renderCanonicalNote('# One\n\ntext\n\n## Two\n\ntext',{idPrefix:'a'});
+ assert.equal(renderNoteOutline(two.sections),'');
+ const three=renderCanonicalNote('# One\n\ntext\n\n## Two\n\ntext\n\n## Three\n\ntext',{idPrefix:'b'});
+ assert.match(renderNoteOutline(three.sections),/One[\s\S]*Two[\s\S]*Three/);
 });

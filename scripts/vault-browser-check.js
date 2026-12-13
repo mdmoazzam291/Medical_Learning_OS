@@ -111,7 +111,7 @@ try {
       selectAfterSearch = alternateConcept.click();
     } finally { releaseSearch(); }
     await selectAfterSearch;
-    await page.getByRole('heading', { name: 'No reviewed canonical note is published yet.' }).waitFor();
+    await page.getByRole('heading', { name: 'No reviewed note is published yet.' }).waitFor();
     assert.equal(await page.evaluate(() => document.activeElement.id), 'concept-title');
     assert.equal(new URL(page.url()).searchParams.get('concept'), alternateId);
     assert.equal(new URL(await page.getByRole('link', { name: 'Return to study' }).getAttribute('href'), origin).searchParams.get('resume'), 'vault-fixture');

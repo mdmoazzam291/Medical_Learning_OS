@@ -100,23 +100,32 @@ function signedOut() {
 
 function conceptButton(concept) {
   const selected = concept.conceptId === state.selectedConceptId;
-  return '<button type="button" class="vault-concept-button' + (selected ? ' selected' : '') + '" aria-pressed="' + selected + '" data-action="select-concept" data-concept-id="' + escape(concept.conceptId) + '"' + (state.busy ? ' disabled' : '') + '><strong>' + escape(concept.label) + '</strong><span>' + escape((concept.subjectTags || []).join(' · ') || 'Canonical concept') + '</span><small>' + concept.annotationCount + ' personal item' + (concept.annotationCount === 1 ? '' : 's') + (concept.correctionCount ? ' · ' + concept.correctionCount + ' correction' + (concept.correctionCount === 1 ? '' : 's') : '') + (concept.canonicalNote ? ' · canonical note published' : '') + '</small></button>';
+  return '<button type="button" class="vault-concept-button' + (selected ? ' selected' : '') + '" aria-pressed="' + selected + '" data-action="select-concept" data-concept-id="' + escape(concept.conceptId) + '"' + (state.busy ? ' disabled' : '') + '><strong>' + escape(concept.label) + '</strong><span>' + escape((concept.subjectTags || []).join(' · ') || 'Concept') + '</span>' + conceptCounts(concept) + '</button>';
+}
+
+// Visual brief 0b: hide zero counts and name the reviewed note in learner words.
+function conceptCounts(concept) {
+  const parts = [];
+  if (concept.annotationCount) parts.push(concept.annotationCount + ' personal item' + (concept.annotationCount === 1 ? '' : 's'));
+  if (concept.correctionCount) parts.push(concept.correctionCount + ' correction' + (concept.correctionCount === 1 ? '' : 's'));
+  if (concept.canonicalNote) parts.push('reviewed note');
+  return parts.length ? '<small>' + parts.join(' · ') + '</small>' : '';
 }
 
 function canonicalSection(detail) {
   const note = detail?.canonicalNote;
   if (!note) {
-    return '<section id="reviewed-note" class="panel vault-reading" aria-labelledby="reviewed-note-title"><span class="eyebrow">CANONICAL NOTE</span><h2 id="reviewed-note-title" tabindex="-1">No reviewed canonical note is published yet.</h2><p>Your personal notes are available below. Reviewed content will appear here when it is published.</p></section>';
+    return '<section id="reviewed-note" class="panel vault-reading" aria-labelledby="reviewed-note-title"><span class="eyebrow">REVIEWED NOTE</span><h2 id="reviewed-note-title" tabindex="-1">No reviewed note is published yet.</h2><p>Your personal notes are available below. Reviewed content will appear here when it is published.</p></section>';
   }
   const rendered = renderCanonicalNote(note.bodyMarkdown, {idPrefix:'vault-note-'+note.noteVersionId});
-  return '<section id="reviewed-note" class="panel vault-reading" aria-labelledby="reviewed-note-title"><span class="eyebrow">CANONICAL NOTE · VERSION ' + note.version + '</span><h2 id="reviewed-note-title" tabindex="-1">' + escape(note.title) + '</h2><div class="canonical-note-reader">' + renderNoteOutline(rendered.sections) + rendered.html + '</div><details class="vault-provenance"><summary>Published version details</summary><p class="muted">Immutable version ' + escape(note.contentSha256.slice(0, 12)) + '…</p></details></section>';
+  return '<section id="reviewed-note" class="panel vault-reading" aria-labelledby="reviewed-note-title"><span class="eyebrow">REVIEWED NOTE</span><h2 id="reviewed-note-title" tabindex="-1">' + escape(note.title) + '</h2><div class="canonical-note-reader">' + renderNoteOutline(rendered.sections) + rendered.html + '</div><details class="vault-provenance"><summary>Published version details</summary><p class="muted">Version ' + note.version + ' · immutable ' + escape(note.contentSha256.slice(0, 12)) + '…</p></details></section>';
 }
 
 function annotationCard(annotation) {
   const anchorLabel = {
-    current: 'Anchored to current canonical version',
-    'canonical-updated': 'Canonical note updated since this annotation',
-    'anchor-unavailable': 'Anchored canonical version is unavailable',
+    current: 'Written against the current reviewed note',
+    'canonical-updated': 'Reviewed note updated since you wrote this',
+    'anchor-unavailable': 'The note version this was written against is unavailable',
     unanchored: 'Concept-linked · unanchored'
   }[annotation.anchorState] || 'Concept-linked';
   return '<article class="vault-note"><span class="eyebrow">PERSONAL NOTE</span><form data-form="update-note" data-annotation-id="' + escape(annotation.annotationId) + '" data-revision="' + annotation.revision + '"><label>Your note<textarea aria-label="Your note" name="bodyMarkdown" maxlength="20000" required>' + escape(annotation.bodyMarkdown) + '</textarea></label><div class="vault-note-meta"><span>Revision ' + annotation.revision + '</span><span>' + escape(anchorLabel) + '</span></div><div class="vault-actions"><button class="secondary" type="submit" ' + (state.busy ? 'disabled' : '') + '>Save changes</button><button class="danger-outline" type="button" data-action="delete-note" data-annotation-id="' + escape(annotation.annotationId) + '" ' + (state.busy ? 'disabled' : '') + '>Delete</button></div></form></article>';
@@ -125,7 +134,7 @@ function annotationCard(annotation) {
 function correctionStateLabel(annotation) {
   return {
     current: 'Target version is still current',
-    'canonical-updated': 'Canonical note changed after you wrote this correction',
+    'canonical-updated': 'Reviewed note changed after you wrote this correction',
     'question-retired': 'This question version has since been retired',
     'target-unavailable': 'The original target is no longer available'
   }[annotation.targetState] || 'Private correction target';
@@ -145,15 +154,15 @@ function reportForm({ targetType, targetId, correctionAnnotationId = null }) {
     '</select></label>' +
     '<label>Optional details<textarea name="details" maxlength="4000" placeholder="Optional. Explain what should be checked."></textarea></label>' +
     shareControl +
-    '<button class="secondary" type="submit" ' + (state.busy ? 'disabled' : '') + '>Report possible canonical error</button>' +
-    '<p class="muted">A report creates review evidence only. It does not change canonical content, your score, mastery, or another learner\'s view.</p>' +
+    '<button class="secondary" type="submit" ' + (state.busy ? 'disabled' : '') + '>Report a possible error in the reviewed note</button>' +
+    '<p class="muted">A report creates review evidence only. It does not change the reviewed note, your score, mastery, or another learner\'s view.</p>' +
   '</form>';
 }
 
 function correctionCard(annotation) {
   return '<article class="vault-note personal-correction">' +
     '<div class="section-heading"><div><span class="eyebrow">MY CORRECTION · PRIVATE</span><h3>' + escape(annotation.targetLabel || annotation.targetId || 'Correction') + '</h3></div><span class="badge">Learner-only</span></div>' +
-    '<p class="muted">' + escape(correctionStateLabel(annotation)) + '. Canonical content remains visible and unchanged.</p>' +
+    '<p class="muted">' + escape(correctionStateLabel(annotation)) + '. The reviewed note stays visible and unchanged.</p>' +
     '<form data-form="update-note" data-annotation-id="' + escape(annotation.annotationId) + '" data-revision="' + annotation.revision + '">' +
       '<label>My corrected wording / interpretation<textarea aria-label="My corrected wording / interpretation" name="bodyMarkdown" maxlength="20000" required>' + escape(annotation.bodyMarkdown) + '</textarea></label>' +
       '<div class="vault-note-meta"><span>Revision ' + annotation.revision + '</span><span>' + escape(annotation.targetType || '') + '</span></div>' +
@@ -176,7 +185,7 @@ function correctionComposer(detail, corrections) {
     targets.push({
       targetType: 'canonical_note',
       targetId: canonical.noteVersionId,
-      label: 'Canonical note: ' + canonical.title
+      label: 'Reviewed note: ' + canonical.title
     });
   }
   const deepLink = state.correctionTarget;
@@ -204,7 +213,7 @@ function correctionComposer(detail, corrections) {
     if (existing) return '';
     return '<details class="personal-correction-composer"' + (target.targetType === 'question_version' ? ' open' : '') + '><summary>Add a private correction · ' + escape(target.label) + '</summary><div class="vault-composer-body">' +
       '<div class="section-heading"><div><span class="eyebrow">PRIVATE CORRECTION OVERLAY</span><h3>' + escape(target.label) + '</h3></div><span class="badge">Only you</span></div>' +
-      '<p>Use this when you want your own corrected wording or interpretation without changing the reviewed canonical content for anyone else.</p>' +
+      '<p>Use this when you want your own corrected wording or interpretation without changing the reviewed note for anyone else.</p>' +
       '<form data-form="create-correction" data-target-type="' + escape(target.targetType) + '" data-target-id="' + escape(target.targetId) + '">' +
         '<label>My correction<textarea name="bodyMarkdown" maxlength="20000" required placeholder="Write the version you want to keep for yourself…"></textarea></label>' +
         '<button class="primary" type="submit" ' + (state.busy ? 'disabled' : '') + '>Save private correction</button>' +
@@ -212,7 +221,7 @@ function correctionComposer(detail, corrections) {
       '<details><summary>Or report the shared content without changing my private layer</summary>' +
         reportForm({ targetType: target.targetType, targetId: target.targetId }) +
       '</details>' +
-      '<p class="muted">Your correction is an overlay, not a replacement. Canonical content remains visible so a personal typo cannot silently become your new source of truth.</p>' +
+      '<p class="muted">Your correction is an overlay, not a replacement. The reviewed note stays visible so a personal typo cannot silently become your new source of truth.</p>' +
     '</div></details>';
   }).join('');
 }
@@ -221,9 +230,9 @@ function entryContextPanel() {
   const entry = state.entryContext;
   if (!entry || entry.source !== 'study-now' || entry.conceptId !== state.selectedConceptId) return '';
   const copy = {
-    'mistake-repair': ['Mistake repair', 'You arrived from Study Now after a due item with a prior incorrect answer. Use the canonical note to repair the concept after retrieval.'],
-    'due-revision': ['Due revision', 'You arrived from Study Now after a scheduled retrieval. Use the canonical note to consolidate the concept after testing yourself.'],
-    'new-learning': ['New learning', 'You arrived from Study Now after an unseen published item. Use the canonical note to connect the question to the underlying concept.']
+    'mistake-repair': ['Mistake repair', 'You arrived from Study Now after a due item with a prior incorrect answer. Use the reviewed note to repair the concept after retrieval.'],
+    'due-revision': ['Due revision', 'You arrived from Study Now after a scheduled retrieval. Use the reviewed note to consolidate the concept after testing yourself.'],
+    'new-learning': ['New learning', 'You arrived from Study Now after an unseen published item. Use the reviewed note to connect the question to the underlying concept.']
   }[entry.reason];
   if (!copy) return '';
   return '<details class="vault-entry-context"><summary><span class="eyebrow">STUDY NOW HANDOFF</span> · ' + escape(copy[0]) + '</summary><p>' + escape(copy[1]) + '</p><p class="muted">This handoff is context only. It does not change your score, note content, mastery state, or revision schedule.</p></details>';
@@ -245,12 +254,12 @@ function detailPanel() {
     : '<p class="muted">No private corrections for this concept yet.</p>';
 
   return '<div>' +
-    '<section class="vault-concept-heading"><span class="eyebrow">CANONICAL CONCEPT</span><h1 id="concept-title" tabindex="-1">' + escape(concept.label) + '</h1>' + ((concept.aliases || []).length ? '<p>' + escape(concept.aliases.join(' · ')) + '</p>' : '') + '<div class="vault-tags">' + (concept.subjectTags || []).map(tag => '<span class="badge">' + escape(tag) + '</span>').join('') + '</div></section>' +
+    '<section class="vault-concept-heading"><span class="eyebrow">CONCEPT</span><h1 id="concept-title" tabindex="-1">' + escape(concept.label) + '</h1>' + ((concept.aliases || []).length ? '<p>' + escape(concept.aliases.join(' · ')) + '</p>' : '') + '<div class="vault-tags">' + (concept.subjectTags || []).map(tag => '<span class="badge">' + escape(tag) + '</span>').join('') + '</div></section>' +
     entryContextPanel() +
     '<nav class="vault-section-nav" aria-label="This concept"><a href="#reviewed-note" data-section-title="reviewed-note-title">Reviewed note</a><a href="#my-notes" data-section-title="my-notes-title">My notes (' + notes.length + ')</a><a href="#my-corrections" data-section-title="my-corrections-title">My corrections (' + corrections.length + ')</a></nav>' +
     canonicalSection(detail) +
     '<section id="my-notes" class="panel"><span class="eyebrow">PERSONAL ANNOTATIONS</span><h2 id="my-notes-title" tabindex="-1">My notes</h2><p>Your general notes stay yours. Edits use revision checks so an older tab cannot overwrite a newer note.</p><div class="vault-note-list">' + noteList + '</div><form id="create-note-form" class="vault-editor"><label>Add a personal note<textarea name="bodyMarkdown" maxlength="20000" placeholder="Write a concise recall cue or connection…" required></textarea></label><input type="hidden" name="anchorNoteVersionId" value="' + escape(anchor || '') + '"><button class="primary" type="submit" ' + (state.busy ? 'disabled' : '') + '>Save note</button></form></section>' +
-    '<section id="my-corrections" class="panel"><span class="eyebrow">MY CORRECTIONS</span><h2 id="my-corrections-title" tabindex="-1">My corrections</h2><p>Private overlay. Canonical stays canonical. Your corrections are visible only to you.</p><div class="vault-note-list">' + correctionList + '</div>' + correctionComposer(detail, corrections) + '</section>' +
+    '<section id="my-corrections" class="panel"><span class="eyebrow">MY CORRECTIONS</span><h2 id="my-corrections-title" tabindex="-1">My corrections</h2><p>Private overlay. The reviewed note stays as published. Your corrections are visible only to you.</p><div class="vault-note-list">' + correctionList + '</div>' + correctionComposer(detail, corrections) + '</section>' +
   '</div>';
 }
 
@@ -262,7 +271,7 @@ function signedIn() {
     ? visibleConcepts.map(conceptButton).join('')
     : indexLoading
       ? '<p class="muted" role="status" data-vault-index-loading>Loading concepts…</p>'
-      : '<p class="muted">' + (state.searchResults ? 'No NeuralVault matches.' : 'No canonical concepts are available yet.') + '</p>';
+      : '<p class="muted">' + (state.searchResults ? 'No NeuralVault matches.' : 'No concepts are available yet.') + '</p>';
   const error = state.error ? '<section class="panel" role="status"><p>The last action could not finish. Your unsaved drafts remain in this page. Try the action again.</p></section>' : '';
   return '<main id="main" class="vault-page">' +
     '<div class="vault-topbar"><a class="text-button" href="/">← Home</a><div>' + (returnSessionId ? '<a class="secondary action-link" href="/web/medical.html?resume=' + encodeURIComponent(returnSessionId) + '">← Return to study</a>' : '<a class="text-button" href="/web/medical.html">Study</a>') + '<a class="text-button" href="/web/library.html">Notes / Graph</a><a class="text-button" href="/web/account.html">Account</a></div></div>' +
@@ -426,7 +435,7 @@ root.addEventListener('submit', event => {
           bodyMarkdown: data.get('bodyMarkdown')
         });
         drafts.clear(form);
-        announce('Private correction saved. Canonical content was not changed.');
+        announce('Private correction saved. The reviewed note was not changed.');
         state.busy = false;
         await reloadVault(state.selectedConceptId);
       } catch (error) {
@@ -460,8 +469,8 @@ root.addEventListener('submit', event => {
         });
         drafts.clear(form);
         announce(shareCorrection
-          ? 'Possible canonical error reported. Your correction text was shared with the report by your choice.'
-          : 'Possible canonical error reported. Your private correction was not shared.');
+          ? 'Possible error reported. Your correction text was shared with the report by your choice.'
+          : 'Possible error reported. Your private correction was not shared.');
         state.busy = false;
         await reloadVault(state.selectedConceptId);
       } catch (error) {

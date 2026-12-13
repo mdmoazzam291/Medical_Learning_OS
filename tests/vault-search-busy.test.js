@@ -87,7 +87,7 @@ test('pending Vault search disables stale matches until selection can actually n
   assert.equal(h.location.searchParams.get('concept'), 'fixture:empty');
   assert.equal(h.location.searchParams.get('returnSession'), 'vault-fixture');
   assert.equal(h.focused(), '#concept-title');
-  assert.match(h.root.innerHTML, /No reviewed canonical note is published yet/);
+  assert.match(h.root.innerHTML, /No reviewed note is published yet/);
 });
 
 test('failed Vault search restores usable matches and Clear without losing the previous result', async () => {

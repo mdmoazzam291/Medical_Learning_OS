@@ -67,16 +67,16 @@ try{
     await page.getByRole('button',{name:'Save goals',exact:true}).waitFor({state:'visible'});
     await page.getByRole('heading',{name:'Memory check study: not active',exact:true}).waitFor();
     assert.deepEqual(await page.locator('.metrics strong').allTextContents(),['7','4','0']);
-    assert.equal(await page.getByText(/Some account data could not be refreshed/).count(),0);
+    assert.equal(await page.getByText(/Some of your record couldn’t load/).count(),0);
     assert.equal(await page.locator('#retention-optin-form').count(),0);
-    retentionMode='failure';await page.getByRole('button',{name:'Refresh session',exact:true}).click();
+    retentionMode='failure';await page.getByRole('button',{name:'Reload',exact:true}).click();
     await page.getByText(/We couldn’t check whether this study is available/).waitFor();
     assert.deepEqual(await page.locator('.metrics strong').allTextContents(),['7','4','0']);
-    assert.equal(await page.getByText(/Some account data could not be refreshed/).count(),1);
+    assert.equal(await page.getByText(/Some of your record couldn’t load/).count(),1);
     assert.equal(await page.locator('#retention-optin-form').count(),0);
-    retentionMode='registered';await page.getByRole('button',{name:'Refresh session',exact:true}).click();
+    retentionMode='registered';await page.getByRole('button',{name:'Reload',exact:true}).click();
     await page.locator('#retention-optin-form').waitFor();
-    assert.equal(await page.getByText(/Some account data could not be refreshed/).count(),0);
+    assert.equal(await page.getByText(/Some of your record couldn’t load/).count(),0);
     retentionMode='inactive';await page.reload();
     await page.getByRole('heading',{name:'Memory check study: not active',exact:true}).waitFor();
     assert.equal(await page.locator('#retention-optin-form').count(),0);
@@ -93,7 +93,7 @@ try{
     // A different tab can replace this browser's authenticated identity.
     activeId='22222222-2222-4222-8222-222222222222';failRead=true;
     await page.evaluate(id=>{const session=JSON.parse(localStorage.getItem('mlos-supabase-auth-v1'));session.user.id=id;localStorage.setItem('mlos-supabase-auth-v1',JSON.stringify(session));},activeId);
-    await page.getByRole('button',{name:'Refresh session',exact:true}).click();
+    await page.getByRole('button',{name:'Reload',exact:true}).click();
     await page.getByRole('button',{name:'Retry goals',exact:true}).waitFor();
     assert.equal(await page.getByText('Saved goals: NEET-PG + INI-CET.',{exact:true}).count(),0);
     activeId='11111111-1111-4111-8111-111111111111';failRead=false;

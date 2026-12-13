@@ -74,7 +74,7 @@ export function renderCanonicalNote(markdown,{idPrefix='canonical-note'}={}){
 }
 export function renderNoteOutline(sections){
   if(!sections?.length)return '';
-  const visible=sections.filter(s=>s.level<=3).slice(0,50);if(!visible.length)return '';
+  const visible=sections.filter(s=>s.level<=3).slice(0,50);if(visible.length<3)return '';
   return '<nav class="canonical-note-outline" aria-label="Sections in this note"><strong>On this page</strong><ol>'+
     visible.map(({id,label,level})=>'<li'+(level>2?' class="canonical-outline-child"':'')+
     '><a href="#'+escapeNoteText(id)+'" data-section-title="'+escapeNoteText(id)+'">'+escapeNoteText(label)+'</a></li>').join('')+'</ol></nav>';

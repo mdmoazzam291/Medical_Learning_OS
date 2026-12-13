@@ -36,7 +36,9 @@ test('Exam Mode timer uses server clock offset and refreshes at section expiry',
   assert.match(source, /setInterval\(tickClock, 1000\)/);
   assert.match(source, /remaining <= 0/);
   assert.match(source, /refreshRun\(\)/);
-  assert.match(source, /Server authoritative/);
+  assert.match(source, /Runs even if you go offline/);
+  assert.doesNotMatch(source, /Server authoritative/);
+  assert.doesNotMatch(source, /escape\(q\.questionVersionId\)/);
 });
 
 test('Exam Mode preserves blind-first-look media safety', () => {

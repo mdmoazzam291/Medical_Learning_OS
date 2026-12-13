@@ -9,7 +9,7 @@ test('account projections fail independently instead of collapsing the learner r
   assert.match(account, /progressResult\.status === 'fulfilled' \? progressResult\.value : state\.progress/);
   assert.match(account, /questionsResult\.status === 'fulfilled' \? \(questionsResult\.value\.questions \|\| \[\]\) : state\.questions/);
   assert.match(account, /retentionResult\.status === 'fulfilled' \? retentionResult\.value : state\.retentionConsent/);
-  assert.match(account, /Available learning data remains visible/);
+  assert.match(account, /Some of your record couldn’t load\. Try again\./);
   assert.doesNotMatch(account, /state\.error/);
   assert.doesNotMatch(account, /Promise\.all\(\[\s*cloud\.progress\(\),\s*cloud\.questions\('all'\),\s*cloud\.retentionProbeConsent\(\)/s);
 });
@@ -24,7 +24,8 @@ test('retention projection failure disables research-pilot actions without disab
 });
 
 test('account refresh reports degraded projection state without exposing it as authentication failure', () => {
-  assert.match(account, /Session refresh verified\. Available cloud data reloaded; one or more account projections remain temporarily unavailable\./);
+  assert.match(account, /Reloaded, but part of your record is still missing\. Try again later\./);
+  assert.doesNotMatch(account, /unavailable projection|Refresh session|account projections remain/);
   assert.match(account, /reportUnexpected\(progressResult\.reason, 'load_progress'\)/);
   assert.match(account, /reportUnexpected\(questionsResult\.reason, 'load_questions'\)/);
   assert.match(account, /reportUnexpected\(retentionResult\.reason, 'load_retention_consent'\)/);
