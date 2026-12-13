@@ -282,12 +282,12 @@ const CLEARANCE_TEXT = { explanation_rewritten: 'You marked the explanation as r
 function recalledExplanationClearance(d) {
   const kind = sourceKind(d.explanationSource);
   const label = SOURCE_KINDS.find(([v]) => v === kind)[1];
-  if (kind === 'owner-written' || kind === 'ai-drafted') return '<div class="recalled-source-status"><p>Explanation source: <strong>' + escape(label) + '</strong>. Cleared for release.</p></div>';
+  if (kind === 'owner-written' || kind === 'ai-drafted') return '<div class="recalled-source-status"><p>Explanation source: <strong>' + escape(label) + '</strong>.</p></div>';
   const saved = state.explanationClearance?.questionVersionId === d.questionVersionId ? state.explanationClearance : (d.explanationClearance || { clearance: null });
   const busy = state.clearanceBusy ? ' disabled' : '';
   const btn = (value, text) => '<button type="button" class="secondary" data-action="recalled-clearance" data-qv="' + escape(d.questionVersionId) + '" data-clearance="' + value + '"' + busy + '>' + text + '</button>';
   return '<div class="recalled-source-status"><p>Explanation source: <strong>' + escape(label) + '</strong>' + (d.explanationSource?.name ? ' (' + escape(d.explanationSource.name) + ')' : '') + '. ' +
-    (saved.clearance ? escape(CLEARANCE_TEXT[saved.clearance]) + (saved.note ? ': ' + escapeText(saved.note) : '') + '. Cleared for release.' : 'Release is blocked until you rewrite the explanation or record permission.') + '</p>' +
+    (saved.clearance ? escape(CLEARANCE_TEXT[saved.clearance]) + (saved.note ? ': ' + escapeText(saved.note) : '') + '.' : 'Optional: note whether you rewrote the explanation or have permission. This never blocks release.') + '</p>' +
     (saved.clearance ? btn('none', 'Remove mark') : '<label>Note (optional)<input data-clearance-note maxlength="300"></label> ' + btn('explanation_rewritten', 'Explanation rewritten') + ' ' + btn('permission_recorded', 'Permission recorded')) + '</div>';
 }
 
@@ -976,7 +976,7 @@ async function setExplanationClearance(button) {
   try {
     const r = await owner.recalledExplanationClearance(clearance && note ? { questionVersionId: button.dataset.qv, clearance, note } : { questionVersionId: button.dataset.qv, clearance });
     state.explanationClearance = { questionVersionId: r.questionVersionId, clearance: r.clearance, note: r.note };
-    announce(r.clearance ? 'Marked. This version can be released once you have checked it.' : 'Mark removed. Release is blocked again.');
+    announce(r.clearance ? 'Marked.' : 'Mark removed.');
   } catch (error) {
     announce(error.code === 'recalled_explanation_clearance_stale' ? 'A newer version exists. Reload the question.' : 'Not saved (' + (error.code || 'error') + ').');
   }

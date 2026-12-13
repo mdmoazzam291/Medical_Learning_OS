@@ -2293,6 +2293,7 @@ Amends ADR-214 (the `layout-screenshots` artifact is no longer the way reviewers
 - **Not changed:** what the layout check asserts, which jobs run when, the webkit and failure-only screenshot artifacts, and the owner's billing check of what fills GitHub storage (owner step 5).
 
 ## ADR-220 — Record where each recalled explanation came from; release gate on it (13 December 2026)
+- **Amended by ADR-221 (owner 2026-12-13):** the source never blocks release; the tray counts and filter are removed.
 Amends ADR-198 (its recorded risk that explanations come from commercial compilations is now checked at release; the question itself still needs no source) and extends ADR-206 (the same release-blocking pattern, for explanation text instead of images).
 - **Owner (13 December 2026, item B of their brief):** "the recalled-question format records where images came from (ADR-206) but not explanation text. Explanation text copied from a coaching platform is a copyright risk once learners see it."
 - **Format:** `mlos-recalled-question-v1` gains an optional `explanationSource` `{ kind, name?, url?, note? }`; `kind` is `owner-written`, `ai-drafted`, `third-party` or `unknown`; `name` up to 120 characters, `url` an `https://` link up to 500, `note` up to 300, each one line. Missing or `null` is stored as `{ kind: "unknown" }`. Any other shape refuses the upload with field `explanationSource`. `docs/CONTENT_LIBRARY_CONTRACT.md` updated.
@@ -2304,3 +2305,9 @@ Amends ADR-198 (its recorded risk that explanations come from commercial compila
 - **Choices made by the agent:** a version with no explanation text is still gated (the brief's rule is literal: missing means unknown, and unknown is refused); the owner can set the source to owner-written. Links must be `https://`.
 - **Tests:** `tests/recalled-explanation-source.test.js` covers each kind, the unknown default, refusals with the reason, marks and their withdrawal, per-version marks after an edit, tray counts and filter, the released-before-migration warning, that learners see no source, and the append-only table. `tests/recalled-release-flow.test.js` now uploads owner-written explanations.
 - **Not changed:** ADR-198 for questions (no question source or rights), the image flag, how attempts are scored, learner screens.
+
+## ADR-221 — The explanation source is information only; it never blocks release (13 December 2026)
+- **Owner:** 2026-12-13 16:44 IST, on PR #615: no sources will be added to explanations and no faculty review; chose "Soften, then merge": keep an optional source field for Admin, remove the release block.
+- **Amends ADR-220:** the release route no longer refuses `explanation_source_not_cleared`; the release tray drops the "blocked: explanation source not cleared" count, the released-warning and the filter. Unchanged from ADR-220: the optional `explanationSource` in the format (missing = `unknown`), storage with each version (migration 0018), the Admin edit-sheet field, and the optional per-version "Explanation rewritten" / "Permission recorded" note (append-only). Learners still see none of it.
+- **Risk accepted by the owner:** explanation text copied from third parties can reach learners without a recorded source or permission (copyright). The recorded source, when the owner fills it, is the only trace.
+- Tests: `tests/recalled-explanation-source.test.js` now proves unknown and third-party explanations release like any other and that the tray shows no source counts.

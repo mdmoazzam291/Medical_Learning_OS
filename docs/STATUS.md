@@ -9,6 +9,9 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-13 — Explanation source is information only (ADR-221, Claude)
+- On PR #615 (ADR-220): owner chose to keep the optional source field but never block release. Gate, tray counts and filter removed; tests updated. Migration 0018 still needed (the column and the optional note table).
+
 ## 2026-12-13 — Recalled explanations record their source; release gate on it (ADR-220, Claude)
 - Owner brief item B. Each recalled question version now stores where its explanation text came from (`owner-written`, `ai-drafted`, `third-party` or `unknown`; optional name, https link, note). An upload without the field stores `unknown`. The question itself still needs no source (ADR-198).
 - Branch `feat/recalled-explanation-source` from `main` `717fe57` (#614 merged). Migration `0018_recalled_explanation_source.sql` is written, **not applied**: it adds `catalog_question_teaching.explanation_source` and the append-only `content_recalled_explanation_clearance_events`. Owner applies it before merging, or the deployed promote, edit and release routes fail on the missing column.

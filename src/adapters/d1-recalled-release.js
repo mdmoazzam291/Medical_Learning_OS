@@ -11,9 +11,6 @@ import { normalizeExplanationSource, explanationSourceCleared, EXPLANATION_CLEAR
 
 // ADR-220: a stored explanation source (NULL before migration 0018 means unknown).
 const parseSource = (raw) => { try { return (raw ? normalizeExplanationSource(JSON.parse(raw)) : null) ?? { kind: 'unknown' }; } catch { return { kind: 'unknown' }; } };
-// SQL: 1 when the version's explanation source is cleared for release, else 0 (never NULL, so NOT works). `t` is the teaching row alias, `qv` its version id column.
-const clearedSql = (t, qv) => `(coalesce(json_extract(${t}.explanation_source, '$.kind'), 'unknown') IN ('owner-written','ai-drafted')
-  OR coalesce((SELECT action FROM content_recalled_explanation_clearance_events x WHERE x.question_version_id = ${qv} ORDER BY x.id DESC LIMIT 1), 'none') IN ('explanation_rewritten','permission_recorded'))`;
 
 export class RecalledReleaseError extends Error { constructor(code) { super(code); this.code = code; } }
 const fail = (code) => { throw new RecalledReleaseError(code); };
@@ -216,8 +213,6 @@ export async function releaseRecalledQuestions(db, { questionVersionIds, confirm
     if (q.version !== latest || q.status !== 'admin_preview' || JSON.parse(q.provenance).kind !== 'recalled_pyq' || sources) { refused.push({ id: qv, reason: 'not_current_preview' }); continue; }
     if (!(await readRecalledCheck(db, qv)).checked) { refused.push({ id: qv, reason: 'not_checked' }); continue; }
     if ((await questionImagesWithFlags(db, qv)).some((i) => i.needsReplacing)) { refused.push({ id: qv, reason: 'image_needs_replacing' }); continue; }
-    // ADR-220: a third-party or unknown explanation needs the owner's "rewritten" or "permission recorded" mark.
-    if (!(await explanationSourceState(db, qv)).cleared) { refused.push({ id: qv, reason: 'explanation_source_not_cleared' }); continue; }
     const d = await db.prepare('SELECT practice_eligible FROM content_recalled_question_drafts WHERE question_id = ?').bind(q.question_id).first();
     if (d?.practice_eligible !== 1) refused.push({ id: qv, reason: 'not_practice_eligible' });
   }
@@ -257,8 +252,7 @@ export async function undoRecalledRelease(db, { questionVersionId, actor, now })
 export async function recalledReleaseQueue(db, { now }) {
   const rows = await all(db, `SELECT q.question_version_id qv, q.question_id id, q.version, substr(q.stem, 1, 140) stem, t.label,
       (SELECT action FROM content_recalled_question_check_events c WHERE c.question_version_id = q.question_version_id ORDER BY c.id DESC LIMIT 1) chk,
-      EXISTS (SELECT 1 FROM catalog_question_recalled_images ri WHERE ri.question_version_id = q.question_version_id AND ${flaggedExpr('ri.asset_path')} = 'flagged') img,
-      ${clearedSql('t', 'q.question_version_id')} src
+      EXISTS (SELECT 1 FROM catalog_question_recalled_images ri WHERE ri.question_version_id = q.question_version_id AND ${flaggedExpr('ri.asset_path')} = 'flagged') img
     FROM catalog_questions q JOIN catalog_question_teaching t ON t.question_version_id = q.question_version_id
     WHERE q.status = 'admin_preview' AND json_extract(q.provenance, '$.kind') = 'recalled_pyq' ORDER BY q.question_id LIMIT 500`);
   const since = new Date(now.getTime() - UNDO_WINDOW_MS).toISOString();
@@ -267,15 +261,11 @@ export async function recalledReleaseQueue(db, { now }) {
     WHERE e.action = 'released' AND e.recorded_at >= ? AND q.status = 'published'
       AND e.id = (SELECT max(id) FROM content_recalled_question_release_events x WHERE x.question_version_id = e.question_version_id) ORDER BY e.id DESC`, since);
   const released = (await db.prepare("SELECT count(*) n FROM catalog_questions WHERE status = 'published' AND json_extract(provenance, '$.kind') = 'recalled_pyq'").first()).n;
-  // ADR-220: released versions stay released; the tray shows how many have an explanation source not cleared.
-  const releasedNotCleared = (await db.prepare(`SELECT count(*) n FROM catalog_questions q JOIN catalog_question_teaching t ON t.question_version_id = q.question_version_id
-    WHERE q.status = 'published' AND json_extract(q.provenance, '$.kind') = 'recalled_pyq' AND NOT ${clearedSql('t', 'q.question_version_id')}`).first()).n;
   const pick = (r) => ({ questionVersionId: r.qv, label: r.label, stem: r.stem });
-  // A version blocked for two reasons shows once, under the image (the first refusal reason at release).
-  return { contractId: 'recalled-release-queue-v1', releasedTotal: released, releasedExplanationNotCleared: releasedNotCleared,
-    ready: rows.filter((r) => r.chk === 'checked' && !r.img && r.src).map(pick),
-    notChecked: rows.filter((r) => r.chk !== 'checked' && !r.img && r.src).map(pick),
+  // ADR-221 (owner 2026-12-13): the explanation source is information only and never blocks release.
+  return { contractId: 'recalled-release-queue-v1', releasedTotal: released,
+    ready: rows.filter((r) => r.chk === 'checked' && !r.img).map(pick),
+    notChecked: rows.filter((r) => r.chk !== 'checked' && !r.img).map(pick),
     imageNeedsReplacing: rows.filter((r) => r.img).map(pick),
-    explanationNotCleared: rows.filter((r) => !r.img && !r.src).map((r) => ({ ...pick(r), checked: r.chk === 'checked' })),
     undoable: recent.map((r) => ({ questionVersionId: r.qv, stem: r.stem, undoUntil: new Date(Date.parse(r.at) + UNDO_WINDOW_MS).toISOString() })) };
 }

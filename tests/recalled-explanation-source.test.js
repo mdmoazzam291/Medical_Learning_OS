@@ -65,7 +65,7 @@ async function setup() {
   return { clock, d1, call, cid };
 }
 
-test('ADR-220 flow: unknown and third-party refused until marked; marks are per version; tray counts; learners see nothing new', async () => {
+test('ADR-221 flow: the explanation source is recorded for Admin only and never blocks release; learners see nothing new', async () => {
   const { d1, call, cid } = await setup();
   const doc = (id, explanationSource) => sampleDoc({ id, questionImages: [], concepts: [{ conceptId: cid, role: 'primary', fit: 'exact', testedPoint: null }], ...(explanationSource ? { explanationSource } : {}) });
   const docs = { unknown: doc('UPYQ-aaaaaaaaaa0000000001'), third: doc('UPYQ-aaaaaaaaaa0000000002', { kind: 'third-party', name: 'A coaching platform' }),
@@ -77,49 +77,30 @@ test('ADR-220 flow: unknown and third-party refused until marked; marks are per 
   for (const qv of Object.values(v)) await call('POST', '/nmc-preview/recalled-questions/check', { questionVersionId: qv, checked: true });
   assert.equal(d1.raw.prepare('SELECT method FROM catalog_question_teaching WHERE question_version_id = ?').get(v.ai).method, 'ai_draft', 'AI-drafted text keeps its AI-draft label');
 
+  // ADR-221 (owner 2026-12-13): the source is information only; it never blocks release and the tray has no source counts.
   let queue = (await call('GET', '/nmc-preview/recalled-questions/release-queue')).body;
-  assert.deepEqual([queue.ready.map((x) => x.questionVersionId).sort(), queue.explanationNotCleared.map((x) => x.questionVersionId).sort(), queue.releasedExplanationNotCleared],
-    [[v.ai, v.owner], [v.unknown, v.third], 0]);
-  assert.match(releaseTrayMarkup({ queue }), /2 blocked: explanation source not cleared/);
-  assert.match(releaseTrayMarkup({ queue, sourceFilter: true }), /Explanation source not cleared<\/h5>.*Synthetic stem/);
+  assert.deepEqual(queue.ready.map((x) => x.questionVersionId).sort(), Object.values(v).sort(), 'every checked version is ready, whatever its source');
+  assert.equal('explanationNotCleared' in queue || 'releasedExplanationNotCleared' in queue, false);
+  assert.doesNotMatch(releaseTrayMarkup({ queue }), /explanation source/i);
 
-  const release = (ids) => call('POST', '/nmc-preview/recalled-questions/release', { questionVersionIds: ids, confirm: ids.length === 1 ? 'release' : 'RELEASE TO ALL LEARNERS' });
-  let r = await release([v.unknown, v.third, v.ai, v.owner]);
-  assert.deepEqual([r.status, r.body.refused], [409, [{ id: v.unknown, reason: 'explanation_source_not_cleared' }, { id: v.third, reason: 'explanation_source_not_cleared' }]], 'all-or-nothing, with a clear reason');
-  assert.equal((await readCatalog(d1)).body.questions.filter((q) => q.status === 'published' && q.provenance?.kind === 'recalled_pyq').length, 0, 'the refusal wrote nothing');
-
+  // The optional mark still records the owner's note (information only).
   const clear = (body) => call('POST', '/nmc-preview/recalled-questions/explanation-clearance', body);
   assert.equal((await clear({ questionVersionId: v.unknown, clearance: 'copied' })).status, 400);
-  assert.equal((await clear({ questionVersionId: v.unknown, clearance: 'permission_recorded', note: 'two\nlines' })).status, 400);
-  assert.equal((await clear({ questionVersionId: 'UPYQ-aaaaaaaaaa0000000009@1', clearance: 'permission_recorded' })).status, 404);
-  let c = await clear({ questionVersionId: v.unknown, clearance: 'explanation_rewritten' });
-  assert.deepEqual([c.status, c.body.clearance, c.body.cleared, c.body.source], [200, 'explanation_rewritten', true, { kind: 'unknown' }]);
-  c = await clear({ questionVersionId: v.unknown, clearance: null });
-  assert.deepEqual([c.body.clearance, c.body.cleared], [null, false], 'the mark can be taken back');
-  assert.equal((await release([v.unknown])).body.refused[0].reason, 'explanation_source_not_cleared');
-  await clear({ questionVersionId: v.unknown, clearance: 'explanation_rewritten' });
+  const c = await clear({ questionVersionId: v.third, clearance: 'permission_recorded', note: 'Written permission on file' });
+  assert.deepEqual([c.status, c.body.clearance, c.body.note], [200, 'permission_recorded', 'Written permission on file']);
 
-  // An edit makes a new version; the mark does not carry over (like the check mark).
+  // An edit makes a new version and stores the source with it.
   const ed = await call('POST', '/nmc-preview/recalled-questions/edit', { questionId: docs.third.id, baseVersion: 1, reason: 'Corrected a typo in the stem', changes: { stem: 'Synthetic stem, edited?' } });
   assert.equal(ed.status, 200, JSON.stringify(ed.body));
   const third2 = docs.third.id + '@2';
   assert.deepEqual((await readRecalledTeaching(d1, third2)).explanationSource, { kind: 'third-party', name: 'A coaching platform' }, 'the source is stored with the new version');
-  assert.equal((await clear({ questionVersionId: v.third, clearance: 'permission_recorded' })).status, 409, 'only the current version can be marked');
   await call('POST', '/nmc-preview/recalled-questions/check', { questionVersionId: third2, checked: true });
-  assert.equal((await release([third2])).body.refused[0].reason, 'explanation_source_not_cleared');
-  c = await clear({ questionVersionId: third2, clearance: 'permission_recorded', note: 'Written permission on file' });
-  assert.deepEqual([c.body.clearance, c.body.note], ['permission_recorded', 'Written permission on file']);
 
-  r = await release([v.unknown, third2, v.ai, v.owner]);
-  assert.equal(r.body.status, 'recalled_released', JSON.stringify(r.body));
+  const release = (ids) => call('POST', '/nmc-preview/recalled-questions/release', { questionVersionIds: ids, confirm: ids.length === 1 ? 'release' : 'RELEASE TO ALL LEARNERS' });
+  const r = await release([v.unknown, third2, v.ai, v.owner]);
+  assert.equal(r.body.status, 'recalled_released', 'unknown and third-party explanations release like any other: ' + JSON.stringify(r.body));
   queue = (await call('GET', '/nmc-preview/recalled-questions/release-queue')).body;
-  assert.deepEqual([queue.releasedTotal, queue.explanationNotCleared.length, queue.releasedExplanationNotCleared], [4, 0, 0]);
-
-  // Versions released before migration 0018 have no stored source (NULL = unknown): they stay released and are counted.
-  d1.raw.prepare('UPDATE catalog_question_teaching SET explanation_source = NULL WHERE question_version_id = ?').run(v.owner);
-  queue = (await call('GET', '/nmc-preview/recalled-questions/release-queue')).body;
-  assert.deepEqual([queue.releasedTotal, queue.releasedExplanationNotCleared], [4, 1]);
-  assert.match(releaseTrayMarkup({ queue }), /Warning: 1 released question has an explanation source that is not cleared\. It stays released/);
+  assert.equal(queue.releasedTotal, 4);
   assert.equal((await readCatalog(d1)).body.questions.find((q) => q.questionVersionId === v.owner).status, 'published');
 
   // Learners see nothing new: the teaching view and the library carry no source.
