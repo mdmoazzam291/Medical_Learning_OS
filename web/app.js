@@ -9,6 +9,7 @@ import { createCloudReview } from '/src/adapters/cloud-review.js';
 import { cloudConfig } from '/web/cloud-config.js';
 import { errorMonitor } from '/web/monitoring.js';
 import { skeleton, stateBlock } from '/web/learner-states.js';
+import { calibrationHomeCard } from '/web/answer-calibration-view.js';
 
 const app = document.querySelector('#app');
 const notice = document.querySelector('#notice');
@@ -31,6 +32,7 @@ let state = {
   questions: null,
   revision: null,
   exam: null,
+  calibration: null,
   isAdmin: false,
   loading: false,
   error: null
@@ -93,7 +95,7 @@ function home() {
   const snapshot = state.loading
     ? skeleton('metrics')
     : '<div class="metrics"><div><strong>' + (due ?? '—') + '</strong><span>Due reviews</span></div><div><strong>' + (state.progress ? (p.attempts ?? 0) : '—') + '</strong><span>Saved attempts</span></div><div><strong>' + (state.questions?.length ?? '—') + '</strong><span>Reviewed questions</span></div></div>';
-  return '<main id="main" class="home-page" tabindex="-1"><div class="page-heading"><div><span class="eyebrow">YOUR LEARNING WORKSPACE</span><h1>What should you study next?</h1><p>A clear next step, at your pace.</p></div></div><section class="hero study-next" id="study-next" aria-labelledby="study-next-title" aria-busy="' + state.loading + '">' + nextStep + '</section>' + error + '<div class="card-grid home-cards"><section class="panel learning-snapshot" aria-label="Learning snapshot">' + snapshot + '</section><section class="panel"><span class="eyebrow">NEURALVAULT</span><h2>Connect the concepts.</h2><p>Revisit a concept and keep your private notes alongside reviewed knowledge.</p><a class="secondary action-link" href="/web/vault.html">Open Vault →</a></section><section class="panel"><span class="eyebrow">EXAMS</span><h2>Practice the exam flow.</h2><p>' + (exam ? exam.ready ? 'Your reviewed question pool is ready for a full mock.' : 'Check available practice and full-mock readiness in Exams.' : 'Open Exams to check available practice.') + '</p><a class="secondary action-link" href="/web/exam.html">Open Exams →</a></section></div><p class="muted">Saved attempts show how much you have practised, not how well you know a topic.</p></main>';
+  return '<main id="main" class="home-page" tabindex="-1"><div class="page-heading"><div><span class="eyebrow">YOUR LEARNING WORKSPACE</span><h1>What should you study next?</h1><p>A clear next step, at your pace.</p></div></div><section class="hero study-next" id="study-next" aria-labelledby="study-next-title" aria-busy="' + state.loading + '">' + nextStep + '</section>' + error + '<div class="card-grid home-cards"><section class="panel learning-snapshot" aria-label="Learning snapshot">' + snapshot + '</section>' + (state.loading ? '' : calibrationHomeCard(state.calibration)) + '<section class="panel"><span class="eyebrow">NEURALVAULT</span><h2>Connect the concepts.</h2><p>Revisit a concept and keep your private notes alongside reviewed knowledge.</p><a class="secondary action-link" href="/web/vault.html">Open Vault →</a></section><section class="panel"><span class="eyebrow">EXAMS</span><h2>Practice the exam flow.</h2><p>' + (exam ? exam.ready ? 'Your reviewed question pool is ready for a full mock.' : 'Check available practice and full-mock readiness in Exams.' : 'Open Exams to check available practice.') + '</p><a class="secondary action-link" href="/web/exam.html">Open Exams →</a></section></div><p class="muted">Saved attempts show how much you have practised, not how well you know a topic.</p></main>';
 }
 
 function render() {
@@ -112,7 +114,7 @@ function render() {
 
 async function loadHome() {
   if (state.loading) return;
-  state = { ...state, user: null, loading: true, progress: null, questions: null, revision: null, exam: null, isAdmin: false, error: null };
+  state = { ...state, user: null, loading: true, progress: null, questions: null, revision: null, exam: null, calibration: null, isAdmin: false, error: null };
   try {
     const session = await auth.getSession();
     if (!session?.user) {
@@ -120,14 +122,14 @@ async function loadHome() {
       render();
       return;
     }
-    state = { ...state, user: auth.currentUser() || session.user, loading: true, progress: null, questions: null, revision: null, exam: null, isAdmin: false, error: null };
+    state = { ...state, user: auth.currentUser() || session.user, loading: true, progress: null, questions: null, revision: null, exam: null, calibration: null, isAdmin: false, error: null };
     render();
-    const reads = await Promise.allSettled([cloud.progress(), cloud.questions('all'), cloud.due(15), cloud.examSimulatorReadiness('neet-pg:2026@1'), review.me()]);
-    const operations = ['load_progress', 'load_questions', 'load_revision', 'load_exam', 'load_admin_status'];
+    const reads = await Promise.allSettled([cloud.progress(), cloud.questions('all'), cloud.due(15), cloud.examSimulatorReadiness('neet-pg:2026@1'), review.me(), cloud.answerCalibration()]);
+    const operations = ['load_progress', 'load_questions', 'load_revision', 'load_exam', 'load_admin_status', 'load_answer_calibration'];
     reads.forEach((result, index) => {
       if (result.status === 'rejected') reportUnexpected(result.reason, operations[index]);
     });
-    const [progress, questions, revision, exam, admin] = reads.map(result => result.status === 'fulfilled' ? result.value : null);
+    const [progress, questions, revision, exam, admin, calibration] = reads.map(result => result.status === 'fulfilled' ? result.value : null);
     const isAdmin = admin?.isAdmin === true;
     state = {
       ...state,
@@ -136,12 +138,13 @@ async function loadHome() {
       questions: Array.isArray(questions?.questions) ? questions.questions : null,
       revision,
       exam,
+      calibration,
       isAdmin,
       error: reads.slice(0, 4).some(result => result.status === 'rejected') ? 'home_projection_unavailable' : null
     };
   } catch (error) {
     reportUnexpected(error, 'load_home');
-    state = { ...state, user: null, progress: null, questions: null, revision: null, exam: null, isAdmin: false, loading: false, error: error.code || error.message || 'beta_home_unavailable' };
+    state = { ...state, user: null, progress: null, questions: null, revision: null, exam: null, calibration: null, isAdmin: false, loading: false, error: error.code || error.message || 'beta_home_unavailable' };
   }
   render();
 }

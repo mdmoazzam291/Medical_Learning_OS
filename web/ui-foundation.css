@@ -428,3 +428,5 @@ body.mlos-app[data-admin-workspace="true"]{--page-top:108px}
   /* Phones: the breadcrumb already names the area, so the Home eyebrow is dropped. */
   .home-page>.page-heading .eyebrow{display:none}
 }
+/* ADR-223: confidence calibration sentences (Account record and Home card) */
+.calibration-record{margin-top:16px}.calibration-record h3{margin:0 0 8px}.calibration-list{margin:8px 0;padding-left:20px}.calibration-list li{margin:4px 0;max-width:70ch}

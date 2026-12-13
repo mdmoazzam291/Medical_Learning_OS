@@ -172,6 +172,8 @@ try {
       }
       // The review shell may read distinct gate queues; navigation checks never approve content.
       if (path.includes('/review-api/')) return reply({ items: [], questions: [], notes: [], queue: [], sources: [], reviews: [], pending: [], reviewKinds: admin ? ['medical', 'references', 'rights'] : [] });
+      // ADR-223: a learner never offered the confidence choice; Home and Account show nothing for it.
+      if (path.endsWith('/study-api/answer-confidence/calibration')) return reply({ contractId: 'answer-calibration-v1', counted: 0, minTotal: 50, minPerLevel: 10, ready: false, moreNeeded: 50, captureEnabled: false, levels: [], excluded: { keyNotConfirmed: 0, laterAttempts: 0 } });
       if (path.endsWith('/study-api/answer-confidence/status')) return reply({ contractId: 'answer-confidence-feature-status-v1', featureKey: 'answer_confidence_capture', enabled: false, authority: 'server_entitlement' });
       if (path.endsWith('/content-library-api/library')) return libraryUnavailable ? reply({ error: 'fixture_library_unavailable' }, 503) : reply(selectionLibrary);
       if (path.endsWith('/content-library-api/relationships')) return reply({versions:[],reviewKinds:[]});

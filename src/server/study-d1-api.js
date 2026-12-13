@@ -24,6 +24,7 @@ import { startSession, recordAttempt, advanceSession, cancelSession, requestQuot
   recordScheduleDecision, recordRecommendationTransport, recordAnswerConfidence, mediaPrompt, adminStatus } from '../adapters/d1-study.js';
 import { adminPreviewOnlyConceptIds } from '../domain/content-library.js';
 import { conceptWatchFor } from '../domain/concept-watch.js';
+import { answerCalibration } from '../domain/answer-calibration.js';
 import { recalledTeachingView, worthReviewing } from '../domain/recalled-release.js';
 import { readRecalledTeaching, readRecalledImages, readRecalledCheck, readExplanationClearance } from '../adapters/d1-recalled-release.js';
 import { questionImagesWithFlags } from '../adapters/d1-recalled-image-flags.js';
@@ -391,6 +392,23 @@ export async function handleStudyRequest(request, deps) {
         return respond(200, { contractId: 'answer-confidence-export-v1', answerConfidence: list.map((r) => ({ schemaVersion: 1, type: 'confidence.recorded', id: r.id, attemptId: r.attempt_id,
           questionVersionId: r.question_version_id, confidence: r.confidence, scaleId: r.scale_id, promptId: r.prompt_id, recordedAt: restRow(r, { ts: ['recorded_at'] }).recorded_at,
           inferenceAuthority: false, scoringAuthority: false, recommendationAuthority: false })) });
+      }
+      if (request.method === 'GET' && sub === '/calibration') {
+        // ADR-223: computed on read from saved attempts and confidence events; nothing is stored.
+        // Key trust is the latest verification event for the attempted version, else its attempt stamp.
+        const rows = await allRows(`SELECT a.id AS attempt_id, a.recorded_at, json_extract(a.event, '$.correct') AS correct, c.confidence,
+            coalesce((SELECT cq.question_id FROM catalog_questions cq WHERE cq.question_version_id = json_extract(a.event, '$.questionVersionId') LIMIT 1),
+              json_extract(a.event, '$.questionVersionId')) AS question_id,
+            coalesce((SELECT k.level FROM question_key_verification_events k WHERE k.question_version_id = json_extract(a.event, '$.questionVersionId')
+              ORDER BY k.recorded_at DESC, k.id DESC LIMIT 1), t.trust_level, 'unknown') AS key_trust
+          FROM study_attempts a
+          LEFT JOIN study_answer_confidence_events c ON c.attempt_id = a.id AND c.learner_id = a.learner_id
+          LEFT JOIN study_attempt_trust t ON t.attempt_id = a.id
+          WHERE a.learner_id = ?`, learner);
+        const f = await featureEnabled('answer_confidence_capture');
+        const summary = answerCalibration(rows.map((r) => ({ attemptId: r.attempt_id, recordedAt: r.recorded_at, questionId: r.question_id,
+          correct: r.correct === 1 ? true : r.correct === 0 ? false : null, confidence: r.confidence ?? null, keyTrust: r.key_trust })));
+        return respond(200, { ...summary, captureEnabled: f.ok && f.value === true });
       }
       if (request.method === 'POST' && sub === '/') {
         const input = await jsonBody(request, 4096);

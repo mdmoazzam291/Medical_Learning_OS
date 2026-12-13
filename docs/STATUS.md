@@ -9,6 +9,10 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-13 — Learners see how well their confidence matches their results (ADR-223, Claude)
+- Per confidence level, from first attempts on questions with a confirmed answer key: right N of M times, the percentage and a 95% Wilson range. Shown in Account › Learning record and as a small Home card once 50 answers count; a level needs 10 answers. Computed on read; nothing stored, no migration.
+- Confidence prompt wording changed (amends ADR-210). Scoring, revision timing and Study Now unchanged.
+- Not checked against production data; whether `ai-checked` keys should count is left to the owner.
 ## 2026-12-13 — Question text draws digits from a system font (ADR-222, Claude)
 - Owner brief item C, owner chose SYSTEM DIGITS. `@font-face` "MLOS Digits" from `local()` system fonts, `unicode-range: U+0030-0039`, used only for question stems, options, teaching and explanation text (Study, Exam, recalled-question pilot, review console); navigation, progress, stats and timers keep their fonts. No download, CSP unchanged.
 - Branch `feat/question-digits-system-font` from `main` `d115abd` (#615 merged). Layout check screenshots "10 ng/mL", ">200 ng/mL" and "SpO2 90%" in Study on phone and desktop, light and dark (`sheet-study-digits`). Not seen on the owner's own devices.

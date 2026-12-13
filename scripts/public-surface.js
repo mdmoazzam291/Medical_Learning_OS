@@ -112,6 +112,8 @@ export const publicFiles = Object.freeze([
   'web/medical.html',
   'web/medical.js',
   'web/answer-confidence-beta.js',
+  'web/answer-calibration-view.js',
+  'src/domain/answer-calibration.js',
   'web/exam.html',
   'web/exam.js',
   'web/vault.html',

@@ -77,6 +77,14 @@ function examRun() {
   };
 }
 
+// ADR-223: a learner past the 50-answer threshold; three levels have 10+ answers, Guess does not.
+const calibrationLevel = (confidence, label, answers, correct, percent, likelyLow, likelyHigh) => ({ confidence, label, answers, correct, percent, likelyLow, likelyHigh, shown: answers >= 10 });
+const calibration = { contractId: 'answer-calibration-v1', counted: 51, minTotal: 50, minPerLevel: 10, ready: true, moreNeeded: 0, captureEnabled: true,
+  levels: [calibrationLevel('guess', 'Guess', 6, 1, 17, 3, 56), calibrationLevel('unsure', 'Unsure', 10, 5, 50, 24, 76),
+    calibrationLevel('fairly_sure', 'Fairly sure', 15, 10, 67, 42, 85), calibrationLevel('certain', 'Certain', 20, 14, 70, 48, 85)],
+  excluded: { keyNotConfirmed: 0, laterAttempts: 0 }, firstAttemptsOnly: true, confirmedKeyLevels: ['reviewed', 'verified'],
+  scoringAuthority: false, schedulingAuthority: false, recommendationAuthority: false };
+
 function routeApi(page, state) {
   return page.route(/^https:\/\/(iyapppmeieqhflnzslao\.supabase\.co|api\.medretica\.com)\//, async route => {
     const request = route.request();
@@ -88,6 +96,7 @@ function routeApi(page, state) {
     if (url.pathname.endsWith('/review-api/me')) return fulfill({ isAdmin: false });
     if (url.pathname.endsWith('/content-library-api/library')) return fulfill(library);
     if (path === '/progress') return fulfill({ attempts: 4, correct: 3, accuracy: 0.75, concepts: [] });
+    if (path === '/answer-confidence/calibration') return fulfill(calibration);
     if (path === '/questions') return fulfill({ questions: [question] });
     if (path === '/revision/due') return fulfill({ dueCount: 3, unseenCount: 12, items: [] });
     if (state.exam && path?.startsWith('/exam-simulator/runs/')) return fulfill(state.examRun ||= examRun());
@@ -363,6 +372,9 @@ try {
           if (def.id === 'home') {
             if (shape.homeColumns !== cols) fail(where, 'Home cards are in ' + shape.homeColumns + ' column(s); expected ' + cols);
             if (cols === 2 && !shape.snapshotFullRow) fail(where, 'with two columns the learning snapshot should take the full row');
+            const lines = await page.locator('[data-calibration="home"] li').count();
+            if (lines !== 3) fail(where, 'the confidence card should show 3 levels (got ' + lines + ')');
+            else await page.locator('[data-calibration="home"]').screenshot({ path: join(outDir, 'calibration-home-' + name + '.png'), animations: 'disabled' });
           }
           if (def.id === 'nmc-topics') {
             if (shape.nmcColumns !== cols) fail(where, 'NMC topic cards are in ' + shape.nmcColumns + ' column(s); expected ' + cols);
@@ -378,6 +390,8 @@ try {
         if (def.id === 'account' && !zoom) {
           const { account, pageTop } = await accountExamShape(page);
           row.account = account;
+          const lines = await page.locator('[data-calibration="record"] li').count();
+          if (lines !== 3) fail(where, 'the Learning record should show 3 confidence levels (got ' + lines + ')');
           if (!account) fail(where, 'Account section menu not found');
           else if (width >= 900 && (!account.side || !account.sticky || Math.abs(account.stickyTop - pageTop - 16) > 1)) fail(where, 'from 900px the Account section menu should be a sticky column at the side, 16px below the top bar (' + JSON.stringify(account) + ', top bar ends at ' + pageTop + 'px)');
           else if (width < 900 && !account.above) fail(where, 'below 900px the Account section menu should sit above the sections (' + JSON.stringify(account) + ')');
@@ -534,4 +548,4 @@ if (failures.length) {
   console.error('Layout check failed:\n- ' + failures.join('\n- '));
   process.exit(1);
 }
-console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study above the fold at 844×390, Study columns, question digits (ADR-222), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);
+console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study above the fold at 844×390, Study columns, question digits (ADR-222), confidence calibration on Home and Account (ADR-223), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);
