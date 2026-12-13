@@ -330,6 +330,7 @@ async function loadAutopsy() {
   const runId = state.run?.runId;
   if (!runId || state.run?.status !== 'completed' || state.autopsy || state.busy) return;
   state.busy = true;
+  state.busyStart = null;
   render();
   try {
     const autopsy = await cloud.examRunAutopsy(runId);
@@ -401,6 +402,7 @@ async function refreshRun() {
   const runId = state.run?.runId;
   if (!runId || state.busy) return;
   state.busy = true;
+  state.busyStart = null;
   try {
     const run = await cloud.examRun(runId);
     const priorSection = state.run?.progress?.currentSectionIndex;
@@ -428,6 +430,7 @@ async function setAnswer(optionId) {
   const q = currentQuestion();
   if (!run || !q || run.status !== 'in_progress' || state.busy) return;
   state.busy = true;
+  state.busyStart = null;
   render();
   try {
     const updated = await cloud.setExamRunAnswer(run.runId, {
@@ -454,6 +457,7 @@ async function toggleReview() {
   if (!run || !q || run.status !== 'in_progress' || state.busy) return;
   const current = responseFor(q.questionVersionId).markedForReview === true;
   state.busy = true;
+  state.busyStart = null;
   render();
   try {
     const updated = await cloud.setExamRunReview(run.runId, {
@@ -479,6 +483,7 @@ async function abandonRun() {
   if (!run || run.status !== 'in_progress' || state.busy) return;
   if (!window.confirm('Abandon this mock? You will not receive a completion score or GT Autopsy.')) return;
   state.busy = true;
+  state.busyStart = null;
   render();
   try {
     const updated = await cloud.cancelExamRun(run.runId, {

@@ -107,3 +107,14 @@ test('ADR-228 follow-ups from the ADR-227 review: entities decode once and long 
   assert.ok(Date.now() - started < 500, 'option run on long spaces took ' + (Date.now() - started) + 'ms');
   assert.match(formatText('Lead. Other options: Option A: a Option B: b'), /<p>Lead\.<\/p><p class="fmt-options-heading">/);
 });
+
+test('ADR-229 every Study and Exam busy entry names its own action, so a busy label never belongs to an earlier press', () => {
+  // A later optional recall rating must not inherit busyAction 'next' from an earlier Next press (separate review of #623).
+  const studyEntries = [...medical.matchAll(/state\.busy = true;\n(\s*)(.*)/g)].map(m => m[2]);
+  assert.ok(studyEntries.length >= 5);
+  for (const line of studyEntries) assert.match(line, /^state\.busyAction = '[a-z-]+';$/);
+  assert.deepEqual(studyEntries.map(l => l.match(/'([a-z-]+)'/)[1]).sort(), ['check', 'next', 'rate', 'start', 'study-now']);
+  const examEntries = [...exam.matchAll(/state\.busy = true;\n(\s*)(.*)/g)].map(m => m[2]);
+  assert.ok(examEntries.length >= 6);
+  for (const line of examEntries) assert.match(line, /^state\.busyStart = (testing|null);$/);
+});

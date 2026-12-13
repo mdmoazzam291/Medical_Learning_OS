@@ -798,6 +798,7 @@ async function answerCurrent() {
   // Experimental confidence (beta prompt from answer-confidence-beta.js), sent with the answer itself.
   const confidence = document.querySelector('#medical-answer-form input[name="answer-confidence"]:checked')?.value || undefined;
   state.busy = true;
+  state.busyAction = 'check';
   render();
   try {
     const visualDetection = visualDetectionDescriptor(session.question);
@@ -853,6 +854,7 @@ async function recordMemoryRating(rating) {
   const attemptId = state.receipt?.event?.eventId;
   if (!attemptId || state.memoryJudgment || state.busy) return;
   state.busy = true;
+  state.busyAction = 'rate';
   render();
   try {
     const memoryJudgment = await cloud.memoryJudgment(attemptId, rating);
