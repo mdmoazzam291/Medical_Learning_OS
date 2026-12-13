@@ -6,7 +6,7 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('concept IDs from the URL are validated',()=>{
  assert.equal(conceptFromSearch('?concept=C-101d60e987915f6fa8175c469a265f79'),'C-101d60e987915f6fa8175c469a265f79');
  assert.equal(conceptFromSearch('?concept=<script>'),'');assert.equal(conceptFromSearch(''),'');
- assert.match(overlaySummary(''),/Admin preview \(AI draft\)/);assert.match(overlaySummary('C-x'),/this concept/);
+ assert.match(overlaySummary(''),/Admin preview$/);assert.match(overlaySummary('C-x'),/this concept/);
 });
 test('learner pages carry a hidden slot and the Admin-gated boot only',()=>{
  for(const page of ['web/library.html','web/nmc-catalogue.html','web/vault.html']){

@@ -7,7 +7,7 @@ import {resolveAdminAccess} from './navigation-access.js';
 
 export const OVERLAY_CONCEPT_ID=/^C-[0-9A-Za-z-]{1,80}$/;
 export function overlaySummary(conceptId){
- return conceptId?'NMC foundation for this concept · Admin preview (AI draft)':'NMC foundation · Admin preview (AI draft)';
+ return conceptId?'NMC foundation for this concept · Admin preview':'NMC foundation · Admin preview';
 }
 export function conceptFromSearch(search){
  const id=new URLSearchParams(search||'').get('concept')||'';
@@ -26,6 +26,8 @@ export async function mountNmcAdminOverlay({root,auth,readAccess,load,conceptOf=
  const sync=()=>{
   const concept=conceptOf()||'';
   summary.textContent=overlaySummary(concept);
+  // ADR-227: the same AI-draft badge as every other AI draft.
+  const badge=summary.ownerDocument.createElement('span');badge.className='ai-draft-badge';badge.textContent='AI draft';summary.append(' ',badge);
   if(!details.open){if(mountedFor!==null&&mountedFor!==concept)unmount();return;}
   if(mountedFor===concept)return;
   unmount();mountedFor=concept;

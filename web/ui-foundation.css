@@ -467,3 +467,22 @@ body.mlos-app[data-admin-workspace="true"]{--page-top:108px}
   .exam-question legend{margin-bottom:8px}
   .exam-question .options{gap:8px}
 }
+
+/* ADR-227: formatted learning text (explanations, stems, notes). Tables scroll sideways inside
+   their own box, never the page. One AI-draft badge style everywhere: a dashed outline, unlike the
+   solid .badge on reviewed content and the learner's own notes. */
+.fmt-text>:first-child{margin-top:0}
+.fmt-text>:last-child{margin-bottom:0}
+.fmt-text p{margin:0 0 .75em}
+.fmt-text ul,.fmt-text ol{margin:0 0 .75em;padding-left:1.25em}
+.fmt-text li{margin:.3em 0}
+.fmt-text .fmt-options-heading{margin:1em 0 .35em}
+/* width:0 + min-width:100% keeps a wide table from widening a grid or flex column. */
+.fmt-table{width:0;min-width:100%;max-width:100%;overflow-x:auto;margin:0 0 .9em;border:1px solid var(--line);border-radius:8px;overscroll-behavior-x:contain}
+.fmt-table:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
+.fmt-table table{width:100%;border-collapse:collapse}
+.fmt-table th,.fmt-table td{min-width:8ch;padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.fmt-table th{background:var(--soft);font-weight:700}
+.fmt-table tr:last-child td{border-bottom:0}
+.ai-draft-badge{display:inline-block;padding:1px 8px;border:1px dashed currentColor;border-radius:999px;background:transparent;color:var(--ink);font-size:.75rem;font-weight:700;letter-spacing:.02em;line-height:1.5;white-space:nowrap;vertical-align:middle}
+.ai-draft-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 .25rem}

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createContext, runInContext } from 'node:vm';
 import * as learnerStates from '../web/learner-states.js';
+import * as textFormat from '../web/text-format.js';
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
 const source = (await read('web/medical.js'))
@@ -31,7 +32,7 @@ function render({ answered = false } = {}) {
     cloudConfig: {}, localStorage: {}, URL, URLSearchParams, syncStudyResume: () => {},
     location: { search: '', href: 'https://example.invalid/web/medical.html' }, history: { replaceState() {} },
     errorMonitor: { capture() {} },
-    ...learnerStates
+    ...learnerStates, ...textFormat
   });
   runInContext(source, context);
   context.testSession = structuredClone(session);
