@@ -69,3 +69,11 @@ test('the "On this page" outline appears only when a note has three or more head
  const three=renderCanonicalNote('# One\n\ntext\n\n## Two\n\ntext\n\n## Three\n\ntext',{idPrefix:'b'});
  assert.match(renderNoteOutline(three.sections),/One[\s\S]*Two[\s\S]*Three/);
 });
+
+test('ADR-230: a note that starts at ## still opens at h3, so headings never skip a level',()=>{
+  const note=renderCanonicalNote('```\n# not a heading\n```\n## Core\n### Detail\nText',{idPrefix:'n'});
+  assert.match(note.html,/<h3 id="n-core"/);
+  assert.match(note.html,/<h4 id="n-detail"/);
+  assert.doesNotMatch(note.html,/<h[1-6][^>]*>not a heading/);
+  assert.deepEqual(note.sections.map(s=>s.level),[2,3]);
+});

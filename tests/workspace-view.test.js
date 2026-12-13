@@ -14,9 +14,9 @@ test('past-run links open exact owned runs and cancelled runs cannot offer autop
   const autopsy = render('autopsy', { runs: [{ runId: 'owned-1', status: 'completed' }, { runId: 'cancelled-1', status: 'cancelled' }] });
   assert.match(autopsy, /run=owned-1/); assert.doesNotMatch(autopsy, /run=cancelled-1/);
 });
-test('recent activity labels concise practice and escapes source IDs', () => {
+test('recent activity labels concise practice and never shows question version IDs (ADR-230)', () => {
   const html = render('recent', { items: [{ questionVersionId: '<script>', recordedAt: '2026-10-01T00:00:00Z', correct: false, representation: 'concise-practice' }] });
-  assert.match(html, /Concise practice/); assert.match(html, /&lt;script&gt;/); assert.doesNotMatch(html, /<script>/);
+  assert.match(html, /Concise practice/); assert.doesNotMatch(html, /&lt;script&gt;|<script>/); assert.match(html, /Question type/);
 });
 test('a revision view exposes its actual due items and no automatically starting form', () => {
   const html = render('revision', { dueCount: 1, items: [{ question: { stem: 'Reviewed prompt', questionVersionId: 'q1@1' }, schedule: { dueAt: '2026-10-01T00:00:00Z' } }] });

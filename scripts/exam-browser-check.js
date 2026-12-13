@@ -311,8 +311,8 @@ try {
 
     page.once('dialog', dialog => dialog.accept());
     await page.getByRole('button', { name:/Start internal test mock/ }).click();
-    await page.getByText('INTERNAL ENGINEERING TEST', { exact:true }).waitFor();
-    await page.getByText('QUESTION 1 OF 36', { exact:true }).waitFor();
+    await page.getByText('Internal engineering test', { exact:true }).waitFor();
+    await page.getByText('Question 1 of 36', { exact:true }).waitFor();
     const sheet = usesSheet(width, height);
     assert.equal(await page.locator('.exam-palette-button').count(), 36);
     assert.equal(await page.locator('#exam-countdown').getAttribute('role'), 'timer');
@@ -364,7 +364,7 @@ try {
     assert.doesNotMatch(await page.locator('body').innerText(), /Correct answer/i);
 
     await page.getByRole('button', { name:'Next →' }).click();
-    await page.getByText('QUESTION 2 OF 36', { exact:true }).waitFor();
+    await page.getByText('Question 2 of 36', { exact:true }).waitFor();
     await waitForActive(page, { id:'exam-question-stem' });
     await withNavigator(page, sheet, async () => {
       assert.equal(await page.getByRole('button', { name:'Question 2, unanswered' }).getAttribute('aria-current'), 'true');
@@ -375,16 +375,16 @@ try {
     }
     // Choosing a question closes the sheet and moves focus to the new question.
     await page.getByRole('button', { name:'Question 36, unanswered' }).click();
-    await page.getByText('QUESTION 36 OF 36', { exact:true }).waitFor();
+    await page.getByText('Question 36 of 36', { exact:true }).waitFor();
     assert.equal(await page.locator('dialog.exam-sheet').count(), 0);
     await waitForActive(page, { id:'exam-question-stem' });
     assert.equal(await page.getByRole('button', { name:'Next →' }).isDisabled(), true);
     await page.getByRole('button', { name:'← Previous' }).click();
-    await page.getByText('QUESTION 35 OF 36', { exact:true }).waitFor();
+    await page.getByText('Question 35 of 36', { exact:true }).waitFor();
     await waitForActive(page, { id:'exam-question-stem' });
 
     await page.reload();
-    await page.getByText('QUESTION 1 OF 36', { exact:true }).waitFor();
+    await page.getByText('Question 1 of 36', { exact:true }).waitFor();
     assert.equal(await page.getByRole('radio').nth(1).isChecked(), true);
     await page.getByRole('button', { name:'Unmark review' }).waitFor();
     await waitForActive(page, { id:'exam-question-stem' });
@@ -409,7 +409,7 @@ try {
     await page.getByRole('heading', { name:'Practice the exam with timed, locked sections.' }).waitFor();
     page.once('dialog', dialog => dialog.accept());
     await page.getByRole('button', { name:/Start internal test mock/ }).click();
-    await page.getByText('QUESTION 1 OF 36', { exact:true }).waitFor();
+    await page.getByText('Question 1 of 36', { exact:true }).waitFor();
 
     page.once('dialog', dialog => dialog.accept());
     await page.getByRole('button', { name:'Abandon mock' }).click();

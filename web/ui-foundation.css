@@ -76,7 +76,7 @@ main{max-width:var(--container);padding:var(--space-page-block) var(--space-page
 input,select,textarea,input[type=search]{font-size:16px!important}
 
 /* Small labels stay readable: 14px floor, calmer letter-spacing. */
-.eyebrow,.cw-eyebrow,.account-kicker{font-size:var(--text-small)!important;letter-spacing:.08em}
+.eyebrow,.account-kicker{font-size:var(--text-small)!important;letter-spacing:.08em}
 small,.muted{font-size:var(--text-small)}
 .badge{font-size:var(--text-small)}
 
@@ -87,7 +87,7 @@ main p,.library-note-body,.vault-markdown,.canonical-note-body,.policy-page li{m
 /* Touch targets: every disclosure and stand-alone text link is at least 44px tall. */
 /* Padding (not display:flex) keeps the native ▸ marker and any page-specific summary layout. */
 summary{min-height:44px;padding-top:12px;padding-bottom:12px;box-sizing:border-box;cursor:pointer}
-a.text-button,.study-entry-topbar a,.vault-topbar a,.library-intro+p a,.workspace-chips a,.library-actions>a{display:inline-flex;align-items:center;min-height:44px}
+a.text-button,.study-entry-topbar a,.vault-topbar a,.library-page-heading+p a,.workspace-chips a,.library-actions>a{display:inline-flex;align-items:center;min-height:44px}
 
 /* Home: stats read as one compact row on every device; no tall empty box. */
 .learning-snapshot{padding-top:18px;padding-bottom:18px}
@@ -288,7 +288,7 @@ body.mlos-app .account-page .page-heading [data-action="signout"]{background:tra
   :root{--text-body:1rem;--text-h1:1.5rem;--text-h2:1.25rem}
   main{padding-top:max(8px,var(--safe-top));padding-bottom:12px}
   .panel{padding:var(--space-gap)}
-  .guest-page h1,.vault-concept-heading h1,.mlos-app .page-heading h1,.consumer-plans h1,.policy-main h1{font-size:var(--text-h1)}
+  .guest-page h1,.mlos-app .page-heading h1,.consumer-plans h1,.policy-main h1{font-size:var(--text-h1)}
   .hero h2,.public-home .hero h2,.mlos-app .hero h2,.cw-concept-heading h2,.home-shell .study-next h2,.study-entry-card h2,.vault-reading h2,.countdown h2,.policy-main h2,#medical-app .answer-outcome h2{font-size:var(--text-h2)}
   .study legend,.exam-question legend{font-size:1.125rem;line-height:1.4;margin-bottom:10px}
   /* Study: a one-line progress row and compact options, so the stem and two options fit above the fold. */
@@ -459,7 +459,7 @@ body.mlos-app[data-admin-workspace="true"]{--page-top:108px}
 @media (max-height:500px){
   .exam-layout{gap:8px}
   .exam-topbar>div:first-child{display:flex;align-items:baseline;gap:8px;min-width:0}
-  .exam-topbar>div:first-child .eyebrow{flex:none}
+  .exam-topbar>div:first-child .card-label{flex:none}
   .exam-topbar>div:first-child strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .exam-question .section-heading{gap:8px}
   .exam-question .section-heading .badge{padding:2px 8px}
@@ -534,3 +534,13 @@ button[aria-busy="true"]::after{content:"";display:inline-block;width:.45em;heig
 @media (forced-colors:active){
   .vault-concept-button.selected,.cw-concept.selected,.subject-grid button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}
 }
+
+/* ADR-230: small capitals only in page headers. Card labels are plain, sentence-case lines. */
+.card-label{display:block;margin:0 0 6px;font-size:var(--text-small);font-weight:700;letter-spacing:0;line-height:1.5;color:var(--muted)}
+.exam-topbar .card-label,.study-progress-bar .card-label,.recalled-teaching>.card-label{margin:0}
+.ai-draft-heading strong{font-size:var(--text-small)}
+/* ADR-230: fixed-width digits wherever numbers change in place (timers, counts, scores, progress). */
+[role=timer],.exam-timer,.exam-palette-grid,.exam-palette-jump,.study-progress-meta,.badge,.owner-metric,.preview-stat,.calibration-list,.accuracy,.completion p,td,th,.vault-note-meta,.vault-section-nav,.cw-content-home,.mlos-resume-progress,.library-status,#exam-question-position{font-variant-numeric:tabular-nums}
+/* ADR-230: the Library toggle names what it will do. Wide windows show the pane inline and can hide it. */
+.cw-toggle-hide{display:none}
+@media (min-width:1400px){[data-cw-toggle=context][aria-expanded=true] .cw-toggle-hide{display:inline}[data-cw-toggle=context][aria-expanded=true] .cw-toggle-show{display:none}}

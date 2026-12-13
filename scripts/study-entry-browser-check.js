@@ -96,11 +96,11 @@ try {
     await page.goto(origin + '/web/medical.html?studyNow=10');
     await page.getByText('Continuing saved session', { exact: false }).waitFor();
     await page.getByRole('heading', { name: 'Correct.', exact: true }).waitFor();
-    await page.getByText('CONCISE PRACTICE · ADAPTED FROM ORIGINAL', { exact: true }).waitFor();
+    await page.getByText('Concise practice · adapted from original', { exact: true }).waitFor();
     await page.getByText('Quick revision cue (does not count as an answer)', { exact: true }).waitFor();
     await page.reload();
     await page.getByRole('heading', { name: 'Correct.', exact: true }).waitFor();
-    await page.getByText('CONCISE PRACTICE · ADAPTED FROM ORIGINAL', { exact: true }).waitFor();
+    await page.getByText('Concise practice · adapted from original', { exact: true }).waitFor();
     assert.equal(writes.length, 2, 'saved-answer reload cannot replay start, answer or rating');
     closed = true;
     await page.reload();

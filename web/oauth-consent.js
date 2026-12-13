@@ -58,8 +58,8 @@ function render() {
   const account = d.user?.email || auth.currentUser()?.email || 'your Medretica account';
   root.innerHTML = '<main id="main" class="account-page">' +
     '<div class="page-heading"><div><span class="eyebrow">MEDRETICA · AUTHORIZATION</span><h1 id="oauth-client-name"></h1><p>Review exactly what is being requested before connecting.</p></div><span class="badge">OAUTH 2.1</span></div>' +
-    '<section class="panel"><span class="eyebrow">REQUESTING APP</span><h2 id="oauth-client"></h2><p>Signed in as <strong id="oauth-account"></strong>.</p><div id="oauth-scopes">' + renderScopes(d.scope) + '</div></section>' +
-    '<section class="panel"><span class="eyebrow">AUTHORITY BOUNDARY</span><h2>Connecting does not grant admin powers by itself.</h2><p>The app receives an authenticated Medretica token only for the scopes shown above. Medretica still checks server-side content-admin and reviewer authority on every admin request. No service-role credential is shared.</p></section>' +
+    '<section class="panel"><h2 id="oauth-client"></h2><p>Signed in as <strong id="oauth-account"></strong>.</p><div id="oauth-scopes">' + renderScopes(d.scope) + '</div></section>' +
+    '<section class="panel"><h2>Connecting does not grant admin powers by itself.</h2><p>The app receives an authenticated Medretica token only for the scopes shown above. Medretica still checks server-side content-admin and reviewer authority on every admin request. No service-role credential is shared.</p></section>' +
     '<section class="panel"><div class="button-row"><button class="primary" data-action="approve"' + (state.deciding ? ' disabled' : '') + '>Allow connection</button><button class="secondary" data-action="deny"' + (state.deciding ? ' disabled' : '') + '>Deny</button></div><p class="muted">Medical-content approval, Rights decisions, publication, and learner controls remain separate Medretica permissions.</p></section>' +
     '</main>';
   document.querySelector('#oauth-client-name').textContent = 'Connect ' + clientName + '?';

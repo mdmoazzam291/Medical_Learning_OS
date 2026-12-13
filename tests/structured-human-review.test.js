@@ -45,8 +45,8 @@ test('API derives reviewer identity from JWT and accepts no browser reviewer ID 
 });
 
 test('browser exposes quick, selected and super actions with explicit master attestation', () => {
-  assert.match(ui,/ZERO-TYPING REVIEW/);
-  assert.match(ui,/MASTER REVIEW/);
+  assert.match(ui,/Zero-typing review/);
+  assert.match(ui,/Master review/);
   assert.match(ui,/Approve selected/);
   assert.match(ui,/Reject selected/);
   assert.match(ui,/Super approve \$\{escape\(superApproveIds\.length\)\} preflight-clean/);

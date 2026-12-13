@@ -132,7 +132,7 @@ function learnerDetailMarkup(payload) {
   const history = audit.length
     ? `<div class="owner-audit-list">${audit.map(event => `<article><div><strong>${escape(event.action || '')}</strong><span>${escape(dateTime(event.createdAt))}</span></div><p>${escape(event.reason || '')}</p></article>`).join('')}</div>`
     : '<p class="muted">No owner administration events for this learner.</p>';
-  return `<div class="owner-learner-detail" data-learner-id="${escape(learner.id || '')}"><div class="section-heading"><div><span class="eyebrow">LEARNER ADMINISTRATION</span><h3>${escape(learner.email || learner.id || 'Learner')}</h3><p>${escape(learner.id || '')}</p></div><div>${learner.betaActive === true ? '<span class="badge">BETA ACTIVE</span>' : '<span class="badge">STANDARD ACCESS</span>'} ${learner.isSuspended === true ? '<span class="badge">SUSPENDED</span>' : '<span class="badge">AUTH ACTIVE</span>'}</div></div><div class="owner-metrics">${metric('Beta until', learner.betaActive ? dateTime(learner.betaAccessUntil) : 'None')}${metric('Suspended until', learner.isSuspended ? dateTime(learner.bannedUntil) : 'No')}${metric('Last sign-in', dateTime(learner.lastSignInAt))}</div>${actions}<h4>Immutable audit history</h4>${history}</div>`;
+  return `<div class="owner-learner-detail" data-learner-id="${escape(learner.id || '')}"><div class="section-heading"><div><p class="card-label">Learner administration</p><h3>${escape(learner.email || learner.id || 'Learner')}</h3><p>${escape(learner.id || '')}</p></div><div>${learner.betaActive === true ? '<span class="badge">BETA ACTIVE</span>' : '<span class="badge">STANDARD ACCESS</span>'} ${learner.isSuspended === true ? '<span class="badge">SUSPENDED</span>' : '<span class="badge">AUTH ACTIVE</span>'}</div></div><div class="owner-metrics">${metric('Beta until', learner.betaActive ? dateTime(learner.betaAccessUntil) : 'None')}${metric('Suspended until', learner.isSuspended ? dateTime(learner.bannedUntil) : 'No')}${metric('Last sign-in', dateTime(learner.lastSignInAt))}</div>${actions}<h4>Immutable audit history</h4>${history}</div>`;
 }
 
 function actionInboxMarkup(dashboard, alerts = null) {
@@ -144,7 +144,7 @@ function actionInboxMarkup(dashboard, alerts = null) {
   const evidence = state.missing.length
     ? '<p class="muted">Not verified by this snapshot: ' + escape(state.missing.join(', ')) + '.</p>'
     : '<p class="muted">All listed signal families were returned; monitor availability and timestamp separately.</p>';
-  return '<div class="section-heading"><div><span class="eyebrow">ACTION INBOX · READ ONLY</span><h2>What needs attention?</h2><p>Prioritized signals from authoritative owner counts and provider alert records. No action approves or publishes material.</p></div></div>' +
+  return '<div class="section-heading"><div><p class="card-label">Action inbox · read only</p><h2>What needs attention?</h2><p>Prioritized signals from authoritative owner counts and provider alert records. No action approves or publishes material.</p></div></div>' +
     (rows ? '<ul class="owner-action-inbox-list">' + rows + '</ul>'
       : '<p class="muted">No actionable issues were reported in the available evidence. This is not a system-wide all-clear.</p>') +
     evidence + '<p class="muted">Dashboard evidence: ' + escape(dateTime(state.asOf)) + '. Refresh to check for newer signals.</p>';
@@ -347,13 +347,13 @@ function dashboardMarkup(data) {
     <section id="owner-home" class="panel" data-admin-panel="overview" hidden>${overviewMarkup(data, latestAlerts)}</section>
     <section id="admin-actions" class="panel" data-admin-panel="actions" hidden>${actionInboxMarkup(data, latestAlerts)}</section>
     <section id="owner-overview" class="panel owner-hero" data-admin-panel="snapshot" hidden>
-      <div class="section-heading"><div><span class="eyebrow">MEDRETICA OWNER</span><h2>Platform control tower</h2><p>Operational visibility and controlled owner actions. Authorization is server-side; every learner mutation is audited.</p></div><span class="badge">OWNER ONLY</span></div>
+      <div class="section-heading"><div><p class="card-label">Medretica owner</p><h2>Platform control tower</h2><p>Operational visibility and controlled owner actions. Authorization is server-side; every learner mutation is audited.</p></div><span class="badge">OWNER ONLY</span></div>
       <div class="owner-metrics">${metric('Learners', number(users.total), `${number(users.new7d)} new · 7d`)}${metric('Active learners', number(learning.activeLearners7d), 'attempt evidence · 7d')}${metric('Beta learners', number(learnerAdmin.activeBetaLearners), 'active access grants')}${metric('Suspended', number(learnerAdmin.suspendedLearners), 'auth bans active')}${metric('Questions', number(content.questions), `catalog v${number(content.catalogVersion)}`)}${metric('Database', bytes(infra.databaseBytes), `${number(infra.publicTableCount)} public tables`)}</div>
       <p class="muted">Snapshot ${escape(dateTime(data?.generatedAt))} · owner ${escape(data?.owner?.email || 'authenticated singleton')} · ${number(learnerAdmin.auditEvents)} learner-admin audit events</p>
     </section>
 
     <section id="owner-users" class="panel" data-admin-panel="users" hidden>
-      <div class="section-heading"><div><span class="eyebrow">USERS + ACCESS</span><h2>Controlled learner administration</h2><p>Beta access is application state. Suspension uses Supabase Auth banning. Every write requires a reason, typed confirmation, and immutable audit receipt.</p></div><span class="badge">${number(users.total)} total</span></div>
+      <div class="section-heading"><div><p class="card-label">Users + access</p><h2>Controlled learner administration</h2><p>Beta access is application state. Suspension uses Supabase Auth banning. Every write requires a reason, typed confirmation, and immutable audit receipt.</p></div><span class="badge">${number(users.total)} total</span></div>
       <div class="owner-metrics">${metric('New · 7d', number(users.new7d))}${metric('Signed in · 7d', number(users.signedIn7d))}${metric('Beta active', number(learnerAdmin.activeBetaLearners))}${metric('Suspended', number(learnerAdmin.suspendedLearners))}</div>
       <form id="owner-learner-search-form" class="owner-search"><label for="owner-learner-query">Find learner by email or exact user ID</label><div><input id="owner-learner-query" name="q" type="search" minlength="2" maxlength="160" autocomplete="off" placeholder="email or user UUID" required><button class="secondary" type="submit">Search</button></div></form>
       <div id="owner-learner-results" aria-live="polite"></div><div id="owner-learner-detail" aria-live="polite"></div>
@@ -361,13 +361,13 @@ function dashboardMarkup(data) {
     </section>
 
     <section id="owner-learning" class="panel" data-admin-panel="learning" hidden>
-      <div class="section-heading"><div><span class="eyebrow">LEARNING ANALYTICS</span><h2>Evidence, not engagement theatre</h2><p>Raw platform activity counts are shown separately from inferred mastery.</p></div><span class="badge">7-DAY WINDOW</span></div>
+      <div class="section-heading"><div><p class="card-label">Learning analytics</p><h2>Evidence, not engagement theatre</h2><p>Raw platform activity counts are shown separately from inferred mastery.</p></div><span class="badge">7-DAY WINDOW</span></div>
       <div class="owner-metrics">${metric('Attempts', number(learning.attempts7d), `${number(learning.attemptsTotal)} lifetime`)}${metric('Sessions', number(learning.sessions7d), `${number(learning.openSessions)} open now`)}${metric('Exam runs', number(learning.examRuns7d), `${number(learning.examRunsTotal)} lifetime`)}${metric('Completed exams', number(learning.examCompletedTotal))}</div>
       <p class="muted">Latest recorded study attempt: ${escape(dateTime(learning.latestAttemptAt))}.</p>
     </section>
 
     <section id="owner-content" class="panel" data-admin-panel="content" hidden>
-      <div class="section-heading"><div><span class="eyebrow">CONTENT SYSTEM</span><h2>Canonical content + review pipeline</h2><p>Concepts, questions, sources, NeuralVault notes and learner reports remain governed independently from learner access.</p></div><a class="primary action-link" href="/web/review.html">Open Content Review →</a></div>
+      <div class="section-heading"><div><p class="card-label">Content system</p><h2>Canonical content + review pipeline</h2><p>Concepts, questions, sources, NeuralVault notes and learner reports remain governed independently from learner access.</p></div><a class="primary action-link" href="/web/review.html">Open Content Review →</a></div>
       <div class="owner-metrics">${metric('Concepts', number(content.concepts))}${metric('Sources', number(content.sources))}${metric('Questions', number(content.questions))}${metric('Review evidence', number(content.reviewEvidence))}${metric('Learner reports', number(content.openLearnerReports), 'open')}${metric('Unresolved rights', number(content.unresolvedRights))}</div>
       <div class="owner-status-block"><strong>Question lifecycle</strong><p>${statusPills(content.questionStatus)}</p></div><div class="owner-status-block"><strong>Canonical notes</strong><p>${statusPills(content.canonicalNoteStatus)}</p></div><div class="owner-status-block"><strong>Pending human review</strong><p>${statusPills(content.pendingReview)}</p></div>
       <h3>Content Diagnostics</h3>
@@ -383,7 +383,7 @@ function dashboardMarkup(data) {
     </section>
 
     <section id="owner-coverage" class="panel" data-admin-panel="coverage" hidden aria-label="Content Inventory">
-      <div class="section-heading"><div><span class="eyebrow">CONTENT WORKSPACE</span><h2>Inventory and coverage</h2><p>Inspect existing content and its coverage.</p></div></div>
+      <div class="section-heading"><div><p class="card-label">Content workspace</p><h2>Inventory and coverage</h2><p>Inspect existing content and its coverage.</p></div></div>
       <nav aria-label="Content editors"><a href="#owner-concept-drafts">Concept Drafts</a> · <a href="#owner-exam-syllabus">Exam Syllabus</a></nav>
       <div id="owner-coverage-body"><p>Loading the content inventory…</p></div>
     </section>
@@ -397,26 +397,26 @@ function dashboardMarkup(data) {
     </section>
 
     <section id="owner-integrity" class="panel" data-admin-panel="integrity" hidden aria-label="Catalog integrity audit">
-      <div class="section-heading"><div><span class="eyebrow">CONTENT &amp; KNOWLEDGE GRAPH</span><h2>Catalog-wide integrity</h2><p>Scan canonical question versions, PYQ metadata, sources and linked NeuralVault notes. Diagnostic only, never a publication or deletion action.</p></div><button class="secondary" type="button" data-owner-integrity-run>Run read-only audit</button></div>
+      <div class="section-heading"><div><p class="card-label">Content &amp; knowledge graph</p><h2>Catalog-wide integrity</h2><p>Scan canonical question versions, PYQ metadata, sources and linked NeuralVault notes. Diagnostic only, never a publication or deletion action.</p></div><button class="secondary" type="button" data-owner-integrity-run>Run read-only audit</button></div>
       <div id="owner-integrity-results" role="status" aria-live="polite"><p class="muted">No audit has been run in this session.</p></div>
     </section>
 
     <section id="owner-source-watch" class="panel" data-admin-panel="source-watch" hidden aria-label="Medical source change surveillance">
-      <div class="section-heading"><div><span class="eyebrow">MEDICAL SOURCE GOVERNANCE</span><h2>Source change watch</h2><p>Evidence-based version observations linked to exact affected question and note versions. No automated clinical updates.</p></div><button class="secondary" type="button" data-owner-source-watch-run>Load source watch</button></div>
+      <div class="section-heading"><div><p class="card-label">Medical source governance</p><h2>Source change watch</h2><p>Evidence-based version observations linked to exact affected question and note versions. No automated clinical updates.</p></div><button class="secondary" type="button" data-owner-source-watch-run>Load source watch</button></div>
       <div id="owner-source-watch-results" aria-live="polite"><p class="muted">Source-watch evidence has not been loaded in this session.</p></div>
     </section>
 
     <section id="owner-review-authority" class="panel" data-admin-panel="authority" hidden>
-      <div class="section-heading"><div><span class="eyebrow">HUMAN REVIEW AUTHORITY</span><h2>${temporary ? 'Temporary by design' : 'Authority state'}</h2><p>Owner status is persistent. Medical, References and Rights review permissions remain separate time-bounded grants.</p></div><span class="badge">${temporary ? 'TEMPORARY GRANTS' : 'CHECK POLICY'}</span></div>${reviewGrantRows(data?.reviewAuthority)}
+      <div class="section-heading"><div><p class="card-label">Human review authority</p><h2>${temporary ? 'Temporary by design' : 'Authority state'}</h2><p>Owner status is persistent. Medical, References and Rights review permissions remain separate time-bounded grants.</p></div><span class="badge">${temporary ? 'TEMPORARY GRANTS' : 'CHECK POLICY'}</span></div>${reviewGrantRows(data?.reviewAuthority)}
     </section>
 
     <section id="owner-ai" class="panel" data-admin-panel="ai" hidden>
-      <div class="section-heading"><div><span class="eyebrow">AI USAGE</span><h2>${ai.telemetryAvailable === true ? 'Canonical AI telemetry online' : 'Telemetry foundation not wired yet'}</h2><p>${escape(ai.message || '')}</p></div><span class="badge">${ai.telemetryAvailable === true ? 'LIVE' : 'NO FALSE NUMBERS'}</span></div>
+      <div class="section-heading"><div><p class="card-label">AI usage</p><h2>${ai.telemetryAvailable === true ? 'Canonical AI telemetry online' : 'Telemetry foundation not wired yet'}</h2><p>${escape(ai.message || '')}</p></div><span class="badge">${ai.telemetryAvailable === true ? 'LIVE' : 'NO FALSE NUMBERS'}</span></div>
       ${ai.telemetryAvailable === true ? '<p>AI run and cost ledgers are available for aggregation.</p>' : `<div class="review-packet"><strong>Required canonical ledgers</strong><p>${escape(Array.isArray(ai.requiredTelemetry) ? ai.requiredTelemetry.join(' + ') : 'ai_runs + ai_cost_ledger')}</p></div>`}
     </section>
 
     <section id="owner-infrastructure" class="panel" data-admin-panel="health" hidden>
-      <div class="section-heading"><div><span class="eyebrow">INFRASTRUCTURE</span><h2>End-to-end operational signals</h2><p>Cloudflare and R2 are live-probed. Resend is sourced from verified account telemetry snapshots. Sentry shows configured SDK state until a read token is connected.</p></div><span class="badge">EVIDENCE ONLY</span></div>${infrastructureRows(infra)}
+      <div class="section-heading"><div><p class="card-label">Infrastructure</p><h2>End-to-end operational signals</h2><p>Cloudflare and R2 are live-probed. Resend is sourced from verified account telemetry snapshots. Sentry shows configured SDK state until a read token is connected.</p></div><span class="badge">EVIDENCE ONLY</span></div>${infrastructureRows(infra)}
       ${recoveryEvidenceMarkup(infra)}
       <p class="muted">Catalog freshness checkpoint: ${escape(dateTime(infra.catalogFreshnessAt))}.</p>
     </section>

@@ -74,7 +74,7 @@ async function mount() {
   featureSection.id = 'owner-features';
   featureSection.className = 'panel';
   featureSection.dataset.adminPanel = 'features'; featureSection.hidden = true;
-  featureSection.innerHTML = '<div class="section-heading"><div><span class="eyebrow">FEATURE ENTITLEMENTS</span><h2>Controlled beta exposure</h2><p>Server-enforced audiences: all learners, active beta learners only, or off. Beta access never grants content-review authority.</p></div><span class="badge">SERVER GATED</span></div><div id="owner-features-state" aria-live="polite"><p class="muted">Loading feature gates…</p></div>';
+  featureSection.innerHTML = '<div class="section-heading"><div><p class="card-label">Feature entitlements</p><h2>Controlled beta exposure</h2><p>Server-enforced audiences: all learners, active beta learners only, or off. Beta access never grants content-review authority.</p></div><span class="badge">SERVER GATED</span></div><div id="owner-features-state" aria-live="polite"><p class="muted">Loading feature gates…</p></div>';
   ai.before(featureSection);
 
   const alertBlock = document.createElement('section');

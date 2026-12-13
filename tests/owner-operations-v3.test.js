@@ -96,7 +96,7 @@ test('monitor probes Cloudflare, Render, R2, Supabase, Resend and Sentry honestl
 test('owner V3 browser enhancement is production-served and admin-page only', () => {
   assert.match(adminHtml, /\/web\/owner-v3-console\.js/);
   assert.match(publicSurface, /web\/owner-v3-console\.js/);
-  assert.match(ownerV3Ui, /FEATURE ENTITLEMENTS/);
+  assert.match(ownerV3Ui, /Feature entitlements/);
   assert.match(ownerV3Ui, /Open infrastructure alerts/);
   assert.match(ownerV3Ui, /functions\/v1\/owner-api/);
   assert.doesNotMatch(ownerV3Ui, /mdmoazzam291@gmail\.com/i);

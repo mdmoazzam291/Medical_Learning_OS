@@ -128,10 +128,10 @@ function conceptCounts(concept) {
 function canonicalSection(detail) {
   const note = detail?.canonicalNote;
   if (!note) {
-    return '<section id="reviewed-note" class="panel vault-reading" aria-labelledby="reviewed-note-title"><span class="eyebrow">REVIEWED NOTE</span><h2 id="reviewed-note-title" tabindex="-1">No reviewed note is published yet.</h2><p>Your personal notes are available below. Reviewed content will appear here when it is published.</p></section>';
+    return '<section id="reviewed-note" class="panel vault-reading" aria-labelledby="reviewed-note-title"><p class="card-label">Reviewed note</p><h2 id="reviewed-note-title" tabindex="-1">No reviewed note is published yet.</h2><p>Your personal notes are available below. Reviewed content will appear here when it is published.</p></section>';
   }
   const rendered = renderCanonicalNote(note.bodyMarkdown, {idPrefix:'vault-note-'+note.noteVersionId});
-  return '<section id="reviewed-note" class="panel vault-reading" aria-labelledby="reviewed-note-title"><span class="eyebrow">REVIEWED NOTE</span><h2 id="reviewed-note-title" tabindex="-1">' + escape(note.title) + '</h2><div class="canonical-note-reader">' + renderNoteOutline(rendered.sections) + rendered.html + '</div><details class="vault-provenance"><summary>Published version details</summary><p class="muted">Version ' + note.version + ' · immutable ' + escape(note.contentSha256.slice(0, 12)) + '…</p></details></section>';
+  return '<section id="reviewed-note" class="panel vault-reading" aria-labelledby="reviewed-note-title"><p class="card-label">Reviewed note</p><h2 id="reviewed-note-title" tabindex="-1">' + escape(note.title) + '</h2><div class="canonical-note-reader">' + renderNoteOutline(rendered.sections) + rendered.html + '</div><details class="vault-provenance"><summary>Published version details</summary><p class="muted">Version ' + note.version + ' · immutable ' + escape(note.contentSha256.slice(0, 12)) + '…</p></details></section>';
 }
 
 function annotationCard(annotation) {
@@ -141,7 +141,7 @@ function annotationCard(annotation) {
     'anchor-unavailable': 'The note version this was written against is unavailable',
     unanchored: 'Concept-linked · unanchored'
   }[annotation.anchorState] || 'Concept-linked';
-  return '<article class="vault-note"><span class="eyebrow">PERSONAL NOTE</span><form data-form="update-note" data-annotation-id="' + escape(annotation.annotationId) + '" data-revision="' + annotation.revision + '"><label>Your note<textarea aria-label="Your note" name="bodyMarkdown" maxlength="20000" required>' + escape(annotation.bodyMarkdown) + '</textarea></label><div class="vault-note-meta"><span>Revision ' + annotation.revision + '</span><span>' + escape(anchorLabel) + '</span></div><div class="vault-actions">' + submitButton('secondary', 'note:' + annotation.annotationId, 'Save changes') + '<button class="danger-outline" type="button" data-action="delete-note" data-annotation-id="' + escape(annotation.annotationId) + '" ' + (state.busy ? 'disabled' : '') + '>Delete</button></div>' + savedFor('note:' + annotation.annotationId) + '</form></article>';
+  return '<article class="vault-note"><form data-form="update-note" data-annotation-id="' + escape(annotation.annotationId) + '" data-revision="' + annotation.revision + '"><label>Your note<textarea aria-label="Your note" name="bodyMarkdown" maxlength="20000" required>' + escape(annotation.bodyMarkdown) + '</textarea></label><div class="vault-note-meta"><span>Revision ' + annotation.revision + '</span><span>' + escape(anchorLabel) + '</span></div><div class="vault-actions">' + submitButton('secondary', 'note:' + annotation.annotationId, 'Save changes') + '<button class="danger-outline" type="button" data-action="delete-note" data-annotation-id="' + escape(annotation.annotationId) + '" ' + (state.busy ? 'disabled' : '') + '>Delete</button></div>' + savedFor('note:' + annotation.annotationId) + '</form></article>';
 }
 
 function correctionStateLabel(annotation) {
@@ -174,7 +174,7 @@ function reportForm({ targetType, targetId, correctionAnnotationId = null }) {
 
 function correctionCard(annotation) {
   return '<article class="vault-note personal-correction">' +
-    '<div class="section-heading"><div><span class="eyebrow">MY CORRECTION · PRIVATE</span><h3>' + escape(annotation.targetLabel || annotation.targetId || 'Correction') + '</h3></div><span class="badge">Learner-only</span></div>' +
+    '<div class="section-heading"><div><p class="card-label">My correction · private</p><h3>' + escape(annotation.targetLabel || annotation.targetId || 'Correction') + '</h3></div><span class="badge">Learner-only</span></div>' +
     '<p class="muted">' + escape(correctionStateLabel(annotation)) + '. The reviewed note stays visible and unchanged.</p>' +
     '<form data-form="update-note" data-annotation-id="' + escape(annotation.annotationId) + '" data-revision="' + annotation.revision + '">' +
       '<label>My corrected wording / interpretation<textarea aria-label="My corrected wording / interpretation" name="bodyMarkdown" maxlength="20000" required>' + escape(annotation.bodyMarkdown) + '</textarea></label>' +
@@ -225,7 +225,7 @@ function correctionComposer(detail, corrections) {
     );
     if (existing) return '';
     return '<details class="personal-correction-composer"' + (target.targetType === 'question_version' ? ' open' : '') + '><summary>Add a private correction · ' + escape(target.label) + '</summary><div class="vault-composer-body">' +
-      '<div class="section-heading"><div><span class="eyebrow">PRIVATE CORRECTION OVERLAY</span><h3>' + escape(target.label) + '</h3></div><span class="badge">Only you</span></div>' +
+      '<div class="section-heading"><div><h3>' + escape(target.label) + '</h3></div><span class="badge">Only you</span></div>' +
       '<p>Use this when you want your own corrected wording or interpretation without changing the reviewed note for anyone else.</p>' +
       '<form data-form="create-correction" data-target-type="' + escape(target.targetType) + '" data-target-id="' + escape(target.targetId) + '">' +
         '<label>My correction<textarea name="bodyMarkdown" maxlength="20000" required placeholder="Write the version you want to keep for yourself…"></textarea></label>' +
@@ -248,12 +248,12 @@ function entryContextPanel() {
     'new-learning': ['New learning', 'You arrived from Study Now after an unseen published item. Use the reviewed note to connect the question to the underlying concept.']
   }[entry.reason];
   if (!copy) return '';
-  return '<details class="vault-entry-context"><summary><span class="eyebrow">STUDY NOW HANDOFF</span> · ' + escape(copy[0]) + '</summary><p>' + escape(copy[1]) + '</p><p class="muted">This handoff is context only. It does not change your score, note content, mastery state, or revision schedule.</p></details>';
+  return '<details class="vault-entry-context"><summary>Study Now handoff · ' + escape(copy[0]) + '</summary><p>' + escape(copy[1]) + '</p><p class="muted">This handoff is context only. It does not change your score, note content, mastery state, or revision schedule.</p></details>';
 }
 
 function detailPanel() {
   const detail = state.detail;
-  if (!detail) return '<section class="panel empty"><h1>Your concept workspace</h1><p>Select a concept to open its NeuralVault workspace.</p></section>';
+  if (!detail) return '<section class="panel empty"><h2>No concept selected</h2><p>Select a concept to open its NeuralVault workspace.</p></section>';
   const concept = detail.concept;
   const allAnnotations = detail.annotations || [];
   const notes = allAnnotations.filter(annotation => annotation.annotationKind !== 'correction');
@@ -267,12 +267,12 @@ function detailPanel() {
     : '<p class="muted">No private corrections for this concept yet.</p>';
 
   return '<div>' +
-    '<section class="vault-concept-heading"><span class="eyebrow">CONCEPT</span><h1 id="concept-title" tabindex="-1">' + escape(concept.label) + '</h1>' + ((concept.aliases || []).length ? '<p>' + escape(concept.aliases.join(' · ')) + '</p>' : '') + '<div class="vault-tags">' + (concept.subjectTags || []).map(tag => '<span class="badge">' + escape(tag) + '</span>').join('') + '</div></section>' +
+    '<section class="vault-concept-heading"><h2 id="concept-title" tabindex="-1">' + escape(concept.label) + '</h2>' + ((concept.aliases || []).length ? '<p>' + escape(concept.aliases.join(' · ')) + '</p>' : '') + '<div class="vault-tags">' + (concept.subjectTags || []).map(tag => '<span class="badge">' + escape(tag) + '</span>').join('') + '</div></section>' +
     entryContextPanel() +
     '<nav class="vault-section-nav" aria-label="This concept"><a href="#reviewed-note" data-section-title="reviewed-note-title">Reviewed note</a><a href="#my-notes" data-section-title="my-notes-title">My notes (' + notes.length + ')</a><a href="#my-corrections" data-section-title="my-corrections-title">My corrections (' + corrections.length + ')</a></nav>' +
     canonicalSection(detail) +
-    '<section id="my-notes" class="panel"><span class="eyebrow">PERSONAL ANNOTATIONS</span><h2 id="my-notes-title" tabindex="-1">My notes</h2><p>Your general notes stay yours. Edits use revision checks so an older tab cannot overwrite a newer note.</p><div class="vault-note-list">' + noteList + '</div><form id="create-note-form" class="vault-editor"><label>Add a personal note<textarea name="bodyMarkdown" maxlength="20000" placeholder="Write a concise recall cue or connection…" required></textarea></label><input type="hidden" name="anchorNoteVersionId" value="' + escape(anchor || '') + '">' + submitButton('primary', 'create-note', 'Save note') + savedFor('create-note') + '</form></section>' +
-    '<section id="my-corrections" class="panel"><span class="eyebrow">MY CORRECTIONS</span><h2 id="my-corrections-title" tabindex="-1">My corrections</h2><p>Private overlay. The reviewed note stays as published. Your corrections are visible only to you.</p>' + savedFor('create-correction', 'The reviewed note was not changed.') + '<div class="vault-note-list">' + correctionList + '</div>' + correctionComposer(detail, corrections) + '</section>' +
+    '<section id="my-notes" class="panel"><h2 id="my-notes-title" tabindex="-1">My notes</h2><p>Your general notes stay yours. Edits use revision checks so an older tab cannot overwrite a newer note.</p><div class="vault-note-list">' + noteList + '</div><form id="create-note-form" class="vault-editor"><label>Add a personal note<textarea name="bodyMarkdown" maxlength="20000" placeholder="Write a concise recall cue or connection…" required></textarea></label><input type="hidden" name="anchorNoteVersionId" value="' + escape(anchor || '') + '">' + submitButton('primary', 'create-note', 'Save note') + savedFor('create-note') + '</form></section>' +
+    '<section id="my-corrections" class="panel"><h2 id="my-corrections-title" tabindex="-1">My corrections</h2><p>Private overlay. The reviewed note stays as published. Your corrections are visible only to you.</p>' + savedFor('create-correction', 'The reviewed note was not changed.') + '<div class="vault-note-list">' + correctionList + '</div>' + correctionComposer(detail, corrections) + '</section>' +
   '</div>';
 }
 
@@ -288,7 +288,7 @@ function signedIn() {
   const error = state.error ? '<section class="panel" role="status"><p>The last action could not finish. Your unsaved drafts remain in this page. Try the action again.</p></section>' : '';
   return '<main id="main" class="vault-page">' +
     '<div class="vault-topbar"><a class="text-button" href="/">← Home</a><div>' + (returnSessionId ? '<a class="secondary action-link" href="/web/medical.html?resume=' + encodeURIComponent(returnSessionId) + '">← Return to study</a>' : '<a class="text-button" href="/web/medical.html">Study</a>') + '<a class="text-button" href="/web/library.html">Notes / Graph</a><a class="text-button" href="/web/account.html">Account</a></div></div>' +
-    '<div class="vault-workspace-label"><span class="eyebrow">NEURALVAULT</span><p>Reviewed knowledge and your personal workspace.</p><p data-vault-draft-count role="status" hidden></p></div>' + error +
+    '<div class="page-heading vault-page-heading"><div><span class="eyebrow">NEURALVAULT</span><h1>Your concept workspace</h1><p>Reviewed knowledge and your personal notes, side by side.</p><p data-vault-draft-count role="status" hidden></p></div></div>' + error +
     '<div class="vault-layout"><aside class="vault-index panel" aria-label="Concept browser"><details id="vault-concept-browser"' + (state.conceptBrowserOpen ? ' open' : '') + '><summary>Browse concepts <span class="muted">(' + (indexLoading ? '…' : visibleConcepts.length) + ')</span></summary><form id="vault-search-form"><label>Search NeuralVault<input name="q" type="search" minlength="2" maxlength="120" value="' + escape(state.searchQuery) + '" placeholder="Concept, alias, note, or your annotation"></label><div class="button-row"><button class="secondary" type="submit"' + (state.busy ? ' disabled' : '') + '>Search</button>' + (state.searchResults ? '<button class="text-button" type="button" data-action="clear-search"' + (state.busy ? ' disabled' : '') + '>Clear</button>' : '') + '</div></form><div class="vault-concept-list">' + list + '</div></details></aside><section class="vault-detail" aria-label="Concept workspace" aria-busy="' + state.loading + '">' + (state.loading ? '<section class="panel"><p>Loading concept…</p></section>' : detailPanel()) + '</section></div></main>';
 }
 

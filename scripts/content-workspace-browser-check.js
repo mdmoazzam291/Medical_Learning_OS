@@ -49,6 +49,8 @@ try{
   assert.equal(await page.locator('[data-dossier-id=a]').count(),1);
   assert.equal(await page.locator('#cw-explorer').isVisible(),width>=1000);assert.equal(await page.locator('#cw-context').isVisible(),width>=1400);
   assert.equal(await page.locator('[data-cw-toggle=context]').getAttribute('aria-expanded'),String(width>=1400));
+  // ADR-230: the toggle says what pressing it does, and never repeats the pane's own title.
+  assert.equal((await page.locator('[data-cw-toggle=context]').innerText()).trim(),width>=1400?'Hide related context':'Show related context');
   if(width<1400){await page.locator('[data-cw-toggle=context]').click();await page.getByRole('dialog',{name:'Library panel'}).waitFor();assert.equal(await page.locator('[data-cw-toggle=context]').getAttribute('aria-expanded'),'true');await page.keyboard.press('Escape');assert.equal(await page.locator('#cw-pane-dialog').isVisible(),false);assert.equal(await page.locator('[data-cw-toggle=context]').evaluate(e=>e===document.activeElement),true);}
   if(width<1000){await page.locator('[data-cw-toggle=explorer]').click();await page.getByRole('dialog',{name:'Library panel'}).waitFor();}
   await page.getByLabel('Concept name or alias',{exact:true}).fill('Alias Alpha');await page.getByRole('button',{name:'Find concept',exact:true}).click();

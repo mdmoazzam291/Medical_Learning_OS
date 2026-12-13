@@ -32,6 +32,13 @@ export function renderCanonicalNote(markdown,{idPrefix='canonical-note'}={}){
   const lines=String(markdown??'').replace(/\r\n?/g,'\n').split('\n');
   const prefix=String(idPrefix).replace(/[^a-zA-Z0-9-]/g,'-').slice(0,95)||'canonical-note';
   const sections=[],parts=[],names=new Map();let i=0;
+  // ADR-230: the note's shallowest heading renders as h3, right under the note title (h2), so levels never skip.
+  let shallowest=6,open=null;
+  for(const l of lines){
+    if(open){const t=l.trim();if(t.length>=open.length&&[...t].every(ch=>ch===open[0]))open=null;continue;}
+    const f=fenceMatch(l);if(f){open=f[1];continue;}
+    const h=headingMatch(l);if(h)shallowest=Math.min(shallowest,h[1].length);
+  }
   while(i<lines.length){
     const line=lines[i];
     if(blank(line)){i++;continue;}
@@ -48,7 +55,7 @@ export function renderCanonicalNote(markdown,{idPrefix='canonical-note'}={}){
       const label=h[2].trim(),base=slug(label)||'section',number=(names.get(base)||0)+1;
       names.set(base,number);
       const id=prefix+'-'+base+(number>1?'-'+number:'');
-      const level=Math.min(6,h[1].length+2);
+      const level=Math.min(6,h[1].length-shallowest+3);
       sections.push({id,label,level:h[1].length});
       parts.push('<h'+level+' id="'+id+'" class="canonical-note-heading" tabindex="-1">'+inline(label)+'</h'+level+'>');
       i++;continue;

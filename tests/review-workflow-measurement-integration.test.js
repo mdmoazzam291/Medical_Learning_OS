@@ -45,7 +45,7 @@ test('review API derives reviewer from JWT and accepts only bounded timing inten
 
 test('browser uses only the v2 atomic References pilot and leaves v1 evidence historical', () => {
   assert.match(ui,/referencesExperimentArm: 'all'/);
-  assert.match(ui,/M02C REVIEW-WORKFLOW PILOT V2/);
+  assert.match(ui,/M02C review-workflow pilot V2/);
   assert.match(ui,/REFERENCES_WORKFLOW_BATCH_EXPERIMENT_V2/);
   assert.match(experiment,/label: 'CO claim-first'/);
   assert.match(experiment,/label: 'ASA standard'/);

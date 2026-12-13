@@ -28,7 +28,7 @@ function compare(data, options) {
 }
 function foundation(data) {
   const links = prerequisiteLinks(data), label = id => data.concepts.find(c => c.conceptId === id)?.label || id;
-  return '<p>Paths follow explicit published prerequisite relationships. Each edge retains its question version.</p>' + (links.length ? '<ol class="prerequisite-list">' + links.map(l => '<li><a href="' + noteLink(l.from) + '">' + e(label(l.from)) + '</a><span aria-label="leads to"> → </span><a href="' + noteLink(l.to) + '">' + e(label(l.to)) + '</a><small>Evidence: ' + e(l.questionVersionId) + '</small></li>').join('') + '</ol>' : empty('No published prerequisite links match this selection.'));
+  return '<p>Paths follow published prerequisite links. Each link comes from a reviewed question that connects the two concepts.</p>' + (links.length ? '<ol class="prerequisite-list">' + links.map(l => '<li><a href="' + noteLink(l.from) + '">' + e(label(l.from)) + '</a><span aria-label="leads to"> → </span><a href="' + noteLink(l.to) + '">' + e(label(l.to)) + '</a></li>').join('') + '</ol>' : empty('No published prerequisite links match this selection.'));
 }
 function references(data, options) {
   return '<div class="workspace-chips">' + REFERENCES.map(r => '<button data-reference="' + r.id + '" aria-pressed="' + (options.reference === r.id) + '">' + e(r.label) + '</button>').join('') + '</div><p>References use explicit source tags. Open the reviewed note for its sources and version; clinical and legal references require current reviewed material.</p>' + (data.notes.length ? data.notes.map(note).join('') : empty('No published reference notes match this category.'));

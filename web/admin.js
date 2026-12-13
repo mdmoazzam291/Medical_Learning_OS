@@ -56,22 +56,22 @@ function questionCard(label, q) {
   const provenance = packet?.provenance?.kind
     ? '<p class="muted">Provenance: ' + escape(packet.provenance.kind) + (packet.changeReason ? ' · ' + escape(packet.changeReason) : '') + '</p>'
     : '';
-  const reviewPacket = '<div class="review-packet"><span class="eyebrow">HUMAN REVIEW PACKET</span>' +
+  const reviewPacket = '<div class="review-packet"><p class="card-label">Human review packet</p>' +
     (sources ? '<ul>' + sources + '</ul>' : '<p class="muted">No source metadata attached.</p>') +
     (reviews ? '<p>' + reviews + '</p>' : '') + provenance + '</div>';
-  return '<article class="source-card"><span class="eyebrow">' + escape(label) + '</span><h3>' + escape(q?.questionVersionId || '') + '</h3><p>' + escape(q?.stem || '') + '</p><ol>' + options + '</ol><p class="muted">' + escape(q?.explanation || '') + '</p>' + reviewPacket + '</article>';
+  return '<article class="source-card"><p class="card-label">' + escape(label) + '</p><h3>' + escape(q?.questionVersionId || '') + '</h3><p>' + escape(q?.stem || '') + '</p><ol>' + options + '</ol><p class="muted">' + escape(q?.explanation || '') + '</p>' + reviewPacket + '</article>';
 }
 
 function pairPanel(pair, index) {
   const existing = pair?.validation;
   if (existing) {
-    return '<section class="panel" id="m11c-pair-' + (index + 1) + '"><div class="section-heading"><div><span class="eyebrow">M11C PAIR ' + (index + 1) + '</span><h2>' + escape(pair.primaryConceptId) + '</h2></div><span class="badge">Already ' + escape(existing.decision) + '</span></div>' +
-      '<div class="two-column">' + questionCard('QUESTION A', pair.questionA) + questionCard('QUESTION B', pair.questionB) + '</div>' +
+    return '<section class="panel" id="m11c-pair-' + (index + 1) + '"><div class="section-heading"><div><p class="card-label">M11C pair ' + (index + 1) + '</p><h2>' + escape(pair.primaryConceptId) + '</h2></div><span class="badge">Already ' + escape(existing.decision) + '</span></div>' +
+      '<div class="two-column">' + questionCard('Question A', pair.questionA) + questionCard('Question B', pair.questionB) + '</div>' +
       '<p class="muted">This pair already has immutable validation evidence. Revised question versions require a new validation.</p></section>';
   }
 
-  return '<section class="panel" id="m11c-pair-' + (index + 1) + '"><div class="section-heading"><div><span class="eyebrow">M11C HUMAN PAIR REVIEW</span><h2>' + escape(pair.primaryConceptId) + '</h2></div><span class="badge">Admin only</span></div>' +
-    '<div class="two-column">' + questionCard('QUESTION A', pair.questionA) + questionCard('QUESTION B', pair.questionB) + '</div>' +
+  return '<section class="panel" id="m11c-pair-' + (index + 1) + '"><div class="section-heading"><div><p class="card-label">M11C human pair review</p><h2>' + escape(pair.primaryConceptId) + '</h2></div><span class="badge">Admin only</span></div>' +
+    '<div class="two-column">' + questionCard('Question A', pair.questionA) + questionCard('Question B', pair.questionB) + '</div>' +
     '<form class="transfer-pair-form" data-a="' + escape(pair.questionA.questionVersionId) + '" data-b="' + escape(pair.questionB.questionVersionId) + '">' +
       '<div class="two-column">' +
         '<label>Decision<select name="decision" required><option value="">Choose…</option><option value="validated">Validate pair</option><option value="rejected">Reject pair</option></select></label>' +
@@ -96,7 +96,7 @@ function gateStatus(label, ok) {
 function researchGatePanel() {
   const gate = state.researchGate;
   if (!gate) {
-    return '<section class="panel" id="research-gate"><span class="eyebrow">RESEARCH GATE</span><h2>Readiness unavailable.</h2><p class="muted">No activation control is exposed when canonical readiness cannot be loaded.</p></section>';
+    return '<section class="panel" id="research-gate"><p class="card-label">Research gate</p><h2>Readiness unavailable.</h2><p class="muted">No activation control is exposed when canonical readiness cannot be loaded.</p></section>';
   }
 
   const readiness = gate.activationReadiness?.readiness || {};
@@ -118,18 +118,18 @@ function researchGatePanel() {
   const currentAuthorization = authorizationReadiness?.currentAuthorization || null;
 
   if (next.kind === 'human-transfer-pair-validation') {
-    action = '<div class="section-heading"><div><span class="eyebrow">ACTION REQUIRED · BLOCKING</span><h2>Human pair validation is the next research gate.</h2></div><span class="badge">1st priority</span></div>' +
+    action = '<div class="section-heading"><div><p class="card-label">Action required · blocking</p><h2>Human pair validation is the next research gate.</h2></div><span class="badge">1st priority</span></div>' +
       '<p>' + escape(next.pendingCount || 0) + ' published alternate pair review is waiting for the content admin. This judgment must come from direct human inspection of both exact versions.</p>' +
       '<p><a class="primary action-link" href="#m11c-pair-1">Review the blocking pair ↓</a></p>';
   } else if (next.kind === 'awaiting-current-learner-opt-in') {
-    action = '<div class="section-heading"><div><span class="eyebrow">BLOCKED BY PARTICIPATION</span><h2>At least one learner must currently opt in before authorization.</h2></div><span class="badge">0 participants</span></div>' +
+    action = '<div class="section-heading"><div><p class="card-label">Blocked by participation</p><h2>At least one learner must currently opt in before authorization.</h2></div><span class="badge">0 participants</span></div>' +
       '<p>The consent feature exists, but authorization is intentionally impossible with no active participant. Learners opt in from Account; no admin may opt them in.</p>';
   } else if (next.kind === 'retention-probe-activation-authorization') {
     const pairValidationId = String(authorizationReadiness?.recommendedPairValidationId || '');
     const protocolSha256 = String(protocol?.protocolSha256 || '');
     const maxTotal = Number(protocolAssignment?.maxTotalAssignments || 20);
     const maxPerLearner = Number(protocolAssignment?.maxProbeAssignmentsPerLearnerPer7Days || 1);
-    action = '<div class="section-heading"><div><span class="eyebrow">ACTION REQUIRED · GOVERNANCE</span><h2>Issue a bounded feasibility authorization.</h2></div><span class="badge">Admin attestation</span></div>' +
+    action = '<div class="section-heading"><div><p class="card-label">Action required · governance</p><h2>Issue a bounded feasibility authorization.</h2></div><span class="badge">Admin attestation</span></div>' +
       '<p>This creates an immutable authorization record only. It does not schedule a probe.</p>' +
       '<form class="activation-authorization-form" data-pair-validation-id="' + escape(pairValidationId) + '" data-protocol-sha256="' + escape(protocolSha256) + '" data-max-per-learner="' + escape(maxPerLearner) + '">' +
         '<label>Total assignment cap<input name="maxTotalAssignments" type="number" min="1" max="' + escape(maxTotal) + '" value="1" required></label>' +
@@ -140,7 +140,7 @@ function researchGatePanel() {
       '</form>';
   } else if (next.kind === 'retention-probe-scheduler-kernel-ready') {
     const eligible = Number(gate.schedulerReadiness?.eligibleCandidateCount ?? next.pendingCount ?? 0);
-    action = '<div class="section-heading"><div><span class="eyebrow">SCHEDULER KERNEL READY · AUTOMATION OFF</span><h2>Eligibility can be computed atomically, but nothing is delivered automatically.</h2></div><span class="badge">' + escape(eligible) + ' eligible now</span></div>' +
+    action = '<div class="section-heading"><div><p class="card-label">Scheduler kernel ready · automation off</p><h2>Eligibility can be computed atomically, but nothing is delivered automatically.</h2></div><span class="badge">' + escape(eligible) + ' eligible now</span></div>' +
       '<p>The kernel re-checks consent, exact pair/content validity, authorization, the day 6–8 window, prior target exposure, same-concept contamination, overdue/mistake-repair work and open study sessions before creating any assignment.</p>' +
       '<p class="muted">There is no cron trigger, no Admin “run scheduler” button and no learner delivery surface yet.</p>' +
       (authorizationState?.canRevoke === true && currentAuthorization
@@ -151,7 +151,7 @@ function researchGatePanel() {
           '</form>'
         : '');
   } else {
-    action = '<div class="section-heading"><div><span class="eyebrow">RESEARCH GATE</span><h2>No executable research action is available.</h2></div><span class="badge">Fail closed</span></div>';
+    action = '<div class="section-heading"><div><p class="card-label">Research gate</p><h2>No executable research action is available.</h2></div><span class="badge">Fail closed</span></div>';
   }
 
   const blockerText = blockers.length
@@ -162,7 +162,7 @@ function researchGatePanel() {
   const funnel = report.funnel || {};
   const primary = report.primaryOutcome || {};
   const feasibility = report.contractId
-    ? '<div class="review-packet"><span class="eyebrow">FEASIBILITY EVIDENCE · DESCRIPTIVE ONLY</span>' +
+    ? '<div class="review-packet"><p class="card-label">Feasibility evidence · descriptive only</p>' +
         '<div class="metrics">' +
           gateStatus('Assigned ' + Number(funnel.assignmentCount || 0), Number(funnel.assignmentCount || 0) > 0) +
           gateStatus('Server served ' + Number(funnel.serverServedCount || 0), Number(funnel.serverServedCount || 0) > 0) +
@@ -215,7 +215,7 @@ function mfaEnrollScreen() {
 
 function mfaBanner() {
   if (state.mfa?.mode !== 'recommend') return '';
-  return '<section class="panel" id="admin-mfa-banner" role="status"><div class="section-heading"><div><span class="eyebrow">SECURITY · RECOMMENDED</span><h2>Turn on two-factor sign-in for this admin account.</h2><p>Right now a password alone opens learner suspensions, feature gates and content tools.</p></div><button class="primary" type="button" data-action="mfa-setup">Set up two-factor</button></div></section>';
+  return '<section class="panel" id="admin-mfa-banner" role="status"><div class="section-heading"><div><p class="card-label">Security · recommended</p><h2>Turn on two-factor sign-in for this admin account.</h2><p>Right now a password alone opens learner suspensions, feature gates and content tools.</p></div><button class="primary" type="button" data-action="mfa-setup">Set up two-factor</button></div></section>';
 }
 
 function securityPanel() {
@@ -226,7 +226,7 @@ function securityPanel() {
         (verified.length > 1 ? ' <button class="text-button" type="button" data-action="mfa-remove" data-factor-id="' + escape(factor.id) + '">Remove</button>' : '') + '</li>').join('') + '</ul>'
     : '<p>No two-factor device is enrolled.</p>';
   const status = state.mfa === null ? 'Not verified' : verified.length ? (state.mfa.aal === 'aal2' ? 'On · this session verified' : 'On') : 'Off';
-  return '<section class="panel" id="admin-security"><div class="section-heading"><div><span class="eyebrow">ADMIN SECURITY</span><h2>Two-factor sign-in: ' + escape(status) + '</h2><p>Enforced on the server for every admin API once a device is enrolled. The last device cannot be removed here, so you cannot lock yourself out by accident.</p></div>' +
+  return '<section class="panel" id="admin-security"><div class="section-heading"><div><p class="card-label">Admin security</p><h2>Two-factor sign-in: ' + escape(status) + '</h2><p>Enforced on the server for every admin API once a device is enrolled. The last device cannot be removed here, so you cannot lock yourself out by accident.</p></div>' +
     '<button class="secondary" type="button" data-action="mfa-setup">' + (verified.length ? 'Add another device' : 'Set up two-factor') + '</button></div>' + rows + '</section>';
 }
 

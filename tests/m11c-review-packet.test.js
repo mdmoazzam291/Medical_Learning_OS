@@ -18,7 +18,7 @@ test('M11c review packet exposes source/provenance evidence without reviewer ide
 });
 
 test('admin pair cards display grounded packet but leave pair judgment unselected', () => {
-  assert.match(admin, /HUMAN REVIEW PACKET/);
+  assert.match(admin, /Human review packet/);
   assert.match(admin, /Provenance:/);
   assert.match(admin, /rights:/);
   assert.match(admin, /<option value="">Choose…<\/option>/);

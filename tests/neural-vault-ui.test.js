@@ -15,9 +15,9 @@ test('NeuralVault page is authenticated and concept-centered', () => {
 });
 
 test('canonical content and personal annotations are rendered as separate layers', () => {
-  assert.match(source, /REVIEWED NOTE/);
+  assert.match(source, /Reviewed note/);
   assert.doesNotMatch(source, /CANONICAL (NOTE|CONCEPT)|canonical note published|Canonical stays canonical/);
-  assert.match(source, /PERSONAL ANNOTATIONS/);
+  assert.match(source, /<section id="my-notes" class="panel"><h2 id="my-notes-title"/);
   assert.match(source, /Private overlay\. The reviewed note stays as published/);
   assert.match(source, /Your general notes stay yours/);
   assert.match(source, /canonical-updated|anchorNoteVersionId/);
@@ -63,13 +63,13 @@ test('NeuralVault renders only allowlisted Study Now arrival context for the exa
   assert.match(source, /allowedEntryReasons = new Set\(\['mistake-repair', 'due-revision', 'new-learning'\]\)/);
   assert.match(source, /initialParams\.get\('from'\) === 'study-now'/);
   assert.match(source, /entry\.conceptId !== state\.selectedConceptId/);
-  assert.match(source, /STUDY NOW HANDOFF/);
+  assert.match(source, /Study Now handoff/);
   assert.match(source, /This handoff is context only/);
   assert.match(source, /does not change your score, note content, mastery state, or revision schedule/);
 });
 
 test('NeuralVault renders learner-private corrections beside canonical content rather than replacing it', () => {
-  assert.match(source, /MY CORRECTION · PRIVATE/);
+  assert.match(source, /My correction · private/);
   assert.match(source, /Private overlay\. The reviewed note stays as published/);
   assert.match(source, /The reviewed note stays visible and unchanged/);
   assert.match(source, /createVaultCorrection/);

@@ -36,5 +36,5 @@ export function calibrationHomeCard(summary) {
   if (!calibrationVisible(summary) || !summary.ready) return '';
   const list = sentences(summary);
   if (!list) return '';
-  return `<section class="panel calibration-card" aria-labelledby="calibration-card-title" data-calibration="home"><span class="eyebrow">CONFIDENCE</span><h2 id="calibration-card-title">How well your confidence matches your results.</h2><ul class="calibration-list">${list}</ul><a class="secondary action-link" href="/web/account.html#account-record">See your record →</a></section>`;
+  return `<section class="panel calibration-card" aria-labelledby="calibration-card-title" data-calibration="home"><h2 id="calibration-card-title">How well your confidence matches your results.</h2><ul class="calibration-list">${list}</ul><a class="secondary action-link" href="/web/account.html#account-record">See your record →</a></section>`;
 }
