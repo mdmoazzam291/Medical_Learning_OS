@@ -77,7 +77,7 @@ try{
   const accountRead=page.waitForRequest(r=>new URL(r.url()).pathname.endsWith('/content-library-api/library'));
   await page.getByRole('button',{name:'Find learning material',exact:true}).click();await accountRead;
   await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('mlos-supabase-auth-v1'));s.user.id='22222222-2222-4222-8222-222222222222';localStorage.setItem('mlos-supabase-auth-v1',JSON.stringify(s));});
-  await page.getByText('Your account changed. Find learning material again.',{exact:true}).waitFor();
+  await page.locator('.state-block-compact').filter({hasText:'Your account changed.'}).filter({hasText:'Find learning material again.'}).waitFor();
   assert.equal(await page.locator('.nmc-concept').count(),0,'in-flight account switch discards results');
   libraryMode='normal';await page.getByRole('button',{name:'Find learning material',exact:true}).click();
   await page.getByRole('link',{name:'Open concept',exact:true}).waitFor();
@@ -111,7 +111,7 @@ try{
   await page.getByRole('button',{name:'Clear',exact:true}).click();
   await page.locator('#nmc-subject').selectOption('anatomy');await page.getByRole('status').filter({hasText:'413 source reference appearances'}).waitFor();
   await page.locator('#nmc-search').fill('no-such-reference');await page.getByRole('button',{name:'Search',exact:true}).click();
-  await page.getByText('No matching topics or codes.',{exact:false}).waitFor();
+  await page.locator('.nmc-no-results').getByText('No topics match your search.',{exact:true}).waitFor();
   await page.goBack();await page.getByRole('status').filter({hasText:'413 source reference appearances'}).waitFor();
   await page.getByRole('button',{name:'Clear',exact:true}).click();
   await page.locator('#nmc-search').fill('PY9.1');await page.getByRole('button',{name:'Search',exact:true}).click();
