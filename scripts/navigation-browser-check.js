@@ -88,6 +88,8 @@ try {
     await context.addInitScript(value => {
       if (sessionStorage.getItem('mlos-navigation-fixture-seeded')) return;
       localStorage.setItem('mlos-supabase-auth-v1', JSON.stringify({ accessToken: 'fixture', refreshToken: 'fixture', expiresAt: 2100000000, user: value }));
+      // ADR-232: this fixture is an existing learner who finished first-run setup.
+      localStorage.setItem('mlos-first-run-v1', 'done');
       sessionStorage.setItem('mlos-navigation-fixture-seeded', 'true');
     }, user);
     const page = await context.newPage(); page.on('pageerror', error => { errors.push(error.message); console.error('Navigation page error', name, page.url(), error.message); });

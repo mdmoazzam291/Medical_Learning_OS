@@ -49,7 +49,7 @@ const SECTIONS = {
   ],
   library: libraryRows,
   exams: [item('simulator', 'Simulator', 'exam', '/web/exam.html'), item('dna', 'Exam DNA / PYQs', 'graph', workspace('exams', 'dna')), item('past', 'Past Runs', 'clock', workspace('exams', 'past')), item('rules', 'Exam Plan & Rules', 'settings', workspace('exams', 'rules'))],
-  account: [item('overview', 'Overview', 'user', '/web/account.html'), item('preferences', 'Preferences', 'settings', workspace('account', 'preferences')), item('security', 'Sign-in & Security', 'settings', '/web/account.html#sign-in-methods'), item('plans', 'Plans', 'card', '/web/plans.html'), item('data', 'My Data', 'reference', workspace('account', 'data')), item('research', 'Research Participation', 'cases', '/web/account.html#research'), item('help', 'Help', 'questions', '/web/help.html')],
+  account: [item('overview', 'Overview', 'user', '/web/account.html'), item('preferences', 'Preferences', 'settings', workspace('account', 'preferences')), item('security', 'Sign-in & Security', 'settings', '/web/account.html#sign-in-methods'), item('plans', 'Plans', 'card', '/web/plans.html'), item('data', 'My Data', 'data', workspace('account', 'data')), item('research', 'Research Participation', 'cases', '/web/account.html#research'), item('help', 'Help', 'questions', '/web/help.html')],
   admin: [
     item('overview', 'Overview', 'home', '/web/admin.html', [
       item('actions', 'Action Inbox', 'repair', '/web/admin.html#admin-actions'),

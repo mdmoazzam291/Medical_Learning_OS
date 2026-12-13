@@ -10,6 +10,7 @@ import { cloudConfig } from '/web/cloud-config.js';
 import { errorMonitor } from '/web/monitoring.js';
 import { skeleton, stateBlock } from '/web/learner-states.js';
 import { calibrationHomeCard } from '/web/answer-calibration-view.js';
+import { FIRST_RUN_KEY, TARGET_DATE_KEY, DURATION_KEY, DURATIONS, readFirstRunFlag, shouldOfferFirstRun, newFirstRun, profileFor, validDate, firstRunMarkup } from '/web/first-run.js';
 
 const app = document.querySelector('#app');
 const notice = document.querySelector('#notice');
@@ -22,7 +23,7 @@ const review = createCloudReview({ ...cloudConfig, auth });
 
 let studyMinutes = 20;
 try {
-  const savedMinutes = Number(localStorage.getItem('mlos-study-duration-v1'));
+  const savedMinutes = Number(localStorage.getItem(DURATION_KEY));
   if ([5, 10, 15, 20, 30, 60, 120].includes(savedMinutes)) studyMinutes = savedMinutes;
 } catch { /* A preference-storage outage never blocks learning. */ }
 
@@ -34,6 +35,7 @@ let state = {
   exam: null,
   calibration: null,
   isAdmin: false,
+  firstRun: null,
   loading: false,
   error: null
 };
@@ -49,6 +51,9 @@ function reportUnexpected(error, operation) {
     errorMonitor.capture(error, { component: 'beta-home', operation, code: error?.code || null, status: status || null });
   }
 }
+
+// The learner's own calendar day (YYYY-MM-DD), for the exam date's earliest value.
+const localDay = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 
 function signedOut() {
   return publicHomepage;
@@ -95,7 +100,7 @@ function home() {
   const snapshot = state.loading
     ? skeleton('metrics')
     : '<div class="metrics"><div><strong>' + (due ?? '—') + '</strong><span>Due reviews</span></div><div><strong>' + (state.progress ? (p.attempts ?? 0) : '—') + '</strong><span>Saved attempts</span></div><div><strong>' + (state.questions?.length ?? '—') + '</strong><span>Reviewed questions</span></div></div>';
-  return '<main id="main" class="home-page" tabindex="-1"><div class="page-heading"><div><span class="eyebrow">YOUR LEARNING WORKSPACE</span><h1>What should you study next?</h1><p>A clear next step, at your pace.</p></div></div><section class="hero study-next" id="study-next" aria-labelledby="study-next-title" aria-busy="' + state.loading + '">' + nextStep + '</section>' + error + '<div class="card-grid home-cards"><section class="panel learning-snapshot" aria-label="Learning snapshot">' + snapshot + '</section>' + (state.loading ? '' : calibrationHomeCard(state.calibration)) + '<section class="panel"><h2>Connect the concepts.</h2><p>Revisit a concept and keep your private notes alongside reviewed knowledge.</p><a class="secondary action-link" href="/web/vault.html">Open Vault →</a></section><section class="panel"><h2>Practice the exam flow.</h2><p>' + (exam ? exam.ready ? 'Your reviewed question pool is ready for a full mock.' : 'Check available practice and full-mock readiness in Exams.' : 'Open Exams to check available practice.') + '</p><a class="secondary action-link" href="/web/exam.html">Open Exams →</a></section></div><p class="muted">Saved attempts show how much you have practised, not how well you know a topic.</p></main>';
+  return '<main id="main" class="home-page" tabindex="-1"><div class="page-heading"><div><span class="eyebrow">YOUR LEARNING WORKSPACE</span><h1>What should you study next?</h1><p>A clear next step, at your pace.</p></div></div>' + (state.firstRun ? firstRunMarkup(state.firstRun, { today: localDay(), study: { hasWork, noContent } }) : '<section class="hero study-next" id="study-next" aria-labelledby="study-next-title" aria-busy="' + state.loading + '">' + nextStep + '</section>') + '' + error + '<div class="card-grid home-cards"><section class="panel learning-snapshot" aria-label="Learning snapshot">' + snapshot + '</section>' + (state.loading ? '' : calibrationHomeCard(state.calibration)) + '<section class="panel"><h2>Connect the concepts.</h2><p>Revisit a concept and keep your private notes alongside reviewed knowledge.</p><a class="secondary action-link" href="/web/vault.html">Open Vault →</a></section><section class="panel"><h2>Practice the exam flow.</h2><p>' + (exam ? exam.ready ? 'Your reviewed question pool is ready for a full mock.' : 'Check available practice and full-mock readiness in Exams.' : 'Open Exams to check available practice.') + '</p><a class="secondary action-link" href="/web/exam.html">Open Exams →</a></section></div><p class="muted">Saved attempts show how much you have practised, not how well you know a topic.</p></main>';
 }
 
 function render() {
@@ -114,7 +119,7 @@ function render() {
 
 async function loadHome() {
   if (state.loading) return;
-  state = { ...state, user: null, loading: true, progress: null, questions: null, revision: null, exam: null, calibration: null, isAdmin: false, error: null };
+  state = { ...state, user: null, loading: true, progress: null, questions: null, revision: null, exam: null, calibration: null, isAdmin: false, firstRun: null, error: null };
   try {
     const session = await auth.getSession();
     if (!session?.user) {
@@ -122,14 +127,18 @@ async function loadHome() {
       render();
       return;
     }
-    state = { ...state, user: auth.currentUser() || session.user, loading: true, progress: null, questions: null, revision: null, exam: null, calibration: null, isAdmin: false, error: null };
+    state = { ...state, user: auth.currentUser() || session.user, loading: true, progress: null, questions: null, revision: null, exam: null, calibration: null, isAdmin: false, firstRun: null, error: null };
     render();
-    const reads = await Promise.allSettled([cloud.progress(), cloud.questions('all'), cloud.due(15), cloud.examSimulatorReadiness('neet-pg:2026@1'), review.me(), cloud.answerCalibration()]);
-    const operations = ['load_progress', 'load_questions', 'load_revision', 'load_exam', 'load_admin_status', 'load_answer_calibration'];
+    const reads = await Promise.allSettled([cloud.progress(), cloud.questions('all'), cloud.due(15), cloud.examSimulatorReadiness('neet-pg:2026@1'), review.me(), cloud.answerCalibration(), auth.preparationProfile()]);
+    const operations = ['load_progress', 'load_questions', 'load_revision', 'load_exam', 'load_admin_status', 'load_answer_calibration', 'load_preparation_profile'];
     reads.forEach((result, index) => {
       if (result.status === 'rejected') reportUnexpected(result.reason, operations[index]);
     });
-    const [progress, questions, revision, exam, admin, calibration] = reads.map(result => result.status === 'fulfilled' ? result.value : null);
+    const [progress, questions, revision, exam, admin, calibration, preparationProfile] = reads.map(result => result.status === 'fulfilled' ? result.value : null);
+    // ADR-232: offer setup only to a learner who is new by every signal (see web/first-run.js).
+    let flag = { available: false, value: null };
+    try { flag = readFirstRunFlag(localStorage); } catch { /* No storage: no first-run flow. */ }
+    const firstRun = shouldOfferFirstRun({ flag, progress, preparation: { loaded: reads[6].status === 'fulfilled', profile: preparationProfile } }) ? newFirstRun(studyMinutes) : null;
     const isAdmin = admin?.isAdmin === true;
     state = {
       ...state,
@@ -140,11 +149,12 @@ async function loadHome() {
       exam,
       calibration,
       isAdmin,
+      firstRun,
       error: reads.slice(0, 4).some(result => result.status === 'rejected') ? 'home_projection_unavailable' : null
     };
   } catch (error) {
     reportUnexpected(error, 'load_home');
-    state = { ...state, user: null, progress: null, questions: null, revision: null, exam: null, calibration: null, isAdmin: false, loading: false, error: error.code || error.message || 'beta_home_unavailable' };
+    state = { ...state, user: null, progress: null, questions: null, revision: null, exam: null, calibration: null, isAdmin: false, firstRun: null, loading: false, error: error.code || error.message || 'beta_home_unavailable' };
   }
   render();
 }
@@ -157,7 +167,7 @@ app.addEventListener('click', event => {
     const minutes = Number(target.dataset.minutes);
     if (![5, 10, 15, 20, 30, 60, 120].includes(minutes)) return;
     studyMinutes = minutes;
-    try { localStorage.setItem('mlos-study-duration-v1', String(minutes)); } catch { /* Optional UI preference. */ }
+    try { localStorage.setItem(DURATION_KEY, String(minutes)); } catch { /* Optional UI preference. */ }
     app.querySelectorAll('[data-action="duration"]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.minutes) === minutes)));
     const start = app.querySelector('[data-study-start]');
     if (start) {
@@ -166,6 +176,68 @@ app.addEventListener('click', event => {
     }
   }
   if (target.dataset.action === 'reload') loadHome();
+  if (target.dataset.action?.startsWith('first-run-')) firstRunAction(target);
+});
+
+// ADR-232: first-run flow. Each screen change moves focus to the new screen's heading.
+const remember = (key, value) => { try { localStorage.setItem(key, value); return true; } catch { return false; } };
+function showFirstRun(next, focus = '#first-run-title') {
+  state = { ...state, firstRun: next };
+  render();
+  app.querySelector(focus)?.focus();
+}
+function closeFirstRun(outcome) {
+  remember(FIRST_RUN_KEY, outcome);
+  showFirstRun(null, '#main');
+}
+function firstRunAction(target) {
+  const run = state.firstRun;
+  if (!run || run.saving) return;
+  const action = target.dataset.action;
+  if (action === 'first-run-skip') return closeFirstRun('skipped');
+  if (action === 'first-run-finish') return closeFirstRun('done');
+  if (action === 'first-run-back') return showFirstRun({ ...run, step: 1 });
+  if (action === 'first-run-minutes') {
+    const minutes = Number(target.dataset.minutes);
+    if (!DURATIONS.includes(minutes)) return;
+    state = { ...state, firstRun: { ...run, minutes } };
+    app.querySelectorAll('[data-action="first-run-minutes"]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.minutes) === minutes)));
+    return;
+  }
+  if (action === 'first-run-next') {
+    studyMinutes = run.minutes;
+    remember(DURATION_KEY, String(run.minutes));
+    // Reaching the last screen completes setup: it never shows again, even if the learner leaves here.
+    remember(FIRST_RUN_KEY, 'done');
+    showFirstRun({ ...run, step: 3 });
+  }
+}
+
+app.addEventListener('submit', event => {
+  if (event.target.id !== 'first-run-goal') return;
+  event.preventDefault();
+  const run = state.firstRun;
+  if (!run || run.saving || !state.user) return;
+  const data = new FormData(event.target);
+  const goal = String(data.get('preparationGoal'));
+  const primary = String(data.get('primaryGoal'));
+  const targetDate = String(data.get('targetDate') || '');
+  if (!['both', 'neet-pg', 'ini-cet'].includes(goal) || !['neet-pg', 'ini-cet'].includes(primary)) return;
+  const learnerId = state.user.id;
+  state = { ...state, firstRun: { ...run, goal, primary, targetDate, saving: true, error: null } };
+  render();
+  (async () => {
+    try {
+      await auth.setPreparationProfile(profileFor(goal, primary));
+      if (state.user?.id !== learnerId || !state.firstRun) return;
+      if (validDate(targetDate)) remember(TARGET_DATE_KEY, targetDate);
+      showFirstRun({ ...state.firstRun, saving: false, error: null, step: 2 });
+    } catch (error) {
+      reportUnexpected(error, 'save_first_run_goal');
+      if (state.user?.id !== learnerId || !state.firstRun) return;
+      showFirstRun({ ...state.firstRun, saving: false, error: 'first_run_goal_unsaved' });
+    }
+  })();
 });
 
 if (!['access_token', 'refresh_token', 'error', 'error_code', 'error_description'].some(key => authFragment.has(key))) loadHome();

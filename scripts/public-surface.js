@@ -98,6 +98,7 @@ export const publicFiles = Object.freeze([
   'web/apple-touch-icon.png',
   'web/ui-foundation.css',
   'web/learner-states.js',
+  'web/first-run.js',
   'web/phone-navigation.js',
   'web/study-resume.js',
   'web/fonts/atkinson-hyperlegible-latin-400-normal.woff2',

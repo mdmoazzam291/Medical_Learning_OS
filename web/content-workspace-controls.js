@@ -31,7 +31,7 @@ export function workspaceControls({root,render,navigate}) {
     pointerPane=event.target.closest?.('button[data-cw-toggle]')?.dataset.cwToggle||null;
   },true);
   root.addEventListener('close',event=>{if(event.target===root.querySelector('#cw-pane-dialog'))restore();},true);
-  root.addEventListener('submit',event=>{if(event.target.matches('[data-cw-search]')){event.preventDefault();explorerSearch=event.target.elements.conceptSearch.value.trim().slice(0,300);explorerLimit=60;render();root.querySelector('[name="conceptSearch"]')?.focus();}});
+  root.addEventListener('submit',event=>{if(event.target.matches('[data-cw-search]')){event.preventDefault();const from=event.target.getAttribute('data-cw-search');explorerSearch=event.target.elements.conceptSearch.value.trim().slice(0,300);explorerLimit=60;render();/* ADR-232: keep focus in the search the learner used (explorer or the start state). */root.querySelector(from?'[data-cw-search="'+from+'"] [name="conceptSearch"]':'#cw-explorer [name="conceptSearch"]')?.focus();}});
   root.addEventListener('change',event=>{if(event.target.dataset.cwFacet)navigate({[event.target.dataset.cwFacet]:event.target.value,concept:''});});
   root.addEventListener('click',event=>{
     const b=event.target.closest('button');

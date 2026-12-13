@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createContext, runInContext } from 'node:vm';
 import * as feedbackStates from '../web/feedback-states.js';
+import { stateBlock } from '../web/learner-states.js';
 
 const source = (await readFile(new URL('../web/vault.js', import.meta.url), 'utf8'))
   .replace(/^import .*;\n/gm, '');
@@ -42,7 +43,7 @@ async function openVault() {
     createSupabaseAuth: () => ({ currentUser: () => user, getSession: async () => ({ user }) }),
     createCloudStudy: () => cloud, cloudConfig: {}, errorMonitor: { capture() {} },
     createVaultDrafts: () => ({ restore() {}, hasDrafts: () => false }),
-    ...feedbackStates,
+    ...feedbackStates, stateBlock,
     FormData: class { constructor(form) { this.form = form; } get(key) { return this.form.values[key]; } }
   });
   runInContext(source, context);

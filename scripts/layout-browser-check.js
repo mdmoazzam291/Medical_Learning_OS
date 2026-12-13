@@ -95,10 +95,15 @@ function routeApi(page, state) {
     const path = url.pathname.split('/functions/v1/study-api')[1];
     const fulfill = (body, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
     if (url.pathname.endsWith('/layout-fixture.png')) return route.fulfill({ status: 200, contentType: 'image/png', body: Buffer.from(FIXTURE_PNG, 'base64') });
+    // ADR-232: the first-run fixture reads and saves the exam goal on the account (user metadata).
+    if (state.firstRun && url.pathname.endsWith('/auth/v1/user')) {
+      if (request.method() === 'PUT') state.savedProfile = request.postDataJSON()?.data?.mlos_preparation_profile;
+      return fulfill({ id: '11111111-1111-4111-8111-111111111111', email: 'learner@example.com', user_metadata: state.savedProfile ? { mlos_preparation_profile: state.savedProfile } : {} });
+    }
     if (url.pathname.includes('/auth/v1/')) return fulfill({ error: 'not_used' }, 404);
     if (url.pathname.endsWith('/review-api/me')) return fulfill({ isAdmin: false });
     if (url.pathname.endsWith('/content-library-api/library')) return fulfill(library);
-    if (path === '/progress') return fulfill({ attempts: 4, correct: 3, accuracy: 0.75, concepts: [] });
+    if (path === '/progress') return fulfill(state.firstRun ? { attempts: 0, correct: 0, accuracy: null, concepts: [] } : { attempts: 4, correct: 3, accuracy: 0.75, concepts: [] });
     if (path === '/answer-confidence/calibration') return fulfill(state.newLearner ? { ...calibration, counted: 12, ready: false, moreNeeded: 38 } : calibration);
     if (path === '/questions') return fulfill({ questions: [question] });
     if (path === '/revision/due') return fulfill({ dueCount: 3, unseenCount: 12, items: [] });
@@ -126,6 +131,8 @@ const PAGES = [
   { id: 'home', url: '/', ready: p => p.getByRole('link', { name: /^(Start \d+ min|Open Study)/ }).first().waitFor() },
   // ADR-225: before 50 answers Home has no Confidence card, so the row below the snapshot has two cards.
   { id: 'home-new-learner', url: '/', state: { newLearner: true }, ready: p => p.getByRole('link', { name: /^(Start \d+ min|Open Study)/ }).first().waitFor() },
+  // ADR-232: a brand-new learner's Home opens on the first screen of setup.
+  { id: 'home-first-run', url: '/', state: { firstRun: true }, ready: p => p.getByRole('heading', { name: 'Set your exam and date', exact: true }).waitFor() },
   { id: 'study-question', url: '/web/medical.html?studyNow=10', ready: p => p.getByText('Question 1 of 1', { exact: false }).waitFor() },
   { id: 'study-answer', url: '/web/medical.html?studyNow=10', ready: async p => {
     await p.getByText('Question 1 of 1', { exact: false }).waitFor();
@@ -586,6 +593,53 @@ try {
   if (!iconCounts.length || Math.max(...iconCounts) === 0) fail('ADR-231 icon audit', 'saw no icons');
   console.log('ADR-231 icon audit: ' + iconCounts.length + ' page loads, up to ' + Math.max(...iconCounts) + ' icons on one page');
 
+  // ADR-232: the first run on Home. Three screens, skippable, never shown again once done or skipped;
+  // the exam goal is saved to the account and the chosen time starts the first session; the Home card
+  // row (with its calibration slot) stays under it. Phone and desktop.
+  for (const [name, width, height] of [['phone', 390, 844], ['desktop', 1440, 900]]) {
+    for (const outcome of ['done', 'skipped']) {
+      const where = 'first run ' + outcome + ' @ ' + name;
+      const context = await browser.newContext({ viewport: { width, height }, hasTouch: width < 900 });
+      await context.addInitScript(signedIn);
+      const page = await context.newPage();
+      const state = { answered: false, firstRun: true };
+      await routeApi(page, state);
+      try {
+        await page.goto(origin + '/');
+        const run = page.locator('#first-run');
+        await run.getByRole('heading', { name: 'Set your exam and date', exact: true }).waitFor();
+        if (!(await page.locator('.home-cards').count())) fail(where, 'the Home card row should stay under the first run');
+        if (outcome === 'skipped') {
+          await run.getByRole('button', { name: 'Skip setup', exact: true }).click();
+        } else {
+          await run.getByLabel('Exam', { exact: true }).selectOption('ini-cet');
+          await run.getByRole('button', { name: 'Save and continue', exact: true }).click();
+          await run.getByRole('heading', { name: 'How much time can you study on most days?', exact: true }).waitFor();
+          if (!(await page.evaluate(() => document.activeElement?.id === 'first-run-title'))) fail(where, 'focus should move to the new screen heading');
+          if (JSON.stringify(state.savedProfile) !== JSON.stringify({ schemaVersion: 1, pathwayIds: ['ini-cet'], primaryPathwayId: 'ini-cet' })) fail(where, 'the exam goal was not saved to the account (' + JSON.stringify(state.savedProfile) + ')');
+          await run.getByRole('button', { name: '30 min', exact: true }).click();
+          await run.getByRole('button', { name: 'Continue', exact: true }).click();
+          await run.getByRole('heading', { name: 'Start your first session', exact: true }).waitFor();
+          const start = await run.getByRole('link', { name: 'Start 30 min →', exact: true }).getAttribute('href');
+          if (start !== '/web/medical.html?studyNow=30') fail(where, 'the first session should start with the chosen time (' + start + ')');
+          const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+          if (overflow > 1) fail(where, 'horizontal overflow ' + overflow + 'px on the last screen');
+          await page.screenshot({ path: join(outDir, 'first-run-step-3-' + name + '.png'), fullPage: true });
+        }
+        const flag = await page.evaluate(() => localStorage.getItem('mlos-first-run-v1'));
+        if (flag !== outcome) fail(where, 'expected the first-run flag "' + outcome + '", got ' + flag);
+        await page.reload();
+        await page.locator('#study-next').waitFor();
+        if (await page.locator('#first-run').count()) fail(where, 'the first run came back after it was ' + outcome);
+      } catch (error) {
+        fail(where, error.message.split('\n')[0]);
+        await page.screenshot({ path: join(outDir, 'failed-first-run-' + outcome + '-' + name + '.png') }).catch(() => {});
+      }
+      await context.close();
+    }
+  }
+  console.log('ADR-232 first-run audit: phone and desktop, done and skipped, goal saved, chosen time, never shown again');
+
   // ADR-216: a Study image fits the question column on a phone and opens larger, from the image
   // itself and from its "Open image larger" button, and closes with Close and with Escape.
   {
@@ -908,4 +962,4 @@ if (failures.length) {
   console.error('Layout check failed:\n- ' + failures.join('\n- '));
   process.exit(1);
 }
-console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study (2 options) and Exam (3 options) above the fold at 844×390, formatted explanations with a sideways-scrolling table and an Other options list (ADR-227), pressed/focus/disabled/busy states, answer reveal and Vault selected bar (ADR-228), text contrast in sage and lavender, light and dark, with theme-color following the header (ADR-229), one h1 and ordered headings, page-header-only small capitals, fixed-width changing numbers and the learner page header (ADR-230), icons at 16/20/24px with names on icon-only controls (ADR-231), Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);
+console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study (2 options) and Exam (3 options) above the fold at 844×390, formatted explanations with a sideways-scrolling table and an Other options list (ADR-227), pressed/focus/disabled/busy states, answer reveal and Vault selected bar (ADR-228), text contrast in sage and lavender, light and dark, with theme-color following the header (ADR-229), one h1 and ordered headings, page-header-only small capitals, fixed-width changing numbers and the learner page header (ADR-230), icons at 16/20/24px with names on icon-only controls (ADR-231), shared empty states, the Library start state and the first run on Home (ADR-232), Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);

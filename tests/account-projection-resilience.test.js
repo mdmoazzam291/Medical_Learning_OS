@@ -9,7 +9,7 @@ test('account projections fail independently instead of collapsing the learner r
   assert.match(account, /progressResult\.status === 'fulfilled' \? progressResult\.value : state\.progress/);
   assert.match(account, /questionsResult\.status === 'fulfilled' \? \(questionsResult\.value\.questions \|\| \[\]\) : state\.questions/);
   assert.match(account, /retentionResult\.status === 'fulfilled' \? retentionResult\.value : state\.retentionConsent/);
-  assert.match(account, /Some of your record couldn’t load\. Try again\./);
+  assert.match(account, /Some of your record couldn’t load\./);
   assert.doesNotMatch(account, /state\.error/);
   assert.doesNotMatch(account, /Promise\.all\(\[\s*cloud\.progress\(\),\s*cloud\.questions\('all'\),\s*cloud\.retentionProbeConsent\(\)/s);
 });

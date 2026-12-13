@@ -9,8 +9,12 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-13 — Shared empty and error states, first run on Home, Library start state (ADR-232, Claude)
+- Visual brief section 6 on `feat/visual-section-6-empty` (from `bdc8d76`). One empty/error block (what happened, then the way on) in Library, NeuralVault, NMC Topics, Exams and Account; NMC Topics with no results offers "Clear search and filters". Library hides its tabs and save button until a concept is chosen and puts the concept search in the start state. A new learner gets three skippable screens on Home (exam goal and date, minutes a day, start the first session) that never return once done or skipped; the Home card row, including the calibration slot, stays. My Data nav row uses the `data` icon.
+- Checks: new `tests/first-run-empty-states.test.js`; layout check adds the first-run page and audit (phone and desktop); content-workspace, NMC catalogue, public-home and navigation browser checks updated (CI only).
+
 ## 2026-12-13 — One icon set: Lucide at 16, 20 or 24px (ADR-231, Claude)
-- Visual brief section 5 on `feat/visual-section-5-icons` (from `7edc11d`). The hand-drawn navigation icons are replaced by 31 Lucide icons (ISC), copied as files into `ops/icons/lucide/` and built into `web/icons.js` (no package). One stroke width, `currentColor`, sizes 16, 20 or 24px; My Data gets its own icon. Lucide's licence ships as `web/LICENSE-lucide.txt`; the credits page (#517) should list it.
+- Merged as #625 `bdc8d76`. Visual brief section 5 on `feat/visual-section-5-icons` (from `7edc11d`). The hand-drawn navigation icons are replaced by 31 Lucide icons (ISC), copied as files into `ops/icons/lucide/` and built into `web/icons.js` (no package). One stroke width, `currentColor`, sizes 16, 20 or 24px; My Data gets its own icon. Lucide's licence ships as `web/LICENSE-lucide.txt`; the credits page (#517) should list it.
 - Checks: new `tests/icons-lucide.test.js`; layout check fails icons at other sizes or stroke widths and icon-only controls without a name (CI only).
 
 ## 2026-12-13 — Small capitals only in page headers, one h1, fixed-width numbers (ADR-230, Claude)

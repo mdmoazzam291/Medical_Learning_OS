@@ -5,6 +5,7 @@ import { cloudConfig } from '/web/cloud-config.js';
 import { errorMonitor } from '/web/monitoring.js';
 import { formatStem } from '/web/text-format.js';
 import { busyAttrs, busyLabel } from '/web/feedback-states.js';
+import { stateBlock } from '/web/learner-states.js';
 
 const RULE_SET_ID = 'neet-pg:2026@1';
 const root = document.querySelector('#exam-app');
@@ -82,7 +83,8 @@ function signedOutView() {
 
 function readinessCard({ label, readiness, error, testing }) {
   if (error) {
-    return '<section class="panel exam-readiness-card"><p class="card-label">' + escape(label) + '</p><h2>We couldn’t check exam readiness.</h2><p>Please try again. If the problem continues, contact support.</p></section>';
+    // ADR-232: Exams error states use the shared block.
+    return stateBlock({ className: 'exam-readiness-card', title: 'We couldn’t check readiness for ' + label.charAt(0).toLowerCase() + label.slice(1) + '.', detail: 'Your saved exam runs are unaffected. Try again in a moment.', retry: { action: 'reload', label: 'Retry' } });
   }
   if (!readiness) return '';
   const ready = readiness.ready === true;
@@ -103,7 +105,7 @@ function homeView() {
     ? '<section class="panel"><p>Checking exam practice availability…</p></section>'
     : '';
   const error = state.error
-    ? '<section class="panel"><h2>Exam practice is unavailable</h2><p>We couldn’t load your exam practice data. Check your connection and try again.</p><button class="secondary" data-action="reload">Retry</button></section>'
+    ? stateBlock({ title: 'Exam practice is unavailable', detail: 'We couldn’t load your exam practice data. Check your connection and try again.', retry: { action: 'reload', label: 'Retry' }, links: [{ href: '/web/medical.html', label: 'Open Study →' }] })
     : '';
   const production = readinessCard({
     label: 'Full exam practice',

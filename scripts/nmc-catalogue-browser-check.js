@@ -29,6 +29,10 @@ try{
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,name+' horizontal overflow');
   await page.getByRole('button',{name:'Next',exact:true}).click();
   assert.match(page.url(),/page=2/);
+  // ADR-232: a search with no matching topic shows the shared empty state with a way back.
+  await page.locator('#nmc-search').fill('zz-no-such-topic');await page.getByRole('button',{name:'Search',exact:true}).click();
+  await page.locator('.nmc-no-results').getByRole('heading',{name:'No topics match your search.',exact:true}).waitFor();assert.equal(await page.locator('.nmc-topic').count(),0);assert.equal(await page.locator('#nmc-pages button').count(),0);
+  await page.getByRole('button',{name:'Clear search and filters',exact:true}).click();await page.locator('.nmc-topic').first().waitFor();assert.equal(await page.locator('.nmc-topic').count(),20);assert.equal(await page.locator('#nmc-search').inputValue(),'');
   await page.locator('#nmc-search').fill('GM9.8');await page.getByRole('button',{name:'Search',exact:true}).click();
   await page.getByRole('status').filter({hasText:'2 source reference appearances'}).waitFor();
   assert.ok(!page.url().includes('page='));

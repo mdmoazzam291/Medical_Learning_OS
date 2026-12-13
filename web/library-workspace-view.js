@@ -3,10 +3,12 @@ import { SUBJECT_INDEX, REFERENCES, MEDIA_TYPES } from '../src/domain/app-naviga
 import { prerequisiteLinks, savedViewUrl } from '../src/domain/library-workspaces.js';
 import { escapeText as e } from './navigation-view.js';
 import { renderCanonicalNote, renderNoteOutline, noteSummaryCard } from './canonical-note-reader.js';
+import { stateBlock } from './learner-states.js';
 const noteBody = n => {const r=renderCanonicalNote(n.bodyMarkdown,{idPrefix:'workspace-note-'+n.noteVersionId});return '<div class="canonical-note-reader">'+renderNoteOutline(r.sections)+r.html+'</div>';};
 const link = (view, extra = '') => '/web/library.html?view=' + view + extra;
 const noteLink = id => '/web/vault.html?concept=' + encodeURIComponent(id);
-const empty = message => '<div class="workspace-empty"><p>' + message + '</p></div>';
+// ADR-232: Library empty states use the shared block; the first sentence is its title.
+const empty = message => { const [title, ...rest] = String(message).split(/(?<=\.)\s+/); return stateBlock({ kind: 'empty', compact: true, className: 'workspace-empty', title, detail: rest.join(' ') }); };
 const noteFull = n => '<article class="panel"><h3>' + e(n.title) + '</h3><small>Published source note · ' + e(n.noteVersionId) + '</small><div class="library-note-body">' + noteBody(n) + '</div><a href="' + noteLink(n.conceptId) + '">Open concept and private notes</a></article>';
 // Reading views link to NeuralVault, the single full-note reader; compare and skills keep the body because the activity needs it.
 const note = n => noteSummaryCard(n, { href: noteLink(n.conceptId) });

@@ -6,6 +6,7 @@ import { setupLibraryWorkspaces } from '/web/library-enhancements.js';
 import { FILTER_KEYS, libraryRouteState, selectWorkspace, studySelection, libraryContextUrl, workspaceKeywordCounts } from '/src/domain/library-workspaces.js';
 import { escape as e, request } from '/web/content-library-client.js';
 import { noteSummaryCard } from '/web/canonical-note-reader.js';
+import { stateBlock } from '/web/learner-states.js';
 const root=document.querySelector('#library-app');
 let { building, sessionCount, view, filters, options } = libraryRouteState(location.search);
 const keys = FILTER_KEYS;
@@ -44,7 +45,7 @@ async function load(){
     const guest = error.code === 'authentication_required';
     libraryGuest(guest);
     root.innerHTML = guest ? guestContent('library', location.pathname + location.search)
-      : '<section class="panel" role="status"><h2>Library could not be loaded.</h2><p>Check your connection and try again.</p><button data-retry>Retry library</button></section>';
+      : stateBlock({ title: 'Library could not be loaded.', detail: 'Check your connection and try again. Your saved answers and notes are unaffected.', retry: { action: 'retry-library', label: 'Retry library' }, links: [{ href: '/web/medical.html', label: 'Open Study →' }] });
   }
 }
 root.addEventListener('change',event=>{if(event.target.hasAttribute('data-session-count')){sessionCount=Number(event.target.value);remember();render();return;}const key=event.target.dataset.filter;if(key){filters[key]=event.target.value;remember(true);render();}});
@@ -56,7 +57,7 @@ root.addEventListener('click',async event=>{
     return;
   }
   const t=event.target.closest('button,[data-graph-question],[data-graph-note],[data-graph-concept]');if(!t)return;
-  if(t.hasAttribute('data-retry'))return load();
+  if(t.hasAttribute('data-retry')||t.dataset.action==='retry-library')return load();
   if(t.dataset.view){const changed=view!==t.dataset.view;({view,filters,options}=libraryRouteState(new URL(transitionContext(location.search,{view:t.dataset.view}),location.origin).search));remember(changed);render();return root.querySelector('[data-view="'+view+'"]').focus();}
   if(t.hasAttribute('data-clear')){options=Object.fromEntries(Object.keys(options).map(k=>[k,'']));filters=Object.fromEntries(keys.map(k=>[k,'']));remember();return render();}
   if(t.dataset.graphConcept){filters.concept=t.dataset.graphConcept;remember(true);return render();}
