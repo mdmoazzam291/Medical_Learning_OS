@@ -6,7 +6,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { ICON_FILES, iconBodies, moduleSource } from '../ops/icons/build-icons.js';
 import { ICONS } from '../web/icons.js';
 import { navigationMarkup, accountMarkup, icon } from '../web/navigation-view.js';
-import { MASTERS } from '../src/domain/app-navigation.js';
+import { MASTERS, navigationFor } from '../src/domain/app-navigation.js';
 import { publicFiles } from '../scripts/public-surface.js';
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
@@ -27,6 +27,11 @@ test('the Lucide licence ships with the app and no icon package is added', async
 
 test('every icon the app asks for exists, and the icon helper uses currentColor and one stroke width', async () => {
   const names = new Set(MASTERS.map(m => m.icon));
+  // Every navigation row and child row, admin included, draws icon(row.icon); a missing name would
+  // silently fall back to the book icon.
+  const walk = rows => { for (const row of rows) { if (row.icon) names.add(row.icon); walk(row.children || []); } };
+  for (const m of MASTERS) walk(navigationFor(m.id, { isAdmin: true }));
+  assert.ok(['play', 'clock', 'repair', 'cases', 'image', 'skills', 'compare', 'path', 'edit', 'subjects'].every(n => names.has(n)), 'navigation rows were not walked');
   for (const file of (await readdir(new URL('../web/', import.meta.url))).filter(f => f.endsWith('.js'))) {
     for (const m of (await read('web/' + file)).matchAll(/\bicon\('([a-z]+)'\)/g)) names.add(m[1]);
   }

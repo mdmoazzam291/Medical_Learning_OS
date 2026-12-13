@@ -10,7 +10,7 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 ## 2026-12-13 — One icon set: Lucide at 16, 20 or 24px (ADR-231, Claude)
-- Visual brief section 5 on `feat/visual-section-5-icons` (from `7edc11d`). The hand-drawn navigation icons are replaced by 21 Lucide icons (ISC), copied as files into `ops/icons/lucide/` and built into `web/icons.js` (no package). One stroke width, `currentColor`, sizes 16, 20 or 24px; My Data gets its own icon. Lucide's licence ships as `web/LICENSE-lucide.txt`; the credits page (#517) should list it.
+- Visual brief section 5 on `feat/visual-section-5-icons` (from `7edc11d`). The hand-drawn navigation icons are replaced by 31 Lucide icons (ISC), copied as files into `ops/icons/lucide/` and built into `web/icons.js` (no package). One stroke width, `currentColor`, sizes 16, 20 or 24px; My Data gets its own icon. Lucide's licence ships as `web/LICENSE-lucide.txt`; the credits page (#517) should list it.
 - Checks: new `tests/icons-lucide.test.js`; layout check fails icons at other sizes or stroke widths and icon-only controls without a name (CI only).
 
 ## 2026-12-13 — Small capitals only in page headers, one h1, fixed-width numbers (ADR-230, Claude)

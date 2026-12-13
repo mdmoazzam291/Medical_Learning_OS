@@ -13,7 +13,9 @@ export const ICON_FILES = Object.freeze({
   home: 'house', book: 'book-open', reference: 'library', data: 'database', exam: 'clipboard-list',
   user: 'user', settings: 'settings', graph: 'chart-line', shield: 'shield', card: 'credit-card',
   panel: 'layout-dashboard', atlas: 'palette', questions: 'circle-help', signout: 'log-out',
-  search: 'search', chevron: 'chevron-right', moon: 'moon', sun: 'sun', menu: 'menu', pin: 'pin', close: 'x'
+  search: 'search', chevron: 'chevron-right', moon: 'moon', sun: 'sun', menu: 'menu', pin: 'pin', close: 'x',
+  play: 'play', clock: 'clock', subjects: 'graduation-cap', repair: 'wrench', cases: 'briefcase-medical',
+  image: 'image', skills: 'stethoscope', compare: 'columns-2', path: 'route', edit: 'pencil'
 });
 
 // The child elements of the <svg>, whitespace collapsed, exactly as Lucide ships them.
