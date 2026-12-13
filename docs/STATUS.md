@@ -9,8 +9,12 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-13 — One style for form fields, error text under the field (ADR-234, Claude)
+- Visual brief section 8 (the last) on `feat/visual-section-8-forms` (from `9b82de3`). Text fields, selects, text areas and search share one look (44px, muted border, 8px corners, accent focus ring, red border when invalid) in `web/ui-foundation.css`; new `web/form-fields.js` shows validation errors as text under the field on opted-in forms (Account goals and passwords, NeuralVault, first run, Library concept search, NMC filters). NeuralVault's search hint is now "Search concepts and notes". Sign-in landing, admin console and policy pages unchanged.
+- Checks: new `tests/form-fields.test.js`; layout check ADR-234 field audit on every page and size and a NeuralVault error flow (CI only).
+
 ## 2026-12-13 — Installed app: shortcuts, install screenshots, iOS status bar (ADR-233, Claude)
-- Visual brief section 7 on `feat/visual-section-7-pwa` (from `2297f3d`). The manifest gains three shortcuts (Study Now, Library, NeuralVault, with the navigation's Lucide icons) and phone and wide install screenshots of the signed-out home page; `theme_color`/`background_color` are the light sage header and page; every manifest page but the frozen sign-in landing has the iOS status-bar tag; the install sheet's ✕ is Lucide `x`. Service worker rules (ADR-212) unchanged; no offline shell.
+- Merged as #627 `9b82de3`. Visual brief section 7 on `feat/visual-section-7-pwa` (from `2297f3d`). The manifest gains three shortcuts (Study Now, Library, NeuralVault, with the navigation's Lucide icons) and phone and wide install screenshots of the signed-out home page; `theme_color`/`background_color` are the light sage header and page; every manifest page but the frozen sign-in landing has the iOS status-bar tag; the install sheet's ✕ is Lucide `x`. Service worker rules (ADR-212) unchanged; no offline shell.
 - Checks: new `tests/pwa-install.test.js`; layout check ADR-233 audit; icons and screenshots drawn in CI by `scripts/pwa-assets-capture.js` (CI only).
 
 ## 2026-12-13 — Shared empty and error states, first run on Home, Library start state (ADR-232, Claude)

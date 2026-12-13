@@ -9,6 +9,7 @@ import { errorMonitor } from '/web/monitoring.js';
 import '/web/account-two-factor.js';
 import '/web/mfa-gate.js';
 import { stateBlock } from '/web/learner-states.js';
+import { showFieldError } from '/web/form-fields.js';
 
 const root = document.querySelector('#account-app');
 const notice = document.querySelector('#notice');
@@ -104,7 +105,7 @@ function retentionPilotPanel() {
 
 function recoveryPasswordPanel() {
   if (!state.recoveryMode) return '';
-  return `<section class="panel"><div class="section-heading"><div><h2>Choose a new password for this learner account.</h2></div><span class="badge">RECOVERY SESSION</span></div><p>This changes the password sign-in method only. Your account and all Medretica history stay unchanged.</p><form id="recovery-password-form"><label>New password<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label><label>Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label><button class="primary" type="submit">Set new password</button></form></section>`;
+  return `<section class="panel"><div class="section-heading"><div><h2>Choose a new password for this learner account.</h2></div><span class="badge">RECOVERY SESSION</span></div><p>This changes the password sign-in method only. Your account and all Medretica history stay unchanged.</p><form id="recovery-password-form" data-field-errors><label>New password<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label><label>Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label><button class="primary" type="submit">Set new password</button></form></section>`;
 }
 
 function signInMethodsPanel() {
@@ -122,7 +123,7 @@ function signInMethodsPanel() {
   }
 
   if (hasGoogle && !hasPassword) {
-    return `<section class="panel" id="sign-in-methods"><div class="section-heading"><div><h2>Add password sign-in to this Google account.</h2></div><div>${badges}</div></div><p>This does not create another account. It adds email/password authentication to the same verified learner identity.</p><form id="add-password-form"><label>New password<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label><label>Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label><button class="secondary" type="submit">Add password sign-in</button></form></section>`;
+    return `<section class="panel" id="sign-in-methods"><div class="section-heading"><div><h2>Add password sign-in to this Google account.</h2></div><div>${badges}</div></div><p>This does not create another account. It adds email/password authentication to the same verified learner identity.</p><form id="add-password-form" data-field-errors><label>New password<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label><label>Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label><button class="secondary" type="submit">Add password sign-in</button></form></section>`;
   }
 
   if (hasPassword && !hasGoogle) {
@@ -391,6 +392,8 @@ root.addEventListener('submit', event => {
       const password = String(data.get('password') || '');
       const confirmPassword = String(data.get('confirmPassword') || '');
       if (password !== confirmPassword) {
+        showFieldError(form.elements.confirmPassword, 'Passwords do not match.');
+        form.elements.confirmPassword.focus();
         announce('Passwords do not match.');
         return;
       }
@@ -410,6 +413,8 @@ root.addEventListener('submit', event => {
       const password = String(data.get('password') || '');
       const confirmPassword = String(data.get('confirmPassword') || '');
       if (password !== confirmPassword) {
+        showFieldError(form.elements.confirmPassword, 'Passwords do not match.');
+        form.elements.confirmPassword.focus();
         announce('Passwords do not match.');
         return;
       }

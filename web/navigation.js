@@ -6,6 +6,8 @@ import { createSupabaseAuth } from '/src/adapters/supabase-auth.js';
 import { createCloudReview } from '/src/adapters/cloud-review.js';
 import { cloudConfig } from '/web/cloud-config.js';
 import '/web/phone-navigation.js';
+// ADR-234: error text under the field for forms marked data-field-errors.
+import '/web/form-fields.js';
 const store = preferenceStore();
 const navigationAuth = createSupabaseAuth(cloudConfig);
 // ADR-215: the same width ranges as the CSS (ADR-214). Phone below 600px; small tablet 600–899px.

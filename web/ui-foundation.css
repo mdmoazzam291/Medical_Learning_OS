@@ -560,3 +560,19 @@ button[aria-busy="true"]::after{content:"";display:inline-block;width:.45em;heig
 /* ADR-230: the Library toggle names what it will do. Wide windows show the pane inline and can hide it. */
 .cw-toggle-hide{display:none}
 @media (min-width:1400px){[data-cw-toggle=context][aria-expanded=true] .cw-toggle-hide{display:inline}[data-cw-toggle=context][aria-expanded=true] .cw-toggle-show{display:none}}
+
+/* ADR-234 (visual brief 8): one style for text fields, selects, text areas and search in the learner app:
+   44px tall, 1px border in the muted text colour (at least 3:1 on every palette, ADR-229), 8px corners,
+   a 2px focus ring in the accent colour, a red border and error text under the field when it is invalid.
+   16px text (rule above) so iPhone does not zoom. Not applied to the frozen sign-in landing
+   (.account-landing-active), the admin console or the policy pages, which keep their own styles. */
+body.mlos-app:not(.account-landing-active) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color],[type=hidden],[type=submit],[type=button],[type=reset],[type=image]),select,textarea):not(:where(#admin-app *,.owner-console *,.policy-document *)){box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid var(--muted);border-radius:8px;background:var(--bg);color:var(--ink);line-height:1.4}
+body.mlos-app:not(.account-landing-active) textarea:not(:where(#admin-app *,.owner-console *,.policy-document *)){min-height:120px;resize:vertical}
+body.mlos-app:not(.account-landing-active) select:not([multiple]):not(:where(#admin-app *,.owner-console *,.policy-document *)){padding-block:0;cursor:pointer}
+body.mlos-app:not(.account-landing-active) :is(input,select,textarea):focus-visible:not(:where(#admin-app *,.owner-console *,.policy-document *,[type=checkbox],[type=radio])){outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+body.mlos-app:not(.account-landing-active) :is(input,select,textarea):disabled:not(:where(#admin-app *,.owner-console *,.policy-document *,[type=checkbox],[type=radio])){background:var(--surface);color:var(--muted);cursor:not-allowed}
+body.mlos-app:not(.account-landing-active) :is(input,select,textarea)[aria-invalid=true]:not(:where(#admin-app *,.owner-console *,.policy-document *)){border-color:var(--danger,var(--incorrect))}
+.field-error{display:block;margin:6px 0 0;color:var(--danger,var(--incorrect));font-size:var(--text-small,.875rem);font-weight:600;line-height:1.4}
+.field-error[hidden]{display:none}
+/* The header search keeps its rounded shape and the room for its button. */
+body.mlos-app:not(.account-landing-active) .mlos-search input[type=search]{border-radius:24px;padding:0 45px 0 13px}
