@@ -454,12 +454,13 @@ body.mlos-app[data-admin-workspace="true"]{--page-top:108px}
 
 /* ADR-226 (visual brief 0b): Exam in phone landscape gets the same short-height treatment Study got
    in ADR-214, so the stem and at least three options fit at 844×390. The stem cap (18px) and the
-   48px option rows already apply; this compacts the rail (no mode eyebrow, one-line section title)
+   48px option rows already apply; this compacts the rail (mode label and section title on one line)
    and the space around the question. */
 @media (max-height:500px){
   .exam-layout{gap:8px}
-  .exam-topbar>div:first-child .eyebrow{display:none}
-  .exam-topbar>div:first-child strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .exam-topbar>div:first-child{display:flex;align-items:baseline;gap:8px;min-width:0}
+  .exam-topbar>div:first-child .eyebrow{flex:none}
+  .exam-topbar>div:first-child strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .exam-question .section-heading{gap:8px}
   .exam-question .section-heading .badge{padding:2px 8px}
   .exam-question fieldset{margin:6px 0 10px}
