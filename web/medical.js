@@ -7,6 +7,7 @@ import { cloudConfig } from '/web/cloud-config.js';
 import { errorMonitor } from '/web/monitoring.js';
 import { skeleton, stateBlock } from '/web/learner-states.js';
 import { formatText, formatStem } from '/web/text-format.js';
+import { busyAttrs, busyLabel, savedConfirmation } from '/web/feedback-states.js';
 
 const root = document.querySelector('#medical-app');
 const notice = document.querySelector('#notice');
@@ -32,6 +33,7 @@ let state = {
   user: auth.currentUser(),
   loading: false,
   busy: false,
+  busyAction: null,
   questions: [],
   questionsAvailable: false,
   progress: null,
@@ -244,7 +246,7 @@ const TASK_TYPES = [['', 'Not set'], ['recall', 'Recall'], ['mechanism', 'Mechan
 function recalledEditSheet(receipt) {
   const d = receipt?.recalledEdit;
   if (!d || !Array.isArray(d.options)) return '';
-  if (state.editSaved === d.questionId + '@' + d.version) return '<div class="recalled-edit" role="status"><strong>' + escape(state.editMessage || 'Saved.') + '</strong></div>';
+  if (state.editSaved === d.questionId + '@' + d.version) return '<div class="recalled-edit">' + savedConfirmation(state.editMessage || '') + '</div>';
   const why = new Map((d.distractors || []).map(x => [x.option, x.whyWrong]));
   const field = (label, name, value, rows) => '<label>' + label + (rows ? '<textarea name="' + name + '" rows="' + rows + '">' + escape(value || '') + '</textarea>' : '<input name="' + name + '" value="' + escape(value || '') + '">') + '</label>';
   const check = state.recalledCheck?.questionVersionId === d.questionVersionId ? state.recalledCheck : (d.check || { checked: false });
@@ -265,7 +267,7 @@ function recalledEditSheet(receipt) {
     explanationSourceFields(d.explanationSource) +
     '<label>Task type<select name="taskType">' + TASK_TYPES.map(([v, l]) => '<option value="' + v + '"' + ((d.taskType || '') === v ? ' selected' : '') + '>' + escape(l) + '</option>').join('') + '</select></label>' +
     '<label>Reason for the change (one line, required)<input name="reason" required minlength="10" maxlength="300"></label>' +
-    '<button class="primary" type="submit"' + (state.editBusy ? ' disabled' : '') + '>Save new version</button>' +
+    '<button class="primary" type="submit"' + busyAttrs(state.editBusy) + '>' + busyLabel(state.editBusy, 'Save new version', 'Saving…') + '</button>' +
     (state.editError ? '<p role="alert">' + escape(state.editError) + '</p>' : '') + '</form></details>';
 }
 
@@ -327,8 +329,8 @@ async function saveImageLists(images, reason) {
   if (!d) return;
   const r = await owner.recalledEdit({ questionId: d.questionId, baseVersion: d.version, reason, changes: { images } });
   state.editSaved = d.questionId + '@' + d.version;
-  state.editMessage = 'Saved as version ' + r.version + '. Open the question again to see it; your check mark applies per version.';
-  announce(state.editMessage);
+  state.editMessage = 'New version ' + r.version + '. Open the question again to see it; your check mark applies per version.';
+  announce('Saved. ' + state.editMessage);
 }
 
 async function addImage(input) {
@@ -432,7 +434,7 @@ function overview() {
   const durationPicker = hasWork && !state.loading
     ? '<fieldset class="duration-picker"><legend>How much uninterrupted time do you have?</legend><div class="duration-options">' + [5, 10, 15, 20, 30, 60, 120].map(minutes => '<button type="button" data-action="duration" data-minutes="' + minutes + '" aria-pressed="' + (studyMinutes === minutes) + '" ' + (state.busy ? 'disabled' : '') + '>' + minutes + ' min</button>').join('') + '</div></fieldset>' : '';
   const action = state.loading ? skeleton('next-step', 'Reading your saved progress and review schedule…')
-    : !state.questionsAvailable ? '<button class="primary" type="button" data-action="reload">Reload Study →</button>' : hasWork ? '<button class="primary" type="button" data-action="study-now" data-minutes="' + studyMinutes + '" ' + (state.busy ? 'disabled' : '') + '>Open ' + studyMinutes + ' min session →</button><p class="muted">Continue unfinished work if available; otherwise start a recommended session. Future reviews stay on their schedule.</p>'
+    : !state.questionsAvailable ? '<button class="primary" type="button" data-action="reload">Reload Study →</button>' : hasWork ? '<button class="primary" type="button" data-action="study-now" data-minutes="' + studyMinutes + '"' + busyAttrs(state.busy && state.busyAction === 'study-now', state.busy) + '>' + busyLabel(state.busy && state.busyAction === 'study-now', 'Open ' + studyMinutes + ' min session →', 'Opening…') + '</button><p class="muted">Continue unfinished work if available; otherwise start a recommended session. Future reviews stay on their schedule.</p>'
       : noContent ? '<a class="primary action-link" href="/web/nmc-catalogue.html">Explore the NMC curriculum →</a>'
       : '<a class="primary action-link" href="#question-browser" data-action="browse-questions">Browse reviewed questions →</a>';
   // ADR-213: what happened, Retry (unless the main card already offers it), and where to go instead.
@@ -449,7 +451,7 @@ function overview() {
   const exam = state.examReadiness;
   const examPanel = '<aside class="panel study-exam-link"><span class="eyebrow">EXAMS</span><h2>Practice the exam flow.</h2><p>' + (exam ? exam.eligibleUniqueQuestions + ' / ' + exam.requiredUniqueQuestions + ' unique reviewed questions ready.' : 'Exam readiness is temporarily unavailable.') + '</p><a class="text-button" href="/web/exam.html">Open Exam Mode →</a><details><summary>Full-mock content readiness</summary><p>' + (exam ? exam.ready ? 'Enough questions are ready for a full mock.' : exam.shortage + ' more distinct published questions are required before a full mock can start.' : 'The QBank and Study Now remain available.') + '</p><p class="muted">Practice questions may not match the real exam’s subject mix.</p></details></aside>';
   const content = state.loading ? skeleton('metrics') : !state.questionsAvailable ? '' : '<div class="metrics study-snapshot"><div><strong>' + (p?.attempts ?? '—') + '</strong><span>Saved attempts</span></div><div><strong>' + (p?.correct ?? '—') + '</strong><span>Correct</span></div><div><strong>' + state.questions.length + '</strong><span>Reviewed questions</span></div></div>' + (!p ? '<p class="muted">Progress totals are temporarily unavailable. Your saved answers are unchanged.</p>' : '') +
-    '<div class="study-library-layout"><section id="question-browser" class="panel"><span class="eyebrow">QUESTION BROWSER</span><h2 tabindex="-1" id="question-browser-title">Reviewed QBank</h2><p>Browse without starting a session. Open a QBank session to work through up to 15 reviewed questions; an unfinished session continues first.</p><button class="secondary" type="button" data-action="start" ' + (state.questions.length && !state.busy ? '' : 'disabled') + '>Open QBank session →</button><details class="question-browser-list"' + (!hasWork ? ' open' : '') + '><summary>Browse ' + state.questions.length + ' reviewed question' + (state.questions.length === 1 ? '' : 's') + '</summary><div class="question-list">' + (list || '<div class="empty"><h3>No published medical questions.</h3><p>Draft and in-review content are excluded.</p></div>') + '</div></details></section>' + examPanel + '</div>';
+    '<div class="study-library-layout"><section id="question-browser" class="panel"><span class="eyebrow">QUESTION BROWSER</span><h2 tabindex="-1" id="question-browser-title">Reviewed QBank</h2><p>Browse without starting a session. Open a QBank session to work through up to 15 reviewed questions; an unfinished session continues first.</p><button class="secondary" type="button" data-action="start"' + busyAttrs(state.busy && state.busyAction === 'start', state.busy || !state.questions.length) + '>' + busyLabel(state.busy && state.busyAction === 'start', 'Open QBank session →', 'Opening…') + '</button><details class="question-browser-list"' + (!hasWork ? ' open' : '') + '><summary>Browse ' + state.questions.length + ' reviewed question' + (state.questions.length === 1 ? '' : 's') + '</summary><div class="question-list">' + (list || '<div class="empty"><h3>No published medical questions.</h3><p>Draft and in-review content are excluded.</p></div>') + '</div></details></section>' + examPanel + '</div>';
   return '<main id="main" class="account-page study-entry-page"><div class="study-entry-topbar"><a class="text-button" href="/">← Home</a><div><a class="text-button" href="/web/vault.html">Vault</a><a class="text-button" href="/web/library.html">Notes / Graph</a><a class="text-button" href="/web/account.html">Account</a></div></div><div class="page-heading"><div><span class="eyebrow">STUDY</span><h1>Your study workspace.</h1><p>One session at a time, with your answers saved as you go.</p></div></div><section class="panel study-entry-card" aria-labelledby="study-entry-title" aria-busy="' + (state.loading || state.busy) + '"><span class="eyebrow">YOUR NEXT SESSION</span><h2 id="study-entry-title"' + (state.loading && !state.busy ? ' class="mlos-sr-only"' : '') + '>' + escape(heading) + '</h2>' + (!state.loading && !state.busy ? '<p>' + escape(description) + '</p>' : '') + durationPicker + action + (state.loading ? '' : '<small>Due reviews show what to revisit, not how well you know it.</small>') + '</section>' + openSessionBlock() + failure + content + '</main>';
 }
 
@@ -574,8 +576,8 @@ function studyView() {
     ? '<div class="visual-evidence-status"><strong>Image answer saved.</strong><span>Your image answer is saved with this question.</span></div>'
     : '';
   const feedback = answered
-    ? '<section class="answer-feedback" aria-labelledby="answer-feedback-title"><div class="answer-outcome ' + (receipt.event?.correct ? 'answer-correct' : 'answer-incorrect') + '"><span class="eyebrow">ANSWER SAVED</span><h2 id="answer-feedback-title" tabindex="-1">' + (receipt.event?.correct ? 'Correct.' : 'Incorrect. Review the reasoning.') + '</h2><p>Your answer is recorded. Continue when you are ready.</p></div><div class="explanation">' + answerExplanation + '<details class="answer-sources"><summary>Sources' + (Array.isArray(receipt.sources) && receipt.sources.length ? ' (' + receipt.sources.length + ')' : '') + '</summary><p>' + (Array.isArray(receipt.sources) && receipt.sources.length ? receipt.sources.map(safeSourceLink).join(' · ') : 'No source links returned.') + '</p></details>' + visualEvidence + '</div><div class="feedback-context">' + recommendationBanner + vaultLink + '</div>' + memoryPrompt + '<div class="study-continue"><button class="primary" type="button" data-action="next" ' + (state.busy ? 'disabled' : '') + '>' + (session.position + 1 >= session.total ? 'Finish session →' : 'Next question →') + '</button><small>Recall rating is optional.</small></div></section>'
-    : '<div class="study-check-bar"><button class="primary" type="submit" ' + (!selected || state.busy ? 'disabled' : '') + '>Check answer →</button></div>';
+    ? '<section class="answer-feedback' + (state.revealPending ? ' reveal' : '') + '" aria-labelledby="answer-feedback-title"><div class="answer-outcome ' + (receipt.event?.correct ? 'answer-correct' : 'answer-incorrect') + '"><span class="eyebrow">ANSWER SAVED</span><h2 id="answer-feedback-title" tabindex="-1">' + (receipt.event?.correct ? 'Correct.' : 'Incorrect. Review the reasoning.') + '</h2><p>Your answer is recorded. Continue when you are ready.</p></div><div class="explanation">' + answerExplanation + '<details class="answer-sources"><summary>Sources' + (Array.isArray(receipt.sources) && receipt.sources.length ? ' (' + receipt.sources.length + ')' : '') + '</summary><p>' + (Array.isArray(receipt.sources) && receipt.sources.length ? receipt.sources.map(safeSourceLink).join(' · ') : 'No source links returned.') + '</p></details>' + visualEvidence + '</div><div class="feedback-context">' + recommendationBanner + vaultLink + '</div>' + memoryPrompt + '<div class="study-continue"><button class="primary" type="button" data-action="next"' + busyAttrs(state.busy) + '>' + busyLabel(state.busy, session.position + 1 >= session.total ? 'Finish session →' : 'Next question →', 'Loading…') + '</button><small>Recall rating is optional.</small></div></section>'
+    : '<div class="study-check-bar"><button class="primary" type="submit"' + busyAttrs(state.busy, !selected) + '>' + busyLabel(state.busy, 'Check answer →', 'Checking…') + '</button></div>';
   // ADR-200 step 6: report a problem with this question version (existing learner reports → Admin triage).
   const REPORT_KINDS = [['incorrect', 'Answer key or explanation is wrong'], ['ambiguous', 'More than one answer fits'], ['outdated', 'Out of date (guidance changed)'], ['missing_context', 'Something is missing (for example an image)'], ['other', 'Other']];
   const reportBlock = answered && primaryConceptId
@@ -600,6 +602,7 @@ function studyView() {
 function render() {
   if (!state.user) root.innerHTML = signedOut();
   else root.innerHTML = state.session ? studyView() : overview();
+  state.revealPending = false;
   if (state.user && state.session) hydrateRecalledImages();
   if (state.user && state.session) syncStudyResume({ userId: state.user.id, session: state.session, summaryShown: Boolean(state.sessionSummary) });
 }
@@ -720,6 +723,7 @@ function retainSessionRoute(session) {
 async function startStudyNow(availableMinutes) {
   if (state.busy) return;
   state.busy = true;
+  state.busyAction = 'study-now';
   state.error = null;
   render();
   try {
@@ -762,6 +766,7 @@ async function startStudyNow(availableMinutes) {
 async function startSession() {
   if (state.busy) return;
   state.busy = true;
+  state.busyAction = 'start';
   state.error = null;
   render();
   try {
@@ -821,7 +826,8 @@ async function answerCurrent() {
         window.dispatchEvent(new CustomEvent('mlos:answer-confidence', { detail: receipt.answerConfidence }));
       }
     }
-    state = { ...state, busy: false, receipt, memoryJudgment: null, error: null };
+    // ADR-228: the answer reveal eases in once, on the first render after Check answer, not on later re-renders.
+    state = { ...state, busy: false, receipt, memoryJudgment: null, error: null, revealPending: true };
     await refreshProgressAfterWrite('Answer saved.');
   } catch (error) {
     reportUnexpected(error, visualDetectionDescriptor(session?.question) ? 'record_visual_detection' : 'record_answer');
@@ -941,8 +947,8 @@ async function saveRecalledEdit(form) {
   try {
     const r = await owner.recalledEdit({ questionId: form.dataset.questionId, baseVersion: Number(form.dataset.version), reason: val('reason').trim(), changes });
     state.editSaved = form.dataset.questionId + '@' + form.dataset.version;
-    state.editMessage = 'Saved as version ' + r.version + ' (changed: ' + r.changed.join(', ') + '). It shows the next time this question opens.';
-    announce(state.editMessage);
+    state.editMessage = 'New version ' + r.version + ' (changed: ' + r.changed.join(', ') + '). It shows the next time this question opens.';
+    announce('Saved. ' + state.editMessage);
   } catch (error) {
     state.editError = EDIT_ERRORS[error.code] || 'Not saved (' + (error.code || 'error') + ').';
     announce(state.editError);

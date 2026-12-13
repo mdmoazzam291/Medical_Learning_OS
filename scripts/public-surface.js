@@ -64,6 +64,7 @@ export const publicFiles = Object.freeze([
   'web/content-workspace.css',
   'web/canonical-note-reader.js',
   'web/text-format.js',
+  'web/feedback-states.js',
   'web/canonical-note-reader.css',
   'web/library.css',
   'web/content-import.html',

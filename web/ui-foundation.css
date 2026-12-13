@@ -486,3 +486,51 @@ body.mlos-app[data-admin-workspace="true"]{--page-top:108px}
 .fmt-table tr:last-child td{border-bottom:0}
 .ai-draft-badge{display:inline-block;padding:1px 8px;border:1px dashed currentColor;border-radius:999px;background:transparent;color:var(--ink);font-size:.75rem;font-weight:700;letter-spacing:.02em;line-height:1.5;white-space:nowrap;vertical-align:middle}
 .ai-draft-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 .25rem}
+
+/* ADR-228 (visual brief section 2): every tap answers.
+   Pressed: a slight press-in (transform only) on buttons, answer options, chips, tabs and nav items.
+   Disabled and busy controls do not press in. The frozen sign-in landing keeps its own hover motion. */
+:where(button,a.primary,a.secondary,.action-link,label.option,[role="tab"],.mlos-tabbar a,.mlos-rail-item,.mlos-header>nav a,.mlos-sheet-row>a,.mlos-workspace-menu a,.mlos-flyout a,.cw-concept,.help-chip):active:not(:disabled):not([aria-busy="true"]):not([data-account-landing-enhanced] *){transform:scale(.98)}
+label.option:has(input:disabled):active,fieldset:disabled label.option:active{transform:none}
+@media (prefers-reduced-motion:no-preference){
+  :where(button,a.primary,a.secondary,.action-link,label.option,[role="tab"],.mlos-tabbar a,.mlos-rail-item,.mlos-header>nav a,.mlos-sheet-row>a,.mlos-workspace-menu a,.mlos-flyout a,.cw-concept,.help-chip){transition:transform .15s ease,opacity .15s ease,background-color .15s ease}
+}
+
+/* Busy: the button waits for the server. Its label already says so ("Saving…"); it stays readable
+   (not the faint disabled look) and shows a small pulsing dot unless "Reduce motion" is on. */
+button[aria-busy="true"],button[aria-busy="true"]:disabled{opacity:.85;cursor:progress}
+button[aria-busy="true"]::after{content:"";display:inline-block;width:.45em;height:.45em;margin-left:.5em;border-radius:50%;background:currentColor;vertical-align:middle}
+@media (prefers-reduced-motion:no-preference){
+  button[aria-busy="true"]::after{animation:mlos-busy-pulse 1s ease-in-out infinite}
+}
+@keyframes mlos-busy-pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* The one "Saved ✓" confirmation, shown next to whatever was saved. */
+.saved-confirm{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:8px 0 0;color:var(--ink);font-size:var(--text-small,.875rem);line-height:1.45}
+.saved-confirm-mark{font-weight:700;color:var(--forest)}
+
+/* Short transitions (150–200ms): answer reveal, opened explanations, the phone sheet, menus.
+   All of these sit behind "no-preference", and the ADR-214 rule above stops anything left. */
+@keyframes mlos-enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes mlos-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes mlos-sheet-in{from{opacity:.4;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes mlos-sheet-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(24px)}}
+@keyframes mlos-fade-out{from{opacity:1}to{opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+  .answer-feedback.reveal,.saved-confirm{animation:mlos-enter .18s ease-out}
+  .full-explanation[open]>:not(summary),.answer-sources[open]>:not(summary){animation:mlos-enter .16s ease-out}
+  .mlos-workspace-menu:not([hidden]),.mlos-flyout:not([hidden]){animation:mlos-enter .16s ease-out}
+  #mlos-area-sheet[data-motion="enter"] .mlos-sheet{animation:mlos-sheet-in .2s ease-out}
+  #mlos-area-sheet[data-motion="enter"] .mlos-sheet-backdrop{animation:mlos-fade-in .2s ease-out}
+  #mlos-area-sheet[data-motion="leave"] .mlos-sheet{animation:mlos-sheet-out .18s ease-in forwards}
+  #mlos-area-sheet[data-motion="leave"] .mlos-sheet-backdrop{animation:mlos-fade-out .18s ease-in forwards}
+}
+#mlos-area-sheet[data-motion="leave"]{pointer-events:none}
+
+/* Selected / current item in the Library and Vault lists: a solid bar on the leading edge plus the
+   soft fill, so the current item does not depend on a pale background alone. */
+.vault-concept-button.selected,.cw-concept.selected,.subject-grid button[aria-pressed=true]{background:var(--soft);border-color:var(--forest);box-shadow:inset 4px 0 0 var(--forest);color:var(--ink)}
+.vault-concept-button.selected strong,.cw-concept.selected strong{font-weight:800}
+@media (forced-colors:active){
+  .vault-concept-button.selected,.cw-concept.selected,.subject-grid button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}
+}

@@ -5,6 +5,7 @@ import { cloudConfig } from '/web/cloud-config.js';
 import { errorMonitor } from '/web/monitoring.js';
 import { createVaultDrafts } from '/web/vault-drafts.js';
 import { renderCanonicalNote, renderNoteOutline } from '/web/canonical-note-reader.js';
+import { busyAttrs, busyLabel, savedConfirmation } from '/web/feedback-states.js';
 
 const root = document.querySelector('#vault-app');
 const notice = document.querySelector('#notice');
@@ -64,8 +65,20 @@ let state = {
   searchQuery: '',
   searchResults: null,
   busy: false,
+  // ADR-228: which form is waiting for the server, and which one was just saved.
+  busyForm: null,
+  saved: null,
   error: null
 };
+
+function submitButton(cls, key, idle, working = 'Saving…') {
+  const mine = state.busyForm === key;
+  return '<button class="' + cls + '" type="submit"' + busyAttrs(mine, state.busy) + '>' + busyLabel(mine, idle, working) + '</button>';
+}
+
+function savedFor(key, detail) {
+  return state.saved === key ? savedConfirmation(detail) : '';
+}
 
 function announce(message) {
   notice.textContent = message;
@@ -128,7 +141,7 @@ function annotationCard(annotation) {
     'anchor-unavailable': 'The note version this was written against is unavailable',
     unanchored: 'Concept-linked · unanchored'
   }[annotation.anchorState] || 'Concept-linked';
-  return '<article class="vault-note"><span class="eyebrow">PERSONAL NOTE</span><form data-form="update-note" data-annotation-id="' + escape(annotation.annotationId) + '" data-revision="' + annotation.revision + '"><label>Your note<textarea aria-label="Your note" name="bodyMarkdown" maxlength="20000" required>' + escape(annotation.bodyMarkdown) + '</textarea></label><div class="vault-note-meta"><span>Revision ' + annotation.revision + '</span><span>' + escape(anchorLabel) + '</span></div><div class="vault-actions"><button class="secondary" type="submit" ' + (state.busy ? 'disabled' : '') + '>Save changes</button><button class="danger-outline" type="button" data-action="delete-note" data-annotation-id="' + escape(annotation.annotationId) + '" ' + (state.busy ? 'disabled' : '') + '>Delete</button></div></form></article>';
+  return '<article class="vault-note"><span class="eyebrow">PERSONAL NOTE</span><form data-form="update-note" data-annotation-id="' + escape(annotation.annotationId) + '" data-revision="' + annotation.revision + '"><label>Your note<textarea aria-label="Your note" name="bodyMarkdown" maxlength="20000" required>' + escape(annotation.bodyMarkdown) + '</textarea></label><div class="vault-note-meta"><span>Revision ' + annotation.revision + '</span><span>' + escape(anchorLabel) + '</span></div><div class="vault-actions">' + submitButton('secondary', 'note:' + annotation.annotationId, 'Save changes') + '<button class="danger-outline" type="button" data-action="delete-note" data-annotation-id="' + escape(annotation.annotationId) + '" ' + (state.busy ? 'disabled' : '') + '>Delete</button></div>' + savedFor('note:' + annotation.annotationId) + '</form></article>';
 }
 
 function correctionStateLabel(annotation) {
@@ -154,7 +167,7 @@ function reportForm({ targetType, targetId, correctionAnnotationId = null }) {
     '</select></label>' +
     '<label>Optional details<textarea name="details" maxlength="4000" placeholder="Optional. Explain what should be checked."></textarea></label>' +
     shareControl +
-    '<button class="secondary" type="submit" ' + (state.busy ? 'disabled' : '') + '>Report a possible error in the reviewed note</button>' +
+    submitButton('secondary', 'report:' + targetType + ':' + targetId, 'Report a possible error in the reviewed note', 'Sending…') +
     '<p class="muted">A report creates review evidence only. It does not change the reviewed note, your score, mastery, or another learner\'s view.</p>' +
   '</form>';
 }
@@ -166,7 +179,7 @@ function correctionCard(annotation) {
     '<form data-form="update-note" data-annotation-id="' + escape(annotation.annotationId) + '" data-revision="' + annotation.revision + '">' +
       '<label>My corrected wording / interpretation<textarea aria-label="My corrected wording / interpretation" name="bodyMarkdown" maxlength="20000" required>' + escape(annotation.bodyMarkdown) + '</textarea></label>' +
       '<div class="vault-note-meta"><span>Revision ' + annotation.revision + '</span><span>' + escape(annotation.targetType || '') + '</span></div>' +
-      '<div class="vault-actions"><button class="secondary" type="submit" ' + (state.busy ? 'disabled' : '') + '>Save my correction</button><button class="danger-outline" type="button" data-action="delete-note" data-annotation-id="' + escape(annotation.annotationId) + '" ' + (state.busy ? 'disabled' : '') + '>Delete my correction</button></div>' +
+      '<div class="vault-actions">' + submitButton('secondary', 'note:' + annotation.annotationId, 'Save my correction') + '<button class="danger-outline" type="button" data-action="delete-note" data-annotation-id="' + escape(annotation.annotationId) + '" ' + (state.busy ? 'disabled' : '') + '>Delete my correction</button></div>' + savedFor('note:' + annotation.annotationId) +
     '</form>' +
     '<details><summary>Think the shared content is actually wrong?</summary>' +
       reportForm({
@@ -216,7 +229,7 @@ function correctionComposer(detail, corrections) {
       '<p>Use this when you want your own corrected wording or interpretation without changing the reviewed note for anyone else.</p>' +
       '<form data-form="create-correction" data-target-type="' + escape(target.targetType) + '" data-target-id="' + escape(target.targetId) + '">' +
         '<label>My correction<textarea name="bodyMarkdown" maxlength="20000" required placeholder="Write the version you want to keep for yourself…"></textarea></label>' +
-        '<button class="primary" type="submit" ' + (state.busy ? 'disabled' : '') + '>Save private correction</button>' +
+        submitButton('primary', 'create-correction', 'Save private correction') +
       '</form>' +
       '<details><summary>Or report the shared content without changing my private layer</summary>' +
         reportForm({ targetType: target.targetType, targetId: target.targetId }) +
@@ -258,8 +271,8 @@ function detailPanel() {
     entryContextPanel() +
     '<nav class="vault-section-nav" aria-label="This concept"><a href="#reviewed-note" data-section-title="reviewed-note-title">Reviewed note</a><a href="#my-notes" data-section-title="my-notes-title">My notes (' + notes.length + ')</a><a href="#my-corrections" data-section-title="my-corrections-title">My corrections (' + corrections.length + ')</a></nav>' +
     canonicalSection(detail) +
-    '<section id="my-notes" class="panel"><span class="eyebrow">PERSONAL ANNOTATIONS</span><h2 id="my-notes-title" tabindex="-1">My notes</h2><p>Your general notes stay yours. Edits use revision checks so an older tab cannot overwrite a newer note.</p><div class="vault-note-list">' + noteList + '</div><form id="create-note-form" class="vault-editor"><label>Add a personal note<textarea name="bodyMarkdown" maxlength="20000" placeholder="Write a concise recall cue or connection…" required></textarea></label><input type="hidden" name="anchorNoteVersionId" value="' + escape(anchor || '') + '"><button class="primary" type="submit" ' + (state.busy ? 'disabled' : '') + '>Save note</button></form></section>' +
-    '<section id="my-corrections" class="panel"><span class="eyebrow">MY CORRECTIONS</span><h2 id="my-corrections-title" tabindex="-1">My corrections</h2><p>Private overlay. The reviewed note stays as published. Your corrections are visible only to you.</p><div class="vault-note-list">' + correctionList + '</div>' + correctionComposer(detail, corrections) + '</section>' +
+    '<section id="my-notes" class="panel"><span class="eyebrow">PERSONAL ANNOTATIONS</span><h2 id="my-notes-title" tabindex="-1">My notes</h2><p>Your general notes stay yours. Edits use revision checks so an older tab cannot overwrite a newer note.</p><div class="vault-note-list">' + noteList + '</div><form id="create-note-form" class="vault-editor"><label>Add a personal note<textarea name="bodyMarkdown" maxlength="20000" placeholder="Write a concise recall cue or connection…" required></textarea></label><input type="hidden" name="anchorNoteVersionId" value="' + escape(anchor || '') + '">' + submitButton('primary', 'create-note', 'Save note') + savedFor('create-note') + '</form></section>' +
+    '<section id="my-corrections" class="panel"><span class="eyebrow">MY CORRECTIONS</span><h2 id="my-corrections-title" tabindex="-1">My corrections</h2><p>Private overlay. The reviewed note stays as published. Your corrections are visible only to you.</p>' + savedFor('create-correction', 'The reviewed note was not changed.') + '<div class="vault-note-list">' + correctionList + '</div>' + correctionComposer(detail, corrections) + '</section>' +
   '</div>';
 }
 
@@ -368,6 +381,7 @@ root.addEventListener('click', event => {
   if (target.dataset.action === 'select-concept') {
     if (state.busy) return;
     if (!window.matchMedia(VAULT_SIDE_BY_SIDE).matches) state.conceptBrowserOpen = false;
+    state.saved = null;
     loadDetail(target.dataset.conceptId, true);
   }
 
@@ -426,7 +440,7 @@ root.addEventListener('submit', event => {
       const data = new FormData(form);
       const targetType = form.dataset.targetType;
       const targetId = form.dataset.targetId;
-      state.busy = true; render();
+      state.busy = true; state.busyForm = 'create-correction'; state.saved = null; render();
       try {
         await cloud.createVaultCorrection({
           conceptId: state.selectedConceptId,
@@ -436,11 +450,11 @@ root.addEventListener('submit', event => {
         });
         drafts.clear(form);
         announce('Private correction saved. The reviewed note was not changed.');
-        state.busy = false;
+        state.busy = false; state.busyForm = null; state.saved = 'create-correction';
         await reloadVault(state.selectedConceptId);
       } catch (error) {
         reportUnexpected(error, 'create_correction');
-        state = { ...state, busy: false, error: error.code || error.message || 'vault_write_failed' };
+        state = { ...state, busy: false, busyForm: null, error: error.code || error.message || 'vault_write_failed' };
         announce(error.code === 'neural_correction_already_exists'
           ? 'A private correction already exists for this exact target. Edit the existing correction instead.'
           : 'Private correction was not saved.');
@@ -456,7 +470,7 @@ root.addEventListener('submit', event => {
       const shareCorrection = correctionAnnotationId
         ? data.get('shareCorrection') === 'on'
         : false;
-      state.busy = true; render();
+      state.busy = true; state.busyForm = 'report:' + form.dataset.targetType + ':' + form.dataset.targetId; state.saved = null; render();
       try {
         await cloud.reportContentIssue({
           conceptId: state.selectedConceptId,
@@ -471,11 +485,11 @@ root.addEventListener('submit', event => {
         announce(shareCorrection
           ? 'Possible error reported. Your correction text was shared with the report by your choice.'
           : 'Possible error reported. Your private correction was not shared.');
-        state.busy = false;
+        state.busy = false; state.busyForm = null;
         await reloadVault(state.selectedConceptId);
       } catch (error) {
         reportUnexpected(error, 'report_content_issue');
-        state = { ...state, busy: false, error: error.code || error.message || 'content_report_write_failed' };
+        state = { ...state, busy: false, busyForm: null, error: error.code || error.message || 'content_report_write_failed' };
         announce(error.code === 'learner_content_report_already_submitted'
           ? 'You already submitted this type of report for the current target version.'
           : 'The content report was not saved.');
@@ -487,7 +501,7 @@ root.addEventListener('submit', event => {
   if (form.id === 'create-note-form') {
     (async () => {
       const data = new FormData(form);
-      state.busy = true; render();
+      state.busy = true; state.busyForm = 'create-note'; state.saved = null; render();
       try {
         await cloud.createVaultAnnotation({
           conceptId: state.selectedConceptId,
@@ -496,11 +510,11 @@ root.addEventListener('submit', event => {
         });
         drafts.clear(form);
         announce('Personal note saved.');
-        state.busy = false;
+        state.busy = false; state.busyForm = null; state.saved = 'create-note';
         await reloadVault(state.selectedConceptId);
       } catch (error) {
         reportUnexpected(error, 'create_note');
-        state = { ...state, busy: false, error: error.code || error.message || 'vault_write_failed' };
+        state = { ...state, busy: false, busyForm: null, error: error.code || error.message || 'vault_write_failed' };
         announce('Note was not saved.');
         render();
       }
@@ -510,7 +524,7 @@ root.addEventListener('submit', event => {
   if (form.dataset.form === 'update-note') {
     (async () => {
       const data = new FormData(form);
-      state.busy = true; render();
+      state.busy = true; state.busyForm = 'note:' + form.dataset.annotationId; state.saved = null; render();
       try {
         await cloud.updateVaultAnnotation(
           form.dataset.annotationId,
@@ -519,11 +533,11 @@ root.addEventListener('submit', event => {
         );
         drafts.clear(form);
         announce('Personal note updated.');
-        state.busy = false;
+        state.busy = false; state.busyForm = null; state.saved = 'note:' + form.dataset.annotationId;
         await reloadVault(state.selectedConceptId);
       } catch (error) {
         reportUnexpected(error, 'update_note');
-        state = { ...state, busy: false, error: error.code || error.message || 'vault_write_failed' };
+        state = { ...state, busy: false, busyForm: null, error: error.code || error.message || 'vault_write_failed' };
         announce(error.code === 'neural_annotation_revision_conflict'
           ? 'This note changed elsewhere. Reloaded content is required before saving again.'
           : 'Note was not updated.');

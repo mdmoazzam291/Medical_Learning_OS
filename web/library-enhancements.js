@@ -4,6 +4,7 @@ import { transitionContext } from '/src/domain/content-workspace.js';
 import { libraryRouteState } from '/src/domain/library-workspaces.js';
 import { deviceCollections, selectWorkspace, addSavedView } from '/src/domain/library-workspaces.js';
 import { workspaceMarkup } from '/web/library-workspace-view.js';
+import { savedText } from '/web/feedback-states.js';
 import { escape as e, auth, request } from '/web/content-library-client.js';
 import { createCloudStudy } from '/src/adapters/cloud-study.js';
 import { cloudConfig } from '/web/cloud-config.js';
@@ -136,7 +137,7 @@ export function setupLibraryWorkspaces({ root, state, change, render, remember }
       if (name?.trim()) {
         try {
           device = storage.write({ ...device, views: addSavedView(device.views, { id: crypto.randomUUID(), name: name.trim().slice(0, 80), filters: s.filters, options: s.options, view: s.view }) });
-          root.querySelector('#library-status').textContent = storage.persistence === 'device' ? 'View saved on this device.' : 'View kept in page memory; device storage is unavailable.';
+          root.querySelector('#library-status').innerHTML = storage.persistence === 'device' ? savedText('This view is on this device.') : savedText('Kept in page memory only; device storage is unavailable.');
         } catch (error) { root.querySelector('#library-status').textContent = error.message; }
       }
     }

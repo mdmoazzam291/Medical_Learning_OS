@@ -102,9 +102,19 @@ function sheetMarkup(model) {
     '<div class="mlos-sheet-body">' + concept + pinned + yours + all + footer + '</div></section>';
 }
 
+// ADR-228: the sheet slides up when it opens and down when the user closes it. "Reduce motion"
+// skips both: the sheet then appears and goes at once.
+let sheetLeaveTimer = 0;
+const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+function hideSheetHost(host) {
+  clearTimeout(sheetLeaveTimer); sheetLeaveTimer = 0;
+  delete host.dataset.motion; host.hidden = true; host.innerHTML = '';
+}
+
 function renderSheet(focus = true) {
   let host = document.getElementById('mlos-area-sheet');
   if (!host) { host = document.createElement('div'); host.id = 'mlos-area-sheet'; document.body.append(host); }
+  if (sheetLeaveTimer) { clearTimeout(sheetLeaveTimer); sheetLeaveTimer = 0; delete host.dataset.motion; }
   const prefs = store.read();
   const model = areaMenuModel(sheetArea, { isAdmin: isAdmin(), current: identity(), visits: read(VISITS_KEY, {}), pins: prefs.pins || [], conceptId: conceptId(), conceptLabel: conceptLabel() });
   if (!model) return closeSheet(false);
@@ -121,13 +131,21 @@ function openSheet(area, opener) {
   expandBars();
   sheetArea = area; sheetOpener = opener || null; showAll = false;
   renderSheet();
+  const host = document.getElementById('mlos-area-sheet');
+  if (host && !host.hidden && !reducedMotion()) {
+    host.dataset.motion = 'enter';
+    host.addEventListener('animationend', () => { if (host.dataset.motion === 'enter') delete host.dataset.motion; }, { once: true });
+  }
 }
 
 function closeSheet(restoreFocus = true) {
   const host = document.getElementById('mlos-area-sheet');
   if (!sheetArea && !host) return;
   sheetArea = '';
-  if (host) { host.hidden = true; host.innerHTML = ''; }
+  if (host && restoreFocus && !host.hidden && !reducedMotion()) {
+    host.dataset.motion = 'leave';
+    clearTimeout(sheetLeaveTimer); sheetLeaveTimer = setTimeout(() => hideSheetHost(host), 200);
+  } else if (host) hideSheetHost(host);
   delete document.body.dataset.areaSheet;
   shell()?.querySelectorAll('.mlos-tabbar a[data-tab]').forEach(a => { a.setAttribute('aria-expanded', 'false'); a.classList.remove('mlos-tab-open'); });
   if (restoreFocus) sheetOpener?.focus?.();

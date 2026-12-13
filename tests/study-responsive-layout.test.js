@@ -6,6 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { createContext, runInContext } from 'node:vm';
 import * as learnerStates from '../web/learner-states.js';
 import * as textFormat from '../web/text-format.js';
+import * as feedbackStates from '../web/feedback-states.js';
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
 const source = (await read('web/medical.js'))
@@ -32,7 +33,7 @@ function render({ answered = false } = {}) {
     cloudConfig: {}, localStorage: {}, URL, URLSearchParams, syncStudyResume: () => {},
     location: { search: '', href: 'https://example.invalid/web/medical.html' }, history: { replaceState() {} },
     errorMonitor: { capture() {} },
-    ...learnerStates, ...textFormat
+    ...learnerStates, ...textFormat, ...feedbackStates
   });
   runInContext(source, context);
   context.testSession = structuredClone(session);
@@ -45,7 +46,7 @@ test('before answering, the question sits in one column and Check answer is in i
   const html = render();
   assert.match(html, /<form id="medical-answer-form" data-attempt-key=/);
   assert.match(html, /<div class="study-question"><div class="question-media-list"[^]*<fieldset [^>]*><legend>Synthetic responsive question<\/legend>[^]*<\/fieldset><\/div>/);
-  assert.match(html, /<div class="study-check-bar"><button class="primary" type="submit" >Check answer →<\/button><\/div>/);
+  assert.match(html, /<div class="study-check-bar"><button class="primary" type="submit">Check answer →<\/button><\/div>/);
   assert.doesNotMatch(html, /class="answer-feedback"/);
 });
 

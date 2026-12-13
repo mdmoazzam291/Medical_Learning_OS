@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { createContext, runInContext } from 'node:vm';
 import * as learnerStates from '../web/learner-states.js';
 import * as textFormat from '../web/text-format.js';
+import * as feedbackStates from '../web/feedback-states.js';
 
 const source = (await readFile(new URL('../web/medical.js', import.meta.url), 'utf8'))
   .replace(/^import .*;\n/gm, '')
@@ -29,7 +30,7 @@ function harness(cloud) {
     cloudConfig: {}, localStorage: {}, URL, URLSearchParams, syncStudyResume: () => {},
     location: { search: '', href: 'https://example.invalid/web/medical.html' }, history: { replaceState() {} },
     errorMonitor: { capture: (error, metadata) => monitored.push({ error, metadata }) },
-    ...learnerStates, ...textFormat
+    ...learnerStates, ...textFormat, ...feedbackStates
   });
   runInContext(source, context);
   context.testSession = structuredClone(session);
