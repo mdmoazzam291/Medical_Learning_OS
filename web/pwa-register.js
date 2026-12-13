@@ -44,8 +44,15 @@
       overlay.remove();
       try { localStorage.setItem(KEY, String(Date.now())); } catch {}
     };
-    const x = el('button', '✕', { position: 'absolute', top: '10px', right: '10px', background: 'transparent', color: '#fff', border: '0', minHeight: '44px', minWidth: '44px', fontSize: '1.1rem' });
+    // ADR-233: the close control draws Lucide's x (the same paths as ICONS.close in web/icons.js) at 24px,
+    // not a text glyph, so it matches the app's other close buttons. This classic script cannot import icons.js.
+    const x = el('button', '', { position: 'absolute', top: '10px', right: '10px', background: 'transparent', color: '#fff', border: '0', minHeight: '44px', minWidth: '44px', display: 'grid', placeItems: 'center' });
     x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.addEventListener('click', close);
+    const SVG = 'http://www.w3.org/2000/svg';
+    const glyph = document.createElementNS(SVG, 'svg');
+    for (const [name, value] of [['width', '24'], ['height', '24'], ['viewBox', '0 0 24 24'], ['fill', 'none'], ['stroke', 'currentColor'], ['stroke-width', '2'], ['stroke-linecap', 'round'], ['stroke-linejoin', 'round'], ['aria-hidden', 'true'], ['focusable', 'false']]) glyph.setAttribute(name, value);
+    for (const d of ['M18 6 6 18', 'm6 6 12 12']) { const path = document.createElementNS(SVG, 'path'); path.setAttribute('d', d); glyph.append(path); }
+    x.append(glyph);
     const icon = el('img', '', { width: '56px', height: '56px', borderRadius: '14px', display: 'block', margin: '0 auto 10px' });
     icon.src = '/web/icon-192.png'; icon.alt = '';
     const title = el('h2', 'Get the Medretica app', { textAlign: 'center', margin: '0 0 6px', fontSize: '1.35rem', color: '#fff' });
