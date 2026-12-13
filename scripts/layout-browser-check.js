@@ -96,7 +96,7 @@ function routeApi(page, state) {
     if (url.pathname.endsWith('/review-api/me')) return fulfill({ isAdmin: false });
     if (url.pathname.endsWith('/content-library-api/library')) return fulfill(library);
     if (path === '/progress') return fulfill({ attempts: 4, correct: 3, accuracy: 0.75, concepts: [] });
-    if (path === '/answer-confidence/calibration') return fulfill(calibration);
+    if (path === '/answer-confidence/calibration') return fulfill(state.newLearner ? { ...calibration, counted: 12, ready: false, moreNeeded: 38 } : calibration);
     if (path === '/questions') return fulfill({ questions: [question] });
     if (path === '/revision/due') return fulfill({ dueCount: 3, unseenCount: 12, items: [] });
     if (state.exam && path?.startsWith('/exam-simulator/runs/')) return fulfill(state.examRun ||= examRun());
@@ -121,6 +121,8 @@ const signedIn = () => localStorage.setItem('mlos-supabase-auth-v1', JSON.string
 const PAGES = [
   { id: 'public-home', url: '/', signedIn: false, ready: p => p.getByRole('heading', { name: 'Your Medical Learning Operating System.' }).waitFor() },
   { id: 'home', url: '/', ready: p => p.getByRole('link', { name: /^(Start \d+ min|Open Study)/ }).first().waitFor() },
+  // ADR-225: before 50 answers Home has no Confidence card, so the row below the snapshot has two cards.
+  { id: 'home-new-learner', url: '/', state: { newLearner: true }, ready: p => p.getByRole('link', { name: /^(Start \d+ min|Open Study)/ }).first().waitFor() },
   { id: 'study-question', url: '/web/medical.html?studyNow=10', ready: p => p.getByText('Question 1 of 1', { exact: false }).waitFor() },
   { id: 'study-answer', url: '/web/medical.html?studyNow=10', ready: async p => {
     await p.getByText('Question 1 of 1', { exact: false }).waitFor();
@@ -228,7 +230,19 @@ async function studyShape(page) {
       sideBySide: Boolean(question && feedback && feedback.left >= question.right - 1 && feedback.top < question.bottom),
       stacked: Boolean(question && feedback && feedback.top >= question.bottom - 1),
       questionCh: question ? Math.round(question.width / ch) : 0,
-      feedbackCh: feedback ? Math.round(feedback.width / ch) : 0
+      feedbackCh: feedback ? Math.round(feedback.width / ch) : 0,
+      // ADR-225: column widths in px, whether the one-line first option stays on one line, the stem size,
+      // whether the result label sits under the option text in a narrow column, and the progress row's box.
+      questionPx: question ? Math.round(question.width) : 0,
+      feedbackPx: feedback ? Math.round(feedback.width) : 0,
+      optionsPx: Math.round(box(document.querySelector('#medical-answer-form .options'))?.width || 0),
+      firstOptionLines: (() => { const text = document.querySelector('.study .option .option-letter')?.nextElementSibling; return text ? text.getClientRects().length : 0; })(),
+      stemPx: parseFloat(getComputedStyle(document.querySelector('.study-question legend') || document.body).fontSize),
+      labelsBelow: [...document.querySelectorAll('.study .option')].filter(o => o.querySelector('b')).map(o => {
+        const label = box(o.querySelector('b')), text = box(o.querySelector('.option-letter')?.nextElementSibling);
+        return Boolean(text) && label.top >= text.bottom - 1;
+      }),
+      progressEdges: (() => { const row = box(document.querySelector('.study-progress-bar')), card = box(document.querySelector('.panel.study')); return row && card ? [Math.round(row.left - card.left), Math.round(card.right - row.right)] : null; })()
     };
   });
 }
@@ -244,11 +258,22 @@ async function pageShape(page) {
     const explorer = document.querySelector(".cw-explorer"), main = document.querySelector(".cw-main");
     const snapshot = document.querySelector(".home-cards>.learning-snapshot");
     const topics = [...document.querySelectorAll("#nmc-results>.nmc-topic")].slice(0, 3).map(t => Math.round(box(t).top));
+    const calibrationCard = document.querySelector('.home-cards>[data-calibration="home"]');
+    const fullRow = el => visible(el) ? getComputedStyle(el).gridColumnStart === "1" && getComputedStyle(el).gridColumnEnd === "-1" : null;
+    const metrics = visible(snapshot) ? [...snapshot.querySelectorAll('.metrics>div')] : [];
+    const belowSnapshot = [...document.querySelectorAll('.home-cards>*')].filter(el => el !== snapshot && visible(el));
     return {
+      // ADR-225: the snapshot's three numbers sit side by side with readable labels; the cards below share rows.
+      snapshotMetricTops: [...new Set(metrics.map(el => Math.round(box(el).top)))].length,
+      snapshotMetrics: metrics.length,
+      snapshotLabelPx: Math.min(...metrics.map(el => parseFloat(getComputedStyle(el.querySelector('span') || el).fontSize))),
+      homeCardsBelow: belowSnapshot.length,
+      homeCardRowTops: [...new Set(belowSnapshot.map(el => Math.round(box(el).top)))].length,
+      calibrationFullRow: fullRow(calibrationCard),
       // The navigation pads the page by the top bar's height; sticky panels should start there.
       pageTop: parseFloat(getComputedStyle(document.querySelector(".mlos-app") || document.body).paddingTop) || 0,
       homeColumns: columns(document.querySelector(".home-cards")),
-      snapshotFullRow: visible(snapshot) ? getComputedStyle(snapshot).gridColumnStart === "1" && getComputedStyle(snapshot).gridColumnEnd === "-1" : null,
+      snapshotFullRow: fullRow(snapshot),
       nmcColumns: columns(document.querySelector("#nmc-results")),
       nmcTopics: topics.length,
       nmcFirstRowTops: [...new Set(topics)].length,
@@ -363,18 +388,36 @@ try {
             if (width >= 900 && !study.sideBySide) fail(where, 'from 900px the explanation should sit to the right of the question after answering');
             if (width < 900 && !study.stacked) fail(where, 'below 900px the explanation should sit below the question');
             if (width >= 900 && (study.questionCh > 71 || study.feedbackCh > 71)) fail(where, 'Study columns are ' + study.questionCh + 'ch and ' + study.feedbackCh + 'ch wide (limit 70ch)');
+            // ADR-225: on laptop and desktop each column is at least 480px and a one-line option does not wrap.
+            if (width >= 1366 && (study.questionPx < 480 || study.feedbackPx < 480)) fail(where, 'Study columns are ' + study.questionPx + 'px and ' + study.feedbackPx + 'px wide (need at least 480px each)');
+            if (width >= 1366 && study.firstOptionLines !== 1) fail(where, 'the one-line option "First synthetic option" wraps onto ' + study.firstOptionLines + ' lines');
+            if (width >= 600 && study.optionsPx < 560 && !study.labelsBelow.every(Boolean)) fail(where, 'in a ' + study.optionsPx + 'px options column the result label should sit on its own line under the option text');
           }
+          // ADR-225: the stem is no larger than the in-card heading (22px) from 600px; short screens keep 18px.
+          if (width >= 600 && height > 500 && study.stemPx > 22.5) fail(where, 'the question stem is ' + study.stemPx + 'px (cap 22px)');
+          if (study.progressEdges && study.progressEdges.some(edge => Math.abs(edge) > 1)) fail(where, 'the progress row is not aligned with the Study card (left/right offsets ' + study.progressEdges.join('px, ') + 'px)');
         }
-        if (['home', 'library', 'vault', 'nmc-topics'].includes(def.id) && !zoom) {
+        if (['home', 'home-new-learner', 'library', 'vault', 'nmc-topics'].includes(def.id) && !zoom) {
           const shape = await pageShape(page);
           row.shape = shape;
           const cols = width < 600 ? 1 : width < 1280 ? 2 : 3;
-          if (def.id === 'home') {
-            if (shape.homeColumns !== cols) fail(where, 'Home cards are in ' + shape.homeColumns + ' column(s); expected ' + cols);
-            if (cols === 2 && !shape.snapshotFullRow) fail(where, 'with two columns the learning snapshot should take the full row');
-            const lines = await page.locator('[data-calibration="home"] li').count();
-            if (lines !== 3) fail(where, 'the confidence card should show 3 levels (got ' + lines + ')');
-            else await page.locator('[data-calibration="home"]').screenshot({ path: join(outDir, 'calibration-home-' + name + '.png'), animations: 'disabled' });
+          if (def.id.startsWith('home')) {
+            // ADR-225 (amends ADR-217): the snapshot is a full-width strip of three numbers side by side at every
+            // width; below it, Confidence, NeuralVault and Exams share one row from 1280px (two cards: a row of two).
+            const withConfidence = def.id === 'home';
+            const expected = width < 600 ? 1 : width < 1280 ? 2 : withConfidence ? 3 : 2;
+            if (shape.homeColumns !== expected) fail(where, 'Home cards are in ' + shape.homeColumns + ' column(s); expected ' + expected);
+            if (!shape.snapshotFullRow) fail(where, 'the learning snapshot should take the full row');
+            if (shape.snapshotMetrics !== 3 || shape.snapshotMetricTops !== 1) fail(where, 'the snapshot\'s three numbers should sit side by side (' + shape.snapshotMetrics + ' numbers on ' + shape.snapshotMetricTops + ' row(s))');
+            if (shape.snapshotLabelPx < 13.5) fail(where, 'snapshot labels are ' + shape.snapshotLabelPx + 'px (need at least 14px)');
+            if (shape.homeCardsBelow !== (withConfidence ? 3 : 2)) fail(where, 'Home shows ' + shape.homeCardsBelow + ' card(s) below the snapshot; expected ' + (withConfidence ? 3 : 2));
+            if (width >= 1280 && shape.homeCardRowTops !== 1) fail(where, 'from 1280px the cards below the snapshot should share one row (' + shape.homeCardRowTops + ' rows)');
+            if (withConfidence && expected === 2 && !shape.calibrationFullRow) fail(where, 'with two columns the Confidence card should take its own row');
+            if (withConfidence) {
+              const lines = await page.locator('[data-calibration="home"] li').count();
+              if (lines !== 3) fail(where, 'the confidence card should show 3 levels (got ' + lines + ')');
+              else await page.locator('[data-calibration="home"]').screenshot({ path: join(outDir, 'calibration-home-' + name + '.png'), animations: 'disabled' });
+            } else if (await page.locator('[data-calibration="home"]').count()) fail(where, 'the Confidence card should not show before 50 answers');
           }
           if (def.id === 'nmc-topics') {
             if (shape.nmcColumns !== cols) fail(where, 'NMC topic cards are in ' + shape.nmcColumns + ' column(s); expected ' + cols);
@@ -404,6 +447,25 @@ try {
           if (sheet && !exam?.jump) fail(where, 'on a phone the Exam "Questions" button should stay in view (' + JSON.stringify(exam) + ')');
           if (!sheet && !exam?.navigator) fail(where, 'on tablet and desktop the Exam question navigator should stay in view (' + JSON.stringify(exam) + ')');
           if (exam && exam.questionCh > 71) fail(where, 'the Exam question is ' + exam.questionCh + 'ch wide (limit 70ch)');
+        }
+        // ADR-225: plain zeros everywhere. Body text, the Study Now time chips and the calibration lines on Home
+        // and Account use "MLOS Digits"; the Exam timer keeps fixed-width digits.
+        if (['home', 'account', 'exam-active'].includes(def.id) && (name === 'phone-portrait' || name === 'desktop')) {
+          const digits = await page.evaluate(() => {
+            const family = el => el ? getComputedStyle(el).fontFamily : null;
+            const timer = document.querySelector('.exam-timer strong');
+            let timerSame = null;
+            if (timer) {
+              const width = text => { const copy = timer.cloneNode(false); copy.textContent = text; timer.after(copy); const w = copy.getBoundingClientRect().width; copy.remove(); return w; };
+              timerSame = Math.abs(width('00:00') - width('11:11')) < 0.5;
+            }
+            return { body: family(document.body), chip: family(document.querySelector('.duration-options button')), calibration: family(document.querySelector('[data-calibration] li')),
+              timer: family(timer), timerNumeric: timer ? getComputedStyle(timer).fontVariantNumeric : null, timerSame };
+          });
+          row.digits = digits;
+          const required = def.id === 'home' ? ['body', 'chip', 'calibration'] : def.id === 'account' ? ['body', 'calibration'] : ['body', 'timer'];
+          for (const key of required) if (!/^"?MLOS Digits"?,/.test(digits[key] || '')) fail(where, key + ' does not use MLOS Digits (' + digits[key] + ')');
+          if (def.id === 'exam-active' && (!/tabular-nums/.test(digits.timerNumeric || '') || !digits.timerSame)) fail(where, 'the Exam timer should keep fixed-width digits (' + digits.timerNumeric + ', same width ' + digits.timerSame + ')');
         }
         if (name === 'phone-landscape') {
           const type = await shortHeightType(page);
@@ -473,7 +535,8 @@ try {
     await context.close();
   }
 
-  // ADR-222: question text draws 0-9 from a system font ("MLOS Digits"); navigation and progress do not.
+  // ADR-222, widened by ADR-225: every digit is drawn from a system font ("MLOS Digits" is first in --font),
+  // question text, progress line and answer outcome included.
   // Screenshots of the owner's three examples in Study, phone and desktop, light and dark (sheet-study-digits).
   {
     const shots = [];
@@ -503,8 +566,7 @@ try {
             };
           });
           if (fonts.appearance !== theme) fail(where, 'page is in ' + fonts.appearance + ' appearance, not ' + theme);
-          for (const key of ['stem', 'option', 'explanation']) if (!/^"?MLOS Digits"?,/.test(fonts[key] || '')) fail(where, key + ' does not use MLOS Digits (' + fonts[key] + ')');
-          for (const key of ['progress', 'outcome']) if (/MLOS Digits/.test(fonts[key] || '')) fail(where, key + ' should keep the interface font (' + fonts[key] + ')');
+          for (const key of ['stem', 'option', 'explanation', 'progress', 'outcome']) if (!/^"?MLOS Digits"?,/.test(fonts[key] || '')) fail(where, key + ' does not use MLOS Digits (' + fonts[key] + ')');
           if (!fonts.digitFaces.some(f => f.endsWith(':loaded'))) fail(where, 'no system font was found for MLOS Digits (' + fonts.digitFaces.join(', ') + '); zeros stay slashed');
           report.push({ page: 'study-digits', size: name, theme, width, height, digitFaces: fonts.digitFaces });
           const file = join(outDir, 'study-digits-' + name + '-' + theme + '.png');
@@ -519,7 +581,7 @@ try {
     if (shots.length) {
       const sheet = await browser.newPage({ viewport: { width: 1800, height: 600 } });
       const tiles = await Promise.all(shots.map(async s => '<figure><img src="data:image/png;base64,' + (await readFile(s.file)).toString('base64') + '"><figcaption>' + s.name + ' ' + s.width + '×' + s.height + '</figcaption></figure>'));
-      await sheet.setContent('<!doctype html><style>body{margin:0;padding:12px;font:14px system-ui;background:#e9ece8}h1{font-size:16px;margin:0 0 8px}main{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}figure{margin:0;background:#fff;padding:6px;border-radius:6px}img{display:block;height:520px;width:auto;border:1px solid #ccc}figcaption{margin-top:4px}</style><h1>study-digits: 10 ng/mL, &gt;200 ng/mL, SpO2 90% (ADR-222)</h1><main>' + tiles.join('') + '</main>');
+      await sheet.setContent('<!doctype html><style>body{margin:0;padding:12px;font:14px system-ui;background:#e9ece8}h1{font-size:16px;margin:0 0 8px}main{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}figure{margin:0;background:#fff;padding:6px;border-radius:6px}img{display:block;height:520px;width:auto;border:1px solid #ccc}figcaption{margin-top:4px}</style><h1>study-digits: 10 ng/mL, &gt;200 ng/mL, SpO2 90% (ADR-222, ADR-225)</h1><main>' + tiles.join('') + '</main>');
       await sheet.screenshot({ path: join(outDir, 'sheet-study-digits.png'), fullPage: true });
       await sheet.close();
     }
@@ -548,4 +610,4 @@ if (failures.length) {
   console.error('Layout check failed:\n- ' + failures.join('\n- '));
   process.exit(1);
 }
-console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study above the fold at 844×390, Study columns, question digits (ADR-222), confidence calibration on Home and Account (ADR-223), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);
+console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study above the fold at 844×390, Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);

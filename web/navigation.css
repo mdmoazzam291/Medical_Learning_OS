@@ -16,7 +16,7 @@
 }
 :root[data-palette="lavender_precision"] {
  --bg:#DBD8E9;--sidebar:#FFFFFF;--surface:#FFFFFF;--card:#F7F7F7;
- --ink:#202020;--muted:#626262;--line:#ECECEC;--soft:#E1DDF8;
+ --ink:#202020;--muted:#5A5A5A;--line:#ECECEC;--soft:#E1DDF8;
  --forest:#373737;--accent:#493D82;--brand-accent:#9688E6;--active:#9589E8;
  --hero:linear-gradient(180deg,#978BE3 0%,#A297E9 20%,#B3ABEC 55%,#B9B3EE 78%,#CBC4F0 100%);
  --mint-fade:linear-gradient(135deg,#F7F7F7 0%,#FFFFFF 100%);
@@ -54,7 +54,7 @@
 .mlos-app .hero p,.mlos-app .hero small,.mlos-app .hero .eyebrow{color:var(--ink)}
 .mlos-app :focus-visible{outline-color:var(--accent)}
 .mlos-icon{width:21px;height:21px;flex-shrink:0;display:block}
-.mlos-header{position:fixed;top:0;left:0;right:0;height:72px;min-height:72px;padding:0 24px;display:flex;flex-wrap:nowrap;gap:24px;background:var(--surface);z-index:30;font:inherit;letter-spacing:0;border-bottom:1px solid var(--line)}
+.mlos-header{position:fixed;top:0;left:0;right:0;height:72px;min-height:72px;padding:0 24px;display:flex;flex-wrap:nowrap;gap:24px;background:var(--surface);z-index:var(--z-header);font:inherit;letter-spacing:0;border-bottom:1px solid var(--line)}
 .mlos-brand{display:flex;align-items:center;gap:10px;white-space:nowrap;text-decoration:none;font-weight:650;font-size:1rem;flex-shrink:0}
 .mlos-brand-mark{background:var(--soft);color:var(--accent);border-radius:11px;width:36px;height:36px;display:grid;place-items:center;font:26px Georgia,serif}
 .mlos-brand-short{display:none}
@@ -412,7 +412,7 @@ body[data-nav-collapsed=true] .mlos-nav-pill{position:fixed;left:50%;bottom:calc
 #mlos-area-sheet[hidden]{display:none}
 .mlos-sheet-backdrop{position:fixed;left:0;right:0;top:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:44;border:0;padding:0;background:rgba(10,20,16,.4);cursor:default}
 /* biome-ignore lint/suspicious/noDuplicateProperties: 100vh is the fallback for browsers without dvh. */
-.mlos-sheet{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:column;max-height:calc(100dvh - 150px);background:var(--surface);color:var(--ink);border-radius:22px 22px 0 0;box-shadow:0 -12px 32px rgba(0,0,0,.2)}
+.mlos-sheet{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:var(--z-sheet);display:flex;flex-direction:column;max-height:calc(100dvh - 150px);background:var(--surface);color:var(--ink);border-radius:22px 22px 0 0;box-shadow:0 -12px 32px rgba(0,0,0,.2)}
 .mlos-sheet-head{flex-shrink:0;padding:8px 16px 10px;border-bottom:1px solid var(--line)}
 .mlos-sheet-grip{display:block;width:40px;height:5px;margin:0 auto 8px;border-radius:3px;background:var(--line)}
 .mlos-sheet-head>div{display:flex;align-items:center;gap:8px}

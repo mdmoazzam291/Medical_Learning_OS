@@ -9,6 +9,9 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-13 — Visual recheck fixes and plain zeros everywhere (ADR-225, Claude)
+- Section 0 of the owner's visual brief, one PR. Every digit on every page now comes from a system font (no slashed zero), letters stay Atkinson. Study's answered columns use the full ADR-216 width (an old 850px cap is scoped out), the stem is capped at 22px from 600px, result labels move under the option text in columns under 560px, and the progress row lines up with the card. Lavender muted text is 4.93:1 on the page background. Home's snapshot is a full-width strip of three numbers with the cards below it in one row. Named z-index layers and a ratchet test stop z-index, `!important` and hex colours from growing.
+- Waits for the owner's go-ahead to merge (ADR-225 amends ADR-222 and ADR-153). Open for the owner: the stem size reading (22px, not the 28px page h2 token).
 ## 2026-12-13 — Agents may merge low-risk pull requests on the owner's standing approval (ADR-224, Claude)
 - Owner brief item E, docs only. AGENTS.md gains a low-risk merge rule: a pull request that changes only `web/*.css`, `docs/**`, or tests and browser checks for those files may be merged by an agent after CI passes, Claude's review comment ending "Reviewed: OK to merge" and the owner's standing approval for that brief. Everything else still needs the owner's go-ahead naming the pull request.
 - Takes effect only when the owner merges it. The agent's readings (skipped CI jobs, mixed pull requests, what counts as standing approval) are listed in ADR-224 for the owner to confirm.

@@ -3,12 +3,12 @@
    Loaded last on every page so it settles conflicts between older sheets. */
 @font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url("/web/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2")}
 @font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url("/web/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2")}
-/* ADR-222 (owner 2026-12-13, "SYSTEM DIGITS"): Atkinson Hyperlegible has only a slashed zero, which
-   reads like a "not allowed" sign in lab values ("10 ng/mL", "SpO2 90%"). "MLOS Digits" takes only the
-   digits 0-9 from a font already on the device (nothing is downloaded); every other character, including
-   O, I, l and 1-like letters, still comes from Atkinson. If none of these fonts exists, the face is skipped
-   and Atkinson draws the digits as before. Used only for question and teaching text, never navigation,
-   stats or timers (those keep ADR-155's system face or Atkinson). */
+/* ADR-222 (owner 2026-12-13, "SYSTEM DIGITS"), widened by ADR-225 (owner 2026-12-13, "Do best"): Atkinson
+   Hyperlegible has only a slashed zero, which reads like a "not allowed" sign in lab values ("10 ng/mL",
+   "SpO2 90%"). "MLOS Digits" takes only the digits 0-9 from a font already on the device (nothing is
+   downloaded); every other character, including O, I, l and 1-like letters, still comes from Atkinson.
+   It is first in --font, so every digit on every page is plain. If none of these fonts exists, the face is
+   skipped and Atkinson draws the digits as before. Large stats keep ADR-155's system face. */
 @font-face{font-family:"MLOS Digits";font-style:normal;font-weight:400;unicode-range:U+0030-0039;src:local("Arial"),local("ArialMT"),local("Helvetica Neue"),local("HelveticaNeue"),local("Roboto"),local("Roboto-Regular"),local("Roboto Regular"),local("Segoe UI"),local("SegoeUI"),local("Liberation Sans"),local("LiberationSans"),local("DejaVu Sans"),local("DejaVuSans")}
 @font-face{font-family:"MLOS Digits";font-style:normal;font-weight:700;unicode-range:U+0030-0039;src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Segoe UI Bold"),local("SegoeUI-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold"),local("DejaVu Sans Bold"),local("DejaVuSans-Bold")}
 
@@ -24,9 +24,13 @@
    Type and spacing are fluid between 390px and 1280–1440px, so they need no breakpoints.
    Wide screens get more columns, never longer lines: reading text stays within --measure. */
 :root{
-  --font:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  /* ADR-222: question and teaching text only. */
-  --font-question:"MLOS Digits",var(--font);
+  /* ADR-225: "MLOS Digits" first, so digits are plain everywhere and letters stay Atkinson. */
+  --font:"MLOS Digits","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  /* ADR-225: named layers. New z-index values use these; the values match the layers already in use. */
+  --z-header:30;
+  --z-toast:35;
+  --z-sheet:45;
+  --z-dialog:60;
   --measure:70ch;
   --container:1440px;
   /* Type: body 16→18px, h1 24→36px, h2 20→28px (390px → 1280px wide); small text never below 14px. */
@@ -130,7 +134,7 @@ a.text-button,.study-entry-topbar a,.vault-topbar a,.library-intro+p a,.workspac
 /* ADR-154 — Phone: "Search & filters" opens as a bottom sheet over the page,
    so concept notes are not pushed down. Tap the sheet's header to close. */
 @media (max-width:599.98px){
-  details.cw-filter-disclosure[open]{position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:80dvh;overflow:auto;margin:0;background:var(--surface);border-radius:18px 18px 0 0;border:1px solid var(--line);padding:0 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -12px 32px rgba(0,0,0,.18)}
+  details.cw-filter-disclosure[open]{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-dialog);max-height:80dvh;overflow:auto;margin:0;background:var(--surface);border-radius:18px 18px 0 0;border:1px solid var(--line);padding:0 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -12px 32px rgba(0,0,0,.18)}
   details.cw-filter-disclosure[open]>summary{position:sticky;top:0;z-index:1;background:var(--surface);font-weight:700;justify-content:space-between}
   details.cw-filter-disclosure[open]>summary::after{content:"Done";margin-left:auto;padding:6px 14px;border-radius:999px;background:var(--forest);color:var(--surface);font-size:.875rem}
   details.cw-filter-disclosure[open]>summary{display:flex;align-items:center}
@@ -144,9 +148,6 @@ a.text-button,.study-entry-topbar a,.vault-topbar a,.library-intro+p a,.workspac
   .cw-toolbar>span{display:none}
 }
 
-/* ADR-222: question stems, options, teaching and explanation text draw 0-9 from a system font (no slashed zero).
-   Study, Exam, the recalled-question pilot and the review console; not the answer outcome, navigation, stats or timers. */
-.study-question legend,.study-question .option,.study .explanation,.exam-question legend,.exam-question .option,.rq-stem,.rq-option,.rq-feedback,.review-stem,.review-options{font-family:var(--font-question)}
 /* ADR-155: large stat numbers use the system face — Atkinson's slashed zero reads as a "not allowed" sign at display sizes. */
 .metrics strong,.schedule-count,.stat-value{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 /* Global chrome cleanup (2026-12-02): hide legacy duplicate in-page nav rows when
@@ -316,16 +317,15 @@ body.mlos-app[data-admin-workspace="true"]{--page-top:108px}
 .card-grid>*{margin:0;min-width:0}
 @media (min-width:600px){.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1280px){.card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-/* Home: snapshot, NeuralVault and Exams. With two columns the snapshot takes the full row. */
+/* Home (ADR-225, amends ADR-217): the snapshot is a full-width strip of three numbers above the cards
+   at every width; Confidence (after 50 answers), NeuralVault and Exams share the row below it. */
 .home-cards{margin:0 0 var(--space-gap)}
-@media (min-width:600px) and (max-width:1279.98px){.home-cards>.learning-snapshot{grid-column:1 / -1}}
-/* From 1280px the snapshot is one of three cards (ADR-217): its three numbers stack as rows
-   (number beside its label) instead of squeezing into three narrow columns with wrapped labels. */
-@media (min-width:1280px){
-  .home-cards>.learning-snapshot .metrics{grid-template-columns:minmax(0,1fr);gap:12px}
-  .home-cards>.learning-snapshot .metrics>div{display:flex;align-items:baseline;gap:12px;padding:0;border:0}
-  .home-cards>.learning-snapshot .metrics span{margin-top:0}
-}
+.home-cards>.learning-snapshot{grid-column:1 / -1}
+/* 600–1279px: two columns. With the Confidence card there are three cards below the strip, so
+   Confidence takes its own full row and NeuralVault and Exams share the next. */
+@media (min-width:600px) and (max-width:1279.98px){.home-cards>[data-calibration="home"]{grid-column:1 / -1}}
+/* From 1280px: three cards in one row of three, or two cards in one row of two. */
+@media (min-width:1280px){.home-cards:not(:has(>[data-calibration="home"])){grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* NMC Topics: topic cards in a grid; a card's references follow the card's own width. */
 #nmc-results{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-gap);align-items:start;margin:.6rem 0}
 #nmc-results>*{margin:0;min-width:0}
@@ -415,7 +415,7 @@ body.mlos-app[data-admin-workspace="true"]{--page-top:108px}
 
 /* Review fixes (13 Dec 2026) */
 /* Skip link: above the fixed header (z-index 30) when focused. */
-.skip:focus{z-index:60}
+.skip:focus{z-index:var(--z-dialog)}
 /* One weight for card and section headings: the font loads 400 and 700 only. */
 .hero h2,.vault-reading h2,.study-entry-card h2{font-weight:700}
 /* Answered options: unpicked ones fade by colour only; a dashed edge read as disabled. */
@@ -430,3 +430,24 @@ body.mlos-app[data-admin-workspace="true"]{--page-top:108px}
 }
 /* ADR-223: confidence calibration sentences (Account record and Home card) */
 .calibration-record{margin-top:16px}.calibration-record h3{margin:0 0 8px}.calibration-list{margin:8px 0;padding-left:20px}.calibration-list li{margin:4px 0;max-width:70ch}
+
+/* ADR-225 — Recheck fixes (visual brief section 0, 13 Dec 2026).
+   Study: the old .study{max-width:850px} in styles.css capped the card inside the ADR-216 page width,
+   so each answered column was about 370px at 1920px. The card now takes the page width; the progress
+   row above it then spans the same box. */
+.study-active-page .panel.study{max-width:none;margin-inline:0}
+/* The stem was 28px next to 16px options on tablet and desktop. It now matches the phone stem and the
+   in-card heading size (22px), so the question and its options read as one unit. Short screens keep
+   their 18px cap (ADR-214). */
+@media (min-width:600px) and (min-height:500.02px){.study legend{font-size:min(var(--text-h2),1.375rem)}}
+/* "✓ Correct answer" / "✗ Your answer" go on their own line under the option text whenever the options
+   column is narrower than 560px, as on phones; the label lines up with the option text. */
+#medical-answer-form .options{container-type:inline-size}
+@media (min-width:600px){
+  @container (max-width:560px){
+    #medical-app .option{flex-wrap:wrap;row-gap:2px}
+    /* Radio 18px + 14px gap + letter (1.25rem + .35rem) + 14px gap. */
+    #medical-app .option b{flex:1 0 100%;margin-left:0;padding-left:calc(18px + 1.6rem + 28px);white-space:normal}
+  }
+}
+
