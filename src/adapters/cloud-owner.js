@@ -69,6 +69,7 @@ export function createCloudOwner({ projectUrl, apiUrl = projectUrl, publishableK
     releaseRecalled(questionVersionIds, confirm) { return request('/nmc-preview/recalled-questions/release', { method: 'POST', body: { questionVersionIds, confirm } }); },
     undoRecalledRelease(questionVersionId) { return request('/nmc-preview/recalled-questions/undo-release', { method: 'POST', body: { questionVersionId } }); },
     recalledCheck(input) { return request('/nmc-preview/recalled-questions/check', { method: 'POST', body: input }); },
+    recalledExplanationClearance(input) { return request('/nmc-preview/recalled-questions/explanation-clearance', { method: 'POST', body: input }); },
     recalledHistory(questionId) { return request('/nmc-preview/recalled-questions/history?id=' + encodeURIComponent(questionId)); },
     recalledImageFlag(input) { return request('/nmc-preview/recalled-images/flag', { method: 'POST', body: input }); },
     recalledImageStatus() { return request('/nmc-preview/recalled-images'); },

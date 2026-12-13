@@ -1,7 +1,7 @@
 // ADR-199: Admin-only recalled PYQ pilot. Upload checked question documents; list by subject; read one.
 // Nothing here reaches learners or the published catalogue.
 import { validateRecalledQuestion, RecalledQuestionError } from '../domain/recalled-question.js';
-import { promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck, releaseRecalledQuestions, undoRecalledRelease, recalledReleaseQueue } from '../adapters/d1-recalled-release.js';
+import { promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck, releaseRecalledQuestions, undoRecalledRelease, recalledReleaseQueue, setExplanationClearance } from '../adapters/d1-recalled-release.js';
 import { setImageFlag, imageFlagged, flaggedImagePaths, RecalledImageFlagError } from '../adapters/d1-recalled-image-flags.js';
 import { checkImageUpload, objectKey, MAX_IMAGE_BYTES, newImagePath, sniffImageType } from '../domain/recalled-images.js';
 
@@ -142,6 +142,17 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
       if (e instanceof RecalledReleaseError) fail(e.code === 'recalled_check_not_found' ? 404 : e.code === 'recalled_check_stale' ? 409 : 400, e.code);
       if (e?.status) throw e;
       fail(503, 'recalled_check_unavailable');
+    }
+  }
+  // ADR-220: the signed-in Admin's own clearance of a third-party or unknown explanation on the current version.
+  if (sub === '/recalled-questions/explanation-clearance' && request.method === 'POST') {
+    const body = await jsonBody(request, 4096);
+    if (!body || !['clearance,questionVersionId', 'clearance,note,questionVersionId'].includes(Object.keys(body).sort().join())) fail(400, 'recalled_explanation_clearance_invalid');
+    try { return respond(200, await setExplanationClearance(db, { ...body, actor, now })); }
+    catch (e) {
+      if (e instanceof RecalledReleaseError) fail(e.code === 'recalled_explanation_clearance_not_found' ? 404 : e.code === 'recalled_explanation_clearance_stale' ? 409 : 400, e.code);
+      if (e?.status) throw e;
+      fail(503, 'recalled_explanation_clearance_unavailable');
     }
   }
   // ADR-204: release tray. Release needs the owner's check on that exact version; undo within 10 minutes.

@@ -251,7 +251,7 @@ function recalledEditSheet(receipt) {
     '<button type="button" class="secondary" data-action="recalled-check" data-qv="' + escape(d.questionVersionId) + '" data-checked="' + (!check.checked) + '"' + (state.checkBusy ? ' disabled' : '') + '>' + (check.checked ? 'Remove my check' : "I've checked this version") + '</button>' +
     ' <button type="button" class="text-button" data-action="recalled-history" data-question-id="' + escape(d.questionId) + '">Version history</button>' +
     (history ? '<ol class="recalled-history">' + history.map(v => '<li>Version ' + escape(v.version) + ' · ' + escape(v.status === 'admin_preview' ? 'current (Admin preview)' : v.status) + ' · ' + escape(v.reason) + '</li>').join('') + '</ol>' : '') + '</div>';
-  return checkBlock + recalledImageFlags(d) + '<details class="recalled-edit"' + (state.editOpen ? ' open' : '') + '><summary>Edit this question (Admin)</summary>' +
+  return checkBlock + recalledExplanationClearance(d) + recalledImageFlags(d) + '<details class="recalled-edit"' + (state.editOpen ? ' open' : '') + '><summary>Edit this question (Admin)</summary>' +
     '<form id="recalled-edit-form" data-question-id="' + escape(d.questionId) + '" data-version="' + escape(d.version) + '">' +
     '<p class="muted">Saves version ' + escape(d.version + 1) + ' for Admin preview. Learners see nothing until you release it.</p>' +
     field('Question', 'stem', d.stem, 4) +
@@ -260,10 +260,35 @@ function recalledEditSheet(receipt) {
     field('Key point', 'keyPoint', d.keyPoint, 2) + field('Why the answer is right', 'whyCorrect', d.whyCorrect, 2) +
     d.options.map(o => field('Why ' + escape(o.optionId.toUpperCase()) + ' is wrong (leave empty for the key)', 'why:' + o.optionId, why.get(o.optionId), 2)).join('') +
     field('Explanation', 'explanation', d.explanation, 6) +
+    explanationSourceFields(d.explanationSource) +
     '<label>Task type<select name="taskType">' + TASK_TYPES.map(([v, l]) => '<option value="' + v + '"' + ((d.taskType || '') === v ? ' selected' : '') + '>' + escape(l) + '</option>').join('') + '</select></label>' +
     '<label>Reason for the change (one line, required)<input name="reason" required minlength="10" maxlength="300"></label>' +
     '<button class="primary" type="submit"' + (state.editBusy ? ' disabled' : '') + '>Save new version</button>' +
     (state.editError ? '<p role="alert">' + escape(state.editError) + '</p>' : '') + '</form></details>';
+}
+
+// ADR-220: where the explanation came from (Admin only; learners see nothing new). Third-party and unknown sources
+// block release until the owner marks this version "explanation rewritten" or "permission recorded".
+const SOURCE_KINDS = [['unknown', 'Unknown'], ['owner-written', 'Written by me'], ['ai-drafted', 'AI draft'], ['third-party', 'Third party (book, site, coaching platform)']];
+const sourceKind = src => SOURCE_KINDS.some(([v]) => v === src?.kind) ? src.kind : 'unknown';
+function explanationSourceFields(src) {
+  const kind = sourceKind(src);
+  const input = (label, name, value, max) => '<label>' + label + '<input name="' + name + '" maxlength="' + max + '" value="' + escape(value || '') + '"></label>';
+  return '<fieldset class="recalled-source"><legend>Where the explanation came from</legend>' +
+    '<label>Source<select name="sourceKind">' + SOURCE_KINDS.map(([v, l]) => '<option value="' + v + '"' + (kind === v ? ' selected' : '') + '>' + escape(l) + '</option>').join('') + '</select></label>' +
+    input('Name (optional)', 'sourceName', src?.name, 120) + input('Link (optional, https)', 'sourceUrl', src?.url, 500) + input('Note (optional)', 'sourceNote', src?.note, 300) + '</fieldset>';
+}
+const CLEARANCE_TEXT = { explanation_rewritten: 'You marked the explanation as rewritten', permission_recorded: 'You recorded permission to use the explanation' };
+function recalledExplanationClearance(d) {
+  const kind = sourceKind(d.explanationSource);
+  const label = SOURCE_KINDS.find(([v]) => v === kind)[1];
+  if (kind === 'owner-written' || kind === 'ai-drafted') return '<div class="recalled-source-status"><p>Explanation source: <strong>' + escape(label) + '</strong>.</p></div>';
+  const saved = state.explanationClearance?.questionVersionId === d.questionVersionId ? state.explanationClearance : (d.explanationClearance || { clearance: null });
+  const busy = state.clearanceBusy ? ' disabled' : '';
+  const btn = (value, text) => '<button type="button" class="secondary" data-action="recalled-clearance" data-qv="' + escape(d.questionVersionId) + '" data-clearance="' + value + '"' + busy + '>' + text + '</button>';
+  return '<div class="recalled-source-status"><p>Explanation source: <strong>' + escape(label) + '</strong>' + (d.explanationSource?.name ? ' (' + escape(d.explanationSource.name) + ')' : '') + '. ' +
+    (saved.clearance ? escape(CLEARANCE_TEXT[saved.clearance]) + (saved.note ? ': ' + escapeText(saved.note) : '') + '.' : 'Optional: note whether you rewrote the explanation or have permission. This never blocks release.') + '</p>' +
+    (saved.clearance ? btn('none', 'Remove mark') : '<label>Note (optional)<input data-clearance-note maxlength="300"></label> ' + btn('explanation_rewritten', 'Explanation rewritten') + ' ' + btn('permission_recorded', 'Permission recorded')) + '</div>';
 }
 
 // ADR-206/207: per-image "needs replacing" flag, replacement (any image type), and adding or removing images.
@@ -896,7 +921,7 @@ async function sendQuestionReport(form) {
   state.reporting = false; render();
 }
 
-const EDIT_ERRORS = { recalled_edit_stale: 'Someone saved a newer version. Reload the question and edit again.', recalled_edit_no_change: 'Nothing changed.', recalled_edit_reason_invalid: 'Give a one-line reason of 10–300 characters.', recalled_edit_not_editable: 'This question can no longer be edited here.', recalled_edit_image_flagged: 'That image is marked needs replacing; replace it first.', recalled_edit_images_invalid: 'At most 6 images each for question and explanation.', recalled_image_type_mismatch: 'Use a JPEG, PNG, WebP or GIF file.', recalled_image_size_invalid: 'The file must be 5 MB or smaller.' };
+const EDIT_ERRORS = { recalled_edit_stale: 'Someone saved a newer version. Reload the question and edit again.', recalled_edit_no_change: 'Nothing changed.', recalled_edit_reason_invalid: 'Give a one-line reason of 10–300 characters.', recalled_edit_not_editable: 'This question can no longer be edited here.', recalled_edit_image_flagged: 'That image is marked needs replacing; replace it first.', recalled_edit_images_invalid: 'At most 6 images each for question and explanation.', recalled_image_type_mismatch: 'Use a JPEG, PNG, WebP or GIF file.', recalled_image_size_invalid: 'The file must be 5 MB or smaller.', recalled_edit_explanation_source_invalid: 'Check the explanation source: a link must start with https:// and each field fits on one line.' };
 async function saveRecalledEdit(form) {
   if (state.editBusy) return;
   const data = new FormData(form);
@@ -906,7 +931,8 @@ async function saveRecalledEdit(form) {
   const changes = {
     stem: val('stem'), explanation: val('explanation'), answerOptionId: key, keyPoint: orNull('keyPoint'), whyCorrect: orNull('whyCorrect'), taskType: val('taskType') || null,
     options: [...form.querySelectorAll('[name^="option:"]')].map(i => ({ optionId: i.name.slice(7), text: i.value })),
-    distractors: [...form.querySelectorAll('[name^="why:"]')].map(i => ({ option: i.name.slice(4), whyWrong: i.value })).filter(x => x.option !== key && x.whyWrong.trim())
+    distractors: [...form.querySelectorAll('[name^="why:"]')].map(i => ({ option: i.name.slice(4), whyWrong: i.value })).filter(x => x.option !== key && x.whyWrong.trim()),
+    explanationSource: { kind: val('sourceKind') || 'unknown', name: orNull('sourceName')?.trim() ?? null, url: orNull('sourceUrl')?.trim() ?? null, note: orNull('sourceNote')?.trim() ?? null }
   };
   state.editBusy = true; state.editError = null; state.editOpen = true; render();
   try {
@@ -941,6 +967,21 @@ async function toggleRecalledCheck(button) {
   }
   state.checkBusy = false; render();
 }
+// ADR-220: the Admin's own clearance of a third-party or unknown explanation on this version.
+async function setExplanationClearance(button) {
+  if (state.clearanceBusy) return;
+  const clearance = button.dataset.clearance === 'none' ? null : button.dataset.clearance;
+  const note = button.closest('.recalled-source-status')?.querySelector('[data-clearance-note]')?.value.trim() || null;
+  state.clearanceBusy = true; render();
+  try {
+    const r = await owner.recalledExplanationClearance(clearance && note ? { questionVersionId: button.dataset.qv, clearance, note } : { questionVersionId: button.dataset.qv, clearance });
+    state.explanationClearance = { questionVersionId: r.questionVersionId, clearance: r.clearance, note: r.note };
+    announce(r.clearance ? 'Marked.' : 'Mark removed.');
+  } catch (error) {
+    announce(error.code === 'recalled_explanation_clearance_stale' ? 'A newer version exists. Reload the question.' : 'Not saved (' + (error.code || 'error') + ').');
+  }
+  state.clearanceBusy = false; render();
+}
 async function loadRecalledHistory(button) {
   try { const h = await owner.recalledHistory(button.dataset.questionId); state.recalledHistory = { questionId: h.questionId, versions: h.versions }; }
   catch (error) { announce('History unavailable (' + (error.code || 'error') + ').'); }
@@ -965,6 +1006,7 @@ root.addEventListener('click', event => {
   if (target.dataset.action === 'zoom-media') { openMediaViewer(target.closest('figure')?.querySelector('img')); return; }
   if (target.dataset.action === 'recalled-check') { toggleRecalledCheck(target); return; }
   if (target.dataset.action === 'recalled-history') { loadRecalledHistory(target); return; }
+  if (target.dataset.action === 'recalled-clearance') { setExplanationClearance(target); return; }
   if (target.dataset.action === 'recalled-image-flag') { toggleImageFlag(target); return; }
   if (target.dataset.action === 'recalled-image-remove') { removeImage(target); return; }
   if (target.dataset.action === 'browse-questions') {

@@ -1,6 +1,8 @@
 // PR B step 1 (ADR-202): the owner's edit of an Admin-preview recalled question becomes a new question version.
 // Pure: no database, UI or provider code. Concept links, tags and images are carried over unchanged here.
-export const EDIT_FIELDS = ['stem', 'options', 'answerOptionId', 'explanation', 'keyPoint', 'whyCorrect', 'distractors', 'taskType', 'images'];
+import { normalizeExplanationSource } from './recalled-question.js';
+export const EDIT_FIELDS = ['stem', 'options', 'answerOptionId', 'explanation', 'keyPoint', 'whyCorrect', 'distractors', 'taskType', 'explanationSource', 'images'];
+const TEACHING_FIELDS = ['keyPoint', 'whyCorrect', 'distractors', 'taskType', 'explanationSource'];
 const IMG = /^assets\/IMG-[0-9a-f]{12,40}\.(jpe?g|png|webp|gif)$/;
 const MAX_PER_ROLE = 6;
 const TASKS = ['recall', 'mechanism', 'application', 'image_interpretation', 'calculation', 'management_next_step'];
@@ -24,6 +26,8 @@ export function applyRecalledEdit(current, teaching, changes, { actor, reason, n
   const keys = Object.keys(changes);
   if (!keys.length || keys.some((k) => !EDIT_FIELDS.includes(k))) fail('recalled_edit_invalid');
   const q = structuredClone(current); const t = structuredClone(teaching);
+  const sourceBefore = normalizeExplanationSource(teaching.explanationSource) ?? { kind: 'unknown' };
+  t.explanationSource = sourceBefore;
   if ('stem' in changes) { if (!text(changes.stem, 6000)) fail('recalled_edit_stem_invalid'); q.stem = changes.stem; }
   if ('options' in changes) {
     const o = changes.options;
@@ -35,6 +39,12 @@ export function applyRecalledEdit(current, teaching, changes, { actor, reason, n
   if ('keyPoint' in changes) { if (!optText(changes.keyPoint, 300)) fail('recalled_edit_teaching_invalid'); t.keyPoint = changes.keyPoint; }
   if ('whyCorrect' in changes) { if (!optText(changes.whyCorrect, 500)) fail('recalled_edit_teaching_invalid'); t.whyCorrect = changes.whyCorrect; }
   if ('taskType' in changes) { if (changes.taskType !== null && !TASKS.includes(changes.taskType)) fail('recalled_edit_teaching_invalid'); t.taskType = changes.taskType; }
+  // ADR-220: where the explanation came from ({ kind, name?, url?, note? }); null means unknown.
+  if ('explanationSource' in changes) {
+    const src = normalizeExplanationSource(changes.explanationSource);
+    if (!src) fail('recalled_edit_explanation_source_invalid');
+    t.explanationSource = src;
+  }
   if ('distractors' in changes) {
     const d = changes.distractors;
     if (!Array.isArray(d) || d.length > 5 || d.some((x) => !x || Object.keys(x).sort().join() !== 'option,whyWrong' || !q.options.some((o) => o.optionId === x.option) || !text(x.whyWrong, 300))
@@ -52,8 +62,8 @@ export function applyRecalledEdit(current, teaching, changes, { actor, reason, n
   t.distractors = t.distractors.filter((x) => x.option !== q.answerOptionId);
   const changed = EDIT_FIELDS.filter((f) => {
     if (f === 'images') return JSON.stringify(images) !== JSON.stringify(currentImages);
-    const before = ['keyPoint', 'whyCorrect', 'distractors', 'taskType'].includes(f) ? teaching[f] : current[f];
-    const after = ['keyPoint', 'whyCorrect', 'distractors', 'taskType'].includes(f) ? t[f] : q[f];
+    const before = TEACHING_FIELDS.includes(f) ? (f === 'explanationSource' ? sourceBefore : teaching[f]) : current[f];
+    const after = TEACHING_FIELDS.includes(f) ? t[f] : q[f];
     return JSON.stringify(before) !== JSON.stringify(after);
   });
   if (!changed.length) fail('recalled_edit_no_change');

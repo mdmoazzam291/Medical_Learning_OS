@@ -1083,6 +1083,9 @@
   "cloudflare/d1-content/0017_recalled_image_flags.sql": [
     "cloudflare"
   ],
+  "cloudflare/d1-content/0018_recalled_explanation_source.sql": [
+    "cloudflare"
+  ],
   "scripts/layout-browser-check.js": [
     "supabase"
   ]

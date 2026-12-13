@@ -38,8 +38,8 @@ const RELEASE_ALL = 'RELEASE TO ALL LEARNERS';
 export function releaseTrayMarkup(state) {
   const q = state.queue, item = (x, btn) => '<li><span class="muted">' + e(x.label || '') + '</span> ' + e(x.stem) + (btn || '') + '</li>';
   return '<section class="rq-tray"><h4>Learner release</h4>' +
-    '<p>' + e(q.releasedTotal) + ' released to learners · ' + e(q.ready.length) + ' checked and ready · ' + e(q.notChecked.length) + ' not checked yet' + (Array.isArray(q.imageNeedsReplacing) && q.imageNeedsReplacing.length ? ' · ' + e(q.imageNeedsReplacing.length) + ' blocked: image needs replacing' : '') + '.</p>' +
-    '<p><button type="button" data-rq-promote>Move new questions into my Study screens</button> <span class="muted">(Admin preview only; learners see nothing)</span></p>' +
+    '<p>' + e(q.releasedTotal) + ' released to learners · ' + e(q.ready.length) + ' checked and ready · ' + e(q.notChecked.length) + ' not checked yet' + (Array.isArray(q.imageNeedsReplacing) && q.imageNeedsReplacing.length ? ' · ' + e(q.imageNeedsReplacing.length) + ' blocked: image needs replacing' : '') +'.</p>' +
+      '<p><button type="button" data-rq-promote>Move new questions into my Study screens</button> <span class="muted">(Admin preview only; learners see nothing)</span></p>' +
     (q.undoable.length ? '<h5>Released in the last 10 minutes</h5><ul>' + q.undoable.map((x) => item(x, ' <button type="button" data-rq-undo="' + e(x.questionVersionId) + '">Undo</button>')).join('') + '</ul>' : '') +
     (q.ready.length ? '<h5>Checked by you — ready to release</h5><ul>' + q.ready.map((x) => item(x, ' <button type="button" data-rq-release="' + e(x.questionVersionId) + '">Release to all learners</button>')).join('') + '</ul>' +
       (q.ready.length > 1 ? '<label>Release all ' + e(q.ready.length) + ': type <b>' + RELEASE_ALL + '</b> <input data-rq-confirm autocomplete="off"></label> <button type="button" data-rq-release-all>Release all</button>' : '') : '<p>No checked questions yet. Answer a question in Study and tap “I’ve checked this version”.</p>') +
@@ -71,7 +71,7 @@ export function mountRecalledPilot({ root, load, stage, uploadImage = null, imag
     if (queue) { try { const q = await queue(); state.queue = q && ['ready', 'notChecked', 'undoable'].every((k) => Array.isArray(q[k])) ? q : null; } catch { state.queue = null; } }
     render();
   }
-  const errText = (err) => err?.code === 'recalled_release_refused' ? 'Some were not ready (check each version first). The list is refreshed.' : (err?.code || err?.message || 'error');
+  const errText = (err) => err?.code === 'recalled_release_refused' ? 'Some were not ready (check each version and clear its explanation source first). The list is refreshed.' : (err?.code || err?.message || 'error');
   async function act(fn, done) {
     if (state.busy) return; state.busy = true; state.message = 'Working…'; render();
     try { state.message = done(await fn()); } catch (err) { state.message = 'Not done: ' + errText(err); }

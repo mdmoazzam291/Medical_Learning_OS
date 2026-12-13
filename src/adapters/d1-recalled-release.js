@@ -7,6 +7,10 @@ import { readCatalogFresh } from './d1-catalog.js';
 import { questionImagesWithFlags, flaggedExpr } from './d1-recalled-image-flags.js';
 import { recalledCatalogEntry, catalogConceptFromIdentity } from '../domain/recalled-release.js';
 import { applyRecalledEdit, RecalledEditError } from '../domain/recalled-edit.js';
+import { normalizeExplanationSource, explanationSourceCleared, EXPLANATION_CLEARANCES } from '../domain/recalled-question.js';
+
+// ADR-220: a stored explanation source (NULL before migration 0018 means unknown).
+const parseSource = (raw) => { try { return (raw ? normalizeExplanationSource(JSON.parse(raw)) : null) ?? { kind: 'unknown' }; } catch { return { kind: 'unknown' }; } };
 
 export class RecalledReleaseError extends Error { constructor(code) { super(code); this.code = code; } }
 const fail = (code) => { throw new RecalledReleaseError(code); };
@@ -61,8 +65,8 @@ export async function promoteRecalledQuestions(db, { ids = null, actor, now }) {
     st.push(db.prepare('INSERT INTO catalog_questions (question_version_id, position, question_id, version, supersedes, author_id, change_reason, stem, options, answer_option_id, explanation, provenance, status, published_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
       .bind(q.questionVersionId, questionPos + i, q.questionId, q.version, q.supersedes, q.authorId, q.changeReason, q.stem, JSON.stringify(q.options), q.answerOptionId, q.explanation, JSON.stringify(q.provenance), q.status, q.publishedAt));
     q.conceptLinks.forEach((l, k) => st.push(db.prepare('INSERT INTO catalog_question_concepts (question_version_id, position, concept_id, role) VALUES (?,?,?,?)').bind(q.questionVersionId, k, l.conceptId, l.role)));
-    st.push(db.prepare('INSERT INTO catalog_question_teaching (question_version_id, label, recalled_in, key_status, key_point, why_correct, distractors, task_type, method, created_by, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
-      .bind(q.questionVersionId, t.label, JSON.stringify(t.recalledIn), t.keyStatus, t.keyPoint, t.whyCorrect, JSON.stringify(t.distractors), t.taskType, t.method, actor, now.toISOString()));
+    st.push(db.prepare('INSERT INTO catalog_question_teaching (question_version_id, label, recalled_in, key_status, key_point, why_correct, distractors, task_type, method, explanation_source, created_by, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
+      .bind(q.questionVersionId, t.label, JSON.stringify(t.recalledIn), t.keyStatus, t.keyPoint, t.whyCorrect, JSON.stringify(t.distractors), t.taskType, t.method, JSON.stringify(t.explanationSource), actor, now.toISOString()));
     images.forEach((im) => st.push(db.prepare('INSERT INTO catalog_question_recalled_images (question_version_id, role, position, asset_path) VALUES (?,?,?,?)').bind(q.questionVersionId, im.role, im.position, im.assetPath)));
   });
   st.push(db.prepare('UPDATE catalog_meta SET version = version + 1, updated_at = ? WHERE id = 1').bind(now.toISOString()));
@@ -72,9 +76,11 @@ export async function promoteRecalledQuestions(db, { ids = null, actor, now }) {
 
 // Teaching fields for one question version (served after an answer, design step 3).
 export async function readRecalledTeaching(db, questionVersionId) {
-  const r = await db.prepare('SELECT label, recalled_in, key_status, key_point, why_correct, distractors, task_type FROM catalog_question_teaching WHERE question_version_id = ?').bind(questionVersionId).first();
+  const r = await db.prepare('SELECT label, recalled_in, key_status, key_point, why_correct, distractors, task_type, explanation_source FROM catalog_question_teaching WHERE question_version_id = ?').bind(questionVersionId).first();
   if (!r) return null;
-  return { label: r.label, recalledIn: JSON.parse(r.recalled_in), keyStatus: r.key_status, keyPoint: r.key_point, whyCorrect: r.why_correct, distractors: JSON.parse(r.distractors), taskType: r.task_type };
+  // explanationSource is for the Admin edit sheet only; recalledTeachingView never passes it to learners.
+  return { label: r.label, recalledIn: JSON.parse(r.recalled_in), keyStatus: r.key_status, keyPoint: r.key_point, whyCorrect: r.why_correct, distractors: JSON.parse(r.distractors), taskType: r.task_type,
+    explanationSource: parseSource(r.explanation_source) };
 }
 
 // ADR-201: images a question version shows, by role, in order.
@@ -97,7 +103,7 @@ export async function editRecalledQuestion(db, { questionId, baseVersion, change
   const row = await db.prepare('SELECT * FROM catalog_question_teaching WHERE question_version_id = ?').bind(latest.questionVersionId).first();
   if (!row) fail('recalled_edit_not_editable');
   const teaching = { label: row.label, recalledIn: JSON.parse(row.recalled_in), keyStatus: row.key_status, keyPoint: row.key_point, whyCorrect: row.why_correct,
-    distractors: JSON.parse(row.distractors), taskType: row.task_type, method: row.method };
+    distractors: JSON.parse(row.distractors), taskType: row.task_type, method: row.method, explanationSource: parseSource(row.explanation_source) };
   const imgRows = await all(db, 'SELECT role, asset_path FROM catalog_question_recalled_images WHERE question_version_id = ? ORDER BY role, position', latest.questionVersionId);
   const currentImages = { prompt: imgRows.filter((r) => r.role === 'prompt').map((r) => r.asset_path), explanation: imgRows.filter((r) => r.role === 'explanation').map((r) => r.asset_path) };
   let next;
@@ -122,8 +128,8 @@ export async function editRecalledQuestion(db, { questionId, baseVersion, change
     db.prepare('INSERT INTO catalog_questions (question_version_id, position, question_id, version, supersedes, author_id, change_reason, stem, options, answer_option_id, explanation, provenance, status, published_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
       .bind(q.questionVersionId, pos, q.questionId, q.version, q.supersedes, q.authorId, q.changeReason, q.stem, JSON.stringify(q.options), q.answerOptionId, q.explanation, JSON.stringify(q.provenance), q.status, q.publishedAt),
     ...q.conceptLinks.map((l, k) => db.prepare('INSERT INTO catalog_question_concepts (question_version_id, position, concept_id, role) VALUES (?,?,?,?)').bind(q.questionVersionId, k, l.conceptId, l.role)),
-    db.prepare('INSERT INTO catalog_question_teaching (question_version_id, label, recalled_in, key_status, key_point, why_correct, distractors, task_type, method, created_by, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
-      .bind(q.questionVersionId, t.label, JSON.stringify(t.recalledIn), t.keyStatus, t.keyPoint, t.whyCorrect, JSON.stringify(t.distractors), t.taskType, t.method, actor, at),
+    db.prepare('INSERT INTO catalog_question_teaching (question_version_id, label, recalled_in, key_status, key_point, why_correct, distractors, task_type, method, explanation_source, created_by, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
+      .bind(q.questionVersionId, t.label, JSON.stringify(t.recalledIn), t.keyStatus, t.keyPoint, t.whyCorrect, JSON.stringify(t.distractors), t.taskType, t.method, JSON.stringify(t.explanationSource), actor, at),
     ...['prompt', 'explanation'].flatMap((role) => images[role].map((p, k) => db.prepare('INSERT INTO catalog_question_recalled_images (question_version_id, role, position, asset_path) VALUES (?,?,?,?)').bind(q.questionVersionId, role, k, p))),
     db.prepare('UPDATE catalog_meta SET version = version + 1, updated_at = ? WHERE id = 1').bind(at),
   ]);
@@ -154,6 +160,35 @@ export async function setRecalledCheck(db, { questionVersionId, checked, actor, 
       .bind(questionVersionId, checked ? 'checked' : 'unchecked', actor, now.toISOString()).run();
   }
   return { contractId: 'recalled-question-check-v1', questionVersionId, ...(await readRecalledCheck(db, questionVersionId)) };
+}
+
+// ADR-220: the owner's per-version clearance of a third-party or unknown explanation ("explanation rewritten" or
+// "permission recorded"). Append-only events; the latest wins. Like the check mark, it belongs to one version.
+export async function readExplanationClearance(db, questionVersionId) {
+  const r = await db.prepare('SELECT action, note, actor_id, recorded_at FROM content_recalled_explanation_clearance_events WHERE question_version_id = ? ORDER BY id DESC LIMIT 1').bind(questionVersionId).first();
+  return r && EXPLANATION_CLEARANCES.includes(r.action) ? { clearance: r.action, note: r.note, by: r.actor_id, at: r.recorded_at } : { clearance: null, note: null, by: null, at: null };
+}
+export async function explanationSourceState(db, questionVersionId) {
+  const t = await db.prepare('SELECT explanation_source FROM catalog_question_teaching WHERE question_version_id = ?').bind(questionVersionId).first();
+  const source = parseSource(t?.explanation_source);
+  const c = await readExplanationClearance(db, questionVersionId);
+  return { source, ...c, cleared: explanationSourceCleared(source, c.clearance) };
+}
+export async function setExplanationClearance(db, { questionVersionId, clearance, note = null, actor, now }) {
+  if (typeof questionVersionId !== 'string' || !/^UPYQ-[0-9a-f]{6,34}@[1-9][0-9]{0,5}$/.test(questionVersionId) || !(clearance === null || EXPLANATION_CLEARANCES.includes(clearance))
+    || (note !== null && (typeof note !== 'string' || !note.trim() || note.length > 300 || /[\r\n]/.test(note)))) fail('recalled_explanation_clearance_invalid');
+  const q = await db.prepare('SELECT question_id, status, provenance FROM catalog_questions WHERE question_version_id = ?').bind(questionVersionId).first();
+  if (!q) fail('recalled_explanation_clearance_not_found');
+  const latest = await db.prepare('SELECT max(version) v FROM catalog_questions WHERE question_id = ?').bind(q.question_id).first();
+  if (q.status !== 'admin_preview' || JSON.parse(q.provenance).kind !== 'recalled_pyq' || `${q.question_id}@${latest.v}` !== questionVersionId) fail('recalled_explanation_clearance_stale');
+  const current = await readExplanationClearance(db, questionVersionId);
+  if (current.clearance !== clearance || (clearance && (note ? note.trim() : null) !== current.note)) {
+    if (clearance || current.clearance) {
+      await db.prepare('INSERT INTO content_recalled_explanation_clearance_events (question_version_id, action, note, actor_id, recorded_at) VALUES (?,?,?,?,?)')
+        .bind(questionVersionId, clearance ?? 'withdrawn', clearance && note ? note.trim() : null, actor, now.toISOString()).run();
+    }
+  }
+  return { contractId: 'recalled-explanation-clearance-v1', questionVersionId, ...(await explanationSourceState(db, questionVersionId)) };
 }
 
 // ADR-204: release to all learners. Every version must be the current Admin-preview recalled version, checked by
@@ -226,9 +261,11 @@ export async function recalledReleaseQueue(db, { now }) {
     WHERE e.action = 'released' AND e.recorded_at >= ? AND q.status = 'published'
       AND e.id = (SELECT max(id) FROM content_recalled_question_release_events x WHERE x.question_version_id = e.question_version_id) ORDER BY e.id DESC`, since);
   const released = (await db.prepare("SELECT count(*) n FROM catalog_questions WHERE status = 'published' AND json_extract(provenance, '$.kind') = 'recalled_pyq'").first()).n;
+  const pick = (r) => ({ questionVersionId: r.qv, label: r.label, stem: r.stem });
+  // ADR-221 (owner 2026-12-13): the explanation source is information only and never blocks release.
   return { contractId: 'recalled-release-queue-v1', releasedTotal: released,
-    ready: rows.filter((r) => r.chk === 'checked' && !r.img).map((r) => ({ questionVersionId: r.qv, label: r.label, stem: r.stem })),
-    notChecked: rows.filter((r) => r.chk !== 'checked' && !r.img).map((r) => ({ questionVersionId: r.qv, label: r.label, stem: r.stem })),
-    imageNeedsReplacing: rows.filter((r) => r.img).map((r) => ({ questionVersionId: r.qv, label: r.label, stem: r.stem })),
+    ready: rows.filter((r) => r.chk === 'checked' && !r.img).map(pick),
+    notChecked: rows.filter((r) => r.chk !== 'checked' && !r.img).map(pick),
+    imageNeedsReplacing: rows.filter((r) => r.img).map(pick),
     undoable: recent.map((r) => ({ questionVersionId: r.qv, stem: r.stem, undoUntil: new Date(Date.parse(r.at) + UNDO_WINDOW_MS).toISOString() })) };
 }

@@ -1,6 +1,6 @@
 // ADR-200: turn one stored recalled PYQ document (ADR-199) into a learner-catalogue question held as
 // admin_preview, plus its teaching row. Pure: no database, UI or provider code.
-import { practiceEligible } from './recalled-question.js';
+import { practiceEligible, normalizeExplanationSource } from './recalled-question.js';
 import { documentImages } from './recalled-images.js';
 
 export const RECALLED_CHANGE_REASON = 'Recalled PYQ promoted to Admin preview (ADR-200)';
@@ -36,6 +36,8 @@ export function recalledCatalogEntry(doc, { actor, now, uploaded = new Set() }) 
       keyPoint: e?.keyPoint ?? null, whyCorrect: e?.whyCorrect ?? null,
       distractors: (e?.distractors ?? []).filter((d) => d.whyWrong).map((d) => ({ option: d.option, whyWrong: d.whyWrong })),
       taskType: e?.taskType ?? null, method: e ? e.method : null,
+      // ADR-220: Admin only; never part of what learners see.
+      explanationSource: normalizeExplanationSource(doc.explanationSource) ?? { kind: 'unknown' },
     },
   };
 }
