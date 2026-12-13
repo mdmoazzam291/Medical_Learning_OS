@@ -66,10 +66,10 @@ function conceptDetailMarkup(p,names){
  const c=p.concept;
  return '<button type="button" data-preview-back>← Back</button><article class="nmc-topic nmc-concept-page"><h3>'+e(c.label||c.conceptId)+'</h3>'+hierarchyMarkup(c.hierarchy)+'<p class="muted">'+e(c.subjectIds.length)+(c.subjectIds.length===1?' subject':' subjects')+': '+e(c.subjectIds.map(s=>names.get(s)||s).join(' · '))+' · '+e(p.matched)+(p.matched===1?' objective':' objectives')+'</p>'+
   c.sections.map(sec=>'<section><h4>'+e(names.get(sec.subjectId)||sec.subjectId)+'</h4><ul>'+sec.objectives.map(o=>'<li><p>'+e(o.objective)+'</p>'+(o.topicLabel?'<small>'+e(o.topicLabel)+(o.topicLabelKind==='editorial-grouping'?' (editorial grouping)':'')+'</small><br>':'')+objectiveMeta(o,p,{conceptLink:false})+'</li>').join('')+'</ul></section>').join('')+
-  '<details open><summary>Concept links and misconceptions · AI draft</summary>'+conceptLayerMarkup(c)+'</details></article>';
+  '<details open><summary>Concept links and misconceptions <span class="ai-draft-badge">AI draft</span></summary>'+conceptLayerMarkup(c)+'</details></article>';
 }
 export function learnerPreviewMarkup(p=null,filters={},message='Load the learner preview to see accepted NMC objectives as a learner would.'){
- const banner='<div class="nmc-admin-banner" role="note"><strong>Admin preview only.</strong> Learners cannot see this. Objectives are AI-drafted and not faculty-reviewed (review skipped by the owner).</div>';
+ const banner='<div class="nmc-admin-banner" role="note"><span class="ai-draft-badge">AI draft</span> <strong>Admin preview only.</strong> Learners cannot see this. Objectives are AI-drafted and not faculty-reviewed (review skipped by the owner).</div>';
  const intro='<h2>NMC learning objectives · learner preview</h2>'+banner;
  if(!p)return intro+'<p role="status">'+e(message)+'</p><button type="button" data-preview-load>Load learner preview</button>';
  const names=new Map(p.subjects.map(s=>[s.subjectId,s.label]));

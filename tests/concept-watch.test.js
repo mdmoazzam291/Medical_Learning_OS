@@ -50,7 +50,7 @@ test('answer route: Admin sees the block on a wrong answer only; learners never;
 
 test('study page labels the block as an AI draft for Admin only', () => {
   const src = readFileSync(new URL('../web/medical.js', import.meta.url), 'utf8');
-  assert.match(src, /WATCH OUT · AI DRAFT · ADMIN ONLY/);
+  assert.match(src, /<span class="eyebrow">WATCH OUT<\/span> <span class="ai-draft-badge">AI draft · Admin only<\/span>/);
   assert.match(src, /Not clinically reviewed\. Not a diagnosis of your error\./);
   assert.match(src, /w\.audience !== 'admin-only'/);
 });

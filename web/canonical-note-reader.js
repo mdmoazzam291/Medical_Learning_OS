@@ -1,4 +1,5 @@
 // Canonical Markdown is untrusted source text. Only inert, escaped HTML is emitted.
+import { isPipeTableLine, renderPipeTable } from './text-format.js';
 export const escapeNoteText = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
 }[char]));
@@ -26,7 +27,7 @@ function inline(source) {
 }
 const slug = s => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,54);
 const blank=s=>!s.trim();
-const structural=s=>blank(s)||headingMatch(s)||bulletMatch(s)||numberMatch(s)||fenceMatch(s)||ruleMatch(s)||/^ {0,3}>[ \t]?/.test(s);
+const structural=s=>blank(s)||isPipeTableLine(s)||headingMatch(s)||bulletMatch(s)||numberMatch(s)||fenceMatch(s)||ruleMatch(s)||/^ {0,3}>[ \t]?/.test(s);
 export function renderCanonicalNote(markdown,{idPrefix='canonical-note'}={}){
   const lines=String(markdown??'').replace(/\r\n?/g,'\n').split('\n');
   const prefix=String(idPrefix).replace(/[^a-zA-Z0-9-]/g,'-').slice(0,95)||'canonical-note';
@@ -53,6 +54,8 @@ export function renderCanonicalNote(markdown,{idPrefix='canonical-note'}={}){
       i++;continue;
     }
     if(ruleMatch(line)){parts.push('<hr class="canonical-note-divider">');i++;continue;}
+    // ADR-227: pipe tables render as real tables that scroll sideways inside their own box.
+    if(isPipeTableLine(line)){const rows=[];while(i<lines.length&&isPipeTableLine(lines[i]))rows.push(lines[i++]);parts.push(renderPipeTable(rows,{className:'fmt-table canonical-note-table',cell:inline}));continue;}
     const bullet=bulletMatch(line),ordered=numberMatch(line);
     if(bullet||ordered){
       const type=ordered?'ol':'ul',items=[];

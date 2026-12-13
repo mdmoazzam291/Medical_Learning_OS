@@ -32,7 +32,7 @@ const conceptId = 'interface:layout';
 const sessionId = 'layout-session';
 const question = {
   questionVersionId: 'interface:layout@1', conceptId,
-  stem: 'Synthetic layout fixture: a question stem long enough to wrap across more than one line on a phone, so the reading width and the option spacing can be seen at every size.',
+  stem: 'Synthetic layout fixture: a question stem long enough to wrap across more than one line on a phone.\nA second line stays its own line (ADR-227).',
   options: [
     { optionId: 'a', text: 'First synthetic option' },
     { optionId: 'b', text: 'Second synthetic option, written a little longer so it wraps on a narrow phone' },
@@ -41,7 +41,10 @@ const question = {
   ],
   sources: [], media: []
 };
-const receipt = { event: { eventId: 'layout-attempt', correct: false, conceptId }, selectedOptionId: 'b', answerOptionId: 'a', explanation: 'This nonclinical fixture asks for the first option. The explanation is long enough to show how a paragraph of teaching text sits beside or below the question at each size, and that its lines stay at a comfortable reading length.', sources: [] };
+const receipt = { event: { eventId: 'layout-attempt', correct: false, conceptId }, selectedOptionId: 'b', answerOptionId: 'a', explanation: 'This nonclinical fixture asks for the first option. The explanation is long enough to show how a paragraph of teaching text sits beside or below the question at each size, and that its lines stay at a comfortable reading length.'
+    // ADR-227: a wide pipe table and an "Other options" run, as imported explanations have them.
+    + '\n\n| Parameter | Baseline | Afterwards | Difference | Reference | Interpretation | Commentary |\n|---|---|---|---|---|---|---|\n| Fixture | 10 | 20 | 10 | 0 to 100 | Synthetic | Nonclinical |\n| Second | 30 | 40 | 10 | 0 to 100 | Synthetic | Nonclinical |'
+    + '\n\nOther options: Option B: The second synthetic option is not first. Option C: The third synthetic option is not first. Option D: The fourth synthetic option is not first.', sources: [] };
 // ADR-222: lab values whose zero must not look slashed (owner's three examples).
 const digitsQuestion = {
   ...question, questionVersionId: 'interface:layout-digits@1',
@@ -54,7 +57,7 @@ const facets = { subjects: ['medicine'], systems: ['synthetic-system'], organs: 
 const library = {
   concepts: concepts.map(c => ({ conceptId: c.conceptId, label: c.label, aliases: [], classification: facets })),
   questions: concepts.map((c, i) => ({ questionId: 'q' + i, questionVersionId: 'q' + i + '@1', stem: 'Synthetic prompt ' + i, options: [{ optionId: 'a', text: 'Alpha' }, { optionId: 'b', text: 'Beta' }], conceptLinks: [{ conceptId: c.conceptId, role: 'primary' }], classification: facets, home: { kind: 'original', exams: [], platforms: [] }, origins: [], observed: { state: 'unattempted', attempts: 0, wrong: 0 }, sourceIds: [], intelligence: { presentation: [], qualifiers: [], responseFormat: 'single-best-answer' } })),
-  notes: [{ noteVersionId: 'n@1', conceptId, title: 'Synthetic note', bodyMarkdown: '## Core\nEngineering fixture only. A paragraph long enough to wrap so the reading measure can be seen on wide screens, where it should stay near seventy characters per line rather than stretching across the whole window.', sourceIds: [] }],
+  notes: [{ noteVersionId: 'n@1', conceptId, title: 'Synthetic note', bodyMarkdown: '## Core\nEngineering fixture only. A paragraph long enough to wrap so the reading measure can be seen on wide screens, where it should stay near seventy characters per line rather than stretching across the whole window.\n\n| Finding | Value | Range |\n|---|---|---|\n| Fixture | 10 | 0 to 100 |', sourceIds: [] }],
   sources: [], links: [], masteryInference: false
 };
 
@@ -389,6 +392,23 @@ try {
           if (study.shortestOption < 48) fail(where, 'an answer option is ' + study.shortestOption + 'px tall (need at least 48px)');
           if (def.id === 'study-question' && name === 'phone-portrait' && (!study.sticky || !study.buttonVisible)) fail(where, 'Check answer should be sticky and visible above the tab bar (sticky ' + study.sticky + ', visible ' + study.buttonVisible + ')');
           if (def.id === 'study-answer') {
+            // ADR-227: the explanation keeps its structure. "Other options" is a list, and the pipe table is a real
+            // table that scrolls sideways inside its own box and never widens the page. The stem keeps its line break.
+            const fmt = await page.evaluate(() => {
+              const box = document.querySelector('.study .fmt-table');
+              const r = box?.getBoundingClientRect();
+              return { rows: box?.querySelector('table')?.rows.length || 0, options: document.querySelectorAll('.study .fmt-options li').length,
+                inside: !!r && r.left >= -1 && r.right <= document.documentElement.clientWidth + 1, scrolls: !!box && getComputedStyle(box).overflowX === 'auto',
+                wide: !!box && box.scrollWidth > box.clientWidth + 1, pageOverflow: document.documentElement.scrollWidth - innerWidth,
+                stemBreaks: document.querySelectorAll('.study-question legend br').length };
+            });
+            row.format = fmt;
+            if (fmt.rows !== 3) fail(where, 'the pipe table in the explanation should render as a table with 3 rows (got ' + fmt.rows + ')');
+            if (fmt.options !== 3) fail(where, '"Other options" should be a list of 3 options (got ' + fmt.options + ')');
+            if (!fmt.inside || !fmt.scrolls) fail(where, 'the table box should stay inside the screen and scroll sideways itself');
+            if (fmt.pageOverflow > 1) fail(where, 'the explanation table widens the page by ' + fmt.pageOverflow + 'px');
+            if (name === 'phone-portrait' && !fmt.wide) fail(where, 'on a phone the wide fixture table should scroll inside its own box');
+            if (fmt.stemBreaks < 1) fail(where, 'the question stem lost its line break');
             if (width >= 900 && !study.sideBySide) fail(where, 'from 900px the explanation should sit to the right of the question after answering');
             if (width < 900 && !study.stacked) fail(where, 'below 900px the explanation should sit below the question');
             if (width >= 900 && (study.questionCh > 71 || study.feedbackCh > 71)) fail(where, 'Study columns are ' + study.questionCh + 'ch and ' + study.feedbackCh + 'ch wide (limit 70ch)');
@@ -431,6 +451,9 @@ try {
           if (def.id === 'vault') {
             const expected = width >= 1280 ? 'side-by-side' : 'stacked';
             if (shape.vault !== expected) fail(where, 'NeuralVault concept list and note are ' + shape.vault + '; expected ' + expected);
+            // ADR-227: a pipe table in a reviewed note is a real table inside its own box.
+            const noteTable = await page.evaluate(() => { const box = document.querySelector('.canonical-note-table'); const r = box?.getBoundingClientRect(); return { rows: box?.querySelector('table')?.rows.length || 0, inside: !!r && r.left >= -1 && r.right <= document.documentElement.clientWidth + 1 }; });
+            if (noteTable.rows !== 2 || !noteTable.inside) fail(where, 'the reviewed note table should render as a 2-row table inside the screen (' + JSON.stringify(noteTable) + ')');
           }
           if (def.id === 'library' && width >= 1280 && shape.library !== 'side-by-side') fail(where, 'Library explorer and concept should sit side by side from 1280px (got ' + shape.library + ')');
         }
@@ -620,4 +643,4 @@ if (failures.length) {
   console.error('Layout check failed:\n- ' + failures.join('\n- '));
   process.exit(1);
 }
-console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study (2 options) and Exam (3 options) above the fold at 844×390, Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);
+console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study (2 options) and Exam (3 options) above the fold at 844×390, formatted explanations with a sideways-scrolling table and an Other options list (ADR-227), Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);

@@ -6,6 +6,7 @@ import { createCloudOwner } from '/src/adapters/cloud-owner.js';
 import { cloudConfig } from '/web/cloud-config.js';
 import { errorMonitor } from '/web/monitoring.js';
 import { skeleton, stateBlock } from '/web/learner-states.js';
+import { formatText, formatStem } from '/web/text-format.js';
 
 const root = document.querySelector('#medical-app');
 const notice = document.querySelector('#notice');
@@ -209,7 +210,7 @@ function conceptWatchFeedback(receipt) {
   const mis = (Array.isArray(w.misconceptions) ? w.misconceptions : []).map(m => '<li><strong>Common error:</strong> ' + escape(m.misconception) + '<br><strong>Instead:</strong> ' + escape(m.correction) + '</li>').join('');
   const conf = (Array.isArray(w.confusable) ? w.confusable : []).map(c => '<li><strong>Often confused with ' + escape(c.label) + ':</strong> ' + escape(c.discriminator) + '</li>').join('');
   if (!mis && !conf) return '';
-  return '<div class="concept-watch"><span class="eyebrow">WATCH OUT · AI DRAFT · ADMIN ONLY</span><p class="muted">Not clinically reviewed. Not a diagnosis of your error.</p>' +
+  return '<div class="concept-watch"><p class="ai-draft-heading"><span class="eyebrow">WATCH OUT</span> <span class="ai-draft-badge">AI draft · Admin only</span></p><p class="muted">Not clinically reviewed. Not a diagnosis of your error.</p>' +
     (mis ? '<ul>' + mis + '</ul>' : '') + (conf ? '<ul>' + conf + '</ul>' : '') + '</div>';
 }
 
@@ -220,8 +221,9 @@ function reasoningBlock(receipt) {
   const text = receipt.explanation || '';
   const t = receipt?.recalledTeaching;
   const summarised = t?.contractId === 'recalled-teaching-v1' && (t.keyPoint || t.whyCorrect);
-  if (summarised && text) return '<details class="full-explanation"><summary>Full explanation</summary><p>' + escapeText(text) + '</p></details>';
-  return '<div><h2>Reasoning</h2><p>' + escapeText(text) + '</p></div>';
+  // ADR-227: the explanation keeps its structure (paragraphs, lists, tables, "Other options") via the safe formatter.
+  if (summarised && text) return '<details class="full-explanation"><summary>Full explanation</summary>' + formatText(text) + '</details>';
+  return '<div><h2>Reasoning</h2>' + formatText(text) + '</div>';
 }
 
 function recalledTeachingFeedback(receipt) {
@@ -282,7 +284,8 @@ const CLEARANCE_TEXT = { explanation_rewritten: 'You marked the explanation as r
 function recalledExplanationClearance(d) {
   const kind = sourceKind(d.explanationSource);
   const label = SOURCE_KINDS.find(([v]) => v === kind)[1];
-  if (kind === 'owner-written' || kind === 'ai-drafted') return '<div class="recalled-source-status"><p>Explanation source: <strong>' + escape(label) + '</strong>.</p></div>';
+  if (kind === 'ai-drafted') return '<div class="recalled-source-status"><p>Explanation source: <span class="ai-draft-badge">AI draft</span></p></div>';
+  if (kind === 'owner-written') return '<div class="recalled-source-status"><p>Explanation source: <strong>' + escape(label) + '</strong>.</p></div>';
   const saved = state.explanationClearance?.questionVersionId === d.questionVersionId ? state.explanationClearance : (d.explanationClearance || { clearance: null });
   const busy = state.clearanceBusy ? ' disabled' : '';
   const btn = (value, text) => '<button type="button" class="secondary" data-action="recalled-clearance" data-qv="' + escape(d.questionVersionId) + '" data-clearance="' + value + '"' + busy + '>' + text + '</button>';
@@ -561,7 +564,7 @@ function studyView() {
     ? '<a class="secondary action-link concept-handoff" href="/web/vault.html?' + vaultParams.toString() + '">' + (recommendationReason ? 'Review concept / add private correction →' : 'Open concept / add private correction →') + '</a>'
     : '';
   const canonicalTeaching = answered ? canonicalTeachingFeedback(receipt) : null;
-  const cueCopy = answered ? (receipt?.revisionCues || session.revisionCues || []).map(c => '<details><summary>Quick revision cue (does not count as an answer)</summary><p>' + escape(c.stem) + '</p></details>').join('') : '';
+  const cueCopy = answered ? (receipt?.revisionCues || session.revisionCues || []).map(c => '<details><summary>Quick revision cue (does not count as an answer)</summary><p>' + formatStem(c.stem) + '</p></details>').join('') : '';
   const answerExplanation = answered
     ? (receipt?.worthReviewing === true ? '<div class="worth-reviewing" role="note"><strong>Worth reviewing.</strong> You felt sure, but this answer was wrong. These are the errors most worth fixing.</div>' : '') + recalledTeachingFeedback(receipt) + (canonicalTeaching || (
         reasoningBlock(receipt)
@@ -591,7 +594,7 @@ function studyView() {
   const pct = session.total ? Math.round(((session.position + 1) / session.total) * 20) * 5 : 0;
   const entryLabel = { new: 'New recommended session', resumed: 'Continuing saved session', saved: 'Saved session', opened: 'Session opened' }[state.sessionEntry] || 'Study session';
   const repLabel = q.representation === 'concise-practice' ? 'CONCISE PRACTICE · ADAPTED FROM ORIGINAL' : 'ORIGINAL QUESTION';
-  return '<main id="main" class="account-page study-active-page"><div class="study-progress-bar"><a class="text-button" href="/web/medical.html">← Study overview</a><div class="study-progress-meta"><span class="study-progress-count">Question ' + (session.position + 1) + ' of ' + session.total + '</span><div class="study-progress-track" aria-hidden="true"><span class="study-progress-fill progress-width-' + pct + '"></span></div></div><span class="eyebrow study-task-tag">' + taskLabel + '</span></div><section class="panel study">' + taskNote + '<form id="medical-answer-form"' + (answered ? ' class="study-answered"' : '') + ' data-attempt-key="' + escape(session.sessionId + ':' + session.position + ':' + q.questionVersionId) + '"><div class="study-question">' + questionMedia(q.media) + recalledImageSlots(q.questionVersionId, 'prompt', q.recalledImages?.prompt) + '<fieldset ' + (answered || state.busy ? 'disabled' : '') + '><legend>' + escapeText(q.stem) + '</legend><div class="options">' + options + '</div></fieldset></div>' + feedback + (cueCopy ? '<div class="study-cues">' + cueCopy + '</div>' : '') + '</form>' + reportBlock + (answered ? recalledEditSheet(receipt) : '') + '<div class="study-meta-footer">' + (q.representation === 'concise-practice' ? '<p class="eyebrow study-representation">' + repLabel + '</p>' : '') + '<p class="muted">' + escape(entryLabel) + '</p></div></section></main>';
+  return '<main id="main" class="account-page study-active-page"><div class="study-progress-bar"><a class="text-button" href="/web/medical.html">← Study overview</a><div class="study-progress-meta"><span class="study-progress-count">Question ' + (session.position + 1) + ' of ' + session.total + '</span><div class="study-progress-track" aria-hidden="true"><span class="study-progress-fill progress-width-' + pct + '"></span></div></div><span class="eyebrow study-task-tag">' + taskLabel + '</span></div><section class="panel study">' + taskNote + '<form id="medical-answer-form"' + (answered ? ' class="study-answered"' : '') + ' data-attempt-key="' + escape(session.sessionId + ':' + session.position + ':' + q.questionVersionId) + '"><div class="study-question">' + questionMedia(q.media) + recalledImageSlots(q.questionVersionId, 'prompt', q.recalledImages?.prompt) + '<fieldset ' + (answered || state.busy ? 'disabled' : '') + '><legend>' + formatStem(q.stem) + '</legend><div class="options">' + options + '</div></fieldset></div>' + feedback + (cueCopy ? '<div class="study-cues">' + cueCopy + '</div>' : '') + '</form>' + reportBlock + (answered ? recalledEditSheet(receipt) : '') + '<div class="study-meta-footer">' + (q.representation === 'concise-practice' ? '<p class="eyebrow study-representation">' + repLabel + '</p>' : '') + '<p class="muted">' + escape(entryLabel) + '</p></div></section></main>';
 }
 
 function render() {

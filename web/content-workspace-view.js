@@ -3,6 +3,7 @@ import { preparationScopeMarkup } from './preparation-view.js';
 import { CONTENT_GROUPS, exploreConcepts, conceptDossier, conceptNeighborhood, transitionContext } from '../src/domain/content-workspace.js';
 import { groupReviewedNoteSections } from '../src/domain/concept-dossier-sections.js';
 import { escapeText as e } from './navigation-view.js';
+import { formatText } from './text-format.js';
 const title = value => String(value).replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());
 const empty = text => '<div class="workspace-empty"><p>'+e(text)+'</p></div>';
 const href = (search, values) => e(transitionContext(search,values));
@@ -17,7 +18,7 @@ function overview(d, search, draft) {
     shown+=items.length;
     if(!items.length)return '';
     return '<section class="cw-dossier-section" data-dossier-section="'+e(group.id)+'"><h3>'+e(group.label)+'</h3>'+items.map(item=>
-      '<article class="cw-dossier-excerpt"><h4>'+e(item.title)+'</h4><p class="cw-dossier-body">'+e(item.body)+'</p><p class="cw-dossier-provenance">'+(draft?'Draft note':'Published note')+': '+e(item.noteTitle)+' · '+e(item.noteVersionId)+'</p>'+
+      '<article class="cw-dossier-excerpt"><h4>'+e(item.title)+'</h4><div class="cw-dossier-body">'+formatText(item.body)+'</div><p class="cw-dossier-provenance">'+(draft?'Draft note':'Published note')+': '+e(item.noteTitle)+' · '+e(item.noteVersionId)+'</p>'+
       (item.sourceRecords.length?'<p class="cw-dossier-provenance">'+(draft?'Candidate source records':'Linked sources')+': '+item.sourceRecords.map(s=>e(s.title||s.sourceId)+' · '+e(s.version||'Version unavailable')).join(' | ')+'</p>':'<p class="cw-dossier-provenance">Source metadata unavailable here; inspect full note/reference context.</p>')+
       (item.missingSourceIds.length?'<p class="cw-dossier-provenance">'+item.missingSourceIds.length+' unresolved source ID(s)</p>':'')+
       '</article>').join('')+'</section>';
