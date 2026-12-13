@@ -39,6 +39,8 @@ export const publicFiles = Object.freeze([
   'web/auth-return.js',
   'web/guest-view.js',
   'web/navigation-view.js',
+  'web/icons.js',
+  'web/LICENSE-lucide.txt',
   'web/navigation.js',
   'web/navigation.css',
   'web/appearance-boot.js',
