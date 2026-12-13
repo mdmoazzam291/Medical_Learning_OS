@@ -185,9 +185,10 @@ async function shortHeightType(page) {
   });
 }
 
-// Study at 844×390: the stem and at least two options sit between the fixed top bar and any fixed bottom bar.
-async function aboveFold(page) {
-  return page.evaluate(() => {
+// At 844×390 the question stem and its options sit between the fixed top bar and any fixed bottom bar:
+// Study needs the stem and two options (ADR-214), Exam the stem and three (ADR-226).
+async function aboveFold(page, scope = '.study') {
+  return page.evaluate(scope => {
     let top = 0; let bottom = innerHeight;
     for (const el of document.querySelectorAll('body *')) {
       const cs = getComputedStyle(el);
@@ -198,10 +199,10 @@ async function aboveFold(page) {
       else if (r.bottom >= innerHeight - 1 && r.top > innerHeight / 2) bottom = Math.min(bottom, r.top);
     }
     const inView = el => { const r = el.getBoundingClientRect(); return r.height > 0 && r.top >= top - 1 && r.bottom <= bottom + 1; };
-    const stem = document.querySelector('.study legend');
-    const options = [...document.querySelectorAll('.study .option')].filter(inView).length;
+    const stem = document.querySelector(scope + ' legend');
+    const options = [...document.querySelectorAll(scope + ' .option')].filter(inView).length;
     return { stem: !!stem && inView(stem), options, top: Math.round(top), bottom: Math.round(bottom) };
-  });
+  }, scope);
 }
 
 // ADR-216: Study's shape at each size. Options are at least 48px tall; on a phone the Check answer
@@ -370,6 +371,9 @@ try {
         if (m.overflow > 1) fail(where, 'scrolls sideways by ' + m.overflow + 'px');
         if (m.widestCh > 76) fail(where, 'text line is ' + m.widestCh + ' characters wide ("' + m.widestText + '…")');
         if (cspBlocked.length) fail(where, 'CSP blocked an inline style: ' + cspBlocked[0]);
+        // ADR-226 (visual brief 0b): learners never see internal terms or IDs.
+        const internal = await page.evaluate(() => { const t = [...document.querySelectorAll('main')].map(m => m.innerText).join('\n'); const hit = t.match(/\bcanonical\b|projection|Server authoritative|exam:layout:q\d+@|dossier|content API|Refresh session/i); return hit ? hit[0] + ' in "' + t.slice(Math.max(0, hit.index - 40), hit.index + 60).replace(/\s+/g, ' ') + '"' : ''; });
+        if (internal) fail(where, 'shows an internal term to learners: ' + internal);
         if (def.signedIn !== false && !zoom) {
           const nav = await navigationShape(page);
           row.nav = nav;
@@ -476,6 +480,12 @@ try {
             const fold = await aboveFold(page);
             row.fold = fold;
             if (!fold.stem || fold.options < 2) fail(where, 'question stem ' + (fold.stem ? 'and ' : 'not visible; ') + fold.options + ' option(s) visible without scrolling between ' + fold.top + 'px and ' + fold.bottom + 'px (need the stem and 2)');
+          }
+          if (def.id === 'exam-active') {
+            await page.evaluate(() => window.scrollTo(0, 0));
+            const fold = await aboveFold(page, '.exam-question');
+            row.fold = fold;
+            if (!fold.stem || fold.options < 3) fail(where, 'Exam question stem ' + (fold.stem ? 'and ' : 'not visible; ') + fold.options + ' option(s) visible without scrolling between ' + fold.top + 'px and ' + fold.bottom + 'px (need the stem and 3)');
           }
         }
         if (!zoom) {
@@ -610,4 +620,4 @@ if (failures.length) {
   console.error('Layout check failed:\n- ' + failures.join('\n- '));
   process.exit(1);
 }
-console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study above the fold at 844×390, Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);
+console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study (2 options) and Exam (3 options) above the fold at 844×390, Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);

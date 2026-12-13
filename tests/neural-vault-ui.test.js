@@ -15,9 +15,10 @@ test('NeuralVault page is authenticated and concept-centered', () => {
 });
 
 test('canonical content and personal annotations are rendered as separate layers', () => {
-  assert.match(source, /CANONICAL NOTE/);
+  assert.match(source, /REVIEWED NOTE/);
+  assert.doesNotMatch(source, /CANONICAL (NOTE|CONCEPT)|canonical note published|Canonical stays canonical/);
   assert.match(source, /PERSONAL ANNOTATIONS/);
-  assert.match(source, /Private overlay\. Canonical stays canonical/);
+  assert.match(source, /Private overlay\. The reviewed note stays as published/);
   assert.match(source, /Your general notes stay yours/);
   assert.match(source, /canonical-updated|anchorNoteVersionId/);
 });
@@ -40,8 +41,8 @@ test('NeuralVault UI supports authenticated search and update-aware anchor messa
   assert.match(source, /vault-search-form/);
   assert.match(source, /cloud\.vaultSearch\(query\)/);
   assert.match(source, /clear-search/);
-  assert.match(source, /Canonical note updated since this annotation/);
-  assert.match(source, /Anchored canonical version is unavailable/);
+  assert.match(source, /Reviewed note updated since you wrote this/);
+  assert.match(source, /The note version this was written against is unavailable/);
 });
 
 test('NeuralVault startup honors exact concept deep links', () => {
@@ -69,8 +70,8 @@ test('NeuralVault renders only allowlisted Study Now arrival context for the exa
 
 test('NeuralVault renders learner-private corrections beside canonical content rather than replacing it', () => {
   assert.match(source, /MY CORRECTION · PRIVATE/);
-  assert.match(source, /Private overlay\. Canonical stays canonical/);
-  assert.match(source, /Canonical content remains visible and unchanged/);
+  assert.match(source, /Private overlay\. The reviewed note stays as published/);
+  assert.match(source, /The reviewed note stays visible and unchanged/);
   assert.match(source, /createVaultCorrection/);
   assert.match(source, /Save private correction/);
   assert.match(source, /canonical-updated/);
@@ -79,11 +80,11 @@ test('NeuralVault renders learner-private corrections beside canonical content r
 });
 
 test('NeuralVault reports possible canonical errors without implicitly sharing private correction text', () => {
-  assert.match(source, /Report possible canonical error/);
+  assert.match(source, /Report a possible error in the reviewed note/);
   assert.match(source, /Include my private correction text in this report/);
   assert.match(source, /shareCorrection/);
   assert.match(source, /correctionAnnotationId: shareCorrection \? correctionAnnotationId : null/);
-  assert.match(source, /canonical content, your score, mastery, or another learner/);
+  assert.match(source, /the reviewed note, your score, mastery, or another learner/);
 });
 
 test('QBank deep-link correction target is allowlisted and concept-bound', () => {
@@ -91,4 +92,10 @@ test('QBank deep-link correction target is allowlisted and concept-bound', () =>
   assert.match(source, /deepLink\.conceptId === state\.selectedConceptId/);
   assert.match(source, /correctionTargetType/);
   assert.match(source, /correctionTargetId/);
+});
+
+test('concept list hides zero counts and uses learner words (visual brief 0b)', () => {
+  assert.match(source, /if \(concept\.annotationCount\) parts\.push/);
+  assert.match(source, /if \(concept\.canonicalNote\) parts\.push\('reviewed note'\)/);
+  assert.match(source, /<summary>Published version details<\/summary><p class="muted">Version ' \+ note\.version/);
 });

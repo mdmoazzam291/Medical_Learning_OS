@@ -160,7 +160,7 @@ const correctionText = 'My private wording: give IM epinephrine immediately.';
 const questionCorrection = page.locator('form[data-form="create-correction"][data-target-type="question_version"]');
 await questionCorrection.getByLabel('My correction', { exact: true }).fill(correctionText);
 await questionCorrection.getByRole('button', { name: 'Save private correction' }).click();
-await page.getByRole('alert').filter({ hasText: 'Private correction saved. Canonical content was not changed.' }).waitFor();
+await page.getByRole('alert').filter({ hasText: 'Private correction saved. The reviewed note was not changed.' }).waitFor();
 
 assert.equal(correctionBodies.length, 1);
 assert.equal(correctionBodies[0].targetType, 'question_version');
@@ -174,7 +174,7 @@ await page.locator('.personal-correction details').getByText('Think the shared c
 const reportForm = page.locator('form[data-form="content-report"]').filter({ has: page.locator('input[name="shareCorrection"]') });
 await reportForm.getByLabel('Why might the shared content need review?').selectOption('incorrect');
 await reportForm.getByLabel('Optional details').fill('Please recheck the shared wording.');
-await reportForm.getByRole('button', { name: 'Report possible canonical error' }).click();
+await reportForm.getByRole('button', { name: 'Report a possible error in the reviewed note' }).click();
 await page.getByRole('alert').filter({ hasText: 'Your private correction was not shared.' }).waitFor();
 
 assert.equal(reportBodies.length, 1);
@@ -186,7 +186,7 @@ await page.locator('.personal-correction details').getByText('Think the shared c
 const shareForm = page.locator('form[data-form="content-report"]').filter({ has: page.locator('input[name="shareCorrection"]') });
 await shareForm.getByLabel('Why might the shared content need review?').selectOption('outdated');
 await shareForm.getByLabel('Include my private correction text in this report.').check();
-await shareForm.getByRole('button', { name: 'Report possible canonical error' }).click();
+await shareForm.getByRole('button', { name: 'Report a possible error in the reviewed note' }).click();
 await page.getByRole('alert').filter({ hasText: 'Your correction text was shared with the report by your choice.' }).waitFor();
 
 assert.equal(reportBodies.length, 2);
