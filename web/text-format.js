@@ -9,15 +9,18 @@ export const escapeHtml = text => String(text ?? '').replace(/[&<>"']/g, c => ({
 
 // Inline: escape, then **bold**. The bold markers are matched on already-escaped text, so nothing
 // inside them can become markup.
+const BOLD = /\*\*([^*\n]+?)\*\*/g;
+// For text that was already decoded once (ADR-228 follow-up: decode exactly once, so "&amp;lt;" shows as "&lt;").
+const inline = text => escapeHtml(text).replace(BOLD, '<strong>$1</strong>');
 export function formatInline(text) {
-  return escapeHtml(decodeBasicEntities(text)).replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>');
+  return inline(decodeBasicEntities(text));
 }
 
 // Question stems: keep the author's line breaks (case vignettes, lab values). Phrasing content
 // only, so it is valid inside <legend> and <h3>.
 export function formatStem(text) {
   const lines = String(decodeBasicEntities(text)).replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n').trim().split('\n');
-  return lines.map(line => formatInline(line.trim())).join('<br>');
+  return lines.map(line => inline(line.trim())).join('<br>');
 }
 
 const LIST_LINE = /^\s*(?:[-•*]|(\d+)[.)])\s+(.*)$/;
@@ -50,19 +53,20 @@ function optionRun(text) {
   const marks = [...text.matchAll(OPTION_MARKER)];
   if (marks.length < 2) return null;
   const start = m => m.index + m[1].length;
-  const lead = text.slice(0, start(marks[0])).replace(/\s*Other\s+options?\s*:?\s*$/i, '').trim();
+  // Trim first so the end-anchored match never rescans a long run of spaces (ADR-228 follow-up).
+  const lead = text.slice(0, start(marks[0])).trimEnd().replace(/(^|\s)Other\s+options?\s*:?$/i, '').trim();
   const items = marks.map((m, i) => {
     const end = i + 1 < marks.length ? start(marks[i + 1]) : text.length;
     return { letter: m[2].toUpperCase(), text: text.slice(m.index + m[0].length, end).trim() };
   });
   return { lead, items };
 }
-const paragraph = text => '<p>' + text.split('\n').map(line => formatInline(line.trim())).join('<br>') + '</p>';
+const paragraph = text => '<p>' + text.split('\n').map(line => inline(line.trim())).join('<br>') + '</p>';
 function paragraphBlock(text) {
   const run = optionRun(text);
   if (!run) return paragraph(text);
   return (run.lead ? paragraph(run.lead) : '') + '<p class="fmt-options-heading"><strong>Other options</strong></p><ul class="fmt-options">' +
-    run.items.map(item => '<li><strong>Option ' + item.letter + ':</strong> ' + item.text.split('\n').map(l => formatInline(l.trim())).join('<br>') + '</li>').join('') + '</ul>';
+    run.items.map(item => '<li><strong>Option ' + item.letter + ':</strong> ' + item.text.split('\n').map(l => inline(l.trim())).join('<br>') + '</li>').join('') + '</ul>';
 }
 
 // Block text: blank lines make paragraphs; single line breaks are kept; "-", "•", "*" or "1." lines
@@ -77,7 +81,7 @@ export function formatText(text) {
     if (isPipeTableLine(line)) {
       const rows = [];
       while (i < lines.length && isPipeTableLine(lines[i])) rows.push(lines[i++]);
-      out.push(renderPipeTable(rows));
+      out.push(renderPipeTable(rows, { cell: inline }));
       continue;
     }
     const list = LIST_LINE.exec(line);
@@ -87,7 +91,7 @@ export function formatText(text) {
       while (i < lines.length) {
         const m = LIST_LINE.exec(lines[i]);
         if (!m || (m[1] !== undefined) !== ordered) break;
-        items.push('<li>' + formatInline(m[2]) + '</li>');
+        items.push('<li>' + inline(m[2]) + '</li>');
         i++;
       }
       out.push(ordered ? '<ol>' + items.join('') + '</ol>' : '<ul>' + items.join('') + '</ul>');

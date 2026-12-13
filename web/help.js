@@ -1,6 +1,7 @@
 // Help page (ADR-191): asks the public help assistant on the content Worker. No sign-in, no
 // third-party scripts; the answer is rendered as text only.
 import { cloudConfig } from './cloud-config.js';
+import { markBusy } from './feedback-states.js';
 
 const ENDPOINT = cloudConfig.apiUrl.replace(/\/$/, '') + '/functions/v1/help-api/ask';
 const MODE = { ai: 'Answered from Medretica help notes (reworded by AI)', faq: 'From Medretica help notes', 'refused-medical': 'Outside what this helper covers', 'no-match': 'Not in the help notes yet' };
@@ -27,11 +28,11 @@ export function mountHelp(doc = document) {
   let busy = false;
   const run = async (question) => {
     if (busy || !question.trim()) return;
-    busy = true; form.querySelector('button[type="submit"]').disabled = true;
+    busy = true; const restore = markBusy(form.querySelector('button[type="submit"]'), 'Asking…');
     out.textContent = 'Looking that up…';
     try { const r = await ask(question.trim()); out.replaceChildren(answerView(doc, r)); }
     catch { out.textContent = 'The helper is unavailable right now. Please email support@medretica.com.'; }
-    finally { busy = false; form.querySelector('button[type="submit"]').disabled = false; }
+    finally { busy = false; restore(); }
   };
   form.addEventListener('submit', (e) => { e.preventDefault(); run(form.question.value); });
   doc.querySelectorAll('[data-help-ask]').forEach((b) => b.addEventListener('click', () => { form.question.value = b.getAttribute('data-help-ask'); run(form.question.value); }));

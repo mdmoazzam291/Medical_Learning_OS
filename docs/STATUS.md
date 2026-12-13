@@ -9,7 +9,11 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
-## 2026-12-13 — Safe text formatter for learning content, one AI-draft badge (ADR-227, Claude)
+## 2026-12-13 — Pressed, busy and saved states, short motion, clear selected item (ADR-228, Claude)
+- Visual brief section 2 on `feat/visual-section-2-feedback` (from `99732e3`). Every tap answers: buttons, options, chips, tabs and nav items press in; buttons that wait for the server say "Checking…", "Opening…", "Saving…", "Starting…" or "Asking…", are disabled and `aria-busy`, and come back on error; one "Saved ✓" confirmation in Vault, Admin question edits and Library views; the answer reveal, opened explanations, the phone sheet and menus move for 150–200ms, and not at all with "Reduce motion"; the selected Vault and Library item has a solid bar. ADR-227 review follow-ups fixed (single entity decode, no slow match on long spaces).
+- Checks: `npm test`, `npm run check`, Biome; layout check gains an interaction-states pass and a wider "Reduce motion" pass (CI only).
+
+## 2026-12-13 — Safe text formatter for learning content, one AI-draft badge (ADR-227, Claude; merged as #621 `99732e3`)
 - Section 1 of the owner's visual brief, one PR. New `web/text-format.js` escapes first, then keeps structure: paragraphs, line breaks, lists, bold, pipe tables (scrolling sideways inside their own box) and "Other options" lists. Used for Study explanations and stems, Exam stems, Library note excerpts, and tables in reviewed notes in Library and NeuralVault. One dashed AI-draft badge on every Admin AI draft.
 - Merged by the agent once CI passes and a separate Claude review says OK (owner, 13 Dec 22:02 IST). Open for the owner: a caption and source for recalled-question images need data that does not exist yet.
 ## 2026-12-13 — Learner wording, no internal IDs, Exam in phone landscape (ADR-226, Claude)

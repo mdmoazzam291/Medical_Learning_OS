@@ -107,7 +107,7 @@ function routeApi(page, state) {
     const session = () => ({ sessionId, position: 0, total: 1, closed: false, question: state.media ? { ...question, media: [{ modality: 'radiograph', deliveryRef: FIXTURE_IMAGE_URL }] } : state.digits ? digitsQuestion : question, receipt: state.answered ? (state.digits ? digitsReceipt : receipt) : null, memoryJudgment: null, recommendationContext: { reason: 'due' } });
     if (path === '/study-now/start') return fulfill({ plan: { resumedExisting: false }, session: session() });
     if (path === '/sessions/' + sessionId) return fulfill(session());
-    if (path === '/sessions/' + sessionId + '/answer') { state.answered = true; return fulfill(state.digits ? digitsReceipt : receipt); }
+    if (path === '/sessions/' + sessionId + '/answer') { if (state.hold) await state.hold; state.answered = true; return fulfill(state.digits ? digitsReceipt : receipt); }
     if (path === '/study-now/integrity') return fulfill({ latestRecommendation: null });
     if (path === '/vault/concepts') return fulfill({ catalogVersion: 1, concepts });
     if (path?.startsWith('/vault/concepts/')) {
@@ -620,6 +620,83 @@ try {
     }
   }
 
+  // ADR-228 (visual brief 2): pressed, focus, disabled and busy states on Home and Study, the
+  // one-time answer reveal, and the selected item in the Vault list.
+  {
+    const where = 'interaction states @ 390×844';
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
+    await context.addInitScript(signedIn);
+    const page = await context.newPage();
+    let release;
+    const state = { answered: false, hold: new Promise(r => { release = r; }) };
+    await routeApi(page, state);
+    const scaleOf = sel => page.evaluate(s => { const t = getComputedStyle(document.querySelector(s)).transform; return t === 'none' ? 1 : new DOMMatrix(t).a; }, sel);
+    const pressCheck = async (sel, label, expectPress = true) => {
+      const box = await page.locator(sel).first().boundingBox();
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.down();
+      await page.waitForTimeout(220);
+      const scale = await scaleOf(sel);
+      await page.mouse.move(1, 1);
+      await page.mouse.up();
+      if (expectPress && !(scale < 0.995)) fail(where, label + ' shows no pressed state (scale ' + scale + ')');
+      if (!expectPress && scale !== 1) fail(where, label + ' presses in although it is disabled (scale ' + scale + ')');
+    };
+    const tabTo = async (sel, label) => {
+      await page.evaluate(() => { document.activeElement?.blur?.(); window.scrollTo(0, 0); });
+      for (let i = 0; i < 60; i++) {
+        await page.keyboard.press('Tab');
+        const hit = await page.evaluate(s => document.activeElement?.matches(s), sel);
+        if (hit) {
+          const ok = await page.evaluate(() => { const el = document.activeElement; const cs = getComputedStyle(el); return el.matches(':focus-visible') && ((cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2) || cs.boxShadow !== 'none'); });
+          if (!ok) fail(where, label + ' has no visible keyboard focus');
+          return;
+        }
+      }
+      fail(where, label + ' could not be reached with Tab');
+    };
+    try {
+      // Home: the main Study button presses in and shows keyboard focus.
+      await page.goto(origin + '/');
+      await page.getByRole('link', { name: /^(Start \d+ min|Open Study)/ }).first().waitFor();
+      await settle(page);
+      await pressCheck('a.study-start', 'Home Study button');
+      await tabTo('a.study-start', 'Home Study button');
+      // Study: options and Check answer.
+      await page.goto(origin + '/web/medical.html?studyNow=10');
+      await page.getByText('Question 1 of 1', { exact: false }).waitFor();
+      await settle(page);
+      const check = '.study-check-bar button[type="submit"]';
+      const idle = await page.evaluate(s => { const b = document.querySelector(s); const cs = getComputedStyle(b); return { disabled: b.disabled, opacity: Number(cs.opacity), cursor: cs.cursor }; }, check);
+      if (!idle.disabled || !(idle.opacity < 1) || idle.cursor !== 'not-allowed') fail(where, 'Check answer before a choice does not look disabled (' + JSON.stringify(idle) + ')');
+      await pressCheck(check, 'disabled Check answer', false);
+      await pressCheck('.study-question label.option', 'answer option');
+      await page.locator('input[name="answer"][value="b"]').check();
+      await tabTo(check, 'Check answer');
+      await pressCheck(check, 'Check answer');
+      await page.locator(check).click();
+      await page.waitForFunction(s => document.querySelector(s)?.getAttribute('aria-busy') === 'true', check);
+      const busy = await page.evaluate(s => { const b = document.querySelector(s); const cs = getComputedStyle(b); return { text: b.textContent.trim(), disabled: b.disabled, opacity: Number(cs.opacity), cursor: cs.cursor, dot: getComputedStyle(b, '::after').animationName }; }, check);
+      if (busy.text !== 'Checking…' || !busy.disabled || busy.cursor !== 'progress' || busy.opacity < 0.8 || busy.dot !== 'mlos-busy-pulse') fail(where, 'Check answer busy state is wrong (' + JSON.stringify(busy) + ')');
+      const optionsLocked = await page.evaluate(() => [...document.querySelectorAll('input[name="answer"]')].every(i => i.disabled));
+      if (!optionsLocked) fail(where, 'answer options stay tappable while the answer is being checked');
+      release();
+      await page.getByRole('heading', { name: 'Incorrect. Review the reasoning.' }).waitFor();
+      const reveal = await page.evaluate(() => { const f = document.querySelector('.answer-feedback'); const cs = getComputedStyle(f); return { reveal: f.classList.contains('reveal'), name: cs.animationName, seconds: parseFloat(cs.animationDuration) }; });
+      if (!reveal.reveal || reveal.name !== 'mlos-enter' || reveal.seconds < 0.15 || reveal.seconds > 0.2) fail(where, 'the answer reveal does not ease in over 150–200ms (' + JSON.stringify(reveal) + ')');
+      await pressCheck('button[data-action="next"]', 'Next / Finish button');
+      // Vault: the selected concept has a solid leading bar, not only a pale fill.
+      await page.goto(origin + '/web/vault.html?concept=' + encodeURIComponent(conceptId));
+      await page.getByRole('heading', { name: concepts[0].label, exact: true }).waitFor();
+      const selected = await page.evaluate(() => { const b = document.querySelector('.vault-concept-button.selected'); return b ? getComputedStyle(b).boxShadow : null; });
+      if (!selected || !/inset/.test(selected)) fail(where, 'the selected Vault concept has no clear selected bar (' + selected + ')');
+      report.push({ page: 'interaction-states', size: 'phone', idle, busy, reveal, selected });
+    } catch (error) {
+      fail(where, 'did not finish: ' + error.message.split('\n')[0]);
+    }
+    await context.close();
+  }
+
   // "Reduce motion": transitions and animations are off.
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   await context.addInitScript(signedIn);
@@ -633,6 +710,26 @@ try {
     return Math.max(longest(cs.transitionDuration), longest(cs.animationDuration));
   }));
   if (motion.some(seconds => seconds > 0.001)) fail('reduce motion', 'a transition or animation still runs (' + Math.max(...motion) + 's)');
+  // ADR-228: with "Reduce motion" the busy dot does not pulse and the answer reveal does not ease in.
+  {
+    let release;
+    const held = { answered: false, hold: new Promise(r => { release = r; }) };
+    const study = await context.newPage();
+    await routeApi(study, held);
+    await study.goto(origin + '/web/medical.html?studyNow=10');
+    await study.getByText('Question 1 of 1', { exact: false }).waitFor();
+    await study.locator('input[name="answer"][value="b"]').check();
+    await study.getByRole('button', { name: 'Check answer' }).click();
+    await study.waitForFunction(() => document.querySelector('.study-check-bar button')?.getAttribute('aria-busy') === 'true');
+    const dot = await study.evaluate(() => { const cs = getComputedStyle(document.querySelector('.study-check-bar button'), '::after'); return cs.animationName === 'none' ? 0 : parseFloat(cs.animationDuration) * (cs.animationDuration.endsWith('ms') ? 0.001 : 1); });
+    if (dot > 0.001) fail('reduce motion', 'the busy dot still pulses');
+    release();
+    await study.getByRole('heading', { name: 'Incorrect. Review the reasoning.' }).waitFor();
+    const reveal = await study.evaluate(() => { const cs = getComputedStyle(document.querySelector('.answer-feedback')); return cs.animationName === 'none' ? 0 : parseFloat(cs.animationDuration) * (cs.animationDuration.endsWith('ms') ? 0.001 : 1); });
+    if (reveal > 0.001) fail('reduce motion', 'the answer reveal still animates');
+    const press = await study.evaluate(() => [...document.querySelectorAll('button, label.option')].map(el => parseFloat(getComputedStyle(el).transitionDuration) || 0));
+    if (press.some(seconds => seconds > 0.001)) fail('reduce motion', 'a pressed-state transition still runs');
+  }
   await context.close();
 } finally {
   await browser.close();
@@ -643,4 +740,4 @@ if (failures.length) {
   console.error('Layout check failed:\n- ' + failures.join('\n- '));
   process.exit(1);
 }
-console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study (2 options) and Exam (3 options) above the fold at 844×390, formatted explanations with a sideways-scrolling table and an Other options list (ADR-227), Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);
+console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study (2 options) and Exam (3 options) above the fold at 844×390, formatted explanations with a sideways-scrolling table and an Other options list (ADR-227), pressed/focus/disabled/busy states, answer reveal and Vault selected bar (ADR-228), Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);
