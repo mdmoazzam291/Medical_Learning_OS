@@ -289,7 +289,7 @@ body.mlos-app .account-page .page-heading [data-action="signout"]{background:tra
   main{padding-top:max(8px,var(--safe-top));padding-bottom:12px}
   .panel{padding:var(--space-gap)}
   .guest-page h1,.mlos-app .page-heading h1,.consumer-plans h1,.policy-main h1{font-size:var(--text-h1)}
-  .hero h2,.public-home .hero h2,.mlos-app .hero h2,.cw-concept-heading h2,.home-shell .study-next h2,.study-entry-card h2,.vault-reading h2,.countdown h2,.policy-main h2,#medical-app .answer-outcome h2{font-size:var(--text-h2)}
+  .hero h2,.public-home .hero h2,.mlos-app .hero h2,.cw-concept-heading h2,.vault-concept-heading h2,.home-shell .study-next h2,.study-entry-card h2,.vault-reading h2,.countdown h2,.policy-main h2,#medical-app .answer-outcome h2{font-size:var(--text-h2)}
   .study legend,.exam-question legend{font-size:1.125rem;line-height:1.4;margin-bottom:10px}
   /* Study: a one-line progress row and compact options, so the stem and two options fit above the fold. */
   .mlos-app .study-active-page,.study-active-page{padding-top:max(8px,var(--safe-top))}
