@@ -102,3 +102,10 @@ test('ADR-234: the NeuralVault search hint is short enough for desktop', async (
   assert.doesNotMatch(vault, /Concept, alias, note, or your annotation/);
   assert.match(vault, /<label>Search NeuralVault/, 'the search keeps its visible label');
 });
+
+test('ADR-234: the header search hint fits the desktop header', async () => {
+  const nav = await read('web/navigation-view.js');
+  assert.equal((nav.match(/placeholder="Search the library"/g) || []).length, 2);
+  assert.doesNotMatch(nav, /Search concepts, questions/);
+  assert.match(nav, /Search all published content/, 'the hidden label is unchanged');
+});

@@ -10,7 +10,7 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 ## 2026-12-13 — One style for form fields, error text under the field (ADR-234, Claude)
-- Visual brief section 8 (the last) on `feat/visual-section-8-forms` (from `9b82de3`). Text fields, selects, text areas and search share one look (44px, muted border, 8px corners, accent focus ring, red border when invalid) in `web/ui-foundation.css`; new `web/form-fields.js` shows validation errors as text under the field on opted-in forms (Account goals and passwords, NeuralVault, first run, Library concept search, NMC filters). NeuralVault's search hint is now "Search concepts and notes". Sign-in landing, admin console and policy pages unchanged.
+- Visual brief section 8 (the last) on `feat/visual-section-8-forms` (from `9b82de3`). Text fields, selects, text areas and search share one look (44px, muted border, 8px corners, accent focus ring, red border when invalid) in `web/ui-foundation.css`; new `web/form-fields.js` shows validation errors as text under the field on opted-in forms (Account goals and passwords, NeuralVault, first run, Library concept search, NMC filters). NeuralVault's search hint is now "Search concepts and notes" and the header search's "Search the library" (both were cut off on desktop). Sign-in landing, admin console and policy pages unchanged.
 - Checks: new `tests/form-fields.test.js`; layout check ADR-234 field audit on every page and size and a NeuralVault error flow (CI only).
 
 ## 2026-12-13 — Installed app: shortcuts, install screenshots, iOS status bar (ADR-233, Claude)
