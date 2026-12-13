@@ -24,7 +24,7 @@ test('retention projection failure disables research-pilot actions without disab
 });
 
 test('account refresh reports degraded projection state without exposing it as authentication failure', () => {
-  assert.match(account, /Reloaded\. Some of your record couldn’t load\. Try again\./);
+  assert.match(account, /Reloaded, but part of your record is still missing\. Try again later\./);
   assert.doesNotMatch(account, /unavailable projection|Refresh session|account projections remain/);
   assert.match(account, /reportUnexpected\(progressResult\.reason, 'load_progress'\)/);
   assert.match(account, /reportUnexpected\(questionsResult\.reason, 'load_questions'\)/);

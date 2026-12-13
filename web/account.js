@@ -261,7 +261,7 @@ async function loadCloud({ forceRefresh = false } = {}) {
   if (auth.currentUser()?.id !== session.user.id || state.user?.id !== session.user.id) { settleAbandonedLoad(generation); return; }
   if (forceRefresh) {
     announce(Object.values(projectionErrors).some(Boolean)
-      ? 'Reloaded. Some of your record couldn’t load. Try again.'
+      ? 'Reloaded, but part of your record is still missing. Try again later.'
       : 'Reloaded. Your record is up to date.');
   }
   render();
