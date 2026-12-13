@@ -25,7 +25,7 @@ test('#2 surfaces #preparation-profile Exam goals chip on Account and in phone s
 
 test('#3 & #4 Account dropdown includes My Data and preserves CI-locked labels', () => {
   const html = accountMarkup({ signedIn: true, isAdmin: true });
-  assert.ok(html.includes('<a href="/web/workspace.html?master=account&amp;section=data">' + icon('reference') + '<span>My Data</span></a>'));
+  assert.ok(html.includes('<a href="/web/workspace.html?master=account&amp;section=data">' + icon('data') + '<span>My Data</span></a>'));
   for (const label of ['Profile', 'Account &amp; Security', 'Plans', 'My Data', 'Preferences', 'Help', 'Sign out']) {
     assert.ok(html.includes(label), label);
   }

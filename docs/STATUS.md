@@ -9,8 +9,12 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-13 — One icon set: Lucide at 16, 20 or 24px (ADR-231, Claude)
+- Visual brief section 5 on `feat/visual-section-5-icons` (from `7edc11d`). The hand-drawn navigation icons are replaced by 21 Lucide icons (ISC), copied as files into `ops/icons/lucide/` and built into `web/icons.js` (no package). One stroke width, `currentColor`, sizes 16, 20 or 24px; My Data gets its own icon. Lucide's licence ships as `web/LICENSE-lucide.txt`; the credits page (#517) should list it.
+- Checks: new `tests/icons-lucide.test.js`; layout check fails icons at other sizes or stroke widths and icon-only controls without a name (CI only).
+
 ## 2026-12-13 — Small capitals only in page headers, one h1, fixed-width numbers (ADR-230, Claude)
-- Visual brief section 4 on `feat/visual-section-4-type` (from `b767c94`). Small-capital labels go from 144 to 40, all directly above a page title; labels that carry meaning (reviewed, private, descriptive) stay as plain sentence-case lines. Timers, counts, scores and progress use fixed-width digits. NeuralVault and Library get the shared page header (eyebrow, title, one line), the concept name becomes a subheading, Study and Exam in progress get a hidden page title, and note headings no longer skip a level. Library's toggle says "Hide related context" / "Show related context"; Library labels no longer show question version IDs.
+- Merged as #624 `7edc11d`. Visual brief section 4 on `feat/visual-section-4-type` (from `b767c94`). Small-capital labels go from 144 to 40, all directly above a page title; labels that carry meaning (reviewed, private, descriptive) stay as plain sentence-case lines. Timers, counts, scores and progress use fixed-width digits. NeuralVault and Library get the shared page header (eyebrow, title, one line), the concept name becomes a subheading, Study and Exam in progress get a hidden page title, and note headings no longer skip a level. Library's toggle says "Hide related context" / "Show related context"; Library labels no longer show question version IDs.
 - Checks: new `tests/typography-labels.test.js`; layout check audits headings, label placement, digits and the learner page header on every page and size (CI only).
 
 ## 2026-12-13 — Readable colours in every palette, status bar follows the theme (ADR-229, Claude; merged as #623 `b767c94`)

@@ -354,6 +354,7 @@ async function focusCheck(page) {
 const browser = await chromium.launch({ headless: true });
 try {
   const typeCounts = [];
+  const iconCounts = [];
   for (const def of PAGES) {
     const shots = [];
     for (const [name, width, height] of [...SIZES, ...ZOOM_SIZES]) {
@@ -402,6 +403,26 @@ try {
         if (['home', 'home-new-learner', 'library', 'vault', 'exam', 'account'].includes(def.id) && !(type.header && type.header.h1 && type.header.p && (type.header.eyebrow)))
           fail(where, 'learner page header is not eyebrow + h1 + one-line description: ' + JSON.stringify(type.header));
         typeCounts.push(type.eyebrowCount);
+        // ADR-231 (visual brief 5): one icon set at 16, 20 or 24px with one stroke width, and every
+        // control that shows only an icon has an accessible name.
+        const icons = await page.evaluate(() => {
+          const shown = el => el.checkVisibility ? el.checkVisibility() : el.getClientRects().length > 0;
+          const all = [...document.querySelectorAll('svg.mlos-icon')].filter(shown);
+          const sizes = [], unnamed = [], strokes = [];
+          for (const svg of all) {
+            const box = svg.getBoundingClientRect();
+            if (![16, 20, 24].some(n => Math.abs(box.width - n) < 0.6 && Math.abs(box.height - n) < 0.6)) sizes.push((svg.closest('[class]')?.className || 'svg') + ' ' + Math.round(box.width) + '×' + Math.round(box.height));
+            if (svg.getAttribute('stroke-width') !== '2') strokes.push(svg.getAttribute('stroke-width'));
+            const control = svg.closest('button,a,summary');
+            if (control && !(control.getAttribute('aria-label') || '').trim() && !(control.getAttribute('aria-labelledby') || '').trim() && !control.innerText.trim())
+              unnamed.push(control.tagName.toLowerCase() + '.' + (control.className || '') + ' ' + (control.getAttribute('href') || ''));
+          }
+          return { count: all.length, sizes, unnamed, strokes };
+        });
+        if (!zoom && icons.sizes.length) fail(where, 'icon not at 16, 20 or 24px: ' + icons.sizes.slice(0, 3).join(', '));
+        if (icons.strokes.length) fail(where, 'icon stroke width is not 2: ' + icons.strokes.slice(0, 3).join(', '));
+        if (icons.unnamed.length) fail(where, 'icon-only control has no accessible name: ' + icons.unnamed.slice(0, 3).join(', '));
+        iconCounts.push(icons.count);
         if (def.signedIn !== false && !zoom) {
           const nav = await navigationShape(page);
           row.nav = nav;
@@ -562,6 +583,8 @@ try {
   }
   if (!typeCounts.length) fail('ADR-230 type audit', 'ran on no page');
   console.log('ADR-230 type audit: ' + typeCounts.length + ' page loads, at most ' + Math.max(...typeCounts) + ' small-capital labels on one page');
+  if (!iconCounts.length || Math.max(...iconCounts) === 0) fail('ADR-231 icon audit', 'saw no icons');
+  console.log('ADR-231 icon audit: ' + iconCounts.length + ' page loads, up to ' + Math.max(...iconCounts) + ' icons on one page');
 
   // ADR-216: a Study image fits the question column on a phone and opens larger, from the image
   // itself and from its "Open image larger" button, and closes with Close and with Escape.
@@ -885,4 +908,4 @@ if (failures.length) {
   console.error('Layout check failed:\n- ' + failures.join('\n- '));
   process.exit(1);
 }
-console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study (2 options) and Exam (3 options) above the fold at 844×390, formatted explanations with a sideways-scrolling table and an Other options list (ADR-227), pressed/focus/disabled/busy states, answer reveal and Vault selected bar (ADR-228), text contrast in sage and lavender, light and dark, with theme-color following the header (ADR-229), one h1 and ordered headings, page-header-only small capitals, fixed-width changing numbers and the learner page header (ADR-230), Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);
+console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study (2 options) and Exam (3 options) above the fold at 844×390, formatted explanations with a sideways-scrolling table and an Other options list (ADR-227), pressed/focus/disabled/busy states, answer reveal and Vault selected bar (ADR-228), text contrast in sage and lavender, light and dark, with theme-color following the header (ADR-229), one h1 and ordered headings, page-header-only small capitals, fixed-width changing numbers and the learner page header (ADR-230), icons at 16/20/24px with names on icon-only controls (ADR-231), Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);
