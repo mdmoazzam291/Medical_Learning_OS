@@ -36,7 +36,7 @@ test('Exam Mode timer uses server clock offset and refreshes at section expiry',
   assert.match(source, /setInterval\(tickClock, 1000\)/);
   assert.match(source, /remaining <= 0/);
   assert.match(source, /refreshRun\(\)/);
-  assert.match(source, /Kept by the server, so it continues if you lose connection/);
+  assert.match(source, /Runs even if you go offline/);
   assert.doesNotMatch(source, /Server authoritative/);
   assert.doesNotMatch(source, /escape\(q\.questionVersionId\)/);
 });
