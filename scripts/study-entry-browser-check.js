@@ -70,8 +70,14 @@ try {
     startGate = new Promise(resolve => { releaseStart = resolve; });
     await page.getByRole('button', { name: 'Open 30 min session' }).click();
     await page.getByRole('heading', { name: 'Opening your session…' }).waitFor();
-    assert.equal(await page.getByRole('button', { name: 'Open 30 min session' }).isDisabled(), true);
-    assert.equal(await page.getByRole('button', { name: 'Open QBank session' }).isDisabled(), true);
+    // ADR-228: only the clicked button reads "Opening…" and is busy; the other start button stays disabled with its own label.
+    const opening = page.locator('button[data-action="study-now"]');
+    assert.equal((await opening.textContent()).trim(), 'Opening…');
+    assert.equal(await opening.isDisabled(), true);
+    assert.equal(await opening.getAttribute('aria-busy'), 'true');
+    const qbankStart = page.getByRole('button', { name: 'Open QBank session' });
+    assert.equal(await qbankStart.isDisabled(), true);
+    assert.equal(await qbankStart.getAttribute('aria-busy'), null);
     releaseStart(); startGate = null;
     await page.getByText('New recommended session', { exact: false }).waitFor();
     assert.equal(new URL(page.url()).searchParams.get('resume'), 'entry-session');

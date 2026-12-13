@@ -43,8 +43,13 @@ test('ADR-228 one "Saved ✓" pattern with escaped detail', () => {
 test('ADR-228 server-waiting buttons use the busy pattern on Study, Exam, Vault, Help and Account', () => {
   assert.match(medical, /busyLabel\(state\.busy, 'Check answer →', 'Checking…'\)/);
   assert.match(medical, /busyAttrs\(state\.busy, !selected\)/);
-  assert.match(medical, /busyLabel\(state\.busy, 'Open ' \+ studyMinutes \+ ' min session →', 'Opening…'\)/);
-  assert.match(medical, /busyLabel\(state\.busy, 'Open QBank session →', 'Opening…'\)/);
+  // Only the pressed start button says "Opening…"; the other stays disabled with its own label.
+  assert.match(medical, /busyLabel\(state\.busy && state\.busyAction === 'study-now', 'Open ' \+ studyMinutes \+ ' min session →', 'Opening…'\)/);
+  assert.match(medical, /busyLabel\(state\.busy && state\.busyAction === 'start', 'Open QBank session →', 'Opening…'\)/);
+  assert.match(medical, /busyAttrs\(state\.busy && state\.busyAction === 'study-now', state\.busy\)/);
+  assert.match(medical, /busyAttrs\(state\.busy && state\.busyAction === 'start', state\.busy \|\| !state\.questions\.length\)/);
+  assert.match(medical, /state\.busyAction = 'study-now';/);
+  assert.match(medical, /state\.busyAction = 'start';/);
   assert.match(medical, /busyLabel\(state\.editBusy, 'Save new version', 'Saving…'\)/);
   assert.match(exam, /busyLabel\(state\.busy, 'Start ' \+ \(testing \? 'internal test mock' : 'full mock'\) \+ ' →', 'Starting…'\)/);
   for (const label of ['Save note', 'Save changes', 'Save my correction', 'Save private correction']) assert.match(vault, new RegExp("submitButton\\('(primary|secondary)', '[^']+'( \\+ [^,]+)?, '" + label + "'\\)"));
