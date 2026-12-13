@@ -2202,6 +2202,7 @@ Owner instruction (2026-11-18 01:47 IST): mark the foundation complete and keep 
 - Open (owner): Atkinson Hyperlegible's slashed zero in question and explanation text — keep, or use system digits there (ADR-155 already does this for large stats).
 
 ## ADR-210 — Desktop study layout fixes (12 December 2026)
+- **Amended by ADR-223 (owner 2026-12-13):** the confidence prompt's wording now says what the choice is used for (the learner's calibration view).
 - Owner desktop check (Windows Chrome, 2026-12-12) after ADR-209: result colours correct; found leaks of generic form rules into the study screen. `.account-page form label{margin:14px 0}` added ~28px between answer options; the global `input{width:100%;display:block}` drew each confidence radio full-width above its label. Scoped fixes in `web/styles.css`: option margin 0; confidence choices as one row of 44px chips with a visible selected and focus state; option text 1rem on screens wider than 650px.
 - Explanation text imported already HTML-encoded showed "&gt;200 ng/mL". `web/medical.js` decodes the basic entities (amp, lt, gt, quot, #39, nbsp) once before escaping the Reasoning text; output stays escaped (no HTML injection). The importer should decode at intake too (not done here).
 
@@ -2326,3 +2327,17 @@ Amends ADR-153 (Atkinson Hyperlegible stays the one family; only the digits 0-9 
   - Automatically hiding reported questions: revisit when other learners join; reports go to the owner's triage for now.
   - Plain style as default: already the default; nothing to do.
 - **Not changed:** the font family and sizes (ADR-153), stats (ADR-155), API, database and caching (ADR-212).
+
+## ADR-223 — Show learners how well their confidence matches their results (13 December 2026)
+Amends the ADR-210 confidence wording (the chips themselves are unchanged). Builds on the answer-confidence beta (`study_answer_confidence_events`) and ADR-149 key trust. Nothing is stored; no migration.
+- **Owner (13 December 2026, item D of their brief):** every confidence choice is already saved with its attempt, and calibration is one of the four north-star measures, but learners never see it.
+- **Calculation (`src/domain/answer-calibration.js`, pure):** per confidence level (Guess, Unsure, Fairly sure, Certain): answers, correct on the first try, the percentage and a 95% Wilson interval. Computed on read from saved attempts and confidence events, so it can always be rebuilt.
+  - **First attempts only:** the learner's earliest attempt at each question (versions grouped by question ID; ties by attempt ID). If that first try had no confidence choice, the question never counts, even if a later try has one.
+  - **Excluded keys:** a question counts only when its answer key is confirmed: the latest key-verification event for the attempted version, else the attempt's trust stamp, must be `reviewed` or `verified`. `key-disputed`, `key-unverified` (Series 1), `ai-checked` and `unknown` are left out. Reading "not confirmed" as including `ai-checked` is the agent's reading of the brief; the owner can widen it.
+  - **Thresholds:** a level is shown only with at least 10 answers; the view is shown only after 50 counted answers in total. Before that, the Account record says how many more are needed.
+- **API:** `GET /study-api/answer-confidence/calibration` on the Worker (`src/server/study-d1-api.js`), learner-only like the other routes; returns the summary plus `captureEnabled`. Not added to the Supabase study-api function.
+- **Learner view (`web/answer-calibration-view.js`):** Account › Learning record shows "How well your confidence matches your results" with one line per shown level, e.g. "When you chose Certain, you were right 14 of 20 times (70%; likely 48–85%)."; below 50 answers it shows "Answer N more questions…". A small Home card (`CONFIDENCE`) shows the same lines once 50 answers are counted, with a link to the record. Nothing shows for a learner who has never been offered the choice and has no confidence answers. If the read fails, the section is left out and the page is otherwise unchanged.
+- **Words:** "how well your confidence matches your results", never mastery, readiness or rank (tested). The confidence prompt now reads: "Optional. Used only to show how well your confidence matches your results. It never changes your score or revision timing." (was "Optional, and still being tested. It never changes your score, review timing or what Study Now suggests.").
+- **Check:** unit tests cover the interval (the owner's 14 of 20 gives 48–85%), the 10 and 50 thresholds, first attempts and the key exclusions; a route test covers the endpoint and that a later key decision wins. `scripts/layout-browser-check.js` serves a 51-answer fixture and fails unless Home shows the card with 3 levels and Account's Learning record shows 3 levels; it saves `calibration-home-<size>.png`.
+- **Not changed:** scoring, revision timing, Study Now, FSRS shadow and the confidence data itself. The deferred items in ADR-222 stay deferred.
+

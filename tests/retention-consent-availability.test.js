@@ -79,11 +79,12 @@ function accountHarness({ consent = inactive, retentionError = null, progressErr
     cloud: {
       progress: async () => { if (progressError) throw progressError; return { attempts: 12, correct: 8 }; },
       questions: async () => ({ questions: [{}, {}, {}] }),
-      retentionProbeConsent: async () => { if (retentionError) throw retentionError; return consent; }
+      retentionProbeConsent: async () => { if (retentionError) throw retentionError; return consent; },
+      answerCalibration: async () => null
     },
     review: { me: async () => ({ isAdmin: false, reviewKinds: [] }) },
     reportUnexpected: (_error, operation) => reported.push(operation), announce() {},
-    escape: value => String(value), preparationAccountMarkup: () => '', recoveryPasswordPanel: () => '', signInMethodsPanel: () => '',
+    escape: value => String(value), preparationAccountMarkup: () => '', calibrationRecordMarkup: () => '', recoveryPasswordPanel: () => '', signInMethodsPanel: () => '',
     render() { html = vm.runInContext('state.user ? signedIn() : "signed-out"', context); }
   });
   const helpers = account.slice(account.indexOf('function projectionError('), account.indexOf('\nfunction signedOut()'));

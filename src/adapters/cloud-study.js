@@ -197,6 +197,7 @@ export function createCloudStudy({ projectUrl, apiUrl = projectUrl, publishableK
     memoryJudgment(attemptId, rating) {
       return request('/memory-judgments', { method: 'POST', body: { attemptId, rating } });
     },
+    answerCalibration() { return request('/answer-confidence/calibration'); },
     answerConfidence(sessionId, confidence) {
       return request('/answer-confidence', {
         method: 'POST',

@@ -1,4 +1,5 @@
 import { preparationAccountMarkup } from '/web/preparation-view.js';
+import { calibrationRecordMarkup } from '/web/answer-calibration-view.js';
 import { createLearnerReturn } from '/web/auth-return.js';
 import { createSupabaseAuth } from '/src/adapters/supabase-auth.js';
 import { createCloudStudy } from '/src/adapters/cloud-study.js';
@@ -23,7 +24,7 @@ const review = createCloudReview({ ...cloudConfig, auth });
 let accountLoadGeneration = 0;
 let preparationState = { profile:null, loading:true, saving:false, error:null };
 const emptyProjectionErrors = () => ({ progress: null, questions: null, retention: null });
-let state = { user: auth.currentUser(), loading: false, progress: null, questions: null, retentionConsent: null, retentionSaving: false, recoveryMode: false, isAdmin: false, reviewKinds: [], projectionErrors: emptyProjectionErrors() };
+let state = { user: auth.currentUser(), loading: false, progress: null, questions: null, calibration: null, retentionConsent: null, retentionSaving: false, recoveryMode: false, isAdmin: false, reviewKinds: [], projectionErrors: emptyProjectionErrors() };
 
 const OAUTH_RETURN_KEY = 'mlos-oauth-consent-return-v1';
 const OAUTH_RETURN_MAX_AGE_MS = 10 * 60 * 1000;
@@ -62,7 +63,7 @@ function projectionError(result) {
 function signedOutState() {
   accountLoadGeneration += 1;
   preparationState = { profile:null, loading:false, saving:false, error:null };
-  return { user: null, loading: false, progress: null, questions: null, retentionConsent: null, retentionSaving: false, recoveryMode: false, isAdmin: false, reviewKinds: [], projectionErrors: emptyProjectionErrors() };
+  return { user: null, loading: false, progress: null, questions: null, calibration: null, retentionConsent: null, retentionSaving: false, recoveryMode: false, isAdmin: false, reviewKinds: [], projectionErrors: emptyProjectionErrors() };
 }
 
 function signedOut() {
@@ -135,7 +136,7 @@ function signedIn() {
   const degraded = Object.values(state.projectionErrors).some(Boolean);
   const body = state.loading
     ? '<p>Loading your learning account…</p>'
-    : `<div class="metrics"><div><strong>${p ? (p.attempts ?? 0) : '—'}</strong><span>Recorded attempts</span></div><div><strong>${p ? (p.correct ?? 0) : '—'}</strong><span>Correct</span></div><div><strong>${count ?? '—'}</strong><span>Published questions</span></div></div>${degraded ? '<p class="muted">Some account data could not be refreshed. Available learning data remains visible; refresh to retry the unavailable projection.</p>' : ''}`;
+    : `<div class="metrics"><div><strong>${p ? (p.attempts ?? 0) : '—'}</strong><span>Recorded attempts</span></div><div><strong>${p ? (p.correct ?? 0) : '—'}</strong><span>Correct</span></div><div><strong>${count ?? '—'}</strong><span>Published questions</span></div></div>${degraded ? '<p class="muted">Some account data could not be refreshed. Available learning data remains visible; refresh to retry the unavailable projection.</p>' : ''}${calibrationRecordMarkup(state.calibration)}`;
   const admin = state.isAdmin
     ? `<section class="panel reviewer-access" id="account-admin"><div><span class="eyebrow">ADMIN</span><h2>Content Admin Console</h2><p>This account is the beta content authority for Medical, References and Rights review. Learners do not receive these controls.</p></div><a class="secondary action-link" href="/web/admin.html">Open Admin Console →</a></section>`
     : '';
@@ -203,7 +204,7 @@ async function loadCloud({ forceRefresh = false } = {}) {
   if (auth.currentUser()?.id !== session.user.id) { settleAbandonedLoad(generation); return; }
   if (state.user?.id !== session.user.id) {
     preparationState = {profile:null,loading:true,saving:false,error:null};
-    state = {...state,progress:null,questions:null,retentionConsent:null,retentionSaving:false,recoveryMode:false,isAdmin:false,reviewKinds:[]};
+    state = {...state,progress:null,questions:null,calibration:null,retentionConsent:null,retentionSaving:false,recoveryMode:false,isAdmin:false,reviewKinds:[]};
   } else preparationState = {...preparationState,loading:true};
   state = { ...state, user: session.user, loading: true, projectionErrors: emptyProjectionErrors() }; render();
 
@@ -226,10 +227,11 @@ async function loadCloud({ forceRefresh = false } = {}) {
     render();
   });
 
-  const [progressResult, questionsResult, retentionResult] = await Promise.allSettled([
+  const [progressResult, questionsResult, retentionResult, calibrationResult] = await Promise.allSettled([
     cloud.progress(),
     cloud.questions('all'),
-    cloud.retentionProbeConsent()
+    cloud.retentionProbeConsent(),
+    cloud.answerCalibration()
   ]);
   if (generation !== accountLoadGeneration) return;
   if (auth.currentUser()?.id !== session.user.id || state.user?.id !== session.user.id) { settleAbandonedLoad(generation); return; }
@@ -241,6 +243,8 @@ async function loadCloud({ forceRefresh = false } = {}) {
   if (progressResult.status === 'rejected') reportUnexpected(progressResult.reason, 'load_progress');
   if (questionsResult.status === 'rejected') reportUnexpected(questionsResult.reason, 'load_questions');
   if (retentionResult.status === 'rejected') reportUnexpected(retentionResult.reason, 'load_retention_consent');
+  // ADR-223: optional view; if it cannot load, the section is simply left out.
+  if (calibrationResult.status === 'rejected') reportUnexpected(calibrationResult.reason, 'load_answer_calibration');
 
   state = {
     ...state,
@@ -249,6 +253,7 @@ async function loadCloud({ forceRefresh = false } = {}) {
     progress: progressResult.status === 'fulfilled' ? progressResult.value : state.progress,
     questions: questionsResult.status === 'fulfilled' ? (questionsResult.value.questions || []) : state.questions,
     retentionConsent: retentionResult.status === 'fulfilled' ? retentionResult.value : state.retentionConsent,
+    calibration: calibrationResult.status === 'fulfilled' ? calibrationResult.value : state.calibration,
     projectionErrors
   };
   await loadReviewerAccess(generation, session.user.id);

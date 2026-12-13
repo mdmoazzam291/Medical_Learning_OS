@@ -52,7 +52,7 @@ function sessionIdFromUrl() {
 function promptMarkup() {
   return `<fieldset class="answer-confidence-beta" data-confidence-beta>
     <legend>Before checking: how confident are you?</legend>
-    <p class="muted">Optional, and still being tested. It never changes your score, review timing or what Study Now suggests.</p>
+    <p class="muted">Optional. Used only to show how well your confidence matches your results. It never changes your score or revision timing.</p>
     <div class="button-row">${values.map(([value, label]) => `<label class="confidence-choice"><input type="radio" name="answer-confidence" value="${value}" data-confidence="${value}" ${draft?.confidence === value ? 'checked' : ''}><span>${label}</span></label>`).join('')}</div>
     <p class="muted" data-confidence-message></p>
   </fieldset>`;

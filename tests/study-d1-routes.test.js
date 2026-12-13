@@ -110,6 +110,28 @@ test('answer confidence: status, record with the answer, separate post, export',
   assert.deepEqual((await call('GET', '/answer-confidence/export?x=1')).body, { error: 'query_not_supported' });
 });
 
+test('answer calibration (ADR-223): computed on read, first try only, disputed keys left out', async () => {
+  const { d1, call } = await setup();
+  const empty = (await call('GET', '/answer-confidence/calibration')).body;
+  assert.deepEqual([empty.contractId, empty.counted, empty.moreNeeded, empty.ready, empty.captureEnabled], ['answer-calibration-v1', 0, 50, false, false]);
+  d1.raw.prepare("INSERT INTO owner_feature_flags (feature_key, audience, description, mapped_surface) VALUES ('answer_confidence_capture', 'beta', 'Confidence', 'study')").run();
+  d1.raw.prepare("INSERT INTO owner_learner_access_state (learner_id, beta_access_until, updated_by) VALUES (?, '2026-12-31T00:00:00.000Z', ?)").run(L, ADMIN);
+  const sid = (await call('POST', '/sessions', {})).body.sessionId;
+  const first = await call('POST', `/sessions/${sid}/answer`, { requestId: 'k1', position: 0, optionId: 'copies', confidence: 'certain' });
+  assert.equal(first.body.answerConfidence.saved, true);
+  const progress = (await call('GET', '/progress')).body;
+  const s = (await call('GET', '/answer-confidence/calibration')).body;
+  const certain = s.levels.find((l) => l.confidence === 'certain');
+  assert.deepEqual([s.counted, s.moreNeeded, s.captureEnabled, certain.answers, certain.correct, certain.shown], [1, 49, true, 1, progress.correct, false]);
+  assert.equal(d1.raw.prepare('SELECT count(*) AS n FROM study_answer_confidence_events').get().n, 1, 'reading stores nothing new');
+  d1.raw.prepare("INSERT INTO question_key_verification_events (question_version_id, level, actor_kind, evidence) VALUES (?, 'key-disputed', 'admin', 'test')").run(QV);
+  const disputed = (await call('GET', '/answer-confidence/calibration')).body;
+  assert.deepEqual([disputed.counted, disputed.excluded.keyNotConfirmed], [0, 1]);
+  d1.raw.prepare("INSERT INTO question_key_verification_events (question_version_id, level, actor_kind, evidence, recorded_at) VALUES (?, 'verified', 'admin', 'test', '2099-01-01T00:00:00.000Z')").run(QV);
+  assert.equal((await call('GET', '/answer-confidence/calibration')).body.counted, 1, 'the latest key decision wins');
+  assert.deepEqual((await call('GET', '/answer-confidence/calibration?x=1')).body, { error: 'query_not_supported' });
+});
+
 test('Study Now session: recommendation context on the question, transport kind from the browser headers', async () => {
   const { d1, call } = await setup();
   const sid = (await call('POST', '/sessions', {})).body.sessionId;
