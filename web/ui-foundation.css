@@ -245,7 +245,7 @@ body.mlos-app .account-page .page-heading [data-action="signout"]{background:tra
 .hero.first-run{grid-template-columns:1fr}
 .first-run-step{margin:0 0 4px;font-size:var(--text-small);font-weight:600;color:var(--muted)}
 .first-run-form{display:grid;gap:14px;max-width:var(--measure)}
-.first-run-form label{display:grid;gap:6px}
+.first-run-field{display:grid;gap:6px}
 .first-run-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px}
 .state-block-error{border-left:4px solid var(--danger)}
 .state-block-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px}
