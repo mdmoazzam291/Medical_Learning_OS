@@ -101,7 +101,7 @@ test('inactive pilot keeps loaded metrics visible without failure warnings or op
   assert.match(h.html(), /<strong>8<\/strong><span>Correct/);
   assert.match(h.html(), /<strong>3<\/strong><span>Published questions/);
   assert.match(h.html(), /Memory check study: not active/);
-  assert.doesNotMatch(h.html(), /Some account data could not be refreshed|Consent status is unavailable|retention-optin-form|withdraw-retention/);
+  assert.doesNotMatch(h.html(), /Some of your record couldn’t load|Consent status is unavailable|retention-optin-form|withdraw-retention/);
   assert.deepEqual(h.reported, []);
 });
 
