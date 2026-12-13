@@ -3,6 +3,14 @@
    Loaded last on every page so it settles conflicts between older sheets. */
 @font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url("/web/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2")}
 @font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url("/web/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2")}
+/* ADR-222 (owner 2026-12-13, "SYSTEM DIGITS"): Atkinson Hyperlegible has only a slashed zero, which
+   reads like a "not allowed" sign in lab values ("10 ng/mL", "SpO2 90%"). "MLOS Digits" takes only the
+   digits 0-9 from a font already on the device (nothing is downloaded); every other character, including
+   O, I, l and 1-like letters, still comes from Atkinson. If none of these fonts exists, the face is skipped
+   and Atkinson draws the digits as before. Used only for question and teaching text, never navigation,
+   stats or timers (those keep ADR-155's system face or Atkinson). */
+@font-face{font-family:"MLOS Digits";font-style:normal;font-weight:400;unicode-range:U+0030-0039;src:local("Arial"),local("ArialMT"),local("Helvetica Neue"),local("HelveticaNeue"),local("Roboto"),local("Roboto-Regular"),local("Roboto Regular"),local("Segoe UI"),local("SegoeUI"),local("Liberation Sans"),local("LiberationSans"),local("DejaVu Sans"),local("DejaVuSans")}
+@font-face{font-family:"MLOS Digits";font-style:normal;font-weight:700;unicode-range:U+0030-0039;src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Segoe UI Bold"),local("SegoeUI-Bold"),local("Liberation Sans Bold"),local("LiberationSans-Bold"),local("DejaVu Sans Bold"),local("DejaVuSans-Bold")}
 
 /* ADR-214 — Layout tokens. Four width ranges replace the old ad-hoc breakpoints in every
    stylesheet except navigation.css (its own step). CSS cannot name a media query yet, so
@@ -17,6 +25,8 @@
    Wide screens get more columns, never longer lines: reading text stays within --measure. */
 :root{
   --font:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  /* ADR-222: question and teaching text only. */
+  --font-question:"MLOS Digits",var(--font);
   --measure:70ch;
   --container:1440px;
   /* Type: body 16→18px, h1 24→36px, h2 20→28px (390px → 1280px wide); small text never below 14px. */
@@ -134,6 +144,9 @@ a.text-button,.study-entry-topbar a,.vault-topbar a,.library-intro+p a,.workspac
   .cw-toolbar>span{display:none}
 }
 
+/* ADR-222: question stems, options, teaching and explanation text draw 0-9 from a system font (no slashed zero).
+   Study, Exam, the recalled-question pilot and the review console; not the answer outcome, navigation, stats or timers. */
+.study-question legend,.study-question .option,.study .explanation,.exam-question legend,.exam-question .option,.rq-stem,.rq-option,.rq-feedback,.review-stem,.review-options{font-family:var(--font-question)}
 /* ADR-155: large stat numbers use the system face — Atkinson's slashed zero reads as a "not allowed" sign at display sizes. */
 .metrics strong,.schedule-count,.stat-value{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 /* Global chrome cleanup (2026-12-02): hide legacy duplicate in-page nav rows when

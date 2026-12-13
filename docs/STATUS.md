@@ -9,6 +9,10 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-13 — Question text draws digits from a system font (ADR-222, Claude)
+- Owner brief item C, owner chose SYSTEM DIGITS. `@font-face` "MLOS Digits" from `local()` system fonts, `unicode-range: U+0030-0039`, used only for question stems, options, teaching and explanation text (Study, Exam, recalled-question pilot, review console); navigation, progress, stats and timers keep their fonts. No download, CSP unchanged.
+- Branch `feat/question-digits-system-font` from `main` `d115abd` (#615 merged). Layout check screenshots "10 ng/mL", ">200 ng/mL" and "SpO2 90%" in Study on phone and desktop, light and dark (`sheet-study-digits`). Not seen on the owner's own devices.
+
 ## 2026-12-13 — Explanation source is information only (ADR-221, Claude)
 - On PR #615 (ADR-220): owner chose to keep the optional source field but never block release. Gate, tray counts and filter removed; tests updated. Migration 0018 still needed (the column and the optional note table).
 

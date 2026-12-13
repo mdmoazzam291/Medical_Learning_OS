@@ -42,6 +42,13 @@ const question = {
   sources: [], media: []
 };
 const receipt = { event: { eventId: 'layout-attempt', correct: false, conceptId }, selectedOptionId: 'b', answerOptionId: 'a', explanation: 'This nonclinical fixture asks for the first option. The explanation is long enough to show how a paragraph of teaching text sits beside or below the question at each size, and that its lines stay at a comfortable reading length.', sources: [] };
+// ADR-222: lab values whose zero must not look slashed (owner's three examples).
+const digitsQuestion = {
+  ...question, questionVersionId: 'interface:layout-digits@1',
+  stem: 'Synthetic fixture: serum ferritin 10 ng/mL, a second value above >200 ng/mL, and SpO2 90% on room air. Which option is first?',
+  options: [{ optionId: 'a', text: 'Ferritin 10 ng/mL' }, { optionId: 'b', text: 'Ferritin >200 ng/mL' }, { optionId: 'c', text: 'SpO2 90%' }, { optionId: 'd', text: 'None of 0, 10 or 100' }]
+};
+const digitsReceipt = { ...receipt, explanation: 'Nonclinical fixture. The zeros in 10 ng/mL, >200 ng/mL and SpO2 90% should read as plain zeros, not slashed ones.' };
 const concepts = Array.from({ length: 9 }, (_, i) => ({ conceptId: i ? 'interface:layout-' + i : conceptId, label: i ? 'Synthetic layout concept ' + i : 'Layout fixture concept', aliases: [], subjectTags: ['Interface fixture'], annotationCount: 0, ...(i ? {} : { canonicalNote: { noteVersionId: '11111111-1111-4111-8111-111111111112' } }) }));
 const facets = { subjects: ['medicine'], systems: ['synthetic-system'], organs: [], domains: [], tasks: ['diagnosis'] };
 const library = {
@@ -85,10 +92,10 @@ function routeApi(page, state) {
     if (path === '/revision/due') return fulfill({ dueCount: 3, unseenCount: 12, items: [] });
     if (state.exam && path?.startsWith('/exam-simulator/runs/')) return fulfill(state.examRun ||= examRun());
     if (path?.startsWith('/exam-simulator/readiness')) return fulfill({ eligibleUniqueQuestions: 1, requiredUniqueQuestions: 180, shortage: 179, ready: false });
-    const session = () => ({ sessionId, position: 0, total: 1, closed: false, question: state.media ? { ...question, media: [{ modality: 'radiograph', deliveryRef: FIXTURE_IMAGE_URL }] } : question, receipt: state.answered ? receipt : null, memoryJudgment: null, recommendationContext: { reason: 'due' } });
+    const session = () => ({ sessionId, position: 0, total: 1, closed: false, question: state.media ? { ...question, media: [{ modality: 'radiograph', deliveryRef: FIXTURE_IMAGE_URL }] } : state.digits ? digitsQuestion : question, receipt: state.answered ? (state.digits ? digitsReceipt : receipt) : null, memoryJudgment: null, recommendationContext: { reason: 'due' } });
     if (path === '/study-now/start') return fulfill({ plan: { resumedExisting: false }, session: session() });
     if (path === '/sessions/' + sessionId) return fulfill(session());
-    if (path === '/sessions/' + sessionId + '/answer') { state.answered = true; return fulfill(receipt); }
+    if (path === '/sessions/' + sessionId + '/answer') { state.answered = true; return fulfill(state.digits ? digitsReceipt : receipt); }
     if (path === '/study-now/integrity') return fulfill({ latestRecommendation: null });
     if (path === '/vault/concepts') return fulfill({ catalogVersion: 1, concepts });
     if (path?.startsWith('/vault/concepts/')) {
@@ -452,6 +459,56 @@ try {
     await context.close();
   }
 
+  // ADR-222: question text draws 0-9 from a system font ("MLOS Digits"); navigation and progress do not.
+  // Screenshots of the owner's three examples in Study, phone and desktop, light and dark (sheet-study-digits).
+  {
+    const shots = [];
+    for (const theme of ['light', 'dark']) {
+      for (const [name, width, height] of [['phone', 390, 844], ['desktop', 1920, 1080]]) {
+        const where = 'study digits @ ' + name + ' ' + theme;
+        const context = await browser.newContext({ viewport: { width, height }, hasTouch: width < 900, colorScheme: theme });
+        await context.addInitScript(signedIn);
+        await context.addInitScript((t) => localStorage.setItem('mlos-navigation-v1', JSON.stringify({ theme: t })), theme);
+        const page = await context.newPage();
+        await routeApi(page, { answered: false, digits: true });
+        try {
+          await page.goto(origin + '/web/medical.html?studyNow=10');
+          await page.getByText('Question 1 of 1', { exact: false }).waitFor();
+          await page.locator('input[name="answer"][value="b"]').check();
+          await page.getByRole('button', { name: 'Check answer' }).click();
+          await page.getByRole('heading', { name: 'Incorrect. Review the reasoning.' }).waitFor();
+          await page.evaluate(() => document.fonts.ready);
+          await settle(page);
+          const fonts = await page.evaluate(() => {
+            const family = (sel) => { const el = document.querySelector(sel); return el ? getComputedStyle(el).fontFamily : null; };
+            return {
+              stem: family('.study-question legend'), option: family('.study-question .option'), explanation: family('.study .explanation p'),
+              progress: family('.study-progress-count'), outcome: family('.answer-outcome h2'),
+              digitFaces: [...document.fonts].filter(f => f.family.replace(/"/g, '') === 'MLOS Digits').map(f => f.weight + ':' + f.status)
+            };
+          });
+          for (const key of ['stem', 'option', 'explanation']) if (!/^"?MLOS Digits"?,/.test(fonts[key] || '')) fail(where, key + ' does not use MLOS Digits (' + fonts[key] + ')');
+          for (const key of ['progress', 'outcome']) if (/MLOS Digits/.test(fonts[key] || '')) fail(where, key + ' should keep the interface font (' + fonts[key] + ')');
+          if (!fonts.digitFaces.some(f => f.endsWith(':loaded'))) fail(where, 'no system font was found for MLOS Digits (' + fonts.digitFaces.join(', ') + '); zeros stay slashed');
+          report.push({ page: 'study-digits', size: name, theme, width, height, digitFaces: fonts.digitFaces });
+          const file = join(outDir, 'study-digits-' + name + '-' + theme + '.png');
+          await page.screenshot({ path: file, fullPage: false, animations: 'disabled' });
+          shots.push({ name: name + ' ' + theme, width, height, file });
+        } catch (error) {
+          fail(where, 'did not load: ' + error.message.split('\n')[0]);
+        }
+        await context.close();
+      }
+    }
+    if (shots.length) {
+      const sheet = await browser.newPage({ viewport: { width: 1800, height: 600 } });
+      const tiles = await Promise.all(shots.map(async s => '<figure><img src="data:image/png;base64,' + (await readFile(s.file)).toString('base64') + '"><figcaption>' + s.name + ' ' + s.width + '×' + s.height + '</figcaption></figure>'));
+      await sheet.setContent('<!doctype html><style>body{margin:0;padding:12px;font:14px system-ui;background:#e9ece8}h1{font-size:16px;margin:0 0 8px}main{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}figure{margin:0;background:#fff;padding:6px;border-radius:6px}img{display:block;height:520px;width:auto;border:1px solid #ccc}figcaption{margin-top:4px}</style><h1>study-digits: 10 ng/mL, &gt;200 ng/mL, SpO2 90% (ADR-222)</h1><main>' + tiles.join('') + '</main>');
+      await sheet.screenshot({ path: join(outDir, 'sheet-study-digits.png'), fullPage: true });
+      await sheet.close();
+    }
+  }
+
   // "Reduce motion": transitions and animations are off.
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   await context.addInitScript(signedIn);
@@ -475,4 +532,4 @@ if (failures.length) {
   console.error('Layout check failed:\n- ' + failures.join('\n- '));
   process.exit(1);
 }
-console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study above the fold at 844×390, Study columns, sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);
+console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study above the fold at 844×390, Study columns, question digits (ADR-222), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);
