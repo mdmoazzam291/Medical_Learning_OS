@@ -620,6 +620,121 @@ try {
     }
   }
 
+  // ADR-229 (visual brief 3): every palette in light and dark keeps text readable. For each text node on
+  // the page the check works out the colour behind it (solid fills, see-through fills blended down,
+  // and every stop of a gradient) and fails below 4.5:1 (3:1 for large text). Disabled controls are
+  // exempt, as in WCAG 1.4.3. The signed-out landing page is frozen by its own test and is not audited.
+  // Dark pages are photographed for review (sheet-dark-sage, sheet-dark-lavender).
+  {
+    const AUDITED = PAGES.filter(def => def.signedIn !== false);
+    const VIEWS = [['phone', 390, 844], ['laptop', 1366, 768]];
+    const auditText = () => {
+      const parse = (value) => {
+        let m = /^rgba?\(([^)]+)\)$/.exec(value);
+        if (m) { const p = m[1].split(/[\s,/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; }
+        m = /^color\(srgb ([^)]+)\)$/.exec(value);
+        if (m) { const p = m[1].split(/[\s/]+/).filter(Boolean).map(Number); return { r: p[0] * 255, g: p[1] * 255, b: p[2] * 255, a: p.length > 3 ? p[3] : 1 }; }
+        return null;
+      };
+      const over = (top, base) => ({ r: top.r * top.a + base.r * (1 - top.a), g: top.g * top.a + base.g * (1 - top.a), b: top.b * top.a + base.b * (1 - top.a), a: 1 });
+      const lum = (c) => { const f = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
+      const ratio = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
+      const dark = getComputedStyle(document.documentElement).colorScheme.includes('dark');
+      const canvas = dark ? { r: 18, g: 18, b: 18, a: 1 } : { r: 255, g: 255, b: 255, a: 1 };
+      // Possible colours behind an element: blend see-through fills down to the first solid fill or gradient.
+      const backdrops = (el) => {
+        const layers = [];
+        for (let node = el; node; node = node.parentElement) {
+          const cs = getComputedStyle(node);
+          const stops = cs.backgroundImage.includes('gradient') ? [...cs.backgroundImage.matchAll(/(?:rgba?|color)\([^)]*\)/g)].map(m => parse(m[0])).filter(Boolean) : [];
+          const fill = parse(cs.backgroundColor);
+          if (stops.length) { let bases = stops.map(s => over(s, fill && fill.a ? over(fill, canvas) : canvas)); for (const l of layers.reverse()) bases = bases.map(b => over(l, b)); return bases; }
+          if (fill && fill.a > 0) { if (fill.a >= 1) { let base = fill; for (const l of layers.reverse()) base = over(l, base); return [base]; } layers.push(fill); }
+        }
+        let base = canvas; for (const l of layers.reverse()) base = over(l, base); return [base];
+      };
+      const found = new Map();
+      let checked = 0;
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) });
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const el = node.parentElement;
+        if (!el || el.closest('script,style,noscript,template,[hidden],:disabled,[aria-disabled="true"],fieldset:disabled')) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.width <= 1 || rect.height <= 1) continue;
+        const cs = getComputedStyle(el);
+        if (cs.visibility !== 'visible' || cs.display === 'none') continue;
+        let opacity = 1; for (let n = el; n; n = n.parentElement) opacity *= Number(getComputedStyle(n).opacity);
+        if (opacity === 0) continue;
+        const fg = parse(cs.color);
+        if (!fg) continue;
+        checked += 1;
+        const size = parseFloat(cs.fontSize);
+        const large = size >= 24 || (size >= 18.66 && Number(cs.fontWeight) >= 700);
+        const need = large ? 3 : 4.5;
+        const worst = Math.min(...backdrops(el).map(bg => ratio(over({ ...fg, a: fg.a * opacity }, bg), bg)));
+        if (worst < need) {
+          const key = el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.classList.length ? '.' + [...el.classList].slice(0, 2).join('.') : '') + ' "' + node.nodeValue.trim().slice(0, 28) + '"';
+          if (!found.has(key)) found.set(key, key + ' ' + worst.toFixed(2) + ':1 (needs ' + need + ', colour ' + cs.color + ')');
+        }
+      }
+      return { checked, problems: [...found.values()] };
+    };
+    // The audit must catch faint text and pass plain text, or a pass means nothing.
+    {
+      const control = await browser.newPage();
+      await control.setContent('<!doctype html><style>body{background:#fff;color:#111;font:16px system-ui}.faint{color:#aaa}.big{color:#888;font-size:28px}.mixed{background:color-mix(in srgb,#000 2%,#fff);color:#959595}</style><p>Plain text</p><p class="faint">Faint text</p><p class="big">Large grey</p><p class="mixed">Mixed fill</p><button disabled class="faint">Disabled</button>');
+      const result = await control.evaluate(auditText);
+      const flagged = result.problems.join(' | ');
+      if (result.checked < 4 || !/Faint text/.test(flagged) || !/Mixed fill/.test(flagged) || /Plain text|Large grey|Disabled/.test(flagged)) fail('colour audit self-test', 'the contrast audit does not tell faint from plain text (' + result.checked + ' checked: ' + flagged + ')');
+      await control.close();
+    }
+    const auditCounts = [];
+    for (const palette of ['sage_precision', 'lavender_precision']) {
+      const shots = [];
+      for (const theme of ['light', 'dark']) {
+        for (const [size, width, height] of VIEWS) {
+          for (const def of AUDITED) {
+            const where = 'colour ' + palette.split('_')[0] + ' ' + theme + ' ' + def.id + ' @ ' + size;
+            const context = await browser.newContext({ viewport: { width, height }, hasTouch: width < 900, colorScheme: theme, reducedMotion: 'reduce' });
+            await context.addInitScript(signedIn);
+            await context.addInitScript(([t, p]) => localStorage.setItem('mlos-navigation-v1', JSON.stringify({ version: 1, theme: t, palette: p })), [theme, palette]);
+            const page = await context.newPage();
+            await routeApi(page, { answered: false, ...def.state });
+            try {
+              await page.goto(origin + def.url);
+              if (def.ready) await def.ready(page); else await page.locator('main').first().waitFor();
+              await settle(page);
+              const shown = await page.evaluate(() => ({ appearance: document.documentElement.dataset.appearance, palette: document.documentElement.dataset.palette, themeColor: [...document.querySelectorAll('meta[name="theme-color"]')].map(m => m.content) }));
+              if (shown.appearance !== theme || shown.palette !== palette) fail(where, 'page shows ' + shown.palette + ' ' + shown.appearance);
+              const surface = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--surface').trim().toUpperCase());
+              if (!shown.themeColor.length || shown.themeColor.some(c => c.toUpperCase() !== surface)) fail(where, 'theme-color ' + shown.themeColor.join(', ') + ' does not match the header surface ' + surface);
+              const audit = await page.evaluate(auditText);
+              if (audit.checked < 10) fail(where, 'the contrast audit read only ' + audit.checked + ' pieces of text');
+              auditCounts.push(audit.checked);
+              for (const problem of audit.problems.slice(0, 12)) fail(where, 'hard to read: ' + problem);
+              if (theme === 'dark' && size === 'phone') {
+                const file = join(outDir, 'dark-' + palette.split('_')[0] + '-' + def.id + '.png');
+                await page.screenshot({ path: file, fullPage: false, animations: 'disabled' });
+                shots.push({ name: def.id, width, height, file });
+              }
+            } catch (error) {
+              fail(where, 'did not load: ' + error.message.split('\n')[0]);
+            }
+            await context.close();
+          }
+        }
+      }
+      if (shots.length) {
+        const sheet = await browser.newPage({ viewport: { width: 1800, height: 600 } });
+        const tiles = await Promise.all(shots.map(async s => '<figure><img src="data:image/png;base64,' + (await readFile(s.file)).toString('base64') + '"><figcaption>' + s.name + ' ' + s.width + '×' + s.height + '</figcaption></figure>'));
+        await sheet.setContent('<!doctype html><style>body{margin:0;padding:12px;font:14px system-ui;background:#e9ece8}h1{font-size:16px;margin:0 0 8px}main{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}figure{margin:0;background:#fff;padding:6px;border-radius:6px}img{display:block;height:520px;width:auto;border:1px solid #ccc}figcaption{margin-top:4px}</style><h1>dark ' + palette.split('_')[0] + ' (ADR-229)</h1><main>' + tiles.join('') + '</main>');
+        await sheet.screenshot({ path: join(outDir, 'sheet-dark-' + palette.split('_')[0] + '.png'), fullPage: true });
+        await sheet.close();
+      }
+    }
+    console.log('ADR-229 contrast audit: ' + auditCounts.length + ' page loads, ' + auditCounts.reduce((a, b) => a + b, 0) + ' pieces of text checked (fewest on one page: ' + Math.min(...auditCounts) + ')');
+  }
+
   // ADR-228 (visual brief 2): pressed, focus, disabled and busy states on Home and Study, the
   // one-time answer reveal, and the selected item in the Vault list.
   {
@@ -743,4 +858,4 @@ if (failures.length) {
   console.error('Layout check failed:\n- ' + failures.join('\n- '));
   process.exit(1);
 }
-console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study (2 options) and Exam (3 options) above the fold at 844×390, formatted explanations with a sideways-scrolling table and an Other options list (ADR-227), pressed/focus/disabled/busy states, answer reveal and Vault selected bar (ADR-228), Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);
+console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study (2 options) and Exam (3 options) above the fold at 844×390, formatted explanations with a sideways-scrolling table and an Other options list (ADR-227), pressed/focus/disabled/busy states, answer reveal and Vault selected bar (ADR-228), text contrast in sage and lavender, light and dark, with theme-color following the header (ADR-229), Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);

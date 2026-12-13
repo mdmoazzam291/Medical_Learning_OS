@@ -9,7 +9,11 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
-## 2026-12-13 — Pressed, busy and saved states, short motion, clear selected item (ADR-228, Claude)
+## 2026-12-13 — Readable colours in every palette, status bar follows the theme (ADR-229, Claude)
+- Visual brief section 3 on `feat/visual-section-3-colour` (from `35ba65b`). Lavender grey text and lavender result colours are darker (all palettes now ≥4.5:1 for text on page, card and surface); the phone status bar follows the header in sage, lavender, light and dark instead of fixed dark green; recalled-question options say "✓ Correct answer" / "✗ Your answer" as well as showing a coloured border. Also fixes three details from the ADR-228 review (press now eases, "Loading…" and "Starting…" only on the pressed button).
+- Checks: new token contrast test; layout check audits text contrast on every signed-in page in both palettes, light and dark, and adds dark screenshot sheets (CI only).
+
+## 2026-12-13 — Pressed, busy and saved states, short motion, clear selected item (ADR-228, Claude; merged as #622 `35ba65b`)
 - Visual brief section 2 on `feat/visual-section-2-feedback` (from `99732e3`). Every tap answers: buttons, options, chips, tabs and nav items press in; buttons that wait for the server say "Checking…", "Opening…", "Saving…", "Starting…" or "Asking…", are disabled and `aria-busy`, and come back on error; one "Saved ✓" confirmation in Vault, Admin question edits and Library views; the answer reveal, opened explanations, the phone sheet and menus move for 150–200ms, and not at all with "Reduce motion"; the selected Vault and Library item has a solid bar. ADR-227 review follow-ups fixed (single entity decode, no slow match on long spaces).
 - Checks: `npm test`, `npm run check`, Biome; layout check gains an interaction-states pass and a wider "Reduce motion" pass (CI only).
 

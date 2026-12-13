@@ -50,5 +50,9 @@ test('ADR-199: question view shows recall note and teaching notes but never draf
   assert.match(after, /Answer key not verified/);
   assert.match(after, /Why b is wrong:<\/strong> Not two\./);
   assert.match(after, /asked 2× in this set/);
+  // ADR-229: right and wrong options carry a word and mark, not colour alone.
+  assert.match(after, /class="rq-option rq-right"[^>]*>.*?<span class="rq-mark">✓ Correct answer<\/span><\/button>/);
+  assert.match(after, /class="rq-option rq-wrong"[^>]*>.*?<span class="rq-mark">✗ Your answer<\/span><\/button>/);
+  assert.doesNotMatch(before, /rq-mark/);
   assert.doesNotMatch(after.replace(/<[^>]+>/g, ' '), /\bAI\b|draft|verified by|reviewed/i);
 });

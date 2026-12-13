@@ -51,7 +51,11 @@ test('ADR-228 server-waiting buttons use the busy pattern on Study, Exam, Vault,
   assert.match(medical, /state\.busyAction = 'study-now';/);
   assert.match(medical, /state\.busyAction = 'start';/);
   assert.match(medical, /busyLabel\(state\.editBusy, 'Save new version', 'Saving…'\)/);
-  assert.match(exam, /busyLabel\(state\.busy, 'Start ' \+ \(testing \? 'internal test mock' : 'full mock'\) \+ ' →', 'Starting…'\)/);
+  // ADR-229 follow-up: only the pressed Exam start card says "Starting…", and Next says "Loading…" only when Next was pressed.
+  assert.match(exam, /busyLabel\(state\.busy && state\.busyStart === testing, 'Start ' \+ \(testing \? 'internal test mock' : 'full mock'\) \+ ' →', 'Starting…'\)/);
+  assert.match(exam, /state\.busyStart = testing;/);
+  assert.match(medical, /busyAttrs\(state\.busy && state\.busyAction === 'next', state\.busy\) \+ '>' \+ busyLabel\(state\.busy && state\.busyAction === 'next', /);
+  assert.match(medical, /state\.busyAction = 'next';/);
   for (const label of ['Save note', 'Save changes', 'Save my correction', 'Save private correction']) assert.match(vault, new RegExp("submitButton\\('(primary|secondary)', '[^']+'( \\+ [^,]+)?, '" + label + "'\\)"));
   assert.match(vault, /'Report a possible error in the reviewed note', 'Sending…'\)/);
   // Each failure path clears the busy form, so the button returns to normal on error.
@@ -102,4 +106,15 @@ test('ADR-228 follow-ups from the ADR-227 review: entities decode once and long 
   formatText('x' + ' '.repeat(200000) + 'y Option A: a Option B: b');
   assert.ok(Date.now() - started < 500, 'option run on long spaces took ' + (Date.now() - started) + 'ms');
   assert.match(formatText('Lead. Other options: Option A: a Option B: b'), /<p>Lead\.<\/p><p class="fmt-options-heading">/);
+});
+
+test('ADR-229 every Study and Exam busy entry names its own action, so a busy label never belongs to an earlier press', () => {
+  // A later optional recall rating must not inherit busyAction 'next' from an earlier Next press (separate review of #623).
+  const studyEntries = [...medical.matchAll(/state\.busy = true;\n(\s*)(.*)/g)].map(m => m[2]);
+  assert.ok(studyEntries.length >= 5);
+  for (const line of studyEntries) assert.match(line, /^state\.busyAction = '[a-z-]+';$/);
+  assert.deepEqual(studyEntries.map(l => l.match(/'([a-z-]+)'/)[1]).sort(), ['check', 'next', 'rate', 'start', 'study-now']);
+  const examEntries = [...exam.matchAll(/state\.busy = true;\n(\s*)(.*)/g)].map(m => m[2]);
+  assert.ok(examEntries.length >= 6);
+  for (const line of examEntries) assert.match(line, /^state\.busyStart = (testing|null);$/);
 });

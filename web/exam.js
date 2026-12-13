@@ -21,6 +21,7 @@ let state = {
   user: auth.currentUser(),
   loading: false,
   busy: false,
+  busyStart: null,
   productionReadiness: null,
   productionReadinessError: null,
   testReadiness: null,
@@ -92,7 +93,7 @@ function readinessCard({ label, readiness, error, testing }) {
     ? 'Engineering lane only. AI-test-reviewed items remain non-production content.'
     : 'Only reviewed and published questions are included.';
   const action = ready
-    ? '<button class="primary" data-action="' + (testing ? 'start-test' : 'start-production') + '"' + busyAttrs(state.busy) + '>' + busyLabel(state.busy, 'Start ' + (testing ? 'internal test mock' : 'full mock') + ' →', 'Starting…') + '</button>'
+    ? '<button class="primary" data-action="' + (testing ? 'start-test' : 'start-production') + '"' + busyAttrs(state.busy && state.busyStart === testing, state.busy) + '>' + busyLabel(state.busy && state.busyStart === testing, 'Start ' + (testing ? 'internal test mock' : 'full mock') + ' →', 'Starting…') + '</button>'
     : '<button class="secondary" disabled>' + shortage + ' more eligible question' + (shortage === 1 ? '' : 's') + ' required</button>';
   return '<section class="panel exam-readiness-card"><span class="eyebrow">' + escape(label) + '</span><h2>' + count + ' / ' + required + ' questions ready</h2><p>' + (ready ? 'Enough questions are ready.' : 'Not enough reviewed questions yet for a full mock.') + '</p><p class="muted">' + escape(caveat) + '</p>' + action + '</section>';
 }
@@ -329,6 +330,7 @@ async function loadAutopsy() {
   const runId = state.run?.runId;
   if (!runId || state.run?.status !== 'completed' || state.autopsy || state.busy) return;
   state.busy = true;
+  state.busyStart = null;
   render();
   try {
     const autopsy = await cloud.examRunAutopsy(runId);
@@ -380,6 +382,7 @@ async function startRun(testing) {
   const label = testing ? 'internal engineering mock' : 'full mock';
   if (!window.confirm('Start the ' + label + '? Each section is locked to its server timer and cannot be reopened after it closes.')) return;
   state.busy = true;
+  state.busyStart = testing;
   render();
   try {
     const run = testing
@@ -399,6 +402,7 @@ async function refreshRun() {
   const runId = state.run?.runId;
   if (!runId || state.busy) return;
   state.busy = true;
+  state.busyStart = null;
   try {
     const run = await cloud.examRun(runId);
     const priorSection = state.run?.progress?.currentSectionIndex;
@@ -426,6 +430,7 @@ async function setAnswer(optionId) {
   const q = currentQuestion();
   if (!run || !q || run.status !== 'in_progress' || state.busy) return;
   state.busy = true;
+  state.busyStart = null;
   render();
   try {
     const updated = await cloud.setExamRunAnswer(run.runId, {
@@ -452,6 +457,7 @@ async function toggleReview() {
   if (!run || !q || run.status !== 'in_progress' || state.busy) return;
   const current = responseFor(q.questionVersionId).markedForReview === true;
   state.busy = true;
+  state.busyStart = null;
   render();
   try {
     const updated = await cloud.setExamRunReview(run.runId, {
@@ -477,6 +483,7 @@ async function abandonRun() {
   if (!run || run.status !== 'in_progress' || state.busy) return;
   if (!window.confirm('Abandon this mock? You will not receive a completion score or GT Autopsy.')) return;
   state.busy = true;
+  state.busyStart = null;
   render();
   try {
     const updated = await cloud.cancelExamRun(run.runId, {

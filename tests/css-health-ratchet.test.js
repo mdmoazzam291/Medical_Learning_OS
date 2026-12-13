@@ -8,7 +8,7 @@ import { readdir, readFile } from 'node:fs/promises';
 const CEILING = {
   zIndexLiterals: 22, // distinct number values of z-index (var(--z-…) does not count)
   important: 48, // "!important" declarations
-  hexOutsideTokens: 109 // hex colours in declarations other than custom properties (--name:…)
+  hexOutsideTokens: 106 // ADR-229 lowered from 109; hex colours in declarations other than custom properties (--name:…)
 };
 
 async function cssHealth() {

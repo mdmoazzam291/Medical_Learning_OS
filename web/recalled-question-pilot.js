@@ -10,7 +10,7 @@ export function questionMarkup(q, s) {
   const imgs = (list) => list.length ? '<p class="rq-image-pending">' + list.length + ' image' + (list.length > 1 ? 's' : '') + ' not uploaded yet</p>' : '';
   const opts = q.options.map((o) => {
     const cls = !answered ? '' : o.id === q.answerKey ? ' rq-right' : o.id === s.choice ? ' rq-wrong' : '';
-    return '<li><button type="button" class="rq-option' + cls + '" data-rq-choose="' + e(o.id) + '"' + (answered || !s.confidence ? ' disabled' : '') + ' aria-pressed="' + (o.id === s.choice) + '"><b>' + e(o.id) + ')</b> ' + e(o.text) + '</button></li>';
+    return '<li><button type="button" class="rq-option' + cls + '" data-rq-choose="' + e(o.id) + '"' + (answered || !s.confidence ? ' disabled' : '') + ' aria-pressed="' + (o.id === s.choice) + '"><b>' + e(o.id) + ')</b> ' + e(o.text) + (cls === ' rq-right' ? ' <span class="rq-mark">✓ Correct answer</span>' : cls === ' rq-wrong' ? ' <span class="rq-mark">✗ Your answer</span>' : '') + '</button></li>';
   }).join('');
   const primary = q.concepts.find((c) => c.role === 'primary');
   let out = '<article class="rq-question"><p class="rq-label">' + e(q.label) + (primary?.label ? ' · ' + e(primary.label) : '') + '</p>' +

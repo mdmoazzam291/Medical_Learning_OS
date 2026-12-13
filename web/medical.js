@@ -576,7 +576,7 @@ function studyView() {
     ? '<div class="visual-evidence-status"><strong>Image answer saved.</strong><span>Your image answer is saved with this question.</span></div>'
     : '';
   const feedback = answered
-    ? '<section class="answer-feedback' + (state.revealPending ? ' reveal' : '') + '" aria-labelledby="answer-feedback-title"><div class="answer-outcome ' + (receipt.event?.correct ? 'answer-correct' : 'answer-incorrect') + '"><span class="eyebrow">ANSWER SAVED</span><h2 id="answer-feedback-title" tabindex="-1">' + (receipt.event?.correct ? 'Correct.' : 'Incorrect. Review the reasoning.') + '</h2><p>Your answer is recorded. Continue when you are ready.</p></div><div class="explanation">' + answerExplanation + '<details class="answer-sources"><summary>Sources' + (Array.isArray(receipt.sources) && receipt.sources.length ? ' (' + receipt.sources.length + ')' : '') + '</summary><p>' + (Array.isArray(receipt.sources) && receipt.sources.length ? receipt.sources.map(safeSourceLink).join(' · ') : 'No source links returned.') + '</p></details>' + visualEvidence + '</div><div class="feedback-context">' + recommendationBanner + vaultLink + '</div>' + memoryPrompt + '<div class="study-continue"><button class="primary" type="button" data-action="next"' + busyAttrs(state.busy) + '>' + busyLabel(state.busy, session.position + 1 >= session.total ? 'Finish session →' : 'Next question →', 'Loading…') + '</button><small>Recall rating is optional.</small></div></section>'
+    ? '<section class="answer-feedback' + (state.revealPending ? ' reveal' : '') + '" aria-labelledby="answer-feedback-title"><div class="answer-outcome ' + (receipt.event?.correct ? 'answer-correct' : 'answer-incorrect') + '"><span class="eyebrow">ANSWER SAVED</span><h2 id="answer-feedback-title" tabindex="-1">' + (receipt.event?.correct ? 'Correct.' : 'Incorrect. Review the reasoning.') + '</h2><p>Your answer is recorded. Continue when you are ready.</p></div><div class="explanation">' + answerExplanation + '<details class="answer-sources"><summary>Sources' + (Array.isArray(receipt.sources) && receipt.sources.length ? ' (' + receipt.sources.length + ')' : '') + '</summary><p>' + (Array.isArray(receipt.sources) && receipt.sources.length ? receipt.sources.map(safeSourceLink).join(' · ') : 'No source links returned.') + '</p></details>' + visualEvidence + '</div><div class="feedback-context">' + recommendationBanner + vaultLink + '</div>' + memoryPrompt + '<div class="study-continue"><button class="primary" type="button" data-action="next"' + busyAttrs(state.busy && state.busyAction === 'next', state.busy) + '>' + busyLabel(state.busy && state.busyAction === 'next', session.position + 1 >= session.total ? 'Finish session →' : 'Next question →', 'Loading…') + '</button><small>Recall rating is optional.</small></div></section>'
     : '<div class="study-check-bar"><button class="primary" type="submit"' + busyAttrs(state.busy, !selected) + '>' + busyLabel(state.busy, 'Check answer →', 'Checking…') + '</button></div>';
   // ADR-200 step 6: report a problem with this question version (existing learner reports → Admin triage).
   const REPORT_KINDS = [['incorrect', 'Answer key or explanation is wrong'], ['ambiguous', 'More than one answer fits'], ['outdated', 'Out of date (guidance changed)'], ['missing_context', 'Something is missing (for example an image)'], ['other', 'Other']];
@@ -798,6 +798,7 @@ async function answerCurrent() {
   // Experimental confidence (beta prompt from answer-confidence-beta.js), sent with the answer itself.
   const confidence = document.querySelector('#medical-answer-form input[name="answer-confidence"]:checked')?.value || undefined;
   state.busy = true;
+  state.busyAction = 'check';
   render();
   try {
     const visualDetection = visualDetectionDescriptor(session.question);
@@ -853,6 +854,7 @@ async function recordMemoryRating(rating) {
   const attemptId = state.receipt?.event?.eventId;
   if (!attemptId || state.memoryJudgment || state.busy) return;
   state.busy = true;
+  state.busyAction = 'rate';
   render();
   try {
     const memoryJudgment = await cloud.memoryJudgment(attemptId, rating);
@@ -870,6 +872,7 @@ async function nextQuestion() {
   const session = state.session;
   if (!session || !state.receipt || state.busy) return;
   state.busy = true;
+  state.busyAction = 'next';
   render();
   try {
     const next = await cloud.next(session.sessionId, session.position);
