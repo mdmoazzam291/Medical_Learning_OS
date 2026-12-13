@@ -9,8 +9,12 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-13 — Installed app: shortcuts, install screenshots, iOS status bar (ADR-233, Claude)
+- Visual brief section 7 on `feat/visual-section-7-pwa` (from `2297f3d`). The manifest gains three shortcuts (Study Now, Library, NeuralVault, with the navigation's Lucide icons) and phone and wide install screenshots of the signed-out home page; `theme_color`/`background_color` are the light sage header and page; every manifest page but the frozen sign-in landing has the iOS status-bar tag; the install sheet's ✕ is Lucide `x`. Service worker rules (ADR-212) unchanged; no offline shell.
+- Checks: new `tests/pwa-install.test.js`; layout check ADR-233 audit; icons and screenshots drawn in CI by `scripts/pwa-assets-capture.js` (CI only).
+
 ## 2026-12-13 — Shared empty and error states, first run on Home, Library start state (ADR-232, Claude)
-- Visual brief section 6 on `feat/visual-section-6-empty` (from `bdc8d76`). One empty/error block (what happened, then the way on) in Library, NeuralVault, NMC Topics, Exams and Account; NMC Topics with no results offers "Clear search and filters". Library hides its tabs and save button until a concept is chosen and puts the concept search in the start state. A new learner gets three skippable screens on Home (exam goal and date, minutes a day, start the first session) that never return once done or skipped; the Home card row, including the calibration slot, stays. My Data nav row uses the `data` icon.
+- Merged as #626 `2297f3d`. Visual brief section 6 on `feat/visual-section-6-empty` (from `bdc8d76`). One empty/error block (what happened, then the way on) in Library, NeuralVault, NMC Topics, Exams and Account; NMC Topics with no results offers "Clear search and filters". Library hides its tabs and save button until a concept is chosen and puts the concept search in the start state. A new learner gets three skippable screens on Home (exam goal and date, minutes a day, start the first session) that never return once done or skipped; the Home card row, including the calibration slot, stays. My Data nav row uses the `data` icon.
 - Checks: new `tests/first-run-empty-states.test.js`; layout check adds the first-run page and audit (phone and desktop); content-workspace, NMC catalogue, public-home and navigation browser checks updated (CI only).
 
 ## 2026-12-13 — One icon set: Lucide at 16, 20 or 24px (ADR-231, Claude)

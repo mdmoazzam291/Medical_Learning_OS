@@ -15,5 +15,41 @@
     { "src": "/web/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "/web/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "/web/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Study Now",
+      "short_name": "Study Now",
+      "description": "Start a study session",
+      "url": "/web/medical.html",
+      "icons": [
+        { "src": "/web/shortcut-study-96.png", "sizes": "96x96", "type": "image/png" },
+        { "src": "/web/shortcut-study-192.png", "sizes": "192x192", "type": "image/png" }
+      ]
+    },
+    {
+      "name": "Library",
+      "short_name": "Library",
+      "description": "Open the concept library",
+      "url": "/web/library.html?view=overview",
+      "icons": [
+        { "src": "/web/shortcut-library-96.png", "sizes": "96x96", "type": "image/png" },
+        { "src": "/web/shortcut-library-192.png", "sizes": "192x192", "type": "image/png" }
+      ]
+    },
+    {
+      "name": "NeuralVault",
+      "short_name": "NeuralVault",
+      "description": "Open your notes and corrections",
+      "url": "/web/vault.html",
+      "icons": [
+        { "src": "/web/shortcut-vault-96.png", "sizes": "96x96", "type": "image/png" },
+        { "src": "/web/shortcut-vault-192.png", "sizes": "192x192", "type": "image/png" }
+      ]
+    }
+  ],
+  "screenshots": [
+    { "src": "/web/install-narrow.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Medretica home page on a phone" },
+    { "src": "/web/install-wide.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "Medretica home page on a laptop" }
   ]
 }
