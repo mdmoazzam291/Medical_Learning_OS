@@ -688,7 +688,7 @@ try {
       assert.equal(dashboardReads, beforeOutage + 1, 'failed dashboard waits for an explicit Retry');
       if (width < 900 && await page.evaluate(() => document.body.dataset.rail === 'expanded')) await closeTools();
       dashboardUnavailable = false;
-      await activate(page.locator('[data-owner-dashboard-retry]'));
+      await activate(page.getByRole('button', { name: 'Retry owner data', exact: true }));
       await page.locator('#owner-users').waitFor();
       await settleAdmin();
       assert.equal(dashboardReads, beforeOutage + 2, 'explicit Retry performs one owner read');
