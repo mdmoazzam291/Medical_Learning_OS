@@ -10,6 +10,7 @@ import { cloudConfig } from '/web/cloud-config.js';
 const SHOW_HIDDEN_KEY = 'mlos-admin-hidden-views-v1';
 const auth = createSupabaseAuth(cloudConfig);
 const signals = {};
+const counts = {};
 let expanded = false, last = '', frame = 0;
 const readShowHidden = () => { try { return globalThis.localStorage?.getItem(SHOW_HIDDEN_KEY) === 'on'; } catch { return false; } };
 let showHidden = readShowHidden();
@@ -33,7 +34,7 @@ function render() {
   place();
   const app = document.getElementById('admin-app');
   const current = adminViewFor(canonicalPagePath(location.pathname), location.hash).id;
-  const markup = adminMenuMarkup({ current, signals, showHidden, expanded, email: app?.dataset.adminEmail || auth.currentUser()?.email || '', gates: app?.dataset.adminGates || '' });
+  const markup = adminMenuMarkup({ current, signals, showHidden, expanded, counts, email: app?.dataset.adminEmail || auth.currentUser()?.email || '', gates: app?.dataset.adminGates || '' });
   nav.hidden = layout === 'off';
   if (markup !== last) {
     const focused = nav.contains(document.activeElement) ? document.activeElement.dataset?.adminMenuView || (document.activeElement.hasAttribute?.('data-admin-menu-toggle') ? 'toggle' : '') : '';
@@ -64,6 +65,29 @@ nav.addEventListener('keydown', event => { if (event.key === 'Escape' && expande
 window.addEventListener('mlos:admin-signals', event => {
   for (const [key, value] of Object.entries(event.detail || {})) if (typeof value === 'boolean') signals[key] = value;
   render();
+});
+// ADR-240: open counts for Overview and System health, sent by the console as numbers.
+window.addEventListener('mlos:admin-counts', event => {
+  for (const [key, value] of Object.entries(event.detail || {})) counts[key] = Number.isSafeInteger(value) ? value : null;
+  render();
+});
+// ADR-240: Jump to. Ctrl+K (Command+K on a Mac) anywhere on an Admin page once access is confirmed;
+// the dialog itself loads only when first opened.
+function openJump(trigger) {
+  if (document.body.dataset.adminWorkspace !== 'true') return;
+  const returnTo = trigger || document.activeElement;
+  import('/web/admin-jump.js').then(module => module.openJump({ returnTo, signals, showHidden })).catch(() => {});
+}
+// The menu's button (900px and wider) and the page header's button (narrower screens).
+document.addEventListener('click', event => {
+  const jump = event.target.closest?.('[data-admin-jump]');
+  if (jump) { event.preventDefault(); openJump(jump); }
+});
+document.addEventListener('keydown', event => {
+  if (event.key?.toLowerCase() !== 'k' || !(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
+  if (document.body.dataset.adminWorkspace !== 'true') return;
+  event.preventDefault();
+  openJump(null);
 });
 window.addEventListener('resize', () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; render(); }); });
 for (const name of ['mlos:access', 'mlos:admin-ready', 'mlos:route', 'mlos:navigation-rendered', 'popstate', 'hashchange']) window.addEventListener(name, render);

@@ -141,9 +141,9 @@ test('Admin pages load the shell, the menu and nothing that needs a view before 
   for (const module of ['owner-v3-console', 'owner-records-console', 'admin-pair-preflight', 'content-coverage-boot']) assert.match(views, new RegExp("import\\('/web/" + module + "\\.js'\\)"));
 });
 
-test('the page header has a title, a purpose, Updated and Refresh, with no eyebrow or owner badge', () => {
+test('the page header has a title, a purpose, Updated, Jump to (ADR-240) and Refresh, with no eyebrow or owner badge', () => {
   const admin = read('web/admin.js');
-  assert.match(admin, /<div class="page-heading admin-page-header"><div><h1 tabindex="-1">Overview<\/h1><p id="admin-view-purpose" class="admin-purpose"><\/p><\/div><div class="admin-header-tools"><span id="admin-updated" class="admin-updated" hidden><\/span><button type="button" class="secondary" data-admin-refresh data-owner-dashboard-retry>Refresh<\/button><\/div><\/div>/);
+  assert.match(admin, /<div class="page-heading admin-page-header"><div><h1 tabindex="-1">Overview<\/h1><p id="admin-view-purpose" class="admin-purpose"><\/p><\/div><div class="admin-header-tools"><span id="admin-updated" class="admin-updated" hidden><\/span><button type="button" class="secondary admin-header-jump" data-admin-jump aria-keyshortcuts="Control\+K Meta\+K">Jump to<\/button><button type="button" class="secondary" data-admin-refresh data-owner-dashboard-retry>Refresh<\/button><\/div><\/div>/);
   assert.doesNotMatch(read('web/owner-console.js'), /OWNER ONLY/);
   const css = read('web/ui-foundation.css');
   const block = css.slice(css.indexOf('/* ADR-237'));

@@ -257,7 +257,7 @@ document.addEventListener('keydown', event => {
       event.preventDefault(); (event.shiftKey ? last : first).focus();
     }
   }
-  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && shell.querySelector('#mlos-global-search')) { event.preventDefault(); closeWorkspaceMenu(); closeDrawer(); closeAccount(); shell.classList.add('mlos-search-open'); shell.querySelector('#mlos-global-search').focus(); }
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && !event.defaultPrevented && document.body.dataset.adminWorkspace !== 'true' && shell.querySelector('#mlos-global-search')) { event.preventDefault(); closeWorkspaceMenu(); closeDrawer(); closeAccount(); shell.classList.add('mlos-search-open'); shell.querySelector('#mlos-global-search').focus(); }
 });
 shell.querySelectorAll('form').forEach(form => form.addEventListener('submit', () => closeFlyout()));
 shell.addEventListener('submit', event => {

@@ -55,13 +55,16 @@ test('feature entitlements are canonical and separate from review authority', ()
   assert.doesNotMatch(migration, /expires_at\s*=\s*null/i);
 });
 
-test('owner controls feature audience with explicit confirmation and immutable audit', () => {
+test('owner controls feature audience with explicit confirmation and immutable audit', async () => {
   assert.match(ownerApi, /path === "\/feature-flags"/);
   assert.match(ownerApi, /SET FEATURE AUDIENCE/);
   assert.match(ownerApi, /owner_admin_set_feature_flag_v1/);
   assert.match(migration, /owner_feature_flag_audit_immutable/);
   assert.match(migration, /before update or delete on public\.owner_feature_flag_audit_events/);
-  assert.match(ownerV3Ui, /SET FEATURE AUDIENCE/);
+  // ADR-240: the owner types the gate name; the page sends the server's phrase after that.
+  assert.match(await readFile(new URL('../web/admin-confirm.js', import.meta.url), 'utf8'), /set_feature_audience: 'SET FEATURE AUDIENCE'/);
+  assert.match(ownerV3Ui, /typedConfirmField\(flag\.featureKey, 'the gate name'\)/);
+  assert.match(ownerV3Ui, /confirmation: SERVER_PHRASES\.set_feature_audience/);
   assert.match(ownerV3Ui, /crypto\.randomUUID\(\)/);
   assert.doesNotMatch(ownerV3Ui, /service_role|sb_secret_/i);
 });

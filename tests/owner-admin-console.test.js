@@ -66,7 +66,7 @@ test('infrastructure dashboard uses evidence-bearing provider signals', () => {
 });
 
 
-test('admin page exposes controlled learner management only through the owner enhancement', () => {
+test('admin page exposes controlled learner management only through the owner enhancement', async () => {
   assert.match(adminHtml, /\/web\/owner-console\.css/);
   // ADR-237: admin.html loads the shell, and the shell loads the owner console.
   assert.match(adminHtml, /\/web\/admin-shell\.js/);
@@ -75,10 +75,12 @@ test('admin page exposes controlled learner management only through the owner en
   assert.match(ownerUi, /owner\.searchLearners\(query\)/);
   assert.match(ownerUi, /owner\.learnerDetail\(learnerId\)/);
   assert.match(ownerUi, /owner\.learnerAction/);
-  assert.match(ownerUi, /GRANT BETA/);
-  assert.match(ownerUi, /REVOKE BETA/);
-  assert.match(ownerUi, /SUSPEND/);
-  assert.match(ownerUi, /RESTORE/);
+  // ADR-240: the owner types the learner's email; the page then sends the server's fixed phrase.
+  const confirmUi = await readFile(new URL('../web/admin-confirm.js', import.meta.url), 'utf8');
+  for (const phrase of ['GRANT BETA', 'REVOKE BETA', 'SUSPEND', 'RESTORE']) assert.match(confirmUi, new RegExp(phrase));
+  assert.match(ownerUi, /typedConfirmField\(confirmTarget\.value, confirmTarget\.what\)/);
+  assert.match(ownerUi, /confirmation: SERVER_PHRASES\[action\]/);
+  assert.match(ownerUi, /if \(!checkTypedConfirm\(actionFormElement\)\) return;/);
   assert.match(ownerUi, /Review permissions/);
   assert.doesNotMatch(ownerUi, /mdmoazzam291@gmail\.com/i);
 });

@@ -3,13 +3,14 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFile } from 'node:fs/promises';
 import { buildAdminActionInbox } from '../src/domain/admin-action-inbox.js';
-import { summarizeRecoveryEvidence } from '../src/domain/operational-recovery.js';
+import { buildNeedsYouNow } from '../src/domain/admin-pipeline.js';
+const confirm = await import('../web/admin-confirm.js');
 import { navigationFor, routeIdentity } from '../src/domain/app-navigation.js';
 const views = await import('../web/admin-workspace-view.js').catch(error => { if (error.code === 'ERR_MODULE_NOT_FOUND') return {}; throw error; });
 const today = await import('../web/admin-today-view.js');
 const evidence = await import('../web/admin-evidence-view.js');
 const source = (await readFile(new URL('../web/owner-console.js', import.meta.url), 'utf8')).replace(/^import .*;\n/gm, '').replace(/^export .*;\n?/gm, '');
-const context = vm.createContext({ document: { querySelector: () => null }, createSupabaseAuth: () => ({}), createCloudOwner: () => ({}), cloudConfig: {}, buildAdminActionInbox, summarizeRecoveryEvidence, ...today, ...evidence, adminViewFor: views.adminViewFor, location: { hash: '' }, window: { addEventListener() {} } });
+const context = vm.createContext({ document: { querySelector: () => null }, createSupabaseAuth: () => ({}), createCloudOwner: () => ({}), cloudConfig: {}, buildAdminActionInbox, buildNeedsYouNow, ...confirm, ...today, ...evidence, adminViewFor: views.adminViewFor, location: { hash: '' }, window: { addEventListener() {} } });
 vm.runInContext(source, context);
 function fixture() {
   const panels = ['overview', 'snapshot', 'actions', 'users', 'authority', 'learning', 'content', 'integrity', 'source-watch', 'ai', 'health', 'alerts', 'health-more', 'features', 'research'].map(id => ({ dataset: { adminPanel: id }, hidden: false, contains: () => false }));
