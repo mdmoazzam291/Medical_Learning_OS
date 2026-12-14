@@ -80,6 +80,7 @@ async function fixture(viewport, options = {}) {
       state.position += 1; state.receipt = null; return reply(session());
     }
     if (path.endsWith('/study-api/progress')) return reply({ attempts: state.receipt ? 1 : 0, correct: state.receipt?.event.correct ? 1 : 0 });
+    if (path.endsWith('/study-api/revision/forecast')) return reply({ contractId: 'revision-forecast-v1', timeZone: 'Asia/Kolkata', today: '2026-10-01', dayCount: 14, total: 0, overdueInToday: 0, laterThanWindow: 0, days: [], schedulingAuthority: false });
     if (path.endsWith('/study-api/revision/due')) return reply({ dueCount: 0, unseenCount: 0, items: [] });
     if (path.endsWith('/study-api/questions')) return reply({ questions: [question()] });
     throw new Error(`Unexpected fixture request: ${request.method()} ${path}`);

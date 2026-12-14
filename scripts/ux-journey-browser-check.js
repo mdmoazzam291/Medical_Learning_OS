@@ -37,6 +37,7 @@ try {
       if (url.pathname.endsWith('/review-api/me')) return fulfill({ isAdmin: false });
       if (path === '/progress') return fulfill({ error: 'progress_unavailable' }, 503);
       if (path === '/questions') return fulfill(questionsUnavailable ? { error: 'questions_unavailable' } : { questions: [question] }, questionsUnavailable ? 503 : 200);
+      if (path === '/revision/forecast') return fulfill({ contractId: 'revision-forecast-v1', timeZone: 'Asia/Kolkata', today: '2026-10-01', dayCount: 14, total: 0, overdueInToday: 0, laterThanWindow: 0, days: [], schedulingAuthority: false });
       if (path === '/revision/due') return fulfill(revisionUnavailable ? { error: 'revision_unavailable' } : { dueCount: 1, unseenCount: 0, items: [] }, revisionUnavailable ? 503 : 200);
       if (path?.startsWith('/exam-simulator/readiness')) return fulfill({ eligibleUniqueQuestions: 1, requiredUniqueQuestions: 180, shortage: 179, ready: false });
       const session = () => ({ sessionId, position: 0, total: 1, closed, question: closed ? null : question, receipt: closed ? null : answered ? receipt : null, memoryJudgment: null, recommendationContext: { reason: 'due-revision' } });

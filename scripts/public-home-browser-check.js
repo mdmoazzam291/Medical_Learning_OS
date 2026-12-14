@@ -24,6 +24,7 @@ try {
         if (url.pathname.endsWith('/me')) return reply({ isAdmin: false, reviewKinds: [] });
         if (url.pathname.endsWith('/progress')) return reply({ attempts: 0, correct: 0 });
         if (url.pathname.endsWith('/questions')) return reply({ questions: [] });
+        if (url.pathname.endsWith('/revision/forecast')) return reply({ contractId: 'revision-forecast-v1', timeZone: 'Asia/Kolkata', today: '2026-10-01', dayCount: 14, total: 0, overdueInToday: 0, laterThanWindow: 0, days: [], schedulingAuthority: false });
         if (url.pathname.endsWith('/revision/due')) return reply({ dueCount: 0, unseenCount: 0, items: [] });
         if (url.pathname.includes('/exam-simulator/readiness')) return reply({ ready: false, eligibleUniqueQuestions: 0, requiredUniqueQuestions: 180 });
         return route.fulfill({ status: 404, contentType: 'application/json', body: '{"error":"fixture_not_found"}' });
