@@ -145,7 +145,7 @@ try {
       if (path.endsWith('/owner-api/dashboard')) { dashboardReads++; return dashboardUnavailable ? reply({ error: 'synthetic_dashboard_failure' }, 503) : reply({
         contractId: 'owner-admin-dashboard-v1', owner: { singleton: true, email: 'fixture@example.invalid' },
         generatedAt: '2026-10-12T00:00:00Z', users: { total: 0, recent: [] }, learning: {},
-        content: { catalogVersion: 407, questions: 0, sources: 0, concepts: 0, openLearnerReports: 2, unresolvedRights: 1, pendingReview: { medical: 1 } },
+        content: { catalogVersion: 407, questions: 0, sources: 0, concepts: 0, openLearnerReports: 2, closedLearnerReports: 5, unresolvedRights: 1, pendingReview: { medical: 1 } },
         learnerAdministration: { auditEvents: 0 }, reviewAuthority: { temporary: true, grants: [] },
         ai: { telemetryAvailable: false }, infrastructure: { database: 'healthy', publicTableCount: 0, cloudflare: { status: 'healthy' } }
       }); }
@@ -167,6 +167,10 @@ try {
         if (largeFlags) await new Promise(resolve => setTimeout(resolve, 300));
         return flagsUnavailable ? reply({ error: 'synthetic_flags_outage' }, 503) : reply({ flags: largeFlags ? [{ featureKey: 'synthetic_navigation_gate', audience: 'off', description: 'Navigation fixture only; never submitted.' }] : [] });
       }
+      // ADR-238: synthetic pipeline sources (no real data).
+      if (path.endsWith('/owner-api/nmc-preview/staged-batches')) return reply({ contractId: 'nmc-concept-staged-batches-v1', batches: [{ batchId: 'fixture-a', stagedAt: '2026-12-13T00:00:00Z', acceptedAt: null, items: 3 }, { batchId: 'fixture-b', stagedAt: '2026-12-12T00:00:00Z', acceptedAt: '2026-12-12T06:00:00Z', items: 4 }] });
+      if (path.endsWith('/owner-api/nmc-preview/recalled-questions/release-queue')) return reply({ contractId: 'recalled-release-queue-v1', releasedTotal: 12, ready: [{ id: 'fixture-r1' }, { id: 'fixture-r2' }], notChecked: [{ id: 'fixture-n1' }, { id: 'fixture-n2' }, { id: 'fixture-n3' }], imageNeedsReplacing: [{ id: 'fixture-i1' }], undoable: [] });
+      if (path.endsWith('/owner-api/nmc-preview/recalled-questions')) return reply({ contractId: 'recalled-question-drafts-v1', subjects: [{ subject: 'Fixture subject', total: 18, eligible: 16 }] });
       if (path.includes('/owner-api/')) return reply({});
       if (path.endsWith('/review-api/transfer-pairs')) {
         if (projectionDelayed) await new Promise(resolve => setTimeout(resolve, 1000));
@@ -480,8 +484,11 @@ try {
     await page.getByRole('heading', { name: 'Overview', exact: true }).waitFor();
     await page.locator('#owner-home').waitFor();
     await settleAdmin();
-    assert.deepEqual(await visiblePanels(), ['actions', 'overview', 'snapshot']);
-    assert.match(await page.locator('#owner-home').innerText(), /Urgent actions/);
+    // ADR-238: Today is one panel: Needs you now, the health strip and the platform snapshot.
+    assert.deepEqual(await visiblePanels(), ['overview']);
+    assert.match(await page.locator('#owner-home').innerText(), /Needs you now/);
+    assert.match(await page.locator('#owner-home').innerText(), /Platform snapshot/);
+    assert.doesNotMatch(await page.locator('#owner-home').innerText(), /—/);
     assert.equal(await page.locator('#owner-home form').count(), 0);
     // ADR-237 page header: title, one-line purpose, Updated and Refresh; no eyebrow or owner badge.
     assert.match(await page.locator('#admin-view-purpose').innerText(), /\S/);
@@ -519,7 +526,9 @@ try {
     } else {
       assert.equal(await sideMenu.isVisible(), false, 'below 900px the Tools sheet replaces the side menu');
       const overviewHeight = await page.evaluate(() => document.documentElement.scrollHeight);
-      console.log('ADR-237 baseline: Overview page height at ' + width + 'x' + height + ' is ' + overviewHeight + 'px');
+      console.log('ADR-238: Overview page height at ' + width + 'x' + height + ' is ' + overviewHeight + 'px (ADR-237 baseline 3914px on phone, 2576px on tablet)');
+      // ADR-238 done-when: Overview on phone is at most half the PR 3 baseline (3914px at 390x844).
+      if (width < 600) assert.ok(overviewHeight <= 1957, 'phone Overview is ' + overviewHeight + 'px, more than half the 3914px baseline');
       if (process.env.SCREENSHOT_DIR) await writeFile(join(process.env.SCREENSHOT_DIR, 'admin-overview-phone-height.txt'), String(overviewHeight) + '\n');
     }
     if (width < 600) {
@@ -537,9 +546,11 @@ try {
     if (await page.evaluate(() => document.body.dataset.rail === 'collapsed')) await openTools();
     await activate(page.locator('#mlos-local-nav details[data-group="admin:overview"] > summary'));
     assert.equal(await page.locator('#mlos-local-nav a[aria-current]').getAttribute('href'), '/web/admin.html');
+    // The old Action Inbox link opens Today, which lists each waiting item with a link.
     await go(origin + '/web/admin.html#admin-actions');
-    await page.locator('#admin-actions').waitFor();
-    assert.match(await page.locator('#admin-actions').innerText(), /Learner-reported content issues/);
+    await page.locator('#owner-home:not([hidden]) .admin-needs-list').waitFor();
+    assert.match(await page.locator('#owner-home').innerText(), /Learner-reported content issues/);
+    assert.equal(await page.locator('#owner-home .admin-needs-list a[href="/web/review.html"]').count(), 1);
     await settleAdmin();
     await go(origin + '/web/admin.html#owner-integrity');
     await page.locator('#owner-integrity').waitFor();
@@ -630,10 +641,11 @@ try {
     await enterAdmin();
     await page.waitForFunction(() => location.hash === '' && scrollY < 100);
     assert.equal(await page.locator('#owner-learner-query').inputValue(), 'Unsent navigation draft', 'Overview navigation retains owner drafts');
-    await activate(page.locator('#owner-home').getByRole('link', { name: 'Content inventory →', exact: true }));
-    await page.getByRole('heading', { name: 'Content inventory', exact: true }).waitFor();
+    // ADR-238: the health strip links to System health.
+    await activate(page.locator('#owner-home .admin-health-strip a').first());
+    await page.getByRole('heading', { name: 'System health', exact: true }).waitFor();
     await settleAdmin();
-    assert.deepEqual(await visiblePanels(), await expectedPanels(['content', 'coverage', 'integrity']));
+    assert.deepEqual(await visiblePanels(), await expectedPanels(['health', 'alerts']));
     assert.equal(await page.locator('#owner-learner-query').inputValue(), 'Unsent navigation draft', 'Overview shortcuts retain mounted tool drafts');
     // Audit every Admin workspace in both approved palettes and appearances.
     for (const palette of ['sage_precision', 'lavender_precision']) for (const theme of ['light', 'dark']) {
@@ -703,9 +715,9 @@ try {
       assert.equal(await page.locator('#mlos-local-nav a[href="' + href + '"]').count(), 1, title);
     }
     await go(origin + '/web/admin.html#owner-content');
-    const diagnostics=page.getByRole('navigation',{name:'Content Diagnostics'});
-    await diagnostics.getByRole('link',{name:'Catalog Integrity',exact:true}).waitFor();
-    assert.equal(await diagnostics.getByRole('link',{name:'Source Change Watch',exact:true}).getAttribute('href'),'#owner-source-watch');
+    const diagnostics=page.getByRole('navigation',{name:'Content checks'});
+    await diagnostics.getByRole('link',{name:'Content integrity',exact:true}).waitFor();
+    assert.equal(await diagnostics.getByRole('link',{name:'Source changes',exact:true}).getAttribute('href'),'#owner-source-watch');
     if (await page.evaluate(() => document.body.dataset.rail === 'collapsed')) await openTools();
     const overviewContentGroup = page.locator('#mlos-local-nav details[data-group="admin:content"]');
     if (!(await overviewContentGroup.evaluate(node => node.open))) await activate(overviewContentGroup.locator(':scope > summary'));

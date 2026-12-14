@@ -79,7 +79,7 @@ test('admin page exposes controlled learner management only through the owner en
   assert.match(ownerUi, /REVOKE BETA/);
   assert.match(ownerUi, /SUSPEND/);
   assert.match(ownerUi, /RESTORE/);
-  assert.match(ownerUi, /Temporary by design/);
+  assert.match(ownerUi, /Review permissions/);
   assert.doesNotMatch(ownerUi, /mdmoazzam291@gmail\.com/i);
 });
 

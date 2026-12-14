@@ -190,7 +190,6 @@
   ],
   "scripts/navigation-browser-check.js": [
     "cloudflare",
-    "github",
     "supabase"
   ],
   "scripts/nmc-catalogue-browser-check.js": [
@@ -829,6 +828,11 @@
     "resend",
     "sentry",
     "supabase"
+  ],
+  "web/admin-today-view.js": [
+    "cloudflare",
+    "resend",
+    "sentry"
   ],
   "web/owner-records-console.js": [
     "supabase"

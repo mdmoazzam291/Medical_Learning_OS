@@ -52,13 +52,13 @@ test('ADR-234: the message sits under the field, is linked to it and clears', ()
   assert.equal(note.removed, true);
 });
 
-test('ADR-234: one field style in the shared layer, not on the frozen landing, admin or policy pages', async () => {
+test('ADR-234: one field style in the shared layer, not on the frozen landing or policy pages; Admin included since ADR-238', async () => {
   const css = await read('web/ui-foundation.css');
   const block = css.slice(css.indexOf('/* ADR-234'));
   assert.ok(block.length > 100, 'ADR-234 block present');
   const main = block.split('\n').find(line => line.includes('min-height:44px'));
   assert.ok(main, 'shared rule sets a 44px minimum height');
-  for (const part of ['body.mlos-app:not(.account-landing-active)', 'select', 'textarea', 'border:1px solid var(--muted)', 'border-radius:8px', '#admin-app *', '.owner-console *', '.policy-document *'])
+  for (const part of ['body.mlos-app:not(.account-landing-active)', 'select', 'textarea', 'border:1px solid var(--muted)', 'border-radius:8px', '.policy-document *'])
     assert.ok(main.includes(part), 'shared rule includes ' + part);
   for (const type of ['checkbox', 'radio', 'range', 'file', 'hidden']) assert.ok(main.includes('[type=' + type + ']'), type + ' inputs are left alone');
   assert.match(block, /textarea:not\(\[hidden\]\):not\(:where\([^)]*\)\)\{min-height:120px/, 'the text area rule outweighs the shared 44px rule');

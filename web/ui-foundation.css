@@ -135,7 +135,7 @@ a.text-button,.study-entry-topbar a,.vault-topbar a,.library-page-heading+p a,.w
    so concept notes are not pushed down. Tap the sheet's header to close. */
 @media (max-width:599.98px){
   details.cw-filter-disclosure[open]{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-dialog);max-height:80dvh;overflow:auto;margin:0;background:var(--surface);border-radius:18px 18px 0 0;border:1px solid var(--line);padding:0 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -12px 32px rgba(0,0,0,.18)}
-  details.cw-filter-disclosure[open]>summary{position:sticky;top:0;z-index:1;background:var(--surface);font-weight:700;justify-content:space-between}
+  details.cw-filter-disclosure[open]>summary{position:sticky;top:0;z-index:var(--z-table-head,1);background:var(--surface);font-weight:700;justify-content:space-between}
   details.cw-filter-disclosure[open]>summary::after{content:"Done";margin-left:auto;padding:6px 14px;border-radius:999px;background:var(--forest);color:var(--surface);font-size:.875rem}
   details.cw-filter-disclosure[open]>summary{display:flex;align-items:center}
   details.cw-filter-disclosure[open] .library-filters{display:grid;grid-template-columns:1fr;gap:10px}
@@ -565,14 +565,14 @@ button[aria-busy="true"]::after{content:"";display:inline-block;width:.45em;heig
    44px tall, 1px border in the muted text colour (at least 3:1 on every palette, ADR-229), 8px corners,
    a 2px focus ring in the accent colour, a red border and error text under the field when it is invalid.
    16px text (rule above) so iPhone does not zoom. Not applied to the frozen sign-in landing
-   (.account-landing-active), the admin console or the policy pages, which keep their own styles. */
-body.mlos-app:not(.account-landing-active) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color],[type=hidden],[type=submit],[type=button],[type=reset],[type=image]),select,textarea):not(:where(#admin-app *,.owner-console *,.policy-document *)){box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid var(--muted);border-radius:8px;background:var(--bg);color:var(--ink);line-height:1.4}
+   (.account-landing-active) or the policy pages, which keep their own styles. ADR-238 brings the admin console in. */
+body.mlos-app:not(.account-landing-active) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color],[type=hidden],[type=submit],[type=button],[type=reset],[type=image]),select,textarea):not(:where(.policy-document *)){box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid var(--muted);border-radius:8px;background:var(--bg);color:var(--ink);line-height:1.4}
 /* :not([hidden]) matches the shared rule's weight, so this later rule wins for text areas. */
-body.mlos-app:not(.account-landing-active) textarea:not([hidden]):not(:where(#admin-app *,.owner-console *,.policy-document *)){min-height:120px;resize:vertical}
-body.mlos-app:not(.account-landing-active) select:not([multiple]):not(:where(#admin-app *,.owner-console *,.policy-document *)){padding-block:0;cursor:pointer}
-body.mlos-app:not(.account-landing-active) :is(input,select,textarea):focus-visible:not(:where(#admin-app *,.owner-console *,.policy-document *,[type=checkbox],[type=radio])){outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
-body.mlos-app:not(.account-landing-active) :is(input,select,textarea):disabled:not(:where(#admin-app *,.owner-console *,.policy-document *,[type=checkbox],[type=radio])){background:var(--surface);color:var(--muted);cursor:not-allowed}
-body.mlos-app:not(.account-landing-active) :is(input,select,textarea)[aria-invalid=true]:not(:where(#admin-app *,.owner-console *,.policy-document *)){border-color:var(--danger,var(--incorrect))}
+body.mlos-app:not(.account-landing-active) textarea:not([hidden]):not(:where(.policy-document *)){min-height:120px;resize:vertical}
+body.mlos-app:not(.account-landing-active) select:not([multiple]):not(:where(.policy-document *)){padding-block:0;cursor:pointer}
+body.mlos-app:not(.account-landing-active) :is(input,select,textarea):focus-visible:not(:where(.policy-document *,[type=checkbox],[type=radio])){outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+body.mlos-app:not(.account-landing-active) :is(input,select,textarea):disabled:not(:where(.policy-document *,[type=checkbox],[type=radio])){background:var(--surface);color:var(--muted);cursor:not-allowed}
+body.mlos-app:not(.account-landing-active) :is(input,select,textarea)[aria-invalid=true]:not(:where(.policy-document *)){border-color:var(--danger,var(--incorrect))}
 .field-error{display:block;margin:6px 0 0;color:var(--danger,var(--incorrect));font-size:var(--text-small,.875rem);font-weight:600;line-height:1.4}
 .field-error[hidden]{display:none}
 /* The header search keeps its rounded shape and the room for its button. */
@@ -682,5 +682,74 @@ body.mlos-app{--admin-text:14px;--admin-space:8px;--admin-row:40px;--admin-menu-
 .admin-header-tools{display:flex;align-items:center;flex-wrap:wrap;gap:var(--admin-space)}
 .admin-updated{font-size:var(--admin-text);color:var(--muted)}
 .admin-updated[hidden]{display:none}
-.admin-pipeline-links{margin:var(--admin-space) 0 0;padding-left:20px}
-.admin-pipeline-links li{margin:0 0 var(--admin-space)}
+
+/* ADR-238 (data visualisation brief PR 4): Admin pages.
+   Compact stats (label, number, one context line; 2 a row on phone, 3 on tablet, 4 to 6 on desktop),
+   one table style, status tokens (shape, glyph and word, never colour alone), Today and the pipeline board.
+   Uses the ADR-237 density tokens. */
+#admin-app .owner-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--admin-space);margin:var(--admin-space) 0 calc(var(--admin-space) * 2)}
+@media (min-width:600px){#admin-app .owner-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1280px){#admin-app .owner-metrics{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+#admin-app .owner-metric{min-height:0;justify-content:flex-start;gap:2px;padding:var(--admin-space) calc(var(--admin-space) * 1.5);border-radius:10px;background:var(--surface)}
+#admin-app .owner-metric span{font-size:12px;font-weight:600;color:var(--muted)}
+#admin-app .owner-metric strong{font-size:20px;line-height:1.3;letter-spacing:0}
+#admin-app .owner-metric small{font-size:12px;line-height:1.4;color:var(--muted)}
+#admin-app .owner-metric.is-missing strong{font-size:var(--admin-text);font-weight:600;color:var(--muted)}
+#admin-app .panel{padding:calc(var(--admin-space) * 2)}
+#admin-app .panel h2{font-size:18px;margin:0 0 var(--admin-space)}
+#admin-app .panel .section-heading{gap:var(--admin-space);margin-bottom:var(--admin-space)}
+#admin-app .panel .section-heading p{font-size:var(--admin-text);margin:2px 0 0;color:var(--muted)}
+#admin-app .badge{text-transform:none;letter-spacing:0}
+
+/* Status tokens. OK is a circle with a tick, Warning a triangle with !, Critical a square with a cross. */
+.admin-status{display:inline-flex;align-items:center;gap:6px;font-size:var(--admin-text,14px);font-weight:600;line-height:1.4;white-space:nowrap}
+.admin-status-icon{display:inline-grid;place-items:center;width:18px;height:18px;flex-shrink:0;font-size:11px;font-weight:800;line-height:1;color:var(--bg);background:var(--muted);border-radius:50%}
+.admin-status[data-status="ok"]{color:var(--correct)}
+.admin-status[data-status="ok"] .admin-status-icon{background:var(--correct)}
+.admin-status[data-status="warning"]{color:var(--due)}
+.admin-status[data-status="warning"] .admin-status-icon{background:var(--due);border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%);padding-top:5px;box-sizing:border-box}
+.admin-status[data-status="critical"]{color:var(--incorrect)}
+.admin-status[data-status="critical"] .admin-status-icon{background:var(--incorrect);border-radius:3px}
+.admin-status[data-status="unknown"]{color:var(--muted)}
+@media (forced-colors:active){.admin-status-icon{forced-color-adjust:none;background:CanvasText;color:Canvas}}
+#admin-app .owner-health-grid article{padding:var(--admin-space) calc(var(--admin-space) * 1.5);border-radius:10px}
+#admin-app .owner-health-grid article div{gap:2px}
+
+/* Today: Needs you now, the health strip and the platform snapshot. */
+.admin-today h2{font-size:16px;margin:calc(var(--admin-space) * 2) 0 var(--admin-space)}
+.admin-today h2:first-child{margin-top:0}
+.admin-needs-list,.admin-health-strip{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.admin-needs-list a,.admin-health-strip a{display:flex;align-items:center;justify-content:space-between;gap:var(--admin-space);min-height:var(--admin-row);padding:0 calc(var(--admin-space) * 1.5);border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-size:var(--admin-text)}
+.admin-needs-list a:hover,.admin-health-strip a:hover{background:var(--soft)}
+.admin-needs-list strong{font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+.admin-needs-empty{margin:0;padding:var(--admin-space) 0;font-size:var(--admin-text);font-weight:600}
+.admin-not-checked{margin:var(--admin-space) 0 0;font-size:12px}
+@media (min-width:600px){.admin-health-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1280px){.admin-health-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Content pipeline board: a row per stream, a linked count per stage, the bottleneck in words. */
+.admin-pipeline{display:grid;gap:calc(var(--admin-space) * 2)}
+.admin-pipeline-stream h2{font-size:16px;margin:0 0 var(--admin-space)}
+.admin-pipeline-stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
+@media (min-width:900px){.admin-pipeline-stages{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.admin-pipeline-stage a{display:grid;gap:2px;height:100%;padding:var(--admin-space) calc(var(--admin-space) * 1.5);border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;box-sizing:border-box}
+.admin-pipeline-stage a:hover{background:var(--soft)}
+.admin-pipeline-stage span,.admin-pipeline-stage small{font-size:12px;color:var(--muted)}
+.admin-pipeline-stage strong{font-size:20px;font-variant-numeric:tabular-nums}
+.admin-pipeline-stage[data-bottleneck] a{border-color:var(--due);box-shadow:inset 0 3px 0 var(--due)}
+.admin-pipeline-stage[data-bottleneck] small{color:var(--ink);font-weight:700}
+
+/* One table style for Admin: sticky header, numbers right-aligned in fixed-width digits,
+   sortable headers, and sideways scroll inside the table's own box on phone. */
+#admin-app .owner-table-wrap,#admin-app .admin-table-wrap{overflow:auto;max-height:70vh;margin-top:var(--admin-space);border:1px solid var(--line);border-radius:10px;overscroll-behavior-x:contain}
+#admin-app .owner-table,#admin-app .admin-table{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--admin-text)}
+#admin-app .owner-table th,#admin-app .owner-table td,#admin-app .admin-table th,#admin-app .admin-table td{padding:var(--admin-space) calc(var(--admin-space) * 1.5);text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+#admin-app .owner-table th,#admin-app .admin-table th{position:sticky;top:0;z-index:var(--z-table-head,1);background:var(--surface);color:var(--muted);font-size:12px;font-weight:700;text-transform:none;letter-spacing:0;white-space:nowrap}
+#admin-app :is(.owner-table,.admin-table) :is(th,td)[data-numeric]{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#admin-app :is(.owner-table,.admin-table) tbody tr:last-child td{border-bottom:0}
+.admin-sort{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.admin-sort::after{content:"";width:0;height:0;border:4px solid transparent;border-top-color:currentColor;opacity:.35;margin-top:4px}
+th[aria-sort="ascending"] .admin-sort::after{border-top-color:transparent;border-bottom-color:currentColor;margin:0 0 4px;opacity:1}
+th[aria-sort="descending"] .admin-sort::after{opacity:1}
+@media (max-width:599.98px){#admin-app .owner-table{min-width:640px}}
+

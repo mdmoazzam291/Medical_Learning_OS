@@ -1,6 +1,5 @@
-import { buildAdminActionInbox } from '../src/domain/admin-action-inbox.js';
 import { escapeText } from './navigation-view.js';
-import { ADMIN_PAGE, ADMIN_VIEW_REGISTRY, adminView, adminViewHref, adminViewFor as registryViewFor } from '../src/domain/admin-view-registry.js';
+import { ADMIN_PAGE, ADMIN_VIEW_REGISTRY, adminViewFor as registryViewFor } from '../src/domain/admin-view-registry.js';
 
 // ADR-237: the Admin views come from the registry. ADMIN_VIEWS stays as a
 // derived export (the views on admin.html, each with its first anchor) until PR 6.
@@ -36,15 +35,4 @@ export function applyAdminWorkspace(app, hash, authorized, { focus = false } = {
   }
   return view;
 }
-const observed = value => typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : '—';
-const metric = (label, value) => '<div class="owner-metric"><span>' + escapeText(label) + '</span><strong>' + escapeText(value) + '</strong></div>';
-export function overviewMarkup(dashboard, alerts = null) {
-  const inbox = buildAdminActionInbox(dashboard, { alerts });
-  const critical = inbox.missing.includes('infrastructure alerts') ? '—' : inbox.actions.filter(action => action.kind === 'infrastructure' && action.priority === 0).length;
-  const content = dashboard?.content || {};
-  return '<div class="section-heading"><div><p class="card-label">Admin overview</p><h2>Platform at a glance</h2><p>Summary evidence and shortcuts. Open a tool to inspect details or perform an authorized action.</p></div></div>' +
-    '<div class="owner-metrics">' + metric('Learners', observed(dashboard?.users?.total)) + metric('Questions', observed(content.questions)) + '</div>' +
-    '<h3>Urgent actions</h3><div class="owner-metrics">' + metric('Learner reports', observed(content.openLearnerReports)) + metric('Unresolved rights', observed(content.unresolvedRights)) + metric('Critical alerts', critical) + '</div>' +
-    (inbox.missing.length ? '<p class="muted">Not verified: ' + escapeText(inbox.missing.join(' · ')) + '. Unknown counts are shown as —.</p>' : '<p class="muted">Counts are separate signal families; they are not summed into a possibly duplicated total.</p>') +
-    '<nav class="owner-summary-links" aria-label="Admin overview shortcuts">' + [['Action Inbox', '/web/admin.html#admin-actions'], ...['learners', 'inventory', 'health'].map(id => [adminView(id).title, adminViewHref(adminView(id))])].map(([label, href]) => '<a class="secondary action-link" href="' + href + '">' + escapeText(label) + ' →</a>').join('') + '</nav>';
-}
+// ADR-238: Today's markup (overviewMarkup) moved to /web/admin-today-view.js, which loads with owner-console.js.

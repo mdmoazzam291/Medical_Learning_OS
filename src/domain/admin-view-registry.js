@@ -23,7 +23,7 @@ function view(id, area, title, purpose, options = {}) {
 // hiddenUnless: the signal that must be true before the view is listed in the
 // menu (D9). An old link still opens a hidden view.
 export const ADMIN_VIEW_REGISTRY = Object.freeze([
-  view('overview', 'overview', 'Overview', 'What needs you now, and the platform at a glance.', { oldHashes: ['#owner-home', '#admin-actions', '#owner-overview'], panels: ['overview', 'actions', 'snapshot'], modules: ['operations'], icon: 'home' }),
+  view('overview', 'overview', 'Overview', 'What needs you now, and the platform at a glance.', { oldHashes: ['#owner-home', '#admin-actions', '#owner-overview'], panels: ['overview'], modules: ['operations'], icon: 'home' }),
   view('questions', 'content', 'Questions', 'Import recalled questions, check them and release them to learners.', { hash: '#admin-questions', panels: ['questions'], modules: ['editors'], icon: 'questions' }),
   view('import', 'content', 'Import', 'Upload content files and stage them for review.', { page: '/web/content-import.html', icon: 'book' }),
   view('pipeline', 'content', 'Content pipeline', 'Where content is waiting, stream by stream.', { hash: '#admin-content-pipeline', panels: ['pipeline'], icon: 'graph' }),

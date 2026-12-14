@@ -2,9 +2,10 @@ import { createSupabaseAuth } from '/src/adapters/supabase-auth.js';
 import { createCloudOwner } from '/src/adapters/cloud-owner.js';
 import { cloudConfig } from '/web/cloud-config.js';
 import { errorMonitor } from '/web/monitoring.js';
-import { buildAdminActionInbox } from '/src/domain/admin-action-inbox.js';
 import { summarizeRecoveryEvidence } from '/src/domain/operational-recovery.js';
-import { overviewMarkup } from '/web/admin-workspace-view.js';
+import { overviewMarkup, pipelineMarkup, stat, statusToken, providerLevel, providerWord, NOT_AVAILABLE } from '/web/admin-today-view.js';
+import { adminViewFor } from '/web/admin-workspace-view.js';
+import '/web/admin-tables.js';
 
 const app = document.querySelector('#admin-app');
 const notice = document.querySelector('#notice');
@@ -14,6 +15,9 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&a
 let loading = false;
 let lastDashboard = null;
 let latestAlerts = null;
+// ADR-238: Today and the pipeline board read three more routes. undefined = not asked yet.
+let pipeline = { staged: undefined, queue: undefined, drafts: undefined };
+let pipelineLoading = false;
 let failedMain = null;
 
 function announce(message) {
@@ -24,7 +28,7 @@ function announce(message) {
 
 function number(value) {
   const n = Number(value);
-  return Number.isFinite(n) ? new Intl.NumberFormat().format(n) : '—';
+  return value !== null && value !== undefined && value !== '' && Number.isFinite(n) ? new Intl.NumberFormat().format(n) : NOT_AVAILABLE;
 }
 
 function dateTime(value) {
@@ -36,41 +40,39 @@ function dateTime(value) {
 
 function bytes(value) {
   const n = Number(value);
-  if (!Number.isFinite(n) || n < 0) return '—';
+  if (value === null || value === undefined || value === '' || !Number.isFinite(n) || n < 0) return NOT_AVAILABLE;
   if (n < 1024) return `${n} B`;
   if (n < 1024 ** 2) return `${(n / 1024).toFixed(1)} KB`;
   if (n < 1024 ** 3) return `${(n / 1024 ** 2).toFixed(1)} MB`;
   return `${(n / 1024 ** 3).toFixed(2)} GB`;
 }
 
+// ADR-238: compact stats; a missing value reads "Not available" with the reason.
 function metric(label, value, detail = '') {
-  return `<div class="owner-metric"><span>${escape(label)}</span><strong>${escape(value)}</strong>${detail ? `<small>${escape(detail)}</small>` : ''}</div>`;
+  return stat(label, value, detail);
 }
 
 function statusPills(map) {
   const entries = Object.entries(map || {});
-  if (!entries.length) return '<span class="badge">No data</span>';
+  if (!entries.length) return '<span class="badge">No data yet</span>';
   return entries.map(([key, value]) => `<span class="badge">${escape(key.replaceAll('_', ' '))}: ${number(value)}</span>`).join(' ');
 }
 
 function recentUsers(users) {
   if (!Array.isArray(users) || !users.length) return '<p class="muted">No learner identities yet.</p>';
-  return `<div class="owner-table-wrap"><table class="owner-table"><thead><tr><th>Learner</th><th>Created</th><th>Last sign-in</th><th>Providers</th></tr></thead><tbody>${users.map(user => `<tr><td><strong>${escape(user.email || 'No email')}</strong><small>${escape(user.id || '')}</small></td><td>${escape(dateTime(user.createdAt))}</td><td>${escape(dateTime(user.lastSignInAt))}</td><td>${escape(Array.isArray(user.providers) ? user.providers.join(', ') : '—')}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="owner-table-wrap"><table class="owner-table"><thead><tr><th>Learner</th><th>Created</th><th>Last sign-in</th><th>Providers</th></tr></thead><tbody>${users.map(user => `<tr><td><strong>${escape(user.email || 'No email')}</strong><small>${escape(user.id || '')}</small></td><td>${escape(dateTime(user.createdAt))}</td><td>${escape(dateTime(user.lastSignInAt))}</td><td>${escape(Array.isArray(user.providers) ? user.providers.join(', ') : 'Not available')}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
 function reviewGrantRows(reviewAuthority) {
   const grants = Array.isArray(reviewAuthority?.grants) ? reviewAuthority.grants : [];
   if (!grants.length) return '<p class="muted">No human-review grants are currently recorded for the owner account.</p>';
-  return `<div class="owner-grants">${grants.map(grant => `<div class="owner-grant"><div><strong>${escape(grant.reviewKind)}</strong><span class="badge">${grant.active === true ? 'ACTIVE TEMPORARY' : 'EXPIRED'}</span></div><p>Granted ${escape(dateTime(grant.grantedAt))}<br>Expires ${escape(dateTime(grant.expiresAt))}</p></div>`).join('')}</div>`;
+  return `<div class="owner-grants">${grants.map(grant => `<div class="owner-grant"><div><strong>${escape(grant.reviewKind)}</strong><span class="badge">${grant.active === true ? 'Active, temporary' : 'Expired'}</span></div><p>Granted ${escape(dateTime(grant.grantedAt))}<br>Expires ${escape(dateTime(grant.expiresAt))}</p></div>`).join('')}</div>`;
 }
 
-function providerStatusClass(status) {
-  return status === 'healthy' ? 'good' : status === 'configured' ? 'info' : 'warn';
-}
-
+// ADR-238: each provider shows a status token (icon and word), not a coloured dot.
 function infraCard(name, provider, detail) {
-  const status = provider?.status || 'unavailable';
-  return `<article><span class="owner-health-dot ${providerStatusClass(status)}"></span><div><strong>${escape(name)}</strong><small>${escape(status)}${detail ? ` · ${escape(detail)}` : ''}</small></div></article>`;
+  const status = provider?.status || null;
+  return `<article><div><strong>${escape(name)}</strong>${statusToken(providerLevel(status), providerWord(status))}${detail ? `<small>${escape(detail)}</small>` : ''}</div></article>`;
 }
 
 function infrastructureRows(infra) {
@@ -84,8 +86,8 @@ function infrastructureRows(infra) {
   const resendDetail = resend.observedAt ? `${number(resendMetrics.monthlyUsed)} / ${number(resendMetrics.monthlyLimit)} monthly · observed ${dateTime(resend.observedAt)}` : 'no recent connector snapshot';
   const sentryDetail = sentry.metrics?.readTelemetryConnected === true ? 'read telemetry connected' : sentry.metrics?.clientSdkConfigured === true ? 'SDK configured · read token not connected' : 'not connected';
   return `<div class="owner-health-grid">
-    ${infraCard('Supabase database', { status: infra?.database === 'healthy' ? 'healthy' : 'degraded' }, `${bytes(infra?.databaseBytes)} · ${number(infra?.publicTableCount)} public tables`)}
-    ${infraCard('Owner API', infra?.ownerApi || {}, infra?.ownerApi?.version || '—')}
+    ${infraCard('Database', { status: infra?.database === 'healthy' ? 'healthy' : infra?.database ? 'degraded' : null }, `${bytes(infra?.databaseBytes)} stored`)}
+    ${infraCard('Admin API', infra?.ownerApi || {}, infra?.ownerApi?.version ? `Version ${infra.ownerApi.version}` : '')}
     ${infraCard('Supabase Storage', storage, `${number(storage.bucketCount)} buckets`)}
     ${infraCard('Cloudflare edge', edge, edge.latencyMs != null ? `${number(edge.latencyMs)} ms probe` : 'live health probe')}
     ${infraCard('R2 backup system', r2, r2Detail)}
@@ -101,7 +103,7 @@ function recoveryEvidenceMarkup(infra) {
     ' · run ' + escape(item.runStatus || 'unknown') + ' / ' + escape(item.conclusion || 'not reported') +
     '</small></div>' + (item.url ? '<a class="secondary action-link" href="' + escape(item.url) +
     '" target="_blank" rel="noopener noreferrer">Open run ↗</a>' : '') + '</article>').join('');
-  return '<div id="owner-recovery" class="owner-status-block"><strong>Release & recovery evidence</strong>' +
+  return '<div id="owner-recovery" class="owner-status-block"><strong>Backups and restore checks</strong>' +
     '<p class="muted">Latest recorded GitHub workflow outcomes for backup, storage audit and restore drill, not a guarantee of recovery or a fresh restore point.</p>' +
     '<div class="owner-recovery-evidence">' + rows + '</div>' +
     (evidence.completeness !== 'timestamps_observed'
@@ -112,7 +114,7 @@ function recoveryEvidenceMarkup(infra) {
 
 function learnerSearchResults(learners) {
   if (!learners.length) return '<p class="muted">No matching learner identity.</p>';
-  return `<div class="owner-search-results">${learners.map(learner => `<article><div><strong>${escape(learner.email || 'No email')}</strong>${learner.isAdmin === true ? '<span class="badge">OWNER</span>' : ''}${learner.betaActive === true ? '<span class="badge">BETA</span>' : ''}${learner.isSuspended === true ? '<span class="badge">SUSPENDED</span>' : ''}</div><p>${escape(learner.id || '')}</p><small>Created ${escape(dateTime(learner.createdAt))} · last sign-in ${escape(dateTime(learner.lastSignInAt))}</small><p><button class="secondary" type="button" data-owner-learner-id="${escape(learner.id || '')}">Manage learner</button></p></article>`).join('')}</div>`;
+  return `<div class="owner-search-results">${learners.map(learner => `<article><div><strong>${escape(learner.email || 'No email')}</strong>${learner.isAdmin === true ? '<span class="badge">Owner</span>' : ''}${learner.betaActive === true ? '<span class="badge">Beta</span>' : ''}${learner.isSuspended === true ? '<span class="badge">Suspended</span>' : ''}</div><p>${escape(learner.id || '')}</p><small>Created ${escape(dateTime(learner.createdAt))} · last sign-in ${escape(dateTime(learner.lastSignInAt))}</small><p><button class="secondary" type="button" data-owner-learner-id="${escape(learner.id || '')}">Manage learner</button></p></article>`).join('')}</div>`;
 }
 
 function actionForm(action, title, confirmation, extra = '') {
@@ -132,28 +134,24 @@ function learnerDetailMarkup(payload) {
   const history = audit.length
     ? `<div class="owner-audit-list">${audit.map(event => `<article><div><strong>${escape(event.action || '')}</strong><span>${escape(dateTime(event.createdAt))}</span></div><p>${escape(event.reason || '')}</p></article>`).join('')}</div>`
     : '<p class="muted">No owner administration events for this learner.</p>';
-  return `<div class="owner-learner-detail" data-learner-id="${escape(learner.id || '')}"><div class="section-heading"><div><p class="card-label">Learner administration</p><h3>${escape(learner.email || learner.id || 'Learner')}</h3><p>${escape(learner.id || '')}</p></div><div>${learner.betaActive === true ? '<span class="badge">BETA ACTIVE</span>' : '<span class="badge">STANDARD ACCESS</span>'} ${learner.isSuspended === true ? '<span class="badge">SUSPENDED</span>' : '<span class="badge">AUTH ACTIVE</span>'}</div></div><div class="owner-metrics">${metric('Beta until', learner.betaActive ? dateTime(learner.betaAccessUntil) : 'None')}${metric('Suspended until', learner.isSuspended ? dateTime(learner.bannedUntil) : 'No')}${metric('Last sign-in', dateTime(learner.lastSignInAt))}</div>${actions}<h4>Immutable audit history</h4>${history}</div>`;
+  return `<div class="owner-learner-detail" data-learner-id="${escape(learner.id || '')}"><div class="section-heading"><div><h3>${escape(learner.email || learner.id || 'Learner')}</h3><p>${escape(learner.id || '')}</p></div><div>${learner.betaActive === true ? '<span class="badge">Beta access</span>' : '<span class="badge">Standard access</span>'} ${learner.isSuspended === true ? '<span class="badge">Suspended</span>' : '<span class="badge">Can sign in</span>'}</div></div><div class="owner-metrics">${metric('Beta until', learner.betaActive ? dateTime(learner.betaAccessUntil) : 'None')}${metric('Suspended until', learner.isSuspended ? dateTime(learner.bannedUntil) : 'No')}${metric('Last sign-in', dateTime(learner.lastSignInAt))}</div>${actions}<h4>History</h4>${history}</div>`;
 }
 
-function actionInboxMarkup(dashboard, alerts = null) {
-  const state = buildAdminActionInbox(dashboard, { alerts });
-  const rows = state.actions.map(item => '<li class="owner-action-row"><div><strong>' + escape(item.label) +
-    '</strong><p class="muted">' + escape(item.detail) + '</p></div><a class="secondary action-link" href="' +
-    escape(item.href) + '">Inspect' + (item.count === null ? '' : ' (' + number(item.count) + ')') +
-    ' →</a></li>').join('');
-  const evidence = state.missing.length
-    ? '<p class="muted">Not verified by this snapshot: ' + escape(state.missing.join(', ')) + '.</p>'
-    : '<p class="muted">All listed signal families were returned; monitor availability and timestamp separately.</p>';
-  return '<div class="section-heading"><div><p class="card-label">Action inbox · read only</p><h2>What needs attention?</h2><p>Prioritized signals from authoritative owner counts and provider alert records. No action approves or publishes material.</p></div></div>' +
-    (rows ? '<ul class="owner-action-inbox-list">' + rows + '</ul>'
-      : '<p class="muted">No actionable issues were reported in the available evidence. This is not a system-wide all-clear.</p>') +
-    evidence + '<p class="muted">Dashboard evidence: ' + escape(dateTime(state.asOf)) + '. Refresh to check for newer signals.</p>';
-}
-function refreshActionInbox() {
-  const panel = app?.querySelector('#admin-actions');
-  if (panel && lastDashboard) panel.innerHTML = actionInboxMarkup(lastDashboard, latestAlerts);
+function refreshToday() {
   const summary = app?.querySelector('#owner-home');
-  if (summary && lastDashboard) summary.innerHTML = overviewMarkup(lastDashboard, latestAlerts);
+  if (summary && lastDashboard) summary.innerHTML = overviewMarkup(lastDashboard, latestAlerts, pipeline);
+  const board = app?.querySelector('#admin-content-pipeline-board');
+  if (board && lastDashboard && pipeline.drafts !== undefined) board.innerHTML = pipelineMarkup({ dashboard: lastDashboard, ...pipeline });
+}
+// ADR-238: read the three pipeline routes once a dashboard is shown and Today or the pipeline is open.
+async function loadPipeline() {
+  if (pipelineLoading || pipeline.drafts !== undefined || !lastDashboard || !['overview', 'pipeline'].includes(adminViewFor(location.hash).id)) return;
+  pipelineLoading = true;
+  const read = call => call().then(value => value ?? null, () => null);
+  try {
+    const [staged, queue, drafts] = await Promise.all([read(() => owner.stagedConceptBatches()), read(() => owner.recalledReleaseQueue()), read(() => owner.recalledQuestions())]);
+    pipeline = { staged, queue, drafts };
+  } finally { pipelineLoading = false; refreshToday(); }
 }
 
 const INTEGRITY_LABELS = {
@@ -186,7 +184,7 @@ function integrityMarkup(report) {
     escape(f.entityType || '') + '</td><td><code>' + escape(f.entityId || '') +
     '</code></td><td>' + escape(Array.isArray(f.relatedIds) ? f.relatedIds.join(', ') : '') +
     '</td></tr>').join('');
-  return '<p class="muted">Catalog v' + escape(report.catalogVersion) + ' · scanned ' +
+  return '<p class="muted">Content version ' + escape(report.catalogVersion) + ' · scanned ' +
     escape(report.observedAt || 'unknown time') + ' · complete structural scan: yes</p>' +
     '<div class="owner-metrics">' +
     metric('Questions', number(x.questions)) + metric('Concepts', number(x.concepts)) +
@@ -201,7 +199,7 @@ function integrityMarkup(report) {
     (rows ? '<div class="owner-table-wrap"><table class="owner-table"><thead><tr><th>Severity</th><th>Finding</th><th>Entity</th><th>ID</th><th>Related IDs</th></tr></thead><tbody>' +
       rows + '</tbody></table></div>' : '') +
     (report.findingsTruncated ? '<p class="muted">Only the first finding samples are shown. Totals include the complete bounded scan.</p>' : '') +
-    '<p class="muted">Snapshot limitation: catalog version is rechecked, but metadata and note tables are read separately, not in one database transaction. A changing catalog should be re-audited. Clinical correctness, source licensing and semantic duplicates still require independent human review.</p>';
+    '<p class="muted">Snapshot limitation: the content version is rechecked, but metadata and note tables are read separately, not in one database transaction. A changing catalog should be re-audited. Clinical correctness, source licensing and semantic duplicates still require independent human review.</p>';
 }
 async function runContentIntegrity() {
   const output = app?.querySelector('#owner-integrity-results');
@@ -275,7 +273,7 @@ function sourceWatchMarkup(report) {
       <button class="secondary" type="submit">Save evidence sighting</button>
     </form>` : '<p class="muted">No canonical sources are present. New PYQ/content imports must pass the existing review process first.</p>';
   return '<span data-watch-catalog-version="' + escape(report.catalogVersion) +
-    '" hidden></span><p class="muted">Catalog v' + escape(report.catalogVersion) +
+    '" hidden></span><p class="muted">Content version ' + escape(report.catalogVersion) +
     ' · source records ' + number(report.sourceCount) +
     ' · sources with owner sightings ' + number(report.sourcesWithSightings) +
     ' · with affected content awaiting independent verification ' + number(report.pendingVerification) +
@@ -344,34 +342,28 @@ function dashboardMarkup(data) {
   const temporary = data?.reviewAuthority?.temporary === true;
 
   return `<section id="owner-console" class="owner-console" aria-label="Medretica owner console">
-    <section id="owner-home" class="panel" data-admin-panel="overview" hidden>${overviewMarkup(data, latestAlerts)}</section>
-    <section id="admin-actions" class="panel" data-admin-panel="actions" hidden>${actionInboxMarkup(data, latestAlerts)}</section>
-    <section id="owner-overview" class="panel owner-hero" data-admin-panel="snapshot" hidden>
-      <div class="section-heading"><div><p class="card-label">Medretica owner</p><h2>Platform control tower</h2><p>Operational visibility and controlled owner actions. Authorization is server-side; every learner mutation is audited.</p></div></div>
-      <div class="owner-metrics">${metric('Learners', number(users.total), `${number(users.new7d)} new · 7d`)}${metric('Active learners', number(learning.activeLearners7d), 'attempt evidence · 7d')}${metric('Beta learners', number(learnerAdmin.activeBetaLearners), 'active access grants')}${metric('Suspended', number(learnerAdmin.suspendedLearners), 'auth bans active')}${metric('Questions', number(content.questions), `catalog v${number(content.catalogVersion)}`)}${metric('Database', bytes(infra.databaseBytes), `${number(infra.publicTableCount)} public tables`)}</div>
-      <p class="muted">Snapshot ${escape(dateTime(data?.generatedAt))} · owner ${escape(data?.owner?.email || 'authenticated singleton')} · ${number(learnerAdmin.auditEvents)} learner-admin audit events</p>
-    </section>
+    <section id="owner-home" class="panel admin-today" data-admin-panel="overview" hidden aria-labelledby="admin-needs-heading">${overviewMarkup(data, latestAlerts, pipeline)}</section>
 
     <section id="owner-users" class="panel" data-admin-panel="users" hidden>
-      <div class="section-heading"><div><p class="card-label">Users + access</p><h2>Controlled learner administration</h2><p>Beta access is application state. Suspension uses Supabase Auth banning. Every write requires a reason, typed confirmation, and immutable audit receipt.</p></div><span class="badge">${number(users.total)} total</span></div>
-      <div class="owner-metrics">${metric('New · 7d', number(users.new7d))}${metric('Signed in · 7d', number(users.signedIn7d))}${metric('Beta active', number(learnerAdmin.activeBetaLearners))}${metric('Suspended', number(learnerAdmin.suspendedLearners))}</div>
+      <div class="section-heading"><div><h2>Learners and access</h2><p>Every change needs a reason and a typed confirmation, and is kept in the learner's history.</p></div></div>
+      <div class="owner-metrics">${metric('Learners', number(users.total))}${metric('New in 7 days', number(users.new7d))}${metric('Signed in, 7 days', number(users.signedIn7d))}${metric('Beta active', number(learnerAdmin.activeBetaLearners))}${metric('Suspended', number(learnerAdmin.suspendedLearners))}</div>
       <form id="owner-learner-search-form" class="owner-search"><label for="owner-learner-query">Find learner by email or exact user ID</label><div><input id="owner-learner-query" name="q" type="search" minlength="2" maxlength="160" autocomplete="off" placeholder="email or user UUID" required><button class="secondary" type="submit">Search</button></div></form>
       <div id="owner-learner-results" aria-live="polite"></div><div id="owner-learner-detail" aria-live="polite"></div>
-      <h3>Recently created</h3>${recentUsers(users.recent)}
+      <h3>Recently joined</h3>${recentUsers(users.recent)}
     </section>
 
     <section id="owner-learning" class="panel" data-admin-panel="learning" hidden>
-      <div class="section-heading"><div><p class="card-label">Learning analytics</p><h2>Evidence, not engagement theatre</h2><p>Raw platform activity counts are shown separately from inferred mastery.</p></div><span class="badge">7-DAY WINDOW</span></div>
-      <div class="owner-metrics">${metric('Attempts', number(learning.attempts7d), `${number(learning.attemptsTotal)} lifetime`)}${metric('Sessions', number(learning.sessions7d), `${number(learning.openSessions)} open now`)}${metric('Exam runs', number(learning.examRuns7d), `${number(learning.examRunsTotal)} lifetime`)}${metric('Completed exams', number(learning.examCompletedTotal))}</div>
+      <div class="section-heading"><div><h2>What learners did</h2><p>Counts of what learners did in the last 7 days. They are not a measure of what anyone knows.</p></div></div>
+      <div class="owner-metrics">${metric('Answers', number(learning.attempts7d), `${number(learning.attemptsTotal)} in all`)}${metric('Study sessions', number(learning.sessions7d), `${number(learning.openSessions)} open now`)}${metric('Exams started', number(learning.examRuns7d), `${number(learning.examRunsTotal)} in all`)}${metric('Exams finished', number(learning.examCompletedTotal), 'In all')}</div>
       <p class="muted">Latest recorded study attempt: ${escape(dateTime(learning.latestAttemptAt))}.</p>
     </section>
 
     <section id="owner-content" class="panel" data-admin-panel="content" hidden>
-      <div class="section-heading"><div><p class="card-label">Content system</p><h2>Canonical content + review pipeline</h2><p>Concepts, questions, sources, NeuralVault notes and learner reports remain governed independently from learner access.</p></div><a class="primary action-link" href="/web/review.html">Open Content Review →</a></div>
-      <div class="owner-metrics">${metric('Concepts', number(content.concepts))}${metric('Sources', number(content.sources))}${metric('Questions', number(content.questions))}${metric('Review evidence', number(content.reviewEvidence))}${metric('Learner reports', number(content.openLearnerReports), 'open')}${metric('Unresolved rights', number(content.unresolvedRights))}</div>
-      <div class="owner-status-block"><strong>Question lifecycle</strong><p>${statusPills(content.questionStatus)}</p></div><div class="owner-status-block"><strong>Canonical notes</strong><p>${statusPills(content.canonicalNoteStatus)}</p></div><div class="owner-status-block"><strong>Pending human review</strong><p>${statusPills(content.pendingReview)}</p></div>
-      <h3>Content Diagnostics</h3>
-      <nav aria-label="Content Diagnostics"><a href="#owner-integrity">Catalog Integrity</a> · <a href="#owner-source-watch">Source Change Watch</a></nav>
+      <div class="section-heading"><div><h2>Content in the library</h2><p>Content version ${number(content.catalogVersion)}.</p></div><a class="primary action-link" href="/web/review.html">Open reviews →</a></div>
+      <div class="owner-metrics">${metric('Concepts', number(content.concepts))}${metric('Sources', number(content.sources))}${metric('Questions', number(content.questions))}${metric('Reviews recorded', number(content.reviewEvidence))}${metric('Learner reports', number(content.openLearnerReports), 'Open')}${metric('Sources without rights', number(content.unresolvedRights))}</div>
+      <div class="owner-status-block"><strong>Questions by state</strong><p>${statusPills(content.questionStatus)}</p></div><div class="owner-status-block"><strong>Notes by state</strong><p>${statusPills(content.canonicalNoteStatus)}</p></div><div class="owner-status-block"><strong>Waiting for review</strong><p>${statusPills(content.pendingReview)}</p></div>
+      <h3>Checks</h3>
+      <nav aria-label="Content checks"><a href="#owner-integrity">Content integrity</a> · <a href="#owner-source-watch">Source changes</a></nav>
     </section>
 
     <section id="owner-foundation" class="panel" data-admin-panel="foundation" hidden aria-label="NMC Foundation">
@@ -386,17 +378,12 @@ function dashboardMarkup(data) {
     </section>
 
     <section id="admin-content-pipeline" class="panel" data-admin-panel="pipeline" hidden aria-label="Content pipeline">
-      <p>The pipeline board, with a count for each stage, comes in the next update. Until then, each stream has its own place:</p>
-      <ul class="admin-pipeline-links">
-        <li><a href="/web/admin.html#admin-questions">Recalled questions</a>: imported, waiting for your check, checked and released, in Questions.</li>
-        <li><a href="/web/admin.html#owner-foundation">Concept batches</a>: staged and accepted, in Concept foundation.</li>
-        <li><a href="/web/review.html">Learner reports</a>: open and closed, in Reviews and reports.</li>
-      </ul>
+      <div id="admin-content-pipeline-board" aria-live="polite">${pipeline.drafts === undefined ? '<p class="muted">Loading the pipeline…</p>' : pipelineMarkup({ dashboard: data, ...pipeline })}</div>
     </section>
 
     <section id="owner-coverage" class="panel" data-admin-panel="coverage" hidden aria-label="Content Inventory">
-      <div class="section-heading"><div><p class="card-label">Content workspace</p><h2>Inventory and coverage</h2><p>Inspect existing content and its coverage.</p></div></div>
-      <nav aria-label="Content editors"><a href="#owner-concept-drafts">Concept Drafts</a> · <a href="#owner-exam-syllabus">Exam Syllabus</a></nav>
+      <div class="section-heading"><div><h2>Inventory and coverage</h2><p>What content exists and what it covers.</p></div></div>
+      <nav aria-label="Content editors"><a href="#owner-concept-drafts">Concept drafts</a> · <a href="#owner-exam-syllabus">Exam syllabus</a></nav>
       <div id="owner-coverage-body"><p>Loading the content inventory…</p></div>
     </section>
 
@@ -409,28 +396,28 @@ function dashboardMarkup(data) {
     </section>
 
     <section id="owner-integrity" class="panel" data-admin-panel="integrity" hidden aria-label="Catalog integrity audit">
-      <div class="section-heading"><div><p class="card-label">Content &amp; knowledge graph</p><h2>Catalog-wide integrity</h2><p>Scan canonical question versions, PYQ metadata, sources and linked NeuralVault notes. Diagnostic only, never a publication or deletion action.</p></div><button class="secondary" type="button" data-owner-integrity-run>Run read-only audit</button></div>
-      <div id="owner-integrity-results" role="status" aria-live="polite"><p class="muted">No audit has been run in this session.</p></div>
+      <div class="section-heading"><div><h2>Content integrity</h2><p>Checks every question version, its sources and linked notes. It only reads; nothing is published or deleted.</p></div><button class="secondary" type="button" data-owner-integrity-run>Run the check</button></div>
+      <div id="owner-integrity-results" role="status" aria-live="polite"><p class="muted">Not run yet in this session.</p></div>
     </section>
 
     <section id="owner-source-watch" class="panel" data-admin-panel="source-watch" hidden aria-label="Medical source change surveillance">
-      <div class="section-heading"><div><p class="card-label">Medical source governance</p><h2>Source change watch</h2><p>Evidence-based version observations linked to exact affected question and note versions. No automated clinical updates.</p></div><button class="secondary" type="button" data-owner-source-watch-run>Load source watch</button></div>
-      <div id="owner-source-watch-results" aria-live="polite"><p class="muted">Source-watch evidence has not been loaded in this session.</p></div>
+      <div class="section-heading"><div><h2>Source changes</h2><p>New versions of medical sources, with the questions and notes they affect. Nothing is changed automatically.</p></div><button class="secondary" type="button" data-owner-source-watch-run>Load source changes</button></div>
+      <div id="owner-source-watch-results" aria-live="polite"><p class="muted">Not loaded yet in this session.</p></div>
     </section>
 
     <section id="owner-review-authority" class="panel" data-admin-panel="authority" hidden>
-      <div class="section-heading"><div><p class="card-label">Human review authority</p><h2>${temporary ? 'Temporary by design' : 'Authority state'}</h2><p>Owner status is persistent. Medical, References and Rights review permissions remain separate time-bounded grants.</p></div><span class="badge">${temporary ? 'TEMPORARY GRANTS' : 'CHECK POLICY'}</span></div>${reviewGrantRows(data?.reviewAuthority)}
+      <div class="section-heading"><div><h2>Review permissions</h2><p>${temporary ? 'Medical, reference and rights review are separate permissions, each for a limited time.' : 'Check the review permission policy.'}</p></div></div>${reviewGrantRows(data?.reviewAuthority)}
     </section>
 
     <section id="owner-ai" class="panel" data-admin-panel="ai" hidden>
-      <div class="section-heading"><div><p class="card-label">AI usage</p><h2>${ai.telemetryAvailable === true ? 'Canonical AI telemetry online' : 'Telemetry foundation not wired yet'}</h2><p>${escape(ai.message || '')}</p></div><span class="badge">${ai.telemetryAvailable === true ? 'LIVE' : 'NO FALSE NUMBERS'}</span></div>
-      ${ai.telemetryAvailable === true ? '<p>AI run and cost ledgers are available for aggregation.</p>' : `<div class="review-packet"><strong>Required canonical ledgers</strong><p>${escape(Array.isArray(ai.requiredTelemetry) ? ai.requiredTelemetry.join(' + ') : 'ai_runs + ai_cost_ledger')}</p></div>`}
+      <div class="section-heading"><div><h2>AI runs and costs</h2><p>${ai.telemetryAvailable === true ? 'AI runs and costs are being recorded.' : 'AI usage is not recorded yet, so no numbers are shown.'}</p></div></div>
+      ${ai.telemetryAvailable === true ? '<p>AI run and cost ledgers are available for aggregation.</p>' : `<div class="review-packet"><strong>Needed before numbers can show</strong><p>${escape(Array.isArray(ai.requiredTelemetry) ? ai.requiredTelemetry.join(' + ') : 'ai_runs + ai_cost_ledger')}</p></div>`}
     </section>
 
     <section id="owner-infrastructure" class="panel" data-admin-panel="health" hidden>
-      <div class="section-heading"><div><p class="card-label">Infrastructure</p><h2>End-to-end operational signals</h2><p>Cloudflare and R2 are live-probed. Resend is sourced from verified account telemetry snapshots. Sentry shows configured SDK state until a read token is connected.</p></div><span class="badge">EVIDENCE ONLY</span></div>${infrastructureRows(infra)}
+      <div class="section-heading"><div><h2>Providers</h2><p>Cloudflare and R2 are checked live. Email numbers come from the last saved report. Error reports show "Not checked" until a read token is connected.</p></div></div>${infrastructureRows(infra)}
       ${recoveryEvidenceMarkup(infra)}
-      <p class="muted">Catalog freshness checkpoint: ${escape(dateTime(infra.catalogFreshnessAt))}.</p>
+      <p class="muted">Content last changed: ${escape(dateTime(infra.catalogFreshnessAt))}.</p>
     </section>
   </section>`;
 }
@@ -463,7 +450,8 @@ async function enhance() {
     app.dataset.ownerState = 'loaded';
     failedMain = null;
     latestAlerts = null;
-    lastDashboard = dashboard; mountDashboard(dashboard);
+    pipeline = { staged: undefined, queue: undefined, drafts: undefined };
+    lastDashboard = dashboard; mountDashboard(dashboard); loadPipeline();
   } catch (error) {
     if (app.querySelector('.workspace main#main') === main) {
       failedMain = main;
@@ -552,8 +540,9 @@ app?.addEventListener('submit', event => {
 
 window.addEventListener('mlos:owner-alerts', event => {
   latestAlerts = Array.isArray(event.detail?.alerts) ? event.detail.alerts : null;
-  refreshActionInbox();
+  refreshToday();
 });
+for (const name of ['hashchange', 'popstate', 'mlos:route']) window.addEventListener(name, loadPipeline);
 
 if (app) {
   const observer = new MutationObserver(() => queueMicrotask(enhance));
@@ -561,4 +550,4 @@ if (app) {
   enhance();
 }
 
-export { sourceWatchMarkup, integrityMarkup, recoveryEvidenceMarkup, actionInboxMarkup, dashboardMarkup, recentUsers, reviewGrantRows, infrastructureRows, learnerDetailMarkup, learnerSearchResults };
+export { sourceWatchMarkup, integrityMarkup, recoveryEvidenceMarkup, dashboardMarkup, recentUsers, reviewGrantRows, infrastructureRows, learnerDetailMarkup, learnerSearchResults };
