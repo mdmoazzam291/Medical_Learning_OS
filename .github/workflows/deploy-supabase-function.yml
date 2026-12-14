@@ -45,13 +45,13 @@ jobs:
           [ "${{ inputs.confirm }}" = "$FUNCTION" ] || { echo "Confirmation does not match function name"; exit 1; }
           [ -n "$SUPABASE_ACCESS_TOKEN" ] || { echo "Missing secret SUPABASE_ACCESS_TOKEN"; exit 1; }
           [ -n "$SUPABASE_PROJECT_REF" ] || { echo "Missing variable SUPABASE_PROJECT_REF"; exit 1; }
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
       - name: Tests and checks
         run: npm test && npm run check
-      - uses: supabase/setup-cli@3c2f5e2ae34c34e428e8e206e2c4d21fa2d20fbf
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13
       - name: Deploy
         # All listed functions authenticate requests themselves (verify_jwt is off in production).
         run: supabase functions deploy "$FUNCTION" --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt --use-api --yes
