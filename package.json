@@ -14,6 +14,10 @@
     "start": "node scripts/serve.js",
     "start:api": "node scripts/api.js",
     "check:portability": "node scripts/check-portability.js",
+    "check:private-data": "node scripts/check-private-data.js",
+    "foundation-data:pull": "node scripts/foundation-data.js pull",
+    "foundation-data:push": "node scripts/foundation-data.js push",
+    "foundation-data:verify": "node scripts/foundation-data.js verify",
     "migration:pack": "node scripts/migration-pack.js"
   },
   "dependencies": {

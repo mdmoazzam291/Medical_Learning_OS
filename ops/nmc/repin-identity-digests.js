@@ -8,7 +8,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {canonicalIdentityDigest} from '../../src/domain/nmc-learning-foundation.js';
 const [,,exportPath,flag,version]=process.argv;
 if(!exportPath)throw new Error('usage: repin-identity-digests.js <export.json> [--write <n>]');
-const REG='data/nmc-learning-foundation-drafts.json',raw=readFileSync(REG,'utf8'),reg=JSON.parse(raw);
+const REG='private-data/data/nmc-learning-foundation-drafts.json',raw=readFileSync(REG,'utf8'),reg=JSON.parse(raw);
 const rows=JSON.parse(readFileSync(exportPath,'utf8'));
 const digest=new Map();
 for(const r of rows){const d=r.accepted_document;

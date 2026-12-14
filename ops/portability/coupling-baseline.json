@@ -1098,5 +1098,15 @@
   ],
   "web/admin-jump.js": [
     "supabase"
+  ],
+  ".github/workflows/foundation-data-sync.yml": [
+    "cloudflare",
+    "github"
+  ],
+  "cloudflare/foundation-data.js": [
+    "cloudflare"
+  ],
+  "scripts/foundation-data.js": [
+    "cloudflare"
   ]
 }

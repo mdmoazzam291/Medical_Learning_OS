@@ -3,7 +3,7 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import catalogue from '../../data/nmc-reference-catalogue.json' with {type:'json'};
-import pack from '../../data/nmc-learning-foundation-drafts.json' with {type:'json'};
+import pack from '../../private-data/data/nmc-learning-foundation-drafts.json' with {type:'json'};
 
 // Reuse the complete source-accounting validation before generating the work queue.
 const accounting=JSON.parse(execFileSync(process.execPath,[fileURLToPath(new URL('./report-foundation-coverage.js',import.meta.url))],{encoding:'utf8'}));

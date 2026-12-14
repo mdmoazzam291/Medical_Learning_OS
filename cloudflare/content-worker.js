@@ -5,7 +5,8 @@
 // (secret). Monitor (ADR-168): cron trigger "*/15 * * * *"; RESEND_API_KEY, MLOS_ALERT_FROM,
 // SENTRY_AUTH_TOKEN, SENTRY_ORG, SENTRY_PROJECT (secrets); MLOS_D1_BUDGET_BYTES,
 // MLOS_CLOUDFLARE_EDGE_HEALTH_URL, MLOS_RENDER_HEALTH_URL (optional).
-// Owner-console data (foundationData, nmcBatch, nmcPreview) comes from cloudflare/owner-data.js.
+// Owner-console data (foundationData, nmcBatch, nmcPreview) comes from cloudflare/owner-data.js; the private
+// NMC drafts come from the private R2 bucket FOUNDATION_DATA (ADR-244).
 // Still to wire: the dashboard probes (deps.storageBuckets, edgeHealth, workflowHealth)
 // and, for study-api (ADR-170), deps.signMedia (signed links for storage://mlos-media/ images;
 // production has no media yet, so a missing signer only matters once images are published).
@@ -15,10 +16,13 @@ import { handleStudyRequest, studyOriginSet } from '../src/server/study-d1-api.j
 import { handleRetentionProbeRequest } from '../src/server/retention-probe-d1-api.js';
 import { ownerData } from './owner-data.js';
 import { conceptWatchIndex } from '../src/domain/concept-watch.js';
-import misconceptions from '../data/nmc-concept-misconceptions.json' with { type: 'json' };
-import confusions from '../data/nmc-concept-confusions.json' with { type: 'json' };
+import { FOUNDATION_FILES, privateJson } from './foundation-data.js';
+// ADR-189/241: the Admin-only "watch out" layers are private AI drafts read from R2 on first Admin use.
 let watchIndex;
-const conceptWatch = () => (watchIndex ??= conceptWatchIndex({ misconceptions, confusions }));
+const conceptWatchFor = (bucket) => async () => (watchIndex ??= conceptWatchIndex({
+  misconceptions: await privateJson(bucket, FOUNDATION_FILES.misconceptions),
+  confusions: await privateJson(bucket, FOUNDATION_FILES.confusions),
+}));
 import { jwksCache, supabaseIdentity } from '../src/adapters/content-worker-auth.js';
 import { supabaseSigninDirectory } from '../src/adapters/signin-directory.js';
 import { runMonitor } from '../src/server/infrastructure-monitor.js';
@@ -28,7 +32,7 @@ import { workersAiGenerate } from '../src/adapters/workers-ai-help.js';
 import helpFaq from '../data/help-faq.json' with { type: 'json' };
 
 let fsrsLib;
-let owner = null; // pinned owner-console data, cached per isolate
+let owner = null; // pinned owner-console data (private parts from R2, ADR-244), cached per isolate
 let keyFor = null;
 const signinFor = (env) => supabaseSigninDirectory({ supabaseUrl: env.SUPABASE_URL, secretKey: env.SUPABASE_SECRET_KEY });
 
@@ -48,9 +52,9 @@ export default {
     if (segments.includes('study-api')) {
       fsrsLib ??= (await import('./fsrs-lib.js')).fsrsLib;
       return handleStudyRequest(request, { db: env.CONTENT_DB, identity, keyFor, supabaseUrl: env.SUPABASE_URL,
-        watermarkSalt: env.MLOS_WATERMARK_SALT, allowedOrigins: studyOriginSet(env.MLOS_ALLOWED_ORIGINS), fsrsLib, conceptWatch, recalledMedia: env.RECALLED_MEDIA ?? null });
+        watermarkSalt: env.MLOS_WATERMARK_SALT, allowedOrigins: studyOriginSet(env.MLOS_ALLOWED_ORIGINS), fsrsLib, conceptWatch: conceptWatchFor(env.FOUNDATION_DATA), recalledMedia: env.RECALLED_MEDIA ?? null });
     }
-    owner ??= ownerData();
+    owner ??= ownerData(env);
     return handleContentRequest(request, {
       ...owner,
       db: env.CONTENT_DB,

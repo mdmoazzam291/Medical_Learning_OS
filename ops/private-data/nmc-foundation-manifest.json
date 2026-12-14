@@ -1,0 +1,507 @@
+{
+ "schemaVersion": 1,
+ "contractId": "mlos-private-data-manifest-v1",
+ "decision": "ADR-244",
+ "purpose": "Pins of the private NMC foundation drafts. The files are not in this repository: the store of record is the private R2 bucket below, keyed by the path each file had in the repository; a local copy lives under localRoot (gitignored). Hashes only; no content.",
+ "bucket": "mlos-foundation-data",
+ "binding": "FOUNDATION_DATA",
+ "localRoot": "private-data",
+ "seedCommit": "45cda235d086c35062af5775860b2d473c67f73a",
+ "files": [
+  {
+   "path": "data/nmc-learning-foundation-drafts.json",
+   "sha256": "1d161d55b2abdfc4abf468620cd80c5f819d0c5d1efc9daa5bae22bd51009048",
+   "bytes": 4204634
+  },
+  {
+   "path": "data/nmc-admin-learner-preview.json",
+   "sha256": "7b3da6798637a5d9893284a7cb1c81de1d2884d568640d8fec83f2e6c9317af4",
+   "bytes": 5064081
+  },
+  {
+   "path": "data/nmc-clinical-presentations.json",
+   "sha256": "613461d833a1688a7a70d94c346e97cf62d86b612a5d8e3fbd8c68790f81e5fa",
+   "bytes": 228653
+  },
+  {
+   "path": "data/nmc-concept-confusions.json",
+   "sha256": "2d690ee3f3d2f4ccb56c1c6c540d35d8ae9d8dacdf1be0e2bb791bb8cdd5de5e",
+   "bytes": 401200
+  },
+  {
+   "path": "data/nmc-concept-misconceptions.json",
+   "sha256": "79422cccac9ca6f0a4f40e0447d00483f1aa563a2970b38acb366a9139a7be3d",
+   "bytes": 772094
+  },
+  {
+   "path": "data/nmc-concept-prerequisites.json",
+   "sha256": "b7dc9695ca252e72dcd5f332fc250788a1fd33ea7ac149dc4fa33a0d67dbe4d3",
+   "bytes": 885995
+  },
+  {
+   "path": "data/nmc-concept-recall-prompts.json",
+   "sha256": "9450d370e8be86739684efb16a81dcdbfbbcf1d2ffb42d433b47109619bd9125",
+   "bytes": 756036
+  },
+  {
+   "path": "data/nmc-concept-tags.json",
+   "sha256": "1609e68d0b0b5297333d13cb58d41d24e8b01dc70be330a29e149ace678b4346",
+   "bytes": 227306
+  },
+  {
+   "path": "data/nmc-objective-guideline-flags.json",
+   "sha256": "4378a974d1c043468583854ad22d395afe1b6d1206e2532a76ad3db08e93a5d3",
+   "bytes": 24071
+  },
+  {
+   "path": "ops/nmc/confusions/pairs.json",
+   "sha256": "c704e9790e6ab893752f8a6b408668adaf0c456ebb6b4b12811d032ab63cba84",
+   "bytes": 240866
+  },
+  {
+   "path": "ops/nmc/misconceptions/anaesthesiology.json",
+   "sha256": "10c7202888d620ea15280d8768dc1cd9e7f24c795903a3e2f11931c415195e93",
+   "bytes": 9313
+  },
+  {
+   "path": "ops/nmc/misconceptions/anatomy-a.json",
+   "sha256": "8c38bd5883821f34f4593bc7ee035a0b3434ce82df2c7cf4e856e5acb14d67e4",
+   "bytes": 13067
+  },
+  {
+   "path": "ops/nmc/misconceptions/anatomy-b.json",
+   "sha256": "681392b5c08c5de9c28a4e40f0c17d763ccd4484f3a34ca453bae9d18be2b5ca",
+   "bytes": 13398
+  },
+  {
+   "path": "ops/nmc/misconceptions/anatomy-c.json",
+   "sha256": "049af2abaf05371a1d6733964ca544f9b362f93b98d7308390d4803fc040f160",
+   "bytes": 13318
+  },
+  {
+   "path": "ops/nmc/misconceptions/biochemistry-3.json",
+   "sha256": "d8533a4d8454387b12c837e26d344bb9f9786f39452401da7f3e76d6140ad171",
+   "bytes": 8959
+  },
+  {
+   "path": "ops/nmc/misconceptions/clinical.json",
+   "sha256": "6aa0c6f2b6898ecd1efddbaee190bc706de27dc2da8f5442054d489989b4cc7c",
+   "bytes": 20017
+  },
+  {
+   "path": "ops/nmc/misconceptions/community-a.json",
+   "sha256": "30aeee33d36c528d53342f8f9718361daa3fa0b60af99301ef34b2f22e393600",
+   "bytes": 6387
+  },
+  {
+   "path": "ops/nmc/misconceptions/community-b.json",
+   "sha256": "a1063e9710fcebdeccfd2fc97e83902f7cec4cfa281cbfc7522963c4ae44c8f0",
+   "bytes": 6013
+  },
+  {
+   "path": "ops/nmc/misconceptions/dermatology-2.json",
+   "sha256": "1decaca68426f9a6603401c5b34a2e31110454523b3afb0305c1d535561a5d11",
+   "bytes": 4120
+  },
+  {
+   "path": "ops/nmc/misconceptions/ent-2.json",
+   "sha256": "574233b07adbf458948f645d10c13b5cf794d2646822ca71ad4c7267838ac1b5",
+   "bytes": 10020
+  },
+  {
+   "path": "ops/nmc/misconceptions/forensic-a.json",
+   "sha256": "85487a95c1f82b29443da04f53e1b5894c275e9c97d375eaa19bc9058951b56c",
+   "bytes": 8165
+  },
+  {
+   "path": "ops/nmc/misconceptions/forensic-b.json",
+   "sha256": "727eba93cfa345e621d36f3c4374f54841b5229fab0d54e36b89abf902e73f23",
+   "bytes": 7879
+  },
+  {
+   "path": "ops/nmc/misconceptions/foundations.json",
+   "sha256": "84613c5f151dd501e5231de3a063467adca12302d6a2f2156c5ea035a6111d0c",
+   "bytes": 35521
+  },
+  {
+   "path": "ops/nmc/misconceptions/key-foundations-2.json",
+   "sha256": "6a668c0ae48cd1e96444983ea02e8ac44ace1bef2e74424d4636d639c64a0773",
+   "bytes": 11668
+  },
+  {
+   "path": "ops/nmc/misconceptions/medicine-1.json",
+   "sha256": "327ae56ffd32378dfa3752018d6d878a6cbc75b2df0149a11d4ce3b6c6d11f6e",
+   "bytes": 16850
+  },
+  {
+   "path": "ops/nmc/misconceptions/medicine-2.json",
+   "sha256": "d8bf8c443dc4bcc1194646ff7fcba6d34fba7f5e51176c7daad5d37c0543297d",
+   "bytes": 17274
+  },
+  {
+   "path": "ops/nmc/misconceptions/medicine-pathology.json",
+   "sha256": "171ae8ce92569421812b388e6717295cad52d483f85e73cfa774256716dd3aee",
+   "bytes": 19893
+  },
+  {
+   "path": "ops/nmc/misconceptions/microbiology-3.json",
+   "sha256": "2da5264dbcc8c992dc3a0ccf8e4c9e690e3027c189bdfa343eb72c16e6fe3041",
+   "bytes": 3121
+  },
+  {
+   "path": "ops/nmc/misconceptions/obgyn-1.json",
+   "sha256": "35cacd7f1ef67576527ddd353b8c8993a092afd19c4fd0709e402bb60fc3d80e",
+   "bytes": 15916
+  },
+  {
+   "path": "ops/nmc/misconceptions/ophthalmology-2.json",
+   "sha256": "adb434f4efd1450147b6d83ef5dddc59dcbb03cf84905f38ac798ff9b8553cfc",
+   "bytes": 8433
+  },
+  {
+   "path": "ops/nmc/misconceptions/orthopaedics-2.json",
+   "sha256": "315c7a43bf827b0e6fb6833bda9c13b45adac5e79b0ef852e4d61dad2eb7fadd",
+   "bytes": 5367
+  },
+  {
+   "path": "ops/nmc/misconceptions/paediatrics-1.json",
+   "sha256": "a9050e27da5185e382f3045888fdd48199c411646c3ed8f4933129608e93e4c7",
+   "bytes": 13738
+  },
+  {
+   "path": "ops/nmc/misconceptions/paediatrics-2.json",
+   "sha256": "d3157e9a67bf4f257a56e02a4c59d6535f08a82702c34cf2109de126da408b59",
+   "bytes": 12903
+  },
+  {
+   "path": "ops/nmc/misconceptions/paediatrics-splits.json",
+   "sha256": "26741fb7dea9ff3e77955137b38c5173e54873bfb69dca08532b934f19f7471c",
+   "bytes": 7085
+  },
+  {
+   "path": "ops/nmc/misconceptions/pathology-3.json",
+   "sha256": "a8d0e3c3a63750b52c06cb5a7c9ace12be5b2350f5368a6131afd05e958dcab3",
+   "bytes": 15795
+  },
+  {
+   "path": "ops/nmc/misconceptions/pharm-micro.json",
+   "sha256": "7946febf2048a80d9372748706c79f79c98684f2c156c5fc4a4dd01bd742ed1f",
+   "bytes": 9287
+  },
+  {
+   "path": "ops/nmc/misconceptions/pharmacology-2.json",
+   "sha256": "844b326b69de08b850652f0ae91a5f9a59c5623d98651a9212868bb1313f150d",
+   "bytes": 10422
+  },
+  {
+   "path": "ops/nmc/misconceptions/physiology-a.json",
+   "sha256": "7852ecc3c30e18132c1064832667d2371d9db0218350eb3a8501bb87ae6b88f2",
+   "bytes": 13410
+  },
+  {
+   "path": "ops/nmc/misconceptions/preclinical.json",
+   "sha256": "ef3ef77b53d4cc063657fc3829ce9c52b9e3deffc26d7454b4335373e3ba7f35",
+   "bytes": 6459
+  },
+  {
+   "path": "ops/nmc/misconceptions/radiology-psychiatry.json",
+   "sha256": "1e0b7593e82cf3672760fdd4eed61c36560e2464702ed5a76d3ad200286ff8c2",
+   "bytes": 3695
+  },
+  {
+   "path": "ops/nmc/misconceptions/recheck-splits.json",
+   "sha256": "94940f9df63912f09fb1bcc304edac367ea8b7861130925e6d790a824049e822",
+   "bytes": 10309
+  },
+  {
+   "path": "ops/nmc/misconceptions/round2-splits.json",
+   "sha256": "b46115cc7bda21c7683c0709f0bfe0cfae7505d591e92ceb6d53d734c024ce13",
+   "bytes": 12238
+  },
+  {
+   "path": "ops/nmc/misconceptions/surgery-1.json",
+   "sha256": "abcd95cce19767dfeec956b511e236bc66a4f3353cc0444af49b81a980235bee",
+   "bytes": 12823
+  },
+  {
+   "path": "ops/nmc/misconceptions/surgery-2.json",
+   "sha256": "e7c8d8aa00bed826c1ef89e05341f1d02f1d97d190b1a7617ba628913dc97b07",
+   "bytes": 11566
+  },
+  {
+   "path": "ops/nmc/misconceptions/surgery-splits.json",
+   "sha256": "f6a4df69234fa7b24b7ab04a5bd141b9ec83d92865019a742e971d78655e1cd2",
+   "bytes": 18399
+  },
+  {
+   "path": "ops/nmc/misconceptions/tier-2.json",
+   "sha256": "d00890f8c56b8dac0c1975c15fd7c333cbfad8cf1dae34b3b265aa433cb813d3",
+   "bytes": 21672
+  },
+  {
+   "path": "ops/nmc/prerequisites/anaesthesia.json",
+   "sha256": "95e4be5d58e6cce74abe8a019a9bd716f02287c944ad2d756dcc999a4f23f507",
+   "bytes": 3151
+  },
+  {
+   "path": "ops/nmc/prerequisites/anatomy.json",
+   "sha256": "0900e994420d520067f87e4adff7a6f209de812be33607e6928bbe6dd9763be0",
+   "bytes": 19422
+  },
+  {
+   "path": "ops/nmc/prerequisites/biochemistry.json",
+   "sha256": "16f7bda8f9349b8e14815e061aecef3a90ebdafebe49eec2a0c051c6470d06ba",
+   "bytes": 10883
+  },
+  {
+   "path": "ops/nmc/prerequisites/community-medicine.json",
+   "sha256": "96ebc8fe1af6f5c8493301c8157ffc329bc995b9c4ceae4097adc126d53d2d7b",
+   "bytes": 11567
+  },
+  {
+   "path": "ops/nmc/prerequisites/dermatology.json",
+   "sha256": "e2ce5dd8a011de1a2e36582398036c37862d3871a6e5cbd4d11bf6b474001a82",
+   "bytes": 5432
+  },
+  {
+   "path": "ops/nmc/prerequisites/ent.json",
+   "sha256": "340d0dd294c9dcb00dfd41d772e004831c021edef460ae1b9606dd9e7ff9d7bc",
+   "bytes": 8216
+  },
+  {
+   "path": "ops/nmc/prerequisites/forensic-medicine.json",
+   "sha256": "1a4cb2ef84255ffccc990e018f839602e52230f2e6ad18a6628997b2325aa3bd",
+   "bytes": 9734
+  },
+  {
+   "path": "ops/nmc/prerequisites/medicine.json",
+   "sha256": "08cee56bb80262c7350a21e14d82220641fc6874a2daf53fc6e48d6a6b0d73a0",
+   "bytes": 57160
+  },
+  {
+   "path": "ops/nmc/prerequisites/microbiology.json",
+   "sha256": "d1025d9c8071fa710020143419970d7dd8b0d7853aeeacdba7afd55558e5beec",
+   "bytes": 5320
+  },
+  {
+   "path": "ops/nmc/prerequisites/obstetrics-gynaecology.json",
+   "sha256": "6966fb13f7f658d7dc45f8b2202fe379e18c5ca5b0630309f044bb8687158c99",
+   "bytes": 16480
+  },
+  {
+   "path": "ops/nmc/prerequisites/ophthalmology.json",
+   "sha256": "249af3966b0ada7b59eb50e06fa49c4b601930fb95887c59177c1f12d293b43f",
+   "bytes": 7626
+  },
+  {
+   "path": "ops/nmc/prerequisites/orthopaedics.json",
+   "sha256": "a8bcf6af14636df495669ba28aae3dc948f655e214bf0fe4056852630a939bde",
+   "bytes": 7267
+  },
+  {
+   "path": "ops/nmc/prerequisites/pathology.json",
+   "sha256": "4fc7ee67b8e40942f601601acc67ce1c493d416ee9218afed502321c7ba3a2ba",
+   "bytes": 16118
+  },
+  {
+   "path": "ops/nmc/prerequisites/pediatrics.json",
+   "sha256": "1b3fb68719e1671a0a48e0916fa1dad78f040ad0deceafcc474ace9bfa9cf1b6",
+   "bytes": 22454
+  },
+  {
+   "path": "ops/nmc/prerequisites/pharmacology.json",
+   "sha256": "e24fbfd10529bbcf7a9082d234ab82bf19ad10b2291fb1d8ae5b247fc098c73b",
+   "bytes": 10818
+  },
+  {
+   "path": "ops/nmc/prerequisites/physiology.json",
+   "sha256": "9f89223bed6070db8cb5c48ada17b51bf679fb0e0181ef4a7df8255283da947d",
+   "bytes": 21179
+  },
+  {
+   "path": "ops/nmc/prerequisites/psychiatry.json",
+   "sha256": "5841754d87aad776bf0aca74f79a24c0ecca60c5b79cf4965c5eee4a87ab3b2d",
+   "bytes": 2543
+  },
+  {
+   "path": "ops/nmc/prerequisites/radiology.json",
+   "sha256": "26f04f181ad4aa9defeea9aae2ae9df3a175752defce861f271c7e4030b531fa",
+   "bytes": 2806
+  },
+  {
+   "path": "ops/nmc/prerequisites/surgery.json",
+   "sha256": "b27e2f56cafdcd792d2f5f45f5a8b1e0b548b03f3d0853b6fce4733db6f6ff08",
+   "bytes": 22428
+  },
+  {
+   "path": "ops/nmc/presentations/presentations.json",
+   "sha256": "654aaa805bdaa36dacecd2d70ab04524939cb0f8c199153d80d993cef594a17f",
+   "bytes": 42521
+  },
+  {
+   "path": "ops/nmc/recall-prompts/anaesthesiology.json",
+   "sha256": "479be4dfb47767867e959cba3f74e3c6d452ac6b8ae10a4d3afd18af6e95fc66",
+   "bytes": 11402
+  },
+  {
+   "path": "ops/nmc/recall-prompts/anatomy-a.json",
+   "sha256": "9e27248e3fb08ccec95c2e755af6f52c25ca966300eb2be18dac1e6e35949155",
+   "bytes": 15990
+  },
+  {
+   "path": "ops/nmc/recall-prompts/anatomy-b.json",
+   "sha256": "7d3751e0288687e377b6a3361656d0a772d9dc3446ca157676197f9bfcffeca3",
+   "bytes": 14466
+  },
+  {
+   "path": "ops/nmc/recall-prompts/anatomy-c.json",
+   "sha256": "fd15c6d491a1f30095880d041f6671542719c0495a6828ea4404a8abf9c94e3c",
+   "bytes": 18564
+  },
+  {
+   "path": "ops/nmc/recall-prompts/biochemistry-3.json",
+   "sha256": "7d9cb0f2da0c170fef3034cf0f23832b1206bf403a12667bd2a17fd78c0fb6b1",
+   "bytes": 11530
+  },
+  {
+   "path": "ops/nmc/recall-prompts/community-a.json",
+   "sha256": "bab763c946409cc893ab880afd3d22fea9fb814f36d5a23a2e7b7a95616e2eb0",
+   "bytes": 6950
+  },
+  {
+   "path": "ops/nmc/recall-prompts/community-b.json",
+   "sha256": "3228e1afaa27a5ebdd1fbb7ef7bf02a2749fced5ef1ca7904f38103ca3be5e26",
+   "bytes": 8470
+  },
+  {
+   "path": "ops/nmc/recall-prompts/dermatology-2.json",
+   "sha256": "2b5d1b4e4729af1a43f69d17487c8b43b885b2193542e2716ae0c27a3a7af347",
+   "bytes": 5156
+  },
+  {
+   "path": "ops/nmc/recall-prompts/ent-2.json",
+   "sha256": "4513d1e12424560b84ad0310c5049952362509642c61ca84732bf8db19b5dc34",
+   "bytes": 10565
+  },
+  {
+   "path": "ops/nmc/recall-prompts/forensic-a.json",
+   "sha256": "2f377dbbee529d4ec31b484e3d17db7f62c5e594d70ce19a5c1b4b84f4af9a7a",
+   "bytes": 7737
+  },
+  {
+   "path": "ops/nmc/recall-prompts/forensic-b.json",
+   "sha256": "fc78cfcd1d558d407a4c2aaa62d8d2c5599eaa1ca9424f473fdd9abbceed51ae",
+   "bytes": 8940
+  },
+  {
+   "path": "ops/nmc/recall-prompts/foundations-1.json",
+   "sha256": "2352a1c05974383db02c114c4a9286264c371147fd21ad676bf6600e85254272",
+   "bytes": 19037
+  },
+  {
+   "path": "ops/nmc/recall-prompts/foundations-2.json",
+   "sha256": "b6f7a309210c61c026b564dffeaf73249b97cfe40d6ed49e79ba85b954978e55",
+   "bytes": 20283
+  },
+  {
+   "path": "ops/nmc/recall-prompts/key-foundations-2.json",
+   "sha256": "fbfb8c32f78f33ac187f143ca2442bd2c484247b603db6e7ae26717bd22e26fa",
+   "bytes": 12260
+  },
+  {
+   "path": "ops/nmc/recall-prompts/medicine-1.json",
+   "sha256": "8407f717340bcf854c368e918697f990e81b1e1d2fb3ff5154aaa8a106f293ac",
+   "bytes": 20808
+  },
+  {
+   "path": "ops/nmc/recall-prompts/medicine-2.json",
+   "sha256": "3b25c5913cd50e301a8aa4c9886fcd3b578a3479faeaf41282f9dd91eabc6c4b",
+   "bytes": 23996
+  },
+  {
+   "path": "ops/nmc/recall-prompts/medicine-3.json",
+   "sha256": "50b29ede1acab2ca443fd2a4d5c381a47ee4876b7593b3f9a22011cfdbfedfda",
+   "bytes": 20332
+  },
+  {
+   "path": "ops/nmc/recall-prompts/microbiology-3.json",
+   "sha256": "ab775c90b4ca11e917ea29b717c0db3fc2c6970247a80e46ef9c9fb2d537dde6",
+   "bytes": 5016
+  },
+  {
+   "path": "ops/nmc/recall-prompts/obgyn-1.json",
+   "sha256": "0eb80420db5014e800afacf9b3148ffffa14775c459ab9d6ccd19f62faf0396b",
+   "bytes": 19724
+  },
+  {
+   "path": "ops/nmc/recall-prompts/ophthalmology-2.json",
+   "sha256": "0ed6399a5f98df46d23f496fe3674f2d7e7d957343d4f3a8d1bf3285f75387d9",
+   "bytes": 9661
+  },
+  {
+   "path": "ops/nmc/recall-prompts/orthopaedics-2.json",
+   "sha256": "2df6235e659adaea89fc56d466cbc847f5eeae87322a1183aa157c6837158057",
+   "bytes": 5685
+  },
+  {
+   "path": "ops/nmc/recall-prompts/paediatrics-1.json",
+   "sha256": "8edf1d7034361fc49281c1ee5e72f7335dc890888637a8f50e72d6887047d8ff",
+   "bytes": 17186
+  },
+  {
+   "path": "ops/nmc/recall-prompts/paediatrics-2.json",
+   "sha256": "db9a449b3d0882494aa24930deb4905751c48af2274c4e3b6c7223778745e096",
+   "bytes": 17217
+  },
+  {
+   "path": "ops/nmc/recall-prompts/paediatrics-splits.json",
+   "sha256": "94c522e48ddd1021cc7a2cae713a92b64b033e7304e58b5a2efcaa782bd7029e",
+   "bytes": 7655
+  },
+  {
+   "path": "ops/nmc/recall-prompts/pathology-3.json",
+   "sha256": "d1cf83e487f67412bf47abaec9aec327af8909dd3761f9076094f95814368aab",
+   "bytes": 24229
+  },
+  {
+   "path": "ops/nmc/recall-prompts/pharmacology-2.json",
+   "sha256": "250570f4236a58e627dbba2ce136b56ceb5b231c44dd99bb2c8e98c65419c677",
+   "bytes": 17547
+  },
+  {
+   "path": "ops/nmc/recall-prompts/physiology-a.json",
+   "sha256": "52b35c91a8c1215681b41f9df5d10c5a62d460c672b401c34c45879aca66abc5",
+   "bytes": 19259
+  },
+  {
+   "path": "ops/nmc/recall-prompts/radiology-psychiatry.json",
+   "sha256": "ad0da01a28ab4dd8f77b978ef6ae4cd4baa7413b0a653251adb749c924f009fe",
+   "bytes": 5146
+  },
+  {
+   "path": "ops/nmc/recall-prompts/recheck-splits.json",
+   "sha256": "56e8fc3f31b45c979ee21f2c867029ab674e04e602bc7d1131313185de6d8ed8",
+   "bytes": 11624
+  },
+  {
+   "path": "ops/nmc/recall-prompts/round2-splits.json",
+   "sha256": "b1c03fd1f927f553e552d4bfc8486bc73bd9c3ceaa6455cdac380eb4a39617db",
+   "bytes": 5786
+  },
+  {
+   "path": "ops/nmc/recall-prompts/surgery-1.json",
+   "sha256": "871c7d7ee53d1f4b8fcb04d51a5b99ee871e9f3d39f707bba7a099e7d05cfb66",
+   "bytes": 13459
+  },
+  {
+   "path": "ops/nmc/recall-prompts/surgery-2.json",
+   "sha256": "cf6abb0156b00d9db73c38d756c51e859f8a38be53943b5b38c22870d6d33271",
+   "bytes": 12627
+  },
+  {
+   "path": "ops/nmc/recall-prompts/surgery-splits.json",
+   "sha256": "6d596b84a8000c685b06842b1fdcf962bb297cd5896d50c3d7df1e90d9a27bb6",
+   "bytes": 18795
+  }
+ ]
+}

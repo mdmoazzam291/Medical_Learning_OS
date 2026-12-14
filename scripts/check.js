@@ -1,5 +1,6 @@
 import { checkServicePortability } from './lib/service-portability.js';
 import { checkSecrets } from './check-secrets.js';
+import { checkPrivateData } from './check-private-data.js';
 import { readdirSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { validateCatalog, selectPublishedQuestions } from '../src/domain/content.js';
@@ -41,6 +42,12 @@ if (secrets.findings.length) {
   throw new Error('Credential-pattern check failed: remove and rotate the value, or add a reviewed allowlist entry (ADR-192)');
 }
 
+const privateDrafts = checkPrivateData();
+if (privateDrafts.length) {
+  for (const p of privateDrafts) console.error(`Private NMC draft in the repository (${p.reason}): ${p.path}`);
+  throw new Error('Private-data check failed: NMC foundation drafts live in the private R2 bucket and private-data/, never in git (ADR-244)');
+}
+
 const portability = checkServicePortability();
-console.log(`Syntax, draft catalog, decision-ledger, credential-pattern (${secrets.scanned} files) and service-portability checks passed (${portability.services} services; ${portability.locations} coupling locations)`);
+console.log(`Syntax, draft catalog, decision-ledger, credential-pattern (${secrets.scanned} files), private-data and service-portability checks passed (${portability.services} services; ${portability.locations} coupling locations)`);
 

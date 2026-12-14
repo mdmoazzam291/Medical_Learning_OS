@@ -3,7 +3,7 @@
 // name their own condition. AI-authored wording; not faculty or clinical review.
 import {readFileSync,writeFileSync} from 'node:fs';
 import {taskFacets,assessability} from '../../src/domain/nmc-learning-metadata.js';
-const REG='data/nmc-learning-foundation-drafts.json',raw=readFileSync(REG,'utf8'),reg=JSON.parse(raw);
+const REG='private-data/data/nmc-learning-foundation-drafts.json',raw=readFileSync(REG,'utf8'),reg=JSON.parse(raw);
 export const FIXES={
  'lo:98cbfe39687f7f89:mechanism:9f54034b@1':{task:'mechanism',wording:'Compare the major diarrhoeal pathogens by epidemiology, morphology, pathogenic mechanism, presentation and diagnostic tests.'},
  'lo:cd7d81b90e3910e1:mechanism:447e3a28@1':{task:'mechanism',wording:'Compare the major dysentery-causing pathogens by epidemiology, morphology, pathogenic mechanism, presentation and diagnostic tests.'},
