@@ -640,7 +640,7 @@ try {
       await page.evaluate(({ palette, theme }) => window.dispatchEvent(new CustomEvent('mlos:preferences', { detail: { prefs: { ...JSON.parse(localStorage.getItem('mlos-navigation-v1')), palette, theme } } })), { palette, theme });
       for (const view of ADMIN_VIEWS) {
         await page.evaluate(hash => { location.hash = hash; }, view.id === 'overview' ? '' : '#' + view.anchor);
-        await page.getByRole('heading', { name: view.label, exact: true }).waitFor();
+        await page.getByRole('heading', { level: 1, name: view.label, exact: true }).waitFor();
         await settleAdmin();
         assert.deepEqual(await visiblePanels(), await expectedPanels(view.panels), view.label);
         assert.deepEqual(await page.evaluate(() => ({ palette: document.documentElement.dataset.palette, theme: document.documentElement.dataset.appearance, overflow: document.documentElement.scrollWidth > innerWidth })), { palette, theme, overflow: false }, view.label + ' ' + palette + ' ' + theme);
