@@ -10,6 +10,7 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 ## 2026-12-14 — Research-gate labels follow the Admin wording rule (ADR-243, Claude)
+- Merged as #640 `fb1a59f` after check, browser and Workers Builds passed. This completes the data visualisation brief and its three follow-ups (ADR-235 to ADR-243).
 - Follow-up (c) of the data visualisation brief, on `feat/research-gate-labels` (from `6832bc4`, after #639 merged). Eyebrows in the research gate and pair preflight become status tokens after the headings (same words), context-only labels ("Research gate", "M11C pair N") go, and block labels become headings. The tests that pinned the labels now pin the tokens and headings.
 - Checks: `npm test` (2,181 pass, 49 skip without the private NMC copy) and `npm run check` pass locally (Node 22); `scripts/browser-check.js` and the navigation check passed locally with Chrome.
 ## 2026-12-14 — Admin console files split, no change in behaviour (ADR-242, Claude)

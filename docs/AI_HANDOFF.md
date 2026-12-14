@@ -18,14 +18,16 @@ Checked: 2026-12-14T17:20Z. Full history up to this date: [archive/AI_HANDOFF-th
 - To work on NMC draft data: `npm run foundation-data:pull` (needs Wrangler access to the owner's Cloudflare account), edit under `private-data/`, `node scripts/foundation-data.js manifest`, `npm run foundation-data:push`, commit only the manifest. Agents without Cloudflare access cannot read the drafts; `foundation-data-sync.yml` runs the data tests on the PR.
 - Exact next action: CI green on the PR (check, browser, Workers Builds, private-data-guard, foundation-data sync and data-tests) → merge (owner's go-ahead in the task) → confirm R2 objects and the deploy.
 
-## Active task — data visualisation brief follow-ups (2026-12-14, Claude)
+## Done — data visualisation brief follow-ups (2026-12-14, Claude; last merge #640 `fb1a59f`)
 - Checked 2026-12-14T14:45Z. PR 6 merged as #635 `ee950a0`; the brief's six PRs are done. Merging: owner's standing instruction for this brief (14 Dec 2026) "After every successful check you merge it" (check, browser and Workers Builds pass; docs-only PRs merge once Workers Builds passes).
 - Follow-ups from ADR-240 "Not in this PR", one PR at a time, each started after the previous one merges: (a) ADR-241 move the NMC upload controls from the Admin console into the Import page (`content-import.html`), location only, no NMC data or storage change; (b) ADR-242 split `web/admin.js` and `web/owner-console.js` with no behaviour change (new browser-loaded files in `scripts/public-surface.js`, static Admin JS budget 30 KB); (c) ADR-243 research-gate labels in the Admin console, updating the tests that pin card labels.
 - Owner, not agents: the two read-only tokens (GitHub Actions read, hosting analytics read) for System health; deleting the `MLOS_CI_RUNNER` variable if still set. The NMC foundation drafts privacy move is a separate session: do not move or delete NMC data files.
 - (a) ADR-241 merged as #638 `083b74f` (NMC uploads on the Import page).
 - (b) ADR-242 merged as #639 `6832bc4` (console files split; after merging `main` `3abbeca`, #636 ADR-244).
-- (c) ADR-243 in progress: branch `feat/research-gate-labels` from `6832bc4`. `web/admin-research-view.js` and `web/admin-pair-preflight.js` use `statusToken` (from `web/admin-today-view.js`) in place of `p.card-label` eyebrows; label tests updated. Not in scope: the two-factor screens' capital eyebrows.
-- Exact next action: CI green on the ADR-243 PR → agent merges → the brief and its three follow-ups are done; update this file and STATUS in a docs-only PR. Next free ADR: ADR-245 (ADR-244 is #636).
+- (c) ADR-243 merged as #640 `fb1a59f` (research-gate eyebrows became status tokens and headings).
+- Checked 2026-12-14T16:45Z: the brief's six PRs and its three follow-ups are merged; nothing open for this brief. Not verified anywhere: screen-reader reading of status tokens and typed-confirmation errors; real uploads and learner actions in production.
+- Left for the owner: the two read-only tokens for System health (a small PR then wires them); deleting `MLOS_CI_RUNNER` if still set. Possible later item, not requested: the capital eyebrows on the two-factor screens before the console opens ("ADMIN CONSOLE · TWO-FACTOR").
+- Next free ADR: ADR-245.
 
 ## Earlier — data visualisation brief PR 6: Admin tools and clean-up (2026-12-14, Claude; #635 merged `ee950a0`)
 - Checked 2026-12-14T14:40Z. PR 5 merged as #634 `45cda235`. Merging: owner's standing instruction for this brief (14 Dec 2026, 11:21 IST) "After every successful check you merge it". Repository public, so GitHub-hosted Actions run free.
