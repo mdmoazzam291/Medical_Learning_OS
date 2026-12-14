@@ -45,7 +45,7 @@ if (secrets.findings.length) {
 const privateDrafts = checkPrivateData();
 if (privateDrafts.length) {
   for (const p of privateDrafts) console.error(`Private NMC draft in the repository (${p.reason}): ${p.path}`);
-  throw new Error('Private-data check failed: NMC foundation drafts live in the private R2 bucket and private-data/, never in git (ADR-241)');
+  throw new Error('Private-data check failed: NMC foundation drafts live in the private R2 bucket and private-data/, never in git (ADR-244)');
 }
 
 const portability = checkServicePortability();

@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {hasPrivateData,privateUrl,readPrivateJson,PRIVATE_DATA_SKIP} from '../scripts/private-data.js';
-// ADR-241: the registry and draft layers are private; these tests run where the local copy exists.
+// ADR-244: the registry and draft layers are private; these tests run where the local copy exists.
 const REGISTRY='data/nmc-learning-foundation-drafts.json';
 const skip=!hasPrivateData(REGISTRY)&&PRIVATE_DATA_SKIP;
 const pack=skip?null:readPrivateJson(REGISTRY);

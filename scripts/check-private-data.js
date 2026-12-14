@@ -1,4 +1,4 @@
-// ADR-241: fail if any private NMC foundation draft is back in the repository, under its old path,
+// ADR-244: fail if any private NMC foundation draft is back in the repository, under its old path,
 // another path or another name. Run by `npm run check` and by the always-on `private-data-guard` CI job
 // (which also covers docs-only pull requests, where `check` is skipped).
 // Checks every tracked file (git ls-files), or every file outside node_modules/ and private-data/ when
@@ -63,10 +63,10 @@ export function checkPrivateData(root = REPO_ROOT, files = trackedFiles(root)) {
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const problems = checkPrivateData();
-  for (const p of problems) console.error(`::error file=${p.path}::Private NMC draft in the repository (${p.reason}). Keep it in R2 and private-data/ only (ADR-241).`);
+  for (const p of problems) console.error(`::error file=${p.path}::Private NMC draft in the repository (${p.reason}). Keep it in R2 and private-data/ only (ADR-244).`);
   if (problems.length) {
     console.error(`${problems.length} private NMC draft file(s) found. Remove them from git (git rm --cached) and keep them in the private bucket.`);
     process.exit(1);
   }
-  console.log('Private-data guard passed: no NMC foundation draft among the repository files (ADR-241)');
+  console.log('Private-data guard passed: no NMC foundation draft among the repository files (ADR-244)');
 }

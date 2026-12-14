@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {hasPrivateData,readPrivateJson} from '../scripts/private-data.js';
 const read=p=>readFileSync(new URL(p,import.meta.url));
-// ADR-241: the registry is private; the registry cross-checks run where the local copy exists.
+// ADR-244: the registry is private; the registry cross-checks run where the local copy exists.
 const REGISTRY=hasPrivateData('data/nmc-learning-foundation-drafts.json')?readPrivateJson('data/nmc-learning-foundation-drafts.json'):null;
 const rawBatch=read('../docs/evidence/2026-11-16-nmc-physiology-concept-batch-v3.json');
 const batch=JSON.parse(rawBatch),bind=JSON.parse(read('../docs/evidence/2026-11-16-nmc-physiology-objective-bindings-v1.json'));

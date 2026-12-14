@@ -6,7 +6,7 @@
 // SENTRY_AUTH_TOKEN, SENTRY_ORG, SENTRY_PROJECT (secrets); MLOS_D1_BUDGET_BYTES,
 // MLOS_CLOUDFLARE_EDGE_HEALTH_URL, MLOS_RENDER_HEALTH_URL (optional).
 // Owner-console data (foundationData, nmcBatch, nmcPreview) comes from cloudflare/owner-data.js; the private
-// NMC drafts come from the private R2 bucket FOUNDATION_DATA (ADR-241).
+// NMC drafts come from the private R2 bucket FOUNDATION_DATA (ADR-244).
 // Still to wire: the dashboard probes (deps.storageBuckets, edgeHealth, workflowHealth)
 // and, for study-api (ADR-170), deps.signMedia (signed links for storage://mlos-media/ images;
 // production has no media yet, so a missing signer only matters once images are published).
@@ -32,7 +32,7 @@ import { workersAiGenerate } from '../src/adapters/workers-ai-help.js';
 import helpFaq from '../data/help-faq.json' with { type: 'json' };
 
 let fsrsLib;
-let owner = null; // pinned owner-console data (private parts from R2, ADR-241), cached per isolate
+let owner = null; // pinned owner-console data (private parts from R2, ADR-244), cached per isolate
 let keyFor = null;
 const signinFor = (env) => supabaseSigninDirectory({ supabaseUrl: env.SUPABASE_URL, secretKey: env.SUPABASE_SECRET_KEY });
 

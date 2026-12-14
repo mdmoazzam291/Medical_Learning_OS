@@ -5,7 +5,7 @@ name: Foundation checks
 #   affect pages; docs-only changes skip both.
 # - Push to main: `check` only (the pull request already ran `browser`), plus `main-audit`, which
 #   flags any commit that reached main without a pull request (main deploys to production).
-# - Every event: `private-data-guard` (ADR-241), which fails if a private NMC draft is back in the repository.
+# - Every event: `private-data-guard` (ADR-244), which fails if a private NMC draft is back in the repository.
 # - Weekly schedule: `check` and `browser`. Monthly schedule and manual runs: everything, including
 #   macOS `webkit` (about 130 of the 2,000 monthly minutes per run).
 on:
@@ -74,7 +74,7 @@ jobs:
           fi
           echo "Commit $GITHUB_SHA came from a pull request."
   private-data-guard:
-    # ADR-241: runs on every event, docs-only pull requests included (they skip `check`): fails if a
+    # ADR-244: runs on every event, docs-only pull requests included (they skip `check`): fails if a
     # private NMC foundation draft is back in the repository under any path or name.
     runs-on: ${{ vars.MLOS_CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 3
@@ -110,11 +110,11 @@ jobs:
       - name: Verify NMC source accounting and draft learning bindings
         run: |
           node ops/nmc/verify-respiratory-bindings.js
-          # ADR-241: the completion report needs the private registry, which public CI does not have.
+          # ADR-244: the completion report needs the private registry, which public CI does not have.
           if [ -f private-data/data/nmc-learning-foundation-drafts.json ]; then
             node ops/nmc/report-completion-gaps.js > "$RUNNER_TEMP/nmc-completion-gaps.json"
           else
-            echo "Skipped report-completion-gaps.js: private NMC registry not present (ADR-241)"
+            echo "Skipped report-completion-gaps.js: private NMC registry not present (ADR-244)"
           fi
       - run: python3 -m unittest discover -s ops/content-reset -p 'test_*.py' -v
       - name: Verify question intelligence against isolated PostgreSQL

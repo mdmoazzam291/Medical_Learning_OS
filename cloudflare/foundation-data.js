@@ -1,4 +1,4 @@
-// ADR-241: the content Worker reads the private NMC foundation drafts from the private R2 bucket
+// ADR-244: the content Worker reads the private NMC foundation drafts from the private R2 bucket
 // (binding FOUNDATION_DATA) instead of bundling them from the repository (ADR-182, superseded).
 // Every object must have exactly the size and SHA-256 pinned in ops/private-data/nmc-foundation-manifest.json,
 // so only bytes that were reviewed in a pull request can be served. Fails closed; a failed load is not

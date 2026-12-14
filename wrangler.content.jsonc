@@ -16,7 +16,7 @@
   ],
   // ADR-201: private bucket for recalled-question images. The owner creates it before this config deploys
   // (wrangler deploy fails if the bucket does not exist). Never public; served only through study-api.
-  // ADR-241: private bucket for the NMC foundation drafts (AI-draft layers, objective registry, Admin
+  // ADR-244: private bucket for the NMC foundation drafts (AI-draft layers, objective registry, Admin
   // preview); read by cloudflare/foundation-data.js and checked against ops/private-data/nmc-foundation-manifest.json.
   "r2_buckets": [
     { "binding": "RECALLED_MEDIA", "bucket_name": "mlos-recalled-media" },

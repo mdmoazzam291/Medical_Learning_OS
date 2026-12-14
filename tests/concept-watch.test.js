@@ -7,7 +7,7 @@ import { setup, clock, L } from './helpers/study-route-fixture.js';
 import { draftCatalog, ADMIN } from './helpers/d1-content-fixture.js';
 
 import { hasPrivateData, readPrivateJson, PRIVATE_DATA_SKIP } from '../scripts/private-data.js';
-// ADR-241: the real layers are private; that test runs where the local copy exists.
+// ADR-244: the real layers are private; that test runs where the local copy exists.
 const skip = !hasPrivateData('data/nmc-concept-misconceptions.json', 'data/nmc-concept-confusions.json') && PRIVATE_DATA_SKIP;
 
 test('index pairs both directions and caps per concept; unknown concepts give nothing', () => {
@@ -57,7 +57,7 @@ test('study page labels the block as an AI draft for Admin only', () => {
   assert.match(src, /w\.audience !== 'admin-only'/);
 });
 
-test('ADR-241: the private layers load only for an Admin, and a load failure only omits the block', async () => {
+test('ADR-244: the private layers load only for an Admin, and a load failure only omits the block', async () => {
   let loads = 0;
   const counting = async () => { loads++; throw new Error('foundation_data_missing'); };
   const learner = await wrongAnswer(L, false, counting);

@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {hasPrivateData,PRIVATE_DATA_SKIP} from '../scripts/private-data.js';
 const cwd=fileURLToPath(new URL('../',import.meta.url));
-// ADR-241: the report scripts read the private registry; these run where the local copy exists.
+// ADR-244: the report scripts read the private registry; these run where the local copy exists.
 const skip=!hasPrivateData('data/nmc-learning-foundation-drafts.json')&&PRIVATE_DATA_SKIP;
 test('full NMC completion queue preserves unknown coverage and canonical reuse',{skip},()=>{
  const report=JSON.parse(execFileSync(process.execPath,['ops/nmc/report-completion-gaps.js'],{cwd,encoding:'utf8',maxBuffer:16*1024*1024}));

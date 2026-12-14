@@ -1,4 +1,4 @@
-// ADR-241: scripts/foundation-data.js moves the private NMC drafts between private-data/ and R2.
+// ADR-244: scripts/foundation-data.js moves the private NMC drafts between private-data/ and R2.
 // Runs against a fake Wrangler over a temporary folder; needs the local private copy.
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {validatePreviewData,parsePreviewFilters,previewPage,NMC_SUBJECT_ORDER} from '../src/domain/nmc-admin-learner-preview.js';
 import {learnerPreviewMarkup,conceptLayerMarkup,validPreviewResult} from '../web/nmc-admin-learner-preview.js';
 import {hasPrivateData,privateUrl,readPrivateJson,PRIVATE_DATA_SKIP} from '../scripts/private-data.js';
-// ADR-241: the preview and registry are private; tests that read them run where the local copy exists.
+// ADR-244: the preview and registry are private; tests that read them run where the local copy exists.
 const skip=!hasPrivateData('data/nmc-admin-learner-preview.json','data/nmc-learning-foundation-drafts.json')&&PRIVATE_DATA_SKIP;
 const raw=skip?null:readFileSync(privateUrl('data/nmc-admin-learner-preview.json'));
 const data=skip?null:JSON.parse(raw);

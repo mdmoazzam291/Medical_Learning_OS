@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "contractId": "mlos-private-data-manifest-v1",
- "decision": "ADR-241",
+ "decision": "ADR-244",
  "purpose": "Pins of the private NMC foundation drafts. The files are not in this repository: the store of record is the private R2 bucket below, keyed by the path each file had in the repository; a local copy lives under localRoot (gitignored). Hashes only; no content.",
  "bucket": "mlos-foundation-data",
  "binding": "FOUNDATION_DATA",

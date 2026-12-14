@@ -1,4 +1,4 @@
-// Owner-console data for the content Worker (ADR-178, ADR-182, ADR-241). The NMC objective registry and
+// Owner-console data for the content Worker (ADR-178, ADR-182, ADR-244). The NMC objective registry and
 // the Admin learner preview are private AI drafts: they are read from the private R2 bucket
 // (cloudflare/foundation-data.js) and must match the pins in ops/private-data/nmc-foundation-manifest.json.
 // The remaining files are bundled from the repository. tests/owner-data-pins.test.js checks that the
@@ -34,7 +34,7 @@ const privateChecked = (load, validate) => {
   };
 };
 
-/** env.FOUNDATION_DATA is the private R2 bucket holding the pinned NMC drafts (ADR-241). */
+/** env.FOUNDATION_DATA is the private R2 bucket holding the pinned NMC drafts (ADR-244). */
 export function ownerData(env = {}) {
   const bucket = env.FOUNDATION_DATA;
   const previewData = privateChecked(() => privateJson(bucket, FOUNDATION_FILES.preview), validatePreviewData);

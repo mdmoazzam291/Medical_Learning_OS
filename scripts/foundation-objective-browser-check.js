@@ -11,7 +11,7 @@ import {hasPrivateData,readPrivateJson,PRIVATE_DATA_SKIP} from './private-data.j
 import sourceCatalogue from '../data/nmc-reference-catalogue.json' with {type:'json'};
 import referenceOverlay from '../data/nmc-reference-overlay.json' with {type:'json'};
 import {foundationDraftPage,canonicalIdentityDigest} from '../src/domain/nmc-learning-foundation.js';
-// ADR-241: the registry is private. Without the local copy (public CI) this check cannot run; say so and stop.
+// ADR-244: the registry is private. Without the local copy (public CI) this check cannot run; say so and stop.
 if(!hasPrivateData('data/nmc-learning-foundation-drafts.json')){console.log('Foundation objective browser check skipped: '+PRIVATE_DATA_SKIP);process.exit(0);}
 const drafts=readPrivateJson('data/nmc-learning-foundation-drafts.json');
 const conceptIds=[...new Set(drafts.objectives.map(row=>row.objective.conceptId))];

@@ -1,4 +1,4 @@
-// ADR-241: the guard that keeps the private NMC foundation drafts out of the repository.
+// ADR-244: the guard that keeps the private NMC foundation drafts out of the repository.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';

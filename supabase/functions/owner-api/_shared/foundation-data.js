@@ -36,7 +36,7 @@ async function readBytes(path){
  }
  const {readFile}=await import('node:fs/promises');
  const {fileURLToPath}=await import('node:url');
- // ADR-241: the registry is private; Node reads the local copy under private-data/ (gitignored).
+ // ADR-244: the registry is private; Node reads the local copy under private-data/ (gitignored).
  const local=PRIVATE_IN_NODE.has(path)?'private-data/'+path:path;
  return new Uint8Array(await readFile(fileURLToPath(new URL('../../../../'+local,import.meta.url))));
 }

@@ -1,4 +1,4 @@
-// ADR-241: the NMC foundation drafts (AI-draft layers, the objective registry, the Admin preview and
+// ADR-244: the NMC foundation drafts (AI-draft layers, the objective registry, the Admin preview and
 // their per-subject sources) are not in the repository. Their store of record is the private R2 bucket
 // named in ops/private-data/nmc-foundation-manifest.json; a local copy lives under private-data/
 // (gitignored) at the same relative path each file had in the repository. Node only.
@@ -11,7 +11,7 @@ export const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const MANIFEST_PATH = 'ops/private-data/nmc-foundation-manifest.json';
 export const manifest = JSON.parse(readFileSync(join(REPO_ROOT, MANIFEST_PATH), 'utf8'));
 export const PRIVATE_ROOT = manifest.localRoot;
-export const PRIVATE_DATA_SKIP = `private NMC drafts not present locally: run npm run foundation-data:pull (ADR-241)`;
+export const PRIVATE_DATA_SKIP = `private NMC drafts not present locally: run npm run foundation-data:pull (ADR-244)`;
 
 /** Absolute path of the local private copy of a file that used to live at repoPath. */
 export const privatePath = (repoPath) => join(REPO_ROOT, PRIVATE_ROOT, repoPath);

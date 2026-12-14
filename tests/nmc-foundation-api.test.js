@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
 import {readFoundationDrafts} from '../supabase/functions/owner-api/_shared/nmc-learning-foundation.js';
 import {hasPrivateData,readPrivateJson,PRIVATE_DATA_SKIP} from '../scripts/private-data.js';
-// ADR-241: the registry is private; tests that load it run where the local copy exists.
+// ADR-244: the registry is private; tests that load it run where the local copy exists.
 const skip=!hasPrivateData('data/nmc-learning-foundation-drafts.json')&&PRIVATE_DATA_SKIP;
 function fake(isAdmin=true){const calls=[];return {calls,rpc:async(name,args)=>{calls.push([name,args]);return {data:{isAdmin},error:null};},from(name){calls.push(['from',name]);if(name==='content_concept_current_identities')return {select:()=>({in:async()=>({data:[],error:null})})};if(name==='foundation_objective_current_wordings')return {select:()=>({range:async()=>({data:[],error:null})})};return {select(columns){assert.equal(columns,'version,body');return {eq(key,id){assert.equal(key,'id');assert.equal(id,1);return {single:async()=>({data:{version:446,body:{concepts:[]}},error:null})};}};}};}};}
 test('foundation read denies non-Admin and never reads catalog before authorization',{skip},async()=>{const admin=fake(false);await assert.rejects(readFoundationDrafts({admin,actor:'actor',method:'GET',params:new URLSearchParams()}),{status:403,code:'content_admin_required'});assert.equal(admin.calls.length,1);});
@@ -78,7 +78,7 @@ test('owner-api foundation data pins match the working-tree registry files and t
  const {createHash}=await import('node:crypto');const {readFileSync}=await import('node:fs');
  assert.match(FOUNDATION_DATA_COMMIT,/^[0-9a-f]{40}$/);
  assert.equal(Object.keys(FOUNDATION_DATA_FILES).length,7);
- // ADR-241: a private file is checked against its manifest pin (and its local copy when present).
+ // ADR-244: a private file is checked against its manifest pin (and its local copy when present).
  const {manifest,privatePath}=await import('../scripts/private-data.js');const pins=new Map(manifest.files.map(f=>[f.path,f.sha256]));
  for(const {path,sha256} of Object.values(FOUNDATION_DATA_FILES)){
   if(pins.has(path)){assert.equal(pins.get(path),sha256,path);if(!skip)assert.equal(createHash('sha256').update(readFileSync(privatePath(path))).digest('hex'),sha256,path);continue;}

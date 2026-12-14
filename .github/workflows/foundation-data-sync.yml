@@ -1,5 +1,5 @@
 name: Private NMC foundation data
-# ADR-241: the NMC foundation drafts live in the private R2 bucket mlos-foundation-data, pinned by
+# ADR-244: the NMC foundation drafts live in the private R2 bucket mlos-foundation-data, pinned by
 # ops/private-data/nmc-foundation-manifest.json; they are not in this (public) repository.
 # - `sync` makes R2 hold exactly the pinned bytes: anything missing is uploaded from the seed commit
 #   (the last commit that still had the files); a pin that is neither in R2 nor in the seed commit fails

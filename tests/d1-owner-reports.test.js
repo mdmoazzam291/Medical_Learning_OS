@@ -8,7 +8,7 @@ import { handleContentRequest, allowedOriginSet } from '../src/server/content-d1
 import { restRow } from '../src/adapters/d1-owner.js';
 import { loadFoundationData } from '../supabase/functions/owner-api/_shared/foundation-data.js';
 import { hasPrivateData, PRIVATE_DATA_SKIP } from '../scripts/private-data.js';
-// ADR-241: the registry is private; tests that load it run where the local copy exists.
+// ADR-244: the registry is private; tests that load it run where the local copy exists.
 const skip = !hasPrivateData('data/nmc-learning-foundation-drafts.json') && PRIVATE_DATA_SKIP;
 
 const NOW = new Date('2026-11-27T08:30:00.000Z');
@@ -113,7 +113,7 @@ test('foundation objective drafts use the pinned registry with D1 identities and
   assert.deepEqual(await err(await call('GET', '/foundation-objective-drafts?subject=astrology')), [400, 'foundation_filter_invalid']);
   assert.deepEqual(await err(await call('POST', '/foundation-objective-drafts', {})), [405, 'method_not_allowed']);
 });
-test('foundation objective drafts fail closed when the private data cannot load (ADR-241)', async () => {
+test('foundation objective drafts fail closed when the private data cannot load (ADR-244)', async () => {
   const { call: offline } = await setup({ foundationData: async () => { throw new Error('offline'); } });
   assert.deepEqual(await err(await offline('GET', '/foundation-objective-drafts')), [503, 'foundation_drafts_unavailable']);
 });

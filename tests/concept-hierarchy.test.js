@@ -6,7 +6,7 @@ import {validatePreviewData,previewPage} from '../src/domain/nmc-admin-learner-p
 import {learnerPreviewMarkup} from '../web/nmc-admin-learner-preview.js';
 import {hasPrivateData,privateUrl,readPrivateJson,PRIVATE_DATA_SKIP} from '../scripts/private-data.js';
 const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
-// ADR-241: the Admin preview is private; tests that read it run where the local copy exists.
+// ADR-244: the Admin preview is private; tests that read it run where the local copy exists.
 const skip=!hasPrivateData('data/nmc-admin-learner-preview.json')&&PRIVATE_DATA_SKIP;
 const empty={schemaVersion:1,contractId:HIERARCHY_CONTRACT,status:'test',nodes:[],links:[]};
 const T='nmc-2024-topic:'+'a'.repeat(64);

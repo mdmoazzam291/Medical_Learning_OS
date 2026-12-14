@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// ADR-241: move the private NMC foundation drafts between the local copy (private-data/, gitignored),
+// ADR-244: move the private NMC foundation drafts between the local copy (private-data/, gitignored),
 // the private R2 bucket and, once only, the git history they were removed from. Prints paths and
 // results, never file contents (Actions logs of a public repository are public).
 //

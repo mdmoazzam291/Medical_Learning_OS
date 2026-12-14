@@ -15,5 +15,5 @@ __pycache__/
 *.pyc
 .superpowers/sdd/
 
-# ADR-241: local copy of the private NMC foundation drafts (npm run foundation-data:pull); never commit.
+# ADR-244: local copy of the private NMC foundation drafts (npm run foundation-data:pull); never commit.
 /private-data/
