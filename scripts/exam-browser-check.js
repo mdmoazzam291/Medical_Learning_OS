@@ -396,6 +396,12 @@ try {
     await page.getByRole('heading', { name:'Where the marks went' }).waitFor();
     assert.equal(autopsyCalls, 1);
     assert.match(await page.locator('body').innerText(), /does not infer mastery, fatigue, confidence or preventable marks/);
+    // ADR-236: exam by section sits above the section table, one bar per section, legend in words.
+    const examChart = page.locator('[data-learner-chart="exam-sections"] figure.chart');
+    await examChart.waitFor();
+    assert.equal(await examChart.locator('.chart-hit').count(), 5);
+    assert.match(await examChart.locator('.chart-legend').innerText(), /Right[\s\S]*Wrong[\s\S]*Unanswered/);
+    assert.equal(await page.evaluate(() => { const c = document.querySelector('[data-learner-chart="exam-sections"]'); const t = document.querySelector('.exam-page .table-wrap'); return Boolean(c && t && (c.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)); }), true, name + ': chart above the table');
     await noHorizontalOverflow(page, name + ' completed');
 
     if (process.env.SCREENSHOT_DIR) {

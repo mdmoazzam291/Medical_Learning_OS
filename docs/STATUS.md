@@ -9,6 +9,10 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-14 — Learner charts: exam by section, reviews coming up, Home strip (ADR-236, Claude)
+- Data visualisation brief (v2), PR 2, on `feat/learner-charts-exam-forecast` (from `7da861b`, after #629 merged). Exam result: stacked bar per section above the section table (table headers now Right/Wrong). New read-only route `GET /revision/forecast?days=1–28` (India days, overdue counted in today, own reviews only, no migration) with `cloud.forecast()`; reviews-coming-up chart on Study always and on Home only when reviews are scheduled. Home strip: Due reviews, New to you, Reviewed questions; the saved-attempts line is removed. Owner decisions D2 and D4 taken as the brief recommends.
+- Checks: new `tests/review-forecast.test.js` and `tests/learner-charts.test.js`; `npm test` and `npm run check` pass locally (Node 22). Layout check adds `study-workspace` and `exam-result` pages; exam, auth-recovery and UX-journey browser checks updated (CI only; no browser in this workspace).
+
 ## 2026-12-14 — One chart system; calibration chart on Home and Account (ADR-235, Claude)
 - Data visualisation brief (v2), PR 1, on `feat/charts-foundation-calibration` (from `6850e9d`). New metric list (`src/domain/metric-definitions.js`), chart specs (`src/domain/chart-specs.js`), one SVG renderer with four forms (`web/charts.js`) and one keyboard, pointer and tap layer (`web/chart-interaction.js`); chart colour tokens in both palettes (blue and orange for right and wrong, checked for colour blindness), forced-colours rules. Home's Confidence card and Account's Learning record show share right with its likely range per confidence level above ADR-223's sentences; below 50 answers nothing changes.
 - Checks: new `tests/charts.test.js` with SVG snapshots (`tests/fixtures/chart-snapshots.json`); `npm test` and `npm run check` pass locally (Node 22). Layout check: chart at six sizes, both palettes light and dark, keyboard/tap audit, 40-answer state (CI only; no browser in this workspace).

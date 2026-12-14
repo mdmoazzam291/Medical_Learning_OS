@@ -8,6 +8,8 @@ import { errorMonitor } from '/web/monitoring.js';
 import { skeleton, stateBlock } from '/web/learner-states.js';
 import { formatText, formatStem } from '/web/text-format.js';
 import { busyAttrs, busyLabel, savedConfirmation } from '/web/feedback-states.js';
+import { forecastStudyPanel } from '/web/learner-charts-view.js';
+import { mountCharts } from '/web/chart-interaction.js';
 
 const root = document.querySelector('#medical-app');
 const notice = document.querySelector('#notice');
@@ -38,6 +40,7 @@ let state = {
   questionsAvailable: false,
   progress: null,
   revision: null,
+  forecast: null,
   revisionError: null,
   examReadiness: null,
   examReadinessError: null,
@@ -452,7 +455,7 @@ function overview() {
   const examPanel = '<aside class="panel study-exam-link"><h2>Practice the exam flow.</h2><p>' + (exam ? exam.eligibleUniqueQuestions + ' / ' + exam.requiredUniqueQuestions + ' unique reviewed questions ready.' : 'Exam readiness is temporarily unavailable.') + '</p><a class="text-button" href="/web/exam.html">Open Exam Mode →</a><details><summary>Full-mock content readiness</summary><p>' + (exam ? exam.ready ? 'Enough questions are ready for a full mock.' : exam.shortage + ' more distinct published questions are required before a full mock can start.' : 'The QBank and Study Now remain available.') + '</p><p class="muted">Practice questions may not match the real exam’s subject mix.</p></details></aside>';
   const content = state.loading ? skeleton('metrics') : !state.questionsAvailable ? '' : '<div class="metrics study-snapshot"><div><strong>' + (p?.attempts ?? '—') + '</strong><span>Saved attempts</span></div><div><strong>' + (p?.correct ?? '—') + '</strong><span>Correct</span></div><div><strong>' + state.questions.length + '</strong><span>Reviewed questions</span></div></div>' + (!p ? '<p class="muted">Progress totals are temporarily unavailable. Your saved answers are unchanged.</p>' : '') +
     '<div class="study-library-layout"><section id="question-browser" class="panel"><h2 tabindex="-1" id="question-browser-title">Reviewed QBank</h2><p>Browse without starting a session. Open a QBank session to work through up to 15 reviewed questions; an unfinished session continues first.</p><button class="secondary" type="button" data-action="start"' + busyAttrs(state.busy && state.busyAction === 'start', state.busy || !state.questions.length) + '>' + busyLabel(state.busy && state.busyAction === 'start', 'Open QBank session →', 'Opening…') + '</button><details class="question-browser-list"' + (!hasWork ? ' open' : '') + '><summary>Browse ' + state.questions.length + ' reviewed question' + (state.questions.length === 1 ? '' : 's') + '</summary><div class="question-list">' + (list || '<div class="empty"><h3>No published medical questions.</h3><p>Draft and in-review content are excluded.</p></div>') + '</div></details></section>' + examPanel + '</div>';
-  return '<main id="main" class="account-page study-entry-page"><div class="study-entry-topbar"><a class="text-button" href="/">← Home</a><div><a class="text-button" href="/web/vault.html">Vault</a><a class="text-button" href="/web/library.html">Notes / Graph</a><a class="text-button" href="/web/account.html">Account</a></div></div><div class="page-heading"><div><span class="eyebrow">STUDY</span><h1>Your study workspace.</h1><p>One session at a time, with your answers saved as you go.</p></div></div><section class="panel study-entry-card" aria-labelledby="study-entry-title" aria-busy="' + (state.loading || state.busy) + '"><h2 id="study-entry-title"' + (state.loading && !state.busy ? ' class="mlos-sr-only"' : '') + '>' + escape(heading) + '</h2>' + (!state.loading && !state.busy ? '<p>' + escape(description) + '</p>' : '') + durationPicker + action + (state.loading ? '' : '<small>Due reviews show what to revisit, not how well you know it.</small>') + '</section>' + openSessionBlock() + failure + content + '</main>';
+  return '<main id="main" class="account-page study-entry-page"><div class="study-entry-topbar"><a class="text-button" href="/">← Home</a><div><a class="text-button" href="/web/vault.html">Vault</a><a class="text-button" href="/web/library.html">Notes / Graph</a><a class="text-button" href="/web/account.html">Account</a></div></div><div class="page-heading"><div><span class="eyebrow">STUDY</span><h1>Your study workspace.</h1><p>One session at a time, with your answers saved as you go.</p></div></div><section class="panel study-entry-card" aria-labelledby="study-entry-title" aria-busy="' + (state.loading || state.busy) + '"><h2 id="study-entry-title"' + (state.loading && !state.busy ? ' class="mlos-sr-only"' : '') + '>' + escape(heading) + '</h2>' + (!state.loading && !state.busy ? '<p>' + escape(description) + '</p>' : '') + durationPicker + action + (state.loading ? '' : '<small>Due reviews show what to revisit, not how well you know it.</small>') + '</section>' + (state.loading ? '' : forecastStudyPanel(state.forecast)) + openSessionBlock() + failure + content + '</main>';
 }
 
 function completionSummary() {
@@ -603,6 +606,7 @@ function render() {
   if (!state.user) root.innerHTML = signedOut();
   else root.innerHTML = state.session ? studyView() : overview();
   state.revealPending = false;
+  if (state.user && !state.session) mountCharts(root);
   if (state.user && state.session) hydrateRecalledImages();
   if (state.user && state.session) syncStudyResume({ userId: state.user.id, session: state.session, summaryShown: Boolean(state.sessionSummary) });
 }
@@ -638,6 +642,8 @@ async function loadOverview() {
       reportUnexpected(error, 'load_revision_due');
       revisionError = error.code || error.message || 'revision_unavailable';
     }
+    // ADR-236: reviews coming up. A failure only hides the panel.
+    const forecast = typeof cloud.forecast === 'function' ? await cloud.forecast(14).catch(error => { reportUnexpected(error, 'load_review_forecast'); return null; }) : null;
     let examReadiness = null;
     let examReadinessError = null;
     try {
@@ -655,13 +661,14 @@ async function loadOverview() {
       progress,
       revision,
       revisionError,
+      forecast,
       examReadiness,
       examReadinessError,
       error: null
     };
   } catch (error) {
     reportUnexpected(error, 'load_overview');
-    state = { ...state, loading: false, questions: [], questionsAvailable: false, progress: null, revision: null, error: error.code || error.message || 'medical_qbank_unavailable' };
+    state = { ...state, loading: false, questions: [], questionsAvailable: false, progress: null, revision: null, forecast: null, error: error.code || error.message || 'medical_qbank_unavailable' };
   }
   render();
 }

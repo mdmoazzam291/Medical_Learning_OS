@@ -24,6 +24,7 @@ async function fixture(page, state = {}) {
     if (url.pathname.endsWith('/review-api/me')) return reply({ isAdmin: false });
     if (url.pathname.endsWith('/progress')) return reply(state.progressFails ? { error: 'fixture_outage' } : { attempts: 12, correct: 8 }, state.progressFails ? 503 : 200);
     if (url.pathname.endsWith('/questions')) return reply({ questions: [{ questionVersionId: 'fixture@1' }] });
+    if (url.pathname.endsWith('/revision/forecast')) return reply({ contractId: 'revision-forecast-v1', timeZone: 'Asia/Kolkata', today: '2026-10-01', dayCount: 14, total: 0, overdueInToday: 0, laterThanWindow: 0, days: [], schedulingAuthority: false });
     if (url.pathname.endsWith('/revision/due')) return reply({ dueCount: 1, unseenCount: 0, items: [] });
     if (url.pathname.includes('/exam-simulator/readiness')) return reply({ ready: false });
     if (url.pathname.endsWith('/retention-probe/consent')) return reply({ error: 'fixture_optional_outage' }, 503);
@@ -71,7 +72,8 @@ try {
     state.progressFails = false;
     await page.getByRole('button', { name: 'Retry', exact: true }).click();
     await page.getByRole('heading', { name: 'What should you study next?' }).waitFor();
-    await page.waitForFunction(() => /12\s*Saved attempts/.test(document.querySelector('.metrics')?.innerText || ''));
+    // ADR-236: Home no longer shows saved attempts; wait until the strip has loaded with no partial-outage notice.
+    await page.waitForFunction(() => /1\s*Due reviews/.test(document.querySelector('.metrics')?.innerText || '') && !/Some study information is unavailable/.test(document.body.innerText));
     await page.reload();
     await page.getByRole('heading', { name: 'What should you study next?' }).waitFor();
     await page.goto(origin + '/web/account.html');

@@ -6,6 +6,8 @@ import { errorMonitor } from '/web/monitoring.js';
 import { formatStem } from '/web/text-format.js';
 import { busyAttrs, busyLabel } from '/web/feedback-states.js';
 import { stateBlock } from '/web/learner-states.js';
+import { examSectionsChart } from '/web/learner-charts-view.js';
+import { mountCharts } from '/web/chart-interaction.js';
 
 const RULE_SET_ID = 'neet-pg:2026@1';
 const root = document.querySelector('#exam-app');
@@ -200,7 +202,7 @@ function autopsyView(autopsy) {
     : '<p>No observed incorrect or unanswered concept candidates in this run.</p>';
   const visual = autopsy.visual || {};
   const behavior = autopsy.behavior || {};
-  return '<section class="panel"><p class="card-label">GT autopsy · descriptive V1</p><h2>Where the marks went</h2><p class="muted">This report describes this completed run. It does not infer mastery, fatigue, confidence or preventable marks.</p><div class="metrics"><div><strong>' + autopsy.result.score + '</strong><span>Score</span></div><div><strong>' + autopsy.result.correct + '</strong><span>Correct</span></div><div><strong>' + autopsy.result.incorrect + '</strong><span>Incorrect</span></div></div><div class="table-wrap"><table><thead><tr><th>Section</th><th>Correct</th><th>Incorrect</th><th>Unanswered</th><th>Score</th></tr></thead><tbody>' + sections + '</tbody></table></div></section><div class="two-column"><section class="panel"><h2>' + (visual.correct ?? 0) + ' correct of ' + (visual.questionCount ?? 0) + '</h2><p>' + (visual.incorrect ?? 0) + ' incorrect · ' + (visual.unanswered ?? 0) + ' unanswered</p><p class="muted">Modalities: ' + escape((visual.modalities || []).join(', ') || 'none') + '</p></section><section class="panel"><h2>' + (behavior.answerChangeCount ?? 0) + ' observed changes</h2><p>' + (behavior.beneficialChangeCount ?? 0) + ' beneficial · ' + (behavior.harmfulChangeCount ?? 0) + ' harmful · ' + (behavior.wrongToWrongChangeCount ?? 0) + ' wrong→wrong</p><p class="muted">Exact score impact from observed answer changes: ' + (behavior.answerChangeScoreImpact ?? 0) + ' marks.</p></section></div><section class="panel"><h2>Compress the misses.</h2><p class="muted">These are the most-observed misses in this completed GT, not causal diagnoses.</p><div class="autopsy-candidates">' + candidates + '</div></section>';
+  return '<section class="panel"><p class="card-label">GT autopsy · descriptive V1</p><h2>Where the marks went</h2><p class="muted">This report describes this completed run. It does not infer mastery, fatigue, confidence or preventable marks.</p>' + examSectionsChart(autopsy) + '<div class="metrics"><div><strong>' + autopsy.result.score + '</strong><span>Score</span></div><div><strong>' + autopsy.result.correct + '</strong><span>Correct</span></div><div><strong>' + autopsy.result.incorrect + '</strong><span>Incorrect</span></div></div><div class="table-wrap"><table><thead><tr><th>Section</th><th>Right</th><th>Wrong</th><th>Unanswered</th><th>Score</th></tr></thead><tbody>' + sections + '</tbody></table></div></section><div class="two-column"><section class="panel"><h2>' + (visual.correct ?? 0) + ' correct of ' + (visual.questionCount ?? 0) + '</h2><p>' + (visual.incorrect ?? 0) + ' incorrect · ' + (visual.unanswered ?? 0) + ' unanswered</p><p class="muted">Modalities: ' + escape((visual.modalities || []).join(', ') || 'none') + '</p></section><section class="panel"><h2>' + (behavior.answerChangeCount ?? 0) + ' observed changes</h2><p>' + (behavior.beneficialChangeCount ?? 0) + ' beneficial · ' + (behavior.harmfulChangeCount ?? 0) + ' harmful · ' + (behavior.wrongToWrongChangeCount ?? 0) + ' wrong→wrong</p><p class="muted">Exact score impact from observed answer changes: ' + (behavior.answerChangeScoreImpact ?? 0) + ' marks.</p></section></div><section class="panel"><h2>Compress the misses.</h2><p class="muted">These are the most-observed misses in this completed GT, not causal diagnoses.</p><div class="autopsy-candidates">' + candidates + '</div></section>';
 }
 
 function completedView() {
@@ -245,6 +247,7 @@ function render(focus = {}) {
   else root.innerHTML = homeView();
   const sheet = root.querySelector('dialog.exam-sheet');
   if (sheet && !sheet.open) sheet.showModal();
+  if (state.run?.status === 'completed') mountCharts(root);
   scheduleClock();
   restoreFocus(focus);
 }

@@ -40,6 +40,7 @@ try {
       if (method === 'GET') reads.push(path); else writes.push({ path, body: request.postDataJSON() });
       if (path === '/questions') return fulfill(questionsUnavailable ? { error: 'questions_unavailable' } : { questions: [question] }, questionsUnavailable ? 503 : 200);
       if (path === '/progress') return fulfill(progressUnavailable ? { error: 'progress_unavailable' } : { attempts: 2, correct: 1 }, progressUnavailable ? 503 : 200);
+      if (path === '/revision/forecast') return fulfill({ contractId: 'revision-forecast-v1', timeZone: 'Asia/Kolkata', today: '2026-10-01', dayCount: 14, total: 0, overdueInToday: 0, laterThanWindow: 0, days: [], schedulingAuthority: false });
       if (path === '/revision/due') return fulfill(revisionMode === 'unavailable' ? { error: 'revision_unavailable' } : { dueCount: revisionMode === 'ready' ? 2 : 0, unseenCount: 0, nextDueAt: '2026-10-02T00:00:00Z', items: [] }, revisionMode === 'unavailable' ? 503 : 200);
       if (path?.startsWith('/exam-simulator/readiness')) return fulfill({ eligibleUniqueQuestions: 1, requiredUniqueQuestions: 180, shortage: 179, ready: false });
       if (path === '/study-now/start') {

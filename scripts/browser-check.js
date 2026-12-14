@@ -100,6 +100,8 @@ try {
         { questionId: 'published:one', questionVersionId: 'published:one@1', stem: 'Published beta question?' }
       ] }) });
     }
+    // ADR-236: an empty schedule; the forecast renders nothing here.
+    if (url.includes('/functions/v1/study-api/revision/forecast')) return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ contractId: 'revision-forecast-v1', timeZone: 'Asia/Kolkata', today: '2026-10-01', dayCount: 14, total: 0, overdueInToday: 0, laterThanWindow: 0, days: [], schedulingAuthority: false }) });
     if (url.includes('/functions/v1/study-api/revision/due')) {
       if (revisionMode === 'unavailable') return route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({error: 'revision_unavailable'}) });
       if (revisionMode === 'empty') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ dueCount: 0, unseenCount: 0, nextDueAt: '2026-10-02T03:00:00Z' }) });

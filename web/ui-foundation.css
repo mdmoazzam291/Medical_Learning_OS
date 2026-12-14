@@ -624,3 +624,12 @@ body.mlos-app:not(.account-landing-active) .mlos-search input[type=search]{borde
   .chart-swatch{forced-color-adjust:none;background:CanvasText;border:1px solid CanvasText}
   .chart-swatch-unanswered{background:Canvas}
 }
+
+/* ADR-236: learner charts. Exam by section on an exam result, reviews coming up on Study and (when
+   any review is coming up) inside Home's learning snapshot. Spacing only; the chart itself is
+   ADR-235's. No z-index, no style attributes. */
+.learner-chart{margin:16px 0 8px}
+.learner-chart>.chart,.forecast-panel>.chart{margin:0}
+.forecast-home{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.forecast-home>p,.forecast-panel>p.muted{margin:8px 0 0;font-size:14px}
+.forecast-panel>h2{margin:0 0 4px}

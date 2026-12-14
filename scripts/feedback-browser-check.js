@@ -24,6 +24,7 @@ try {
       const session = () => ({ sessionId, position: 0, total: 1, closed, question: closed ? null : question, receipt: closed ? null : answered ? receipt : null, memoryJudgment: null, recommendationContext: { reason: 'due-revision' } });
       if (path === '/progress') return fulfill({ attempts: answered ? 1 : 0, correct: 0 });
       if (path === '/questions') return fulfill({ questions: [question] });
+      if (path === '/revision/forecast') return fulfill({ contractId: 'revision-forecast-v1', timeZone: 'Asia/Kolkata', today: '2026-10-01', dayCount: 14, total: 0, overdueInToday: 0, laterThanWindow: 0, days: [], schedulingAuthority: false });
       if (path === '/revision/due') return fulfill({ dueCount: 1, unseenCount: 0, items: [] });
       if (path?.startsWith('/exam-simulator/readiness')) return fulfill({ eligibleUniqueQuestions: 1, requiredUniqueQuestions: 180, shortage: 179, ready: false });
       if (path === '/study-now/start') return fulfill({ plan: {}, session: session() });
