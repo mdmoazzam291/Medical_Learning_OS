@@ -1,3 +1,5 @@
+// ADR-243: the 'Non-authoritative preflight' label is a status token after the heading, not an eyebrow.
+import { statusToken } from './admin-today-view.js';
 const PREFLIGHTS = new Map([
   [
     [
@@ -62,10 +64,6 @@ function renderPreflight(form, preflight) {
   panel.className = 'review-packet pair-preflight';
   panel.dataset.pairPreflight = preflight.contractId;
 
-  const eyebrow = document.createElement('p');
-  eyebrow.className = 'card-label';
-  eyebrow.textContent = 'Non-authoritative preflight';
-
   const heading = document.createElement('h3');
   heading.textContent = preflight.title;
 
@@ -95,7 +93,6 @@ function renderPreflight(form, preflight) {
   retention.textContent = preflight.retentionNote;
 
   panel.append(
-    eyebrow,
     heading,
     warning,
     factsHeading,
@@ -106,6 +103,7 @@ function renderPreflight(form, preflight) {
     suggestions,
     retention
   );
+  heading.insertAdjacentHTML('afterend', statusToken('warning', 'Non-authoritative preflight'));
   form.prepend(panel);
 }
 

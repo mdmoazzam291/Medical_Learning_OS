@@ -91,7 +91,9 @@ test('password recovery returns to the same learner identity instead of creating
 
 
 test('admin research gate prioritizes human M11c review and keeps scheduling separate', () => {
-  assert.match(admin, /Research gate/);
+  // ADR-243: the research gate states its status with tokens after the headings, not eyebrows.
+  assert.match(admin, /statusToken\('critical', 'Action required · blocking'\)/);
+  assert.doesNotMatch(admin, /class="card-label"|M11C pair|M11C human pair review/);
   assert.match(admin, /Human pair validation is the next research gate/);
   assert.match(admin, /Review the blocking pair/);
   assert.match(admin, /At least one learner must currently opt in before authorization/);

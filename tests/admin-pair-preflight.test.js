@@ -15,7 +15,9 @@ const adminViews = await readFile(new URL('../web/admin-views.js', import.meta.u
 });
 
 test('preflight exposes tentative judgments and explicit overlap risk without claiming authority', () => {
-  assert.match(preflight, /<p class=\"card-label\">|card-label/);
+  // ADR-243: the non-authoritative label is a warning status token after the heading, not an eyebrow.
+  assert.match(preflight, /heading\.insertAdjacentHTML\('afterend', statusToken\('warning', 'Non-authoritative preflight'\)\)/);
+  assert.doesNotMatch(preflight, /card-label/);
   assert.match(preflight, /surfaceNovelty: 'moderate'/);
   assert.match(preflight, /constructAlignment: 'same_primary_construct'/);
   assert.match(preflight, /reasoningAlignment: 'bounded_difference'/);
