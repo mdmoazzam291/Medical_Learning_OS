@@ -113,3 +113,8 @@ test('no Admin module is left that nothing loads', () => {
   assert.equal(existsSync(join(root, 'src/domain/operational-recovery.js')), false, 'removed: nothing loaded it');
   assert.doesNotMatch(read('web/admin-workspace-view.js'), /export const ADMIN_VIEWS/);
 });
+
+test('ADR-240: on Admin pages Ctrl+K belongs to Jump to, not the header search', () => {
+  const nav = read('web/navigation.js');
+  assert.match(nav, /event\.key\.toLowerCase\(\) === 'k' && !event\.defaultPrevented && document\.body\.dataset\.adminWorkspace !== 'true'/);
+});

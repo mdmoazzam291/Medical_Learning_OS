@@ -684,6 +684,7 @@ try {
       if (width >= 900) {
         await page.keyboard.press('Control+k');
         await page.locator('dialog.admin-jump').waitFor({ state: 'visible' });
+        assert.equal(await page.evaluate(() => document.querySelector('#mlos-navigation')?.classList.contains('mlos-search-open')), false, 'Ctrl+K on Admin opens Jump to, not the header search');
         assert.equal(await page.evaluate(() => { const box = document.querySelector('dialog.admin-jump').getBoundingClientRect(); return box.left >= 0 && box.right <= innerWidth; }), true, 'Jump to fits ' + palette + ' ' + theme);
         if (process.env.SCREENSHOT_DIR) await page.screenshot({ path: join(process.env.SCREENSHOT_DIR, 'admin-jump-' + palette + '-' + theme + '-' + name + '.png') });
         await page.keyboard.press('Escape');
