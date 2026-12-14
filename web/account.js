@@ -1,5 +1,6 @@
 import { preparationAccountMarkup } from '/web/preparation-view.js';
 import { calibrationRecordMarkup } from '/web/answer-calibration-view.js';
+import { mountCharts } from '/web/chart-interaction.js';
 import { createLearnerReturn } from '/web/auth-return.js';
 import { createSupabaseAuth } from '/src/adapters/supabase-auth.js';
 import { createCloudStudy } from '/src/adapters/cloud-study.js';
@@ -149,7 +150,7 @@ function signedIn() {
 
 function render() {
   globalThis.mlosNavigationAdmin = Boolean(state.user && state.isAdmin === true);
-  globalThis.dispatchEvent?.(new CustomEvent('mlos:access', { detail: { isAdmin: globalThis.mlosNavigationAdmin } })); root.innerHTML = state.user ? signedIn() : signedOut(); }
+  globalThis.dispatchEvent?.(new CustomEvent('mlos:access', { detail: { isAdmin: globalThis.mlosNavigationAdmin } })); root.innerHTML = state.user ? signedIn() : signedOut(); mountCharts(root); }
 
 async function loadReviewerAccess(generation, learnerId) {
   try {
