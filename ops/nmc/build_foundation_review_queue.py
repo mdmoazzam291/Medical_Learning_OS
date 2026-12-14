@@ -13,7 +13,7 @@ def build_queue(pdf, inventory_path):
     catalogue = json.loads((ROOT / 'data/nmc-reference-catalogue.json').read_text())
     if build(pdf, inventory_path) != catalogue:
         raise ValueError('catalogue_reconstruction_mismatch')
-    pack = json.loads((ROOT / 'data/nmc-learning-foundation-drafts.json').read_text())
+    pack = json.loads((ROOT / 'private-data/data/nmc-learning-foundation-drafts.json').read_text())
     if (pack['sourceEdition'], pack['sourceSha256']) != (catalogue['edition'], catalogue['sourceSha256']):
         raise ValueError('draft_source_mismatch')
     inventory = json.loads(inventory_path.read_text())

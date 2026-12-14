@@ -11,6 +11,7 @@ export const FOUNDATION_DATA_FILES={
  overlay:{path:'data/nmc-reference-overlay.json',sha256:'ebbaab18053aec7938ce61e8de2e04e2264cafa244890de9cb15406779f960d0'},
  catalogue:{path:'data/nmc-reference-catalogue.json',sha256:'8656e6e9ce902056ed60fe12a92baa1db2852ae69f76bf5f726196807ef2903f'}
 };
+const PRIVATE_IN_NODE=new Set(['data/nmc-learning-foundation-drafts.json']);
 let cached=null;
 async function sha256Hex(bytes){
  const d=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
@@ -35,7 +36,9 @@ async function readBytes(path){
  }
  const {readFile}=await import('node:fs/promises');
  const {fileURLToPath}=await import('node:url');
- return new Uint8Array(await readFile(fileURLToPath(new URL('../../../../'+path,import.meta.url))));
+ // ADR-241: the registry is private; Node reads the local copy under private-data/ (gitignored).
+ const local=PRIVATE_IN_NODE.has(path)?'private-data/'+path:path;
+ return new Uint8Array(await readFile(fileURLToPath(new URL('../../../../'+local,import.meta.url))));
 }
 export async function loadFoundationData(){
  if(cached)return cached;

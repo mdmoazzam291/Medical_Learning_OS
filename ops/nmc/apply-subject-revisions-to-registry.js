@@ -3,7 +3,7 @@
 import {readFileSync,readdirSync,writeFileSync} from 'node:fs';
 import {canonicalIdentityDigest} from '../../src/domain/nmc-learning-foundation.js';
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
-const REG='data/nmc-learning-foundation-drafts.json',raw=readFileSync(REG,'utf8'),reg=JSON.parse(raw);
+const REG='private-data/data/nmc-learning-foundation-drafts.json',raw=readFileSync(REG,'utf8'),reg=JSON.parse(raw);
 const batch=read('docs/evidence/2026-11-17-nmc-concept-subject-revisions-batch-v1.json');
 const files=readdirSync('docs/evidence'),aliases=new Map();
 for(const r of readdirSync('ops/nmc/receipts')){

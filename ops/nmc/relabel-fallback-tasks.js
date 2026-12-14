@@ -7,7 +7,7 @@
 // Usage: node ops/nmc/relabel-fallback-tasks.js --write  (then rerun apply-prerequisites-and-review.js)
 import {readFileSync,writeFileSync} from 'node:fs';
 import {taskFacets,assessability,TASK_TIER} from '../../src/domain/nmc-learning-metadata.js';
-const REG='data/nmc-learning-foundation-drafts.json',raw=readFileSync(REG,'utf8'),reg=JSON.parse(raw);
+const REG='private-data/data/nmc-learning-foundation-drafts.json',raw=readFileSync(REG,'utf8'),reg=JSON.parse(raw);
 const DECISIONS=JSON.parse(readFileSync('ops/nmc/fallback-task-relabels.json','utf8'));
 if(process.argv[2]==='--write'){
  const changes=[];let seen=0;

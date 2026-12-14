@@ -6,7 +6,7 @@
 // Writes the registry and an evidence file listing every edge with its basis and every finding.
 import {readFileSync,writeFileSync} from 'node:fs';
 import {TASK_TIER,curriculumPhase,sameConceptPrerequisites,reviewFindings} from '../../src/domain/nmc-learning-metadata.js';
-const REG='data/nmc-learning-foundation-drafts.json',raw=readFileSync(REG,'utf8'),reg=JSON.parse(raw);
+const REG='private-data/data/nmc-learning-foundation-drafts.json',raw=readFileSync(REG,'utf8'),reg=JSON.parse(raw);
 const cat=JSON.parse(readFileSync('data/nmc-reference-catalogue.json','utf8'));
 const subjectOfRef=new Map(cat.references.map(r=>[r.referenceId,r.subjectId]));
 const subjects=new Map();

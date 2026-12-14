@@ -1,4 +1,4 @@
-// Add a bound concept batch's objectives to data/nmc-learning-foundation-drafts.json.
+// Add a bound concept batch's objectives to private-data/data/nmc-learning-foundation-drafts.json.
 // Usage: node ops/nmc/add-batch-objectives-to-registry.js <batch.json> <bindings.json> <draftVersion>
 // Skips (and reports) objectives the registry cannot hold: source-exception rows without an overlay
 // resolution or deleted rows, unsupported bases, missing row boxes, or a source row already bound to
@@ -9,7 +9,7 @@ import {canonicalIdentityDigest,validateFoundationDrafts} from '../../src/domain
 import {classifyTask,taskFacets,assessability,contextFor} from '../../src/domain/nmc-learning-metadata.js';
 const [batchPath,bindPath,draftVersion]=process.argv.slice(2);
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
-const PACK='data/nmc-learning-foundation-drafts.json';
+const PACK='private-data/data/nmc-learning-foundation-drafts.json';
 const pack=read(PACK),batch=read(batchPath),bind=read(bindPath),catalogue=read('data/nmc-reference-catalogue.json');
 if(bind.batchId!==batch.batchId)throw new Error('binding/batch mismatch');
 const refs=new Map(catalogue.references.map(r=>[r.referenceId,r]));

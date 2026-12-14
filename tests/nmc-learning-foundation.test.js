@@ -1,7 +1,11 @@
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import pack from '../data/nmc-learning-foundation-drafts.json' with {type:'json'};
+import {hasPrivateData,privateUrl,readPrivateJson,PRIVATE_DATA_SKIP} from '../scripts/private-data.js';
+// ADR-241: the registry and draft layers are private; these tests run where the local copy exists.
+const REGISTRY='data/nmc-learning-foundation-drafts.json';
+const skip=!hasPrivateData(REGISTRY)&&PRIVATE_DATA_SKIP;
+const pack=skip?null:readPrivateJson(REGISTRY);
 import catalogue from '../data/nmc-reference-catalogue.json' with {type:'json'};
 import overlay from '../data/nmc-reference-overlay.json' with {type:'json'};
 import registry from '../data/preparation-curriculum.js';
@@ -14,13 +18,13 @@ async function fixture(){
  for(const row of p.objectives)row.canonicalIdentitySha256=digests.get(row.objective.conceptId);
  return {p,catalog:{version:p.authoredCatalogVersion,concepts}};
 }
-test('original objectives reuse the established objective shape, stable canonical identities and scoped source proposals',()=>{
+test('original objectives reuse the established objective shape, stable canonical identities and scoped source proposals',{skip},()=>{
  const p=validateFoundationDrafts(pack,catalogue,overlay);assert.equal(p.objectives.length,3096);assert.equal(p.sourceBindings.length,3097);
  assert.equal(new Set(p.sourceBindings.map(r=>r.objectiveVersionId)).size,3096);
  assert.equal(new Set(p.objectives.map(r=>r.objective.conceptId)).size,1730);
  assert.equal(registry.objectives.length,0);assert.equal(registry.mappings.length,0);
 });
-test('Admin projection tracks all source appearances, pending originals and explicit canonical identities',async()=>{
+test('Admin projection tracks all source appearances, pending originals and explicit canonical identities',{skip},async()=>{
  const {p,catalog}=await fixture();const result=await foundationDraftPage(p,catalogue,catalog,{},overlay);
  assert.equal(result.totals.sourceReferences,2634);assert.equal(result.totals.objectiveDrafts,3096);assert.equal(result.totals.sourceLinkedReferences,2633);
  assert.equal(result.acceptedMappings,0);assert.equal(result.learnerActivation,false);assert.equal(result.coverageFraction,null);
@@ -31,7 +35,7 @@ test('Admin projection tracks all source appearances, pending originals and expl
  assert.equal(result.requirements.length,50);assert.equal(result.nextOffset,50);
  assert.equal((await foundationDraftPage(p,catalogue,catalog,{subject:'anatomy'},overlay)).filteredReferences,413);
 });
-test('stale, changed and missing canonical identities never silently remap',async()=>{
+test('stale, changed and missing canonical identities never silently remap',{skip},async()=>{
  const {p,catalog}=await fixture();catalog.concepts[0].label='Changed';catalog.version++;
  const r=await foundationDraftPage(p,catalogue,catalog,{},overlay);
  assert.equal(r.catalogVersionMatches,false);assert.equal(r.objectives[0].identityState,'changed');const removed=catalog.concepts.pop();
@@ -39,20 +43,20 @@ test('stale, changed and missing canonical identities never silently remap',asyn
  assert.equal(after.objectives.find(row=>row.objective.conceptId===removed.conceptId).identityState,'missing');
  assert.equal(r.identityBindingsCurrent,false);assert.equal(r.acceptedMappings,0);
 });
-test('forged approval, duplicate IDs, unknown source refs and amended rows reject',()=>{
+test('forged approval, duplicate IDs, unknown source refs and amended rows reject',{skip},()=>{
  const mutations=[p=>p.clinicalApproval=true,p=>p.objectives.push(structuredClone(p.objectives[0])),
  p=>p.sourceBindings[0].referenceId='nmc-2024-ref:'+'a'.repeat(64),p=>p.sourceBindings[0].sourcePage++,p=>p.objectives[0].status='approved',
  p=>p.sourceBindings[0].objectiveVersionId='unknown@1',p=>p.sourceBindings[0].rowBBox=[0,0,0,0]];
  for(const mutate of mutations){const p=structuredClone(pack);mutate(p);assert.throws(()=>validateFoundationDrafts(p,catalogue,overlay));}
 });
-test('pagination and source filters reject malformed inputs',async()=>{
+test('pagination and source filters reject malformed inputs',{skip},async()=>{
  const {p,catalog}=await fixture();for(const f of [{offset:-1},{offset:'x'},{subject:'invented'},{search:'x'.repeat(201)},{approved:true}])await assert.rejects(foundationDraftPage(p,catalogue,catalog,f,overlay));
 });
 
-test('control characters and nonprimitive offsets fail closed',async()=>{
+test('control characters and nonprimitive offsets fail closed',{skip},async()=>{
  const {p,catalog}=await fixture();for(const f of [{search:'bad\nquery'},{offset:[]},{offset:{toString:()=> '0'}}])await assert.rejects(foundationDraftPage(p,catalogue,catalog,f,overlay));
 });
-test('Physiology batch v3 objectives sit in the registry on receipt-bound concept IDs with printed NMC depth',async()=>{
+test('Physiology batch v3 objectives sit in the registry on receipt-bound concept IDs with printed NMC depth',{skip},async()=>{
  const bind=JSON.parse(readFileSync(new URL('../docs/evidence/2026-11-16-nmc-physiology-objective-bindings-v1.json',import.meta.url)));
  const byOv=new Map(pack.objectives.map(r=>[r.objective.objectiveVersionId,r]));
  const inReg=bind.objectives.filter(o=>byOv.has(o.objectiveVersionId));
@@ -60,8 +64,8 @@ test('Physiology batch v3 objectives sit in the registry on receipt-bound concep
  for(const o of inReg){const r=byOv.get(o.objectiveVersionId);assert.equal(r.objective.conceptId,o.conceptId);assert.ok(['knows','knows-how','shows-how','performs'].includes(r.objective.depth));}
  assert.equal(pack.draftVersion,'mbbs-foundation:original-objectives@38');
 });
-test('source-exception bindings rest on an overlay resolution and deleted rows never bind',()=>{
- const pack=JSON.parse(readFileSync(new URL('../data/nmc-learning-foundation-drafts.json',import.meta.url)));
+test('source-exception bindings rest on an overlay resolution and deleted rows never bind',{skip},()=>{
+ const pack=JSON.parse(readFileSync(privateUrl('data/nmc-learning-foundation-drafts.json')));
  const cat=JSON.parse(readFileSync(new URL('../data/nmc-reference-catalogue.json',import.meta.url)));
  const overlay=new Map(JSON.parse(readFileSync(new URL('../data/nmc-reference-overlay.json',import.meta.url))).rows.map(r=>[r.referenceId,r.kind]));
  const refs=new Map(cat.references.map(r=>[r.referenceId,r]));
@@ -74,7 +78,7 @@ test('source-exception bindings rest on an overlay resolution and deleted rows n
  }
 });
 
-test('validator rejects exception bindings without the matching overlay resolution',()=>{
+test('validator rejects exception bindings without the matching overlay resolution',{skip},()=>{
  const refs=new Map(catalogue.references.map(r=>[r.referenceId,r]));
  const idx=pack.sourceBindings.findIndex(b=>b.basis==='source-exception-resolved');
  const rep=pack.sourceBindings.findIndex(b=>b.basis==='official-replacement');
@@ -93,7 +97,7 @@ test('validator rejects exception bindings without the matching overlay resoluti
  standard.sourceBindings[s].basis='source-exception-resolved';
  assert.throws(()=>validateFoundationDrafts(standard,catalogue,overlay),/foundation_draft_invalid/,'standard row cannot claim an exception basis');
 });
-test('registry @26 prerequisites are same-concept, lower-level and acyclic; review state is automated only',async()=>{
+test('registry @26 prerequisites are same-concept, lower-level and acyclic; review state is automated only',{skip},async()=>{
  const {TASK_TIER,sameConceptPrerequisites,reviewFindings}=await import('../src/domain/nmc-learning-metadata.js');
  const ev=JSON.parse(readFileSync(new URL('../docs/evidence/2026-11-26-nmc-prerequisites-and-review-v38.json',import.meta.url)));
  const byId=new Map(pack.objectives.map(r=>[r.objective.objectiveVersionId,r]));
@@ -117,7 +121,7 @@ test('registry @26 prerequisites are same-concept, lower-level and acyclic; revi
  r2.objective.prerequisites=[r1.objective.objectiveVersionId];
  assert.throws(()=>validateFoundationDrafts(cyc,catalogue,overlay),/./,'cycles are rejected');
 });
-test('registry @25 learning metadata is deterministic, uses the question task vocabulary and keeps IDs and wording',async()=>{
+test('registry @25 learning metadata is deterministic, uses the question task vocabulary and keeps IDs and wording',{skip},async()=>{
  const {classifyTask,taskFacets,assessability,contextFor}=await import('../src/domain/nmc-learning-metadata.js');
  const {TASKS}=await import('../src/domain/question-intelligence.js');
  const ev=JSON.parse(readFileSync(new URL('../docs/evidence/2026-11-17-nmc-learning-metadata-v1.json',import.meta.url)));
@@ -138,7 +142,7 @@ test('registry @25 learning metadata is deterministic, uses the question task vo
  assert.deepEqual(contextFor(['forensic-medicine']),{population:'not-specified',jurisdiction:'india'});
  assert.equal(assessability({depth:'performs',task:'procedural-skill'}),'offline-only');
 });
-test('registry @28 corrects fallback mechanism labels against the NMC text without changing IDs or wording',async()=>{
+test('registry @28 corrects fallback mechanism labels against the NMC text without changing IDs or wording',{skip},async()=>{
  const relabels=JSON.parse(readFileSync(new URL('../ops/nmc/fallback-task-relabels.json',import.meta.url)));
  const ev=JSON.parse(readFileSync(new URL('../docs/evidence/2026-11-18-nmc-fallback-task-relabels-v1.json',import.meta.url)));
  const byId=new Map(pack.objectives.map(r=>[r.objective.objectiveVersionId,r]));
@@ -147,22 +151,22 @@ test('registry @28 corrects fallback mechanism labels against the NMC text witho
   assert.equal(d.nmcSupportsMechanism,d.task==='mechanism');assert.ok(d.nmcCodes.length>0);}
  for(const c of ev.changes)assert.ok(byId.get(c.objectiveVersionId).objective.objectiveId.includes(':mechanism:'),'objective ID kept');
 });
-test('registry @27 resolves every duplicate wording without removing objectives',async()=>{
+test('registry @27 resolves every duplicate wording without removing objectives',{skip},async()=>{
  const {FIXES}=await import('../ops/nmc/fix-duplicate-wordings.js');
  const byId=new Map(pack.objectives.map(r=>[r.objective.objectiveVersionId,r]));
  assert.equal(pack.objectives.length,3096);
  for(const [id,f] of Object.entries(FIXES)){const r=byId.get(id);assert.ok(r,id);assert.equal(r.wording,f.wording);assert.equal(r.objective.task,f.task);assert.equal(r.reviewState,'auto-checked');}
  assert.equal(pack.objectives.filter(r=>r.reviewState==='needs-attention').length,0);
 });
-test('non-subject curriculum parts are recorded separately and are not in the foundation registry',async()=>{
+test('non-subject curriculum parts are recorded separately and are not in the foundation registry',{skip},async()=>{
  const d=JSON.parse(readFileSync(new URL('../data/nmc-non-subject-curriculum-deferred.json',import.meta.url)));
  assert.equal(d.status,'deferred-outside-foundation');assert.equal(d.inFoundationRegistry,false);assert.equal(d.learnerActivation,false);
  assert.deepEqual(d.parts.map(p=>p.partId),['aetcom','foundation-course','early-clinical-exposure','pandemic-modules','electives-fap-logbook']);
  assert.equal(d.sourceEdition,pack.sourceEdition);
 });
-test('cross-concept prerequisites: known concepts, no self links or duplicates, acyclic, AI-draft only',async()=>{
+test('cross-concept prerequisites: known concepts, no self links or duplicates, acyclic, AI-draft only',{skip},async()=>{
  const {validateConceptPrerequisites,prerequisiteSummary}=await import('../src/domain/nmc-concept-prerequisites.js');
- const doc=JSON.parse(readFileSync(new URL('../data/nmc-concept-prerequisites.json',import.meta.url)));
+ const doc=JSON.parse(readFileSync(privateUrl('data/nmc-concept-prerequisites.json')));
  const ids=[...new Set(pack.objectives.map(r=>r.objective.conceptId))];
  validateConceptPrerequisites(doc,ids);
  assert.ok(doc.subjectsAuthored.includes('medicine'));assert.ok(prerequisiteSummary(doc).links>300);
@@ -172,9 +176,9 @@ test('cross-concept prerequisites: known concepts, no self links or duplicates, 
   d=>{d.links.push({...l,prerequisiteConceptId:l.conceptId,conceptId:l.prerequisiteConceptId});}])
   {const d=structuredClone(doc);mutate(d);assert.throws(()=>validateConceptPrerequisites(d,ids));}
 });
-test('confusion pairs: known concepts, unordered pairs unique, no self pairs, AI-draft only',async()=>{
+test('confusion pairs: known concepts, unordered pairs unique, no self pairs, AI-draft only',{skip},async()=>{
  const {validateConceptConfusions}=await import('../src/domain/nmc-concept-confusions.js');
- const doc=JSON.parse(readFileSync(new URL('../data/nmc-concept-confusions.json',import.meta.url)));
+ const doc=JSON.parse(readFileSync(privateUrl('data/nmc-concept-confusions.json')));
  const ids=[...new Set(pack.objectives.map(r=>r.objective.conceptId))];
  validateConceptConfusions(doc,ids);assert.ok(doc.pairs.length>150);
  const p=doc.pairs[0];
@@ -182,9 +186,9 @@ test('confusion pairs: known concepts, unordered pairs unique, no self pairs, AI
   d=>{d.pairs[0].discriminator='short';},d=>{d.status='faculty-reviewed';},d=>{d.pairs[0].conceptIdA='C-missing';}])
   {const d=structuredClone(doc);mutate(d);assert.throws(()=>validateConceptConfusions(d,ids));}
 });
-test('clinical presentations: known concepts, unique IDs, each has causes, AI-draft only',async()=>{
+test('clinical presentations: known concepts, unique IDs, each has causes, AI-draft only',{skip},async()=>{
  const {validateClinicalPresentations,presentationsForConcept}=await import('../src/domain/nmc-clinical-presentations.js');
- const doc=JSON.parse(readFileSync(new URL('../data/nmc-clinical-presentations.json',import.meta.url)));
+ const doc=JSON.parse(readFileSync(privateUrl('data/nmc-clinical-presentations.json')));
  const ids=[...new Set(pack.objectives.map(r=>r.objective.conceptId))];
  validateClinicalPresentations(doc,ids);
  assert.equal(doc.presentations.length,79);
@@ -198,10 +202,10 @@ test('clinical presentations: known concepts, unique IDs, each has causes, AI-dr
  const unknown=structuredClone(doc);unknown.presentations[0].links[0].conceptId='C-unknown';
  assert.throws(()=>validateClinicalPresentations(unknown,ids),/clinical_presentations_invalid/);
 });
-test('misconceptions: known concepts, stable hashed IDs, bounded per concept, AI-draft only',async()=>{
+test('misconceptions: known concepts, stable hashed IDs, bounded per concept, AI-draft only',{skip},async()=>{
  const {validateConceptMisconceptions,MISCONCEPTION_KINDS}=await import('../src/domain/nmc-concept-misconceptions.js');
  const {createHash}=await import('node:crypto');
- const doc=JSON.parse(readFileSync(new URL('../data/nmc-concept-misconceptions.json',import.meta.url)));
+ const doc=JSON.parse(readFileSync(privateUrl('data/nmc-concept-misconceptions.json')));
  const ids=[...new Set(pack.objectives.map(r=>r.objective.conceptId))];
  validateConceptMisconceptions(doc,ids);
  assert.equal(doc.misconceptions.length,1847);

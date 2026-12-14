@@ -4,9 +4,9 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {validateConceptPrerequisites,prerequisiteSummary} from '../../src/domain/nmc-concept-prerequisites.js';
 const [,,inPath,flag]=process.argv;
-const OUT='data/nmc-concept-prerequisites.json',doc=JSON.parse(readFileSync(OUT,'utf8'));
+const OUT='private-data/data/nmc-concept-prerequisites.json',doc=JSON.parse(readFileSync(OUT,'utf8'));
 const review=JSON.parse(readFileSync(inPath,'utf8'));
-const reg0=JSON.parse(readFileSync('data/nmc-learning-foundation-drafts.json','utf8')),objC=new Map(reg0.objectives.map(r=>[r.objective.objectiveVersionId,r.objective.conceptId]));
+const reg0=JSON.parse(readFileSync('private-data/data/nmc-learning-foundation-drafts.json','utf8')),objC=new Map(reg0.objectives.map(r=>[r.objective.objectiveVersionId,r.objective.conceptId]));
 const find=(a,b)=>doc.links.findIndex(l=>l.prerequisiteLabel===a&&l.label===b);
 let reversed=0,downgraded=0;
 for(const d of review.decisions){
@@ -29,7 +29,7 @@ for(const x of review.additions||[]){
  doc.links.push({prerequisiteConceptId:a,conceptId:b,prerequisiteLabel:x.prerequisite,label:x.concept,strength:x.strength,reason:x.reason});added++;
 }
 doc.links.sort((x,y)=>x.label.localeCompare(y.label)||x.prerequisiteLabel.localeCompare(y.prerequisiteLabel));
-const reg=JSON.parse(readFileSync('data/nmc-learning-foundation-drafts.json','utf8'));
+const reg=JSON.parse(readFileSync('private-data/data/nmc-learning-foundation-drafts.json','utf8'));
 validateConceptPrerequisites(doc,[...new Set(reg.objectives.map(r=>r.objective.conceptId))]);
 if(flag==='--write')writeFileSync(OUT,JSON.stringify(doc,null,1)+'\n');
 const s=prerequisiteSummary(doc);console.log(JSON.stringify({reversed,downgraded,added,links:s.links,essential:s.essential,conceptsWithPrerequisites:s.conceptsWithPrerequisites}));

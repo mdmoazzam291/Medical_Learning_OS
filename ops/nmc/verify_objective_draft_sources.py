@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def verify(pdf):
     import fitz
-    pack = json.loads((ROOT / 'data/nmc-learning-foundation-drafts.json').read_text())
+    pack = json.loads((ROOT / 'private-data/data/nmc-learning-foundation-drafts.json').read_text())
     blob = pdf.read_bytes()
     if hashlib.sha256(blob).hexdigest() != pack['sourceSha256'] or fitz.VersionBind != '1.26.6':
         raise ValueError('pinned_source_and_engine_required')

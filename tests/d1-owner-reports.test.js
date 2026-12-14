@@ -7,6 +7,9 @@ import { contentFixture, ADMIN } from './helpers/d1-content-fixture.js';
 import { handleContentRequest, allowedOriginSet } from '../src/server/content-d1-api.js';
 import { restRow } from '../src/adapters/d1-owner.js';
 import { loadFoundationData } from '../supabase/functions/owner-api/_shared/foundation-data.js';
+import { hasPrivateData, PRIVATE_DATA_SKIP } from '../scripts/private-data.js';
+// ADR-241: the registry is private; tests that load it run where the local copy exists.
+const skip = !hasPrivateData('data/nmc-learning-foundation-drafts.json') && PRIVATE_DATA_SKIP;
 
 const NOW = new Date('2026-11-27T08:30:00.000Z');
 async function setup(extra = {}) {
@@ -100,7 +103,7 @@ test('a catalog change between reads is reported, not mixed into the report', as
   assert.deepEqual(await err(await call('GET', '/content-integrity')), [409, 'integrity_catalog_changed_retry']);
 });
 
-test('foundation objective drafts use the pinned registry with D1 identities and wording edits', async () => {
+test('foundation objective drafts use the pinned registry with D1 identities and wording edits', { skip }, async () => {
   const { call } = await setup();
   const res = await call('GET', '/foundation-objective-drafts?subject=physiology');
   assert.equal(res.status, 200);
@@ -109,11 +112,13 @@ test('foundation objective drafts use the pinned registry with D1 identities and
   assert.ok(page.objectives.every((o) => o.wordingRevision === 0));
   assert.deepEqual(await err(await call('GET', '/foundation-objective-drafts?subject=astrology')), [400, 'foundation_filter_invalid']);
   assert.deepEqual(await err(await call('POST', '/foundation-objective-drafts', {})), [405, 'method_not_allowed']);
+});
+test('foundation objective drafts fail closed when the private data cannot load (ADR-241)', async () => {
   const { call: offline } = await setup({ foundationData: async () => { throw new Error('offline'); } });
   assert.deepEqual(await err(await offline('GET', '/foundation-objective-drafts')), [503, 'foundation_drafts_unavailable']);
 });
 
-test('foundation page returns the current classification tags per concept (ADR-188)', async () => {
+test('foundation page returns the current classification tags per concept (ADR-188)', { skip }, async () => {
   const { call, d1 } = await setup();
   const C = 'C-0123456789abcdef0123456789abcdef';
   const ins = d1.raw.prepare("INSERT INTO content_concept_classification_revisions (concept_id, revision, systems, organs, themes, change_reason, edited_by, edited_at, request_id, request_fingerprint) VALUES (?, ?, ?, ?, '[]', 'AI editorial tagging test', '00000000-0000-4000-8000-000000000001', ?, ?, 'f')");
