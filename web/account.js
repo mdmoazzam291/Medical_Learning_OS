@@ -9,7 +9,7 @@ import { errorMonitor } from '/web/monitoring.js';
 import '/web/account-two-factor.js';
 import '/web/mfa-gate.js';
 import { stateBlock } from '/web/learner-states.js';
-import { showFieldError } from '/web/form-fields.js';
+import { showFieldError, clearFieldError } from '/web/form-fields.js';
 
 const root = document.querySelector('#account-app');
 const notice = document.querySelector('#notice');
@@ -397,6 +397,7 @@ root.addEventListener('submit', event => {
         announce('Passwords do not match.');
         return;
       }
+      clearFieldError(form.elements.confirmPassword);
       try {
         const user = await auth.setPassword(password);
         state = { ...state, user, recoveryMode: false };
@@ -418,6 +419,7 @@ root.addEventListener('submit', event => {
         announce('Passwords do not match.');
         return;
       }
+      clearFieldError(form.elements.confirmPassword);
       try {
         const user = await auth.setPassword(password);
         state = { ...state, user };

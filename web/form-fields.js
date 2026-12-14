@@ -57,27 +57,34 @@ export function clearFieldError(field) {
 }
 
 const optedIn = field => Boolean(field?.form?.hasAttribute?.('data-field-errors'));
-let firstInvalidForm = null;
+
+/** True when no earlier field of the same form is invalid. The browser fires "invalid" once for each
+ *  invalid field, in order, so this puts focus on the first one only. Reads validity without
+ *  checkValidity(), which would fire "invalid" again. */
+export function isFirstInvalid(field) {
+  for (const el of field?.form?.elements || []) {
+    if (el === field) return true;
+    if (el.willValidate && el.validity && !el.validity.valid) return false;
+  }
+  return true;
+}
 
 function onInvalid(event) {
   const field = event.target;
   if (!optedIn(field)) return;
   event.preventDefault();
   showFieldError(field, fieldMessage(field));
-  // The browser fires "invalid" for every invalid field in order; focus the first one only.
-  if (firstInvalidForm !== field.form) {
-    firstInvalidForm = field.form;
-    field.focus({ preventScroll: false });
-    queueMicrotask(() => { firstInvalidForm = null; });
-  }
+  if (isFirstInvalid(field)) field.focus({ preventScroll: false });
 }
 
 function onEdit(event) {
   const field = event.target;
   if (!optedIn(field) || field.getAttribute('aria-invalid') !== 'true') return;
-  // Editing clears the message once the browser finds the field valid; a check made in code (such as
-  // matching passwords) runs again on the next submit.
+  // Editing clears the message once the browser finds the field valid, or updates it when the field is
+  // still invalid for another reason. A check made in code (such as matching passwords) runs again on
+  // the next submit.
   if (field.validity?.valid) clearFieldError(field);
+  else showFieldError(field, fieldMessage(field));
 }
 
 if (typeof document !== 'undefined') {

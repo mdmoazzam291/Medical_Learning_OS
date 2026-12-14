@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { fieldMessage, showFieldError, clearFieldError } from '../web/form-fields.js';
+import { fieldMessage, showFieldError, clearFieldError, isFirstInvalid } from '../web/form-fields.js';
 import { publicFiles } from '../scripts/public-surface.js';
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
@@ -109,4 +109,21 @@ test('ADR-234: the header search hint fits the desktop header', async () => {
   assert.equal((nav.match(/placeholder="Search the library"/g) || []).length, 2);
   assert.doesNotMatch(nav, /Search concepts, questions/);
   assert.match(nav, /Search all published content/, 'the hidden label is unchanged');
+});
+
+test('ADR-234: with several invalid fields, only the first takes focus', () => {
+  const field = valid => ({ willValidate: true, validity: { valid } });
+  const hidden = { willValidate: false, validity: { valid: false } };
+  const password = field(false), confirm = field(false), button = { willValidate: false };
+  const form = { elements: [hidden, password, confirm, button] };
+  password.form = form; confirm.form = form;
+  assert.equal(isFirstInvalid(password), true, 'the first invalid field takes focus');
+  assert.equal(isFirstInvalid(confirm), false, 'a later invalid field does not');
+  password.validity.valid = true;
+  assert.equal(isFirstInvalid(confirm), true, 'once the earlier field is valid, the next one is first');
+});
+
+test('ADR-234: a password mismatch message clears once the passwords match', async () => {
+  const account = await read('web/account.js');
+  assert.equal((account.match(/return;\n      \}\n      clearFieldError\(form\.elements\.confirmPassword\);/g) || []).length, 2);
 });
