@@ -60,8 +60,21 @@ function needsMarkup(state, pending) {
   if (state.missing.length) return '<p class="admin-needs-empty">Nothing found that needs you.</p>';
   return '<p class="admin-needs-empty">Nothing needs you right now</p>';
 }
+// ADR-239: one line on the evidence that matters most, linking to Observed learning. Calibration
+// numbers show only from 3 contributing learners; the other outcomes are named as not measured.
+const LEARNING_HREF = '/web/admin.html#owner-learning';
+const UNMEASURED = 'Retention, transfer and score gain: not measured yet';
+export function northStarLine(pooled) {
+  if (pooled === undefined) return '';
+  let calibration;
+  if (!pooled || pooled.contractId !== 'learner-calibration-pooled-v1' || !counted(pooled.learners) || !counted(pooled.answers)) calibration = 'Confidence and results: ' + NOT_AVAILABLE.toLowerCase();
+  else if (pooled.enoughLearners !== true) calibration = 'Confidence and results: not enough learners yet (' + format(pooled.learners) + ' of 3)';
+  else calibration = 'Confidence and results: ' + format(pooled.learners) + ' learners, ' + format(pooled.answers) + ' answers';
+  return '<p class="admin-north-star"><a href="' + LEARNING_HREF + '">' + escape(calibration + '. ' + UNMEASURED + '.') + '</a></p>';
+}
+
 // staged and queue: undefined while their requests are still running, null or a payload once they answered.
-export function overviewMarkup(dashboard, alerts = null, { staged = undefined, queue = undefined } = {}) {
+export function overviewMarkup(dashboard, alerts = null, { staged = undefined, queue = undefined, calibration = undefined } = {}) {
   const state = buildNeedsYouNow({ dashboard, alerts, staged, queue });
   const pending = [...(staged === undefined ? ['concept batches'] : []), ...(queue === undefined ? ['recalled questions'] : [])];
   const users = dashboard?.users || {}, learning = dashboard?.learning || {}, content = dashboard?.content || {};
@@ -75,7 +88,7 @@ export function overviewMarkup(dashboard, alerts = null, { staged = undefined, q
     stat('Active learners', counted(learning.activeLearners7d) ? format(learning.activeLearners7d) : null, 'Answered a question in 7 days') +
     stat('Answers', counted(learning.attempts7d) ? format(learning.attempts7d) : null, 'In the last 7 days') +
     stat('Questions', counted(content.questions) ? format(content.questions) : null, counted(content.catalogVersion) ? 'Content version ' + content.catalogVersion : '') +
-    '</div>';
+    '</div>' + northStarLine(calibration);
 }
 
 function cell(stage, bottleneck) {

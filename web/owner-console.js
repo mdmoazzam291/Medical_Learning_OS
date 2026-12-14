@@ -2,9 +2,9 @@ import { createSupabaseAuth } from '/src/adapters/supabase-auth.js';
 import { createCloudOwner } from '/src/adapters/cloud-owner.js';
 import { cloudConfig } from '/web/cloud-config.js';
 import { errorMonitor } from '/web/monitoring.js';
-import { summarizeRecoveryEvidence } from '/src/domain/operational-recovery.js';
 import { overviewMarkup, pipelineMarkup, stat, statusToken, providerLevel, providerWord, NOT_AVAILABLE } from '/web/admin-today-view.js';
 import { adminViewFor } from '/web/admin-workspace-view.js';
+import { systemHealthMarkup } from '/web/admin-evidence-view.js';
 import '/web/admin-tables.js';
 
 const app = document.querySelector('#admin-app');
@@ -16,7 +16,7 @@ let loading = false;
 let lastDashboard = null;
 let latestAlerts = null;
 // ADR-238: Today and the pipeline board read three more routes. undefined = not asked yet.
-let pipeline = { staged: undefined, queue: undefined, drafts: undefined };
+let pipeline = { staged: undefined, queue: undefined, drafts: undefined, calibration: undefined };
 let pipelineLoading = false;
 let failedMain = null;
 
@@ -96,22 +96,6 @@ function infrastructureRows(infra) {
   </div>`;
 }
 
-function recoveryEvidenceMarkup(infra) {
-  const evidence = summarizeRecoveryEvidence(infra);
-  const rows = evidence.rows.map(item => '<article class="owner-recovery-row"><div><strong>' + escape(item.label) +
-    '</strong><small>' + escape(item.status) + ' · last observed ' + escape(dateTime(item.time)) +
-    ' · run ' + escape(item.runStatus || 'unknown') + ' / ' + escape(item.conclusion || 'not reported') +
-    '</small></div>' + (item.url ? '<a class="secondary action-link" href="' + escape(item.url) +
-    '" target="_blank" rel="noopener noreferrer">Open run ↗</a>' : '') + '</article>').join('');
-  return '<div id="owner-recovery" class="owner-status-block"><strong>Backups and restore checks</strong>' +
-    '<p class="muted">Latest recorded GitHub workflow outcomes for backup, storage audit and restore drill, not a guarantee of recovery or a fresh restore point.</p>' +
-    '<div class="owner-recovery-evidence">' + rows + '</div>' +
-    (evidence.completeness !== 'timestamps_observed'
-      ? '<p class="muted">One or more workflow timestamps are unavailable. This view cannot confirm backup freshness.</p>'
-      : '<p class="muted">Run timestamps are present for all three workflows; inspect logs and recovery checks before relying on them.</p>') +
-    '</div>';
-}
-
 function learnerSearchResults(learners) {
   if (!learners.length) return '<p class="muted">No matching learner identity.</p>';
   return `<div class="owner-search-results">${learners.map(learner => `<article><div><strong>${escape(learner.email || 'No email')}</strong>${learner.isAdmin === true ? '<span class="badge">Owner</span>' : ''}${learner.betaActive === true ? '<span class="badge">Beta</span>' : ''}${learner.isSuspended === true ? '<span class="badge">Suspended</span>' : ''}</div><p>${escape(learner.id || '')}</p><small>Created ${escape(dateTime(learner.createdAt))} · last sign-in ${escape(dateTime(learner.lastSignInAt))}</small><p><button class="secondary" type="button" data-owner-learner-id="${escape(learner.id || '')}">Manage learner</button></p></article>`).join('')}</div>`;
@@ -149,8 +133,8 @@ async function loadPipeline() {
   pipelineLoading = true;
   const read = call => call().then(value => value ?? null, () => null);
   try {
-    const [staged, queue, drafts] = await Promise.all([read(() => owner.stagedConceptBatches()), read(() => owner.recalledReleaseQueue()), read(() => owner.recalledQuestions())]);
-    pipeline = { staged, queue, drafts };
+    const [staged, queue, drafts, calibration] = await Promise.all([read(() => owner.stagedConceptBatches()), read(() => owner.recalledReleaseQueue()), read(() => owner.recalledQuestions()), read(() => owner.learnerCalibration())]);
+    pipeline = { staged, queue, drafts, calibration };
   } finally { pipelineLoading = false; refreshToday(); }
 }
 
@@ -416,8 +400,12 @@ function dashboardMarkup(data) {
 
     <section id="owner-infrastructure" class="panel" data-admin-panel="health" hidden>
       <div class="section-heading"><div><h2>Providers</h2><p>Cloudflare and R2 are checked live. Email numbers come from the last saved report. Error reports show "Not checked" until a read token is connected.</p></div></div>${infrastructureRows(infra)}
-      ${recoveryEvidenceMarkup(infra)}
       <p class="muted">Content last changed: ${escape(dateTime(infra.catalogFreshnessAt))}.</p>
+    </section>
+
+    <section id="owner-health-more" class="panel" data-admin-panel="health-more" hidden>
+      <div class="section-heading"><div><h2>Backups, free-tier use and deploys</h2><p>Each shows its numbers once the server can read them. Until then it says what it needs.</p></div></div>
+      ${systemHealthMarkup(infra)}
     </section>
   </section>`;
 }
@@ -450,7 +438,7 @@ async function enhance() {
     app.dataset.ownerState = 'loaded';
     failedMain = null;
     latestAlerts = null;
-    pipeline = { staged: undefined, queue: undefined, drafts: undefined };
+    pipeline = { staged: undefined, queue: undefined, drafts: undefined, calibration: undefined };
     lastDashboard = dashboard; mountDashboard(dashboard); loadPipeline();
   } catch (error) {
     if (app.querySelector('.workspace main#main') === main) {
@@ -550,4 +538,4 @@ if (app) {
   enhance();
 }
 
-export { sourceWatchMarkup, integrityMarkup, recoveryEvidenceMarkup, dashboardMarkup, recentUsers, reviewGrantRows, infrastructureRows, learnerDetailMarkup, learnerSearchResults };
+export { sourceWatchMarkup, integrityMarkup, dashboardMarkup, recentUsers, reviewGrantRows, infrastructureRows, learnerDetailMarkup, learnerSearchResults };

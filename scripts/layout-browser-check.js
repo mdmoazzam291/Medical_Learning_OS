@@ -1217,6 +1217,9 @@ try {
       if (path.endsWith('/owner-api/nmc-preview/staged-batches')) return fulfill({ contractId: 'nmc-concept-staged-batches-v1', batches: [{ batchId: 'fixture-a', stagedAt: '2026-12-13T00:00:00Z', acceptedAt: null, items: 3 }, { batchId: 'fixture-b', stagedAt: '2026-12-12T00:00:00Z', acceptedAt: '2026-12-12T06:00:00Z', items: 4 }] });
       if (path.endsWith('/owner-api/nmc-preview/recalled-questions/release-queue')) return fulfill({ contractId: 'recalled-release-queue-v1', releasedTotal: 12, ready: [{ id: 'fixture-r1' }, { id: 'fixture-r2' }], notChecked: [{ id: 'fixture-n1' }, { id: 'fixture-n2' }, { id: 'fixture-n3' }], imageNeedsReplacing: [{ id: 'fixture-i1' }], undoable: [] });
       if (path.endsWith('/owner-api/nmc-preview/recalled-questions')) return fulfill({ contractId: 'recalled-question-drafts-v1', subjects: [{ subject: 'Fixture subject', total: 18, eligible: 16 }] });
+      // ADR-239: synthetic learner evidence (3 made-up learners, no real data).
+      if (path.endsWith('/owner-api/learner-calibration')) return fulfill({"contractId":"learner-calibration-pooled-v1","learners":3,"minLearners":3,"enoughLearners":true,"learnersStillBuilding":0,"answers":180,"largestLearnerShare":33,"minAnswersPerLearner":50,"minPerLevel":10,"levels":[{"confidence":"guess","label":"Guess","answers":45,"correct":18,"percent":40,"likelyLow":27,"likelyHigh":55,"shown":true},{"confidence":"unsure","label":"Unsure","answers":45,"correct":27,"percent":60,"likelyLow":45,"likelyHigh":73,"shown":true},{"confidence":"fairly_sure","label":"Fairly sure","answers":45,"correct":33,"percent":73,"likelyLow":59,"likelyHigh":84,"shown":true},{"confidence":"certain","label":"Certain","answers":45,"correct":42,"percent":93,"likelyLow":82,"likelyHigh":98,"shown":true}],"firstAttemptsOnly":true,"confirmedKeyLevels":["reviewed","verified"],"perLearnerRows":false,"scoringAuthority":false,"schedulingAuthority":false,"recommendationAuthority":false});
+      if (path.endsWith('/owner-api/learner-funnel')) return fulfill({ contractId: 'owner-learner-funnel-v1', generatedAt: '2026-12-14T06:00:00Z', accounts: 48, emailConfirmed: 41, signups7d: 3, signups30d: 14, studiedOnce: 36, studiedOnTwoOrMoreDays: 22, studiedAgain7DaysAfterFirst: 9, eligibleFor7DayReturn: 30, activeLearners7d: 12, activeLearners30d: 27, twoFactorEnabled: 4, weeklySignups: [{ weekStart: '2026-10-26', signups: 2 }, { weekStart: '2026-11-09', signups: 5 }, { weekStart: '2026-11-16', signups: 4 }, { weekStart: '2026-11-30', signups: 6 }, { weekStart: '2026-12-07', signups: 5 }, { weekStart: '2026-12-14', signups: 1 }] });
       if (path.includes('/owner-api/')) return fulfill({});
       if (path.endsWith('/review-api/transfer-pairs')) return fulfill({ pairs: [] });
       if (path.includes('/review-api/')) return fulfill({ items: [], questions: [], notes: [], queue: [], sources: [], reviews: [], pending: [], reviewKinds: ['medical', 'references', 'rights'] });
@@ -1282,6 +1285,46 @@ try {
         const pipelineFile = join(outDir, 'admin-pipeline-' + name + '.png');
         await page.screenshot({ path: pipelineFile, animations: 'disabled' });
         tiles.push({ file: pipelineFile, name: 'pipeline ' + name });
+        // ADR-239: Observed learning draws the pooled calibration, journey and sign-up charts and names
+        // the three outcomes not measured yet; System health shows the sections that are not connected.
+        await page.evaluate(() => { location.hash = '#owner-learning'; });
+        await page.locator('#owner-learning figure.chart[data-chart="weekly-signups"]').waitFor({ timeout: 10000 });
+        const evidence = await page.evaluate(() => {
+          const root = document.querySelector('#owner-learning');
+          return {
+            charts: [...root.querySelectorAll('figure.chart')].map(f => f.dataset.chart),
+            notMeasured: root.querySelectorAll('[data-not-measured]').length,
+            forbidden: /mastery|readiness|percentile|streak/i.test(root.textContent),
+            sideways: document.documentElement.scrollWidth - innerWidth
+          };
+        });
+        for (const id of ['pooled-calibration', 'learner-journey', 'weekly-signups']) if (!evidence.charts.includes(id)) fail(where + ' observed learning', 'has no ' + id + ' chart');
+        if (evidence.notMeasured !== 3) fail(where + ' observed learning', 'names ' + evidence.notMeasured + ' outcomes as not measured, expected 3');
+        if (evidence.forbidden) fail(where + ' observed learning', 'uses a forbidden measure word');
+        if (evidence.sideways > 1) fail(where + ' observed learning', 'page scrolls sideways by ' + evidence.sideways + 'px');
+        if (width === 390 || width === 1440) {
+          const learningFile = join(outDir, 'admin-learning-' + name + '.png');
+          await page.screenshot({ path: learningFile, animations: 'disabled', fullPage: true });
+          tiles.push({ file: learningFile, name: 'observed learning ' + name });
+        }
+        await page.evaluate(() => { location.hash = '#owner-infrastructure'; });
+        await page.locator('#owner-health-more [data-health-section="deploys"]').waitFor({ state: 'visible', timeout: 10000 });
+        const health = await page.evaluate(() => ({
+          sections: [...document.querySelectorAll('#owner-health-more [data-health-section]')].map(s => s.dataset.healthSection),
+          notConnected: (document.querySelector('#owner-health-more').textContent.match(/Not connected/g) || []).length,
+          order: [...document.querySelectorAll('[data-admin-panel]')].filter(p => !p.hidden).map(p => p.dataset.adminPanel),
+          sideways: document.documentElement.scrollWidth - innerWidth
+        }));
+        if (health.sections.join() !== 'backups,usage,deploys') fail(where + ' system health', 'sections are ' + health.sections.join());
+        if (health.notConnected !== 3) fail(where + ' system health', health.notConnected + ' sections say Not connected, expected 3');
+        if (health.order.join() !== 'health,alerts,health-more') fail(where + ' system health', 'panel order is ' + health.order.join());
+        if (health.sideways > 1) fail(where + ' system health', 'page scrolls sideways by ' + health.sideways + 'px');
+        if (width === 390 || width === 1440) {
+          const healthFile = join(outDir, 'admin-health-' + name + '.png');
+          await page.screenshot({ path: healthFile, animations: 'disabled', fullPage: true });
+          tiles.push({ file: healthFile, name: 'system health ' + name });
+        }
+        report.push({ page: 'admin-evidence', size: width + 'x' + height, palette, surfaceStyle, theme, evidence, health });
         // ADR-238: the field audit covers Admin (Learner accounts has the learner search field).
         await page.evaluate(() => { location.hash = '#owner-users'; });
         await page.locator('#owner-learner-query').waitFor({ timeout: 10000 });
@@ -1299,7 +1342,7 @@ try {
     if (tiles.length) {
       const sheet = await browser.newPage({ viewport: { width: 1800, height: 600 } });
       const figures = await Promise.all(tiles.map(async t => '<figure><img src="data:image/png;base64,' + (await readFile(t.file)).toString('base64') + '"><figcaption>' + t.name + '</figcaption></figure>'));
-      await sheet.setContent('<!doctype html><style>body{margin:0;padding:12px;font:14px system-ui;background:#e9ece8}h1{font-size:16px;margin:0 0 8px}main{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}figure{margin:0;background:#fff;padding:6px;border-radius:6px}img{display:block;height:380px;width:auto;border:1px solid #ccc}figcaption{margin-top:4px}</style><h1>Admin console: Today and Content pipeline (ADR-237, ADR-238)</h1><main>' + figures.join('') + '</main>');
+      await sheet.setContent('<!doctype html><style>body{margin:0;padding:12px;font:14px system-ui;background:#e9ece8}h1{font-size:16px;margin:0 0 8px}main{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}figure{margin:0;background:#fff;padding:6px;border-radius:6px}img{display:block;height:380px;width:auto;border:1px solid #ccc}figcaption{margin-top:4px}</style><h1>Admin console: Today, Content pipeline, Observed learning and System health (ADR-237, ADR-238, ADR-239)</h1><main>' + figures.join('') + '</main>');
       await sheet.screenshot({ path: join(outDir, 'sheet-admin.png'), fullPage: true });
       await sheet.close();
     }

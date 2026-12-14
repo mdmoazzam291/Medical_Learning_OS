@@ -10,6 +10,8 @@
 import { readCatalog } from './d1-catalog.js';
 import { pgJsonbText } from '../domain/pg-jsonb.js';
 import { pgJsonTimestamp } from './d1-content-admin.js';
+import { calibrationAttemptsByLearner } from './d1-calibration.js';
+import { answerCalibration, pooledCalibration } from '../domain/answer-calibration.js';
 
 export class LearnerAdminError extends Error { constructor(code) { super(code); this.code = code; } }
 const fail = (code) => { throw new LearnerAdminError(code); };
@@ -151,6 +153,18 @@ export async function learnerFunnel(db, signin, now = new Date()) {
     activeLearners7d: learners.filter((r) => r.active7).length,
     activeLearners30d: learners.filter((r) => r.active30).length,
     twoFactorEnabled: L.twoFactorEnabled, weeklySignups: L.weeklySignups });
+}
+
+// ---- ADR-239: calibration across learners (no Postgres original) ---------------------------------
+// ADR-223 runs for each learner; Admin accounts and erased accounts (not returned by the sign-in
+// directory) are left out before pooling. Only counts leave: no learner id, email or per-learner row.
+export async function learnerCalibration(db, signin, now = new Date()) {
+  const byLearner = await calibrationAttemptsByLearner(db);
+  const skip = new Set(await admins(db));
+  const ids = [...byLearner.keys()].filter((id) => !skip.has(id));
+  const live = new Set((ids.length ? await signin.users(ids) : []).map((u) => u.id));
+  const summaries = ids.filter((id) => live.has(id)).map((id) => answerCalibration(byLearner.get(id)));
+  return { ...pooledCalibration(summaries), generatedAt: pgJsonTimestamp(now), excludesAdminAccounts: true, excludesErasedAccounts: true };
 }
 
 // ---- owner_admin_learner_detail_v1 / _search_v1 --------------------------------------------------

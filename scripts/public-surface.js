@@ -161,6 +161,7 @@ export const publicFiles = Object.freeze([
   'web/admin-shell.js',
   'web/admin-today-view.js',
   'web/admin-tables.js',
+  'web/admin-evidence-view.js',
   'web/admin-views.js',
   'web/admin-menu.js',
   'web/admin-menu-view.js',

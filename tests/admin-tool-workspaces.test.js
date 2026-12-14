@@ -7,18 +7,19 @@ import { summarizeRecoveryEvidence } from '../src/domain/operational-recovery.js
 import { navigationFor, routeIdentity } from '../src/domain/app-navigation.js';
 const views = await import('../web/admin-workspace-view.js').catch(error => { if (error.code === 'ERR_MODULE_NOT_FOUND') return {}; throw error; });
 const today = await import('../web/admin-today-view.js');
+const evidence = await import('../web/admin-evidence-view.js');
 const source = (await readFile(new URL('../web/owner-console.js', import.meta.url), 'utf8')).replace(/^import .*;\n/gm, '').replace(/^export .*;\n?/gm, '');
-const context = vm.createContext({ document: { querySelector: () => null }, createSupabaseAuth: () => ({}), createCloudOwner: () => ({}), cloudConfig: {}, buildAdminActionInbox, summarizeRecoveryEvidence, ...today, adminViewFor: views.adminViewFor, location: { hash: '' }, window: { addEventListener() {} } });
+const context = vm.createContext({ document: { querySelector: () => null }, createSupabaseAuth: () => ({}), createCloudOwner: () => ({}), cloudConfig: {}, buildAdminActionInbox, summarizeRecoveryEvidence, ...today, ...evidence, adminViewFor: views.adminViewFor, location: { hash: '' }, window: { addEventListener() {} } });
 vm.runInContext(source, context);
 function fixture() {
-  const panels = ['overview', 'snapshot', 'actions', 'users', 'authority', 'learning', 'content', 'integrity', 'source-watch', 'ai', 'health', 'alerts', 'features', 'research'].map(id => ({ dataset: { adminPanel: id }, hidden: false, contains: () => false }));
+  const panels = ['overview', 'snapshot', 'actions', 'users', 'authority', 'learning', 'content', 'integrity', 'source-watch', 'ai', 'health', 'alerts', 'health-more', 'features', 'research'].map(id => ({ dataset: { adminPanel: id }, hidden: false, contains: () => false }));
   const heading = { textContent: '', focus() {} }, status = { hidden: true, innerHTML: '' };
   const app = { dataset: { ownerState: 'loaded' }, ownerDocument: { activeElement: null }, querySelectorAll: () => panels, querySelector: key => key === '.page-heading h1' ? heading : key === '#admin-workspace-status' ? status : null };
   return { app, panels, heading, status, visible: () => panels.filter(panel => !panel.hidden).map(panel => panel.dataset.adminPanel) };
 }
 test('mounted owner tools start hidden rather than flashing the full dashboard', () => {
   const markup = vm.runInContext('dashboardMarkup({})', context);
-  for (const id of ['owner-home', 'admin-content-pipeline', 'owner-users', 'owner-learning', 'owner-content', 'owner-integrity', 'owner-source-watch', 'owner-review-authority', 'owner-ai', 'owner-infrastructure']) {
+  for (const id of ['owner-home', 'admin-content-pipeline', 'owner-users', 'owner-learning', 'owner-content', 'owner-integrity', 'owner-source-watch', 'owner-review-authority', 'owner-ai', 'owner-infrastructure', 'owner-health-more']) {
     assert.match(markup, new RegExp('<section\\b[^>]*id="' + id + '"[^>]*\\bhidden\\b'), id);
   }
 });
@@ -26,7 +27,7 @@ test('Overview, Learner Accounts and Feature Gates show only their own panels', 
   assert.equal(typeof views.applyAdminWorkspace, 'function');
   const h = fixture();
   // ADR-237: a view shows every panel the registry gives it, and nothing else.
-  for (const [hash, expected] of [['', ['overview']], ['#owner-users', ['users']], ['#owner-features', ['features']], ['#owner-infrastructure-alerts', ['health', 'alerts']], ['#research-gate', ['learning', 'research']]]) {
+  for (const [hash, expected] of [['', ['overview']], ['#owner-users', ['users']], ['#owner-features', ['features']], ['#owner-infrastructure-alerts', ['health', 'alerts', 'health-more']], ['#research-gate', ['learning', 'research']]]) {
     views.applyAdminWorkspace(h.app, hash, true);
     assert.deepEqual(h.visible(), expected, hash || 'overview');
   }

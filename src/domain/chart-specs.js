@@ -3,7 +3,7 @@
 // the SVG and the table from the same spec, so the two cannot disagree. A spec uses what the
 // route already computed: calibration's percent and likely range come from ADR-223's code and
 // are never recomputed here.
-import { CALIBRATION_CONTRACT, calibrationProgressSentence } from './answer-calibration.js';
+import { CALIBRATION_CONTRACT, POOLED_CALIBRATION_CONTRACT, calibrationProgressSentence } from './answer-calibration.js';
 import { metric } from './metric-definitions.js';
 
 export const CHART_FORMS = Object.freeze(['dotRange', 'stackedBar', 'columns', 'funnel']);
@@ -191,6 +191,156 @@ export function reviewForecastSpec(forecast) {
     table: {
       columns: [{ label: 'Day' }, { label: 'Reviews', numeric: true }],
       rows: rows.map((r, i) => [i === 0 ? 'Today, ' + dayName(r.id) : dayName(r.id), String(r.value)])
+    }
+  };
+}
+
+// ---- ADR-239: Admin learning evidence, sign-ups and content by subject --------------------------
+
+// Pooled calibration (owner-api /learner-calibration) → dotRange, the same form and axis as a
+// learner's own card. Below 3 contributing learners the route sends no level numbers, so the
+// chart says "Not enough learners yet" and never draws a zero.
+export function pooledCalibrationSpec(pooled) {
+  if (!pooled || pooled.contractId !== POOLED_CALIBRATION_CONTRACT || !Array.isArray(pooled.levels)) return null;
+  const share = metric('calibration.pooled-share-right');
+  const range = metric('calibration.likely-range');
+  const answers = metric('calibration.answers');
+  const rows = pooled.enoughLearners !== true ? [] : pooled.levels.filter((level) => level && level.shown === true && percentRow(level)).map((level) => ({
+    id: String(level.confidence), label: String(level.label), value: level.percent, low: level.likelyLow, high: level.likelyHigh, n: level.answers,
+    readout: `${level.percent}% right (likely ${level.likelyLow}–${level.likelyHigh}%), ${level.label}, ${plural(level.answers, 'answer', 'answers')}`
+  }));
+  const enoughData = rows.length > 0;
+  const learners = count(pooled.learners) ?? 0;
+  const notEnough = pooled.enoughLearners !== true
+    ? `${share.belowMinimum}: ${plural(learners, 'learner has', 'learners have')} 50 or more counted answers, and ${share.minTotal} are needed.`
+    : `${metric('calibration.share-right').belowMinimum} at any confidence level.`;
+  const finding = !enoughData ? '' : rows.length === 1
+    ? `Across ${plural(learners, 'learner', 'learners')}, answers chosen as ${rows[0].label} were right ${rows[0].value}% of the time.`
+    : `Across ${plural(learners, 'learner', 'learners')}, ${rows[0].label} answers were right ${rows[0].value}% of the time and ${rows[rows.length - 1].label} answers ${rows[rows.length - 1].value}%.`;
+  return {
+    id: 'pooled-calibration', form: 'dotRange', title: share.label + ' at each confidence level',
+    finding, enoughData, moreNeeded: 0, notEnough: enoughData ? '' : notEnough,
+    axis: { min: 0, max: 100, ticks: [0, 25, 50, 75, 100], unit: '%' },
+    series: [{ id: 'share', label: share.label, tone: '1' }],
+    rows,
+    table: {
+      columns: [{ label: 'Confidence' }, { label: 'Right', numeric: true }, { label: answers.label, numeric: true }, { label: 'Share right', numeric: true }, { label: range.label, numeric: true }],
+      rows: rows.map((row) => {
+        const level = pooled.levels.find((l) => String(l.confidence) === row.id);
+        return [row.label, String(level.correct), String(row.n), row.value + '%', row.low + '–' + row.high + '%'];
+      })
+    }
+  };
+}
+
+// A share is shown only when its denominator reaches the metric's minimum (20).
+const shareText = (part, whole, min) => (count(part) !== null && count(whole) !== null && whole >= min && whole > 0 ? Math.round((part / whole) * 100) + '%' : '');
+
+// Learner funnel (owner-api /learner-funnel) → funnel: accounts → answered a question → studied on
+// two or more days → back 7+ days later. Steps 2 and 3 are shares of the step before; step 4 is a
+// share of the learners who started 7 or more days ago, and its table row and readout say so.
+export function journeySpec(funnel) {
+  if (!funnel || funnel.contractId !== 'owner-learner-funnel-v1') return null;
+  const keys = ['accounts', 'studiedOnce', 'studiedOnTwoOrMoreDays', 'studiedAgain7DaysAfterFirst', 'eligibleFor7DayReturn'];
+  if (keys.some((k) => count(funnel[k]) === null)) return null;
+  const accounts = metric('journey.accounts');
+  const once = metric('journey.studied-once');
+  const twoDays = metric('journey.two-days');
+  const back = metric('journey.back-after-7-days');
+  const min = once.minN;
+  const eligible = funnel.eligibleFor7DayReturn;
+  const steps = [
+    { id: 'accounts', m: accounts, value: funnel.accounts, share: '', of: '' },
+    { id: 'studied-once', m: once, value: funnel.studiedOnce, share: shareText(funnel.studiedOnce, funnel.accounts, min), of: 'of learner accounts' },
+    { id: 'two-days', m: twoDays, value: funnel.studiedOnTwoOrMoreDays, share: shareText(funnel.studiedOnTwoOrMoreDays, funnel.studiedOnce, min), of: 'of those who answered a question' },
+    { id: 'back-after-7-days', m: back, value: funnel.studiedAgain7DaysAfterFirst, share: shareText(funnel.studiedAgain7DaysAfterFirst, eligible, min), of: `of the ${plural(eligible, 'learner', 'learners')} who started 7+ days ago` }
+  ];
+  const rows = steps.map((s) => ({
+    id: s.id, label: s.m.label, value: s.value, n: s.value, share: s.share,
+    readout: `${s.m.label}: ${s.value}${s.share ? ` (${s.share} ${s.of})` : s.of ? `, ${s.of}` : ''}`
+  }));
+  const enoughData = funnel.accounts >= accounts.minTotal;
+  const finding = !enoughData ? '' : `${plural(funnel.accounts, 'learner account', 'learner accounts')}; ${funnel.studiedOnce} answered a question and ${funnel.studiedAgain7DaysAfterFirst} came back 7 or more days after their first day.`;
+  return {
+    id: 'learner-journey', form: 'funnel', title: 'Learner journey', finding, enoughData, moreNeeded: 0,
+    notEnough: enoughData ? '' : accounts.belowMinimum + '.',
+    series: [{ id: 'learners', label: 'Learners', tone: '1' }],
+    rows,
+    eligibleFor7DayReturn: eligible,
+    table: {
+      columns: [{ label: 'Step' }, { label: 'Learners', numeric: true }, { label: 'Share', numeric: true }, { label: 'Share of' }],
+      rows: steps.map((s) => [s.m.label, String(s.value), s.share || (s.of ? `Shown from ${min}` : ''), s.of])
+    }
+  };
+}
+
+const MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const shortDate = (n) => { const d = new Date(n * 86400000); return `${d.getUTCDate()} ${MONTH[d.getUTCMonth()]}`; };
+const dayNo = (date) => Math.round(Date.parse(date + 'T00:00:00Z') / 86400000);
+
+// Weekly sign-ups (the funnel's weeklySignups, weeks starting Monday in India time; weeks with no
+// sign-up are missing from the route) → columns, one per week, the current week last and labelled.
+export function signupsSpec(funnel) {
+  if (!funnel || funnel.contractId !== 'owner-learner-funnel-v1' || !Array.isArray(funnel.weeklySignups)) return null;
+  const weeks = funnel.weeklySignups;
+  if (weeks.some((w) => !DATE.test(String(w?.weekStart)) || count(Number(w?.signups)) === null)) return null;
+  const m = metric('signups.weekly');
+  const generated = Date.parse(funnel.generatedAt);
+  const today = Number.isFinite(generated) ? Math.floor((generated + 330 * 60000) / 86400000) : null;
+  // 1970-01-01 was a Thursday: day number + 3 mod 7 is 0 on Mondays.
+  const thisWeek = today === null ? null : today - ((today + 3) % 7);
+  const known = new Map(weeks.map((w) => [dayNo(w.weekStart), Number(w.signups)]));
+  const last = thisWeek ?? Math.max(...known.keys());
+  if (!Number.isFinite(last)) return { id: 'weekly-signups', form: 'columns', title: m.label, finding: '', enoughData: false, moreNeeded: 0, notEnough: m.belowMinimum + '.', series: [], rows: [], table: { columns: [], rows: [] } };
+  const first = Math.min(last - 77, ...known.keys());
+  const rows = [];
+  for (let w = first; w <= last; w += 7) {
+    const v = known.get(w) ?? 0;
+    rows.push({ id: new Date(w * 86400000).toISOString().slice(0, 10), label: shortDate(w), value: v, n: v, direct: w === last,
+      readout: `${plural(v, 'sign-up', 'sign-ups')}, week starting ${shortDate(w)}${w === last ? ' (this week)' : ''}` });
+  }
+  const total = rows.reduce((s, r) => s + r.value, 0);
+  const enoughData = total >= m.minTotal;
+  const busiest = rows.reduce((best, r) => (r.value > best.value ? r : best), rows[0]);
+  return {
+    id: 'weekly-signups', form: 'columns', title: m.label,
+    finding: enoughData ? `${plural(total, 'sign-up', 'sign-ups')} in ${plural(rows.length, 'week', 'weeks')}; the most in one week was ${busiest.value}, the week starting ${busiest.label}.` : '',
+    enoughData, moreNeeded: 0, notEnough: enoughData ? '' : m.belowMinimum + '.',
+    series: [{ id: 'signups', label: 'Sign-ups', tone: '1' }], rows, total,
+    table: { columns: [{ label: 'Week starting' }, { label: 'Sign-ups', numeric: true }], rows: rows.map((r) => [r.label + (r.direct ? ' (this week)' : ''), String(r.value)]) }
+  };
+}
+
+// Content by subject (content-coverage bySubject) → stackedBar, one bar per subject, published and
+// not yet published (pending plus staged), largest first. Tones 1 and 2, never right/wrong colours.
+export function subjectContentSpec(bySubject) {
+  if (!Array.isArray(bySubject)) return null;
+  const published = metric('content.published');
+  const waiting = metric('content.not-yet-published');
+  const rows = [];
+  for (const s of bySubject) {
+    const p = count(s?.published); const pend = count(s?.pending); const st = count(s?.staged);
+    if (p === null || pend === null || st === null || typeof s.label !== 'string') return null;
+    const notYet = pend + st;
+    if (!p && !notYet) continue;
+    rows.push({ id: String(s.subject), label: s.label, n: p + notYet, published: p, notYet, pending: pend, staged: st,
+      segments: [{ series: 'published', value: p }, { series: 'not-yet', value: notYet }],
+      readout: `${s.label}: ${p} published, ${notYet} not yet published (${pend} waiting for review, ${st} staged)` });
+  }
+  rows.sort((a, b) => b.n - a.n || a.label.localeCompare(b.label, 'en'));
+  const enoughData = rows.length > 0;
+  const totalPublished = rows.reduce((s, r) => s + r.published, 0);
+  const totalWaiting = rows.reduce((s, r) => s + r.notYet, 0);
+  return {
+    id: 'content-by-subject', form: 'stackedBar', title: 'Questions by subject',
+    finding: enoughData ? `${rows[0].label} has the most questions: ${rows[0].published} published and ${rows[0].notYet} not yet published.` : '',
+    enoughData, moreNeeded: 0, notEnough: enoughData ? '' : published.belowMinimum + '.',
+    series: [{ id: 'published', label: published.label, tone: '1' }, { id: 'not-yet', label: waiting.label, tone: '2' }],
+    rows: rows.map(({ id, label, n, segments, readout }) => ({ id, label, n, segments, readout })),
+    totals: { published: totalPublished, notYetPublished: totalWaiting },
+    table: {
+      columns: [{ label: 'Subject' }, { label: published.label, numeric: true }, { label: 'Waiting for review', numeric: true }, { label: 'Staged', numeric: true }],
+      rows: rows.map((r) => [r.label, String(r.published), String(r.pending), String(r.staged)])
     }
   };
 }

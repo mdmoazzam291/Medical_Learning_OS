@@ -84,3 +84,44 @@ export function calibrationProgressSentence(summary) {
   if (!Number.isInteger(more) || more <= 0) return '';
   return `Answer ${more} more ${more === 1 ? 'question' : 'questions'} with a confidence choice to see how well your confidence matches your results.`;
 }
+
+// ---- ADR-239: calibration across learners (Admin only) ------------------------------------------
+// Runs on per-learner summaries from answerCalibration(), so every ADR-223 rule (first tries,
+// confirmed keys only) holds unchanged. Only learners whose own summary is ready (50 counted
+// answers) contribute; their per-level answers are added and the Wilson range is taken on the
+// pooled counts. No per-learner rows leave this function. Below `minLearners` contributing
+// learners no level numbers are returned at all, so a single learner's results cannot be read off.
+export const POOLED_CALIBRATION_CONTRACT = 'learner-calibration-pooled-v1';
+export const MIN_CONTRIBUTING_LEARNERS = 3;
+
+export function pooledCalibration(summaries, { minLearners = MIN_CONTRIBUTING_LEARNERS, minPerLevel = MIN_ANSWERS_PER_LEVEL } = {}) {
+  const list = (Array.isArray(summaries) ? summaries : []).filter((s) => s && s.contractId === CALIBRATION_CONTRACT);
+  const ready = list.filter((s) => s.ready === true && Number.isInteger(s.counted) && s.counted > 0);
+  const learners = ready.length;
+  const answers = ready.reduce((sum, s) => sum + s.counted, 0);
+  const largest = ready.reduce((max, s) => Math.max(max, s.counted), 0);
+  const enoughLearners = learners >= minLearners;
+  const tally = new Map(CALIBRATION_LEVELS.map((l) => [l.confidence, { answers: 0, correct: 0 }]));
+  for (const s of ready) {
+    for (const level of Array.isArray(s.levels) ? s.levels : []) {
+      const t = tally.get(level?.confidence);
+      if (!t || !Number.isInteger(level.answers) || !Number.isInteger(level.correct)) continue;
+      t.answers += level.answers; t.correct += level.correct;
+    }
+  }
+  const levels = !enoughLearners ? [] : CALIBRATION_LEVELS.map(({ confidence, label }) => {
+    const { answers: n, correct } = tally.get(confidence);
+    const interval = wilsonInterval(correct, n);
+    return { confidence, label, answers: n, correct,
+      percent: n ? pct(correct / n) : null,
+      likelyLow: interval ? pct(interval.low) : null,
+      likelyHigh: interval ? pct(interval.high) : null,
+      shown: n >= minPerLevel };
+  });
+  return { contractId: POOLED_CALIBRATION_CONTRACT, learners, minLearners, enoughLearners,
+    learnersStillBuilding: list.filter((s) => s.ready !== true && Number.isInteger(s.counted) && s.counted > 0).length,
+    answers, largestLearnerShare: answers ? pct(largest / answers) : null,
+    minAnswersPerLearner: MIN_ANSWERS_TOTAL, minPerLevel, levels,
+    firstAttemptsOnly: true, confirmedKeyLevels: [...CONFIRMED_KEY_LEVELS], perLearnerRows: false,
+    scoringAuthority: false, schedulingAuthority: false, recommendationAuthority: false };
+}

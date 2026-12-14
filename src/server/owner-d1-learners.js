@@ -1,11 +1,11 @@
 // owner-api learner administration routes on D1 + the sign-in directory (ADR-167): /dashboard,
-// /access-signals, /learner-funnel, /learners, /learner, /learner-actions and /trace-watermark.
+// /access-signals, /learner-funnel, /learner-calibration (ADR-239), /learners, /learner, /learner-actions and /trace-watermark.
 // Same checks, flows and error codes as the owner-api edge function. deps.signin is the sign-in
 // directory; deps.storageBuckets, deps.edgeHealth and deps.workflowHealth supply the dashboard's
 // external probes (Supabase Storage, the edge health URL, GitHub workflow runs).
 import { accessReview } from '../domain/access-protection.js';
 import { extractWatermarks, watermarkCode } from '../domain/content-watermark.js';
-import { LearnerAdminError, accessSummary, dashboard, accessSignals, learnerFunnel, learnerDetail, learnerSearch, applyThrottle, applyBetaAccess, recordAuthAction } from '../adapters/d1-learner-admin.js';
+import { LearnerAdminError, accessSummary, dashboard, accessSignals, learnerFunnel, learnerCalibration, learnerDetail, learnerSearch, applyThrottle, applyBetaAccess, recordAuthAction } from '../adapters/d1-learner-admin.js';
 import { infrastructureSnapshots } from '../adapters/d1-owner.js';
 
 class LearnerRouteError extends Error { constructor(status, code) { super(code); this.status = status; this.code = code; } }
@@ -50,6 +50,13 @@ export async function learnerRoutes(request, path, deps, auth, now, respond, jso
   if (method === 'GET' && path === '/learner-funnel') {
     if (url.search) fail(400, 'query_not_supported');
     let data; try { data = await learnerFunnel(db, signin, now); } catch { fail(503, 'owner_learner_funnel_unavailable'); }
+    return respond(200, data);
+  }
+
+  // ADR-239: calibration across learners, read-only, computed on read.
+  if (method === 'GET' && path === '/learner-calibration') {
+    if (url.search) fail(400, 'query_not_supported');
+    let data; try { data = await learnerCalibration(db, signin, now); } catch { fail(503, 'owner_learner_calibration_unavailable'); }
     return respond(200, data);
   }
 

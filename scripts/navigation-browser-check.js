@@ -237,6 +237,15 @@ try {
         sheet.insertRule('#mlos-workspace-menu>*,main>*{visibility:hidden}', first + 1);
         return first;
       });
+      // The header (and the menu inside it) slides on a 0.2s transform transition
+      // (ADR-155 collapse). A rect or screenshot taken mid-slide reads a fractional
+      // top (61.76px instead of 62px) and a half-composited blur, so wait for rest.
+      const settleGlass = () => page.waitForFunction(() => document.getAnimations().filter(animation => {
+        const target = animation.effect?.target;
+        return target?.closest?.('.mlos-header, #mlos-workspace-menu');
+      }).every(animation => animation.playState !== 'running')).then(() => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))))
+        .then(() => page.waitForFunction(() => document.getAnimations().filter(animation => animation.effect?.target?.closest?.('.mlos-header, #mlos-workspace-menu')).every(animation => animation.playState !== 'running')));
+      await settleGlass();
       const rect = await page.locator('#mlos-workspace-menu').boundingBox();
       const clip = { x: Math.ceil(rect.x + 30), y: Math.ceil(rect.y + 80), width: 64, height: 64 };
       const pixelContrast = async (bytes, suffix) => {
@@ -254,11 +263,13 @@ try {
           return Math.sqrt(values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / values.length);
         }, { src: url, clip });
       };
+      await settleGlass();
       const frosted = await page.screenshot({ fullPage: false, ...(process.env.SCREENSHOT_DIR ? { path: join(process.env.SCREENSHOT_DIR, 'glass-probe-frosted-' + name + '.png') } : {}) });
       await page.evaluate(first => {
         const sheet = [...document.styleSheets].find(s => s.href?.endsWith('/web/navigation.css'));
         sheet.insertRule('#mlos-workspace-menu{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}', first + 2);
       }, probeRules);
+      await settleGlass();
       const clear = await page.screenshot({ fullPage: false, ...(process.env.SCREENSHOT_DIR ? { path: join(process.env.SCREENSHOT_DIR, 'glass-probe-clear-' + name + '.png') } : {}) });
       const frostedContrast = await pixelContrast(frosted, 'frosted'), clearContrast = await pixelContrast(clear, 'clear');
       await page.evaluate(first => {
@@ -274,7 +285,9 @@ try {
         try {
           await probe.goto(probeUrl);
           const geometry = await probe.locator('#probe').evaluate(node => ({ x: node.getBoundingClientRect().x, y: node.getBoundingClientRect().y, width: innerWidth, blur: getComputedStyle(node).backdropFilter || getComputedStyle(node).webkitBackdropFilter || 'none' }));
-          assert.equal(geometry.width, width); assert.equal(geometry.x, rect.x); assert.equal(geometry.y, rect.y); assert.notEqual(geometry.blur, 'none');
+          // Chrome snaps the probe's fixed left/top to 1/64px layout units, so a
+          // fractional menu position (for example 61.761px) lands at 61.75px.
+          assert.equal(geometry.width, width); assert.ok(Math.abs(geometry.x - rect.x) < 1 / 32, 'probe x ' + geometry.x + ' matches menu x ' + rect.x); assert.ok(Math.abs(geometry.y - rect.y) < 1 / 32, 'probe y ' + geometry.y + ' matches menu y ' + rect.y); assert.notEqual(geometry.blur, 'none');
           const minimalBlur = await pixelContrast(await probe.screenshot({ fullPage: false }), 'minimal-blur');
           await probe.evaluate(() => { const node = document.querySelector('#probe'); node.style.setProperty('backdrop-filter', 'none', 'important'); node.style.setProperty('-webkit-backdrop-filter', 'none', 'important'); });
           assert.equal(await probe.locator('#probe').evaluate(node => getComputedStyle(node).backdropFilter || getComputedStyle(node).webkitBackdropFilter || 'none'), 'none');
@@ -285,7 +298,7 @@ try {
         } finally { await probe.close(); }
       }
       if (!renderingUnavailable) {
-        assert.ok(clearContrast > .04 && frostedContrast < clearContrast * .25, 'Glass actually frosts the backdrop: ' + JSON.stringify({ frostedContrast, clearContrast }));
+        assert.ok(clearContrast > .04 && frostedContrast < clearContrast * .25, 'Glass actually frosts the backdrop: ' + JSON.stringify({ frostedContrast, clearContrast, rect }));
         console.log('GLASS_FROST_VERIFIED', JSON.stringify({ engine, name, frostedContrast, clearContrast }));
       }
       await closeTools(); await go(origin + '/web/workspace.html?master=account&section=preferences');
@@ -645,7 +658,7 @@ try {
     await activate(page.locator('#owner-home .admin-health-strip a').first());
     await page.getByRole('heading', { name: 'System health', exact: true }).waitFor();
     await settleAdmin();
-    assert.deepEqual(await visiblePanels(), await expectedPanels(['health', 'alerts']));
+    assert.deepEqual(await visiblePanels(), await expectedPanels(['health', 'alerts', 'health-more']));
     assert.equal(await page.locator('#owner-learner-query').inputValue(), 'Unsent navigation draft', 'Overview shortcuts retain mounted tool drafts');
     // Audit every Admin workspace in both approved palettes and appearances.
     for (const palette of ['sage_precision', 'lavender_precision']) for (const theme of ['light', 'dark']) {
