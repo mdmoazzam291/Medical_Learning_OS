@@ -715,9 +715,9 @@ try {
       assert.equal(await page.locator('#mlos-local-nav a[href="' + href + '"]').count(), 1, title);
     }
     await go(origin + '/web/admin.html#owner-content');
-    const diagnostics=page.getByRole('navigation',{name:'Content Diagnostics'});
-    await diagnostics.getByRole('link',{name:'Catalog Integrity',exact:true}).waitFor();
-    assert.equal(await diagnostics.getByRole('link',{name:'Source Change Watch',exact:true}).getAttribute('href'),'#owner-source-watch');
+    const diagnostics=page.getByRole('navigation',{name:'Content checks'});
+    await diagnostics.getByRole('link',{name:'Content integrity',exact:true}).waitFor();
+    assert.equal(await diagnostics.getByRole('link',{name:'Source changes',exact:true}).getAttribute('href'),'#owner-source-watch');
     if (await page.evaluate(() => document.body.dataset.rail === 'collapsed')) await openTools();
     const overviewContentGroup = page.locator('#mlos-local-nav details[data-group="admin:content"]');
     if (!(await overviewContentGroup.evaluate(node => node.open))) await activate(overviewContentGroup.locator(':scope > summary'));
