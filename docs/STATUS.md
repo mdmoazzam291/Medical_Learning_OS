@@ -9,6 +9,12 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-14 — CI can run on a self-hosted runner (Claude)
+- GitHub stopped starting Actions jobs on 14 Dec ("recent account payments have failed or your spending limit needs to be increased"), most likely because the private repository's 2,000 free minutes ran out. The owner chose to run CI on their own computer as a self-hosted runner (minutes on self-hosted runners are not charged).
+- `.github/workflows/ci.yml`: `changes`, `main-audit`, `check` and `browser` now run on `${{ vars.MLOS_CI_RUNNER || <the old machine> }}`. With the repository variable `MLOS_CI_RUNNER` unset nothing changes; set to `self-hosted` the four jobs go to the owner's runner. `webkit` stays on `macos-latest` (monthly and manual only). No other workflow changes.
+- Runner needs: Node 22 or 24 available to `actions/setup-node`, bash, and for `browser` the Playwright system libraries (`install --with-deps` uses sudo on Linux). The screenshot upload step (ADR-219) also needs the AWS CLI; without it that step fails and is skipped (`continue-on-error`), so screenshots go missing but the job's result is unchanged.
+- Not verified: no job has run on a self-hosted runner yet (Actions is blocked, and this change is a workflow file, so it needs the owner's go-ahead naming the PR to merge).
+
 ## 2026-12-14 — Admin console shell: view map, side menu, page header, lazy loading (ADR-237, Claude)
 - Data visualisation brief (v2), PR 3, on `feat/admin-shell-map` (from `dc7b1ae`, after #630 merged). One Admin view map (`src/domain/admin-view-registry.js`) in five areas with 14 listed views and four hidden until there is data; every old Admin address still opens its view. Side menu (column ≥1280px, rail 900–1279px, Tools sheet below), page header with purpose, "Updated" and one Refresh; no OWNER ONLY badge. `admin.html` now loads only the shell; Admin modules load per view (static Admin-only code 17.5 KB of 30 KB).
 - Checks: new `tests/admin-shell-map.test.js`; navigation tests updated; `npm test` and `npm run check` pass locally (Node 22). Navigation browser check covers the menu at three widths and every view's panels; layout check adds Admin Overview in sage and lavender with glass, light and dark (CI only; no browser in this workspace).
