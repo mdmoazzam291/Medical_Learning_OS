@@ -696,7 +696,8 @@ try {
     await settleAdmin();
     if (await page.evaluate(() => document.body.dataset.rail === 'collapsed')) await openTools();
     assert.deepEqual(writes, [], 'Admin sidebar actions never change user access or content');
-    for (const [href, title] of [['/web/admin.html', 'Overview'], ['/web/content-import.html', 'Content Intake'], ['/web/review.html', 'Review Workspace'], ['/web/review.html?workspace=references', 'Reference Review'], ['/web/review.html?workspace=rights', 'Source Rights']]) {
+    // ADR-237: one menu entry per view; the reference and rights review queues open from Reviews and reports.
+    for (const [href, title] of [['/web/admin.html', 'Overview'], ['/web/content-import.html', 'Import'], ['/web/review.html', 'Reviews and reports']]) {
       assert.equal(await page.locator('#mlos-local-nav a[href="' + href + '"]').count(), 1, title);
     }
     await go(origin + '/web/admin.html#owner-content');
@@ -709,10 +710,9 @@ try {
     await activate(page.locator('#mlos-local-nav a[href="/web/content-import.html"]'));
     await page.getByRole('heading', { name: 'Import & review', exact: true }).waitFor();
     await page.getByLabel('Import manifest JSON', { exact: true }).fill('Unsent synthetic intake draft');
-    await openTools();
-    const intakeGroup = page.locator('#mlos-local-nav details[data-group="admin:content"]');
-    if (!(await intakeGroup.evaluate(node => node.open))) await activate(intakeGroup.locator(':scope > summary'));
-    await activate(page.locator('#mlos-local-nav a[href="/web/content-import.html#medical-relationships"]'));
+    // ADR-237: Medical relationships is a hidden view (no create route), so it has no menu link; its old
+    // address still opens in place and keeps the unsent intake draft.
+    await page.evaluate(() => { location.hash = '#medical-relationships'; });
     await page.waitForFunction(() => location.hash === '#medical-relationships');
     assert.equal(await page.getByLabel('Import manifest JSON', { exact: true }).inputValue(), 'Unsent synthetic intake draft', 'Relationship shortcut preserves the intake document');
     await page.goBack();
@@ -726,8 +726,8 @@ try {
     const contentGroup = page.locator('#mlos-local-nav details[data-group="admin:content"]');
     if (!(await contentGroup.evaluate(node => node.open))) await activate(contentGroup.locator(':scope > summary'));
     assert.equal(await page.locator('#mlos-local-nav a[href="/web/content-import.html"]').getAttribute('aria-current'), 'page');
-    await activate(page.locator('#mlos-local-nav a[href="/web/review.html?workspace=references"]'));
-    await page.waitForURL('**/web/review?workspace=references');
+    await activate(page.locator('#mlos-local-nav a[href="/web/review.html"]'));
+    await page.waitForURL(url => /\/web\/review(\.html)?$/.test(url.pathname));
     await adminEntry.waitFor({ state: 'attached' });
     if (await page.evaluate(() => document.body.dataset.rail === 'collapsed')) {
       if (width >= 600) assert.equal(await page.locator('#mlos-local-nav details[data-group="admin:content"]').getAttribute('data-active'), 'true');
@@ -735,7 +735,7 @@ try {
     }
     const reviewGroup = page.locator('#mlos-local-nav details[data-group="admin:content"]');
     if (!(await reviewGroup.evaluate(node => node.open))) await activate(reviewGroup.locator(':scope > summary'));
-    assert.equal(await page.locator('#mlos-local-nav a[href="/web/review.html?workspace=references"]').getAttribute('aria-current'), 'page');
+    assert.equal(await page.locator('#mlos-local-nav a[href="/web/review.html"]').getAttribute('aria-current'), 'page');
     await activate(mainNav.getByRole('link', { includeHidden: true, name: 'Study', exact: true }));
     await adminEntry.waitFor({ state: 'attached' });
     await openTools();
