@@ -80,6 +80,8 @@ export const publicFiles = Object.freeze([
   'web/library.css',
   'web/content-import.html',
   'web/content-import.js',
+  'web/admin-nmc-uploads.js',
+  'web/admin-nmc-uploads-boot.js',
   'web/medical-relationship-admin.js',
   'src/domain/content-placement.js',
   'web/content-placement-view.js',
