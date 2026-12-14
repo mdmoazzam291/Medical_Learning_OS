@@ -132,7 +132,14 @@ async function same(label, pgCall, d1Call) {
 }
 const now = () => new Date();
 await same('access summary', () => rpc('select public.owner_admin_access_summary_v1() r'), () => accessSummary(d1, signin, now()));
-const dash = await same('dashboard', () => rpc('select public.owner_admin_dashboard_v1() r'), () => dashboard(d1, signin, now()));
+// ADR-238 adds one D1-only key (content.closedLearnerReports: one triage event closes a report). The retired
+// Supabase function will not change, so the key is checked on its own here and the rest stays exactly equal.
+const dash = await same('dashboard', () => rpc('select public.owner_admin_dashboard_v1() r'), async () => {
+  const out = await dashboard(d1, signin, now());
+  assert.equal(out.content.closedLearnerReports, 1, 'dashboard: closedLearnerReports counts the one fixture triage event');
+  const { closedLearnerReports, ...content } = out.content;
+  return { ...out, content };
+});
 await same('access signals', () => rpc('select public.owner_access_signals_v1() r'), () => accessSignals(d1, signin, now()));
 await same('learner funnel', () => rpc('select public.owner_learner_funnel_v1() r'), () => learnerFunnel(d1, signin, now()));
 for (const u of [L1, L2, L4, A]) await same(`detail ${u.slice(-1)}`, () => rpc('select public.owner_admin_learner_detail_v1($1) r', [u]), () => learnerDetail(d1, signin, u, now()));
