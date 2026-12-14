@@ -137,12 +137,14 @@ try {
     // reports canceled cross-origin fixture reads as access-control errors.
     const go = async url => { await page.waitForLoadState('networkidle'); await page.goto(url); };
     const reload = async () => { await page.waitForLoadState('networkidle'); await page.reload(); };
-    const writes = [], learnerActions = []; let attemptReviewState = "available", admin = true, selectionLibrary = library, selectedIds = null, libraryUnavailable = false, flagsUnavailable = false, alertsUnavailable = false, largeFlags = false, accessStatus = 200, projectionUnavailable = false, projectionDelayed = false, dashboardUnavailable = false, dashboardReads = 0, logoutFails = false;
+    const writes = [], learnerActions = [], nmcUploads = []; let attemptReviewState = "available", admin = true, selectionLibrary = library, selectedIds = null, libraryUnavailable = false, flagsUnavailable = false, alertsUnavailable = false, largeFlags = false, accessStatus = 200, projectionUnavailable = false, projectionDelayed = false, dashboardUnavailable = false, dashboardReads = 0, logoutFails = false;
     await page.route(/^https:\/\/(iyapppmeieqhflnzslao\.supabase\.co|api\.medretica\.com)\//, async route => {
       const req = route.request(), path = new URL(req.url()).pathname;
       const reply = (body, status = 200) => route.fulfill({ status, headers: { 'access-control-allow-origin': origin }, contentType: 'application/json', body: JSON.stringify(body) });
       // ADR-240: the typed-confirmation check records learner actions apart from other writes.
       if (path.endsWith('/owner-api/learner-actions')) { learnerActions.push(JSON.parse(req.postData() || '{}')); return reply({ eventId: 'fixture-audit-event-1' }); }
+      // ADR-241: the NMC uploads on the Import page are recorded apart from other writes.
+      if (req.method() === 'POST' && path.endsWith('/owner-api/nmc-preview/prerequisite-drafts')) { const body = JSON.parse(req.postData() || '{}'); nmcUploads.push(body); return reply({ links: body.links?.length || 0 }); }
       if (req.method() !== 'GET') writes.push(path);
       if (path.endsWith('/auth/v1/logout')) return reply({}, logoutFails ? 503 : 200);
       if (path.endsWith('/auth/v1/user')) return reply(user);
@@ -677,6 +679,12 @@ try {
         await page.getByRole('heading', { level: 1, name: view.label, exact: true }).waitFor();
         await settleAdmin();
         assert.deepEqual(await visiblePanels(), await expectedPanels(view.panels), view.label);
+        // ADR-241: Concept foundation reviews; its upload controls are on the Import page.
+        if (view.id === 'foundation') {
+          await page.locator('#owner-prerequisite-drafts h3').waitFor();
+          assert.equal(await page.locator('#owner-foundation input[type="file"]').count(), 0, 'Concept foundation has no upload controls');
+          assert.equal(await page.locator('#owner-prerequisite-drafts a[href="/web/content-import.html#nmc-uploads"]').count(), 1);
+        }
         assert.deepEqual(await page.evaluate(() => ({ palette: document.documentElement.dataset.palette, theme: document.documentElement.dataset.appearance, overflow: document.documentElement.scrollWidth > innerWidth })), { palette, theme, overflow: false }, view.label + ' ' + palette + ' ' + theme);
         if (process.env.SCREENSHOT_DIR) await page.screenshot({ path: join(process.env.SCREENSHOT_DIR, 'admin-' + view.id + '-' + palette + '-' + theme + '-' + name + '.png'), fullPage: true });
       }
@@ -695,9 +703,25 @@ try {
         await go(origin + destination);
         await adminEntry.waitFor({ state: 'attached' });
         assert.deepEqual(await page.evaluate(() => ({ palette: document.documentElement.dataset.palette, theme: document.documentElement.dataset.appearance, overflow: document.documentElement.scrollWidth > innerWidth })), { palette, theme, overflow: false }, destination);
+        // ADR-241: the NMC uploads show on Import once the server says Admin.
+        if (destination === '/web/content-import.html') {
+          await page.locator('#nmc-uploads').waitFor({ state: 'visible' });
+          assert.equal(await page.locator('#nmc-uploads input[type="file"]').count(), 3, 'three NMC uploads on Import');
+          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'Import with NMC uploads fits ' + palette + ' ' + theme);
+          if (process.env.SCREENSHOT_DIR) await page.locator('#nmc-uploads').screenshot({ path: join(process.env.SCREENSHOT_DIR, 'import-nmc-uploads-' + palette + '-' + theme + '-' + name + '.png') });
+        }
       }
       await go(origin + '/web/admin.html');
       await settleAdmin();
+    }
+    // ADR-241: a prerequisite CSV chosen on Import is sent to the same stage route.
+    if (name === layouts[0][0]) {
+      await go(origin + '/web/content-import.html');
+      await page.locator('#nmc-uploads').waitFor({ state: 'visible' });
+      await page.locator('#nmc-uploads input[data-prq-file]').setInputFiles({ name: 'fixture-links.csv', mimeType: 'text/csv', buffer: Buffer.from('prerequisiteConceptId,conceptId,strength,reason\nfixture-concept-a,fixture-concept-b,essential,Synthetic navigation fixture\n') });
+      await page.locator('#nmc-uploads [data-nmc-status="links"]', { hasText: 'Stored 1 links from fixture-links.csv.' }).waitFor();
+      assert.deepEqual(nmcUploads, [{ links: [{ prerequisiteConceptId: 'fixture-concept-a', conceptId: 'fixture-concept-b', strength: 'essential', reason: 'Synthetic navigation fixture' }], source: 'fixture-links.csv' }]);
+      nmcUploads.length = 0;
     }
     await go(origin + '/web/admin.html');
     await settleAdmin();

@@ -1,7 +1,8 @@
 import {escapeText as e} from './navigation-view.js';
 const DECLARATION='I reviewed these concept identities and classifications. This is not medical review, rights review or learner release.';
 // ADR-193: optional list of batches staged in D1; the pinned batch stays the default choice.
-export const uploadControl='<label>Stage batch files (JSON) <input type="file" accept=".json,application/json" multiple data-batch-file></label>';
+// ADR-241: batch files are staged on the Import page; this panel reviews and accepts them.
+export const importLink='<p><a href="/web/content-import.html#nmc-uploads">Stage batch files on the Import page</a></p>';
 export function stagedPicker(staged=[],chosen=''){
  if(!staged.length)return '';
  return '<label>Batch <select data-batch-choice><option value=""'+(chosen?'':' selected')+'>Pinned batch</option>'+staged.map(x=>'<option value="'+e(x.batchId)+'"'+(x.batchId===chosen?' selected':'')+'>'+e(x.batchId)+(x.acceptedAt?' (accepted)':'')+'</option>').join('')+'</select></label>';
@@ -21,9 +22,9 @@ export function batchReviewMarkup(b=null,message='Load the pending concept batch
  '<form data-batch-accept><label>Review notes (at least 20 characters)<textarea name="reviewNotes" required minlength="20" maxlength="4000" rows="3"></textarea></label>'+
  '<label class="review-attestation"><input type="checkbox" name="attested" required> '+e(DECLARATION)+'</label><button type="submit">Accept batch</button></form>';
 }
-export function mountBatchReview({root,load,accept,identity,list=null,stage=null,window:win=window,uuid=()=>crypto.randomUUID()}){
+export function mountBatchReview({root,load,accept,identity,list=null,window:win=window,uuid=()=>crypto.randomUUID()}){
  let generation=0,disposed=false,batch=null,pending=null,staged=[],chosen='';
- const render=(msg,result)=>{root.innerHTML=batchReviewMarkup(batch,msg,result,(stage?uploadControl:'')+stagedPicker(staged,chosen));};
+ const render=(msg,result)=>{root.innerHTML=batchReviewMarkup(batch,msg,result,importLink+stagedPicker(staged,chosen));};
  async function read(){
   const current=++generation;batch=null;render('Loading concept batch…');
   try{const who=await identity();if(!who)throw new Error();if(list){try{const r=await list();staged=Array.isArray(r?.batches)?r.batches:[];}catch{staged=[];}}const b=await load(chosen||null);if(disposed||current!==generation)return;
@@ -40,8 +41,7 @@ export function mountBatchReview({root,load,accept,identity,list=null,stage=null
   catch(err){if(!disposed&&current===generation)render('Acceptance failed: '+(err?.code||'error')+'. Nothing was accepted; you can retry.');}
  }
  function click(ev){if(ev.target.closest('button')?.hasAttribute('data-batch-load'))return read();}
- async function upload(files){const done=[];for(const f of files){try{const r=await stage(JSON.parse(await f.text()));done.push(f.name+': '+(r?.status==='batch_already_staged'?'already staged':'staged')+' ('+(r?.concepts??'?')+')');}catch(err){done.push(f.name+': not staged ('+(err?.code||err?.message||'error')+')');}}if(disposed)return;batch=null;await read();render(done.join('; '));}
- function change(ev){if(stage&&ev.target.matches('[data-batch-file]')){const files=[...(ev.target.files||[])];if(files.length)return upload(files);return;}if(!ev.target.matches('[data-batch-choice]'))return;chosen=String(ev.target.value||'');pending=null;return read();}
+ function change(ev){if(!ev.target.matches('[data-batch-choice]'))return;chosen=String(ev.target.value||'');pending=null;return read();}
  render();root.addEventListener('click',click);root.addEventListener('submit',submit);root.addEventListener('change',change);
  const clear=()=>{generation++;batch=null;pending=null;render();};
  for(const n of ['storage','pageshow','mlos:access'])win.addEventListener(n,clear);
