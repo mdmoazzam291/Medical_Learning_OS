@@ -107,6 +107,7 @@ export const publicFiles = Object.freeze([
   'web/ui-foundation.css',
   'web/learner-states.js',
   'web/first-run.js',
+  'web/form-fields.js',
   'web/phone-navigation.js',
   'web/study-resume.js',
   'web/fonts/atkinson-hyperlegible-latin-400-normal.woff2',

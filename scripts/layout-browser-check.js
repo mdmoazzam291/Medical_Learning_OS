@@ -362,6 +362,7 @@ const browser = await chromium.launch({ headless: true });
 try {
   const typeCounts = [];
   const iconCounts = [];
+  const fieldCounts = [];
   for (const def of PAGES) {
     const shots = [];
     for (const [name, width, height] of [...SIZES, ...ZOOM_SIZES]) {
@@ -430,6 +431,42 @@ try {
         if (icons.strokes.length) fail(where, 'icon stroke width is not 2: ' + icons.strokes.slice(0, 3).join(', '));
         if (icons.unnamed.length) fail(where, 'icon-only control has no accessible name: ' + icons.unnamed.slice(0, 3).join(', '));
         iconCounts.push(icons.count);
+        // ADR-234 (visual brief 8): one style for text fields, selects, text areas and search: 16px text
+        // (no iPhone zoom), at least 44px tall, 1px border in the muted colour, 8px corners (the header
+        // search keeps its rounded shape), a visible label, and a hint that is not cut off.
+        if (def.signedIn !== false && !zoom) {
+          const fields = await page.evaluate(() => {
+            const shown = el => el.checkVisibility ? el.checkVisibility() : el.getClientRects().length > 0;
+            const skip = 'checkbox,radio,range,file,color,hidden,submit,button,reset,image'.split(',');
+            const all = [...document.querySelectorAll('main input, main select, main textarea, #mlos-navigation input')]
+              .filter(el => shown(el) && !skip.includes(el.type) && !el.closest('#admin-app,.owner-console'));
+            const muted = getComputedStyle(document.body).getPropertyValue('--muted').trim();
+            const probe = document.createElement('span'); probe.style.color = muted; document.body.append(probe);
+            const mutedRgb = getComputedStyle(probe).color; probe.remove();
+            const ctx = document.createElement('canvas').getContext('2d');
+            const name = el => el.tagName.toLowerCase() + (el.id ? '#' + el.id : el.name ? '[name=' + el.name + ']' : '');
+            const bad = [];
+            for (const el of all) {
+              const cs = getComputedStyle(el), box = el.getBoundingClientRect();
+              const search = el.id === 'mlos-global-search';
+              if (parseFloat(cs.fontSize) < 16) bad.push(name(el) + ' text ' + cs.fontSize);
+              if (box.height < (el.tagName === 'TEXTAREA' ? 119.5 : 43.5)) bad.push(name(el) + ' ' + Math.round(box.height) + 'px tall');
+              if (cs.borderTopWidth !== '1px' || cs.borderTopStyle !== 'solid' || cs.borderTopColor !== mutedRgb) bad.push(name(el) + ' border ' + cs.borderTopWidth + ' ' + cs.borderTopStyle + ' ' + cs.borderTopColor + ' (want ' + mutedRgb + ')');
+              if (!search && cs.borderTopLeftRadius !== '8px') bad.push(name(el) + ' corners ' + cs.borderTopLeftRadius);
+              const labelText = label => { const c = label.cloneNode(true); c.querySelectorAll('input,select,textarea,option').forEach(n => n.remove()); return c.textContent.trim(); };
+              const labelled = [...(el.labels || [])].some(l => shown(l) && labelText(l)) || (el.getAttribute('aria-labelledby') || '').split(/\s+/).some(id => { const t = id && document.getElementById(id); return t && shown(t) && t.textContent.trim(); });
+              if (!labelled && !search) bad.push(name(el) + ' has no visible label');
+              if (el.placeholder && el.tagName !== 'TEXTAREA') {
+                ctx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+                const room = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+                if (ctx.measureText(el.placeholder).width > room + 1) bad.push(name(el) + ' hint "' + el.placeholder + '" is cut off (' + Math.round(ctx.measureText(el.placeholder).width) + ' > ' + Math.round(room) + 'px)');
+              }
+            }
+            return { count: all.length, bad };
+          });
+          if (fields.bad.length) fail(where, 'form field style (ADR-234): ' + fields.bad.slice(0, 4).join('; '));
+          fieldCounts.push(fields.count);
+        }
         if (def.signedIn !== false && !zoom) {
           const nav = await navigationShape(page);
           row.nav = nav;
@@ -591,6 +628,8 @@ try {
   if (!typeCounts.length) fail('ADR-230 type audit', 'ran on no page');
   console.log('ADR-230 type audit: ' + typeCounts.length + ' page loads, at most ' + Math.max(...typeCounts) + ' small-capital labels on one page');
   if (!iconCounts.length || Math.max(...iconCounts) === 0) fail('ADR-231 icon audit', 'saw no icons');
+  if (!fieldCounts.length || Math.max(...fieldCounts) === 0) fail('ADR-234 field audit', 'saw no form fields');
+  console.log('ADR-234 field audit: ' + fieldCounts.length + ' page loads, up to ' + Math.max(...fieldCounts) + ' fields on one page');
   console.log('ADR-231 icon audit: ' + iconCounts.length + ' page loads, up to ' + Math.max(...iconCounts) + ' icons on one page');
 
   // ADR-232: the first run on Home. Three screens, skippable, never shown again once done or skipped;
@@ -668,6 +707,51 @@ try {
     }
     await context.close();
   }
+
+  // ADR-234: error text under the field. In NeuralVault, saving an empty note and searching with one
+  // letter show the message under the field (not the browser bubble), mark the field invalid, link the
+  // message to it and put focus on it; typing a valid value clears the message. Phone and desktop.
+  for (const [name, width, height] of [['phone', 390, 844], ['desktop', 1440, 900]]) {
+    const where = 'field errors (ADR-234) @ ' + name;
+    const context = await browser.newContext({ viewport: { width, height }, hasTouch: width < 900 });
+    await context.addInitScript(signedIn);
+    const page = await context.newPage();
+    await routeApi(page, { answered: false });
+    try {
+      await page.goto(origin + '/web/vault.html?concept=' + encodeURIComponent(conceptId));
+      await page.getByRole('heading', { name: concepts[0].label, exact: true }).waitFor();
+      const errorFor = selector => page.evaluate(sel => {
+        const field = document.querySelector(sel);
+        const id = (field.getAttribute('aria-describedby') || '').split(/\s+/).find(x => x.startsWith('field-error-'));
+        const note = id && document.getElementById(id);
+        const fb = field.getBoundingClientRect(), nb = note?.getBoundingClientRect();
+        return { invalid: field.getAttribute('aria-invalid'), text: note?.textContent || '', below: !!nb && nb.top >= fb.bottom - 1, focused: document.activeElement === field, color: note ? getComputedStyle(note).color : '' };
+      }, selector);
+      const note = '#create-note-form textarea[name=bodyMarkdown]';
+      await page.locator('#create-note-form').getByRole('button', { name: 'Save note', exact: true }).click();
+      let state = await errorFor(note);
+      if (state.invalid !== 'true' || state.text !== 'This can’t be empty.' || !state.below || !state.focused) fail(where, 'empty note: ' + JSON.stringify(state));
+      await page.screenshot({ path: join(outDir, 'field-error-' + name + '.png') });
+      await page.locator(note).fill('Synthetic cue.');
+      state = await errorFor(note);
+      if (state.invalid !== null || state.text) fail(where, 'the note message should clear once the field has text: ' + JSON.stringify(state));
+      const browse = page.locator('#vault-concept-browser');
+      if (!(await browse.evaluate(d => d.open))) await browse.locator('summary').click();
+      const search = '#vault-search-form input[name=q]';
+      await page.locator(search).fill('a');
+      await page.locator('#vault-search-form').getByRole('button', { name: 'Search', exact: true }).click();
+      state = await errorFor(search);
+      if (state.invalid !== 'true' || state.text !== 'Use at least 2 characters.' || !state.below || !state.focused) fail(where, 'one-letter search: ' + JSON.stringify(state));
+      await page.locator(search).fill('ab');
+      state = await errorFor(search);
+      if (state.invalid !== null) fail(where, 'the search message should clear at two letters');
+    } catch (error) {
+      fail(where, error.message.split('\n')[0]);
+      await page.screenshot({ path: join(outDir, 'failed-field-error-' + name + '.png') }).catch(() => {});
+    }
+    await context.close();
+  }
+  console.log('ADR-234 field error audit: NeuralVault note and search, phone and desktop, message under the field, focus, cleared on edit');
 
   // ADR-216: a Study image fits the question column on a phone and opens larger, from the image
   // itself and from its "Open image larger" button, and closes with Close and with Escape.
@@ -991,4 +1075,4 @@ if (failures.length) {
   console.error('Layout check failed:\n- ' + failures.join('\n- '));
   process.exit(1);
 }
-console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study (2 options) and Exam (3 options) above the fold at 844×390, formatted explanations with a sideways-scrolling table and an Other options list (ADR-227), pressed/focus/disabled/busy states, answer reveal and Vault selected bar (ADR-228), text contrast in sage and lavender, light and dark, with theme-color following the header (ADR-229), one h1 and ordered headings, page-header-only small capitals, fixed-width changing numbers and the learner page header (ADR-230), icons at 16/20/24px with names on icon-only controls (ADR-231), shared empty states, the Library start state and the first run on Home (ADR-232), manifest shortcuts, install screenshots and the iOS status bar tag (ADR-233), Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);
+console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study (2 options) and Exam (3 options) above the fold at 844×390, formatted explanations with a sideways-scrolling table and an Other options list (ADR-227), pressed/focus/disabled/busy states, answer reveal and Vault selected bar (ADR-228), text contrast in sage and lavender, light and dark, with theme-color following the header (ADR-229), one h1 and ordered headings, page-header-only small capitals, fixed-width changing numbers and the learner page header (ADR-230), icons at 16/20/24px with names on icon-only controls (ADR-231), shared empty states, the Library start state and the first run on Home (ADR-232), manifest shortcuts, install screenshots and the iOS status bar tag (ADR-233), one form field style with error text under the field (ADR-234), Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);

@@ -79,7 +79,7 @@ test('Library start state: no idle tabs or save button, concept search inside th
   const start = workspaceFrame({ library, view: 'overview', filters: {}, options: {} }, '');
   assert.doesNotMatch(start, /role="tablist"/);
   assert.doesNotMatch(start, /Save this concept view/);
-  assert.match(start, /class="panel state-block state-block-empty cw-start"[^>]*><h3>Choose a concept to begin\.<\/h3>.*<form class="state-block-search" data-cw-search="start">/);
+  assert.match(start, /class="panel state-block state-block-empty cw-start"[^>]*><h3>Choose a concept to begin\.<\/h3>.*<form class="state-block-search" data-cw-search="start" data-field-errors>/);
   const searched = workspaceFrame({ library, view: 'overview', filters: {}, options: {} }, '', { explorerSearch: 'Alias Alpha' });
   assert.match(searched, /<ul class="state-block-results"><li><a href="[^"]*concept=a[^"]*">Alpha<\/a><\/li><\/ul>/);
   assert.match(workspaceFrame({ library, view: 'overview', filters: {}, options: {} }, '', { explorerSearch: 'zzz' }), /No concepts match “zzz”/);

@@ -71,7 +71,7 @@ export function firstRunMarkup(run, { today = '', study = {} } = {}) {
   }
   const options = (list, selected) => list.map(([id, label]) => '<option value="' + id + '"' + (selected === id ? ' selected' : '') + '>' + escape(label) + '</option>').join('');
   return frame(1, 'Set your exam and date', 'Two questions so your next step fits your exam. You can change both later in Account.',
-    '<form id="first-run-goal" class="first-run-form">' +
+    '<form id="first-run-goal" class="first-run-form" data-field-errors>' +
     '<div class="first-run-field"><label for="first-run-exam">Exam</label><select id="first-run-exam" name="preparationGoal"' + (run.saving ? ' disabled' : '') + '>' + options(GOALS, run.goal) + '</select></div>' +
     '<div class="first-run-field"><label for="first-run-primary">If preparing for both, which comes first?</label><select id="first-run-primary" name="primaryGoal"' + (run.saving ? ' disabled' : '') + '>' + options(GOALS.slice(1), run.primary) + '</select></div>' +
     '<div class="first-run-field"><label for="first-run-date">Exam date (optional)</label><input id="first-run-date" type="date" name="targetDate"' + (today ? ' min="' + escape(today) + '"' : '') + ' value="' + escape(run.targetDate) + '"' + (run.saving ? ' disabled' : '') + '></div>' +
