@@ -2,18 +2,21 @@ import { createSupabaseAuth } from '/src/adapters/supabase-auth.js';
 import { createCloudOwner } from '/src/adapters/cloud-owner.js';
 import { cloudConfig } from '/web/cloud-config.js';
 import { errorMonitor } from '/web/monitoring.js';
-import { overviewMarkup, pipelineMarkup, stat, statusToken, providerLevel, providerWord, NOT_AVAILABLE } from '/web/admin-today-view.js';
+import { overviewMarkup, pipelineMarkup } from '/web/admin-today-view.js';
 import { adminViewFor } from '/web/admin-workspace-view.js';
 import { systemHealthMarkup } from '/web/admin-evidence-view.js';
 import { buildNeedsYouNow } from '/src/domain/admin-pipeline.js';
 import '/web/admin-tables.js';
-import { typedConfirmField, checkTypedConfirm, SERVER_PHRASES, auditReceiptMarkup, auditChanged } from '/web/admin-confirm.js';
+import { checkTypedConfirm, SERVER_PHRASES, auditReceiptMarkup, auditChanged } from '/web/admin-confirm.js';
+// ADR-242: markup and formatting live in three modules; this file keeps loading, state and events.
+import { escape, number, dateTime, metric, statusPills, recentUsers, reviewGrantRows, infrastructureRows } from '/web/owner-console-format.js';
+import { learnerSearchResults, learnerDetailMarkup } from '/web/owner-learner-admin-view.js';
+import { integrityMarkup, sourceWatchMarkup } from '/web/owner-content-checks-view.js';
 
 const app = document.querySelector('#admin-app');
 const notice = document.querySelector('#notice');
 const auth = createSupabaseAuth({ ...cloudConfig });
 const owner = createCloudOwner({ ...cloudConfig, auth });
-const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let loading = false;
 let lastDashboard = null;
 let latestAlerts = null;
@@ -26,103 +29,6 @@ function announce(message) {
   if (!notice) return;
   notice.textContent = message;
   notice.hidden = false;
-}
-
-function number(value) {
-  const n = Number(value);
-  return value !== null && value !== undefined && value !== '' && Number.isFinite(n) ? new Intl.NumberFormat().format(n) : NOT_AVAILABLE;
-}
-
-function dateTime(value) {
-  if (!value) return 'Never';
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return 'Unknown';
-  return date.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
-}
-
-function bytes(value) {
-  const n = Number(value);
-  if (value === null || value === undefined || value === '' || !Number.isFinite(n) || n < 0) return NOT_AVAILABLE;
-  if (n < 1024) return `${n} B`;
-  if (n < 1024 ** 2) return `${(n / 1024).toFixed(1)} KB`;
-  if (n < 1024 ** 3) return `${(n / 1024 ** 2).toFixed(1)} MB`;
-  return `${(n / 1024 ** 3).toFixed(2)} GB`;
-}
-
-// ADR-238: compact stats; a missing value reads "Not available" with the reason.
-function metric(label, value, detail = '') {
-  return stat(label, value, detail);
-}
-
-function statusPills(map) {
-  const entries = Object.entries(map || {});
-  if (!entries.length) return '<span class="badge">No data yet</span>';
-  return entries.map(([key, value]) => `<span class="badge">${escape(key.replaceAll('_', ' '))}: ${number(value)}</span>`).join(' ');
-}
-
-function recentUsers(users) {
-  if (!Array.isArray(users) || !users.length) return '<p class="muted">No learner identities yet.</p>';
-  return `<div class="owner-table-wrap"><table class="owner-table"><thead><tr><th>Learner</th><th>Created</th><th>Last sign-in</th><th>Providers</th></tr></thead><tbody>${users.map(user => `<tr><td><strong>${escape(user.email || 'No email')}</strong><small>${escape(user.id || '')}</small></td><td>${escape(dateTime(user.createdAt))}</td><td>${escape(dateTime(user.lastSignInAt))}</td><td>${escape(Array.isArray(user.providers) ? user.providers.join(', ') : 'Not available')}</td></tr>`).join('')}</tbody></table></div>`;
-}
-
-function reviewGrantRows(reviewAuthority) {
-  const grants = Array.isArray(reviewAuthority?.grants) ? reviewAuthority.grants : [];
-  if (!grants.length) return '<p class="muted">No human-review grants are currently recorded for the owner account.</p>';
-  return `<div class="owner-grants">${grants.map(grant => `<div class="owner-grant"><div><strong>${escape(grant.reviewKind)}</strong><span class="badge">${grant.active === true ? 'Active, temporary' : 'Expired'}</span></div><p>Granted ${escape(dateTime(grant.grantedAt))}<br>Expires ${escape(dateTime(grant.expiresAt))}</p></div>`).join('')}</div>`;
-}
-
-// ADR-238: each provider shows a status token (icon and word), not a coloured dot.
-function infraCard(name, provider, detail) {
-  const status = provider?.status || null;
-  return `<article><div><strong>${escape(name)}</strong>${statusToken(providerLevel(status), providerWord(status))}${detail ? `<small>${escape(detail)}</small>` : ''}</div></article>`;
-}
-
-function infrastructureRows(infra) {
-  const storage = infra?.supabaseStorage || {};
-  const edge = infra?.cloudflare || {};
-  const r2 = infra?.r2 || {};
-  const resend = infra?.resend || {};
-  const sentry = infra?.sentry || {};
-  const resendMetrics = resend.metrics || {};
-  const r2Detail = r2.backup?.updatedAt ? `backup ${dateTime(r2.backup.updatedAt)}` : 'backup workflow unavailable';
-  const resendDetail = resend.observedAt ? `${number(resendMetrics.monthlyUsed)} / ${number(resendMetrics.monthlyLimit)} monthly · observed ${dateTime(resend.observedAt)}` : 'no recent connector snapshot';
-  const sentryDetail = sentry.metrics?.readTelemetryConnected === true ? 'read telemetry connected' : sentry.metrics?.clientSdkConfigured === true ? 'SDK configured · read token not connected' : 'not connected';
-  return `<div class="owner-health-grid">
-    ${infraCard('Database', { status: infra?.database === 'healthy' ? 'healthy' : infra?.database ? 'degraded' : null }, `${bytes(infra?.databaseBytes)} stored`)}
-    ${infraCard('Admin API', infra?.ownerApi || {}, infra?.ownerApi?.version ? `Version ${infra.ownerApi.version}` : '')}
-    ${infraCard('Supabase Storage', storage, `${number(storage.bucketCount)} buckets`)}
-    ${infraCard('Cloudflare edge', edge, edge.latencyMs != null ? `${number(edge.latencyMs)} ms probe` : 'live health probe')}
-    ${infraCard('R2 backup system', r2, r2Detail)}
-    ${infraCard('Resend', resend, resendDetail)}
-    ${infraCard('Sentry', sentry, sentryDetail)}
-  </div>`;
-}
-
-function learnerSearchResults(learners) {
-  if (!learners.length) return '<p class="muted">No matching learner identity.</p>';
-  return `<div class="owner-search-results">${learners.map(learner => `<article><div><strong>${escape(learner.email || 'No email')}</strong>${learner.isAdmin === true ? '<span class="badge">Owner</span>' : ''}${learner.betaActive === true ? '<span class="badge">Beta</span>' : ''}${learner.isSuspended === true ? '<span class="badge">Suspended</span>' : ''}</div><p>${escape(learner.id || '')}</p><small>Created ${escape(dateTime(learner.createdAt))} · last sign-in ${escape(dateTime(learner.lastSignInAt))}</small><p><button class="secondary" type="button" data-owner-learner-id="${escape(learner.id || '')}">Manage learner</button></p></article>`).join('')}</div>`;
-}
-
-// ADR-240: the owner types the learner's email (or ID when there is no email) to confirm.
-function actionForm(action, title, confirmTarget, extra = '') {
-  return `<form class="owner-action-form" data-action="${escape(action)}" data-field-errors><h4>${escape(title)}</h4>${extra}<label>Reason<textarea name="reason" minlength="10" maxlength="1000" required placeholder="Why is this change necessary?"></textarea></label>${typedConfirmField(confirmTarget.value, confirmTarget.what)}<button class="${action === 'suspend' || action === 'revoke_beta' || action === 'throttle' ? 'secondary' : 'primary'}" type="submit">${escape(title)}</button></form>`;
-}
-
-function learnerDetailMarkup(payload) {
-  const learner = payload?.learner || {};
-  const audit = Array.isArray(payload?.audit) ? payload.audit : [];
-  const ownerProtected = learner.isAdmin === true;
-  const target = learner.email ? { value: learner.email, what: "the learner's email" } : { value: learner.id || '', what: "the learner's ID" };
-  const betaExtra = '<label>Beta access until<input name="betaAccessUntil" type="datetime-local" required></label>';
-  const suspendExtra = '<label>Suspension duration<select name="suspensionHours" required><option value="24">24 hours</option><option value="168">7 days</option><option value="720">30 days</option><option value="8760">1 year</option></select></label>';
-  const throttleExtra = '<label>Throttle for<select name="throttleHours" required><option value="24">24 hours</option><option value="168">7 days</option><option value="720">30 days</option></select></label><label>New limit<select name="throttleFactor" required><option value="5">1/5 of normal</option><option value="10" selected>1/10 of normal</option><option value="50">1/50 of normal</option></select></label>';
-  const actions = ownerProtected
-    ? '<div class="review-packet"><strong>Owner account protected</strong><p class="muted">The singleton owner cannot be beta-mutated, suspended, restored or throttled through learner administration.</p></div>'
-    : `<div class="owner-action-grid">${actionForm('grant_beta','Grant beta access',target,betaExtra)}${actionForm('revoke_beta','Revoke beta access',target)}${actionForm('suspend','Suspend account',target,suspendExtra)}${actionForm('restore','Restore account',target)}${actionForm('throttle','Throttle requests',target,throttleExtra)}${actionForm('unthrottle','Remove throttle',target)}</div>`;
-  const history = audit.length
-    ? `<div class="owner-audit-list">${audit.map(event => `<article><div><strong>${escape(event.action || '')}</strong><span>${escape(dateTime(event.createdAt))}</span></div><p>${escape(event.reason || '')}</p></article>`).join('')}</div>`
-    : '<p class="muted">No owner administration events for this learner.</p>';
-  return `<div class="owner-learner-detail" data-learner-id="${escape(learner.id || '')}"><div class="section-heading"><div><h3>${escape(learner.email || learner.id || 'Learner')}</h3><p>${escape(learner.id || '')}</p></div><div>${learner.betaActive === true ? '<span class="badge">Beta access</span>' : '<span class="badge">Standard access</span>'} ${learner.isSuspended === true ? '<span class="badge">Suspended</span>' : '<span class="badge">Can sign in</span>'}</div></div><div class="owner-metrics">${metric('Beta until', learner.betaActive ? dateTime(learner.betaAccessUntil) : 'None')}${metric('Suspended until', learner.isSuspended ? dateTime(learner.bannedUntil) : 'No')}${metric('Last sign-in', dateTime(learner.lastSignInAt))}</div>${actions}<h4>History</h4>${history}</div>`;
 }
 
 function refreshToday() {
@@ -149,53 +55,6 @@ async function loadPipeline() {
   } finally { pipelineLoading = false; refreshToday(); }
 }
 
-const INTEGRITY_LABELS = {
-  canonical_answer_conflict: 'Answer conflict in an exact question family',
-  canonical_duplicate_family: 'Distinct canonical IDs contain the same stem and options',
-  multiple_published_versions: 'More than one published version for a canonical question',
-  missing_question_concept: 'Question refers to an absent concept',
-  missing_question_source: 'Question refers to an absent source',
-  missing_note_concept: 'Note refers to an absent concept',
-  missing_note_source: 'Note refers to an absent source',
-  missing_note_link_target: 'Note link refers to an absent note version',
-  missing_question_link_target: 'Note link refers to an absent question',
-  published_note_without_question: 'Published note has no linked canonical question',
-  stale_question_graph_binding: 'Question graph metadata targets an older version',
-  orphan_question_metadata: 'Question metadata has no canonical question',
-  orphan_concept_metadata: 'Concept metadata has no canonical concept',
-  repeated_pyq_occurrence: 'Same exam, year and session declared repeatedly'
-};
-function integrityMarkup(report) {
-  if (report?.contractId !== 'owner-catalog-integrity-v1' || report?.scanComplete !== true ||
-      report?.evidenceScope !== 'structural_only' || report?.clinicalAccuracyVerified !== false ||
-      report?.rightsVerified !== false || !Array.isArray(report?.findings)) {
-    return '<p class="muted">Incomplete or unexpected integrity contract. No audit findings can be trusted.</p>';
-  }
-  const x = report.totals || {};
-  const rows = report.findings.map(f =>
-    '<tr><td>' + escape(String(f.severity || 'unknown')) + '</td><td><strong>' +
-    escape(INTEGRITY_LABELS[f.code] || String(f.code || 'unknown').replaceAll('_', ' ')) +
-    '</strong><small>' + escape(f.code || '') + '</small></td><td>' +
-    escape(f.entityType || '') + '</td><td><code>' + escape(f.entityId || '') +
-    '</code></td><td>' + escape(Array.isArray(f.relatedIds) ? f.relatedIds.join(', ') : '') +
-    '</td></tr>').join('');
-  return '<p class="muted">Content version ' + escape(report.catalogVersion) + ' · scanned ' +
-    escape(report.observedAt || 'unknown time') + ' · complete structural scan: yes</p>' +
-    '<div class="owner-metrics">' +
-    metric('Questions', number(x.questions)) + metric('Concepts', number(x.concepts)) +
-    metric('Sources', number(x.sources)) + metric('Notes', number(x.notes)) +
-    metric('Graph edges', number(x.noteQuestionLinks)) + metric('Findings', number(report.findingCount)) +
-    '</div>' + (report.emptyCatalog
-      ? '<p>No canonical catalog content exists to assess yet. This is not proof of future-content quality.</p>'
-      : report.findingCount === 0
-        ? '<p>No structural inconsistencies detected within this snapshot. Medical accuracy, rights and contextual equivalence are not assessed.</p>'
-        : '<p><strong>' + number(report.findingCount) +
-          ' structural findings require investigation.</strong> Review exact IDs before considering repairs; nothing is changed automatically.</p>') +
-    (rows ? '<div class="owner-table-wrap"><table class="owner-table"><thead><tr><th>Severity</th><th>Finding</th><th>Entity</th><th>ID</th><th>Related IDs</th></tr></thead><tbody>' +
-      rows + '</tbody></table></div>' : '') +
-    (report.findingsTruncated ? '<p class="muted">Only the first finding samples are shown. Totals include the complete bounded scan.</p>' : '') +
-    '<p class="muted">Snapshot limitation: the content version is rechecked, but metadata and note tables are read separately, not in one database transaction. A changing catalog should be re-audited. Clinical correctness, source licensing and semantic duplicates still require independent human review.</p>';
-}
 async function runContentIntegrity() {
   const output = app?.querySelector('#owner-integrity-results');
   const button = app?.querySelector('[data-owner-integrity-run]');
@@ -214,70 +73,6 @@ async function runContentIntegrity() {
   }
 }
 
-
-function sourceWatchMarkup(report) {
-  if (report?.contractId !== 'owner-medical-source-watch-v1' ||
-      report?.scope !== 'owner_submitted_evidence_only' ||
-      report?.automatedWebChecks !== false ||
-      report?.medicalUpdateVerified !== false ||
-      report?.clinicalApprovalGranted !== false || !Array.isArray(report.sources)) {
-    return '<p class="muted">Unrecognized source-watch evidence contract. No findings can be trusted.</p>';
-  }
-  const statuses = {
-    possible_retirement: 'Possible source retirement',
-    possible_version_change: 'Possible version change',
-    not_monitored: 'No source sighting recorded'
-  };
-  const impact = (title, ids) => ids?.length
-    ? '<div><strong>' + escape(title) + ' (' + number(ids.length) + ')</strong><small>' + escape(ids.join(', ')) + '</small></div>'
-    : '';
-  const rows = report.sources.map(source => {
-    const a = source.affected || {}, o = source.sighting;
-    return '<article class="owner-status-block"><div class="section-heading"><div><strong>' +
-      escape(source.title || source.sourceId) + '</strong><p class="muted">Source ID ' +
-      escape(source.sourceId) + ' · cited version ' + escape(source.citedVersion) +
-      '</p></div><span class="badge">' + escape(statuses[source.status] || 'Status unavailable') +
-      '</span></div><p class="muted">Directly referenced published and in-review items: ' +
-      number(source.affectedCount) + '</p>' +
-      (o ? '<p>Owner-submitted evidence: ' + escape(o.observedVersion || 'Possible retirement') +
-        ' · recorded ' + escape(dateTime(o.recordedAt)) + '</p><p>' +
-        escape(o.evidenceNote) + '</p><p class="muted">Evidence URL: ' +
-        escape(o.evidenceUrl) + '</p>' : '') +
-      '<div class="owner-source-impact">' +
-      impact('Published question versions', a.publishedQuestionVersions) +
-      impact('In-review question versions', a.inReviewQuestionVersions) +
-      impact('Published note versions', a.publishedNoteVersions) +
-      impact('In-review note versions', a.inReviewNoteVersions) +
-      '</div></article>';
-  }).join('');
-  const options = report.sources.map(src => '<option value="' + escape(src.sourceId) +
-    '">' + escape(src.title || src.sourceId) + ' (' + escape(src.sourceId) + ', cited ' +
-    escape(src.citedVersion) + ')</option>').join('');
-  const form = report.sources.length ? `
-    <form id="owner-source-sighting-form" class="owner-source-form">
-      <h3>Record a possible reference change</h3>
-      <p class="muted">This saves a timestamped owner observation, not independent proof that a medical guideline changed. Use the exact reference and provide externally reviewable evidence.</p>
-      <label>Canonical source<select name="sourceId" required>${options}</select></label>
-      <label>Evidence type<select name="kind" required>
-        <option value="version_seen">Different version observed</option>
-        <option value="source_retired">Possible source retirement</option>
-      </select></label>
-      <label>Observed version (leave empty for possible retirement)<input name="observedVersion" maxlength="300" placeholder="Exact edition, revision identifier or date"></label>
-      <label>Source evidence URL (HTTPS)<input name="evidenceUrl" type="url" pattern="https://.*" maxlength="2000" required placeholder="https://official-source.example/..."></label>
-      <label>Evidence and why this matters<textarea name="evidenceNote" minlength="20" maxlength="2000" required placeholder="Describe the exact revision or retirement evidence."></textarea></label>
-      <button class="secondary" type="submit">Save evidence sighting</button>
-    </form>` : '<p class="muted">No canonical sources are present. New PYQ/content imports must pass the existing review process first.</p>';
-  return '<span data-watch-catalog-version="' + escape(report.catalogVersion) +
-    '" hidden></span><p class="muted">Content version ' + escape(report.catalogVersion) +
-    ' · source records ' + number(report.sourceCount) +
-    ' · sources with owner sightings ' + number(report.sourcesWithSightings) +
-    ' · with affected content awaiting independent verification ' + number(report.pendingVerification) +
-    '</p><p class="muted">No automatic website checks have run. Neither observed versions nor their effect on medical truth have been independently confirmed. Older sightings for superseded source versions are not active alerts.</p>' +
-    (report.unmatchedHistoricalSightings
-      ? '<p class="muted">Historical sightings excluded by current source identity/version: ' +
-        number(report.unmatchedHistoricalSightings) + '.</p>' : '') + rows + form +
-    '<p class="muted">Use Reference Review for actual medical evaluation. Source-rights decisions and content publication remain separate human gates.</p>';
-}
 async function runSourceWatch() {
   const output = app?.querySelector('#owner-source-watch-results');
   const button = app?.querySelector('[data-owner-source-watch-run]');
@@ -420,7 +215,6 @@ function dashboardMarkup(data) {
     </section>
   </section>`;
 }
-
 
 function mountDashboard(data) {
   const main = app?.querySelector('.workspace main#main');

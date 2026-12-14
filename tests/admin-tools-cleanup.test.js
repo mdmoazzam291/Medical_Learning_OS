@@ -13,6 +13,9 @@ import { matchViews, learnerOptions, optionsMarkup } from '../web/admin-jump.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = file => readFileSync(join(root, file), 'utf8');
+// ADR-242: the owner console is owner-console.js plus the three markup modules it imports.
+const OWNER_CONSOLE = ['web/owner-console.js', 'web/owner-console-format.js', 'web/owner-learner-admin-view.js', 'web/owner-content-checks-view.js'];
+const readOwnerConsole = () => OWNER_CONSOLE.map(read).join('\n');
 
 test('typed confirmation matches the learner email or gate name, ignoring case and outer spaces', () => {
   assert.equal(typedMatches(' Learner@Example.invalid ', 'learner@example.invalid'), true);
@@ -32,7 +35,7 @@ test('the page sends the same fixed phrases the server checks, so server checks 
     assert.match(learners, new RegExp(action + ": '" + SERVER_PHRASES[action] + "'"), action);
   }
   assert.match(read('src/server/owner-d1-reports.js'), new RegExp("!== '" + SERVER_PHRASES.set_feature_audience + "'"));
-  const owner = read('web/owner-console.js'), gates = read('web/owner-v3-console.js');
+  const owner = readOwnerConsole(), gates = read('web/owner-v3-console.js');
   // The typed check runs before any request, and the reason field stays.
   assert.ok(owner.indexOf('checkTypedConfirm(actionFormElement)') < owner.indexOf('owner.learnerAction({'));
   assert.ok(gates.indexOf('checkTypedConfirm(form)') < gates.indexOf("request('/feature-flags', {"));
@@ -121,13 +124,16 @@ test('ADR-240: on Admin pages Ctrl+K belongs to Jump to, not the header search',
 
 test('ADR-240: the Admin shell click handler leaves the learner action forms to submit', () => {
   const admin = read('web/admin.js');
-  const shellActions = [...admin.matchAll(/data-action="([a-z-]+)"/g)].map(m => m[1]);
+  // ADR-242: the shell's buttons are drawn by admin.js and the two markup modules it imports.
+  const shellMarkup = ['web/admin.js', 'web/admin-research-view.js', 'web/admin-mfa-view.js'].map(read).join('\n');
+  const shellActions = [...new Set([...shellMarkup.matchAll(/data-action="([a-z-]+)"/g)].map(m => m[1]))];
+  assert.deepEqual(shellActions.sort(), ['mfa-cancel', 'mfa-remove', 'mfa-setup', 'reload']);
   const listed = admin.match(/const ADMIN_SHELL_ACTIONS = new Set\(\[([^\]]*)\]\)/);
   assert.ok(listed, 'admin.js lists the actions it handles');
   const handled = [...listed[1].matchAll(/'([a-z-]+)'/g)].map(m => m[1]);
   for (const action of shellActions) assert.ok(handled.includes(action), action + ' is handled');
   assert.match(admin, /if \(!target \|\| !ADMIN_SHELL_ACTIONS\.has\(target\.dataset\.action\)\) return;\s*event\.preventDefault\(\);/);
-  const consoleSource = read('web/owner-console.js');
+  const consoleSource = readOwnerConsole();
   assert.match(consoleSource, /<form class="owner-action-form" data-action=/);
   for (const action of ['grant_beta', 'revoke_beta', 'suspend', 'restore', 'throttle', 'unthrottle']) assert.equal(handled.includes(action), false, action + ' is left to its form');
 });

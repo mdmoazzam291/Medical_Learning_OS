@@ -6,7 +6,8 @@ import { createCloudOwner } from '../src/adapters/cloud-owner.js';
 const v1Migration = await readFile(new URL('../supabase/migrations/20261003111000_owner_admin_console_v1.sql', import.meta.url), 'utf8');
 const v2Migration = await readFile(new URL('../supabase/migrations/20261003114500_owner_operations_v2.sql', import.meta.url), 'utf8');
 const ownerApi = await readFile(new URL('../supabase/functions/owner-api/index.ts', import.meta.url), 'utf8');
-const ownerUi = await readFile(new URL('../web/owner-console.js', import.meta.url), 'utf8');
+// ADR-242: the owner console is owner-console.js plus the three markup modules it imports.
+const ownerUi = (await Promise.all(['owner-console', 'owner-console-format', 'owner-learner-admin-view', 'owner-content-checks-view'].map(name => readFile(new URL('../web/' + name + '.js', import.meta.url), 'utf8')))).join('\n');
 const adminHtml = await readFile(new URL('../web/admin.html', import.meta.url), 'utf8');
 const adminShell = await readFile(new URL('../web/admin-shell.js', import.meta.url), 'utf8');
 

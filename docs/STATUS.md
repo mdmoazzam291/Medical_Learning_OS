@@ -9,7 +9,11 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-14 — Admin console files split, no change in behaviour (ADR-242, Claude)
+- Follow-up (b) of the data visualisation brief, on `refactor/split-admin-consoles` (from `083b74f`, after #638 merged). `web/admin.js` 34→15 KB, with `admin-research-view.js` and `admin-mfa-view.js`; `web/owner-console.js` 40→24 KB, with `owner-console-format.js`, `owner-learner-admin-view.js` and `owner-content-checks-view.js`. A line-by-line comparison shows only import/export lines, five signatures that gained `state`, and their call sites differ. All five new files are public; the static Admin budget is unchanged (they load with the lazy console scripts).
+- Checks: source tests read each console with the modules it imports; the harnesses provide the modules. `npm test` and `npm run check` pass locally (Node 22); the navigation, content-coverage, foundation-objective and concept-drafts browser checks were run locally with Chrome.
 ## 2026-12-14 — NMC uploads move to the Import page (ADR-241, Claude)
+- Merged as #638 `083b74f` after check, browser and Workers Builds passed (agent merge on the owner's standing instruction for this brief).
 - Follow-up (a) of the data visualisation brief, on `feat/nmc-uploads-import` (from `main` after #635 and #637). The concept batch (JSON), prerequisite (CSV) and parent (CSV) uploads move from Admin › Concept foundation to a new "NMC uploads" section on Import, shown only after the server confirms Admin. Same routes, bodies and messages; review and acceptance stay in Concept foundation, which links to Import. Recalled-question uploads stay in Questions. No NMC data or storage change.
 - Checks: new `tests/nmc-uploads-import.test.js`; navigation browser check covers the section in both palettes, light and dark, and one synthetic CSV upload. `npm test` and `npm run check` pass locally (Node 22); the navigation check passed locally with Chrome.
 ## 2026-12-14 — Admin tools: Jump to, menu counts, typed confirmation, clean-up (ADR-240, Claude)
