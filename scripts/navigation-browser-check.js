@@ -6,7 +6,10 @@ import { join } from 'node:path';
 import { buildPages } from './build-pages.js';
 import { publicFileSet } from './public-surface.js';
 import { MASTERS, navigationFor, routeIdentity } from '../src/domain/app-navigation.js';
-import { ADMIN_VIEWS } from '../web/admin-workspace-view.js';
+import { ADMIN_PAGE, ADMIN_VIEW_REGISTRY } from '../src/domain/admin-view-registry.js';
+// ADR-240: the views on admin.html come straight from the registry (ADMIN_VIEWS was removed).
+const ADMIN_VIEWS = ADMIN_VIEW_REGISTRY.filter(entry => entry.page === ADMIN_PAGE && entry.panels.length)
+  .map(entry => ({ id: entry.id, label: entry.title, anchor: (entry.hash || entry.oldHashes[0]).slice(1), panels: entry.panels }));
 async function ensureLibraryFilters(page) {
   const filters=page.locator('.cw-filter-disclosure');await filters.waitFor({state:'attached'});
   if(await filters.getAttribute('open')===null)await filters.locator('summary').click();
@@ -63,6 +66,7 @@ const server = createServer(async (req, res) => {
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const origin = 'http://127.0.0.1:' + server.address().port;
+const JUMP_LEARNER = { id: '22222222-2222-4222-8222-222222222222', email: 'jump-learner@example.invalid', isAdmin: false, createdAt: '2026-12-01T00:00:00Z', lastSignInAt: '2026-12-10T00:00:00Z' };
 const user = { id: '11111111-1111-4111-8111-111111111111', email: 'fixture@example.invalid', identities: [{ provider: 'email', identity_data: { email_verified: true } }], app_metadata: { providers: ['email'] } };
 const classification = { subjects: ['medicine'], systems: ['respiratory'], organs: ['lung'], domains: [], tasks: ['diagnosis'] };
 const question = { questionId: 'fixture-q', questionVersionId: 'fixture-q@1', stem: 'Synthetic question for UI verification only', options: [{ optionId: 'a', text: 'Alpha' }, { optionId: 'b', text: 'Beta' }], conceptLinks: [{ conceptId: 'fixture-c', role: 'primary' }], classification, origins: [], home: { kind: 'original', exams: [], platforms: [] }, observed: { attempts: 0, wrong: 0, state: 'unattempted', repeatedWrong: false }, intelligence: { presentation: ['clinical-vignette'], qualifiers: [], responseFormat: 'single-best-answer' } };
@@ -133,10 +137,12 @@ try {
     // reports canceled cross-origin fixture reads as access-control errors.
     const go = async url => { await page.waitForLoadState('networkidle'); await page.goto(url); };
     const reload = async () => { await page.waitForLoadState('networkidle'); await page.reload(); };
-    const writes = []; let attemptReviewState = "available", admin = true, selectionLibrary = library, selectedIds = null, libraryUnavailable = false, flagsUnavailable = false, alertsUnavailable = false, largeFlags = false, accessStatus = 200, projectionUnavailable = false, projectionDelayed = false, dashboardUnavailable = false, dashboardReads = 0, logoutFails = false;
+    const writes = [], learnerActions = []; let attemptReviewState = "available", admin = true, selectionLibrary = library, selectedIds = null, libraryUnavailable = false, flagsUnavailable = false, alertsUnavailable = false, largeFlags = false, accessStatus = 200, projectionUnavailable = false, projectionDelayed = false, dashboardUnavailable = false, dashboardReads = 0, logoutFails = false;
     await page.route(/^https:\/\/(iyapppmeieqhflnzslao\.supabase\.co|api\.medretica\.com)\//, async route => {
       const req = route.request(), path = new URL(req.url()).pathname;
       const reply = (body, status = 200) => route.fulfill({ status, headers: { 'access-control-allow-origin': origin }, contentType: 'application/json', body: JSON.stringify(body) });
+      // ADR-240: the typed-confirmation check records learner actions apart from other writes.
+      if (path.endsWith('/owner-api/learner-actions')) { learnerActions.push(JSON.parse(req.postData() || '{}')); return reply({ eventId: 'fixture-audit-event-1' }); }
       if (req.method() !== 'GET') writes.push(path);
       if (path.endsWith('/auth/v1/logout')) return reply({}, logoutFails ? 503 : 200);
       if (path.endsWith('/auth/v1/user')) return reply(user);
@@ -171,6 +177,9 @@ try {
       if (path.endsWith('/owner-api/nmc-preview/staged-batches')) return reply({ contractId: 'nmc-concept-staged-batches-v1', batches: [{ batchId: 'fixture-a', stagedAt: '2026-12-13T00:00:00Z', acceptedAt: null, items: 3 }, { batchId: 'fixture-b', stagedAt: '2026-12-12T00:00:00Z', acceptedAt: '2026-12-12T06:00:00Z', items: 4 }] });
       if (path.endsWith('/owner-api/nmc-preview/recalled-questions/release-queue')) return reply({ contractId: 'recalled-release-queue-v1', releasedTotal: 12, ready: [{ id: 'fixture-r1' }, { id: 'fixture-r2' }], notChecked: [{ id: 'fixture-n1' }, { id: 'fixture-n2' }, { id: 'fixture-n3' }], imageNeedsReplacing: [{ id: 'fixture-i1' }], undoable: [] });
       if (path.endsWith('/owner-api/nmc-preview/recalled-questions')) return reply({ contractId: 'recalled-question-drafts-v1', subjects: [{ subject: 'Fixture subject', total: 18, eligible: 16 }] });
+      // ADR-240: one synthetic learner for Jump to and the typed confirmation.
+      if (path.endsWith('/owner-api/learners')) return reply({ learners: [JUMP_LEARNER] });
+      if (path.endsWith('/owner-api/learner')) return reply({ learner: { ...JUMP_LEARNER, betaActive: false, isSuspended: false }, audit: [] });
       if (path.includes('/owner-api/')) return reply({});
       if (path.endsWith('/review-api/transfer-pairs')) {
         if (projectionDelayed) await new Promise(resolve => setTimeout(resolve, 1000));
@@ -671,6 +680,15 @@ try {
         assert.deepEqual(await page.evaluate(() => ({ palette: document.documentElement.dataset.palette, theme: document.documentElement.dataset.appearance, overflow: document.documentElement.scrollWidth > innerWidth })), { palette, theme, overflow: false }, view.label + ' ' + palette + ' ' + theme);
         if (process.env.SCREENSHOT_DIR) await page.screenshot({ path: join(process.env.SCREENSHOT_DIR, 'admin-' + view.id + '-' + palette + '-' + theme + '-' + name + '.png'), fullPage: true });
       }
+      // ADR-240: the Jump to dialog in each palette and appearance.
+      if (width >= 900) {
+        await page.keyboard.press('Control+k');
+        await page.locator('dialog.admin-jump').waitFor({ state: 'visible' });
+        assert.equal(await page.evaluate(() => { const box = document.querySelector('dialog.admin-jump').getBoundingClientRect(); return box.left >= 0 && box.right <= innerWidth; }), true, 'Jump to fits ' + palette + ' ' + theme);
+        if (process.env.SCREENSHOT_DIR) await page.screenshot({ path: join(process.env.SCREENSHOT_DIR, 'admin-jump-' + palette + '-' + theme + '-' + name + '.png') });
+        await page.keyboard.press('Escape');
+        await page.locator('dialog.admin-jump').waitFor({ state: 'hidden' });
+      }
       // Intake and the three review entry points are separate authorized tools.
       for (const destination of ['/web/content-import.html', '/web/review.html', '/web/review.html?workspace=references', '/web/review.html?workspace=rights']) {
         await go(origin + destination);
@@ -683,6 +701,48 @@ try {
     await go(origin + '/web/admin.html');
     await settleAdmin();
     largeFlags = false;
+    // ADR-240: Jump to opens by keyboard, goes to System health and back, and a
+    // suspension is sent only after the learner's email is typed.
+    if (width >= 900) {
+      const jump = page.locator('dialog.admin-jump');
+      const jumpInput = page.locator('#admin-jump-input');
+      assert.match(await page.locator('[data-admin-menu-view="health"] .admin-menu-count').innerText(), /1/, 'System health shows its open count');
+      await page.keyboard.press('Control+k');
+      await jump.waitFor({ state: 'visible' });
+      assert.equal(await page.evaluate(() => document.activeElement?.id), 'admin-jump-input', 'Jump to focuses its search box');
+      await jumpInput.fill('system health');
+      await page.locator('#admin-jump-list [role="option"][aria-selected="true"]').waitFor();
+      await page.keyboard.press('Enter');
+      await page.getByRole('heading', { level: 1, name: 'System health', exact: true }).waitFor();
+      assert.equal(await jump.isVisible(), false);
+      await settleAdmin();
+      await page.goBack();
+      await page.getByRole('heading', { level: 1, name: 'Overview', exact: true }).waitFor();
+      await page.keyboard.press('Control+k');
+      await jump.waitFor({ state: 'visible' });
+      await page.keyboard.press('Escape');
+      await jump.waitFor({ state: 'hidden' });
+      await page.keyboard.press('Control+k');
+      await jump.waitFor({ state: 'visible' });
+      await page.locator('#admin-jump-input').fill('jump-learner');
+      await page.locator('#admin-jump-list [role="option"]', { hasText: JUMP_LEARNER.email }).waitFor();
+      await page.keyboard.press('Enter');
+      await page.locator('#owner-learner-detail .owner-learner-detail[data-learner-id="' + JUMP_LEARNER.id + '"]').waitFor();
+      const suspend = page.locator('#owner-learner-detail .owner-action-form[data-action="suspend"]');
+      await suspend.locator('textarea[name="reason"]').fill('Synthetic navigation check of typed confirmation.');
+      await suspend.locator('input[name="typedConfirm"]').fill('someone-else@example.invalid');
+      await suspend.locator('button[type="submit"]').click();
+      await page.waitForFunction(() => document.querySelector('#owner-learner-detail .owner-action-form[data-action="suspend"] input[name="typedConfirm"]')?.getAttribute('aria-invalid') === 'true');
+      assert.deepEqual(learnerActions, [], 'no suspension is sent before the email is typed');
+      await suspend.locator('input[name="typedConfirm"]').fill(JUMP_LEARNER.email);
+      await suspend.locator('button[type="submit"]').click();
+      await page.locator('#owner-learner-detail .admin-receipt a[data-audit-event="fixture-audit-event-1"]').waitFor();
+      assert.equal(learnerActions.length, 1);
+      assert.deepEqual({ learnerId: learnerActions[0].learnerId, action: learnerActions[0].action, confirmation: learnerActions[0].confirmation }, { learnerId: JUMP_LEARNER.id, action: 'suspend', confirmation: 'SUSPEND' });
+      learnerActions.length = 0;
+      await go(origin + '/web/admin.html');
+      await settleAdmin();
+    }
     if (name === layouts[0][0]) {
       accessStatus = 503; await reload();
       await page.getByRole('heading', { name: 'Admin access unavailable', exact: true }).waitFor();

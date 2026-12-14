@@ -1,10 +1,7 @@
 import { escapeText } from './navigation-view.js';
-import { ADMIN_PAGE, ADMIN_VIEW_REGISTRY, adminViewFor as registryViewFor } from '../src/domain/admin-view-registry.js';
+import { ADMIN_PAGE, adminViewFor as registryViewFor } from '../src/domain/admin-view-registry.js';
 
-// ADR-237: the Admin views come from the registry. ADMIN_VIEWS stays as a
-// derived export (the views on admin.html, each with its first anchor) until PR 6.
-export const ADMIN_VIEWS = Object.freeze(ADMIN_VIEW_REGISTRY.filter(entry => entry.page === ADMIN_PAGE && entry.panels.length)
-  .map(entry => Object.freeze({ id: entry.id, label: entry.title, anchor: (entry.hash || entry.oldHashes[0]).slice(1), panels: entry.panels })));
+// ADR-237: the Admin views come from the registry. ADR-240 removed the derived ADMIN_VIEWS list.
 export function adminViewFor(hash = '') { return registryViewFor(ADMIN_PAGE, hash); }
 const TWO_FACTOR_VIEWS = new Set(['overview', 'security']);
 export function applyAdminWorkspace(app, hash, authorized, { focus = false } = {}) {
