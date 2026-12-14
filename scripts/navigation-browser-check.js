@@ -274,7 +274,9 @@ try {
         try {
           await probe.goto(probeUrl);
           const geometry = await probe.locator('#probe').evaluate(node => ({ x: node.getBoundingClientRect().x, y: node.getBoundingClientRect().y, width: innerWidth, blur: getComputedStyle(node).backdropFilter || getComputedStyle(node).webkitBackdropFilter || 'none' }));
-          assert.equal(geometry.width, width); assert.equal(geometry.x, rect.x); assert.equal(geometry.y, rect.y); assert.notEqual(geometry.blur, 'none');
+          // Chrome snaps the probe's fixed left/top to 1/64px layout units, so a
+          // fractional menu position (for example 61.761px) lands at 61.75px.
+          assert.equal(geometry.width, width); assert.ok(Math.abs(geometry.x - rect.x) < 1 / 32, 'probe x ' + geometry.x + ' matches menu x ' + rect.x); assert.ok(Math.abs(geometry.y - rect.y) < 1 / 32, 'probe y ' + geometry.y + ' matches menu y ' + rect.y); assert.notEqual(geometry.blur, 'none');
           const minimalBlur = await pixelContrast(await probe.screenshot({ fullPage: false }), 'minimal-blur');
           await probe.evaluate(() => { const node = document.querySelector('#probe'); node.style.setProperty('backdrop-filter', 'none', 'important'); node.style.setProperty('-webkit-backdrop-filter', 'none', 'important'); });
           assert.equal(await probe.locator('#probe').evaluate(node => getComputedStyle(node).backdropFilter || getComputedStyle(node).webkitBackdropFilter || 'none'), 'none');
