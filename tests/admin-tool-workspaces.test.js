@@ -6,8 +6,9 @@ import { buildAdminActionInbox } from '../src/domain/admin-action-inbox.js';
 import { summarizeRecoveryEvidence } from '../src/domain/operational-recovery.js';
 import { navigationFor, routeIdentity } from '../src/domain/app-navigation.js';
 const views = await import('../web/admin-workspace-view.js').catch(error => { if (error.code === 'ERR_MODULE_NOT_FOUND') return {}; throw error; });
+const today = await import('../web/admin-today-view.js');
 const source = (await readFile(new URL('../web/owner-console.js', import.meta.url), 'utf8')).replace(/^import .*;\n/gm, '').replace(/^export .*;\n?/gm, '');
-const context = vm.createContext({ document: { querySelector: () => null }, createSupabaseAuth: () => ({}), createCloudOwner: () => ({}), cloudConfig: {}, buildAdminActionInbox, summarizeRecoveryEvidence, overviewMarkup: views.overviewMarkup, window: { addEventListener() {} } });
+const context = vm.createContext({ document: { querySelector: () => null }, createSupabaseAuth: () => ({}), createCloudOwner: () => ({}), cloudConfig: {}, buildAdminActionInbox, summarizeRecoveryEvidence, ...today, adminViewFor: views.adminViewFor, location: { hash: '' }, window: { addEventListener() {} } });
 vm.runInContext(source, context);
 function fixture() {
   const panels = ['overview', 'snapshot', 'actions', 'users', 'authority', 'learning', 'content', 'integrity', 'source-watch', 'ai', 'health', 'alerts', 'features', 'research'].map(id => ({ dataset: { adminPanel: id }, hidden: false, contains: () => false }));
@@ -17,7 +18,7 @@ function fixture() {
 }
 test('mounted owner tools start hidden rather than flashing the full dashboard', () => {
   const markup = vm.runInContext('dashboardMarkup({})', context);
-  for (const id of ['admin-actions', 'owner-overview', 'owner-users', 'owner-learning', 'owner-content', 'owner-integrity', 'owner-source-watch', 'owner-review-authority', 'owner-ai', 'owner-infrastructure']) {
+  for (const id of ['owner-home', 'admin-content-pipeline', 'owner-users', 'owner-learning', 'owner-content', 'owner-integrity', 'owner-source-watch', 'owner-review-authority', 'owner-ai', 'owner-infrastructure']) {
     assert.match(markup, new RegExp('<section\\b[^>]*id="' + id + '"[^>]*\\bhidden\\b'), id);
   }
 });
@@ -25,7 +26,7 @@ test('Overview, Learner Accounts and Feature Gates show only their own panels', 
   assert.equal(typeof views.applyAdminWorkspace, 'function');
   const h = fixture();
   // ADR-237: a view shows every panel the registry gives it, and nothing else.
-  for (const [hash, expected] of [['', ['overview', 'snapshot', 'actions']], ['#owner-users', ['users']], ['#owner-features', ['features']], ['#owner-infrastructure-alerts', ['health', 'alerts']], ['#research-gate', ['learning', 'research']]]) {
+  for (const [hash, expected] of [['', ['overview']], ['#owner-users', ['users']], ['#owner-features', ['features']], ['#owner-infrastructure-alerts', ['health', 'alerts']], ['#research-gate', ['learning', 'research']]]) {
     views.applyAdminWorkspace(h.app, hash, true);
     assert.deepEqual(h.visible(), expected, hash || 'overview');
   }
@@ -43,13 +44,11 @@ test('a missing selected tool shows loading or an honest owner-data error', () =
   h.app.dataset.ownerState = 'unavailable'; views.applyAdminWorkspace(h.app, '#owner-features', true);
   assert.match(h.status.innerHTML, /unavailable/); assert.match(h.status.innerHTML, /data-owner-dashboard-retry/);
 });
-test('Overview urgent counts retain unknown telemetry and contain no tool forms', () => {
-  assert.equal(typeof views.overviewMarkup, 'function');
-  const missing = views.overviewMarkup({ content: {} });
-  assert.match(missing, /Not verified/); assert.doesNotMatch(missing, /<form\b/);
-  const measured = views.overviewMarkup({ content: { openLearnerReports: 2, unresolvedRights: 1, pendingReview: { medical: 1 } } }, [{ state: 'open', severity: 'critical', provider: 'Synthetic' }]);
-  assert.match(measured, /Learner reports/); assert.match(measured, /Critical alerts/); assert.match(measured, /Action Inbox/);
-  assert.doesNotMatch(measured, /data-owner-v3-feature-form|owner-learner-search-form/);
+test('Today has no tool forms and keeps unknown sources named (ADR-238)', () => {
+  const missing = today.overviewMarkup({ content: {} }, null, { staged: null, queue: null });
+  assert.match(missing, /Could not check: infrastructure alerts/); assert.match(missing, /Not available/);
+  assert.doesNotMatch(missing, /<form\b|—/);
+  assert.doesNotMatch(missing, /data-owner-v3-feature-form|owner-learner-search-form/);
 });
 test('old Content Overview and AI Usage links still open their views (ADR-237)', () => {
   const rows = navigationFor('admin', { isAdmin: true });

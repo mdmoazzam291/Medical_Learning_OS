@@ -9,6 +9,11 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-14 — Admin pages: Today, content pipeline, compact stats, sortable tables (ADR-238, Claude)
+- Data visualisation brief (v2), PR 4, on `feat/admin-pages` (from `88864c7`, after #631 merged). Overview is now Today: "Needs you now" (every item a link with its count; "Nothing needs you right now" when empty; failed sources named, never 0), a System health strip with status tokens, and a four-stat Platform snapshot. New Content pipeline board (recalled questions, concept batches, learner reports) from existing read-only routes, with the bottleneck stage marked; one new count (`closedLearnerReports`) in the owner dashboard, no migration. Wording pass (sentence case, no eyebrows, "Not available" instead of dashes), status tokens with shape and word, sortable Admin tables with the sort kept in the address, ADR-234 fields in Admin.
+- Checks: new `tests/admin-today-pipeline.test.js`; Admin console tests updated; `npm test` and `npm run check` pass locally (Node 22). Navigation browser check asserts the phone Overview height at most 1,957px; layout check adds the pipeline view and the Admin field audit (CI only; no browser in this workspace).
+- Moved to PR 6: NMC uploads to Import and the split of `admin.js` / `owner-console.js`.
+
 ## 2026-12-14 — CI can run on a self-hosted runner (Claude)
 - GitHub stopped starting Actions jobs on 14 Dec ("recent account payments have failed or your spending limit needs to be increased"), most likely because the private repository's 2,000 free minutes ran out. The owner chose to run CI on their own computer as a self-hosted runner (minutes on self-hosted runners are not charged).
 - `.github/workflows/ci.yml`: `changes`, `main-audit`, `check` and `browser` now run on `${{ vars.MLOS_CI_RUNNER || <the old machine> }}`. With the repository variable `MLOS_CI_RUNNER` unset nothing changes; set to `self-hosted` the four jobs go to the owner's runner. `webkit` stays on `macos-latest` (monthly and manual only). No other workflow changes.

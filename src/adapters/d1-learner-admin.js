@@ -87,6 +87,8 @@ export async function dashboard(db, signin, now = new Date()) {
       reviewEvidence: await count(db, 'SELECT count(*) AS n FROM content_review_events'),
       pendingReview: objectAgg(pending),
       openLearnerReports: await count(db, 'SELECT count(*) AS n FROM learner_content_issue_reports r WHERE NOT EXISTS (SELECT 1 FROM learner_content_issue_triage_events t WHERE t.report_id = r.id)'),
+      // ADR-238: one triage event closes a report (UNIQUE report_id), so this is the pipeline's Closed stage.
+      closedLearnerReports: await count(db, 'SELECT count(*) AS n FROM learner_content_issue_triage_events'),
       unresolvedRights: body ? sources.filter((s) => typeof s.sourceId !== 'string' || !rightsDone.has(s.sourceId)).length : null,
     },
     reviewAuthority: { temporary: true, grants },

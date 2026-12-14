@@ -185,6 +185,37 @@ const failures = [];
 const report = [];
 const fail = (where, message) => { failures.push(where + ': ' + message); };
 
+// ADR-234 field audit, run in the page. ADR-238 brings the Admin console in, so nothing is skipped.
+const auditFields = () => {
+    const shown = el => el.checkVisibility ? el.checkVisibility() : el.getClientRects().length > 0;
+    const skip = 'checkbox,radio,range,file,color,hidden,submit,button,reset,image'.split(',');
+    const all = [...document.querySelectorAll('main input, main select, main textarea, #mlos-navigation input')]
+      .filter(el => shown(el) && !skip.includes(el.type));
+    const muted = getComputedStyle(document.body).getPropertyValue('--muted').trim();
+    const probe = document.createElement('span'); probe.style.color = muted; document.body.append(probe);
+    const mutedRgb = getComputedStyle(probe).color; probe.remove();
+    const ctx = document.createElement('canvas').getContext('2d');
+    const name = el => el.tagName.toLowerCase() + (el.id ? '#' + el.id : el.name ? '[name=' + el.name + ']' : '');
+    const bad = [];
+    for (const el of all) {
+      const cs = getComputedStyle(el), box = el.getBoundingClientRect();
+      const search = el.id === 'mlos-global-search';
+      if (parseFloat(cs.fontSize) < 16) bad.push(name(el) + ' text ' + cs.fontSize);
+      if (box.height < (el.tagName === 'TEXTAREA' ? 119.5 : 43.5)) bad.push(name(el) + ' ' + Math.round(box.height) + 'px tall');
+      if (cs.borderTopWidth !== '1px' || cs.borderTopStyle !== 'solid' || cs.borderTopColor !== mutedRgb) bad.push(name(el) + ' border ' + cs.borderTopWidth + ' ' + cs.borderTopStyle + ' ' + cs.borderTopColor + ' (want ' + mutedRgb + ')');
+      if (!search && cs.borderTopLeftRadius !== '8px') bad.push(name(el) + ' corners ' + cs.borderTopLeftRadius);
+      const labelText = label => { const c = label.cloneNode(true); c.querySelectorAll('input,select,textarea,option').forEach(n => n.remove()); return c.textContent.trim(); };
+      const labelled = [...(el.labels || [])].some(l => shown(l) && labelText(l)) || (el.getAttribute('aria-labelledby') || '').split(/\s+/).some(id => { const t = id && document.getElementById(id); return t && shown(t) && t.textContent.trim(); });
+      if (!labelled && !search) bad.push(name(el) + ' has no visible label');
+      if (el.placeholder && el.tagName !== 'TEXTAREA') {
+        ctx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+        const room = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        if (ctx.measureText(el.placeholder).width > room + 1) bad.push(name(el) + ' hint "' + el.placeholder + '" is cut off (' + Math.round(ctx.measureText(el.placeholder).width) + ' > ' + Math.round(room) + 'px)');
+      }
+    }
+    return { count: all.length, bad };
+  };
+
 async function settle(page) {
   await page.waitForLoadState('networkidle').catch(() => {});
   const dismiss = page.getByRole('button', { name: 'Dismiss message' });
@@ -500,35 +531,7 @@ try {
         // (no iPhone zoom), at least 44px tall, 1px border in the muted colour, 8px corners (the header
         // search keeps its rounded shape), a visible label, and a hint that is not cut off.
         if (def.signedIn !== false && !zoom) {
-          const fields = await page.evaluate(() => {
-            const shown = el => el.checkVisibility ? el.checkVisibility() : el.getClientRects().length > 0;
-            const skip = 'checkbox,radio,range,file,color,hidden,submit,button,reset,image'.split(',');
-            const all = [...document.querySelectorAll('main input, main select, main textarea, #mlos-navigation input')]
-              .filter(el => shown(el) && !skip.includes(el.type) && !el.closest('#admin-app,.owner-console'));
-            const muted = getComputedStyle(document.body).getPropertyValue('--muted').trim();
-            const probe = document.createElement('span'); probe.style.color = muted; document.body.append(probe);
-            const mutedRgb = getComputedStyle(probe).color; probe.remove();
-            const ctx = document.createElement('canvas').getContext('2d');
-            const name = el => el.tagName.toLowerCase() + (el.id ? '#' + el.id : el.name ? '[name=' + el.name + ']' : '');
-            const bad = [];
-            for (const el of all) {
-              const cs = getComputedStyle(el), box = el.getBoundingClientRect();
-              const search = el.id === 'mlos-global-search';
-              if (parseFloat(cs.fontSize) < 16) bad.push(name(el) + ' text ' + cs.fontSize);
-              if (box.height < (el.tagName === 'TEXTAREA' ? 119.5 : 43.5)) bad.push(name(el) + ' ' + Math.round(box.height) + 'px tall');
-              if (cs.borderTopWidth !== '1px' || cs.borderTopStyle !== 'solid' || cs.borderTopColor !== mutedRgb) bad.push(name(el) + ' border ' + cs.borderTopWidth + ' ' + cs.borderTopStyle + ' ' + cs.borderTopColor + ' (want ' + mutedRgb + ')');
-              if (!search && cs.borderTopLeftRadius !== '8px') bad.push(name(el) + ' corners ' + cs.borderTopLeftRadius);
-              const labelText = label => { const c = label.cloneNode(true); c.querySelectorAll('input,select,textarea,option').forEach(n => n.remove()); return c.textContent.trim(); };
-              const labelled = [...(el.labels || [])].some(l => shown(l) && labelText(l)) || (el.getAttribute('aria-labelledby') || '').split(/\s+/).some(id => { const t = id && document.getElementById(id); return t && shown(t) && t.textContent.trim(); });
-              if (!labelled && !search) bad.push(name(el) + ' has no visible label');
-              if (el.placeholder && el.tagName !== 'TEXTAREA') {
-                ctx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
-                const room = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-                if (ctx.measureText(el.placeholder).width > room + 1) bad.push(name(el) + ' hint "' + el.placeholder + '" is cut off (' + Math.round(ctx.measureText(el.placeholder).width) + ' > ' + Math.round(room) + 'px)');
-              }
-            }
-            return { count: all.length, bad };
-          });
+          const fields = await page.evaluate(auditFields);
           if (fields.bad.length) fail(where, 'form field style (ADR-234): ' + fields.bad.slice(0, 4).join('; '));
           fieldCounts.push(fields.count);
         }
@@ -1204,17 +1207,22 @@ try {
       if (path.endsWith('/owner-api/dashboard')) return fulfill({
         contractId: 'owner-admin-dashboard-v1', owner: { singleton: true, email: adminUser.email },
         generatedAt: '2026-12-14T00:00:00Z', users: { total: 0, recent: [] }, learning: {},
-        content: { catalogVersion: 407, questions: 0, sources: 0, concepts: 0, openLearnerReports: 2, unresolvedRights: 1, pendingReview: { medical: 1 } },
+        content: { catalogVersion: 407, questions: 0, sources: 0, concepts: 0, openLearnerReports: 2, closedLearnerReports: 5, unresolvedRights: 1, pendingReview: { medical: 1 } },
         learnerAdministration: { auditEvents: 0 }, reviewAuthority: { temporary: true, grants: [] },
         ai: { telemetryAvailable: false }, infrastructure: { database: 'healthy', publicTableCount: 0 }
       });
       if (path.endsWith('/owner-api/infrastructure-alerts')) return fulfill({ alerts: [] });
       if (path.endsWith('/owner-api/feature-flags')) return fulfill({ flags: [] });
+      // ADR-238: synthetic pipeline sources (no real data).
+      if (path.endsWith('/owner-api/nmc-preview/staged-batches')) return fulfill({ contractId: 'nmc-concept-staged-batches-v1', batches: [{ batchId: 'fixture-a', stagedAt: '2026-12-13T00:00:00Z', acceptedAt: null, items: 3 }, { batchId: 'fixture-b', stagedAt: '2026-12-12T00:00:00Z', acceptedAt: '2026-12-12T06:00:00Z', items: 4 }] });
+      if (path.endsWith('/owner-api/nmc-preview/recalled-questions/release-queue')) return fulfill({ contractId: 'recalled-release-queue-v1', releasedTotal: 12, ready: [{ id: 'fixture-r1' }, { id: 'fixture-r2' }], notChecked: [{ id: 'fixture-n1' }, { id: 'fixture-n2' }, { id: 'fixture-n3' }], imageNeedsReplacing: [{ id: 'fixture-i1' }], undoable: [] });
+      if (path.endsWith('/owner-api/nmc-preview/recalled-questions')) return fulfill({ contractId: 'recalled-question-drafts-v1', subjects: [{ subject: 'Fixture subject', total: 18, eligible: 16 }] });
       if (path.includes('/owner-api/')) return fulfill({});
       if (path.endsWith('/review-api/transfer-pairs')) return fulfill({ pairs: [] });
       if (path.includes('/review-api/')) return fulfill({ items: [], questions: [], notes: [], queue: [], sources: [], reviews: [], pending: [], reviewKinds: ['medical', 'references', 'rights'] });
       return fulfill({ error: 'not_found' }, 404);
     });
+    const adminFieldCounts = [];
     const adminSizes = [[390, 844, 'off'], [820, 1180, 'off'], [1024, 768, 'rail'], [1440, 900, 'column']];
     const tiles = [];
     for (const [palette, surfaceStyle] of [['sage_precision', 'standard'], ['lavender_precision', 'glass']]) for (const theme of ['light', 'dark']) for (const [width, height, menu] of adminSizes) {
@@ -1258,15 +1266,40 @@ try {
         await page.screenshot({ path: file, animations: 'disabled' });
         tiles.push({ file, name });
         report.push({ page: 'admin-overview', size: width + 'x' + height, palette, surfaceStyle, theme, ...shape });
+        // ADR-238: the Content pipeline board fits every size with its three streams and the bottleneck marked.
+        await page.evaluate(() => { location.hash = '#admin-content-pipeline'; });
+        await page.locator('#admin-content-pipeline-board .admin-pipeline-stream').nth(2).waitFor({ timeout: 10000 });
+        const board = await page.evaluate(() => ({
+          streams: document.querySelectorAll('#admin-content-pipeline-board .admin-pipeline-stream').length,
+          bottlenecks: document.querySelectorAll('#admin-content-pipeline-board [data-bottleneck]').length,
+          dashes: /—/.test(document.querySelector('#admin-content-pipeline-board').textContent),
+          sideways: document.documentElement.scrollWidth - innerWidth
+        }));
+        if (board.streams !== 3) fail(where + ' pipeline', 'shows ' + board.streams + ' streams, expected 3');
+        if (board.bottlenecks < 1) fail(where + ' pipeline', 'marks no stage as the bottleneck');
+        if (board.dashes) fail(where + ' pipeline', 'shows a dash for a number');
+        if (board.sideways > 1) fail(where + ' pipeline', 'page scrolls sideways by ' + board.sideways + 'px');
+        const pipelineFile = join(outDir, 'admin-pipeline-' + name + '.png');
+        await page.screenshot({ path: pipelineFile, animations: 'disabled' });
+        tiles.push({ file: pipelineFile, name: 'pipeline ' + name });
+        // ADR-238: the field audit covers Admin (Learner accounts has the learner search field).
+        await page.evaluate(() => { location.hash = '#owner-users'; });
+        await page.locator('#owner-learner-query').waitFor({ timeout: 10000 });
+        await page.waitForFunction(() => document.getElementById('admin-app')?.dataset.adminModules === 'ready', null, { timeout: 15000 });
+        const fields = await page.evaluate(auditFields);
+        if (fields.bad.length) fail(where + ' learner accounts', 'form field style (ADR-234): ' + fields.bad.slice(0, 4).join('; '));
+        adminFieldCounts.push(fields.count);
       } catch (error) {
         fail(where, 'did not finish: ' + error.message.split('\n')[0]);
       }
       await context.close();
     }
+    if (!adminFieldCounts.length || Math.max(...adminFieldCounts) === 0) fail('ADR-238 Admin field audit', 'saw no Admin form fields');
+    else console.log('ADR-238 Admin field audit: ' + adminFieldCounts.length + ' page loads, up to ' + Math.max(...adminFieldCounts) + ' fields');
     if (tiles.length) {
       const sheet = await browser.newPage({ viewport: { width: 1800, height: 600 } });
       const figures = await Promise.all(tiles.map(async t => '<figure><img src="data:image/png;base64,' + (await readFile(t.file)).toString('base64') + '"><figcaption>' + t.name + '</figcaption></figure>'));
-      await sheet.setContent('<!doctype html><style>body{margin:0;padding:12px;font:14px system-ui;background:#e9ece8}h1{font-size:16px;margin:0 0 8px}main{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}figure{margin:0;background:#fff;padding:6px;border-radius:6px}img{display:block;height:380px;width:auto;border:1px solid #ccc}figcaption{margin-top:4px}</style><h1>Admin console shell (ADR-237)</h1><main>' + figures.join('') + '</main>');
+      await sheet.setContent('<!doctype html><style>body{margin:0;padding:12px;font:14px system-ui;background:#e9ece8}h1{font-size:16px;margin:0 0 8px}main{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}figure{margin:0;background:#fff;padding:6px;border-radius:6px}img{display:block;height:380px;width:auto;border:1px solid #ccc}figcaption{margin-top:4px}</style><h1>Admin console: Today and Content pipeline (ADR-237, ADR-238)</h1><main>' + figures.join('') + '</main>');
       await sheet.screenshot({ path: join(outDir, 'sheet-admin.png'), fullPage: true });
       await sheet.close();
     }

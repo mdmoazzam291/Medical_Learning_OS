@@ -92,7 +92,7 @@ export function funnelMarkup(f) {
     '<p class="muted">Admin accounts excluded. These are activity counts, not mastery or memory retention. Percentages under ~30 learners are noisy.</p>';
 }
 
-const LEVEL = { review: 'NEEDS REVIEW', watch: 'WATCH', none: 'NO FLAGS' };
+const LEVEL = { review: 'Needs review', watch: 'Watch', none: 'No flags' };
 
 export function accessSignalsMarkup(payload) {
   const review = accessReview(payload);
@@ -103,7 +103,7 @@ export function accessSignalsMarkup(payload) {
   const flagged = review.rows.filter(row => row.level !== 'none' || row.throttledUntil || row.suspendedUntil);
   const rows = flagged.length
     ? '<ul class="owner-action-inbox-list">' + flagged.map(row => '<li class="owner-action-row"><div><strong>' + escape(row.email || shortId(row.learnerId)) + '</strong> <span class="badge">' + escape(LEVEL[row.level]) + '</span>' +
-        (row.suspendedUntil ? ' <span class="badge">SUSPENDED</span>' : '') + (row.throttledUntil ? ' <span class="badge">THROTTLED 1/' + escape(row.throttleFactor) + ' until ' + escape(dateTime(row.throttledUntil)) + '</span>' : '') +
+        (row.suspendedUntil ? ' <span class="badge">Suspended</span>' : '') + (row.throttledUntil ? ' <span class="badge">Throttled to 1/' + escape(row.throttleFactor) + ' until ' + escape(dateTime(row.throttledUntil)) + '</span>' : '') +
         (row.flags.length ? '<ul>' + row.flags.map(flag => '<li>' + escape(flag.label) + ' <small>(' + escape(flag.strength) + ') ' + escape(flag.evidence) + '</small></li>').join('') + '</ul>' : '') +
         '</div><a class="secondary action-link" href="#owner-users" data-owner-learner-id="' + escape(row.learnerId) + '">Manage learner →</a></li>').join('') + '</ul>'
     : '<p class="muted">No learner shows unusual access in the last ' + escape(review.windowDays) + ' days. Signals cover behaviour inside Medretica only; they cannot see an agent that behaves like a person.</p>';
@@ -121,7 +121,8 @@ export function traceMarkup(result) {
 function panel(id, view, eyebrow, title, description, bodyId) {
   const section = document.createElement('section');
   section.id = id; section.className = 'panel'; section.dataset.adminPanel = view; section.hidden = true;
-  section.innerHTML = '<div class="section-heading"><div><p class="card-label">' + eyebrow + '</p><h2>' + title + '</h2><p>' + description + '</p></div><span class="badge">READ ONLY</span></div><div id="' + bodyId + '" aria-live="polite"><p class="muted">Loading…</p></div>';
+  // ADR-238: no eyebrow above the heading; the eyebrow argument stays for the callers until PR 6.
+  section.innerHTML = '<div class="section-heading"><div><h2>' + title + '</h2><p>' + description + '</p></div><span class="badge">Read only</span></div><div id="' + bodyId + '" aria-live="polite"><p class="muted">Loading…</p></div>';
   return section;
 }
 
