@@ -410,7 +410,7 @@ function dashboardMarkup(data) {
     </section>
 
     <section id="owner-ai" class="panel" data-admin-panel="ai" hidden>
-      <div class="section-heading"><div><h2>AI usage</h2><p>${ai.telemetryAvailable === true ? 'AI runs and costs are being recorded.' : 'AI usage is not recorded yet, so no numbers are shown.'}</p></div></div>
+      <div class="section-heading"><div><h2>AI runs and costs</h2><p>${ai.telemetryAvailable === true ? 'AI runs and costs are being recorded.' : 'AI usage is not recorded yet, so no numbers are shown.'}</p></div></div>
       ${ai.telemetryAvailable === true ? '<p>AI run and cost ledgers are available for aggregation.</p>' : `<div class="review-packet"><strong>Needed before numbers can show</strong><p>${escape(Array.isArray(ai.requiredTelemetry) ? ai.requiredTelemetry.join(' + ') : 'ai_runs + ai_cost_ledger')}</p></div>`}
     </section>
 

@@ -125,7 +125,7 @@ test('the Admin wording pass is pinned (ADR-238)', () => {
   for (const gone of ['Platform control tower', 'engagement theatre', 'Catalog v', 'public tables', 'Action inbox', 'card-label', 'NO FALSE NUMBERS', 'EVIDENCE ONLY', '7-DAY WINDOW', 'ACTIVE TEMPORARY', "'—'"]) assert.equal(owner.includes(gone), false, gone);
   for (const present of ['What learners did', 'Content version', 'Content integrity', 'Source changes', 'Review permissions', 'Providers']) assert.ok(owner.includes(present), present);
   assert.ok(read('web/admin-today-view.js').includes('Platform snapshot'));
-  assert.equal(v3.includes('SERVER GATED'), false); assert.ok(v3.includes('Feature gates'));
+  assert.equal(v3.includes('SERVER GATED'), false); assert.ok(v3.includes('<h2>Who sees each feature</h2>'), 'the section heading does not repeat the page title');
   assert.equal(records.includes('READ ONLY'), false); assert.equal(records.includes('NEEDS REVIEW'), false);
 });
 
