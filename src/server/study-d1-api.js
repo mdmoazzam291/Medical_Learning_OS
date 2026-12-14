@@ -1246,9 +1246,10 @@ export async function handleStudyRequest(request, deps) {
       }
       // AI-draft "watch out" block after a wrong answer; Admin only, display only, not stored in the receipt.
       let watch = null;
-      if (stored?.event?.correct === false && deps.conceptWatch) {
-        const w = conceptWatchFor(deps.conceptWatch(), stored.event.conceptId);
-        if (w && await isAdmin()) watch = w;
+      // ADR-244: the layers load from private R2 only for an Admin; a load failure just omits the block.
+      if (stored?.event?.correct === false && deps.conceptWatch && await isAdmin()) {
+        try { watch = conceptWatchFor(await deps.conceptWatch(), stored.event.conceptId); }
+        catch { console.warn(JSON.stringify({ event: 'concept_watch_deferred', code: 'foundation_data_unavailable' })); }
       }
       const extra = watch ? { conceptWatch: watch } : {};
       // ADR-200: recalled questions carry teaching fields, read live (not stored in the receipt) so later edits show.

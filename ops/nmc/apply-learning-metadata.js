@@ -6,7 +6,7 @@
 // - assessability: whether the app can assess the objective (from depth and task).
 // Writes the registry and an evidence file recording every change and the rule that made it.
 import {readFileSync,writeFileSync} from 'node:fs';
-const REG='data/nmc-learning-foundation-drafts.json',raw=readFileSync(REG,'utf8'),reg=JSON.parse(raw);
+const REG='private-data/data/nmc-learning-foundation-drafts.json',raw=readFileSync(REG,'utf8'),reg=JSON.parse(raw);
 const cat=JSON.parse(readFileSync('data/nmc-reference-catalogue.json','utf8'));
 const subjectOfRef=new Map(cat.references.map(r=>[r.referenceId,r.subjectId]));
 const subjects=new Map();for(const b of reg.sourceBindings){if(!subjects.has(b.objectiveVersionId))subjects.set(b.objectiveVersionId,new Set());subjects.get(b.objectiveVersionId).add(subjectOfRef.get(b.referenceId));}

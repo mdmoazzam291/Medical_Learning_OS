@@ -10,7 +10,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {validateHierarchy,addLink,removeLink,subtopicId,nodeKind} from '../../src/domain/concept-hierarchy.js';
 const path=new URL('../../data/concept-hierarchy.json',import.meta.url);
 const read=p=>JSON.parse(readFileSync(new URL('../../'+p,import.meta.url),'utf8'));
-const preview=read('data/nmc-admin-learner-preview.json');
+const preview=read('private-data/data/nmc-admin-learner-preview.json');
 const labels=new Map();
 for(const i of preview.items){labels.set(i.conceptId,i.conceptLabel||i.conceptId);if(i.topicId&&i.topicLabelKind==='source-topic')labels.set(i.topicId,i.topicLabel||i.topicId);}
 const known=new Set(labels.keys());

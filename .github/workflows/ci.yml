@@ -5,6 +5,7 @@ name: Foundation checks
 #   affect pages; docs-only changes skip both.
 # - Push to main: `check` only (the pull request already ran `browser`), plus `main-audit`, which
 #   flags any commit that reached main without a pull request (main deploys to production).
+# - Every event: `private-data-guard` (ADR-244), which fails if a private NMC draft is back in the repository.
 # - Weekly schedule: `check` and `browser`. Monthly schedule and manual runs: everything, including
 #   macOS `webkit` (about 130 of the 2,000 monthly minutes per run).
 on:
@@ -51,7 +52,7 @@ jobs:
           files="$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '.[].filename')"
           code=false; ui=false
           if echo "$files" | grep -qvE '^docs/|\.md$'; then code=true; fi
-          if echo "$files" | grep -qE '^(web/|src/|cloudflare/|\.well-known/|sw\.js$|scripts/.*browser|scripts/(serve|build-pages|public-surface)\.js$|tests/.*browser|data/(content-draft\.json|nmc-learning-foundation-drafts\.json|nmc-reference-catalogue\.json|nmc-reference-overlay\.json|preparation-curriculum\.js|content-review-assist\.json|evaluations/)|package(-lock)?\.json$|\.github/workflows/ci\.yml$)'; then ui=true; fi
+          if echo "$files" | grep -qE '^(web/|src/|cloudflare/|\.well-known/|sw\.js$|scripts/.*browser|scripts/(serve|build-pages|public-surface)\.js$|tests/.*browser|data/(content-draft\.json|nmc-reference-catalogue\.json|nmc-reference-overlay\.json|preparation-curriculum\.js|content-review-assist\.json|evaluations/)|package(-lock)?\.json$|\.github/workflows/ci\.yml$)'; then ui=true; fi
           { echo "code=$code"; echo "ui=$ui"; echo full=false; } >> "$GITHUB_OUTPUT"
           echo "code=$code ui=$ui"
   main-audit:
@@ -72,6 +73,19 @@ jobs:
             exit 1
           fi
           echo "Commit $GITHUB_SHA came from a pull request."
+  private-data-guard:
+    # ADR-244: runs on every event, docs-only pull requests included (they skip `check`): fails if a
+    # private NMC foundation draft is back in the repository under any path or name.
+    runs-on: ${{ vars.MLOS_CI_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - run: node scripts/check-private-data.js
   check:
     needs: changes
     if: needs.changes.outputs.code == 'true'
@@ -96,7 +110,12 @@ jobs:
       - name: Verify NMC source accounting and draft learning bindings
         run: |
           node ops/nmc/verify-respiratory-bindings.js
-          node ops/nmc/report-completion-gaps.js > "$RUNNER_TEMP/nmc-completion-gaps.json"
+          # ADR-244: the completion report needs the private registry, which public CI does not have.
+          if [ -f private-data/data/nmc-learning-foundation-drafts.json ]; then
+            node ops/nmc/report-completion-gaps.js > "$RUNNER_TEMP/nmc-completion-gaps.json"
+          else
+            echo "Skipped report-completion-gaps.js: private NMC registry not present (ADR-244)"
+          fi
       - run: python3 -m unittest discover -s ops/content-reset -p 'test_*.py' -v
       - name: Verify question intelligence against isolated PostgreSQL
         run: |

@@ -1,13 +1,16 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
 import {readFoundationDrafts} from '../supabase/functions/owner-api/_shared/nmc-learning-foundation.js';
+import {hasPrivateData,readPrivateJson,PRIVATE_DATA_SKIP} from '../scripts/private-data.js';
+// ADR-244: the registry is private; tests that load it run where the local copy exists.
+const skip=!hasPrivateData('data/nmc-learning-foundation-drafts.json')&&PRIVATE_DATA_SKIP;
 function fake(isAdmin=true){const calls=[];return {calls,rpc:async(name,args)=>{calls.push([name,args]);return {data:{isAdmin},error:null};},from(name){calls.push(['from',name]);if(name==='content_concept_current_identities')return {select:()=>({in:async()=>({data:[],error:null})})};if(name==='foundation_objective_current_wordings')return {select:()=>({range:async()=>({data:[],error:null})})};return {select(columns){assert.equal(columns,'version,body');return {eq(key,id){assert.equal(key,'id');assert.equal(id,1);return {single:async()=>({data:{version:446,body:{concepts:[]}},error:null})};}};}};}};}
-test('foundation read denies non-Admin and never reads catalog before authorization',async()=>{const admin=fake(false);await assert.rejects(readFoundationDrafts({admin,actor:'actor',method:'GET',params:new URLSearchParams()}),{status:403,code:'content_admin_required'});assert.equal(admin.calls.length,1);});
+test('foundation read denies non-Admin and never reads catalog before authorization',{skip},async()=>{const admin=fake(false);await assert.rejects(readFoundationDrafts({admin,actor:'actor',method:'GET',params:new URLSearchParams()}),{status:403,code:'content_admin_required'});assert.equal(admin.calls.length,1);});
 test('foundation rejects methods, duplicate/unknown/malformed filters before reads',async()=>{for(const [method,query] of [['POST',''],['GET','search=x&search=y'],['GET','approved=true'],['GET','offset=-1'],['GET','subject=invented']]){const admin=fake();await assert.rejects(readFoundationDrafts({admin,actor:'actor',method,params:new URLSearchParams(query)}));assert.equal(admin.calls.length,0);}});
-test('foundation API performs only role and singleton catalog reads; missing identities remain unresolved',async()=>{const admin=fake();const p=await readFoundationDrafts({admin,actor:'actor',method:'GET',params:new URLSearchParams('search=AN57.5')});assert.equal(p.requirements.length,1);assert.equal(p.objectives.length,3096);assert.equal(p.objectives[0].identityState,'missing');assert.equal(p.acceptedMappings,0);assert.deepEqual(admin.calls.slice(0,3),[['content_admin_status_v1',{p_user:'actor'}],['from','study_catalog'],['from','content_concept_current_identities']]);assert.ok(admin.calls.slice(2).every(c=>c[0]==='from'&&['content_concept_current_identities','foundation_objective_current_wordings'].includes(c[1])));});
+test('foundation API performs only role and singleton catalog reads; missing identities remain unresolved',{skip},async()=>{const admin=fake();const p=await readFoundationDrafts({admin,actor:'actor',method:'GET',params:new URLSearchParams('search=AN57.5')});assert.equal(p.requirements.length,1);assert.equal(p.objectives.length,3096);assert.equal(p.objectives[0].identityState,'missing');assert.equal(p.acceptedMappings,0);assert.deepEqual(admin.calls.slice(0,3),[['content_admin_status_v1',{p_user:'actor'}],['from','study_catalog'],['from','content_concept_current_identities']]);assert.ok(admin.calls.slice(2).every(c=>c[0]==='from'&&['content_concept_current_identities','foundation_objective_current_wordings'].includes(c[1])));});
 test('private draft JSON is excluded from static build and endpoint is below runtime/Admin gates',async()=>{const {publicFileSet}=await import('../scripts/public-surface.js');assert.equal(publicFileSet.has('data/nmc-learning-foundation-drafts.json'),false);const s=await readFile(new URL('../supabase/functions/owner-api/index.ts',import.meta.url),'utf8');assert.ok(s.indexOf('if (path === "/foundation-objective-drafts")')>s.indexOf('if (runtimeAccess?.allowed !== true)'));assert.ok(s.indexOf('if (path === "/foundation-objective-drafts")')>s.indexOf('if (!access ||'));assert.ok(s.indexOf('if (path === "/concept-identity-edits"')>s.indexOf('if (!access ||'));assert.ok(s.indexOf('if (path === "/concept-identity-edits"')>s.indexOf('if (runtimeAccess?.allowed !== true)'));});
-test('Owner boundary preserves canonical subjectTags and detects subject-only drift',async()=>{
+test('Owner boundary preserves canonical subjectTags and detects subject-only drift',{skip},async()=>{
  const {canonicalIdentityDigest}=await import('../src/domain/nmc-learning-foundation.js');
- const {default:pack}=await import('../data/nmc-learning-foundation-drafts.json',{with:{type:'json'}});
+ const pack=readPrivateJson('data/nmc-learning-foundation-drafts.json');
  // Use the independently verified first identity's metadata, not a second classification ontology.
  const concept={conceptId:pack.objectives[0].objective.conceptId,label:'Brown-Sequard syndrome',aliases:['Brown Sequard syndrome','Hemicord syndrome'],subjectTags:['anatomy','medicine','orthopaedics']};
  assert.equal(await canonicalIdentityDigest(concept),pack.objectives[0].canonicalIdentitySha256);
@@ -49,8 +52,8 @@ test('foundation adapter encodes filters and authenticates a read without client
  assert.match(request.url,/foundation-objective-drafts\?search=A\+%26\+B&subject=anatomy&offset=50$/);assert.equal(request.options.method,'GET');assert.equal(request.options.headers.Authorization,'Bearer synthetic');assert.equal(request.options.body,undefined);assert.doesNotMatch(request.url,/actor|userId/);
 });
 
-test('Admin preview resolves only packed accepted private IDs and preserves review gates',async()=>{
- const {default:pack}=await import('../data/nmc-learning-foundation-drafts.json',{with:{type:'json'}});
+test('Admin preview resolves only packed accepted private IDs and preserves review gates',{skip},async()=>{
+ const pack=readPrivateJson('data/nmc-learning-foundation-drafts.json');
  const conceptId=pack.objectives[0].objective.conceptId;
  const admin=fake(),from=admin.from.bind(admin),seen=[];
  admin.from=name=>name!=='content_concept_current_identities'?from(name):{select(columns){
@@ -70,16 +73,21 @@ test('Admin preview resolves only packed accepted private IDs and preserves revi
  assert.equal(result.acceptedMappings,0);
  assert.equal(result.learnerActivation,false);
 });
-test('owner-api foundation data pins match the working-tree registry files',async()=>{
+test('owner-api foundation data pins match the working-tree registry files and the private pins',async()=>{
  const {FOUNDATION_DATA_FILES,FOUNDATION_DATA_COMMIT}=await import('../supabase/functions/owner-api/_shared/foundation-data.js');
  const {createHash}=await import('node:crypto');const {readFileSync}=await import('node:fs');
  assert.match(FOUNDATION_DATA_COMMIT,/^[0-9a-f]{40}$/);
  assert.equal(Object.keys(FOUNDATION_DATA_FILES).length,7);
- for(const {path,sha256} of Object.values(FOUNDATION_DATA_FILES))assert.equal(createHash('sha256').update(readFileSync(new URL('../'+path,import.meta.url))).digest('hex'),sha256,path);
+ // ADR-244: a private file is checked against its manifest pin (and its local copy when present).
+ const {manifest,privatePath}=await import('../scripts/private-data.js');const pins=new Map(manifest.files.map(f=>[f.path,f.sha256]));
+ for(const {path,sha256} of Object.values(FOUNDATION_DATA_FILES)){
+  if(pins.has(path)){assert.equal(pins.get(path),sha256,path);if(!skip)assert.equal(createHash('sha256').update(readFileSync(privatePath(path))).digest('hex'),sha256,path);continue;}
+  assert.equal(createHash('sha256').update(readFileSync(new URL('../'+path,import.meta.url))).digest('hex'),sha256,path);
+ }
 });
 
-test('owner wording edits overlay the registry wording and keep it visible',async()=>{
- const {default:pack}=await import('../data/nmc-learning-foundation-drafts.json',{with:{type:'json'}});
+test('owner wording edits overlay the registry wording and keep it visible',{skip},async()=>{
+ const pack=readPrivateJson('data/nmc-learning-foundation-drafts.json');
  const id=pack.objectives[3].objective.objectiveVersionId;
  const admin=fake(),from=admin.from.bind(admin);
  admin.from=name=>name!=='foundation_objective_current_wordings'?from(name):{select(columns){assert.equal(columns,'objective_version_id,revision,wording,edited_at');
@@ -89,10 +97,10 @@ test('owner wording edits overlay the registry wording and keep it visible',asyn
  assert.equal(o.wording,'Owner revised wording for this objective.');assert.equal(o.registryWording,pack.objectives[3].wording);assert.equal(o.wordingRevision,2);
  assert.equal(r.clinicalApproval,false);
 });
-test('foundation edits validate strictly, check the registry base and map database errors',async()=>{
+test('foundation edits validate strictly, check the registry base and map database errors',{skip},async()=>{
  const {editConceptIdentity,editObjectiveWording}=await import('../supabase/functions/owner-api/_shared/foundation-edits.js');
  const {sha256Text}=await import('../src/domain/foundation-edits.js');
- const {default:pack}=await import('../data/nmc-learning-foundation-drafts.json',{with:{type:'json'}});
+ const pack=readPrivateJson('data/nmc-learning-foundation-drafts.json');
  const row=pack.objectives[0],base=await sha256Text(row.wording);
  const calls=[];let rpcError=null,latest=null;
  const admin={rpc:async(name,args)=>{calls.push(name);return rpcError?{data:null,error:{message:rpcError}}:{data:{status:'ok',args},error:null};},

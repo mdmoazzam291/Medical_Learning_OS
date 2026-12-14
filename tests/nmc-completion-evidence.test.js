@@ -2,8 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {hasPrivateData,PRIVATE_DATA_SKIP} from '../scripts/private-data.js';
 const cwd=fileURLToPath(new URL('../',import.meta.url));
-test('full NMC completion queue preserves unknown coverage and canonical reuse',()=>{
+// ADR-244: the report scripts read the private registry; these run where the local copy exists.
+const skip=!hasPrivateData('data/nmc-learning-foundation-drafts.json')&&PRIVATE_DATA_SKIP;
+test('full NMC completion queue preserves unknown coverage and canonical reuse',{skip},()=>{
  const report=JSON.parse(execFileSync(process.execPath,['ops/nmc/report-completion-gaps.js'],{cwd,encoding:'utf8',maxBuffer:16*1024*1024}));
  assert.equal(report.sourceAccountingComplete,true);
  assert.equal(report.foundationComplete,false);
@@ -26,7 +29,7 @@ test('full NMC completion queue preserves unknown coverage and canonical reuse',
 test('draft teaching and case files resolve to exact component and objective versions',()=>{
  assert.doesNotThrow(()=>execFileSync(process.execPath,['ops/nmc/verify-respiratory-bindings.js'],{cwd,encoding:'utf8'}));
 });
-test('cross-subject candidates retain distinct source tasks and never infer a canonical merge',()=>{
+test('cross-subject candidates retain distinct source tasks and never infer a canonical merge',{skip},()=>{
  const report=JSON.parse(execFileSync(process.execPath,['ops/nmc/report-cross-subject-candidates.js'],{cwd,encoding:'utf8',maxBuffer:16*1024*1024}));
  assert.equal(report.automaticMerging,false);assert.equal(report.productionRegistryChecked,false);
  const appearances=report.candidates.flatMap(g=>g.appearances);

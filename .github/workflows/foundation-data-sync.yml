@@ -1,0 +1,92 @@
+name: Private NMC foundation data
+# ADR-244: the NMC foundation drafts live in the private R2 bucket mlos-foundation-data, pinned by
+# ops/private-data/nmc-foundation-manifest.json; they are not in this (public) repository.
+# - `sync` makes R2 hold exactly the pinned bytes: anything missing is uploaded from the seed commit
+#   (the last commit that still had the files); a pin that is neither in R2 nor in the seed commit fails
+#   (the owner uploads it first with `npm run foundation-data:push`). Every object is read back and hashed.
+# - `data-tests` pulls the private copy and runs the whole test suite with it, so the tests that skip in
+#   public CI run here. Only counts and failing test names are printed: never data (logs are public).
+# Runs on pull requests from this repository that touch the pins or the code that reads the drafts (before
+# merge, so the Worker never deploys ahead of its data), on pushes to main that change the pins, and by hand.
+on:
+  pull_request:
+    paths:
+      - 'ops/private-data/**'
+      - 'scripts/foundation-data.js'
+      - 'scripts/private-data.js'
+      - '.github/workflows/foundation-data-sync.yml'
+      - 'cloudflare/foundation-data.js'
+      - 'cloudflare/owner-data.js'
+      - 'src/domain/nmc-*.js'
+      - 'src/domain/concept-watch.js'
+      - 'tests/nmc-*.test.js'
+      - 'tests/concept-*.test.js'
+      - 'tests/owner-data-pins.test.js'
+      - 'ops/nmc/**'
+  push:
+    branches: [main]
+    paths:
+      - 'ops/private-data/**'
+      - 'scripts/foundation-data.js'
+      - '.github/workflows/foundation-data-sync.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: foundation-data-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    # Secrets never reach pull requests from forks; this job needs them.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - name: Fetch the seed commit (source for any pin missing from R2)
+        run: |
+          set -euo pipefail
+          seed=$(node -p "require('./ops/private-data/nmc-foundation-manifest.json').seedCommit")
+          git fetch --no-tags --depth=1 origin "$seed"
+      - name: Install Wrangler
+        run: npm install --prefix "$RUNNER_TEMP/mlos-wrangler" --no-audit --no-fund wrangler@4
+      - name: Make R2 hold every pinned file, then verify each object
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_BIN: ${{ runner.temp }}/mlos-wrangler/node_modules/.bin/wrangler
+        run: node scripts/foundation-data.js sync
+  data-tests:
+    needs: sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - name: Install Wrangler
+        run: npm install --prefix "$RUNNER_TEMP/mlos-wrangler" --no-audit --no-fund wrangler@4
+      - name: Pull the private copy from R2
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_BIN: ${{ runner.temp }}/mlos-wrangler/node_modules/.bin/wrangler
+        run: node scripts/foundation-data.js pull
+      - name: Run all tests with the private copy (counts and failing names only)
+        run: |
+          set -uo pipefail
+          out="$RUNNER_TEMP/mlos-data-tests.tap"
+          node --test --test-reporter=tap > "$out" 2>&1; status=$?
+          grep -E '^# (tests|pass|fail|skipped|cancelled) ' "$out" || true
+          grep -E '^not ok ' "$out" || true
+          if grep -qE '^# skipped [1-9]' "$out"; then echo "::error::Tests were skipped although the private copy is present"; status=1; fi
+          rm -rf private-data "$out"
+          exit $status

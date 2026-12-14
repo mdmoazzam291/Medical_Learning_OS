@@ -9,7 +9,7 @@ const jsonbText=v=>{
  if(typeof v==='object'){const k=Object.keys(v).sort((a,b)=>Buffer.byteLength(a)-Buffer.byteLength(b)||Buffer.compare(Buffer.from(a),Buffer.from(b)));return '{'+k.map(x=>JSON.stringify(x)+': '+jsonbText(v[x])).join(', ')+'}';}
  return JSON.stringify(v);};
 export const identityDigest=(conceptId,doc)=>createHash('sha256').update(jsonbText({conceptId,label:doc.label,aliases:doc.aliases,classification:doc.classification}),'utf8').digest('hex');
-const reg=read('data/nmc-learning-foundation-drafts.json'),cat=read('data/nmc-reference-catalogue.json');
+const reg=read('private-data/data/nmc-learning-foundation-drafts.json'),cat=read('data/nmc-reference-catalogue.json');
 const ref=new Map(cat.references.map(r=>[r.referenceId,r])),conceptOf=new Map(reg.objectives.map(o=>[o.objective.objectiveVersionId,o.objective.conceptId]));
 const evidence=new Map();
 for(const b of reg.sourceBindings){const r=ref.get(b.referenceId),c=conceptOf.get(b.objectiveVersionId);if(!evidence.has(c))evidence.set(c,{subjects:new Set(),codes:new Set()});const e=evidence.get(c);e.subjects.add(r.subjectId);e.codes.add(r.observedCode);}

@@ -4,13 +4,16 @@ import {readFileSync} from 'node:fs';
 import {validateHierarchy,hierarchyIndex,rollUp,addLink,removeLink,subtopicId,nodeKind,HIERARCHY_CONTRACT} from '../src/domain/concept-hierarchy.js';
 import {validatePreviewData,previewPage} from '../src/domain/nmc-admin-learner-preview.js';
 import {learnerPreviewMarkup} from '../web/nmc-admin-learner-preview.js';
+import {hasPrivateData,privateUrl,readPrivateJson,PRIVATE_DATA_SKIP} from '../scripts/private-data.js';
 const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
+// ADR-244: the Admin preview is private; tests that read it run where the local copy exists.
+const skip=!hasPrivateData('data/nmc-admin-learner-preview.json')&&PRIVATE_DATA_SKIP;
 const empty={schemaVersion:1,contractId:HIERARCHY_CONTRACT,status:'test',nodes:[],links:[]};
 const T='nmc-2024-topic:'+'a'.repeat(64);
 const known=new Set(['C-plexus','C-erb','C-klumpke',T]);
 
-test('registry file is valid against the current preview concepts and topics',()=>{
- const doc=read('data/concept-hierarchy.json'),preview=read('data/nmc-admin-learner-preview.json');
+test('registry file is valid against the current preview concepts and topics',{skip},()=>{
+ const doc=read('data/concept-hierarchy.json'),preview=readPrivateJson('data/nmc-admin-learner-preview.json');
  validateHierarchy(doc,new Set([...preview.items.map(i=>i.conceptId),...preview.items.map(i=>i.topicId)]));
 });
 
@@ -51,8 +54,8 @@ test('add, index, roll up and remove',()=>{
  assert.equal(removed.nodes.length,0);validateHierarchy(removed,known);
 });
 
-test('preview shows breadcrumb and sub-topics only when links exist',()=>{
- const shipped=read('data/nmc-admin-learner-preview.json');
+test('preview shows breadcrumb and sub-topics only when links exist',{skip},()=>{
+ const shipped=readPrivateJson('data/nmc-admin-learner-preview.json');
  assert.equal(shipped.hierarchy.links.length,232);
  validatePreviewData(shipped);
  const leuk=shipped.items.find(i=>i.conceptLabel==='Leukaemias').conceptId;

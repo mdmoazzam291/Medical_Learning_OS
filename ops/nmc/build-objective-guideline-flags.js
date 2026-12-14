@@ -1,4 +1,4 @@
-// Builds data/nmc-objective-guideline-flags.json: objectives whose answers depend on documents that change
+// Builds private-data/data/nmc-objective-guideline-flags.json: objectives whose answers depend on documents that change
 // (doses and regimens, diagnostic criteria and cut-offs, staging systems, national programmes and guidance, law).
 // Rule-based draft (keyword rules below), not a clinical review. Usage: node ops/nmc/build-objective-guideline-flags.js [--write]
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -11,8 +11,8 @@ const RULES={
  'national-programme-or-guidance':/\b(national|programmes?|immuni[sz]ation schedule|guidelines?|guidance|policy|policies)\b/i,
  'law-or-regulation':/(\blegal\b|statut|Indian Penal|\bIPC\b|\bBNSS?\b|CrPC|Bharatiya|\bcourts?\b|\b[A-Z][A-Za-z]+ Act\b|\bthe Act\b|\blaws?\b(?! of))/
 };
-const reg=JSON.parse(readFileSync('data/nmc-learning-foundation-drafts.json','utf8'));
-const prev=JSON.parse(readFileSync('data/nmc-admin-learner-preview.json','utf8'));
+const reg=JSON.parse(readFileSync('private-data/data/nmc-learning-foundation-drafts.json','utf8'));
+const prev=JSON.parse(readFileSync('private-data/data/nmc-admin-learner-preview.json','utf8'));
 const subj=new Map(prev.items.map(i=>[i.objectiveVersionId,i.subjectId]));
 const flags=[];
 for(const r of reg.objectives){
@@ -25,5 +25,5 @@ flags.sort((a,b)=>a.objectiveVersionId.localeCompare(b.objectiveVersionId));
 const doc={schemaVersion:1,contractId:'nmc-objective-guideline-flags-v1',status:'rule-draft',clinicalApproval:false,learnerActivation:false,
  method:'keyword rules v1 on objective wording (ops/nmc/build-objective-guideline-flags.js)',flags};
 const res=validateObjectiveGuidelineFlags(doc,reg.objectives.map(r=>r.objective.objectiveVersionId));
-if(process.argv[2]==='--write')writeFileSync('data/nmc-objective-guideline-flags.json',JSON.stringify(doc,null,1)+'\n');
+if(process.argv[2]==='--write')writeFileSync('private-data/data/nmc-objective-guideline-flags.json',JSON.stringify(doc,null,1)+'\n');
 console.log(JSON.stringify(res));
