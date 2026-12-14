@@ -6,7 +6,7 @@ import { escape } from './admin-research-view.js';
 export function mfaChallengeScreen(state) {
   const factors = verifiedTotpFactors(state.mfa?.factors);
   const options = factors.map((factor, index) => '<option value="' + escape(factor.id) + '"' + (index === 0 ? ' selected' : '') + '>' + escape(factor.friendlyName || 'Authenticator ' + (index + 1)) + '</option>').join('');
-  return '<main id="main" class="account-page"><a class="text-button" href="/">← App</a><div class="page-heading"><div><span class="eyebrow">ADMIN CONSOLE · TWO-FACTOR</span><h1>Enter your authenticator code.</h1><p>This admin account is protected by two-factor sign-in. Owner tools stay locked until the 6-digit code is verified.</p></div></div>' +
+  return '<main id="main" class="account-page"><a class="text-button" href="/">← App</a><div class="page-heading"><div><span class="eyebrow">Admin · two-factor sign-in</span><h1>Enter your authenticator code.</h1><p>This admin account is protected by two-factor sign-in. Owner tools stay locked until the 6-digit code is verified.</p></div></div>' +
     '<section class="panel"><form class="admin-mfa-verify-form" autocomplete="off">' +
     (factors.length > 1 ? '<label>Device<select name="factorId">' + options + '</select></label>' : '<input type="hidden" name="factorId" value="' + escape(factors[0]?.id || '') + '">') +
     '<label>6-digit code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" required autofocus></label>' +
@@ -21,7 +21,7 @@ export function mfaEnrollScreen(state) {
       '<section class="panel"><form class="admin-mfa-enroll-start" autocomplete="off"><label>Device name<input name="friendlyName" maxlength="60" value="iPhone" required></label>' +
       '<div class="review-actions"><button class="primary" type="submit"' + (state.submitting ? ' disabled' : '') + '>Create setup code</button> <button class="secondary" type="button" data-action="mfa-cancel">Not now</button></div></form></section></main>';
   }
-  return '<main id="main" class="account-page"><div class="page-heading"><div><span class="eyebrow">ADMIN SECURITY · STEP 2 OF 2</span><h1>Add Medretica to your authenticator.</h1><p>On this iPhone or iPad, tap the setup link. Otherwise type the setup key into the authenticator app by hand. (No QR image is shown: the site security policy blocks inline images.)</p></div></div>' +
+  return '<main id="main" class="account-page"><div class="page-heading"><div><span class="eyebrow">Admin security · step 2 of 2</span><h1>Add Medretica to your authenticator.</h1><p>On this iPhone or iPad, tap the setup link. Otherwise type the setup key into the authenticator app by hand. (No QR image is shown: the site security policy blocks inline images.)</p></div></div>' +
     '<section class="panel"><p><a class="primary action-link" href="' + escape(enrollment.uri) + '">Open in authenticator app</a></p>' +
     '<p>Setup key: <code class="admin-mfa-secret">' + escape(enrollment.secret) + '</code></p>' +
     '<form class="admin-mfa-enroll-verify" autocomplete="off"><input type="hidden" name="factorId" value="' + escape(enrollment.factorId) + '">' +

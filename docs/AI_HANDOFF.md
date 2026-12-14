@@ -26,8 +26,8 @@ Checked: 2026-12-14T17:20Z. Full history up to this date: [archive/AI_HANDOFF-th
 - (b) ADR-242 merged as #639 `6832bc4` (console files split; after merging `main` `3abbeca`, #636 ADR-244).
 - (c) ADR-243 merged as #640 `fb1a59f` (research-gate eyebrows became status tokens and headings).
 - Checked 2026-12-14T16:45Z: the brief's six PRs and its three follow-ups are merged; nothing open for this brief. Not verified anywhere: screen-reader reading of status tokens and typed-confirmation errors; real uploads and learner actions in production.
-- Left for the owner: the two read-only tokens for System health (a small PR then wires them); deleting `MLOS_CI_RUNNER` if still set. Possible later item, not requested: the capital eyebrows on the two-factor screens before the console opens ("ADMIN CONSOLE · TWO-FACTOR").
-- Next free ADR: ADR-245.
+- Left for the owner: the two read-only tokens for System health (a small PR then wires them); deleting `MLOS_CI_RUNNER` if still set.
+- 2026-12-14 22:17 IST owner "Fix it if safe": ADR-245, the two capital eyebrows on the Admin two-factor screens to sentence case, branch `fix/admin-mfa-eyebrows` from `ada2cb7`. Exact next action: CI green → agent merges. Next free ADR after it: ADR-246.
 
 ## Earlier — data visualisation brief PR 6: Admin tools and clean-up (2026-12-14, Claude; #635 merged `ee950a0`)
 - Checked 2026-12-14T14:40Z. PR 5 merged as #634 `45cda235`. Merging: owner's standing instruction for this brief (14 Dec 2026, 11:21 IST) "After every successful check you merge it". Repository public, so GitHub-hosted Actions run free.
