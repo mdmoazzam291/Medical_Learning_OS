@@ -102,6 +102,7 @@ export function createCloudOwner({ projectUrl, apiUrl = projectUrl, publishableK
     auditEvents({ limit = 50 } = {}) { return request('/audit-events?limit=' + encodeURIComponent(limit)); },
     billingSummary() { return request('/billing-summary'); },
     learnerFunnel() { return request('/learner-funnel'); },
+    learnerCalibration() { return request('/learner-calibration'); },
     accessSignals() { return request('/access-signals'); },
     traceWatermark(text) { return request('/trace-watermark', { method: 'POST', body: { text } }); },
     recordSourceSighting(input) { return request('/source-watch/sightings', { method: 'POST', body: input }); },

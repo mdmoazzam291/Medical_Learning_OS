@@ -1,4 +1,5 @@
 import {coverageMarkup} from './content-coverage-view.js';
+import {mountCharts} from './chart-interaction.js';
 const fields=['subject','system','search','home','exam','year','task','state','gap','cursor','limit','snapshot'];
 export function mountCoverage({root,loadPage,window:win=window}) {
  let page=null,selection={},generation=0,disposed=false;
@@ -13,7 +14,7 @@ export function mountCoverage({root,loadPage,window:win=window}) {
    const result=await loadPage({...selection});
    if(disposed||current!==generation)return;
    if(result?.contractId!=='admin-content-coverage-v1'||!Array.isArray(result.rows)||!result.summary||!result.facets)throw new Error('coverage_response_invalid');
-   page=result;selection={...selection,snapshot:result.snapshotId};updateUrl(selection,true);root.innerHTML=coverageMarkup(page,selection);
+   page=result;selection={...selection,snapshot:result.snapshotId};updateUrl(selection,true);root.innerHTML=coverageMarkup(page,selection);mountCharts(root);
   }catch(error){if(!disposed&&current===generation){root.innerHTML=coverageMarkup(page,selection,{error:Number(error?.status)||503});}}
  }
  function submit(event){if(!event.target.matches('[data-coverage-filters]'))return;event.preventDefault();const values={...selection,cursor:'0'};for(const [key,value] of new FormData(event.target))values[key]=String(value);load(values,{history:true});}

@@ -114,16 +114,20 @@ test('account two-factor panel: off, on for learner, and admin cannot turn it of
   assert.match(accountTwoFactorMarkup({ enrollment: { factorId: verified.id, uri: 'otpauth://totp/x?a=1&b=2', secret: 'ABC' } }), /otpauth:\/\/totp\/x\?a=1&amp;b=2/);
 });
 
-test('learner funnel panel shows shares and fails closed', async () => {
-  const { runInNewContext } = await import('node:vm');
-  const source = (await readFile(new URL('../web/owner-records-console.js', import.meta.url), 'utf8'));
-  const body = source.slice(source.indexOf('const n = value'), source.indexOf('function panel('));
-  const ctx = {};
-  runInNewContext("const escape = v => String(v ?? '').replace(/[&<>\"']/g, '');\n" + body.replace(/^export /gm, '') + '\nthis.funnelMarkup = funnelMarkup;', ctx);
-  assert.match(ctx.funnelMarkup(null), /not evidence of zero learners/);
-  const html = ctx.funnelMarkup({ contractId: 'owner-learner-funnel-v1', accounts: 8, emailConfirmed: 6, studiedOnce: 4, studiedOnTwoOrMoreDays: 2, studiedAgain7DaysAfterFirst: 1, eligibleFor7DayReturn: 2, activeLearners7d: 3, activeLearners30d: 4, twoFactorEnabled: 0, signups7d: 1, signups30d: 2, weeklySignups: [] });
-  assert.match(html, /Answered at least one question<\/span><strong>4 \(50%\)/);
-  assert.match(html, /not mastery/);
+test('learner journey panel draws charts, shows shares from 20 and fails closed (ADR-239)', async () => {
+  const { journeyMarkup } = await import('../web/admin-evidence-view.js');
+  assert.match(journeyMarkup(null), /not evidence of zero learners/);
+  assert.match(journeyMarkup({ contractId: 'other' }), /not evidence of zero learners/);
+  const small = journeyMarkup({ contractId: 'owner-learner-funnel-v1', generatedAt: '2026-12-14T06:00:00Z', accounts: 8, emailConfirmed: 6, studiedOnce: 4, studiedOnTwoOrMoreDays: 2, studiedAgain7DaysAfterFirst: 1, eligibleFor7DayReturn: 2, activeLearners7d: 3, activeLearners30d: 4, twoFactorEnabled: 0, signups7d: 1, signups30d: 2, weeklySignups: [] });
+  assert.match(small, /data-chart="learner-journey"/);
+  assert.doesNotMatch(small, /50%/, 'no share below 20 learners');
+  assert.match(small, /not what they know/);
+  assert.match(small, /No sign-ups in the last 12 weeks/);
+  const big = journeyMarkup({ contractId: 'owner-learner-funnel-v1', generatedAt: '2026-12-14T06:00:00Z', accounts: 40, emailConfirmed: 30, studiedOnce: 30, studiedOnTwoOrMoreDays: 15, studiedAgain7DaysAfterFirst: 5, eligibleFor7DayReturn: 20, activeLearners7d: 9, activeLearners30d: 20, twoFactorEnabled: 2, signups7d: 3, signups30d: 10, weeklySignups: [{ weekStart: '2026-12-07', signups: 3 }] });
+  assert.match(big, /Answered a question: 30 \(75% of learner accounts\)/);
+  assert.match(big, /Back 7\+ days later: 5 \(25% of the 20 learners who started 7\+ days ago\)/);
+  assert.match(big, /data-chart="weekly-signups"/);
+  assert.doesNotMatch(big, /mastery|readiness|rank|percentile|streak/i);
 });
 
 test('quota buckets cover question and library reads only', async () => {

@@ -41,6 +41,25 @@ function counts(primary, other, notes, staged, filters) {
     publishedQuestions: questionCount(primary.filter(q => q.status === 'published')), verifiedQuestions: questionCount(primary.filter(q => q.status === 'verified')),
     noteVersions: notes.length, pyqClaims: claims(primary, filters), stagedQuestions: staged.length };
 }
+// ADR-239: questions by subject for the Content inventory chart, on the whole snapshot (filters and
+// pages do not change it). A question counts once in each subject of its main concept: published
+// is its latest published version; pending is a draft or in-review version; staged is an import
+// entry, by the subjects of its concepts. "No subject" holds concepts without one.
+const SUBJECT_NAMES = { ent: 'ENT', 'obstetrics-gynaecology': 'Obstetrics and gynaecology' };
+export const subjectName = (id) => (id === 'unclassified' ? 'No subject' : SUBJECT_NAMES[id] || (id.charAt(0).toUpperCase() + id.slice(1)).replaceAll('-', ' '));
+export function subjectCounts(concepts, questions, candidates) {
+  const subjectsOf = new Map(concepts.map((c) => [c.conceptId, c.classification.subjects.length ? c.classification.subjects : ['unclassified']]));
+  const sets = new Map();
+  const put = (subject, kind, key) => { if (!sets.has(subject)) sets.set(subject, { published: new Set(), pending: new Set(), staged: new Set() }); sets.get(subject)[kind].add(key); };
+  const subjectsFor = (conceptIds) => uniq(conceptIds.flatMap((id) => subjectsOf.get(id) || []));
+  for (const [kind, rows] of [['published', latest(questions, ['published'])], ['pending', latest(questions, ['draft', 'in_review'])]]) {
+    for (const q of rows) for (const subject of subjectsFor(q.conceptLinks.filter((l) => l.role === 'primary').map((l) => l.conceptId))) put(subject, kind, q.questionId);
+  }
+  for (const c of candidates) for (const subject of subjectsFor(c.conceptIds)) put(subject, 'staged', c.importId + '\u0000' + c.questionId);
+  const order = [...SUBJECTS, 'unclassified'];
+  return [...sets.entries()].sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]))
+    .map(([subject, x]) => ({ subject, label: subjectName(subject), published: x.published.size, pending: x.pending.size, staged: x.staged.size }));
+}
 export function coveragePage(snapshot, filters = parseCoverageFilters()) {
   const s = snapshot, f = filters;
   if (!s || !id(s.snapshotId) || !Number.isSafeInteger(s.catalogVersion) || s.catalogVersion < 0 || !Number.isFinite(Date.parse(s.asOf)) || !Number.isFinite(Date.parse(s.expiresAt)) || !id(s.registryVersion)) badSnapshot();
@@ -95,7 +114,7 @@ export function coveragePage(snapshot, filters = parseCoverageFilters()) {
   const summary = { ...counts(primary, other, uniq(scoped.flatMap(x => x.ns)), uniq(scoped.flatMap(x => x.staged)), f), concepts: rows.length,
     candidateQuestions: candidates.length, approvedQuestions: null, verifiedPyqOccurrences: null };
   return { contractId: 'admin-content-coverage-v1', snapshotId: s.snapshotId, asOf: s.asOf, expiresAt: s.expiresAt, catalogVersion: s.catalogVersion, registryVersion: s.registryVersion,
-    baseline: { status: 'incomplete', version: null, coverageFraction: null }, summary,
+    baseline: { status: 'incomplete', version: null, coverageFraction: null }, summary, bySubject: subjectCounts(concepts, questions, candidates),
     facets: { subjects: [...SUBJECTS], systems: uniq(concepts.flatMap(c => c.classification.systems)).sort(), exams: uniq(questions.flatMap(q => q.origins.filter(o=>o.kind==='pyq').map(o=>o.examId))).sort(), years: uniq(questions.flatMap(q=>q.origins.filter(o=>o.kind==='pyq').map(o=>o.year))).sort(), tasks: uniq(questions.flatMap(q=>q.classification?.tasks || [])).sort() },
     rows: rows.slice(f.cursor, f.cursor + f.limit), nextCursor: f.cursor + f.limit < rows.length ? String(f.cursor + f.limit) : null };
 }

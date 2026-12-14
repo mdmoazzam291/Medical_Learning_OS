@@ -645,7 +645,7 @@ try {
     await activate(page.locator('#owner-home .admin-health-strip a').first());
     await page.getByRole('heading', { name: 'System health', exact: true }).waitFor();
     await settleAdmin();
-    assert.deepEqual(await visiblePanels(), await expectedPanels(['health', 'alerts']));
+    assert.deepEqual(await visiblePanels(), await expectedPanels(['health', 'alerts', 'health-more']));
     assert.equal(await page.locator('#owner-learner-query').inputValue(), 'Unsent navigation draft', 'Overview shortcuts retain mounted tool drafts');
     // Audit every Admin workspace in both approved palettes and appearances.
     for (const palette of ['sage_precision', 'lavender_precision']) for (const theme of ['light', 'dark']) {

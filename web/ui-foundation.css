@@ -753,3 +753,16 @@ th[aria-sort="ascending"] .admin-sort::after{border-top-color:transparent;border
 th[aria-sort="descending"] .admin-sort::after{opacity:1}
 @media (max-width:599.98px){#admin-app .owner-table{min-width:640px}}
 
+
+/* ADR-239 (data visualisation brief PR 5): Observed learning evidence and System health sections.
+   Charts keep the ADR-235 chart styles; these rules only space them in Admin and draw the rows
+   that say "Not measured yet" or "Not connected" so they never read as zero. */
+.admin-evidence-chart{margin:var(--admin-space,8px) 0;max-width:min(100%,720px)}
+.admin-not-measured,.admin-health-rows{display:grid;gap:4px;margin:var(--admin-space,8px) 0 0;padding:0;list-style:none}
+.admin-not-measured li,.admin-health-rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--admin-space,8px);align-items:baseline;padding:var(--admin-space,8px) calc(var(--admin-space,8px) * 1.5);border:1px dashed var(--line);border-radius:10px;font-size:var(--admin-text,14px)}
+.admin-health-rows li{border-style:solid}
+.admin-not-measured strong,.admin-health-rows strong{font-variant-numeric:tabular-nums}
+.admin-not-measured small,.admin-health-rows small{grid-column:1 / -1;color:var(--muted);font-size:12px}
+.admin-health-section h3{margin:0 0 4px;font-size:16px}
+.admin-north-star{margin:var(--admin-space,8px) 0 0;font-size:var(--admin-text,14px)}
+.admin-north-star a{color:var(--ink)}

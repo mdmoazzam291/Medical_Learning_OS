@@ -67,6 +67,51 @@ test('signals, funnel, search and detail', async () => {
   assert.deepEqual(await err(await down('GET', '/access-signals')), [503, 'owner_access_signals_unavailable']);
 });
 
+// ADR-239: calibration across learners. Synthetic attempts on verified keys; ids are example only.
+function addAnswers(d1, learner, { n, right, confidence = 'certain', prefix = learner, trust = 'verified', repeatOf = null }) {
+  for (let i = 0; i < n; i += 1) {
+    const id = `${prefix}-${trust}-${i}`;
+    const qv = repeatOf ? `${repeatOf}-q${i}` : `${prefix}-q${i}`;
+    d1.raw.prepare("INSERT INTO study_attempts (id, learner_id, request_key, session_id, position, option_id, event, receipt, recorded_at) VALUES (?, ?, ?, ?, 0, 'opt', ?, '{}', ?)")
+      .run(id, learner, id, `s-${id}`, JSON.stringify({ questionVersionId: qv, correct: i < right }), `2026-11-${repeatOf ? 20 : 10}T00:00:${String(i % 60).padStart(2, '0')}.${String(i).padStart(3, '0')}Z`);
+    d1.raw.prepare('INSERT INTO study_answer_confidence_events (learner_id, attempt_id, question_version_id, confidence) VALUES (?, ?, ?, ?)').run(learner, id, qv, confidence);
+    d1.raw.prepare('INSERT INTO study_attempt_trust (attempt_id, learner_id, question_version_id, trust_level, basis) VALUES (?, ?, ?, ?, ?)').run(id, learner, qv, trust, 'test');
+  }
+}
+
+test('learner calibration (ADR-239): ADR-223 per learner, Admin and erased left out, nothing below 3 learners', async () => {
+  const { d1, signin, call } = await setup();
+  d1.raw.exec('PRAGMA foreign_keys = OFF;');
+  const A = '00000000-0000-4000-8000-00000000000a', B = '00000000-0000-4000-8000-00000000000b', C = '00000000-0000-4000-8000-00000000000c';
+  const ERASED = '00000000-0000-4000-8000-00000000000d', BUILDING = '00000000-0000-4000-8000-00000000000e';
+  for (const id of [A, B, C, BUILDING]) signin.usersMap.set(id, { id, email: `${id.slice(-1)}@example.invalid`, createdAt: '2026-11-01T00:00:00+00:00', lastSignInAt: null, emailConfirmedAt: null, providers: ['email'], bannedUntil: null });
+  const empty = await (await call('GET', '/learner-calibration')).json();
+  assert.deepEqual([empty.contractId, empty.learners, empty.answers, empty.enoughLearners, empty.largestLearnerShare, empty.levels], ['learner-calibration-pooled-v1', 0, 0, false, null, []]);
+  addAnswers(d1, A, { n: 50, right: 40 });
+  addAnswers(d1, A, { n: 50, right: 0, prefix: 'a-repeat', repeatOf: A }); // later tries at A's questions: never counted
+  addAnswers(d1, A, { n: 5, right: 5, prefix: 'a-disputed', trust: 'key-disputed' }); // key not confirmed: never counted
+  addAnswers(d1, B, { n: 60, right: 30 });
+  addAnswers(d1, ADMIN, { n: 80, right: 80 });
+  addAnswers(d1, ERASED, { n: 80, right: 0 });
+  addAnswers(d1, BUILDING, { n: 20, right: 20 });
+  const two = await (await call('GET', '/learner-calibration')).json();
+  assert.deepEqual([two.learners, two.answers, two.enoughLearners, two.levels, two.learnersStillBuilding], [2, 110, false, [], 1], 'below 3 learners no level numbers leave the route');
+  addAnswers(d1, C, { n: 90, right: 81 });
+  const three = await (await call('GET', '/learner-calibration')).json();
+  assert.deepEqual([three.learners, three.answers, three.largestLearnerShare, three.enoughLearners], [3, 200, 45, true]);
+  const certain = three.levels.find((l) => l.confidence === 'certain');
+  const { wilsonInterval } = await import('../src/domain/answer-calibration.js');
+  const range = wilsonInterval(151, 200);
+  assert.deepEqual([certain.answers, certain.correct, certain.percent, certain.likelyLow, certain.likelyHigh, certain.shown], [200, 151, 76, Math.round(range.low * 100), Math.round(range.high * 100), true]);
+  assert.equal(three.levels.find((l) => l.confidence === 'guess').shown, false);
+  const text = JSON.stringify(three);
+  for (const id of [A, B, C, ADMIN, ERASED]) assert.equal(text.includes(id), false, 'no learner id leaves the route');
+  assert.equal(text.includes('example.invalid'), false);
+  assert.deepEqual([three.excludesAdminAccounts, three.excludesErasedAccounts, three.perLearnerRows], [true, true, false]);
+  assert.deepEqual(await err(await call('GET', '/learner-calibration?x=1')), [400, 'query_not_supported']);
+  assert.equal(d1.raw.prepare('SELECT count(*) AS n FROM study_answer_confidence_events').get().n, 435, 'reading stores nothing');
+});
+
 test('throttle and beta actions write D1 and replay by request ID', async () => {
   const { d1, call } = await setup();
   assert.deepEqual(await err(await call('POST', '/learner-actions', action({ action: 'throttle', confirmation: 'THROTTLE', throttleHours: 0, throttleFactor: 3 }))), [400, 'owner_throttle_duration_invalid']);

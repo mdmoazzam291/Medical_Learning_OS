@@ -127,6 +127,95 @@ export const METRICS = define([
     source: '/exam-simulator/runs/{runId}/autopsy',
     belowMinimum: '',
     unit: 'marks'
+  },
+  // ADR-239: Admin learning evidence, sign-ups and content by subject.
+  {
+    id: 'calibration.pooled-share-right',
+    label: 'Share right, all learners',
+    counts: 'ADR-223 run for each learner; learners with at least 50 counted answers add their answers at each confidence level. Admin and erased accounts are left out',
+    window: 'Every recorded answer',
+    minN: 10,
+    minTotal: 3,
+    source: '/owner-api/learner-calibration',
+    belowMinimum: 'Not enough learners yet',
+    unit: '%'
+  },
+  {
+    id: 'journey.accounts',
+    label: 'Learner accounts',
+    counts: 'Sign-in accounts that are not Admin accounts',
+    window: 'All time',
+    minN: 0,
+    minTotal: 1,
+    source: '/owner-api/learner-funnel',
+    belowMinimum: 'No learner accounts yet',
+    unit: 'count'
+  },
+  {
+    id: 'journey.studied-once',
+    label: 'Answered a question',
+    counts: 'Learners with at least one saved answer; share of learner accounts',
+    window: 'All time',
+    minN: 20,
+    minTotal: 1,
+    source: '/owner-api/learner-funnel',
+    belowMinimum: '',
+    unit: 'count'
+  },
+  {
+    id: 'journey.two-days',
+    label: 'Studied on 2+ days',
+    counts: 'Learners who answered on two or more days, India time; share of those who answered a question',
+    window: 'All time',
+    minN: 20,
+    minTotal: 1,
+    source: '/owner-api/learner-funnel',
+    belowMinimum: '',
+    unit: 'count'
+  },
+  {
+    id: 'journey.back-after-7-days',
+    label: 'Back 7+ days later',
+    counts: 'Learners who answered again 7 or more days after their first day; share of learners whose first day was 7 or more days ago',
+    window: 'All time',
+    minN: 20,
+    minTotal: 1,
+    source: '/owner-api/learner-funnel',
+    belowMinimum: '',
+    unit: 'count'
+  },
+  {
+    id: 'signups.weekly',
+    label: 'Sign-ups per week',
+    counts: 'New learner accounts each week, weeks starting Monday in India time; Admin accounts left out',
+    window: 'The last 12 weeks',
+    minN: 0,
+    minTotal: 1,
+    source: '/owner-api/learner-funnel',
+    belowMinimum: 'No sign-ups in the last 12 weeks',
+    unit: 'count'
+  },
+  {
+    id: 'content.published',
+    label: 'Published',
+    counts: 'Questions whose latest published version has its main concept in this subject; a question counts in every subject of its main concept',
+    window: 'Now',
+    minN: 0,
+    minTotal: 1,
+    source: '/owner-api/content-coverage',
+    belowMinimum: 'No questions in the inventory yet',
+    unit: 'count'
+  },
+  {
+    id: 'content.not-yet-published',
+    label: 'Not yet published',
+    counts: 'Question drafts and revisions waiting for review, plus staged import entries, by the subject of their concepts',
+    window: 'Now',
+    minN: 0,
+    minTotal: 1,
+    source: '/owner-api/content-coverage',
+    belowMinimum: 'No questions in the inventory yet',
+    unit: 'count'
   }
 ]);
 
