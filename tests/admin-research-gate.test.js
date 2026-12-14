@@ -30,6 +30,10 @@ test('research gate keeps scheduling fail closed while authorization is separate
 
 test('admin UI promotes human pair validation without fabricating human judgment', () => {
   assert.match(admin, /Action required · blocking/);
+  // ADR-243: each gate state is a status token after its heading.
+  for (const [level, word] of [['critical', 'Action required · blocking'], ['warning', 'Blocked by participation'], ['warning', 'Action required · governance'], ['ok', 'Scheduler kernel ready · automation off'], ['unknown', 'Not checked']]) assert.match(admin, new RegExp("statusToken\\('" + level + "', '" + word + "'\\)"), word);
+  assert.match(admin, /<h3>Feasibility evidence · descriptive only<\/h3>/);
+  assert.match(admin, /<h4>Human review packet<\/h4>/);
   assert.match(admin, /Human pair validation is the next research gate/);
   assert.match(admin, /direct human inspection of both exact versions/);
   assert.match(admin, /Review the blocking pair/);

@@ -82,7 +82,10 @@ test('a delayed research projection updates its workspace without replacing load
   const research = { innerHTML: '' }; h.root.querySelector = () => research;
   h.pairRequests[0]({ pairs: [], researchGate: null }); await new Promise(resolve => setImmediate(resolve));
   assert.equal(h.root.innerHTML, original);
-  assert.match(research.innerHTML, /Readiness unavailable/);
+  assert.match(research.innerHTML, /Research readiness unavailable\./);
+  // ADR-243: a status token says it was not checked; there is no eyebrow.
+  assert.match(research.innerHTML, /data-status="unknown"/);
+  assert.doesNotMatch(research.innerHTML, /card-label/);
 });
 test('pinned Admin groups do not duplicate local sidebar controls', () => {
   for (const expanded of [false, true]) {

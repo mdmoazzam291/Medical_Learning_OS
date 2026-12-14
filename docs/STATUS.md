@@ -9,7 +9,11 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-14 — Research-gate labels follow the Admin wording rule (ADR-243, Claude)
+- Follow-up (c) of the data visualisation brief, on `feat/research-gate-labels` (from `6832bc4`, after #639 merged). Eyebrows in the research gate and pair preflight become status tokens after the headings (same words), context-only labels ("Research gate", "M11C pair N") go, and block labels become headings. The tests that pinned the labels now pin the tokens and headings.
+- Checks: `npm test` (2,181 pass, 49 skip without the private NMC copy) and `npm run check` pass locally (Node 22); `scripts/browser-check.js` and the navigation check passed locally with Chrome.
 ## 2026-12-14 — Admin console files split, no change in behaviour (ADR-242, Claude)
+- Merged as #639 `6832bc4` after check, browser and Workers Builds passed (agent merge on the owner's standing instruction for this brief).
 - Follow-up (b) of the data visualisation brief, on `refactor/split-admin-consoles` (from `083b74f`, after #638 merged). `web/admin.js` 34→15 KB, with `admin-research-view.js` and `admin-mfa-view.js`; `web/owner-console.js` 40→24 KB, with `owner-console-format.js`, `owner-learner-admin-view.js` and `owner-content-checks-view.js`. A line-by-line comparison shows only import/export lines, five signatures that gained `state`, and their call sites differ. All five new files are public; the static Admin budget is unchanged (they load with the lazy console scripts).
 - Checks: source tests read each console with the modules it imports; the harnesses provide the modules. `npm test` and `npm run check` pass locally (Node 22); the navigation, content-coverage, foundation-objective and concept-drafts browser checks were run locally with Chrome.
 ## 2026-12-14 — NMC foundation drafts moved out of the public repository to private R2 (ADR-244, Claude)
