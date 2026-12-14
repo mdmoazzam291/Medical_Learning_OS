@@ -777,6 +777,9 @@
   "web/answer-confidence-beta.js": [
     "supabase"
   ],
+  "web/admin-nmc-uploads-boot.js": [
+    "supabase"
+  ],
   "web/app.js": [
     "supabase"
   ],

@@ -9,6 +9,9 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-14 — NMC uploads move to the Import page (ADR-241, Claude)
+- Follow-up (a) of the data visualisation brief, on `feat/nmc-uploads-import` (from `main` after #635 and #637). The concept batch (JSON), prerequisite (CSV) and parent (CSV) uploads move from Admin › Concept foundation to a new "NMC uploads" section on Import, shown only after the server confirms Admin. Same routes, bodies and messages; review and acceptance stay in Concept foundation, which links to Import. Recalled-question uploads stay in Questions. No NMC data or storage change.
+- Checks: new `tests/nmc-uploads-import.test.js`; navigation browser check covers the section in both palettes, light and dark, and one synthetic CSV upload. `npm test` and `npm run check` pass locally (Node 22); the navigation check passed locally with Chrome.
 ## 2026-12-14 — Admin tools: Jump to, menu counts, typed confirmation, clean-up (ADR-240, Claude)
 - Merged as #635 `ee950a0` after check, browser and Workers Builds passed on `eb744ed` (agent merge on the owner's standing instruction for this brief). Follow-ups next, one PR each: NMC uploads to Import (ADR-241), split of `admin.js` / `owner-console.js` (ADR-242), research-gate labels (ADR-243).
 - Data visualisation brief (v2), PR 6, on `feat/admin-tools-cleanup` (from `45cda235`, after #634 merged). Jump to (Ctrl+K or Command+K, or a menu button) finds any Admin view or a learner by email; Overview and System health show open counts in the menu; suspend, restore, beta, throttle and feature-gate changes need the learner's email or the gate name typed, then link to the new audit log entry. Removed `ADMIN_VIEWS` and `src/domain/operational-recovery.js`. `SECTIONS.admin` kept (it feeds the phone Tools sheet).
