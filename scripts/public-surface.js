@@ -132,6 +132,7 @@ export const publicFiles = Object.freeze([
   'web/chart-interaction.js',
   'src/domain/chart-specs.js',
   'src/domain/metric-definitions.js',
+  'web/learner-charts-view.js',
   'web/exam.html',
   'web/exam.js',
   'web/vault.html',

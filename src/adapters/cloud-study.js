@@ -83,6 +83,7 @@ export function createCloudStudy({ projectUrl, apiUrl = projectUrl, publishableK
       });
     },
     due(limit = 20) { return request(`/revision/due?limit=${encodeURIComponent(limit)}`); },
+    forecast(days = 14) { return request(`/revision/forecast?days=${encodeURIComponent(days)}`); },
     fsrsShadow() { return request('/revision/fsrs-shadow'); },
     policyEvaluation() { return request('/revision/policy-evaluation'); },
     conceptDiagnostics() { return request('/diagnostics/concepts'); },

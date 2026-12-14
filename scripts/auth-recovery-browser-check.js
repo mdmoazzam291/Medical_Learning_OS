@@ -71,7 +71,8 @@ try {
     state.progressFails = false;
     await page.getByRole('button', { name: 'Retry', exact: true }).click();
     await page.getByRole('heading', { name: 'What should you study next?' }).waitFor();
-    await page.waitForFunction(() => /12\s*Saved attempts/.test(document.querySelector('.metrics')?.innerText || ''));
+    // ADR-236: Home no longer shows saved attempts; wait until the strip has loaded with no partial-outage notice.
+    await page.waitForFunction(() => /1\s*Due reviews/.test(document.querySelector('.metrics')?.innerText || '') && !/Some study information is unavailable/.test(document.body.innerText));
     await page.reload();
     await page.getByRole('heading', { name: 'What should you study next?' }).waitFor();
     await page.goto(origin + '/web/account.html');

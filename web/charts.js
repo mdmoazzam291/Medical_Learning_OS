@@ -133,7 +133,7 @@ function columns(spec, width) {
   const rows = spec.rows;
   const x0 = 36;
   const x1 = width - 4;
-  const top = 8;
+  const top = rows.some((r) => r.direct) ? 26 : 8; // headroom for a direct count above the tallest column
   const bottom = top + COLUMN_PLOT;
   const max = niceMax(Math.max(0, ...rows.map((r) => number(r.value))));
   const slot = (x1 - x0) / Math.max(1, rows.length);
@@ -153,7 +153,9 @@ function columns(spec, width) {
     const h = bottom - y(row.value);
     const mark = h > 0 ? `<path class="chart-col chart-tone-1 chart-anchor" d="${columnPath(cx, bottom - h, colW, h)}"/>` : '';
     const tick = i % every === 0 ? label(sx + slot / 2, bottom + 17, row.label, 'chart-axis', 'middle') : '';
-    parts.push(`<g class="chart-row" data-index="${i}">${hit(sx, top, slot, COLUMN_PLOT)}${mark}${tick}</g>`);
+    // ADR-236: a row marked `direct` carries its count above its column (at most one per chart).
+    const value = row.direct ? label(sx + slot / 2, bottom - h - 6, number(row.value), 'chart-value', 'middle') : '';
+    parts.push(`<g class="chart-row" data-index="${i}">${hit(sx, top, slot, COLUMN_PLOT)}${mark}${value}${tick}</g>`);
   });
   return { height: bottom + 26, body: parts.join('') };
 }
@@ -214,7 +216,9 @@ function legend(spec) {
 
 // The whole chart: caption with title and finding, legend, plot (one tab stop), live readout and
 // the numbers in a disclosure. Below the metric's minimum it returns the metric's own message.
-export function chartFigure(spec, { uid = spec?.id, width = DEFAULT_CHART_WIDTH, open = false } = {}) {
+// `numbers: false` leaves out "Show numbers" where the page already shows the same numbers in a
+// visible table next to the chart (the exam result's section table, ADR-236).
+export function chartFigure(spec, { uid = spec?.id, width = DEFAULT_CHART_WIDTH, open = false, numbers = true } = {}) {
   if (!spec || !FORMS[spec.form]) return '';
   const id = safeUid(uid);
   if (!chartHasData(spec)) {
@@ -229,6 +233,6 @@ export function chartFigure(spec, { uid = spec?.id, width = DEFAULT_CHART_WIDTH,
     + '<div class="chart-tooltip" aria-hidden="true" hidden></div></div>'
     + `<p class="mlos-sr-only" id="${id}-help">Use the arrow keys to read each value.</p>`
     + '<p class="mlos-sr-only chart-readout" aria-live="polite"></p>'
-    + `<details class="chart-numbers"${open ? ' open' : ''}><summary>Show numbers</summary>${renderChartTable(spec)}</details>`
+    + (numbers ? `<details class="chart-numbers"${open ? ' open' : ''}><summary>Show numbers</summary>${renderChartTable(spec)}</details>` : '')
     + '</figure>';
 }

@@ -25,6 +25,7 @@ import { startSession, recordAttempt, advanceSession, cancelSession, requestQuot
 import { adminPreviewOnlyConceptIds } from '../domain/content-library.js';
 import { conceptWatchFor } from '../domain/concept-watch.js';
 import { answerCalibration } from '../domain/answer-calibration.js';
+import { reviewForecast, FORECAST_DEFAULT_DAYS, FORECAST_MIN_DAYS, FORECAST_MAX_DAYS } from '../domain/review-forecast.js';
 import { recalledTeachingView, worthReviewing } from '../domain/recalled-release.js';
 import { readRecalledTeaching, readRecalledImages, readRecalledCheck, readExplanationClearance } from '../adapters/d1-recalled-release.js';
 import { questionImagesWithFlags } from '../adapters/d1-recalled-image-flags.js';
@@ -458,6 +459,18 @@ export async function handleStudyRequest(request, deps) {
           firstAttemptAt: row.first_attempt_at, lastAttemptAt: row.last_attempt_at, lastDurationMs: row.last_duration_ms, eventCount: row.evidence_event_count } }));
       return respond(200, { generatedAt, policy: { id: 'bootstrap-binary-v1', version: 1, evidence: 'binary-correctness', provisional: true }, dueCount: due.length, unseenCount,
         studyNowAvailableCount: due.length + unseenCount, returnedCount: items.length, nextDueAt: upcoming.length ? upcoming[0].row.due_at : null, items });
+    }
+
+    // ADR-236: the learner's own reviews due on each of the next `days` Asia/Kolkata days (1–28,
+    // default 14), today first, overdue counted in today. Read only; published questions only, as /revision/due.
+    if (request.method === 'GET' && path === '/revision/forecast') {
+      if ([...url.searchParams.keys()].some((k) => k !== 'days')) fail(400, 'query_not_supported');
+      const rawDays = url.searchParams.get('days');
+      const days = rawDays === null ? FORECAST_DEFAULT_DAYS : integer(Number(rawDays), FORECAST_MIN_DAYS, FORECAST_MAX_DAYS);
+      await rebuildAll();
+      const [cat, revisionRows] = await Promise.all([catalog(), revisionState()]);
+      const pub = new Set(published(cat.body).map((q) => q.questionVersionId));
+      return respond(200, reviewForecast(revisionRows.filter((row) => pub.has(row.question_version_id)).map((row) => row.due_at), { now: now(), days }));
     }
 
     if (request.method === 'GET' && path === '/revision/fsrs-shadow') {

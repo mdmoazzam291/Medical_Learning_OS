@@ -88,6 +88,30 @@ const calibration = { contractId: 'answer-calibration-v1', counted: 51, minTotal
   excluded: { keyNotConfirmed: 0, laterAttempts: 0 }, firstAttemptsOnly: true, confirmedKeyLevels: ['reviewed', 'verified'],
   scoringAuthority: false, schedulingAuthority: false, recommendationAuthority: false };
 
+// ADR-236: reviews coming up (14 India days from today) and a 3-section completed exam.
+function forecastFixture(withReviews) {
+  const today = new Date(Date.now() + 19_800_000).toISOString().slice(0, 10);
+  const counts = withReviews ? [3, 1, 0, 2, 4, 0, 1, 0, 2, 1, 0, 0, 3, 1] : Array(14).fill(0);
+  const days = counts.map((reviews, i) => ({ date: new Date(Date.parse(today + 'T00:00:00Z') + i * 86_400_000).toISOString().slice(0, 10), reviews }));
+  return { contractId: 'revision-forecast-v1', timeZone: 'Asia/Kolkata', generatedAt: new Date().toISOString(), today, dayCount: 14,
+    total: counts.reduce((a, b) => a + b, 0), overdueInToday: withReviews ? 1 : 0, laterThanWindow: 0, days, schedulingAuthority: false };
+}
+function examResult() {
+  return { ...examRun(), revision: 1, status: 'completed', completedAt: new Date().toISOString(), currentSection: null,
+    progress: { currentSectionIndex: null, sectionCount: 3, completedSections: 3, currentSectionId: null },
+    receipt: { score: 101, correct: 34, incorrect: 35, unanswered: 39 } };
+}
+const examAutopsy = { contractId: 'gt-autopsy-v1', runId: '33333333-3333-4333-8333-333333333333', inferenceAuthority: false, masteryInferenceEnabled: false,
+  result: { score: 101, correct: 34, incorrect: 35, unanswered: 39 },
+  sections: [
+    { sectionId: 'A', label: 'Anatomy and physiology', correct: 14, incorrect: 9, unanswered: 13, score: 47 },
+    { sectionId: 'B', label: 'Pathology and pharmacology', correct: 8, incorrect: 17, unanswered: 11, score: 15 },
+    { sectionId: 'C', label: 'Clinical subjects', correct: 12, incorrect: 9, unanswered: 15, score: 39 }
+  ],
+  visual: { questionCount: 0, correct: 0, incorrect: 0, unanswered: 0, modalities: [] },
+  behavior: { answerChangeCount: 0, beneficialChangeCount: 0, harmfulChangeCount: 0, wrongToWrongChangeCount: 0, answerChangeScoreImpact: 0 },
+  prescription: { candidates: [] } };
+
 function routeApi(page, state) {
   return page.route(/^https:\/\/(iyapppmeieqhflnzslao\.supabase\.co|api\.medretica\.com)\//, async route => {
     const request = route.request();
@@ -106,6 +130,9 @@ function routeApi(page, state) {
     if (path === '/progress') return fulfill(state.firstRun ? { attempts: 0, correct: 0, accuracy: null, concepts: [] } : { attempts: 4, correct: 3, accuracy: 0.75, concepts: [] });
     if (path === '/answer-confidence/calibration') return fulfill(state.newLearner ? { ...calibration, counted: 12, ready: false, moreNeeded: 38 } : state.fortyAnswers ? { ...calibration, counted: 40, ready: false, moreNeeded: 10 } : calibration);
     if (path === '/questions') return fulfill({ questions: [question] });
+    if (path === '/revision/forecast') return fulfill(forecastFixture(!(state.firstRun || state.newLearner)));
+    if (state.examResult && path?.endsWith('/autopsy')) return fulfill(examAutopsy);
+    if (state.examResult && path?.startsWith('/exam-simulator/runs/')) return fulfill(examResult());
     if (path === '/revision/due') return fulfill({ dueCount: 3, unseenCount: 12, items: [] });
     if (state.exam && path?.startsWith('/exam-simulator/runs/')) return fulfill(state.examRun ||= examRun());
     if (path?.startsWith('/exam-simulator/readiness')) return fulfill({ eligibleUniqueQuestions: 1, requiredUniqueQuestions: 180, shortage: 179, ready: false });
@@ -145,7 +172,10 @@ const PAGES = [
   { id: 'nmc-topics', url: '/web/nmc-catalogue.html', ready: p => p.locator('#nmc-results>.nmc-topic').first().waitFor() },
   { id: 'account', url: '/web/account.html' },
   { id: 'exam', url: '/web/exam.html' },
-  { id: 'exam-active', url: '/web/exam.html', state: { exam: true }, ready: p => p.getByText('Question 1 of 36', { exact: true }).waitFor() }
+  { id: 'exam-active', url: '/web/exam.html', state: { exam: true }, ready: p => p.getByText('Question 1 of 36', { exact: true }).waitFor() },
+  // ADR-236: Study's workspace with reviews coming up, and a completed exam with its section chart.
+  { id: 'study-workspace', url: '/web/medical.html', ready: p => p.locator('[data-forecast="study"] figure.chart').waitFor() },
+  { id: 'exam-result', url: '/web/exam.html', state: { examResult: true }, ready: p => p.locator('[data-learner-chart="exam-sections"] figure.chart').waitFor() }
 ];
 
 // ADR-218: phones (narrower than 600px, or short in landscape) open the Exam navigator as a bottom sheet.
@@ -320,9 +350,9 @@ async function chartShape(page, selector) {
   }, selector);
 }
 
-function checkChart(where, shape, rows) {
-  if (!shape) return fail(where, 'the calibration chart is missing (ADR-235)');
-  if (shape.rows !== rows) fail(where, 'the calibration chart draws ' + shape.rows + ' rows; expected ' + rows);
+function checkChart(where, shape, rows, name = 'calibration') {
+  if (!shape) return fail(where, 'the ' + name + ' chart is missing (ADR-235)');
+  if (shape.rows !== rows) fail(where, 'the ' + name + ' chart draws ' + shape.rows + ' rows; expected ' + rows);
   if (Math.abs(shape.viewBoxWidth - shape.plotWidth) > 1 || Math.abs(shape.drawnWidth - shape.plotWidth) > 1) fail(where, 'the chart is not drawn at its box width (' + JSON.stringify(shape) + ')');
   if (shape.smallestText < 12) fail(where, 'chart text is ' + shape.smallestText + 'px (need at least 12px)');
   if (shape.outside.length) fail(where, 'chart text reaches past the plot: ' + shape.outside.slice(0, 3).join(', '));
@@ -511,7 +541,7 @@ try {
           if (name === 'phone-landscape' && (nav.layout !== 'top' || nav.tabbar || nav.headerHeight > 48 || !nav.iconOnly)) fail(where, 'phone landscape should have one slim top bar ≤48px with icon-only links (layout ' + nav.layout + ', header ' + nav.headerHeight + 'px, tab bar ' + nav.tabbar + ', icon-only ' + nav.iconOnly + ')');
           if (!name.startsWith('phone') && (nav.layout !== 'top' || nav.tabbar)) fail(where, 'tablet and desktop should use top navigation with no bottom bar (layout ' + nav.layout + ', tab bar ' + nav.tabbar + ')');
         }
-        if (def.id.startsWith('study-') && !zoom) {
+        if ((def.id === 'study-question' || def.id === 'study-answer') && !zoom) {
           const study = await studyShape(page);
           row.study = study;
           if (study.shortestOption < 48) fail(where, 'an answer option is ' + study.shortestOption + 'px tall (need at least 48px)');
@@ -568,6 +598,10 @@ try {
               checkChart(where, await chartShape(page, '[data-calibration="home"]'), 3);
               if (lines === 3) await page.locator('[data-calibration="home"]').screenshot({ path: join(outDir, 'calibration-home-' + name + '.png'), animations: 'disabled' });
             } else if (await page.locator('[data-calibration="home"]').count()) fail(where, 'the Confidence card should not show before 50 answers');
+            // ADR-236: reviews coming up sits inside the snapshot only when a review is coming up.
+            if (withConfidence) checkChart(where, await chartShape(page, '[data-forecast="home"]'), 14, 'reviews coming up');
+            else if (await page.locator('[data-forecast="home"]').count()) fail(where, 'Home should not show reviews coming up when none are scheduled');
+            if (await page.locator('.learning-snapshot').innerText().then(t => /Saved attempts/.test(t))) fail(where, 'Home should no longer show saved attempts (ADR-236)');
           }
           if (def.id === 'nmc-topics') {
             if (shape.nmcColumns !== cols) fail(where, 'NMC topic cards are in ' + shape.nmcColumns + ' column(s); expected ' + cols);
@@ -592,6 +626,16 @@ try {
           if (!account) fail(where, 'Account section menu not found');
           else if (width >= 900 && (!account.side || !account.sticky || Math.abs(account.stickyTop - pageTop - 16) > 1)) fail(where, 'from 900px the Account section menu should be a sticky column at the side, 16px below the top bar (' + JSON.stringify(account) + ', top bar ends at ' + pageTop + 'px)');
           else if (width < 900 && !account.above) fail(where, 'below 900px the Account section menu should sit above the sections (' + JSON.stringify(account) + ')');
+        }
+        if (def.id === 'study-workspace' && !zoom) {
+          checkChart(where, await chartShape(page, '[data-forecast="study"]'), 14, 'reviews coming up');
+          await page.locator('[data-forecast="study"]').screenshot({ path: join(outDir, 'forecast-study-' + name + '.png'), animations: 'disabled' });
+        }
+        if (def.id === 'exam-result' && !zoom) {
+          checkChart(where, await chartShape(page, '[data-learner-chart="exam-sections"]'), 3, 'exam by section');
+          const above = await page.evaluate(() => { const c = document.querySelector('[data-learner-chart="exam-sections"]'); const t = document.querySelector('.exam-page .table-wrap'); return Boolean(c && t && (c.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)); });
+          if (!above) fail(where, 'the exam-by-section chart should sit above the section table');
+          await page.locator('[data-learner-chart="exam-sections"]').screenshot({ path: join(outDir, 'exam-sections-' + name + '.png'), animations: 'disabled' });
         }
         if (def.id === 'exam-active') {
           const { exam } = await accountExamShape(page);
@@ -1036,6 +1080,12 @@ try {
               if (def.id === 'home' && size === 'phone' && await page.locator('[data-calibration="home"] figure.chart').count()) {
                 await page.locator('[data-calibration="home"]').screenshot({ path: join(outDir, 'calibration-' + palette.split('_')[0] + '-' + theme + '.png'), animations: 'disabled' });
               } else if (def.id === 'home' && size === 'phone') fail(where, 'the calibration chart is missing (ADR-235)');
+              // ADR-236: the two learner charts in both palettes, light and dark.
+              for (const [id, sel, file] of [['study-workspace', '[data-forecast="study"]', 'forecast'], ['exam-result', '[data-learner-chart="exam-sections"]', 'exam-sections']]) {
+                if (def.id !== id || size !== 'phone') continue;
+                if (await page.locator(sel + ' figure.chart').count()) await page.locator(sel).screenshot({ path: join(outDir, file + '-' + palette.split('_')[0] + '-' + theme + '.png'), animations: 'disabled' });
+                else fail(where, 'the ' + file + ' chart is missing (ADR-236)');
+              }
               if (theme === 'dark' && size === 'phone') {
                 const file = join(outDir, 'dark-' + palette.split('_')[0] + '-' + def.id + '.png');
                 await page.screenshot({ path: file, fullPage: false, animations: 'disabled' });
@@ -1182,4 +1232,4 @@ if (failures.length) {
   console.error('Layout check failed:\n- ' + failures.join('\n- '));
   process.exit(1);
 }
-console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study (2 options) and Exam (3 options) above the fold at 844×390, formatted explanations with a sideways-scrolling table and an Other options list (ADR-227), pressed/focus/disabled/busy states, answer reveal and Vault selected bar (ADR-228), text contrast in sage and lavender, light and dark, with theme-color following the header (ADR-229), one h1 and ordered headings, page-header-only small capitals, fixed-width changing numbers and the learner page header (ADR-230), icons at 16/20/24px with names on icon-only controls (ADR-231), shared empty states, the Library start state and the first run on Home (ADR-232), manifest shortcuts, install screenshots and the iOS status bar tag (ADR-233), one form field style with error text under the field (ADR-234), Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223) with its chart at every size, both palettes, light and dark (ADR-235), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);
+console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study (2 options) and Exam (3 options) above the fold at 844×390, formatted explanations with a sideways-scrolling table and an Other options list (ADR-227), pressed/focus/disabled/busy states, answer reveal and Vault selected bar (ADR-228), text contrast in sage and lavender, light and dark, with theme-color following the header (ADR-229), one h1 and ordered headings, page-header-only small capitals, fixed-width changing numbers and the learner page header (ADR-230), icons at 16/20/24px with names on icon-only controls (ADR-231), shared empty states, the Library start state and the first run on Home (ADR-232), manifest shortcuts, install screenshots and the iOS status bar tag (ADR-233), one form field style with error text under the field (ADR-234), Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223) with its chart at every size, both palettes, light and dark (ADR-235), exam by section, reviews coming up on Study and Home and the Home strip without saved attempts (ADR-236), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);

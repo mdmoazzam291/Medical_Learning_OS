@@ -9,9 +9,11 @@ test('signed-in Home avoids duplicating Due reviews while keeping learning-snaps
   assert.doesNotMatch(appJs, /class="session-card"/);
   assert.doesNotMatch(appJs, /YOUR REVIEW SCHEDULE/);
   assert.match(appJs, /class="panel learning-snapshot"/);
-  assert.match(appJs, /Due reviews/);
-  assert.match(appJs, /Saved attempts/);
-  assert.match(appJs, /Reviewed questions/);
+  // ADR-236: the strip's labels come from the metric definitions through homeSnapshotMetrics.
+  const metrics = await read('src/domain/metric-definitions.js');
+  assert.match(appJs, /homeSnapshotMetrics\(/);
+  assert.doesNotMatch(appJs, /Saved attempts/);
+  for (const label of ['Due reviews', 'New to you', 'Reviewed questions']) assert.match(metrics, new RegExp(label));
 });
 
 test('signed-in Account groups security panels, provides section jump links, and collapses content governance', async () => {
