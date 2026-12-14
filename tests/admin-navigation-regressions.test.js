@@ -6,6 +6,9 @@ import { navigationFor, routeIdentity } from '../src/domain/app-navigation.js';
 import { navigationMarkup, workspaceMenuMarkup } from '../web/navigation-view.js';
 import { adminAssuranceDecision, verifiedTotpFactors } from '../src/domain/admin-assurance.js';
 const source = (await readFile(new URL('../web/admin.js', import.meta.url), 'utf8')).replace(/^import .*;\n/gm, '');
+// ADR-242: admin.js imports its research-gate and two-factor markup; the harness provides them.
+const researchView = await import('../web/admin-research-view.js');
+const mfaView = await import('../web/admin-mfa-view.js');
 async function openAdmin({ pending = false, pairFailure = false, accessFailure = 0, deferredAccess = false, deferredPairs = false, mfa = { aal: 'aal1', factors: [] } } = {}) {
   const root = { innerHTML: '', dataset: {}, addEventListener() {} }, notice = { hidden: true };
   const accessRequests = [], pairRequests = [];
@@ -13,7 +16,7 @@ async function openAdmin({ pending = false, pairFailure = false, accessFailure =
     document: { querySelector: selector => selector === '#admin-app' ? root : notice },
     createSupabaseAuth: () => ({ mfaStatus: async () => mfa, currentUser: () => ({ id: 'synthetic-owner', email: 'owner@example.invalid' }), getSession: () => pending ? new Promise(() => {}) : Promise.resolve({ user: { id: 'synthetic-owner' } }) }),
     createCloudReview: () => ({ me: async () => { if (deferredAccess) return new Promise(resolve => accessRequests.push(resolve)); if (accessFailure) throw Object.assign(new Error('access_failed'), { status: accessFailure }); return { isAdmin: true, reviewKinds: ['medical', 'references', 'rights'] }; }, transferPairs: async () => { if (deferredPairs) return new Promise(resolve => pairRequests.push(resolve)); if (pairFailure) throw Object.assign(new Error('projection_unavailable'), { status: 503 }); return { pairs: [], researchGate: null }; } }),
-    cloudConfig: {}, errorMonitor: { capture() {} }, CustomEvent: class {}, dispatchEvent() {}, console, adminAssuranceDecision, verifiedTotpFactors
+    cloudConfig: {}, errorMonitor: { capture() {} }, CustomEvent: class {}, dispatchEvent() {}, console, adminAssuranceDecision, verifiedTotpFactors, ...researchView, ...mfaView
   });
   vm.runInContext(source, context); await new Promise(resolve => setImmediate(resolve));
   return { root, context, accessRequests, pairRequests, async revoke(status) { accessFailure = status; await vm.runInContext('loadAdmin()', context); } };

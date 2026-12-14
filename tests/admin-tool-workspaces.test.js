@@ -9,8 +9,12 @@ import { navigationFor, routeIdentity } from '../src/domain/app-navigation.js';
 const views = await import('../web/admin-workspace-view.js').catch(error => { if (error.code === 'ERR_MODULE_NOT_FOUND') return {}; throw error; });
 const today = await import('../web/admin-today-view.js');
 const evidence = await import('../web/admin-evidence-view.js');
+// ADR-242: owner-console.js imports its markup from three modules; the harness provides them.
+const ownerFormat = await import('../web/owner-console-format.js');
+const learnerView = await import('../web/owner-learner-admin-view.js');
+const checksView = await import('../web/owner-content-checks-view.js');
 const source = (await readFile(new URL('../web/owner-console.js', import.meta.url), 'utf8')).replace(/^import .*;\n/gm, '').replace(/^export .*;\n?/gm, '');
-const context = vm.createContext({ document: { querySelector: () => null }, createSupabaseAuth: () => ({}), createCloudOwner: () => ({}), cloudConfig: {}, buildAdminActionInbox, buildNeedsYouNow, ...confirm, ...today, ...evidence, adminViewFor: views.adminViewFor, location: { hash: '' }, window: { addEventListener() {} } });
+const context = vm.createContext({ document: { querySelector: () => null }, createSupabaseAuth: () => ({}), createCloudOwner: () => ({}), cloudConfig: {}, buildAdminActionInbox, buildNeedsYouNow, ...confirm, ...today, ...evidence, ...ownerFormat, ...learnerView, ...checksView, adminViewFor: views.adminViewFor, location: { hash: '' }, window: { addEventListener() {} } });
 vm.runInContext(source, context);
 function fixture() {
   const panels = ['overview', 'snapshot', 'actions', 'users', 'authority', 'learning', 'content', 'integrity', 'source-watch', 'ai', 'health', 'alerts', 'health-more', 'features', 'research'].map(id => ({ dataset: { adminPanel: id }, hidden: false, contains: () => false }));

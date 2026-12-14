@@ -6,7 +6,8 @@ import { publicFileSet } from '../scripts/public-surface.js';
 const [app, account, admin, serve, medical] = await Promise.all([
   readFile(new URL('../web/app.js', import.meta.url), 'utf8'),
   readFile(new URL('../web/account.js', import.meta.url), 'utf8'),
-  readFile(new URL('../web/admin.js', import.meta.url), 'utf8'),
+  // ADR-242: admin.js plus the research-gate and two-factor modules it imports.
+  Promise.all(['admin', 'admin-research-view', 'admin-mfa-view'].map(name => readFile(new URL('../web/' + name + '.js', import.meta.url), 'utf8'))).then(parts => parts.join('\n')),
   readFile(new URL('../scripts/serve.js', import.meta.url), 'utf8'),
   readFile(new URL('../web/medical.js', import.meta.url), 'utf8')
 ]);

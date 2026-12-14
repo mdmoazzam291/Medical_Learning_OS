@@ -4,7 +4,8 @@ import { readFile } from 'node:fs/promises';
 
 const [api, admin, adapter] = await Promise.all([
   readFile(new URL('../supabase/functions/review-api/index.ts', import.meta.url), 'utf8'),
-  readFile(new URL('../web/admin.js', import.meta.url), 'utf8'),
+  // ADR-242: admin.js plus the research-gate and two-factor modules it imports.
+  Promise.all(['admin', 'admin-research-view', 'admin-mfa-view'].map(name => readFile(new URL('../web/' + name + '.js', import.meta.url), 'utf8'))).then(parts => parts.join('\n')),
   readFile(new URL('../src/adapters/cloud-review.js', import.meta.url), 'utf8')
 ]);
 

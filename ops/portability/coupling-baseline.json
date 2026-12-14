@@ -825,8 +825,15 @@
   ],
   "web/owner-console.js": [
     "cloudflare",
+    "supabase"
+  ],
+  "web/owner-console-format.js": [
+    "cloudflare",
     "resend",
     "sentry",
+    "supabase"
+  ],
+  "web/admin-mfa-view.js": [
     "supabase"
   ],
   "web/admin-today-view.js": [

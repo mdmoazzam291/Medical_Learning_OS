@@ -144,7 +144,7 @@ test('Admin pages load the shell, the menu and nothing that needs a view before 
 test('the page header has a title, a purpose, Updated, Jump to (ADR-240) and Refresh, with no eyebrow or owner badge', () => {
   const admin = read('web/admin.js');
   assert.match(admin, /<div class="page-heading admin-page-header"><div><h1 tabindex="-1">Overview<\/h1><p id="admin-view-purpose" class="admin-purpose"><\/p><\/div><div class="admin-header-tools"><span id="admin-updated" class="admin-updated" hidden><\/span><button type="button" class="secondary admin-header-jump" data-admin-jump aria-keyshortcuts="Control\+K Meta\+K">Jump to<\/button><button type="button" class="secondary" data-admin-refresh data-owner-dashboard-retry>Refresh<\/button><\/div><\/div>/);
-  assert.doesNotMatch(read('web/owner-console.js'), /OWNER ONLY/);
+  for (const file of ['web/owner-console.js', 'web/owner-console-format.js', 'web/owner-learner-admin-view.js', 'web/owner-content-checks-view.js']) assert.doesNotMatch(read(file), /OWNER ONLY/, file);
   const css = read('web/ui-foundation.css');
   const block = css.slice(css.indexOf('/* ADR-237'));
   assert.ok(block.length > 0);

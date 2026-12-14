@@ -121,7 +121,8 @@ test('pipeline board with nothing waiting, with a capped queue, and with a faile
 });
 
 test('the Admin wording pass is pinned (ADR-238)', () => {
-  const owner = read('web/owner-console.js'), v3 = read('web/owner-v3-console.js'), records = read('web/owner-records-console.js');
+  // ADR-242: the owner console is owner-console.js plus the three markup modules it imports.
+  const owner = ['web/owner-console.js', 'web/owner-console-format.js', 'web/owner-learner-admin-view.js', 'web/owner-content-checks-view.js'].map(read).join('\n'), v3 = read('web/owner-v3-console.js'), records = read('web/owner-records-console.js');
   for (const gone of ['Platform control tower', 'engagement theatre', 'Catalog v', 'public tables', 'Action inbox', 'card-label', 'NO FALSE NUMBERS', 'EVIDENCE ONLY', '7-DAY WINDOW', 'ACTIVE TEMPORARY', "'—'"]) assert.equal(owner.includes(gone), false, gone);
   for (const present of ['What learners did', 'Content version', 'Content integrity', 'Source changes', 'Review permissions', 'Providers']) assert.ok(owner.includes(present), present);
   assert.ok(read('web/admin-today-view.js').includes('Platform snapshot'));
