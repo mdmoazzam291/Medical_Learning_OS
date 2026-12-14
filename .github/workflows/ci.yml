@@ -23,7 +23,7 @@ permissions:
   contents: read
 jobs:
   changes:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.MLOS_CI_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: read
       pull-requests: read
@@ -56,7 +56,7 @@ jobs:
           echo "code=$code ui=$ui"
   main-audit:
     if: github.event_name == 'push'
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.MLOS_CI_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: read
       pull-requests: read
@@ -75,7 +75,7 @@ jobs:
   check:
     needs: changes
     if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.MLOS_CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -241,7 +241,7 @@ jobs:
     if: needs.changes.outputs.ui == 'true'
     # Playwright 1.56.1 does not support the Ubuntu 26.04 image used by ubuntu-latest.
     # Pin to a supported LTS runner until the browser verification stack is upgraded.
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.MLOS_CI_RUNNER || 'ubuntu-24.04' }}
     # ~11 min on main plus ~1.5 min accessibility audit; tool installs vary 2-7 min.
     timeout-minutes: 30
     # pull-requests: write lets the screenshot step keep one comment up to date (ADR-219).

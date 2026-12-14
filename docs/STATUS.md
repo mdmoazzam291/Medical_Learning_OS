@@ -9,6 +9,12 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-14 — CI can run on a self-hosted runner (Claude)
+- GitHub stopped starting Actions jobs on 14 Dec ("recent account payments have failed or your spending limit needs to be increased"), most likely because the private repository's 2,000 free minutes ran out. The owner chose to run CI on their own computer as a self-hosted runner (minutes on self-hosted runners are not charged).
+- `.github/workflows/ci.yml`: `changes`, `main-audit`, `check` and `browser` now run on `${{ vars.MLOS_CI_RUNNER || <the old machine> }}`. With the repository variable `MLOS_CI_RUNNER` unset nothing changes; set to `self-hosted` the four jobs go to the owner's runner. `webkit` stays on `macos-latest` (monthly and manual only). No other workflow changes.
+- Runner needs: Node 22 or 24 available to `actions/setup-node`, bash, and for `browser` the Playwright system libraries (`install --with-deps` uses sudo on Linux). The screenshot upload step (ADR-219) also needs the AWS CLI; without it that step fails and is skipped (`continue-on-error`), so screenshots go missing but the job's result is unchanged.
+- Not verified: no job has run on a self-hosted runner yet (Actions is blocked, and this change is a workflow file, so it needs the owner's go-ahead naming the PR to merge).
+
 ## 2026-12-14 — Learner charts: exam by section, reviews coming up, Home strip (ADR-236, Claude)
 - Data visualisation brief (v2), PR 2, on `feat/learner-charts-exam-forecast` (from `7da861b`, after #629 merged). Exam result: stacked bar per section above the section table (table headers now Right/Wrong). New read-only route `GET /revision/forecast?days=1–28` (India days, overdue counted in today, own reviews only, no migration) with `cloud.forecast()`; reviews-coming-up chart on Study always and on Home only when reviews are scheduled. Home strip: Due reviews, New to you, Reviewed questions; the saved-attempts line is removed. Owner decisions D2 and D4 taken as the brief recommends.
 - Checks: new `tests/review-forecast.test.js` and `tests/learner-charts.test.js`; `npm test` and `npm run check` pass locally (Node 22). Layout check adds `study-workspace` and `exam-result` pages; exam, auth-recovery and UX-journey browser checks updated (CI only; no browser in this workspace).
