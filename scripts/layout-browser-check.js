@@ -1189,6 +1189,89 @@ try {
     await context.close();
   }
 
+  // ADR-237: the Admin console shell (side menu and page header) at phone, tablet and desktop, in sage
+  // and in lavender with glass, light and dark. The learner checks above (internal terms, line length)
+  // do not apply to Admin; this block checks the shell: no sideways scroll, no blocked inline style, and
+  // the side menu as a column (≥1280px), a rail (900–1279px) or off with the Tools sheet (<900px).
+  {
+    const adminUser = { id: '22222222-2222-4222-8222-222222222222', email: 'fixture@example.invalid', user_metadata: {} };
+    const adminRoutes = page => page.route(/^https:\/\/(iyapppmeieqhflnzslao\.supabase\.co|api\.medretica\.com)\//, route => {
+      const path = new URL(route.request().url()).pathname;
+      const fulfill = (body, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
+      if (path.endsWith('/auth/v1/user')) return fulfill(adminUser);
+      if (path.includes('/auth/v1/')) return fulfill({});
+      if (path.endsWith('/review-api/me')) return fulfill({ isAdmin: true, reviewKinds: ['medical', 'references', 'rights'] });
+      if (path.endsWith('/owner-api/dashboard')) return fulfill({
+        contractId: 'owner-admin-dashboard-v1', owner: { singleton: true, email: adminUser.email },
+        generatedAt: '2026-12-14T00:00:00Z', users: { total: 0, recent: [] }, learning: {},
+        content: { catalogVersion: 407, questions: 0, sources: 0, concepts: 0, openLearnerReports: 2, unresolvedRights: 1, pendingReview: { medical: 1 } },
+        learnerAdministration: { auditEvents: 0 }, reviewAuthority: { temporary: true, grants: [] },
+        ai: { telemetryAvailable: false }, infrastructure: { database: 'healthy', publicTableCount: 0 }
+      });
+      if (path.endsWith('/owner-api/infrastructure-alerts')) return fulfill({ alerts: [] });
+      if (path.endsWith('/owner-api/feature-flags')) return fulfill({ flags: [] });
+      if (path.includes('/owner-api/')) return fulfill({});
+      if (path.endsWith('/review-api/transfer-pairs')) return fulfill({ pairs: [] });
+      if (path.includes('/review-api/')) return fulfill({ items: [], questions: [], notes: [], queue: [], sources: [], reviews: [], pending: [], reviewKinds: ['medical', 'references', 'rights'] });
+      return fulfill({ error: 'not_found' }, 404);
+    });
+    const adminSizes = [[390, 844, 'off'], [820, 1180, 'off'], [1024, 768, 'rail'], [1440, 900, 'column']];
+    const tiles = [];
+    for (const [palette, surfaceStyle] of [['sage_precision', 'standard'], ['lavender_precision', 'glass']]) for (const theme of ['light', 'dark']) for (const [width, height, menu] of adminSizes) {
+      const name = palette.split('_')[0] + '-' + surfaceStyle + '-' + theme + '-' + width + 'x' + height;
+      const where = 'admin ' + name;
+      const context = await browser.newContext({ viewport: { width, height }, hasTouch: width < 900, colorScheme: theme });
+      await context.addInitScript(([user, t, p, s]) => {
+        localStorage.setItem('mlos-supabase-auth-v1', JSON.stringify({ accessToken: 'fixture', refreshToken: 'fixture', expiresAt: 2100000000, user }));
+        localStorage.setItem('mlos-navigation-v1', JSON.stringify({ version: 1, theme: t, palette: p, surfaceStyle: s }));
+      }, [adminUser, theme, palette, surfaceStyle]);
+      const page = await context.newPage();
+      const cspBlocked = [];
+      page.on('console', m => { if (/Refused to apply inline style|style-src/.test(m.text())) cspBlocked.push(m.text().slice(0, 160)); });
+      await adminRoutes(page);
+      try {
+        await page.goto(origin + '/web/admin.html');
+        await page.waitForFunction(() => document.getElementById('admin-app')?.dataset.adminModules === 'ready', null, { timeout: 15000 });
+        await page.locator('#admin-view-purpose').waitFor();
+        const shape = await page.evaluate(() => {
+          const nav = document.querySelector('#admin-side-menu');
+          const navBox = nav && getComputedStyle(nav).display !== 'none' ? nav.getBoundingClientRect() : null;
+          return {
+            menu: document.body.dataset.adminMenu || '',
+            navWidth: navBox ? Math.round(navBox.width) : 0,
+            sideways: document.documentElement.scrollWidth - innerWidth,
+            appearance: document.documentElement.dataset.appearance,
+            palette: document.documentElement.dataset.palette,
+            surface: document.documentElement.dataset.surfaceStyle,
+            h1: document.querySelectorAll('h1').length
+          };
+        });
+        if (shape.menu !== menu) fail(where, 'side menu is "' + shape.menu + '", expected "' + menu + '"');
+        if (menu === 'column' && shape.navWidth !== 248) fail(where, 'side menu column is ' + shape.navWidth + 'px wide, expected 248');
+        if (menu === 'rail' && shape.navWidth !== 56) fail(where, 'side menu rail is ' + shape.navWidth + 'px wide, expected 56');
+        if (menu === 'off' && shape.navWidth) fail(where, 'side menu shows below 900px');
+        if (shape.sideways > 1) fail(where, 'page scrolls sideways by ' + shape.sideways + 'px');
+        if (shape.appearance !== theme || shape.palette !== palette || shape.surface !== surfaceStyle) fail(where, 'page shows ' + shape.palette + ' ' + shape.surface + ' ' + shape.appearance);
+        if (shape.h1 !== 1) fail(where, 'page has ' + shape.h1 + ' h1 headings');
+        if (cspBlocked.length) fail(where, 'CSP blocked an inline style: ' + cspBlocked[0]);
+        const file = join(outDir, 'admin-' + name + '.png');
+        await page.screenshot({ path: file, animations: 'disabled' });
+        tiles.push({ file, name });
+        report.push({ page: 'admin-overview', size: width + 'x' + height, palette, surfaceStyle, theme, ...shape });
+      } catch (error) {
+        fail(where, 'did not finish: ' + error.message.split('\n')[0]);
+      }
+      await context.close();
+    }
+    if (tiles.length) {
+      const sheet = await browser.newPage({ viewport: { width: 1800, height: 600 } });
+      const figures = await Promise.all(tiles.map(async t => '<figure><img src="data:image/png;base64,' + (await readFile(t.file)).toString('base64') + '"><figcaption>' + t.name + '</figcaption></figure>'));
+      await sheet.setContent('<!doctype html><style>body{margin:0;padding:12px;font:14px system-ui;background:#e9ece8}h1{font-size:16px;margin:0 0 8px}main{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}figure{margin:0;background:#fff;padding:6px;border-radius:6px}img{display:block;height:380px;width:auto;border:1px solid #ccc}figcaption{margin-top:4px}</style><h1>Admin console shell (ADR-237)</h1><main>' + figures.join('') + '</main>');
+      await sheet.screenshot({ path: join(outDir, 'sheet-admin.png'), fullPage: true });
+      await sheet.close();
+    }
+  }
+
   // "Reduce motion": transitions and animations are off.
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   await context.addInitScript(signedIn);
@@ -1232,4 +1315,4 @@ if (failures.length) {
   console.error('Layout check failed:\n- ' + failures.join('\n- '));
   process.exit(1);
 }
-console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study (2 options) and Exam (3 options) above the fold at 844×390, formatted explanations with a sideways-scrolling table and an Other options list (ADR-227), pressed/focus/disabled/busy states, answer reveal and Vault selected bar (ADR-228), text contrast in sage and lavender, light and dark, with theme-color following the header (ADR-229), one h1 and ordered headings, page-header-only small capitals, fixed-width changing numbers and the learner page header (ADR-230), icons at 16/20/24px with names on icon-only controls (ADR-231), shared empty states, the Library start state and the first run on Home (ADR-232), manifest shortcuts, install screenshots and the iOS status bar tag (ADR-233), one form field style with error text under the field (ADR-234), Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223) with its chart at every size, both palettes, light and dark (ADR-235), exam by section, reviews coming up on Study and Home and the Home strip without saved attempts (ADR-236), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);
+console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study (2 options) and Exam (3 options) above the fold at 844×390, formatted explanations with a sideways-scrolling table and an Other options list (ADR-227), pressed/focus/disabled/busy states, answer reveal and Vault selected bar (ADR-228), text contrast in sage and lavender, light and dark, with theme-color following the header (ADR-229), one h1 and ordered headings, page-header-only small capitals, fixed-width changing numbers and the learner page header (ADR-230), icons at 16/20/24px with names on icon-only controls (ADR-231), shared empty states, the Library start state and the first run on Home (ADR-232), manifest shortcuts, install screenshots and the iOS status bar tag (ADR-233), one form field style with error text under the field (ADR-234), Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223) with its chart at every size, both palettes, light and dark (ADR-235), exam by section, reviews coming up on Study and Home and the Home strip without saved attempts (ADR-236), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size, and the Admin console shell (side menu column, rail or off; page header) in sage and lavender with glass, light and dark (ADR-237). Screenshots in ' + outDir);

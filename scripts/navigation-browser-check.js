@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { buildPages } from './build-pages.js';
@@ -202,10 +202,16 @@ try {
       throw new Error('Unexpected navigation request ' + req.method() + ' ' + path);
     });
     await go(origin + '/web/library.html?view=subjects');
+    // ADR-237: each view loads its own modules, so settle on what the open view needs.
     const settleAdmin = () => page.waitForFunction(() => {
-      const research = document.querySelector('[data-admin-panel="research"]'), features = document.getElementById('owner-features-state'), alerts = document.getElementById('owner-alerts-state');
-      return research && !research.textContent.includes('Loading admin evidence') && features && !features.textContent.includes('Loading feature gates') && alerts && !alerts.textContent.includes('Loading infrastructure alerts');
+      const app = document.getElementById('admin-app'), research = document.querySelector('[data-admin-panel="research"]');
+      if (app?.dataset.adminModules !== 'ready' || !research || research.textContent.includes('Loading admin evidence')) return false;
+      if (!(app.dataset.adminViewModules || '').split(' ').includes('operations')) return true;
+      const features = document.getElementById('owner-features-state'), alerts = document.getElementById('owner-alerts-state');
+      return Boolean(features && !features.textContent.includes('Loading feature gates') && alerts && !alerts.textContent.includes('Loading infrastructure alerts'));
     });
+    const visiblePanels = () => page.locator('[data-admin-panel]:visible').evaluateAll(nodes => [...new Set(nodes.map(node => node.dataset.adminPanel))].sort());
+    const expectedPanels = panels => page.evaluate(ids => ids.filter(id => document.querySelector('[data-admin-panel="' + id + '"]')).sort(), panels);
     // Regression: Glass must produce perceptible transparency in both the header
     // and contextual menu. Merely declaring a blur on near-opaque paint is insufficient.
     if (width >= 600) {
@@ -474,9 +480,48 @@ try {
     await page.getByRole('heading', { name: 'Overview', exact: true }).waitFor();
     await page.locator('#owner-home').waitFor();
     await settleAdmin();
-    assert.deepEqual(await page.locator('[data-admin-panel]:visible').evaluateAll(nodes => nodes.map(node => node.dataset.adminPanel)), ['overview']);
+    assert.deepEqual(await visiblePanels(), ['actions', 'overview', 'snapshot']);
     assert.match(await page.locator('#owner-home').innerText(), /Urgent actions/);
     assert.equal(await page.locator('#owner-home form').count(), 0);
+    // ADR-237 page header: title, one-line purpose, Updated and Refresh; no eyebrow or owner badge.
+    assert.match(await page.locator('#admin-view-purpose').innerText(), /\S/);
+    await page.locator('#admin-updated:not([hidden])').waitFor();
+    assert.match(await page.locator('#admin-updated').innerText(), /^Updated /);
+    assert.equal(await page.locator('.admin-page-header [data-admin-refresh]').count(), 1);
+    assert.equal(await page.locator('#admin-app .page-heading .eyebrow').count(), 0);
+    assert.doesNotMatch(await page.locator('#admin-app').innerText(), /OWNER ONLY/);
+    // ADR-237 side menu: a 248px column from 1280px, a rail from 900px, the Tools sheet below.
+    const menuMode = width >= 1280 ? 'column' : width >= 900 ? 'rail' : 'off';
+    await page.waitForFunction(mode => document.body.dataset.adminMenu === mode, menuMode);
+    const sideMenu = page.locator('#admin-side-menu');
+    if (menuMode === 'column') {
+      assert.equal(await sideMenu.locator('.admin-menu-link').count(), 14, 'the menu shows fourteen views');
+      assert.deepEqual(await sideMenu.locator('.admin-menu-link[aria-current="page"]').evaluateAll(links => links.map(link => link.getAttribute('href'))), ['/web/admin.html']);
+      assert.equal(Math.round(await sideMenu.evaluate(node => node.getBoundingClientRect().width)), 248);
+      assert.equal(await page.evaluate(() => document.querySelector('#admin-app main').getBoundingClientRect().left >= 248), true, 'content starts beside the menu');
+      assert.match(await sideMenu.locator('.admin-menu-foot').innerText(), /Signed in as fixture@example\.invalid/);
+      assert.equal(await sideMenu.locator('[data-admin-show-hidden]').isChecked(), false);
+      await activate(sideMenu.getByRole('link', { name: 'Feature gates', exact: true }));
+      await page.waitForFunction(() => location.hash === '#owner-features');
+      await page.getByRole('heading', { name: 'Feature gates', exact: true }).waitFor();
+      assert.deepEqual(await sideMenu.locator('.admin-menu-link[aria-current="page"]').evaluateAll(links => links.map(link => link.getAttribute('href'))), ['/web/admin.html#owner-features']);
+      await settleAdmin();
+      await go(origin + '/web/admin.html');
+      await settleAdmin();
+    } else if (menuMode === 'rail') {
+      assert.equal(await sideMenu.locator('.admin-menu-rail-link').count(), 5);
+      assert.equal(await sideMenu.locator('.admin-menu-body').isVisible(), false);
+      await activate(sideMenu.locator('[data-admin-menu-toggle]'));
+      await sideMenu.locator('.admin-menu-body').waitFor();
+      assert.equal(await sideMenu.locator('.admin-menu-link').count(), 14);
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => document.getElementById('admin-side-menu')?.dataset.expanded !== 'true');
+    } else {
+      assert.equal(await sideMenu.isVisible(), false, 'below 900px the Tools sheet replaces the side menu');
+      const overviewHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+      console.log('ADR-237 baseline: Overview page height at ' + width + 'x' + height + ' is ' + overviewHeight + 'px');
+      if (process.env.SCREENSHOT_DIR) await writeFile(join(process.env.SCREENSHOT_DIR, 'admin-overview-phone-height.txt'), String(overviewHeight) + '\n');
+    }
     if (width < 600) {
       await openTools();
       await page.setViewportSize({ width: 820, height });
@@ -514,7 +559,7 @@ try {
       // fails; never show "zero alerts" in place of a failed read.
       flagsUnavailable = true;
       await go(origin + '/web/admin.html#owner-features');
-      await page.getByRole('heading', { name: 'Feature Gates', exact: true }).waitFor();
+      await page.getByRole('heading', { name: 'Feature gates', exact: true }).waitFor();
       await page.locator('#owner-features-state').getByText('Feature gates unavailable.', { exact: false }).waitFor();
       assert.equal(await page.locator('#owner-features').count(), 1);
       assert.match(await page.locator('#owner-infrastructure-alerts').innerText(), /Synthetic edge/);
@@ -585,19 +630,19 @@ try {
     await enterAdmin();
     await page.waitForFunction(() => location.hash === '' && scrollY < 100);
     assert.equal(await page.locator('#owner-learner-query').inputValue(), 'Unsent navigation draft', 'Overview navigation retains owner drafts');
-    await activate(page.locator('#owner-home').getByRole('link', { name: 'Content Overview →', exact: true }));
-    await page.getByRole('heading', { name: 'Content Overview', exact: true }).waitFor();
-    assert.deepEqual(await page.locator('[data-admin-panel]:visible').evaluateAll(nodes => nodes.map(node => node.dataset.adminPanel)), ['content']);
+    await activate(page.locator('#owner-home').getByRole('link', { name: 'Content inventory →', exact: true }));
+    await page.getByRole('heading', { name: 'Content inventory', exact: true }).waitFor();
+    await settleAdmin();
+    assert.deepEqual(await visiblePanels(), await expectedPanels(['content', 'coverage', 'integrity']));
     assert.equal(await page.locator('#owner-learner-query').inputValue(), 'Unsent navigation draft', 'Overview shortcuts retain mounted tool drafts');
     // Audit every Admin workspace in both approved palettes and appearances.
     for (const palette of ['sage_precision', 'lavender_precision']) for (const theme of ['light', 'dark']) {
       await page.evaluate(({ palette, theme }) => window.dispatchEvent(new CustomEvent('mlos:preferences', { detail: { prefs: { ...JSON.parse(localStorage.getItem('mlos-navigation-v1')), palette, theme } } })), { palette, theme });
       for (const view of ADMIN_VIEWS) {
         await page.evaluate(hash => { location.hash = hash; }, view.id === 'overview' ? '' : '#' + view.anchor);
-        await page.locator('[data-admin-panel="' + view.id + '"]').waitFor();
-        assert.deepEqual(await page.locator('[data-admin-panel]:visible').evaluateAll(nodes => nodes.map(node => node.dataset.adminPanel)), [view.id], view.label);
         await page.getByRole('heading', { name: view.label, exact: true }).waitFor();
         await settleAdmin();
+        assert.deepEqual(await visiblePanels(), await expectedPanels(view.panels), view.label);
         assert.deepEqual(await page.evaluate(() => ({ palette: document.documentElement.dataset.palette, theme: document.documentElement.dataset.appearance, overflow: document.documentElement.scrollWidth > innerWidth })), { palette, theme, overflow: false }, view.label + ' ' + palette + ' ' + theme);
         if (process.env.SCREENSHOT_DIR) await page.screenshot({ path: join(process.env.SCREENSHOT_DIR, 'admin-' + view.id + '-' + palette + '-' + theme + '-' + name + '.png'), fullPage: true });
       }

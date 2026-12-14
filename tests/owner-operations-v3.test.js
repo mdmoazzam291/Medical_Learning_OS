@@ -13,6 +13,7 @@ const reviewGate = await readFile(new URL('../supabase/functions/review-api/_sha
 const retentionGate = await readFile(new URL('../supabase/functions/retention-probe-api/_shared/runtime-access.ts', import.meta.url), 'utf8');
 const ownerGate = await readFile(new URL('../supabase/functions/owner-api/_shared/runtime-access.ts', import.meta.url), 'utf8');
 const adminHtml = await readFile(new URL('../web/admin.html', import.meta.url), 'utf8');
+const adminViews = await readFile(new URL('../web/admin-views.js', import.meta.url), 'utf8');
 const ownerV3Ui = await readFile(new URL('../web/owner-v3-console.js', import.meta.url), 'utf8');
 const publicSurface = await readFile(new URL('../scripts/public-surface.js', import.meta.url), 'utf8');
 
@@ -94,7 +95,8 @@ test('monitor probes Cloudflare, Render, R2, Supabase, Resend and Sentry honestl
 });
 
 test('owner V3 browser enhancement is production-served and admin-page only', () => {
-  assert.match(adminHtml, /\/web\/owner-v3-console\.js/);
+  // ADR-237: loaded only when a view that needs it opens.
+  assert.match(adminViews, /import\('\/web\/owner-v3-console\.js'\)/);
   assert.match(publicSurface, /web\/owner-v3-console\.js/);
   assert.match(ownerV3Ui, /Feature entitlements/);
   assert.match(ownerV3Ui, /Open infrastructure alerts/);

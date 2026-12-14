@@ -347,7 +347,7 @@ function dashboardMarkup(data) {
     <section id="owner-home" class="panel" data-admin-panel="overview" hidden>${overviewMarkup(data, latestAlerts)}</section>
     <section id="admin-actions" class="panel" data-admin-panel="actions" hidden>${actionInboxMarkup(data, latestAlerts)}</section>
     <section id="owner-overview" class="panel owner-hero" data-admin-panel="snapshot" hidden>
-      <div class="section-heading"><div><p class="card-label">Medretica owner</p><h2>Platform control tower</h2><p>Operational visibility and controlled owner actions. Authorization is server-side; every learner mutation is audited.</p></div><span class="badge">OWNER ONLY</span></div>
+      <div class="section-heading"><div><p class="card-label">Medretica owner</p><h2>Platform control tower</h2><p>Operational visibility and controlled owner actions. Authorization is server-side; every learner mutation is audited.</p></div></div>
       <div class="owner-metrics">${metric('Learners', number(users.total), `${number(users.new7d)} new · 7d`)}${metric('Active learners', number(learning.activeLearners7d), 'attempt evidence · 7d')}${metric('Beta learners', number(learnerAdmin.activeBetaLearners), 'active access grants')}${metric('Suspended', number(learnerAdmin.suspendedLearners), 'auth bans active')}${metric('Questions', number(content.questions), `catalog v${number(content.catalogVersion)}`)}${metric('Database', bytes(infra.databaseBytes), `${number(infra.publicTableCount)} public tables`)}</div>
       <p class="muted">Snapshot ${escape(dateTime(data?.generatedAt))} · owner ${escape(data?.owner?.email || 'authenticated singleton')} · ${number(learnerAdmin.auditEvents)} learner-admin audit events</p>
     </section>
@@ -379,7 +379,19 @@ function dashboardMarkup(data) {
       <section id="owner-learner-preview" class="concept-editor" aria-label="NMC objectives learner preview (Admin only)"></section>
       <section id="owner-concept-batch" class="concept-editor" aria-label="Canonical concept batch review"></section>
       <section id="owner-prerequisite-drafts" class="concept-editor" aria-label="Prerequisite drafts"></section>
+    </section>
+
+    <section id="admin-questions" class="panel" data-admin-panel="questions" hidden aria-label="Questions">
       <section id="owner-recalled-pilot" class="concept-editor" aria-label="Recalled questions pilot"></section>
+    </section>
+
+    <section id="admin-content-pipeline" class="panel" data-admin-panel="pipeline" hidden aria-label="Content pipeline">
+      <p>The pipeline board, with a count for each stage, comes in the next update. Until then, each stream has its own place:</p>
+      <ul class="admin-pipeline-links">
+        <li><a href="/web/admin.html#admin-questions">Recalled questions</a>: imported, waiting for your check, checked and released, in Questions.</li>
+        <li><a href="/web/admin.html#owner-foundation">Concept batches</a>: staged and accepted, in Concept foundation.</li>
+        <li><a href="/web/review.html">Learner reports</a>: open and closed, in Reviews and reports.</li>
+      </ul>
     </section>
 
     <section id="owner-coverage" class="panel" data-admin-panel="coverage" hidden aria-label="Content Inventory">
@@ -424,20 +436,15 @@ function dashboardMarkup(data) {
 }
 
 
-function ownerHeading() {
-  const heading = app?.querySelector('.workspace main#main > .page-heading');
-  if (!heading) return;
-  const eyebrow = heading.querySelector('.eyebrow');
-  if (eyebrow) eyebrow.textContent = 'MEDRETICA OWNER';
-}
-
 function mountDashboard(data) {
   const main = app?.querySelector('.workspace main#main');
   if (!main || main.querySelector('#owner-console')) return;
   const heading = main.querySelector(':scope > .page-heading');
   if (!heading) return;
   const wrapper = document.createElement('div'); wrapper.innerHTML = dashboardMarkup(data); heading.insertAdjacentElement('afterend', wrapper.firstElementChild);
-  ownerHeading();
+  // ADR-237: the page header shows "Updated <time>"; hidden views read these signals.
+  if (typeof data?.generatedAt === 'string') app.dataset.ownerGeneratedAt = data.generatedAt;
+  window.dispatchEvent(new CustomEvent('mlos:admin-signals', { detail: { aiLedgers: data?.ai?.telemetryAvailable === true } }));
   window.dispatchEvent(new CustomEvent('mlos:admin-ready'));
 }
 

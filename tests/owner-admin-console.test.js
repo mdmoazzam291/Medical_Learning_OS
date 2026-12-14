@@ -8,6 +8,7 @@ const v2Migration = await readFile(new URL('../supabase/migrations/2026100311450
 const ownerApi = await readFile(new URL('../supabase/functions/owner-api/index.ts', import.meta.url), 'utf8');
 const ownerUi = await readFile(new URL('../web/owner-console.js', import.meta.url), 'utf8');
 const adminHtml = await readFile(new URL('../web/admin.html', import.meta.url), 'utf8');
+const adminShell = await readFile(new URL('../web/admin-shell.js', import.meta.url), 'utf8');
 
 
 test('owner projections are service-role only and human-review grants stay temporary', () => {
@@ -67,7 +68,9 @@ test('infrastructure dashboard uses evidence-bearing provider signals', () => {
 
 test('admin page exposes controlled learner management only through the owner enhancement', () => {
   assert.match(adminHtml, /\/web\/owner-console\.css/);
-  assert.match(adminHtml, /\/web\/owner-console\.js/);
+  // ADR-237: admin.html loads the shell, and the shell loads the owner console.
+  assert.match(adminHtml, /\/web\/admin-shell\.js/);
+  assert.match(adminShell, /import\('\/web\/owner-console\.js'\)/);
   assert.match(ownerUi, /owner\.dashboard\(\)/);
   assert.match(ownerUi, /owner\.searchLearners\(query\)/);
   assert.match(ownerUi, /owner\.learnerDetail\(learnerId\)/);

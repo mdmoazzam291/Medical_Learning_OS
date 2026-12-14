@@ -58,14 +58,14 @@ test('collapsed Admin rail identifies the selected group without disclosing admi
   assert.ok(!denied.includes('data-flyout="admin:content"'));
 });
 test('admin tools appear only with verified access', () => {
-  assert.ok(!markup({ master: 'admin', prefs: { expanded: true } }).includes('Content Intake'));
+  assert.ok(!markup({ master: 'admin', prefs: { expanded: true } }).includes('Content inventory'));
   const granted = markup({ master: 'admin', section: 'content', prefs: { expanded: true, groups: ['admin:content'] }, isAdmin: true });
-  assert.match(granted, /Content Intake/);
-  assert.match(granted, /Review Workspace/);
-  assert.match(granted, /Reference Review/);
-  assert.ok(!markup({ master: 'account', prefs: { expanded: true }, isAdmin: true }).includes('Content Intake'));
+  assert.match(granted, /Content inventory/);
+  assert.match(granted, /Reviews and reports/);
+  assert.match(granted, /Concept foundation/);
+  assert.ok(!markup({ master: 'account', prefs: { expanded: true }, isAdmin: true }).includes('Content inventory'));
   assert.match(granted, /data-group="admin:content" open/);
-  assert.match(granted, /Source Rights/);
+  assert.match(granted, /Questions/);
   assert.ok(granted.includes('href="/web/review.html"'));
 });
 
@@ -82,14 +82,16 @@ test('Admin expanded menu renders single destinations without cross-workspace pi
       key + ' must not offer a pin that exposes Admin tools in learner menus');
   }
   for (const href of [
-    '/web/content-import.html', '/web/admin.html#owner-users',
-    '/web/admin.html#research-gate', '/web/admin.html#owner-infrastructure'
+    '/web/admin.html#admin-questions', '/web/admin.html#owner-users',
+    '/web/admin.html#owner-learning', '/web/admin.html#owner-infrastructure'
   ]) {
     assert.equal(local.split('href="' + href + '"').length - 1, 1,
       href + ' must appear once when both parent and first child target it');
   }
   assert.match(local, /data-group="admin:content" open data-active="true"/);
   assert.doesNotMatch(local, /href="\/web\/admin.html#owner-(?:integrity|source-watch)"/);
+  // Source watch is kept off the menu and marks Reviews and reports, the item it lives under.
+  assert.match(local, /href="\/web\/review.html" aria-current="page"/);
   assert.ok(!local.includes('Open Content &amp; Quality'));
 });
 
@@ -108,7 +110,10 @@ test('collapsed Admin flyouts avoid duplicate parent links and preserve close ac
       group + ' flyout must not duplicate its first child route');
   }
   const overview = rows.find(x => x.id === 'overview');
-  assert.match(flyoutMarkup(overview, 'admin', prefs), /class="mlos-flyout-heading"><a href="\/web\/admin.html"/);
+  // ADR-237: Today holds one view, Overview, so the heading is a title and the one link is Overview.
+  const today = flyoutMarkup(overview, 'admin', prefs);
+  assert.match(today, /class="mlos-flyout-title">Today</);
+  assert.equal(today.split('href="/web/admin.html"').length - 1, 1);
 });
 
 test('Admin deep links mark only the exact destination current, not the group landing page', () => {
@@ -118,9 +123,15 @@ test('Admin deep links mark only the exact destination current, not the group la
     currentHref: '/web/admin.html#admin-actions'
   });
   const local = html.split('<nav id="mlos-local-nav"')[1].split('</nav>')[0];
-  assert.match(local, /href="\/web\/admin.html#admin-actions" aria-current="page"/);
-  assert.doesNotMatch(local, /href="\/web\/admin.html" aria-current="page"/);
+  // ADR-237: the Action Inbox is part of Overview, so its old link marks Overview and nothing else.
+  assert.match(local, /href="\/web\/admin.html" aria-current="page"/);
   assert.equal((local.match(/aria-current="page"/g) || []).length, 1);
+  const deep = markup({
+    master: 'admin', section: 'operations', isAdmin: true,
+    prefs: { expanded: true, groups: ['admin:operations'] }, currentHref: '/web/admin.html#owner-infrastructure-alerts'
+  }).split('<nav id="mlos-local-nav"')[1].split('</nav>')[0];
+  assert.match(deep, /href="\/web\/admin.html#owner-infrastructure" aria-current="page"/);
+  assert.equal((deep.match(/aria-current="page"/g) || []).length, 1);
 
   const root = markup({
     master: 'admin', section: 'overview', isAdmin: true,
