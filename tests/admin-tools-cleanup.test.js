@@ -118,3 +118,16 @@ test('ADR-240: on Admin pages Ctrl+K belongs to Jump to, not the header search',
   const nav = read('web/navigation.js');
   assert.match(nav, /event\.key\.toLowerCase\(\) === 'k' && !event\.defaultPrevented && document\.body\.dataset\.adminWorkspace !== 'true'/);
 });
+
+test('ADR-240: the Admin shell click handler leaves the learner action forms to submit', () => {
+  const admin = read('web/admin.js');
+  const shellActions = [...admin.matchAll(/data-action="([a-z-]+)"/g)].map(m => m[1]);
+  const listed = admin.match(/const ADMIN_SHELL_ACTIONS = new Set\(\[([^\]]*)\]\)/);
+  assert.ok(listed, 'admin.js lists the actions it handles');
+  const handled = [...listed[1].matchAll(/'([a-z-]+)'/g)].map(m => m[1]);
+  for (const action of shellActions) assert.ok(handled.includes(action), action + ' is handled');
+  assert.match(admin, /if \(!target \|\| !ADMIN_SHELL_ACTIONS\.has\(target\.dataset\.action\)\) return;\s*event\.preventDefault\(\);/);
+  const consoleSource = read('web/owner-console.js');
+  assert.match(consoleSource, /<form class="owner-action-form" data-action=/);
+  for (const action of ['grant_beta', 'revoke_beta', 'suspend', 'restore', 'throttle', 'unthrottle']) assert.equal(handled.includes(action), false, action + ' is left to its form');
+});

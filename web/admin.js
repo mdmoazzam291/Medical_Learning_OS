@@ -330,9 +330,13 @@ async function loadAdmin() {
   render();
 }
 
+// Only this module's own buttons. The owner console's learner action forms also carry
+// data-action (suspend, restore and so on); cancelling their submit button's click here
+// stopped those forms from submitting (ADR-240).
+const ADMIN_SHELL_ACTIONS = new Set(['reload', 'mfa-setup', 'mfa-cancel', 'mfa-remove']);
 root.addEventListener('click', event => {
   const target = event.target.closest('[data-action]');
-  if (!target) return;
+  if (!target || !ADMIN_SHELL_ACTIONS.has(target.dataset.action)) return;
   event.preventDefault();
   if (target.dataset.action === 'reload') loadAdmin();
   if (target.dataset.action === 'mfa-setup') { state = { ...state, mfa: { ...(state.mfa || {}), mode: 'enroll', enrollment: null } }; render(); }
