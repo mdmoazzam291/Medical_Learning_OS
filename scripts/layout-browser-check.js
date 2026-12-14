@@ -104,7 +104,7 @@ function routeApi(page, state) {
     if (url.pathname.endsWith('/review-api/me')) return fulfill({ isAdmin: false });
     if (url.pathname.endsWith('/content-library-api/library')) return fulfill(library);
     if (path === '/progress') return fulfill(state.firstRun ? { attempts: 0, correct: 0, accuracy: null, concepts: [] } : { attempts: 4, correct: 3, accuracy: 0.75, concepts: [] });
-    if (path === '/answer-confidence/calibration') return fulfill(state.newLearner ? { ...calibration, counted: 12, ready: false, moreNeeded: 38 } : calibration);
+    if (path === '/answer-confidence/calibration') return fulfill(state.newLearner ? { ...calibration, counted: 12, ready: false, moreNeeded: 38 } : state.fortyAnswers ? { ...calibration, counted: 40, ready: false, moreNeeded: 10 } : calibration);
     if (path === '/questions') return fulfill({ questions: [question] });
     if (path === '/revision/due') return fulfill({ dueCount: 3, unseenCount: 12, items: [] });
     if (state.exam && path?.startsWith('/exam-simulator/runs/')) return fulfill(state.examRun ||= examRun());
@@ -293,6 +293,41 @@ async function pageShape(page) {
       library: visible(explorer) && visible(main) ? (box(explorer).right <= box(main).left + 1 ? "side-by-side" : "other") : null
     };
   });
+}
+
+// ADR-235: a chart is drawn at its box's measured width (one SVG unit = one CSS pixel), so its text is
+// never smaller than 12px and nothing in it reaches past the plot. Returns the shape of the first chart
+// under `selector`.
+async function chartShape(page, selector) {
+  return page.evaluate((sel) => {
+    const figure = document.querySelector(sel + ' figure.chart');
+    const plot = figure?.querySelector('.chart-plot');
+    const svg = plot?.querySelector('svg.chart-svg');
+    if (!svg) return null;
+    const box = plot.getBoundingClientRect();
+    const texts = [...svg.querySelectorAll('text')];
+    const outside = texts.filter((t) => { const r = t.getBoundingClientRect(); return r.left < box.left - 1 || r.right > box.right + 1; }).map((t) => t.textContent);
+    return {
+      rows: svg.querySelectorAll('.chart-row').length,
+      viewBoxWidth: Number(svg.getAttribute('viewBox').split(' ')[2]),
+      drawnWidth: Math.round(svg.getBoundingClientRect().width),
+      plotWidth: Math.round(plot.clientWidth),
+      smallestText: Math.min(...texts.map((t) => parseFloat(getComputedStyle(t).fontSize))),
+      outside,
+      tabStops: figure.querySelectorAll('[tabindex="0"]').length,
+      numbersClosed: !figure.querySelector('details.chart-numbers')?.open
+    };
+  }, selector);
+}
+
+function checkChart(where, shape, rows) {
+  if (!shape) return fail(where, 'the calibration chart is missing (ADR-235)');
+  if (shape.rows !== rows) fail(where, 'the calibration chart draws ' + shape.rows + ' rows; expected ' + rows);
+  if (Math.abs(shape.viewBoxWidth - shape.plotWidth) > 1 || Math.abs(shape.drawnWidth - shape.plotWidth) > 1) fail(where, 'the chart is not drawn at its box width (' + JSON.stringify(shape) + ')');
+  if (shape.smallestText < 12) fail(where, 'chart text is ' + shape.smallestText + 'px (need at least 12px)');
+  if (shape.outside.length) fail(where, 'chart text reaches past the plot: ' + shape.outside.slice(0, 3).join(', '));
+  if (shape.tabStops !== 1) fail(where, 'a chart should be one tab stop (got ' + shape.tabStops + ')');
+  if (!shape.numbersClosed) fail(where, 'the chart\'s numbers should start closed');
 }
 
 // ADR-218: Account's section menu (side column from 900px, chips above the sections below that) and
@@ -530,7 +565,8 @@ try {
             if (withConfidence) {
               const lines = await page.locator('[data-calibration="home"] li').count();
               if (lines !== 3) fail(where, 'the confidence card should show 3 levels (got ' + lines + ')');
-              else await page.locator('[data-calibration="home"]').screenshot({ path: join(outDir, 'calibration-home-' + name + '.png'), animations: 'disabled' });
+              checkChart(where, await chartShape(page, '[data-calibration="home"]'), 3);
+              if (lines === 3) await page.locator('[data-calibration="home"]').screenshot({ path: join(outDir, 'calibration-home-' + name + '.png'), animations: 'disabled' });
             } else if (await page.locator('[data-calibration="home"]').count()) fail(where, 'the Confidence card should not show before 50 answers');
           }
           if (def.id === 'nmc-topics') {
@@ -552,6 +588,7 @@ try {
           row.account = account;
           const lines = await page.locator('[data-calibration="record"] li').count();
           if (lines !== 3) fail(where, 'the Learning record should show 3 confidence levels (got ' + lines + ')');
+          checkChart(where, await chartShape(page, '[data-calibration="record"]'), 3);
           if (!account) fail(where, 'Account section menu not found');
           else if (width >= 900 && (!account.side || !account.sticky || Math.abs(account.stickyTop - pageTop - 16) > 1)) fail(where, 'from 900px the Account section menu should be a sticky column at the side, 16px below the top bar (' + JSON.stringify(account) + ', top bar ends at ' + pageTop + 'px)');
           else if (width < 900 && !account.above) fail(where, 'below 900px the Account section menu should sit above the sections (' + JSON.stringify(account) + ')');
@@ -631,6 +668,73 @@ try {
   if (!fieldCounts.length || Math.max(...fieldCounts) === 0) fail('ADR-234 field audit', 'saw no form fields');
   console.log('ADR-234 field audit: ' + fieldCounts.length + ' page loads, up to ' + Math.max(...fieldCounts) + ' fields on one page');
   console.log('ADR-231 icon audit: ' + iconCounts.length + ' page loads, up to ' + Math.max(...iconCounts) + ' icons on one page');
+
+  // ADR-235: the calibration chart. Keyboard: one tab stop; ArrowRight shows the readout in the tooltip
+  // and the polite live line; Escape hides it. Tap on a phone shows the same readout. Below 50 answers
+  // (a 40-answer learner) Account shows ADR-223's progress sentence with no chart and Home has no card.
+  for (const [name, width, height] of [['phone', 390, 844], ['laptop', 1366, 768]]) {
+    const where = 'calibration chart (ADR-235) @ ' + name;
+    const context = await browser.newContext({ viewport: { width, height }, hasTouch: width < 900 });
+    await context.addInitScript(signedIn);
+    const page = await context.newPage();
+    await routeApi(page, { answered: false });
+    try {
+      await page.goto(origin + '/');
+      const plot = page.locator('[data-calibration="home"] .chart-plot');
+      await plot.waitFor();
+      await plot.focus();
+      await page.keyboard.press('ArrowRight');
+      const shown = await page.evaluate(() => {
+        const fig = document.querySelector('[data-calibration="home"] figure.chart');
+        const tip = fig.querySelector('.chart-tooltip');
+        const r = tip.getBoundingClientRect(), p = fig.querySelector('.chart-plot').getBoundingClientRect();
+        return { tip: tip.hidden ? '' : tip.textContent, live: fig.querySelector('.chart-readout').textContent, active: fig.querySelectorAll('.chart-row.is-active').length, inside: r.left >= 0 && r.right <= document.documentElement.clientWidth + 1 && r.top >= p.top - 80, focusRing: getComputedStyle(fig.querySelector('.chart-plot')).outlineStyle };
+      });
+      if (!/% right \(likely \d+–\d+%\), Unsure, 10 answers/.test(shown.tip)) fail(where, 'ArrowRight should show the first level in the tooltip (got "' + shown.tip + '")');
+      if (shown.live !== shown.tip) fail(where, 'the live readout should match the tooltip (got "' + shown.live + '")');
+      if (shown.active !== 1) fail(where, 'one mark should be highlighted (got ' + shown.active + ')');
+      if (!shown.inside) fail(where, 'the tooltip should stay on screen');
+      if (shown.focusRing === 'none') fail(where, 'the focused chart should show a focus ring');
+      await page.keyboard.press('End');
+      const last = await page.locator('[data-calibration="home"] .chart-tooltip').textContent();
+      if (!/Certain, 20 answers/.test(last || '')) fail(where, 'End should move to the last level (got "' + last + '")');
+      await page.locator('[data-calibration="home"]').screenshot({ path: join(outDir, 'calibration-keyboard-' + name + '.png'), animations: 'disabled' });
+      await page.keyboard.press('Escape');
+      if (await page.locator('[data-calibration="home"] .chart-tooltip').isVisible()) fail(where, 'Escape should hide the tooltip');
+      const numbers = page.locator('[data-calibration="home"] details.chart-numbers');
+      await numbers.locator('summary').click();
+      const tableRows = await numbers.locator('tbody tr').count();
+      if (tableRows !== 3) fail(where, 'Show numbers should list 3 levels (got ' + tableRows + ')');
+      if (width < 900) {
+        await numbers.locator('summary').click();
+        await page.locator('[data-calibration="home"] .chart-row[data-index="1"] .chart-hit').tap();
+        const tapped = await page.locator('[data-calibration="home"] .chart-tooltip').textContent();
+        if (!/Fairly sure, 15 answers/.test(tapped || '')) fail(where, 'a tap should show that level\'s readout (got "' + tapped + '")');
+      }
+    } catch (error) {
+      fail(where, 'did not run: ' + error.message.split('\n')[0]);
+    }
+    await context.close();
+    const fewer = await browser.newContext({ viewport: { width, height }, hasTouch: width < 900 });
+    await fewer.addInitScript(signedIn);
+    const early = await fewer.newPage();
+    await routeApi(early, { answered: false, fortyAnswers: true });
+    const whereEarly = 'calibration at 40 answers (ADR-235) @ ' + name;
+    try {
+      await early.goto(origin + '/web/account.html');
+      await early.getByText('Answer 10 more questions with a confidence choice', { exact: false }).first().waitFor();
+      if (await early.locator('[data-calibration] figure.chart, [data-calibration] svg').count()) fail(whereEarly, 'no chart should show before 50 answers');
+      await early.locator('[data-calibration="record"]').screenshot({ path: join(outDir, 'calibration-40-answers-' + name + '.png'), animations: 'disabled' });
+      await early.goto(origin + '/');
+      await early.getByRole('link', { name: /^(Start \d+ min|Open Study)/ }).first().waitFor();
+      await settle(early);
+      if (await early.locator('[data-calibration="home"]').count()) fail(whereEarly, 'Home should show no Confidence card before 50 answers');
+    } catch (error) {
+      fail(whereEarly, 'did not run: ' + error.message.split('\n')[0]);
+    }
+    await fewer.close();
+  }
+  console.log('ADR-235 chart audit: calibration at its box width with 12px text at every size, one tab stop, arrow keys, End, Escape, tap on a phone, Show numbers, and no chart at 40 answers');
 
   // ADR-232: the first run on Home. Three screens, skippable, never shown again once done or skipped;
   // the exam goal is saved to the account and the chosen time starts the first session; the Home card
@@ -929,6 +1033,9 @@ try {
               if (audit.checked < 10) fail(where, 'the contrast audit read only ' + audit.checked + ' pieces of text');
               auditCounts.push(audit.checked);
               for (const problem of audit.problems.slice(0, 12)) fail(where, 'hard to read: ' + problem);
+              if (def.id === 'home' && size === 'phone' && await page.locator('[data-calibration="home"] figure.chart').count()) {
+                await page.locator('[data-calibration="home"]').screenshot({ path: join(outDir, 'calibration-' + palette.split('_')[0] + '-' + theme + '.png'), animations: 'disabled' });
+              } else if (def.id === 'home' && size === 'phone') fail(where, 'the calibration chart is missing (ADR-235)');
               if (theme === 'dark' && size === 'phone') {
                 const file = join(outDir, 'dark-' + palette.split('_')[0] + '-' + def.id + '.png');
                 await page.screenshot({ path: file, fullPage: false, animations: 'disabled' });
@@ -1075,4 +1182,4 @@ if (failures.length) {
   console.error('Layout check failed:\n- ' + failures.join('\n- '));
   process.exit(1);
 }
-console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study (2 options) and Exam (3 options) above the fold at 844×390, formatted explanations with a sideways-scrolling table and an Other options list (ADR-227), pressed/focus/disabled/busy states, answer reveal and Vault selected bar (ADR-228), text contrast in sage and lavender, light and dark, with theme-color following the header (ADR-229), one h1 and ordered headings, page-header-only small capitals, fixed-width changing numbers and the learner page header (ADR-230), icons at 16/20/24px with names on icon-only controls (ADR-231), shared empty states, the Library start state and the first run on Home (ADR-232), manifest shortcuts, install screenshots and the iOS status bar tag (ADR-233), one form field style with error text under the field (ADR-234), Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);
+console.log('Layout check passed: ' + PAGES.length + ' pages × ' + SIZES.length + ' sizes, 200% zoom, focus, reading measure, CSP, reduce motion, short-height type caps, Study (2 options) and Exam (3 options) above the fold at 844×390, formatted explanations with a sideways-scrolling table and an Other options list (ADR-227), pressed/focus/disabled/busy states, answer reveal and Vault selected bar (ADR-228), text contrast in sage and lavender, light and dark, with theme-color following the header (ADR-229), one h1 and ordered headings, page-header-only small capitals, fixed-width changing numbers and the learner page header (ADR-230), icons at 16/20/24px with names on icon-only controls (ADR-231), shared empty states, the Library start state and the first run on Home (ADR-232), manifest shortcuts, install screenshots and the iOS status bar tag (ADR-233), one form field style with error text under the field (ADR-234), Study columns ≥480px and stem/label/progress row (ADR-225), plain digits everywhere (ADR-222, ADR-225), Home snapshot strip, confidence calibration on Home and Account (ADR-223) with its chart at every size, both palettes, light and dark (ADR-235), sticky Check answer, option height, image viewer, Home/NMC card columns, Vault and Library list + detail, sticky offsets, Account section menu, Exam timer and navigator in view and navigation shape per size. Screenshots in ' + outDir);

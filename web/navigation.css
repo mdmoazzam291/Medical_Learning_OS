@@ -13,6 +13,9 @@
  --mint-ink:#285840;--blue-ink:#235982;--peach-ink:#854126;--lilac-ink:#62408A;
  --radius:18px;--shadow:0 6px 20px rgba(36,67,46,.045);
  --correct:#267346;--incorrect:#B13D43;--due:#855F16;--danger:var(--incorrect);
+ /* ADR-235: chart colours, checked with the dataviz validator. Right/wrong are blue/orange (charts only, always with ✓/✗);
+    --chart-1/--chart-2 are two steps of one hue, an ordinal pair only. */
+ --chart-right:#2B6CB0;--chart-wrong:#C2581F;--chart-1:#244A3A;--chart-2:#6F9A7E;
 }
 :root[data-palette="lavender_precision"] {
  --bg:#DBD8E9;--sidebar:#FFFFFF;--surface:#FFFFFF;--card:#F7F7F7;
@@ -20,6 +23,7 @@
  --forest:#373737;--accent:#493D82;--brand-accent:#9688E6;--active:#9589E8;
  /* ADR-229: result colours one step darker on the lavender page background (4.1:1 → 4.7:1); same hues, dark mode unchanged. */
  --correct:#236940;--incorrect:#A3383E;--due:#795614;
+ --chart-1:#493D82;--chart-2:#8F84C7;
  --hero:linear-gradient(180deg,#978BE3 0%,#A297E9 20%,#B3ABEC 55%,#B9B3EE 78%,#CBC4F0 100%);
  --mint-fade:linear-gradient(135deg,#F7F7F7 0%,#FFFFFF 100%);
  --blue-fade:var(--mint-fade);--peach-fade:var(--mint-fade);--lilac-fade:var(--mint-fade);
@@ -36,6 +40,7 @@
  --blue-fade:var(--mint-fade);--peach-fade:var(--mint-fade);--lilac-fade:var(--mint-fade);
  --mint-ink:var(--ink);--blue-ink:var(--ink);--peach-ink:var(--ink);--lilac-ink:var(--ink);
  --correct:#A6D5AE;--incorrect:#FFB4B8;--due:#E8C681;
+ --chart-right:#5B9BE0;--chart-wrong:#E07A3C;--chart-1:#DDE8DC;--chart-2:#7E9C86;
 }
 :root[data-palette="lavender_precision"][data-appearance="dark"] {
  --bg:#19181D;--sidebar:#242229;--surface:#242229;--card:#242229;
@@ -43,6 +48,7 @@
  --forest:#E2DDF2;--on-primary:#202020;--accent:#D8CFF6;--brand-accent:#D8CFF6;--active:#38304D;
  --hero:linear-gradient(180deg,#433765,#392F57,#302A43);
  --mint-fade:linear-gradient(135deg,#302A43 0%,#242229 100%);
+ --chart-1:#D8CFF6;--chart-2:#8A7FB8;
 }
 .mlos-app{padding-top:72px;padding-left:64px;transition:padding-left .16s;background:var(--bg)}
 .mlos-app[data-rail="expanded"]{padding-left:256px}

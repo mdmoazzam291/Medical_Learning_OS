@@ -10,6 +10,7 @@ import { cloudConfig } from '/web/cloud-config.js';
 import { errorMonitor } from '/web/monitoring.js';
 import { skeleton, stateBlock } from '/web/learner-states.js';
 import { calibrationHomeCard } from '/web/answer-calibration-view.js';
+import { mountCharts } from '/web/chart-interaction.js';
 import { FIRST_RUN_KEY, TARGET_DATE_KEY, DURATION_KEY, DURATIONS, readFirstRunFlag, shouldOfferFirstRun, newFirstRun, profileFor, validDate, firstRunMarkup } from '/web/first-run.js';
 
 const app = document.querySelector('#app');
@@ -115,6 +116,7 @@ function render() {
     retry: { action: 'reload', label: 'Retry' },
     links: [{ href: '/web/account.html', label: auth.currentUser() ? 'Open Account →' : 'Sign in again →' }]
   }) : '');
+  mountCharts(app);
 }
 
 async function loadHome() {

@@ -577,3 +577,50 @@ body.mlos-app:not(.account-landing-active) :is(input,select,textarea)[aria-inval
 .field-error[hidden]{display:none}
 /* The header search keeps its rounded shape and the room for its button. */
 body.mlos-app:not(.account-landing-active) .mlos-search input[type=search]{border-radius:24px;padding:0 45px 0 13px}
+
+/* ADR-235: the chart system (web/charts.js, web/chart-interaction.js). Colours come from the
+   --chart-* tokens in navigation.css; text never below 12px; one tab stop per chart. */
+.chart{display:grid;gap:8px;min-width:0;margin:12px 0}
+.chart figcaption{display:grid;gap:2px}
+.chart-title{font-weight:700}
+.chart-finding{color:var(--muted)}
+.chart-plot{position:relative;min-width:0;border-radius:8px}
+.chart-plot:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chart-svg{display:block;max-width:100%;height:auto;overflow:visible}
+.chart-svg text{fill:currentColor;font-variant-numeric:tabular-nums}
+.chart-svg .chart-label,.chart-svg .chart-value{color:var(--ink);font-size:14px}
+.chart-svg .chart-axis{color:var(--muted);font-size:12px}
+.chart-svg .chart-grid{stroke:var(--line);stroke-width:1}
+.chart-svg .chart-baseline{stroke:var(--muted);stroke-width:1}
+.chart-svg .chart-hit{fill:transparent;pointer-events:all}
+.chart-svg .chart-tone-1{fill:var(--chart-1)}
+.chart-svg .chart-tone-2{fill:var(--chart-2)}
+.chart-svg .chart-tone-right{fill:var(--chart-right)}
+.chart-svg .chart-tone-wrong{fill:var(--chart-wrong)}
+.chart-svg .chart-seg-unanswered{fill:var(--card);stroke:var(--muted);stroke-width:1}
+.chart-svg .chart-hatch{display:none}
+.chart-svg .chart-hatch-line{stroke:Canvas;stroke-width:2}
+.chart-svg .chart-range{stroke:var(--chart-1);stroke-width:2;stroke-linecap:round}
+.chart-svg .chart-dot{fill:var(--chart-1);stroke:var(--card);stroke-width:2}
+.chart-svg .chart-row.is-active .chart-dot{stroke:var(--ink)}
+.chart-svg .chart-row.is-active :is(.chart-seg,.chart-col,.chart-bar){stroke:var(--ink);stroke-width:2}
+.chart-tooltip{position:absolute;left:0;top:0;pointer-events:none;max-width:min(280px,100%);padding:6px 10px;border:1px solid var(--muted);border-radius:8px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow);font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums}
+.chart-tooltip[hidden]{display:none}
+.chart-legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;list-style:none;font-size:14px}
+.chart-swatch{display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:3px;vertical-align:-1px}
+.chart-swatch-1{background:var(--chart-1)}.chart-swatch-2{background:var(--chart-2)}
+.chart-swatch-right{background:var(--chart-right)}.chart-swatch-wrong{background:var(--chart-wrong)}
+.chart-swatch-unanswered{background:var(--card);border:1px solid var(--muted)}
+.chart-numbers summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--accent);font-weight:600}
+.chart-table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.chart-table th,.chart-table td{padding:6px 12px 6px 0;text-align:left;border-bottom:1px solid var(--line)}
+.chart-table .numeric{text-align:right}
+.chart-empty p{margin:8px 0;color:var(--muted)}
+@media (forced-colors:active){
+  .chart-svg :is(.chart-dot,.chart-seg,.chart-col,.chart-bar){fill:CanvasText;stroke:Canvas}
+  .chart-svg .chart-seg-unanswered{fill:Canvas;stroke:CanvasText}
+  .chart-svg :is(.chart-range,.chart-grid,.chart-baseline){stroke:CanvasText}
+  .chart-svg .chart-hatch{display:inline}
+  .chart-swatch{forced-color-adjust:none;background:CanvasText;border:1px solid CanvasText}
+  .chart-swatch-unanswered{background:Canvas}
+}
