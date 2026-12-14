@@ -240,7 +240,11 @@ function researchWorkspace() {
   return (!state.loading && !state.error ? researchGatePanel() : '') + loading + error + (!state.loading && !state.error ? pairPanels : '');
 }
 function adminHome() {
-  return '<div class="shell"><div class="workspace"><main id="main" tabindex="-1"><div class="page-heading"><div><span class="eyebrow">SINGLE CONTENT ADMIN</span><h1 tabindex="-1">Overview</h1><p>' + escape(state.user?.email || 'Authenticated admin') + ' · gates: ' + state.reviewKinds.map(escape).join(', ') + '</p></div><span class="badge">OWNER ONLY</span></div>' + mfaBanner() + '<section id="admin-workspace-status" class="panel" role="status" hidden></section><div data-admin-panel="research" hidden>' + researchWorkspace() + '</div><div data-admin-panel="security" hidden>' + securityPanel() + '</div></main></div></div>';
+  // ADR-237: one page header (title, purpose, Updated and Refresh). "Signed in as" and
+  // the review gates show once, at the foot of the Admin menu.
+  root.dataset.adminEmail = state.user?.email || '';
+  root.dataset.adminGates = state.reviewKinds.join(', ');
+  return '<div class="shell"><div class="workspace"><main id="main" tabindex="-1"><div class="page-heading admin-page-header"><div><h1 tabindex="-1">Overview</h1><p id="admin-view-purpose" class="admin-purpose"></p></div><div class="admin-header-tools"><span id="admin-updated" class="admin-updated" hidden></span><button type="button" class="secondary" data-admin-refresh data-owner-dashboard-retry>Refresh</button></div></div>' + mfaBanner() + '<section id="admin-workspace-status" class="panel" role="status" hidden></section><div data-admin-panel="research" hidden>' + researchWorkspace() + '</div><div data-admin-panel="security" hidden>' + securityPanel() + '</div></main></div></div>';
 }
 
 function render() {

@@ -219,7 +219,7 @@ test('resize and role revocation dismiss top menus while nested preferences surv
   h.windowHandlers['mlos:access']({ detail: { isAdmin: true } });
   const button = { dataset: { workspaceMenu: 'admin' }, hasAttribute: () => false, setAttribute() {}, focus() {}, getBoundingClientRect: () => ({ left: 900, bottom: 56 }) };
   h.shellHandlers.click({ target: { closest: () => button } });
-  assert.match(h.menu.innerHTML, /Content Intake/);
+  assert.match(h.menu.innerHTML, /Content inventory/);
   h.windowHandlers['mlos:access']({ detail: { isAdmin: false } });
   assert.equal(h.menu.hidden, true);
   assert.doesNotMatch(h.shell.innerHTML, /data-workspace-menu="admin"/);

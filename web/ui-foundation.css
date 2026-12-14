@@ -633,3 +633,54 @@ body.mlos-app:not(.account-landing-active) .mlos-search input[type=search]{borde
 .forecast-home{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
 .forecast-home>p,.forecast-panel>p.muted{margin:8px 0 0;font-size:14px}
 .forecast-panel>h2{margin:0 0 4px}
+/* ADR-237: Admin shell. The side menu is drawn from the view registry: a fixed 248px
+   column from 1280px, a rail of area icons with a toggle from 900 to 1279px, and the
+   Tools sheet below 900px. Admin density tokens (14px text, 8px spacing unit, 40px rows)
+   apply to the menu and the page header now; PR 4 moves the Admin panels onto them.
+   Form fields keep 16px text (ADR-234). */
+:root{--z-admin-menu:25}
+body.mlos-app{--admin-text:14px;--admin-space:8px;--admin-row:40px;--admin-menu-width:248px;--admin-rail-width:56px}
+.admin-side-menu{display:none}
+@media (min-width:900px){
+  body.mlos-app[data-admin-menu="rail"]{padding-left:var(--admin-rail-width)}
+  body.mlos-app[data-admin-menu="rail"] .admin-side-menu:not([hidden]),body.mlos-app[data-admin-menu="column"] .admin-side-menu:not([hidden]){display:flex;flex-direction:column;gap:var(--admin-space);position:fixed;left:0;top:var(--page-top);bottom:0;z-index:var(--z-admin-menu);width:var(--admin-rail-width);overflow-y:auto;overscroll-behavior:contain;padding:var(--admin-space) 0 calc(var(--admin-space) * 2 + env(safe-area-inset-bottom));background:var(--surface);border-right:1px solid var(--line);color:var(--ink);font-size:var(--admin-text);line-height:1.4}
+  .admin-menu-toggle{display:flex;align-items:center;justify-content:center;width:var(--admin-row);min-height:var(--admin-row);margin:0 auto;padding:0;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:10px}
+  .admin-menu-rail{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0;padding:0;list-style:none}
+  .admin-menu-rail-link{display:flex;align-items:center;justify-content:center;width:var(--admin-row);height:var(--admin-row);border-radius:10px;color:var(--ink)}
+  .admin-menu-rail-link[aria-current]{background:var(--soft);color:var(--accent)}
+  .admin-menu-body{display:none}
+  .admin-side-menu[data-expanded="true"]{width:var(--admin-menu-width);box-shadow:8px 0 24px rgba(0,0,0,.16)}
+  .admin-side-menu[data-expanded="true"] .admin-menu-toggle{margin:0 var(--admin-space) 0 auto}
+  .admin-side-menu[data-expanded="true"] .admin-menu-rail{display:none}
+  .admin-side-menu[data-expanded="true"] .admin-menu-body{display:block}
+  .admin-menu-area{margin:0 0 calc(var(--admin-space) * 2);padding:0 var(--admin-space)}
+  .admin-menu-area-title{margin:0 0 4px;padding:0 var(--admin-space);font-size:12px;font-weight:700;line-height:1.5;color:var(--muted)}
+  .admin-menu-area[data-current="true"] .admin-menu-area-title{color:var(--ink)}
+  .admin-menu-area ul{margin:0;padding:0;list-style:none}
+  .admin-menu-link{display:flex;align-items:center;gap:var(--admin-space);min-height:var(--admin-row);padding:0 var(--admin-space);border-radius:10px;color:var(--ink);text-decoration:none}
+  .admin-menu-link:hover{background:var(--soft)}
+  .admin-menu-link[aria-current="page"]{background:var(--soft);color:var(--accent);font-weight:700;box-shadow:inset 3px 0 0 currentColor}
+  .admin-menu-link .mlos-icon{flex-shrink:0;width:16px;height:16px}
+  .admin-menu-link>span:first-of-type{min-width:0;overflow-wrap:anywhere}
+  .admin-menu-note{margin-left:auto;font-size:12px;color:var(--muted)}
+  .admin-menu-foot{margin:calc(var(--admin-space) * 2) var(--admin-space) 0;padding:calc(var(--admin-space) * 2) var(--admin-space) 0;border-top:1px solid var(--line);color:var(--muted)}
+  .admin-menu-foot p{margin:0 0 var(--admin-space);overflow-wrap:anywhere}
+  .admin-menu-foot strong{color:var(--ink)}
+  .admin-menu-hidden-toggle{display:flex;align-items:center;gap:var(--admin-space);min-height:var(--admin-row);color:var(--ink)}
+  .admin-menu-hint{font-size:12px}
+}
+@media (min-width:1280px){
+  body.mlos-app[data-admin-menu="column"]{padding-left:var(--admin-menu-width)}
+  body.mlos-app[data-admin-menu="column"] .admin-side-menu:not([hidden]){width:var(--admin-menu-width)}
+  body.mlos-app[data-admin-menu="column"] .admin-menu-toggle,body.mlos-app[data-admin-menu="column"] .admin-menu-rail{display:none}
+  body.mlos-app[data-admin-menu="column"] .admin-menu-body{display:block}
+}
+.admin-page-header{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--admin-space) calc(var(--admin-space) * 2)}
+.admin-page-header>div:first-child{min-width:0;flex:1 1 280px}
+.admin-purpose{margin:4px 0 0;font-size:var(--admin-text);color:var(--muted)}
+.admin-purpose:empty{display:none}
+.admin-header-tools{display:flex;align-items:center;flex-wrap:wrap;gap:var(--admin-space)}
+.admin-updated{font-size:var(--admin-text);color:var(--muted)}
+.admin-updated[hidden]{display:none}
+.admin-pipeline-links{margin:var(--admin-space) 0 0;padding-left:20px}
+.admin-pipeline-links li{margin:0 0 var(--admin-space)}

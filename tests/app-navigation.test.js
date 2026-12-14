@@ -88,11 +88,13 @@ test('route identity places private notes in Library and authenticated tools und
   assert.deepEqual(routeIdentity('/web/library.html', '?view=graph&subject=medicine'), { master: 'library', section: 'graph' });
 });
 
-test('Admin sidebar uses five nested groups and preserves genuine destinations', () => {
+test('Admin sidebar uses the five ADR-237 areas and preserves genuine destinations', () => {
   const { navigationFor, routeIdentity, changePreference, validatePreferences } = requireNav();
   const groups = navigationFor('admin', { isAdmin: true });
   assert.deepEqual(groups.map(x => x.id), ['overview', 'content', 'learners', 'research', 'operations']);
-  assert.deepEqual(groups.find(x => x.id === 'content').children.map(x => x.id), ['intake','relationships','snapshot','foundation','coverage','concept-drafts','exam-syllabus','review','references','rights']);
+  assert.deepEqual(groups.map(x => x.label), ['Today', 'Content', 'Learners', 'Learning evidence', 'System']);
+  assert.deepEqual(groups.find(x => x.id === 'content').children.map(x => x.id), ['questions', 'import', 'pipeline', 'foundation', 'concept-drafts', 'inventory', 'reviews']);
+  assert.equal(groups.flatMap(x => x.children).length, 14);
   assert.ok(groups.every(x => x.children.length > 0));
   assert.deepEqual(routeIdentity('/web/admin.html', '', '#owner-users'), { master: 'admin', section: 'learners' });
   assert.deepEqual(routeIdentity('/web/admin.html', '', '#owner-infrastructure-alerts'), { master: 'admin', section: 'operations' });

@@ -1088,5 +1088,8 @@
   ],
   "scripts/layout-browser-check.js": [
     "supabase"
+  ],
+  "web/admin-menu.js": [
+    "supabase"
   ]
 }

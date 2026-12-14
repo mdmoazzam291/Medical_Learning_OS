@@ -31,7 +31,7 @@ test('admin navigation is conditional and learner account has no review controls
 });
 
 test('admin console owns content and M11c pair validation UI', () => {
-  assert.match(admin, /Content Admin Console|SINGLE CONTENT ADMIN/);
+  assert.match(admin, /admin-page-header/);
   assert.match(admin, /validateTransferPair/);
   assert.match(admin, /transfer-pair-human-validation-v1|human research validation/);
   assert.match(admin, /Validation does not activate probes/);

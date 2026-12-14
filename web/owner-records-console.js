@@ -7,6 +7,7 @@ import { cloudConfig } from '/web/cloud-config.js';
 import { errorMonitor } from '/web/monitoring.js';
 import { formatInrMinor } from '/src/domain/owner-records.js';
 import { accessReview } from '/src/domain/access-protection.js';
+import { billingHasRecords } from '/src/domain/admin-view-registry.js';
 
 const app = document.querySelector('#admin-app');
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -143,6 +144,8 @@ async function mount() {
   if (app.querySelector('#owner-console') !== container) return;
   audit.querySelector('#owner-audit-state').innerHTML = auditMarkup(auditResult.status === 'fulfilled' ? auditResult.value : null);
   payments.querySelector('#owner-payments-state').innerHTML = billingMarkup(billingResult.status === 'fulfilled' ? billingResult.value : null);
+  // ADR-237 (D9): Payments is listed in the menu once a payment, subscription or offer exists.
+  window.dispatchEvent(new CustomEvent('mlos:admin-signals', { detail: { payments: billingHasRecords(billingResult.status === 'fulfilled' ? billingResult.value : null) } }));
   const journeyState = journey.querySelector('#owner-learner-journey-state');
   if (journeyState) journeyState.innerHTML = funnelMarkup(funnelResult.status === 'fulfilled' ? funnelResult.value : null);
   for (const [result, operation] of [[auditResult, 'load_audit_events'], [billingResult, 'load_billing_summary'], [funnelResult, 'load_learner_funnel'], [signalsResult, 'load_access_signals']]) {

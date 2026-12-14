@@ -1,4 +1,4 @@
-import { navigationFor, routeIdentity, preferenceStore, canSwitchLibraryView, canonicalPagePath } from '/src/domain/app-navigation.js';
+import { navigationFor, routeIdentity, preferenceStore, canSwitchLibraryView, canonicalPagePath, isAdminRouteHref } from '/src/domain/app-navigation.js';
 import { navigationMarkup, flyoutMarkup, workspaceMenuMarkup, isPublicGuestNavigation } from '/web/navigation-view.js';
 import { mutatePreference } from '/web/navigation-preferences.js';
 import { resolveAdminAccess } from '/web/navigation-access.js';
@@ -28,7 +28,7 @@ function restoreAdminTarget(event) {
     if (page === '/web/content-import.html' || main?.closest('#admin-app')) main?.scrollIntoView({ block: 'start' });
     lastAdminTarget = null; lastAdminHash = ''; return;
   }
-  const allowed = location.hash && navigationFor('admin', { isAdmin }).flatMap(row => [row, ...row.children]).some(row => row.href === page + location.hash);
+  const allowed = location.hash && isAdminRouteHref(page + location.hash);
   if (!allowed) { lastAdminTarget = null; lastAdminHash = ''; return; }
   const target = document.getElementById(location.hash.slice(1));
   if (!target || (page === '/web/admin.html' && !target.closest('#admin-app')) || (target === lastAdminTarget && location.hash === lastAdminHash && event?.detail?.layoutChanged !== true && event?.detail?.explicit !== true)) return;
@@ -144,7 +144,7 @@ function navigateAdminLink(anchor, event) {
   const page = canonicalPagePath(location.pathname);
   if (!anchor || !isAdmin || !['/web/admin.html', '/web/content-import.html'].includes(page) || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || (event.button !== undefined && event.button !== 0)) return;
   const target = new URL(anchor.href, location.origin);
-  const registered = !target.hash || navigationFor('admin', { isAdmin }).flatMap(row => [row, ...row.children]).some(row => row.href === page + target.hash);
+  const registered = !target.hash || isAdminRouteHref(page + target.hash);
   if (target.origin !== location.origin || canonicalPagePath(target.pathname) !== page || target.search !== location.search || !registered) return;
   event.preventDefault();
   if (location.hash !== target.hash) {

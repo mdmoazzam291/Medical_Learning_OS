@@ -7,7 +7,7 @@ import { navigationMarkup, workspaceMenuMarkup } from '../web/navigation-view.js
 import { adminAssuranceDecision, verifiedTotpFactors } from '../src/domain/admin-assurance.js';
 const source = (await readFile(new URL('../web/admin.js', import.meta.url), 'utf8')).replace(/^import .*;\n/gm, '');
 async function openAdmin({ pending = false, pairFailure = false, accessFailure = 0, deferredAccess = false, deferredPairs = false, mfa = { aal: 'aal1', factors: [] } } = {}) {
-  const root = { innerHTML: '', addEventListener() {} }, notice = { hidden: true };
+  const root = { innerHTML: '', dataset: {}, addEventListener() {} }, notice = { hidden: true };
   const accessRequests = [], pairRequests = [];
   const context = vm.createContext({
     document: { querySelector: selector => selector === '#admin-app' ? root : notice },
@@ -139,10 +139,11 @@ test('denied Admin authority hides avatar entry and local tools despite a saved 
     }
   }
 });
-test('medical relationship tools are discoverable once inside the Admin content group', () => {
+test('medical relationship links still open their view inside Admin content, hidden from the menu until relationships can be created (ADR-237)', () => {
   const rows = navigationFor('admin', { isAdmin: true });
   const links = rows.find(r => r.id === 'content').children;
-  assert.equal(links.filter(r => r.href === '/web/content-import.html#medical-relationships').length, 1);
+  assert.equal(links.filter(r => r.href === '/web/content-import.html#medical-relationships').length, 0);
+  assert.deepEqual(routeIdentity('/web/content-import.html', '', '#medical-relationships'), { master: 'admin', section: 'content' });
 });
 
 test('an admin with an enrolled two-factor device must enter a code before owner tools render', async () => {

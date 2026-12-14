@@ -24,9 +24,10 @@ test('mounted owner tools start hidden rather than flashing the full dashboard',
 test('Overview, Learner Accounts and Feature Gates show only their own panels', () => {
   assert.equal(typeof views.applyAdminWorkspace, 'function');
   const h = fixture();
-  for (const [hash, expected] of [['', 'overview'], ['#owner-users', 'users'], ['#owner-features', 'features'], ['#owner-infrastructure-alerts', 'alerts'], ['#research-gate', 'research']]) {
+  // ADR-237: a view shows every panel the registry gives it, and nothing else.
+  for (const [hash, expected] of [['', ['overview', 'snapshot', 'actions']], ['#owner-users', ['users']], ['#owner-features', ['features']], ['#owner-infrastructure-alerts', ['health', 'alerts']], ['#research-gate', ['learning', 'research']]]) {
     views.applyAdminWorkspace(h.app, hash, true);
-    assert.deepEqual(h.visible(), [expected]);
+    assert.deepEqual(h.visible(), expected, hash || 'overview');
   }
 });
 test('workspace visibility never creates Admin authority from a URL', () => {
@@ -50,10 +51,13 @@ test('Overview urgent counts retain unknown telemetry and contain no tool forms'
   assert.match(measured, /Learner reports/); assert.match(measured, /Critical alerts/); assert.match(measured, /Action Inbox/);
   assert.doesNotMatch(measured, /data-owner-v3-feature-form|owner-learner-search-form/);
 });
-test('existing Content Overview and AI Usage remain reachable in their owning groups', () => {
+test('old Content Overview and AI Usage links still open their views (ADR-237)', () => {
   const rows = navigationFor('admin', { isAdmin: true });
-  assert.equal(rows.find(row => row.id === 'content').children.filter(row => row.href === '/web/admin.html#owner-content').length, 1);
-  assert.equal(rows.find(row => row.id === 'operations').children.filter(row => row.href === '/web/admin.html#owner-ai').length, 1);
+  // Content Overview, Content Coverage and Content Integrity are one Content inventory view now.
+  assert.equal(rows.find(row => row.id === 'content').children.filter(row => row.href === '/web/admin.html#owner-coverage').length, 1);
+  assert.equal(routeIdentity('/web/admin', '', '#owner-content').section, 'content');
+  // AI usage is hidden from the menu while no ledger reports, but its old link still opens under System.
+  assert.equal(rows.find(row => row.id === 'operations').children.filter(row => row.href === '/web/admin.html#owner-ai').length, 0);
   assert.equal(routeIdentity('/web/admin', '', '#owner-ai').section, 'operations');
 });
 test('failed owner projection marks the selected workspace unavailable', async () => {

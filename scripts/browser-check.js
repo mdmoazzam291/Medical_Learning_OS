@@ -427,7 +427,7 @@ try {
   assert.equal(studyNowCalls, 1, 'planning next session is read-only');
 
   await page.goto(origin + '/web/admin.html#research-gate');
-  await page.getByRole('heading', { name: 'Research Readiness', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Observed learning', exact: true }).waitFor();
   await page.getByRole('heading', { name: 'Human pair validation is the next research gate.' }).waitFor();
   await page.getByText('Feasibility evidence · descriptive only', { exact: true }).waitFor();
   assert.match(await page.locator('#research-gate').innerText(), /Clean accuracy: not estimable yet/);

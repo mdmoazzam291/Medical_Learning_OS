@@ -1,4 +1,6 @@
 import { SUBJECT_INDEX } from './subject-index.js';
+import { ADMIN_AREAS, adminViewFor, adminViewHref, listedAdminViews } from './admin-view-registry.js';
+export { isAdminRouteHref } from './admin-view-registry.js';
 export { SUBJECT_INDEX };
 const library = (view, extra = '') => '/web/library.html?view=' + view + extra;
 const workspace = (master, section) => '/web/workspace.html?master=' + master + '&section=' + section;
@@ -50,42 +52,8 @@ const SECTIONS = {
   library: libraryRows,
   exams: [item('simulator', 'Simulator', 'exam', '/web/exam.html'), item('dna', 'Exam DNA / PYQs', 'graph', workspace('exams', 'dna')), item('past', 'Past Runs', 'clock', workspace('exams', 'past')), item('rules', 'Exam Plan & Rules', 'settings', workspace('exams', 'rules'))],
   account: [item('overview', 'Overview', 'user', '/web/account.html'), item('preferences', 'Preferences', 'settings', workspace('account', 'preferences')), item('security', 'Sign-in & Security', 'settings', '/web/account.html#sign-in-methods'), item('plans', 'Plans', 'card', '/web/plans.html'), item('data', 'My Data', 'data', workspace('account', 'data')), item('research', 'Research Participation', 'cases', '/web/account.html#research'), item('help', 'Help', 'questions', '/web/help.html')],
-  admin: [
-    item('overview', 'Overview', 'home', '/web/admin.html', [
-      item('actions', 'Action Inbox', 'repair', '/web/admin.html#admin-actions'),
-      item('snapshot', 'Platform Snapshot', 'graph', '/web/admin.html#owner-overview')
-    ]),
-    item('content', 'Content & Quality', 'book', '/web/content-import.html', [
-      item('intake', 'Content Intake', 'book', '/web/content-import.html'),
-      item('relationships', 'Medical Relationships', 'graph', '/web/content-import.html#medical-relationships'),
-      item('snapshot', 'Content Overview', 'graph', '/web/admin.html#owner-content'),
-      item('foundation', 'NMC Foundation', 'graph', '/web/admin.html#owner-foundation'),
-      item('coverage', 'Content Inventory', 'graph', '/web/admin.html#owner-coverage'),
-      item('concept-drafts', 'Concept Drafts', 'graph', '/web/admin.html#owner-concept-drafts'),
-      item('exam-syllabus', 'Exam Syllabus', 'graph', '/web/admin.html#owner-exam-syllabus'),
-      item('review', 'Review Workspace', 'edit', '/web/review.html'),
-      item('references', 'Reference Review', 'reference', '/web/review.html?workspace=references'),
-      item('rights', 'Source Rights', 'reference', '/web/review.html?workspace=rights')
-    ]),
-    item('learners', 'Learners & Access', 'user', '/web/admin.html#owner-users', [
-      item('accounts', 'Learner Accounts', 'user', '/web/admin.html#owner-users'),
-      item('authority', 'Reviewer Authority', 'settings', '/web/admin.html#owner-review-authority'),
-      item('audit', 'Admin Audit Log', 'cases', '/web/admin.html#owner-audit'),
-      item('signals', 'Access Signals', 'cases', '/web/admin.html#owner-access-signals')
-    ]),
-    item('research', 'Learning & Research', 'graph', '/web/admin.html#research-gate', [
-      item('learning', 'Observed Learning', 'graph', '/web/admin.html#owner-learning'),
-      item('readiness', 'Research Readiness', 'cases', '/web/admin.html#research-gate')
-    ]),
-    item('operations', 'System Operations', 'settings', '/web/admin.html#owner-infrastructure', [
-      item('health', 'Provider Health', 'settings', '/web/admin.html#owner-infrastructure'),
-      item('alerts', 'Infrastructure Alerts', 'repair', '/web/admin.html#owner-infrastructure-alerts'),
-      item('features', 'Feature Gates', 'settings', '/web/admin.html#owner-features'),
-      item('ai', 'AI Usage', 'graph', '/web/admin.html#owner-ai'),
-      item('payments', 'Payments', 'graph', '/web/admin.html#owner-payments'),
-      item('security', 'Admin Security', 'settings', '/web/admin.html#admin-security')
-    ])
-  ]
+  // ADR-237: the five Admin areas and their views come from the view registry.
+  admin: ADMIN_AREAS.map(area => { const views = listedAdminViews().filter(entry => entry.area === area.id); return item(area.id, area.label, area.icon, adminViewHref(views[0]), views.map(entry => item(entry.id, entry.title, entry.icon, adminViewHref(entry)))); })
 };
 export function navigationFor(master, { isAdmin = false } = {}) {
   if (master === 'admin' && isAdmin !== true) return [];
@@ -154,11 +122,7 @@ export function routeIdentity(pathname, search = '', hash = '') {
   if (pathname.endsWith('/nmc-catalogue.html')) return { master: 'library', section: 'subjects' };
   if (pathname.endsWith('/medical.html')) return { master: 'study', section: 'practice' };
   if (pathname.endsWith('/exam.html')) return { master: 'exams', section: 'simulator' };
-  if (pathname.endsWith('/admin.html')) {
-    const ownerAnchors = { '#owner-concept-drafts': 'content', '#owner-exam-syllabus': 'content', '#owner-foundation': 'content', '#owner-coverage': 'content', '#owner-users': 'learners', '#owner-review-authority': 'learners', '#owner-learning': 'research', '#research-gate': 'research', '#owner-ai': 'operations', '#owner-content': 'content', '#owner-infrastructure': 'operations', '#owner-infrastructure-alerts': 'operations', '#owner-features': 'operations', '#owner-integrity': 'content', '#owner-source-watch': 'content', '#owner-audit': 'learners', '#owner-access-signals': 'learners', '#owner-payments': 'operations', '#admin-security': 'operations' };
-    return { master: 'admin', section: ownerAnchors[hash] || 'overview' };
-  }
-  if (pathname.endsWith('/content-import.html') || pathname.endsWith('/review.html')) return { master: 'admin', section: 'content' };
+  if (pathname.endsWith('/admin.html') || pathname.endsWith('/content-import.html') || pathname.endsWith('/review.html')) return { master: 'admin', section: adminViewFor(pathname, hash).area };
   if (/\/(account|plans|help|oauth-consent|retention|retention-origin)\.html$/.test(pathname)) return { master: 'account', section: pathname.endsWith('/plans.html') ? 'plans' : pathname.endsWith('/help.html') ? 'help' : pathname.endsWith('/account.html') && hash === '#research' ? 'research' : pathname.endsWith('/account.html') && (hash === '#sign-in-methods' || hash === '#security') ? 'security' : 'overview' };
   return { master: 'home', section: 'today' };
 }

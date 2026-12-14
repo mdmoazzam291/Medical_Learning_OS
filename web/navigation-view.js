@@ -1,6 +1,7 @@
 import { accountEntryHref } from './auth-return.js';
 import { ICONS } from './icons.js';
 import { MASTERS, navigationFor, pinnedSections, validatePreferences, navigationHrefMatches, canonicalPagePath } from '../src/domain/app-navigation.js';
+import { adminMenuHref, adminViewFor } from '../src/domain/admin-view-registry.js';
 export const escapeText = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // ADR-231: one icon set (Lucide, ISC licence), copied into web/icons.js by ops/icons/build-icons.js.
 // Icons follow the text colour and use one stroke width; CSS sizes them at 16, 20 or 24px.
@@ -48,6 +49,7 @@ function sectionMarkup(row, master, section, prefs, currentHref) {
     : '<div class="mlos-nav-row"><a href="' + escapeText(row.href) + '"' + current + '>' + label + '</a>' + pin(key, row.label, prefs) + '</div>';
 }
 export function flyoutMarkup(row, master, prefs, currentHref = '') {
+  if (master === 'admin') currentHref = adminMenuHref(currentHref);
   const redundantChild = master === 'admin' && row.children.some(child => child.href === row.href);
   const heading = redundantChild
     ? '<strong class="mlos-flyout-title">' + escapeText(row.label) + '</strong>'
@@ -93,6 +95,7 @@ export function accountMarkup({ signedIn = false, active = false, workspaceTools
   return '<details class="mlos-account"><summary aria-label="Account menu" title="Account"' + (active ? ' data-active="true"' : '') + '>' + icon('user') + '</summary><nav class="mlos-account-menu" aria-label="Account navigation">' + header + accountGroup + appGroup + signOutGroup + '</nav></details>';
 }
 function localMarkup(rows, master, section, prefs, currentHref) {
+  if (master === 'admin') currentHref = adminMenuHref(currentHref);
   const markup = rows.map(row => sectionMarkup(row, master, section, prefs, currentHref));
   if (master !== 'study' || !prefs.expanded) return markup.join('');
   return markup.slice(0, 4).join('') + '<details data-group="study:tools"' + (prefs.groups.includes('study:tools') ? ' open' : '') + '><summary>More study tools</summary><div class="mlos-children">' + markup.slice(4).join('') + '</div></details>';
@@ -119,9 +122,9 @@ function themeMarkup(prefs, signedIn, currentHref) {
 }
 function adminToolbarMarkup({ master, section, signedIn, isAdmin, phone, prefs, currentHref }) {
   if (master !== 'admin' || signedIn !== true || isAdmin !== true) return '';
-  const rows = navigationFor('admin', { isAdmin: true });
-  const leaf = rows.flatMap(row => row.children).find(row => navigationHrefMatches(row.href, currentHref));
-  const title = leaf?.label || rows.find(row => row.id === section)?.label || 'Overview';
+  // ADR-237: the title comes from the view registry, so old links name their new view.
+  const target = new URL(currentHref || '/web/admin.html', 'https://navigation.invalid');
+  const title = adminViewFor(canonicalPagePath(target.pathname), target.hash).title;
   const trigger = phone
     ? 'data-rail aria-expanded="' + prefs.expanded + '" aria-controls="mlos-panel"'
     : 'data-workspace-menu="admin" aria-expanded="false" aria-controls="mlos-workspace-menu"';
