@@ -671,6 +671,8 @@ try {
       await adminEntry.waitFor({ state: 'attached' });
       projectionUnavailable = false; await activate(page.locator('[data-action="reload"]'));
       await page.locator('#owner-console').waitFor({ state: 'attached' });
+      // ADR-237: feature gates load with the System health and Feature gates views, not with Observed learning.
+      await page.evaluate(() => { location.hash = '#owner-features'; });
       await page.locator('#owner-features-state').getByText('No feature gates are registered.', { exact: true }).waitFor({ state: 'attached' });
       assert.equal(await page.locator('#owner-features').count(), 1);
       await settleAdmin();
