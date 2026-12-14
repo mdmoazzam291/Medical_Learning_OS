@@ -244,7 +244,7 @@ function adminHome() {
   // the review gates show once, at the foot of the Admin menu.
   root.dataset.adminEmail = state.user?.email || '';
   root.dataset.adminGates = state.reviewKinds.join(', ');
-  return '<div class="shell"><div class="workspace"><main id="main" tabindex="-1"><div class="page-heading admin-page-header"><div><h1 tabindex="-1">Overview</h1><p id="admin-view-purpose" class="admin-purpose"></p></div><div class="admin-header-tools"><span id="admin-updated" class="admin-updated" hidden></span><button type="button" class="secondary" data-admin-refresh data-owner-dashboard-retry>Refresh</button></div></div>' + mfaBanner() + '<section id="admin-workspace-status" class="panel" role="status" hidden></section><div data-admin-panel="research" hidden>' + researchWorkspace() + '</div><div data-admin-panel="security" hidden>' + securityPanel() + '</div></main></div></div>';
+  return '<div class="shell"><div class="workspace"><main id="main" tabindex="-1"><div class="page-heading admin-page-header"><div><h1 tabindex="-1">Overview</h1><p id="admin-view-purpose" class="admin-purpose"></p></div><div class="admin-header-tools"><span id="admin-updated" class="admin-updated" hidden></span><button type="button" class="secondary admin-header-jump" data-admin-jump aria-keyshortcuts="Control+K Meta+K">Jump to</button><button type="button" class="secondary" data-admin-refresh data-owner-dashboard-retry>Refresh</button></div></div>' + mfaBanner() + '<section id="admin-workspace-status" class="panel" role="status" hidden></section><div data-admin-panel="research" hidden>' + researchWorkspace() + '</div><div data-admin-panel="security" hidden>' + securityPanel() + '</div></main></div></div>';
 }
 
 function render() {
@@ -330,9 +330,13 @@ async function loadAdmin() {
   render();
 }
 
+// Only this module's own buttons. The owner console's learner action forms also carry
+// data-action (suspend, restore and so on); cancelling their submit button's click here
+// stopped those forms from submitting (ADR-240).
+const ADMIN_SHELL_ACTIONS = new Set(['reload', 'mfa-setup', 'mfa-cancel', 'mfa-remove']);
 root.addEventListener('click', event => {
   const target = event.target.closest('[data-action]');
-  if (!target) return;
+  if (!target || !ADMIN_SHELL_ACTIONS.has(target.dataset.action)) return;
   event.preventDefault();
   if (target.dataset.action === 'reload') loadAdmin();
   if (target.dataset.action === 'mfa-setup') { state = { ...state, mfa: { ...(state.mfa || {}), mode: 'enroll', enrollment: null } }; render(); }

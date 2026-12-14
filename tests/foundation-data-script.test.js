@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,7 +20,8 @@ test('push, remote-verify and a refused altered object, with transient failures 
   try {
     const pushed = run(root, 'push', { FAKE_R2_FAIL_EVERY: '7' });
     assert.equal(pushed.status, 0, pushed.stderr);
-    const ok = run(root, 'remote-verify', { FAKE_R2_FAIL_EVERY: '5' });
+    assert.ok(readdirSync(root).some((f) => f.startsWith('.failed-put-')), 'some uploads failed once and were retried');
+    const ok = run(root, 'remote-verify', { FAKE_R2_FAIL_EVERY: '7' });
     assert.equal(ok.status, 0, ok.stderr);
     assert.match(ok.stdout, /all 99 pins present in R2 with the pinned bytes/);
     writeFileSync(join(root, 'data/nmc-concept-tags.json'), '{}');

@@ -295,9 +295,6 @@
   "src/domain/exam-simulator.js": [
     "supabase"
   ],
-  "src/domain/operational-recovery.js": [
-    "github"
-  ],
   "src/server/admin-mcp.js": [
     "render",
     "supabase"
@@ -1094,6 +1091,9 @@
     "supabase"
   ],
   "web/admin-menu.js": [
+    "supabase"
+  ],
+  "web/admin-jump.js": [
     "supabase"
   ],
   ".github/workflows/foundation-data-sync.yml": [

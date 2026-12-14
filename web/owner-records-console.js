@@ -10,6 +10,7 @@ import { accessReview } from '/src/domain/access-protection.js';
 import { billingHasRecords } from '/src/domain/admin-view-registry.js';
 import { northStarMarkup, journeyMarkup } from '/web/admin-evidence-view.js';
 import { mountCharts } from '/web/chart-interaction.js';
+import { takePendingAuditEvent, peekPendingAuditEvent } from '/web/admin-confirm.js';
 
 const app = document.querySelector('#admin-app');
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -37,7 +38,7 @@ export function auditMarkup(payload) {
   if (!events) return '<p class="muted" role="status">Audit log unavailable. This is not evidence that no admin actions happened. Reload to retry.</p>';
   if (!events.length) return '<p class="muted">No learner-access or feature-gate actions have been recorded yet.</p>';
   return '<div class="owner-table-wrap"><table class="owner-table"><thead><tr><th>When</th><th>Action</th><th>Target</th><th>Change</th><th>Reason</th></tr></thead><tbody>' +
-    events.map(event => '<tr><td>' + escape(dateTime(event.at)) + '<small>by ' + escape(shortId(event.actorId)) + '</small></td>' +
+    events.map(event => '<tr id="audit-event-' + escape(event.id) + '" data-audit-event-id="' + escape(event.id) + '"><td>' + escape(dateTime(event.at)) + '<small>by ' + escape(shortId(event.actorId)) + '</small></td>' +
       '<td>' + escape(ACTIONS[event.action] || event.action) + '</td>' +
       '<td>' + escape(event.family === 'feature_gate' ? event.target : shortId(event.target)) + '</td>' +
       '<td>' + changeText(event) + '</td><td>' + escape(event.reason) + '</td></tr>').join('') +
@@ -101,10 +102,10 @@ export function traceMarkup(result) {
     '</ul><p class="muted">The mark shows which account the text was served to, not who shared it. Text from questions served before 20 Nov 2026 has no mark.</p>';
 }
 
-function panel(id, view, eyebrow, title, description, bodyId) {
+function panel(id, view, title, description, bodyId) {
   const section = document.createElement('section');
   section.id = id; section.className = 'panel'; section.dataset.adminPanel = view; section.hidden = true;
-  // ADR-238: no eyebrow above the heading; the eyebrow argument stays for the callers until PR 6.
+  // ADR-238: no eyebrow above the heading (ADR-240 removed the unused argument).
   section.innerHTML = '<div class="section-heading"><div><h2>' + title + '</h2><p>' + description + '</p></div><span class="badge">Read only</span></div><div id="' + bodyId + '" aria-live="polite"><p class="muted">Loading…</p></div>';
   return section;
 }
@@ -112,9 +113,9 @@ function panel(id, view, eyebrow, title, description, bodyId) {
 async function mount() {
   const container = app?.querySelector('#owner-console');
   if (!container || app.querySelector('#owner-audit')) return;
-  const audit = panel('owner-audit', 'audit', 'Governance', 'Admin audit log', 'Who changed learner access or feature gates, when, and why.', 'owner-audit-state');
-  const payments = panel('owner-payments', 'payments', 'Billing', 'Billing ledger', 'Subscriptions, verified captures, refunds and webhooks that need attention.', 'owner-payments-state');
-  const signals = panel('owner-access-signals', 'signals', 'Learners · access protection', 'Access signals', 'Learners whose behaviour looks automated or bulk-copying, with the evidence. Throttle or suspend from Manage learner.', 'owner-access-signals-state');
+  const audit = panel('owner-audit', 'audit', 'Admin audit log', 'Who changed learner access or feature gates, when, and why.', 'owner-audit-state');
+  const payments = panel('owner-payments', 'payments', 'Billing ledger', 'Subscriptions, verified captures, refunds and webhooks that need attention.', 'owner-payments-state');
+  const signals = panel('owner-access-signals', 'signals', 'Access signals', 'Learners whose behaviour looks automated or bulk-copying, with the evidence. Throttle or suspend from Manage learner.', 'owner-access-signals-state');
   signals.insertAdjacentHTML('beforeend', '<h3>Trace leaked question text</h3><form id="owner-trace-form" autocomplete="off"><label>Paste the leaked question text<textarea name="text" maxlength="6000" required></textarea></label><button class="secondary" type="submit">Find source account</button></form><div id="owner-trace-result" aria-live="polite"></div>');
   container.append(audit, payments, signals);
   window.dispatchEvent(new CustomEvent('mlos:admin-ready'));
@@ -132,6 +133,7 @@ async function mount() {
   signals.querySelector('#owner-access-signals-state').innerHTML = accessSignalsMarkup(signalsResult.status === 'fulfilled' ? signalsResult.value : null);
   if (app.querySelector('#owner-console') !== container) return;
   audit.querySelector('#owner-audit-state').innerHTML = auditMarkup(auditResult.status === 'fulfilled' ? auditResult.value : null);
+  showPendingAuditEvent();
   payments.querySelector('#owner-payments-state').innerHTML = billingMarkup(billingResult.status === 'fulfilled' ? billingResult.value : null);
   // ADR-237 (D9): Payments is listed in the menu once a payment, subscription or offer exists.
   window.dispatchEvent(new CustomEvent('mlos:admin-signals', { detail: { payments: billingHasRecords(billingResult.status === 'fulfilled' ? billingResult.value : null) } }));
@@ -147,6 +149,31 @@ async function mount() {
   }
   window.dispatchEvent(new CustomEvent('mlos:admin-ready', { detail: { layoutChanged: true } }));
 }
+
+// ADR-240: after a typed-confirmation action, the audit log reloads, and the entry the owner
+// opened from the receipt is marked and focused once its view is showing.
+function showPendingAuditEvent() {
+  const id = peekPendingAuditEvent();
+  if (!id) return;
+  const row = [...(app?.querySelectorAll('#owner-audit [data-audit-event-id]') || [])].find(item => item.dataset.auditEventId === id);
+  if (!row || row.closest('[hidden]')) return;
+  takePendingAuditEvent();
+  for (const other of app.querySelectorAll('#owner-audit [aria-current]')) other.removeAttribute('aria-current');
+  row.setAttribute('aria-current', 'true');
+  row.tabIndex = -1;
+  row.focus();
+}
+
+async function reloadAudit() {
+  const state = app?.querySelector('#owner-audit-state');
+  if (!state) return;
+  try { state.innerHTML = auditMarkup(await client().auditEvents({ limit: 50 })); }
+  catch (error) { state.innerHTML = auditMarkup(null); if (Number(error?.status || 0) >= 500) errorMonitor.capture(error, { component: 'owner-records-console', operation: 'load_audit_events' }); }
+  showPendingAuditEvent();
+}
+
+window.addEventListener('mlos:admin-audit-changed', reloadAudit);
+for (const name of ['hashchange', 'popstate', 'mlos:route']) window.addEventListener(name, () => requestAnimationFrame(showPendingAuditEvent));
 
 app?.addEventListener('submit', event => {
   const form = event.target.closest('#owner-trace-form');

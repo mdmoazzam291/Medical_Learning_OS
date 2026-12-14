@@ -766,3 +766,25 @@ th[aria-sort="descending"] .admin-sort::after{opacity:1}
 .admin-health-section h3{margin:0 0 4px;font-size:16px}
 .admin-north-star{margin:var(--admin-space,8px) 0 0;font-size:var(--admin-text,14px)}
 .admin-north-star a{color:var(--ink)}
+
+
+/* ADR-240 (data visualisation brief PR 6): Jump to, menu counts, typed confirmation receipts. */
+.admin-menu-jump{display:flex;align-items:center;gap:var(--admin-space,8px);width:calc(100% - var(--admin-space,8px) * 2);min-height:var(--admin-row,40px);margin:0 var(--admin-space,8px) calc(var(--admin-space,8px) * 2);padding:0 var(--admin-space,8px);background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:10px;font:inherit;font-size:var(--admin-text,14px);text-align:left}
+.admin-menu-jump .mlos-icon{flex-shrink:0;width:16px;height:16px}
+.admin-menu-jump kbd{margin-left:auto;font:inherit;font-size:12px;color:var(--muted)}
+.admin-menu-count{margin-left:auto;min-width:1.5em;padding:0 6px;border-radius:999px;background:var(--soft);color:var(--ink);font-size:12px;font-weight:700;line-height:20px;text-align:center;font-variant-numeric:tabular-nums}
+.admin-header-jump{display:none}
+@media (max-width:899.98px){.admin-header-jump{display:inline-flex}}
+.admin-jump{width:min(560px,calc(100vw - 32px));max-height:min(560px,calc(100dvh - 32px));margin:min(12vh,96px) auto auto;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);box-shadow:0 24px 48px rgba(0,0,0,.24)}
+.admin-jump::backdrop{background:rgba(0,0,0,.4)}
+.admin-jump-form{display:flex;flex-direction:column;gap:var(--admin-space,8px);max-height:inherit;padding:16px}
+.admin-jump-form h2{margin:0;font-size:16px}
+.admin-jump-form input{width:100%;min-width:0;min-height:44px}
+.admin-jump-list{flex:1 1 auto;min-height:0;overflow:auto;margin:0;padding:0;list-style:none}
+.admin-jump-option{display:flex;align-items:baseline;justify-content:space-between;gap:var(--admin-space,8px);min-height:44px;padding:10px 12px;border-radius:10px;cursor:pointer;overflow-wrap:anywhere}
+.admin-jump-option small{flex-shrink:0;color:var(--muted);font-size:12px}
+.admin-jump-option[aria-selected="true"]{background:var(--soft);color:var(--accent);box-shadow:inset 3px 0 0 currentColor}
+.admin-jump-status,.admin-jump-hint{margin:0;font-size:12px;color:var(--muted)}
+.admin-receipt{margin:0;padding:var(--admin-space,8px) 12px;border:1px solid var(--line);border-radius:10px;font-size:var(--admin-text,14px)}
+#owner-audit tr[aria-current="true"] td{background:var(--soft)}
+#owner-audit tr[aria-current="true"]:focus{outline:2px solid var(--accent);outline-offset:-2px}

@@ -79,14 +79,17 @@ export function isAdminViewVisible(entry, signals = {}, showHidden = false) {
   return !entry.hiddenUnless || showHidden === true || signals?.[entry.hiddenUnless] === true;
 }
 // The menu: five areas, each with its visible views, the current one marked.
-export function adminMenuModel({ current = 'overview', signals = {}, showHidden = false } = {}) {
+// ADR-240: counts holds open items per view id (Overview: what needs you now; System health: open
+// alerts). A count shows only when it is a whole number above zero.
+const openCount = value => (Number.isSafeInteger(value) && value > 0 ? value : null);
+export function adminMenuModel({ current = 'overview', signals = {}, showHidden = false, counts = {} } = {}) {
   const active = byId.get(current) || byId.get('overview');
   const marked = active.menuAs || active.id;
   return ADMIN_AREAS.map(area => ({
     ...area,
     current: area.id === active.area,
     views: ADMIN_VIEW_REGISTRY.filter(entry => entry.area === area.id && isAdminViewVisible(entry, signals, showHidden))
-      .map(entry => ({ id: entry.id, title: entry.title, href: adminViewHref(entry), icon: entry.icon, hidden: Boolean(entry.hiddenUnless) && signals?.[entry.hiddenUnless] !== true, current: entry.id === marked }))
+      .map(entry => ({ id: entry.id, title: entry.title, href: adminViewHref(entry), icon: entry.icon, hidden: Boolean(entry.hiddenUnless) && signals?.[entry.hiddenUnless] !== true, current: entry.id === marked, count: openCount(counts?.[entry.id]) }))
   }));
 }
 export const listedAdminViews = () => ADMIN_VIEW_REGISTRY.filter(entry => entry.listed !== false && !entry.hiddenUnless);

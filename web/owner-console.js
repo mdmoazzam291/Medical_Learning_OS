@@ -5,7 +5,9 @@ import { errorMonitor } from '/web/monitoring.js';
 import { overviewMarkup, pipelineMarkup, stat, statusToken, providerLevel, providerWord, NOT_AVAILABLE } from '/web/admin-today-view.js';
 import { adminViewFor } from '/web/admin-workspace-view.js';
 import { systemHealthMarkup } from '/web/admin-evidence-view.js';
+import { buildNeedsYouNow } from '/src/domain/admin-pipeline.js';
 import '/web/admin-tables.js';
+import { typedConfirmField, checkTypedConfirm, SERVER_PHRASES, auditReceiptMarkup, auditChanged } from '/web/admin-confirm.js';
 
 const app = document.querySelector('#admin-app');
 const notice = document.querySelector('#notice');
@@ -101,20 +103,22 @@ function learnerSearchResults(learners) {
   return `<div class="owner-search-results">${learners.map(learner => `<article><div><strong>${escape(learner.email || 'No email')}</strong>${learner.isAdmin === true ? '<span class="badge">Owner</span>' : ''}${learner.betaActive === true ? '<span class="badge">Beta</span>' : ''}${learner.isSuspended === true ? '<span class="badge">Suspended</span>' : ''}</div><p>${escape(learner.id || '')}</p><small>Created ${escape(dateTime(learner.createdAt))} · last sign-in ${escape(dateTime(learner.lastSignInAt))}</small><p><button class="secondary" type="button" data-owner-learner-id="${escape(learner.id || '')}">Manage learner</button></p></article>`).join('')}</div>`;
 }
 
-function actionForm(action, title, confirmation, extra = '') {
-  return `<form class="owner-action-form" data-action="${escape(action)}"><h4>${escape(title)}</h4>${extra}<label>Reason<textarea name="reason" minlength="10" maxlength="1000" required placeholder="Why is this change necessary?"></textarea></label><label>Type <strong>${escape(confirmation)}</strong> to confirm<input name="confirmation" autocomplete="off" required></label><button class="${action === 'suspend' || action === 'revoke_beta' || action === 'throttle' ? 'secondary' : 'primary'}" type="submit">${escape(title)}</button></form>`;
+// ADR-240: the owner types the learner's email (or ID when there is no email) to confirm.
+function actionForm(action, title, confirmTarget, extra = '') {
+  return `<form class="owner-action-form" data-action="${escape(action)}" data-field-errors><h4>${escape(title)}</h4>${extra}<label>Reason<textarea name="reason" minlength="10" maxlength="1000" required placeholder="Why is this change necessary?"></textarea></label>${typedConfirmField(confirmTarget.value, confirmTarget.what)}<button class="${action === 'suspend' || action === 'revoke_beta' || action === 'throttle' ? 'secondary' : 'primary'}" type="submit">${escape(title)}</button></form>`;
 }
 
 function learnerDetailMarkup(payload) {
   const learner = payload?.learner || {};
   const audit = Array.isArray(payload?.audit) ? payload.audit : [];
   const ownerProtected = learner.isAdmin === true;
+  const target = learner.email ? { value: learner.email, what: "the learner's email" } : { value: learner.id || '', what: "the learner's ID" };
   const betaExtra = '<label>Beta access until<input name="betaAccessUntil" type="datetime-local" required></label>';
   const suspendExtra = '<label>Suspension duration<select name="suspensionHours" required><option value="24">24 hours</option><option value="168">7 days</option><option value="720">30 days</option><option value="8760">1 year</option></select></label>';
   const throttleExtra = '<label>Throttle for<select name="throttleHours" required><option value="24">24 hours</option><option value="168">7 days</option><option value="720">30 days</option></select></label><label>New limit<select name="throttleFactor" required><option value="5">1/5 of normal</option><option value="10" selected>1/10 of normal</option><option value="50">1/50 of normal</option></select></label>';
   const actions = ownerProtected
     ? '<div class="review-packet"><strong>Owner account protected</strong><p class="muted">The singleton owner cannot be beta-mutated, suspended, restored or throttled through learner administration.</p></div>'
-    : `<div class="owner-action-grid">${actionForm('grant_beta','Grant beta access','GRANT BETA',betaExtra)}${actionForm('revoke_beta','Revoke beta access','REVOKE BETA')}${actionForm('suspend','Suspend account','SUSPEND',suspendExtra)}${actionForm('restore','Restore account','RESTORE')}${actionForm('throttle','Throttle requests','THROTTLE',throttleExtra)}${actionForm('unthrottle','Remove throttle','UNTHROTTLE')}</div>`;
+    : `<div class="owner-action-grid">${actionForm('grant_beta','Grant beta access',target,betaExtra)}${actionForm('revoke_beta','Revoke beta access',target)}${actionForm('suspend','Suspend account',target,suspendExtra)}${actionForm('restore','Restore account',target)}${actionForm('throttle','Throttle requests',target,throttleExtra)}${actionForm('unthrottle','Remove throttle',target)}</div>`;
   const history = audit.length
     ? `<div class="owner-audit-list">${audit.map(event => `<article><div><strong>${escape(event.action || '')}</strong><span>${escape(dateTime(event.createdAt))}</span></div><p>${escape(event.reason || '')}</p></article>`).join('')}</div>`
     : '<p class="muted">No owner administration events for this learner.</p>';
@@ -124,6 +128,13 @@ function learnerDetailMarkup(payload) {
 function refreshToday() {
   const summary = app?.querySelector('#owner-home');
   if (summary && lastDashboard) summary.innerHTML = overviewMarkup(lastDashboard, latestAlerts, pipeline);
+  // ADR-240: open counts in the menu. Overview: items under Needs you now; System health: open
+  // alerts. A count that could not be checked is sent as null and shows nothing.
+  if (lastDashboard) {
+    const needs = buildNeedsYouNow({ dashboard: lastDashboard, alerts: latestAlerts, staged: pipeline.staged, queue: pipeline.queue });
+    const openAlerts = Array.isArray(latestAlerts) ? latestAlerts.filter(item => item?.state === 'open').length : null;
+    window.dispatchEvent(new CustomEvent('mlos:admin-counts', { detail: { overview: needs.items.length, health: openAlerts } }));
+  }
   const board = app?.querySelector('#admin-content-pipeline-board');
   if (board && lastDashboard && pipeline.drafts !== undefined) board.innerHTML = pipelineMarkup({ dashboard: lastDashboard, ...pipeline });
 }
@@ -440,6 +451,7 @@ async function enhance() {
     latestAlerts = null;
     pipeline = { staged: undefined, queue: undefined, drafts: undefined, calibration: undefined };
     lastDashboard = dashboard; mountDashboard(dashboard); loadPipeline();
+    if (pendingLearner) { const id = pendingLearner; pendingLearner = ''; showLearner(id); }
   } catch (error) {
     if (app.querySelector('.workspace main#main') === main) {
       failedMain = main;
@@ -451,6 +463,27 @@ async function enhance() {
     loading = false;
     const currentMain = app.querySelector('.workspace main#main');
     if (currentMain && currentMain !== main) queueMicrotask(enhance);
+  }
+}
+
+// ADR-240: Jump to opens a learner in Learner accounts. From another Admin page the learner's ID
+// arrives once in the address (?learner=) and is removed from it straight away.
+const LEARNER_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+let pendingLearner = '';
+function openLearner(learnerId) {
+  const id = String(learnerId || '');
+  if (!LEARNER_ID.test(id)) return;
+  if (app?.querySelector('#owner-learner-detail')) showLearner(id); else pendingLearner = id;
+}
+window.addEventListener('mlos:admin-open-learner', event => openLearner(event.detail?.learnerId));
+if (/[?&]learner=/.test(globalThis.location?.search || '')) {
+  const params = new URLSearchParams(location.search);
+  {
+    const id = params.get('learner');
+    params.delete('learner');
+    const rest = params.toString();
+    history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+    openLearner(id);
   }
 }
 
@@ -496,6 +529,8 @@ app?.addEventListener('submit', event => {
   if (!learnerId) return;
   const data = new FormData(actionFormElement);
   const action = actionFormElement.dataset.action;
+  if (!(action in SERVER_PHRASES)) return;
+  if (!checkTypedConfirm(actionFormElement)) return;
   const betaRaw = data.get('betaAccessUntil');
   let betaAccessUntil = null;
   if (action === 'grant_beta') {
@@ -507,11 +542,11 @@ app?.addEventListener('submit', event => {
   if (button) button.disabled = true;
   (async () => {
     try {
-      await owner.learnerAction({
+      const receipt = await owner.learnerAction({
         learnerId,
         action,
         reason: String(data.get('reason') || ''),
-        confirmation: String(data.get('confirmation') || ''),
+        confirmation: SERVER_PHRASES[action],
         requestId: crypto.randomUUID(),
         betaAccessUntil,
         suspensionHours: action === 'suspend' ? Number(data.get('suspensionHours')) : null,
@@ -519,6 +554,9 @@ app?.addEventListener('submit', event => {
       });
       announce('Learner administration action recorded with an immutable audit receipt.');
       await showLearner(learnerId);
+      // ADR-240: link to the new audit log entry, and have the audit log reload.
+      app?.querySelector('#owner-learner-detail .owner-learner-detail')?.insertAdjacentHTML('afterbegin', auditReceiptMarkup(receipt?.eventId, 'Recorded.'));
+      auditChanged(receipt?.eventId);
     } catch (error) {
       announce('Action not applied: ' + (error?.code || error?.message || 'owner_action_failed') + '.');
       if (Number(error?.status || 0) >= 500) errorMonitor.capture(error, { component: 'owner-console', operation: 'learner_action', code: error?.code || null });

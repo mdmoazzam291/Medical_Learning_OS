@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFile } from 'node:fs/promises';
+const confirm = await import('../web/admin-confirm.js');
 const source = (await readFile(new URL('../web/owner-v3-console.js', import.meta.url), 'utf8')).replace(/^import .*;\n/gm, '');
 const settle = () => new Promise(resolve => setImmediate(resolve));
 function open({ deferred = false, flagsFail = false } = {}) {
@@ -17,7 +18,7 @@ function open({ deferred = false, flagsFail = false } = {}) {
     document: { querySelector: () => app, getElementById: () => null, createElement: () => { const states = {}; return { dataset: {}, innerHTML: '', querySelector(key) { return states[key] ||= { innerHTML: '' }; } }; } },
     createSupabaseAuth: () => ({ getSession: async () => ({ accessToken: 'synthetic' }) }), cloudConfig: { projectUrl: 'https://example.invalid', publishableKey: 'synthetic' },
     fetch: url => { const isFlags = url.endsWith('/feature-flags'); const response = label => ({ ok: !(flagsFail && isFlags), status: flagsFail && isFlags ? 503 : 200, json: async () => ({ flags: [{ featureKey: label }], alerts: [{ provider: label, state: 'open' }] }) }); return deferred ? new Promise(resolve => pending.push(label => resolve(response(label)))) : Promise.resolve(response('fixture')); },
-    errorMonitor: { capture() {} }, MutationObserver: class { observe() {} }, queueMicrotask, console, location: { hash: '' }, requestAnimationFrame: fn => fn(),
+    ...confirm, errorMonitor: { capture() {} }, MutationObserver: class { observe() {} }, queueMicrotask, console, location: { hash: '' }, requestAnimationFrame: fn => fn(),
     CustomEvent: class { constructor(type, options = {}) { this.type = type; this.detail = options.detail; } }, window: { dispatchEvent: event => events.push(event) }
   });
   vm.runInContext(source, context);

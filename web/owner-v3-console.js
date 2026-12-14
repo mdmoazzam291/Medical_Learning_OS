@@ -1,6 +1,7 @@
 import { createSupabaseAuth } from '/src/adapters/supabase-auth.js';
 import { cloudConfig } from '/web/cloud-config.js';
 import { errorMonitor } from '/web/monitoring.js';
+import { typedConfirmField, checkTypedConfirm, SERVER_PHRASES, auditReceiptMarkup, auditChanged } from '/web/admin-confirm.js';
 
 const app = document.querySelector('#admin-app');
 const auth = createSupabaseAuth({ ...cloudConfig });
@@ -33,7 +34,8 @@ function dateTime(value) {
 function flagsMarkup(payload) {
   const flags = Array.isArray(payload?.flags) ? payload.flags : [];
   if (!flags.length) return '<p class="muted">No feature gates are registered.</p>';
-  return `<div class="owner-v3-flags">${flags.map(flag => `<form class="owner-action-form owner-v3-feature-form" data-owner-v3-feature-form>
+  // ADR-240: the owner types the gate name to confirm; the page sends the server's phrase after that.
+  return `<div class="owner-v3-flags">${flags.map(flag => `<form class="owner-action-form owner-v3-feature-form" data-owner-v3-feature-form data-field-errors>
     <div><strong>${escape(flag.featureKey)}</strong><span class="badge">${escape(String(flag.audience || '').toUpperCase())}</span></div>
     <p class="muted">${escape(flag.description || '')}<br>${escape(flag.mappedSurface || '')}</p>
     <input type="hidden" name="featureKey" value="${escape(flag.featureKey)}">
@@ -43,7 +45,7 @@ function flagsMarkup(payload) {
       <option value="off" ${flag.audience === 'off' ? 'selected' : ''}>Off</option>
     </select></label>
     <label>Reason<textarea name="reason" minlength="10" maxlength="1000" required placeholder="Why should this audience change?"></textarea></label>
-    <label>Type <strong>SET FEATURE AUDIENCE</strong> to confirm<input name="confirmation" autocomplete="off" required></label>
+    ${typedConfirmField(flag.featureKey, 'the gate name')}
     <button class="secondary" type="submit">Apply audience</button>
   </form>`).join('')}</div>`;
 }
@@ -124,26 +126,34 @@ app?.addEventListener('submit', event => {
   const form = event.target.closest('[data-owner-v3-feature-form]');
   if (!form) return;
   event.preventDefault();
+  if (!checkTypedConfirm(form)) return;
   const values = Object.fromEntries(new FormData(form).entries());
   const button = form.querySelector('button[type="submit"]');
   if (button) button.disabled = true;
   (async () => {
     try {
-      await request('/feature-flags', {
+      const receipt = await request('/feature-flags', {
         method: 'POST',
         body: {
           featureKey: String(values.featureKey || ''),
           audience: String(values.audience || ''),
           reason: String(values.reason || ''),
-          confirmation: String(values.confirmation || ''),
+          confirmation: SERVER_PHRASES.set_feature_audience,
           requestId: crypto.randomUUID()
         }
       });
-      location.reload();
+      // ADR-240: show the new audience and a link to the audit log entry instead of reloading the page.
+      const state = app?.querySelector('#owner-features-state');
+      const key = String(values.featureKey || '');
+      try { if (state) state.innerHTML = flagsMarkup(await request('/feature-flags')); } catch { /* the receipt below still stands */ }
+      const updated = [...(state?.querySelectorAll('[data-owner-v3-feature-form]') || [])].find(item => item.querySelector('input[name="featureKey"]')?.value === key) || form;
+      updated.insertAdjacentHTML('afterbegin', auditReceiptMarkup(receipt?.eventId, 'Audience changed.'));
+      auditChanged(receipt?.eventId);
+      if (button) button.disabled = false;
     } catch (error) {
       const notice = document.querySelector('#notice');
       if (notice) {
-        notice.textContent = 'Feature audience change was not applied. Check the reason and exact confirmation phrase.';
+        notice.textContent = 'Feature audience change was not applied. Check the reason and try again.';
         notice.hidden = false;
       }
       if (Number(error?.status || 0) >= 500) errorMonitor.capture(error, { component: 'owner-v3-console', operation: 'set_feature_flag', code: error?.code || null });

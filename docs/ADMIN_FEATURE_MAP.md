@@ -57,4 +57,4 @@ Suggested implementation order: Action Inbox coverage + status/blockers + errors
 
 ## Code references
 
-Navigation: src/domain/app-navigation.js, web/navigation-view.js. Overview/account/content/health: web/owner-console.js, web/admin-workspace-view.js, src/domain/admin-action-inbox.js. Alerts/features: web/owner-v3-console.js. Intake: web/content-import.js. Relationships: web/medical-relationship-admin.js. Review: web/review.js and web/references-panel.js. Research: web/admin.js. Recovery evidence: src/domain/operational-recovery.js. Backend authority is enforced by the corresponding existing authenticated APIs/RPCs; this map is not a replacement contract.
+Navigation: src/domain/app-navigation.js, web/navigation-view.js. Overview/account/content/health: web/owner-console.js, web/admin-workspace-view.js, src/domain/admin-action-inbox.js. Alerts/features: web/owner-v3-console.js. Intake: web/content-import.js. Relationships: web/medical-relationship-admin.js. Review: web/review.js and web/references-panel.js. Research: web/admin.js. Backend authority is enforced by the corresponding existing authenticated APIs/RPCs; this map is not a replacement contract.
