@@ -450,7 +450,7 @@ try {
               const cs = getComputedStyle(el), box = el.getBoundingClientRect();
               const search = el.id === 'mlos-global-search';
               if (parseFloat(cs.fontSize) < 16) bad.push(name(el) + ' text ' + cs.fontSize);
-              if (box.height < 43.5) bad.push(name(el) + ' ' + Math.round(box.height) + 'px tall');
+              if (box.height < (el.tagName === 'TEXTAREA' ? 119.5 : 43.5)) bad.push(name(el) + ' ' + Math.round(box.height) + 'px tall');
               if (cs.borderTopWidth !== '1px' || cs.borderTopStyle !== 'solid' || cs.borderTopColor !== mutedRgb) bad.push(name(el) + ' border ' + cs.borderTopWidth + ' ' + cs.borderTopStyle + ' ' + cs.borderTopColor + ' (want ' + mutedRgb + ')');
               if (!search && cs.borderTopLeftRadius !== '8px') bad.push(name(el) + ' corners ' + cs.borderTopLeftRadius);
               const labelText = label => { const c = label.cloneNode(true); c.querySelectorAll('input,select,textarea,option').forEach(n => n.remove()); return c.textContent.trim(); };
