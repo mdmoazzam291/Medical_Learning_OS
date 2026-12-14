@@ -836,13 +836,15 @@ try {
           const root = document.documentElement, headerNode = document.querySelector('.mlos-header');
           const before = getComputedStyle(headerNode, '::before'), header = before.content === 'none' ? getComputedStyle(headerNode) : before;
           const reading = [...document.querySelectorAll('main .panel,main .session-card,main .explanation')];
-          return { surfaceStyle: root.dataset.surfaceStyle, palette: root.dataset.palette, theme: root.dataset.appearance,
+          return { surfaceStyle: root.dataset.surfaceStyle, palette: root.dataset.palette, theme: root.dataset.appearance, adminMenu: document.body.dataset.adminMenu || '',
             overflow: root.scrollWidth > innerWidth, padding: getComputedStyle(document.body).paddingLeft,
             blur: header.backdropFilter || header.webkitBackdropFilter || 'none', navColor: header.backgroundColor,
             readingBlur: reading.every(node => ['none',''].includes(getComputedStyle(node).backdropFilter || 'none')) };
         });
         assert.equal(actual.surfaceStyle, surfaceStyle); assert.equal(actual.palette, palette); assert.equal(actual.theme, theme);
-        assert.equal(actual.overflow, false); assert.equal(actual.padding, '0px'); assert.equal(actual.readingBlur, true);
+        // ADR-237: on Admin the body leaves room for the side menu (248px column from 1280px, 56px rail from 900px).
+        const menuPadding = actual.adminMenu === 'column' && width >= 1280 ? '248px' : actual.adminMenu === 'rail' && width >= 900 ? '56px' : '0px';
+        assert.equal(actual.overflow, false); assert.equal(actual.padding, destination === '/web/admin.html' ? menuPadding : '0px', 'body padding on ' + destination); assert.equal(actual.readingBlur, true);
         if (width >= 600 && surfaceStyle === 'glass') { assert.notEqual(actual.navColor, 'rgb(255, 255, 255)'); assert.notEqual(actual.blur, 'none'); }
         else assert.equal(actual.blur, 'none');
         if (process.env.SCREENSHOT_DIR) await page.screenshot({ path: join(process.env.SCREENSHOT_DIR, 'surface-' + surfaceStyle + '-' + palette + '-' + theme + '-' + name + '-' + (destination === '/' ? 'home' : destination.includes('medical') ? 'study' : destination.includes('admin') ? 'admin' : 'library') + '.png'), fullPage: surfaceStyle !== 'glass' });
