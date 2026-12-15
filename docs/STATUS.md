@@ -9,6 +9,9 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-16 — Founding Reviewer features PR B: migration 0020 (ADR-252, Claude)
+- On `feat/reviewer-features-b`, stacked on `feat/reviewer-features` (#650): can't judge, withdraw/extend/reassign, source in parts, explanation rating, level, away-until, time on question. Migration `0020_recalled_review_more.sql` not applied; it must be applied before merge (owner's go-ahead).
+- Verified locally: `npm test` 2,218 pass, 0 fail; `npm run check`; Biome lint; layout check with local Chrome 158: reviewer pages pass (other failures are the known Chrome-build hint widths). Not verified: real devices, production.
 ## 2026-12-15 — Founding Reviewer features and release rule (ADR-251, Claude)
 - Owner's "Yes i approve and build all this" (23:31 IST). On `feat/reviewer-features` from `main` `dd70b55`: release needs a finished review (or keep key with a note); guessed matches go to Needs you; assign preview, load balancing and edited versions to an unseen reviewer; overdue list; Admin › Reviewers redesign (metrics, pipeline, cards, add by email, copy invite/reminder, spot-check, AI vs reviewers); reviewer page redesign (tabs, history with owner decisions, keys 1–9, image zoom, report another problem, source suggestions, trace mark); account-menu link; `/reviewer` redirect. No migration.
 - Verified locally: `npm test` and `npm run check` pass; Biome lint passes; layout check run with local Chrome 158: reviewer pages pass except the search-hint width that fails on every page in this Chrome build. Not verified: real devices, production.

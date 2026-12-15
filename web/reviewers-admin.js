@@ -2,6 +2,8 @@
 // mark registration verified, preview and assign questions, see each reviewer's progress, overdue questions, a
 // spot-check sample of agreements and the intake AI key check against reviewers. Approval of results stays in
 // Admin › Questions (release tray). Owner-only routes; reviewers themselves use /reviewer.
+// ADR-252: level, away-until, time to answer, can't-judge and unclear-explanation counts; extend, withdraw or reassign
+// overdue work.
 import { statusToken } from './admin-today-view.js';
 
 const e = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -30,11 +32,15 @@ function cardMarkup(r, overdueByName) {
     r.answered ? 'matched the key ' + n(r.matched) + ' of ' + n(r.answered) : '',
     n(r.guessed) ? 'guessed ' + r.guessed : '',
     n(r.flagged) ? 'flagged ' + r.flagged + (n(r.keptOverObjection) ? ' (you kept the key ' + r.keptOverObjection + ')' : '') : '',
-    n(r.overdue) ? 'overdue ' + r.overdue : ''].filter(Boolean).join(' · ');
+    n(r.overdue) ? 'overdue ' + r.overdue : '',
+    n(r.cantJudge) ? 'couldn’t judge ' + r.cantJudge : '',
+    r.medianSecondsToAnswer != null ? 'usually ' + (r.medianSecondsToAnswer < 90 ? r.medianSecondsToAnswer + ' s' : Math.round(r.medianSecondsToAnswer / 60) + ' min') + ' per question' : '',
+    n(r.fastAnswers) ? r.fastAnswers + ' answered in under 15 s' : '',
+    n(r.unclearExplanations) ? 'found ' + r.unclearExplanations + ' explanation' + (r.unclearExplanations === 1 ? '' : 's') + ' unclear' : ''].filter(Boolean).join(' · ');
   const nextDue = overdueByName.get(r.displayName) ?? null;
   return '<li class="rv-card" data-reviewer="' + e(r.userId) + '">' +
     '<div class="rv-card-head"><span class="rv-avatar" aria-hidden="true">' + e(initials(r.displayName)) + '</span>' +
-    '<div><h3>' + e(r.displayName) + '</h3><p class="muted">' + e(r.level) + ' · ' + e(lastSeen) + '</p></div></div>' +
+    '<div><h3>' + e(r.displayName) + '</h3><p class="muted">' + e(r.level) + ' · ' + e(lastSeen) + (r.awayUntil ? ' · away until ' + e(day(r.awayUntil + 'T00:00:00Z')) : '') + '</p></div></div>' +
     '<p class="rv-card-status">' + statusToken(r.active ? 'ok' : 'unknown', r.active ? 'Active' : 'Off') + ' ' +
       statusToken(r.agreed ? 'ok' : 'warning', r.agreed ? 'Agreement accepted' : 'Agreement not yet') + ' ' +
       statusToken(r.verified ? 'ok' : 'warning', r.verified ? 'Registration verified' : 'Not verified') + '</p>' +
@@ -44,7 +50,8 @@ function cardMarkup(r, overdueByName) {
     '<p class="rv-actions"><button type="button" class="secondary" data-rv-copy="reminder" data-rv-user="' + e(r.userId) + '"' + (nextDue ? ' data-rv-due="' + e(nextDue) + '"' : '') + '>Copy reminder</button> ' +
       '<button type="button" class="secondary" data-rv-copy="invite" data-rv-user="' + e(r.userId) + '">Copy invite</button> ' +
       '<button type="button" class="text-button" data-rv-toggle="' + e(r.userId) + '" data-active="' + (r.active ? '1' : '0') + '">' + (r.active ? 'Turn off' : 'Turn on') + '</button>' +
-      (r.verified ? '' : ' <button type="button" class="text-button" data-rv-verify="' + e(r.userId) + '">Mark verified</button>') + '</p></li>';
+      (r.verified ? '' : ' <button type="button" class="text-button" data-rv-verify="' + e(r.userId) + '">Mark verified</button>') +
+      ' <label class="rv-level">Level <select data-rv-level="' + e(r.userId) + '">' + ['L1', 'L2', 'L3', 'L4'].map((l) => '<option' + (r.level === l ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></label></p></li>';
 }
 
 const AI_WORD = { agrees: 'AI said the key is right', disagrees: 'AI said the key is wrong', cannot_judge: 'AI could not judge', none: 'No AI check' };
@@ -94,7 +101,12 @@ export function reviewersAdminMarkup(state) {
           (pre.editedVersions ? ' · ' + pre.editedVersions + ' edited' + (pre.rechecks ? ' (' + pre.rechecks + ' re-check, not blind)' : '') : '') + ' · due ' + day(pre.dueAt))
         : 'Nothing new to assign.') + '</p>' : '') + '</section>' +
     '<section aria-labelledby="rv-overdue-title"><h3 id="rv-overdue-title">Overdue</h3>' + (overdue.length
-      ? '<ul class="rv-list">' + overdue.map((x) => '<li><span class="muted">' + e(x.label) + ' · ' + e(x.reviewer) + ' · due ' + e(day(x.dueAt)) + '</span><br>' + e(x.stem) + '</li>').join('') + '</ul>'
+      ? '<ul class="rv-list">' + overdue.map((x) => '<li><span class="muted">' + e(x.label) + ' · ' + e(x.reviewer) + ' · due ' + e(day(x.dueAt)) + '</span><br>' + e(x.stem) +
+        (x.assignmentId ? '<p class="rv-actions"><button type="button" class="secondary" data-rv-change="extend" data-rv-assignment="' + e(x.assignmentId) + '">Give 3 more days</button> ' +
+          '<button type="button" class="text-button" data-rv-change="withdraw" data-rv-assignment="' + e(x.assignmentId) + '">Withdraw</button>' +
+          (list.some((r) => r.active && r.userId !== x.reviewerId) ? ' <label>Reassign to <select data-rv-to="' + e(x.assignmentId) + '">' +
+            list.filter((r) => r.active && r.userId !== x.reviewerId).map((r) => '<option value="' + e(r.userId) + '">' + e(r.displayName) + '</option>').join('') + '</select></label> ' +
+            '<button type="button" class="text-button" data-rv-change="reassign" data-rv-assignment="' + e(x.assignmentId) + '">Reassign</button>' : '') + '</p>' : '') + '</li>').join('') + '</ul>'
       : '<p class="muted">Nothing overdue.</p>') + '</section>' +
     '<details class="rv-spot"><summary>Spot-check agreements (' + e((o?.spotCheck ?? []).length) + ')</summary><p class="muted">About 1 in 10 agreements, at least one per reviewer. You see disagreements anyway; this is how you notice a reviewer who agrees with everything.</p>' +
       ((o?.spotCheck ?? []).length ? '<ul class="rv-list">' + o.spotCheck.map((x) => '<li><span class="muted">' + e(x.label) + ' · ' + e(x.reviewer) + (x.confidence === 3 ? ' · certain' : x.confidence === 2 ? ' · fairly sure' : ' · guessing') + '</span><br>' + e(x.stem) +
@@ -107,7 +119,7 @@ async function copy(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
 }
 
-export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview }) {
+export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview, changeAssignment = null }) {
   let state = { reviewers: null, overview: null, message: '', busy: false, preview: null, dueDays: 7, addOpen: false, addError: '', copyFallback: '' };
   const render = () => { root.innerHTML = reviewersAdminMarkup(state); if (state.addOpen) root.querySelector('[data-rv-id]')?.focus(); };
   async function load(message = state.message) {
@@ -156,6 +168,13 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     }
     const tog = ev.target.closest('[data-rv-toggle]');
     if (tog) return act(() => setReviewer({ userId: tog.getAttribute('data-rv-toggle'), active: tog.getAttribute('data-active') !== '1' }), (r) => r.displayName + (r.active ? ' turned on.' : ' turned off.'));
+    const ch = ev.target.closest('[data-rv-change]');
+    if (ch && changeAssignment) {
+      const assignmentId = Number(ch.getAttribute('data-rv-assignment')), action = ch.getAttribute('data-rv-change');
+      const toUserId = action === 'reassign' ? root.querySelector('[data-rv-to="' + assignmentId + '"]')?.value : undefined;
+      return act(() => changeAssignment({ assignmentId, action, ...(action === 'withdraw' ? {} : { dueDays: 3 }), ...(toUserId ? { toUserId } : {}) }),
+        () => action === 'extend' ? 'Due date moved 3 days later.' : action === 'withdraw' ? 'Withdrawn. Assign again to give it to someone else.' : 'Reassigned, due in 3 days.');
+    }
     const ver = ev.target.closest('[data-rv-verify]');
     if (ver) return act(() => setReviewer({ userId: ver.getAttribute('data-rv-verify'), verified: true }), (r) => r.displayName + ': registration marked verified.');
     if (ev.target.closest('[data-rv-preview]')) {
@@ -170,9 +189,13 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
       return act(async () => { const r = await assignReview(days); state.preview = null; return r; }, (r) => 'Assigned ' + r.questions + ' questions (' + r.doubleChecked + ' to every reviewer).');
     }
   };
+  const change = (ev) => {
+    const lv = ev.target.closest('[data-rv-level]');
+    if (lv) act(() => setReviewer({ userId: lv.getAttribute('data-rv-level'), level: lv.value }), (r) => r.displayName + ' is now ' + r.level + '.');
+  };
   const submit = (ev) => { if (ev.target.closest('[data-rv-add-form]')) { ev.preventDefault(); addReviewer(); } };
   const keydown = (ev) => { if (ev.key === 'Escape' && state.addOpen) { state = { ...state, addOpen: false, addError: '' }; render(); } };
-  root.addEventListener('click', click); root.addEventListener('submit', submit); root.addEventListener('keydown', keydown);
+  root.addEventListener('click', click); root.addEventListener('submit', submit); root.addEventListener('keydown', keydown); root.addEventListener('change', change);
   render(); load('');
-  return () => { root.removeEventListener('click', click); root.removeEventListener('submit', submit); root.removeEventListener('keydown', keydown); };
+  return () => { root.removeEventListener('click', click); root.removeEventListener('submit', submit); root.removeEventListener('keydown', keydown); root.removeEventListener('change', change); };
 }

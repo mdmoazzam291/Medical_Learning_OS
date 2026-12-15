@@ -2,6 +2,7 @@
 // recalled question before the key is shown; on a mismatch they record "I was wrong", "The key is wrong" or "Unsure"
 // with a source. The server never sends the key before the answer is saved. Reviewers cannot release, edit questions
 // or see learner data. Tabs: To review, History (what the owner decided), Agreement.
+// ADR-252: can't judge, source in parts, explanation rating, away-until.
 import { skeleton } from './learner-states.js';
 
 const e = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -41,6 +42,22 @@ function reportMarkup(s) {
     '<p><button type="button" class="secondary" data-report-send>Send report</button></p></details>';
 }
 
+// ADR-252: one tap on the explanation, after answering.
+export function rateMarkup(assignmentId, rated) {
+  if (rated?.[assignmentId]) return '<p class="muted rv-rate">Thanks: you rated the explanation ' + e(rated[assignmentId]) + '.</p>';
+  return '<p class="rv-rate"><span>Was the explanation clear?</span> <button type="button" class="secondary" data-rate="clear" data-rate-id="' + e(assignmentId) + '">Clear</button> ' +
+    '<button type="button" class="secondary" data-rate="unclear" data-rate-id="' + e(assignmentId) + '">Unclear</button></p>';
+}
+function lastMarkup(last, rated) {
+  if (!last?.explanation) return '';
+  return '<section class="rv-last" aria-label="Your last answer"><p>✓ Your last answer matched the key.</p><details><summary>Explanation</summary><p>' + para(last.explanation) + '</p></details>' + rateMarkup(last.assignmentId, rated) + '</section>';
+}
+function awayMarkup(me, s) {
+  return '<details class="rv-away"' + (s.awayOpen ? ' open' : '') + '><summary>' + (me?.awayUntil ? 'Paused until ' + e(day(me.awayUntil + 'T00:00:00Z')) : 'Taking a break?') + '</summary>' +
+    (me?.awayUntil ? '<p>No new questions are sent to you until then. Questions already here stay.</p><p><button type="button" class="secondary" data-away-clear>I’m back</button></p>'
+      : '<p class="muted">Pause new questions until a date. Questions already here stay.</p><label>Until <input type="date" data-away-date></label> <button type="button" class="secondary" data-away-save>Pause</button>') + '</details>';
+}
+
 export function itemMarkup(item, s) {
   const chips = (item.overdue ? '<span class="rv-chip rv-chip-warn">Overdue</span>' : '') + (item.recheck ? '<span class="rv-chip">Re-check: you saw an earlier version</span>' : '');
   const head = '<p class="rv-eyebrow"><span>' + e(item.label) + '</span>' + chips + '</p><p class="rq-stem rv-stem">' + para(item.stem) + '</p>' + imagesMarkup(item);
@@ -51,6 +68,7 @@ export function itemMarkup(item, s) {
         '<label class="rv-option' + (s.choice === o.optionId ? ' is-selected' : '') + '"><input type="radio" name="rv-option" value="' + e(o.optionId) + '"' + (s.choice === o.optionId ? ' checked' : '') + '>' +
         '<span class="rv-key" aria-hidden="true">' + (i + 1) + '</span><span>' + e(o.text) + '</span></label>').join('') + '</fieldset>' +
       '<fieldset class="rv-sure"><legend>How sure are you?</legend><div class="button-row">' + SURE.map(([v, t]) => '<label class="confidence-choice"><input type="radio" name="rv-sure" value="' + v + '"' + (s.sure === v ? ' checked' : '') + '><span>' + t + '</span></label>').join('') + '</div></fieldset>' +
+      '<p class="rv-cant"><button type="button" class="text-button" data-cant-judge>Can’t judge this</button> <span class="muted">Outside your knowledge? Send it back instead of guessing.</span></p>' +
       reportMarkup(s) +
       '<div class="rv-bar"><span class="muted">' + (ready ? 'Enter saves' : s.choice ? 'Choose how sure you are' : 'Choose an answer') + '</span><button type="button" data-answer' + (ready ? '' : ' aria-disabled="true"') + '>Save and show the key</button></div></article>';
   }
@@ -60,11 +78,13 @@ export function itemMarkup(item, s) {
     '<h2 id="rv-v-title" class="rv-subhead">Your answer differs from the key</h2>' +
     '<p class="rv-result rv-result-wrong"><span aria-hidden="true">✗</span> You chose <b>' + e(item.chosenOptionId) + ')</b> ' + e(text(item.chosenOptionId)) + '</p>' +
     '<p class="rv-result rv-result-right"><span aria-hidden="true">✓</span> The key says <b>' + e(item.answerOptionId) + ')</b> ' + e(text(item.answerOptionId)) + '</p>' +
-    (item.explanation ? '<details class="rv-explanation"><summary>Explanation</summary><p>' + para(item.explanation) + '</p></details>' : '') +
+    (item.explanation ? '<details class="rv-explanation"><summary>Explanation</summary><p>' + para(item.explanation) + '</p></details>' + rateMarkup(item.assignmentId, s.rated) : '') +
     '<fieldset class="rv-verdicts"><legend>What do you think now?</legend>' + VERDICT.map(([v, t, sub]) =>
       '<label class="rv-verdict' + (s.verdict === v ? ' is-selected' : '') + '"><input type="radio" name="rv-verdict" value="' + v + '"' + (s.verdict === v ? ' checked' : '') + '><b>' + e(t) + '</b><small>' + e(sub) + '</small></label>').join('') + '</fieldset>' +
-    '<label>Source: book and edition, or guideline and year, with page or section' + (needSource ? ' (required)' : '') +
-      ' <input data-source list="rv-sources" autocomplete="off" value="' + e(s.source || '') + '"' + (needSource ? ' required aria-required="true"' : '') + '></label>' +
+    '<fieldset class="rv-source"><legend>Source' + (needSource ? ' (required)' : ' (optional)') + '</legend>' +
+      '<label>Book or guideline <input data-source list="rv-sources" autocomplete="off" value="' + e(s.source || '') + '"' + (needSource ? ' required aria-required="true"' : '') + '></label>' +
+      '<label>Edition or year <input data-source-edition autocomplete="off" value="' + e(s.edition || '') + '" placeholder="9e or 2024"></label>' +
+      '<label>Page or section <input data-source-locator autocomplete="off" value="' + e(s.locator || '') + '" placeholder="p 410"></label></fieldset>' +
     '<datalist id="rv-sources">' + (s.sources || []).map((x) => '<option value="' + e(x) + '"></option>').join('') + '</datalist>' +
     (s.sourceError ? '<p class="field-error" role="alert">' + e(s.sourceError) + '</p>' : '') +
     '<label>Comment (optional) <input data-comment autocomplete="off" value="' + e(s.comment || '') + '"></label>' +
@@ -103,20 +123,21 @@ export function pageMarkup(st, signInHref = '/web/account.html') {
   if (st.tab === 'history') return title + tabs + message + historyMarkup(st.history);
   if (st.tab === 'agreement') return title + tabs + agreementMarkup({ readOnly: true, consentName: st.me?.consentName, consentCertificate: st.me?.consentCertificate });
   const q = st.queue, item = q.items[0];
-  return title + tabs + summaryMarkup(q) + message +
+  return title + tabs + summaryMarkup(q) + message + lastMarkup(st.last, st.rated) +
     (item ? itemMarkup(item, { ...st, sources: q.sources })
-      : '<div class="state-block state-block-empty"><h2>All done for now</h2><p>Thank you. New questions appear here when the owner assigns them.</p><p><button type="button" class="secondary" data-tab="history">See your history</button></p></div>');
+      : '<div class="state-block state-block-empty"><h2>All done for now</h2><p>Thank you. New questions appear here when the owner assigns them.</p><p><button type="button" class="secondary" data-tab="history">See your history</button></p></div>') +
+    awayMarkup(st.me, st);
 }
 
 export function mountReviewer({ root, cloud, getSession, loadImage = null, signInHref = '/web/account.html', storage = globalThis.localStorage, doc = globalThis.document }) {
   let st = { phase: 'loading', tab: 'work', queue: null, history: null, me: null, choice: null, sure: null, verdict: null, source: '', comment: '', sourceError: '',
-    reportOpen: false, reportKind: 'incorrect', reportText: '', message: '', busy: false };
+    reportOpen: false, reportKind: 'incorrect', reportText: '', message: '', busy: false, last: null, rated: {}, edition: '', locator: '', awayOpen: false };
   const flag = (on) => { try { if (on) storage?.setItem(REVIEWER_FLAG, '1'); else storage?.removeItem(REVIEWER_FLAG); } catch { /* storage may be unavailable */ } };
   const render = () => {
     root.innerHTML = '<main id="main" class="account-page reviewer-page">' + pageMarkup(st, signInHref) + '</main>';
     if (loadImage) for (const img of root.querySelectorAll('img[data-qv]')) loadImage(img).catch(() => { img.alt = 'Image could not load'; });
   };
-  const fresh = () => ({ choice: null, sure: null, verdict: null, source: '', comment: '', sourceError: '', reportOpen: false, reportKind: 'incorrect', reportText: '' });
+  const fresh = () => ({ choice: null, sure: null, verdict: null, source: '', edition: '', locator: '', comment: '', sourceError: '', reportOpen: false, reportKind: 'incorrect', reportText: '' });
   async function load(message = '') {
     try {
       if (!(await getSession())) { st = { ...st, phase: 'signed-out' }; return render(); }
@@ -135,20 +156,24 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
   }
   const keepFields = () => {
     st.source = root.querySelector('[data-source]')?.value ?? st.source; st.comment = root.querySelector('[data-comment]')?.value ?? st.comment;
+    st.edition = root.querySelector('[data-source-edition]')?.value ?? st.edition; st.locator = root.querySelector('[data-source-locator]')?.value ?? st.locator;
     st.reportText = root.querySelector('[data-report-details-text]')?.value ?? st.reportText; st.reportKind = root.querySelector('[data-report-kind]')?.value ?? st.reportKind;
     st.reportOpen = Boolean(root.querySelector('[data-report-details]')?.open);
   };
   const item = () => st.queue?.items?.[0];
   function saveAnswer() {
     const it = item(); if (!it || !st.choice || !st.sure) { st.message = st.choice ? 'Choose how sure you are.' : 'Choose an answer first.'; return render(); }
-    return act(() => cloud.reviewerAnswer({ assignmentId: it.assignmentId, optionId: st.choice, confidence: st.sure }), (r) => r.matched ? '✓ Your answer matches the key.' : 'Your answer differs from the key. Tell us what you think.');
+    return act(async () => { const r = await cloud.reviewerAnswer({ assignmentId: it.assignmentId, optionId: st.choice, confidence: st.sure }); st.last = r.matched ? { assignmentId: it.assignmentId, explanation: r.explanation } : null; return r; },
+      (r) => r.matched ? '' : 'Your answer differs from the key. Tell us what you think.');
   }
   function saveVerdict() {
     const it = item(); keepFields();
     if (!it || !st.verdict) { st.message = 'Choose one of the three.'; return render(); }
-    const source = st.source.trim(), comment = st.comment.trim();
-    if (st.verdict !== 'reviewer_wrong' && source.length < 3) { st.sourceError = 'Add a source: book and edition, or guideline and year.'; return render(); }
-    return act(() => cloud.reviewerVerdict({ assignmentId: it.assignmentId, verdict: st.verdict, ...(source ? { source } : {}), ...(comment ? { comment } : {}) }), () => 'Saved. Thank you.');
+    const work = st.source.trim(), edition = st.edition.trim(), locator = st.locator.trim(), comment = st.comment.trim();
+    if (st.verdict !== 'reviewer_wrong' && work.length < 2) { st.sourceError = 'Add a source: the book or guideline, with edition or year.'; return render(); }
+    const sourceParts = work ? { work, ...(edition ? { edition } : {}), ...(locator ? { locator } : {}) } : null;
+    st.last = null;
+    return act(() => cloud.reviewerVerdict({ assignmentId: it.assignmentId, verdict: st.verdict, ...(sourceParts ? { sourceParts } : {}), ...(comment ? { comment } : {}) }), () => 'Saved. Thank you.');
   }
   async function sendReport() {
     const it = item(); keepFields(); if (!it || st.busy) return;
@@ -179,6 +204,24 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
       return act(() => cloud.reviewerAgree({ consentName, consentCertificate }), () => 'Thank you. Your first questions are below.');
     }
     const z = ev.target.closest('[data-zoom]'); if (z) return zoom(z);
+    const rate = ev.target.closest('[data-rate]');
+    if (rate) {
+      const id = Number(rate.getAttribute('data-rate-id')), rating = rate.getAttribute('data-rate');
+      keepFields();
+      try { const r = await cloud.reviewerRate({ assignmentId: id, rating }); st.rated = { ...st.rated, [id]: r.rating }; } catch (err) { st.message = 'Rating not saved: ' + (err?.code || 'error') + '.'; }
+      return render();
+    }
+    if (ev.target.closest('[data-cant-judge]')) {
+      const it = item(); if (!it) return;
+      st.last = null;
+      return act(() => cloud.reviewerCantJudge({ assignmentId: it.assignmentId }), () => 'Sent back to the owner. Thank you for not guessing.');
+    }
+    if (ev.target.closest('[data-away-save]')) {
+      const date = root.querySelector('[data-away-date]')?.value || '';
+      if (!date) { st.message = 'Choose a date.'; st.awayOpen = true; return render(); }
+      return act(() => cloud.reviewerAway(date), () => 'Paused. No new questions until then.');
+    }
+    if (ev.target.closest('[data-away-clear]')) return act(() => cloud.reviewerAway(null), () => 'Welcome back.');
     if (ev.target.closest('[data-report-send]')) return sendReport();
     if (ev.target.closest('[data-answer]')) return saveAnswer();
     if (ev.target.closest('[data-verdict]')) return saveVerdict();

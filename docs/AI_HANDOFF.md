@@ -1,6 +1,6 @@
 # AI handoff — current state
 
-Checked: 2026-12-15T18:45Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
+Checked: 2026-12-15T19:45Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
 ## Owner standing instructions
 - **No-git rule (from 2026-11-25) lifted for landing the NMC work** on the owner's go-ahead 2026-12-03 18:27 IST ("Ok do recommend work if safe"): commit, push and a PR only; merging and deploying still need the owner. Checkpoint `54cb4eb` on `feat/nmc-prerequisite-phase-review`; landing branch `feat/nmc-foundation-landing` merges it into `main` `1a7e9ce`. Registry @38 (3,096 objectives, 1,730 concepts). Split identities accepted in production before the 28 Nov D1 copy: Surgery 74, Paediatrics 30, Medicine/OBG/Microbiology/Psychiatry/Community 47, round-2 29, Anaesthesiology 6.
@@ -15,7 +15,8 @@ Checked: 2026-12-15T18:45Z. Full history up to this date: [archive/AI_HANDOFF-th
 ## Active task — Founding Reviewer features PR A (2026-12-15, Claude)
 - Checked 2026-12-15T18:45Z. Owner "Yes i approve and build all this" (23:31 IST). ADR-251, branch `feat/reviewer-features` from `main` `dd70b55` (#649 merged). Design in the claude.ai Project: `claude/reviewer-features-design-v2.md`.
 - PR B (migration 0020: can't judge, withdraw/reassign/extend, structured source, level change, away-until, time on question, explanation rating) goes on a branch stacked on this one; migration needs the owner's go-ahead before it is applied, and must be applied before that PR is merged.
-- Exact next action: CI on the PR → owner merges on a go-ahead naming the PR. Next free ADR: ADR-252.
+- PR A is #650. PR B (ADR-252) is on `feat/reviewer-features-b`, based on `feat/reviewer-features`; migration `0020_recalled_review_more.sql` is in it, not applied.
+- Exact next action: CI on #650 → owner merges #650 → retarget PR B to `main` → CI → owner's go-ahead to apply 0020 to production D1 → apply and verify (5 new objects: 4 tables + column, 8 triggers) → owner merges PR B. Next free ADR: ADR-253.
 
 ## Done — Admin › Reviewers view (2026-12-15, Claude; #649 merged `dd70b55`)
 - Checked 2026-12-15T15:45Z. Owner "Add reviewer control in seperate navigation in admin section and move from question" (21:01 IST). ADR-250, branch `feat/admin-reviewers-view` from `main` `a29f906`.

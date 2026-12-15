@@ -50,3 +50,16 @@ test('ADR-251: invite and reminder texts carry the short reviewer link', () => {
   assert.equal(reminderText({ displayName: 'Dr A', open: 3, overdue: 1 }), 'Hi Dr A, you have 3 Medretica questions to review (1 overdue). https://medretica.com/reviewer');
   assert.equal(reminderText({ displayName: 'Dr A', open: 1, overdue: 0 }), 'Hi Dr A, you have 1 Medretica question to review. https://medretica.com/reviewer');
 });
+
+test('ADR-252: reviewer card shows level, away, timing; overdue work can be extended, withdrawn or reassigned', () => {
+  const html = reviewersAdminMarkup({ overview: { pipeline: { unassigned: 0, waiting: 1, reviewed: 0, needsYou: 1 },
+    overdue: [{ assignmentId: 9, reviewerId: 'u1', questionVersionId: 'UPYQ-1@1', label: 'T', stem: 'S', reviewer: 'Dr A', dueAt: '2026-12-10T00:00:00Z' }], spotCheck: [], aiVsHuman: {} },
+    reviewers: [
+      { userId: 'u1', displayName: 'Dr A', level: 'L2', active: true, agreed: true, verified: true, assigned: 3, answered: 2, matched: 2, cantJudge: 1, medianSecondsToAnswer: 45, fastAnswers: 1, unclearExplanations: 2, awayUntil: '2026-12-31' },
+      { userId: 'u2', displayName: 'Dr B', level: 'L1', active: true, agreed: true, verified: true, assigned: 0, answered: 0 }] });
+  assert.match(html, /away until 31 Dec/);
+  assert.match(html, /couldn’t judge 1 · usually 45 s per question · 1 answered in under 15 s · found 2 explanations unclear/);
+  assert.match(html, /<select data-rv-level="u1"><option>L1<\/option><option selected>L2/);
+  assert.match(html, /data-rv-change="extend" data-rv-assignment="9"/);
+  assert.match(html, /data-rv-to="9"><option value="u2">Dr B<\/option><\/select>/, 'reassign offers only other active reviewers');
+});

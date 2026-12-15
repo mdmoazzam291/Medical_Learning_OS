@@ -938,3 +938,17 @@ p,li,.explanation{text-wrap:pretty}
 .rv-copy-fallback{display:grid;gap:6px;margin:0 0 12px}
 .rv-copy-fallback textarea{width:100%}
 @media (max-width:599.98px){.rv-pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ADR-252: can't judge, source in parts, explanation rating, away-until, level select. */
+.rv-cant{margin:0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.rv-source{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:0;padding:0;border:0;min-width:0}
+.rv-source legend{grid-column:1/-1;margin-bottom:6px;font-weight:600}
+.rv-source label{display:grid;gap:4px;font-weight:600;font-size:var(--text-small,.875rem)}
+.rv-source input{width:100%;min-width:0;font-weight:400}
+.rv-rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0}
+.rv-last{display:grid;gap:8px;margin:0 0 14px;padding:12px 14px;border:1px solid var(--correct);border-radius:var(--radius-lg)}
+.rv-last p{margin:0}
+.rv-away{margin:16px 0 0}
+.rv-away summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--muted);font-weight:600}
+.rv-away label{display:inline-grid;gap:4px;margin-right:8px}
+.rv-level{display:inline-flex;align-items:center;gap:6px;font-size:.875rem}
+@media (max-width:599.98px){.rv-source{grid-template-columns:1fr}}

@@ -46,3 +46,17 @@ test('ADR-251: page tabs, empty state, history outcomes and the account menu lin
   assert.match(accountMarkup({ signedIn: true, isReviewer: true }), /href="\/web\/reviewer.html">.*Review questions/);
   assert.doesNotMatch(accountMarkup({ signedIn: true }), /Review questions/);
 });
+
+test("ADR-252: can't judge, source in parts, explanation rating, last answer and away", async () => {
+  const { rateMarkup } = await import('../web/reviewer-view.js');
+  assert.match(itemMarkup(item, {}), /data-cant-judge>Can’t judge this/);
+  const v = itemMarkup({ ...item, stage: 'verdict', chosenOptionId: 'b', answerOptionId: 'a', explanation: 'Because.' }, { verdict: 'unsure', edition: '9e' });
+  assert.match(v, /data-source list="rv-sources"[\s\S]*data-source-edition autocomplete="off" value="9e"[\s\S]*data-source-locator/);
+  assert.match(v, /data-rate="unclear" data-rate-id="7"/);
+  assert.match(rateMarkup(7, { 7: 'clear' }), /you rated the explanation clear/);
+  const queue = { done: 1, open: 1, doneThisWeek: 1, nextDueAt: null, sources: [], items: [item] };
+  const page = pageMarkup({ phase: 'work', tab: 'work', queue, last: { assignmentId: 6, explanation: 'Why <b>' }, rated: {}, me: { awayUntil: '2026-12-31' } });
+  assert.match(page, /Your last answer matched the key[\s\S]*Why &lt;b&gt;[\s\S]*data-rate-id="6"/);
+  assert.match(page, /Paused until 31 Dec[\s\S]*data-away-clear/);
+  assert.match(pageMarkup({ phase: 'work', tab: 'work', queue, me: {} }), /Taking a break\?[\s\S]*data-away-date/);
+});
