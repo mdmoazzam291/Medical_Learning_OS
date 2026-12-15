@@ -4,7 +4,7 @@
 
 /* ADR-154: search stays reachable while scrolling; compact rows; 44px targets. */
 .nmc-page>nav a,nav[aria-label="Foundation view"] a{display:inline-flex;align-items:center;min-height:44px;padding:0 .5rem}
-.nmc-filters{position:sticky;top:64px;z-index:20;background:var(--bg);padding:.6rem 0;margin:.75rem 0;border-bottom:1px solid var(--line)}
+.nmc-filters{position:sticky;top:64px;z-index:var(--z-sticky);background:var(--bg);padding:.6rem 0;margin:.75rem 0;border-bottom:1px solid var(--line)}
 .nmc-filters label{gap:.25rem}
 .nmc-topic{margin:.6rem 0;padding:.85rem 1rem}
 .nmc-topic h2{font-size:1rem;margin-bottom:.25rem}

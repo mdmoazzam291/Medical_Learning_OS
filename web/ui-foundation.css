@@ -31,12 +31,24 @@
   --z-toast:35;
   --z-sheet:45;
   --z-dialog:60;
+  /* UI audit #7: the rest of the global layers, same numbers as before, lowest to highest. */
+  --z-skip:10;
+  --z-sticky:20;
+  --z-drawer:25;
+  --z-menu:40;
+  --z-overlay:55;
+  /* UI audit #5: fallbacks for pages without navigation.css; the palettes in navigation.css set these. */
+  --radius-sm:8px;--radius-md:10px;--radius-lg:12px;
   --measure:70ch;
   --container:1440px;
+  --container-reading:860px;
   /* Type: body 16→18px, h1 24→36px, h2 20→28px (390px → 1280px wide); small text never below 14px. */
   --text-body:clamp(1rem,.945rem + .225vw,1.125rem);
   --text-h1:clamp(1.5rem,1.171rem + 1.348vw,2.25rem);
   --text-h2:clamp(1.25rem,1.031rem + .899vw,1.75rem);
+  /* UI audit #8: component headings (same sizes they already used). */
+  --text-h3:1.125rem;
+  --text-h4:1rem;
   --text-small:.875rem;
   /* Spacing (390px → 1440px wide): page sides 16→40px, page top/bottom 16→28px,
      card padding 16→28px, hero padding 24→44px, gaps 12→20px. */
@@ -139,7 +151,7 @@ a.text-button,.study-entry-topbar a,.vault-topbar a,.library-page-heading+p a,.w
   details.cw-filter-disclosure[open]>summary::after{content:"Done";margin-left:auto;padding:6px 14px;border-radius:999px;background:var(--forest);color:var(--surface);font-size:.875rem}
   details.cw-filter-disclosure[open]>summary{display:flex;align-items:center}
   details.cw-filter-disclosure[open] .library-filters{display:grid;grid-template-columns:1fr;gap:10px}
-  body:has(details.cw-filter-disclosure[open])::after{content:"";position:fixed;inset:0;z-index:55;background:rgba(10,20,16,.4)}
+  body:has(details.cw-filter-disclosure[open])::after{content:"";position:fixed;inset:0;z-index:var(--z-overlay);background:rgba(10,20,16,.4)}
   body:has(details.cw-filter-disclosure[open]){overflow:hidden}
   body:has(details.cw-filter-disclosure[open]) .mlos-tabbar{display:none}
   /* Study is the main action: full width; secondary controls share the next row. */
@@ -226,14 +238,14 @@ body.mlos-app .account-page .page-heading [data-action="signout"]{background:tra
 .skeleton-heading{height:26px;border-radius:9px;margin-bottom:4px}
 .skeleton-number{height:30px}
 .skeleton-button{width:190px;max-width:100%;height:46px;border-radius:999px;margin-top:8px}
-.skeleton-option{width:100%;height:52px;border-radius:12px}
+.skeleton-option{width:100%;height:52px;border-radius:var(--radius-lg)}
 .skeleton-metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .skeleton-metric-row>span{display:flex;flex-direction:column;gap:8px}
 @keyframes mlos-skeleton-pulse{0%,100%{opacity:1}50%{opacity:.45}}
 @media (prefers-reduced-motion:reduce){.skeleton-line,.skeleton-button,.skeleton-option{animation:none}}
 .state-block h2,.state-block h3{margin-top:0}
 /* ADR-232: compact placeholder inside a panel or list; same words-first shape, no panel chrome. */
-.state-block-compact{padding:12px 16px;border:1px dashed var(--line);border-radius:12px;margin:12px 0}
+.state-block-compact{padding:12px 16px;border:1px dashed var(--line);border-radius:var(--radius-lg);margin:12px 0}
 .state-block-compact.state-block-error{border-style:solid;border-left-width:4px}
 .state-block-compact>p{margin:0}
 .state-block-compact>p+p{margin-top:4px;color:var(--muted)}
@@ -377,8 +389,8 @@ body.mlos-app[data-admin-workspace="true"]{--page-top:108px}
 @media (min-width:900px){
   .account-page:has(>.account-layout){max-width:min(var(--container),78rem)}
   .account-layout{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:var(--space-gap);align-items:start}
-  .account-jump-nav{position:sticky;top:calc(var(--page-top) + 16px);flex-direction:column;flex-wrap:nowrap;gap:2px;margin:0;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-  .account-jump-nav a{justify-content:flex-start;border-color:transparent;border-radius:8px;background:transparent}
+  .account-jump-nav{position:sticky;top:calc(var(--page-top) + 16px);flex-direction:column;flex-wrap:nowrap;gap:2px;margin:0;padding:8px;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface)}
+  .account-jump-nav a{justify-content:flex-start;border-color:transparent;border-radius:var(--radius-sm);background:transparent}
   .account-jump-nav a:hover{background:var(--soft)}
 }
 
@@ -395,7 +407,7 @@ body.mlos-app[data-admin-workspace="true"]{--page-top:108px}
      padding and the footer, so the column never makes the page scroll past it; past that height it
      scrolls on its own, with the timer card pinned at its top. */
   .exam-rail>.exam-topbar{position:sticky;top:0;z-index:1}
-  .exam-topbar{position:static;grid-template-columns:1fr;gap:12px;margin:0;padding:var(--space-card);border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  .exam-topbar{position:static;grid-template-columns:1fr;gap:12px;margin:0;padding:var(--space-card);border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface)}
   .exam-timer{text-align:left}
   .exam-topbar .exam-topbar-actions{justify-content:stretch}
   .exam-topbar .exam-topbar-actions [data-action="abandon"]{flex:1}
@@ -436,7 +448,7 @@ body.mlos-app[data-admin-workspace="true"]{--page-top:108px}
 /* Answered options: unpicked ones fade by colour only; a dashed edge read as disabled. */
 #medical-app fieldset:disabled .option:not(.correct):not(.chosen-incorrect){border-style:solid}
 /* One page frame: Vault and Exams share Home's container width and left edge. */
-.mlos-app main.vault-page,.mlos-app main.exam-page{max-width:var(--container)}
+.mlos-app main.vault-page,.mlos-app main.exam-page,.mlos-app main.study-entry-page{max-width:var(--container)}
 @media (max-width:599.98px){
   /* Stacked buttons in the Study now card need space between them. */
   .hero.study-next .action-link+.action-link{margin-top:10px}
@@ -493,7 +505,7 @@ body.mlos-app[data-admin-workspace="true"]{--page-top:108px}
 .fmt-text li{margin:.3em 0}
 .fmt-text .fmt-options-heading{margin:1em 0 .35em}
 /* width:0 + min-width:100% keeps a wide table from widening a grid or flex column. */
-.fmt-table{width:0;min-width:100%;max-width:100%;overflow-x:auto;margin:0 0 .9em;border:1px solid var(--line);border-radius:8px;overscroll-behavior-x:contain}
+.fmt-table{width:0;min-width:100%;max-width:100%;overflow-x:auto;margin:0 0 .9em;border:1px solid var(--line);border-radius:var(--radius-sm);overscroll-behavior-x:contain}
 .fmt-table:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
 .fmt-table table{width:100%;border-collapse:collapse}
 .fmt-table th,.fmt-table td{min-width:8ch;padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -584,7 +596,7 @@ body.mlos-app:not(.account-landing-active) .mlos-search input[type=search]{borde
 .chart figcaption{display:grid;gap:2px}
 .chart-title{font-weight:700}
 .chart-finding{color:var(--muted)}
-.chart-plot{position:relative;min-width:0;border-radius:8px}
+.chart-plot{position:relative;min-width:0;border-radius:var(--radius-sm)}
 .chart-plot:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .chart-svg{display:block;max-width:100%;height:auto;overflow:visible}
 .chart-svg text{fill:currentColor;font-variant-numeric:tabular-nums}
@@ -604,7 +616,7 @@ body.mlos-app:not(.account-landing-active) .mlos-search input[type=search]{borde
 .chart-svg .chart-dot{fill:var(--chart-1);stroke:var(--card);stroke-width:2}
 .chart-svg .chart-row.is-active .chart-dot{stroke:var(--ink)}
 .chart-svg .chart-row.is-active :is(.chart-seg,.chart-col,.chart-bar){stroke:var(--ink);stroke-width:2}
-.chart-tooltip{position:absolute;left:0;top:0;pointer-events:none;max-width:min(280px,100%);padding:6px 10px;border:1px solid var(--muted);border-radius:8px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow);font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums}
+.chart-tooltip{position:absolute;left:0;top:0;pointer-events:none;max-width:min(280px,100%);padding:6px 10px;border:1px solid var(--muted);border-radius:var(--radius-sm);background:var(--surface);color:var(--ink);box-shadow:var(--shadow);font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums}
 .chart-tooltip[hidden]{display:none}
 .chart-legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;list-style:none;font-size:14px}
 .chart-swatch{display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:3px;vertical-align:-1px}
@@ -644,9 +656,9 @@ body.mlos-app{--admin-text:14px;--admin-space:8px;--admin-row:40px;--admin-menu-
 @media (min-width:900px){
   body.mlos-app[data-admin-menu="rail"]{padding-left:var(--admin-rail-width)}
   body.mlos-app[data-admin-menu="rail"] .admin-side-menu:not([hidden]),body.mlos-app[data-admin-menu="column"] .admin-side-menu:not([hidden]){display:flex;flex-direction:column;gap:var(--admin-space);position:fixed;left:0;top:var(--page-top);bottom:0;z-index:var(--z-admin-menu);width:var(--admin-rail-width);overflow-y:auto;overscroll-behavior:contain;padding:var(--admin-space) 0 calc(var(--admin-space) * 2 + env(safe-area-inset-bottom));background:var(--surface);border-right:1px solid var(--line);color:var(--ink);font-size:var(--admin-text);line-height:1.4}
-  .admin-menu-toggle{display:flex;align-items:center;justify-content:center;width:var(--admin-row);min-height:var(--admin-row);margin:0 auto;padding:0;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:10px}
+  .admin-menu-toggle{display:flex;align-items:center;justify-content:center;width:var(--admin-row);min-height:var(--admin-row);margin:0 auto;padding:0;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:var(--radius-md)}
   .admin-menu-rail{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0;padding:0;list-style:none}
-  .admin-menu-rail-link{display:flex;align-items:center;justify-content:center;width:var(--admin-row);height:var(--admin-row);border-radius:10px;color:var(--ink)}
+  .admin-menu-rail-link{display:flex;align-items:center;justify-content:center;width:var(--admin-row);height:var(--admin-row);border-radius:var(--radius-md);color:var(--ink)}
   .admin-menu-rail-link[aria-current]{background:var(--soft);color:var(--accent)}
   .admin-menu-body{display:none}
   .admin-side-menu[data-expanded="true"]{width:var(--admin-menu-width);box-shadow:8px 0 24px rgba(0,0,0,.16)}
@@ -657,7 +669,7 @@ body.mlos-app{--admin-text:14px;--admin-space:8px;--admin-row:40px;--admin-menu-
   .admin-menu-area-title{margin:0 0 4px;padding:0 var(--admin-space);font-size:12px;font-weight:700;line-height:1.5;color:var(--muted)}
   .admin-menu-area[data-current="true"] .admin-menu-area-title{color:var(--ink)}
   .admin-menu-area ul{margin:0;padding:0;list-style:none}
-  .admin-menu-link{display:flex;align-items:center;gap:var(--admin-space);min-height:var(--admin-row);padding:0 var(--admin-space);border-radius:10px;color:var(--ink);text-decoration:none}
+  .admin-menu-link{display:flex;align-items:center;gap:var(--admin-space);min-height:var(--admin-row);padding:0 var(--admin-space);border-radius:var(--radius-md);color:var(--ink);text-decoration:none}
   .admin-menu-link:hover{background:var(--soft)}
   .admin-menu-link[aria-current="page"]{background:var(--soft);color:var(--accent);font-weight:700;box-shadow:inset 3px 0 0 currentColor}
   .admin-menu-link .mlos-icon{flex-shrink:0;width:16px;height:16px}
@@ -690,7 +702,7 @@ body.mlos-app{--admin-text:14px;--admin-space:8px;--admin-row:40px;--admin-menu-
 #admin-app .owner-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--admin-space);margin:var(--admin-space) 0 calc(var(--admin-space) * 2)}
 @media (min-width:600px){#admin-app .owner-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1280px){#admin-app .owner-metrics{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
-#admin-app .owner-metric{min-height:0;justify-content:flex-start;gap:2px;padding:var(--admin-space) calc(var(--admin-space) * 1.5);border-radius:10px;background:var(--surface)}
+#admin-app .owner-metric{min-height:0;justify-content:flex-start;gap:2px;padding:var(--admin-space) calc(var(--admin-space) * 1.5);border-radius:var(--radius-md);background:var(--surface)}
 #admin-app .owner-metric span{font-size:12px;font-weight:600;color:var(--muted)}
 #admin-app .owner-metric strong{font-size:20px;line-height:1.3;letter-spacing:0}
 #admin-app .owner-metric small{font-size:12px;line-height:1.4;color:var(--muted)}
@@ -712,14 +724,14 @@ body.mlos-app{--admin-text:14px;--admin-space:8px;--admin-row:40px;--admin-menu-
 .admin-status[data-status="critical"] .admin-status-icon{background:var(--incorrect);border-radius:3px}
 .admin-status[data-status="unknown"]{color:var(--muted)}
 @media (forced-colors:active){.admin-status-icon{forced-color-adjust:none;background:CanvasText;color:Canvas}}
-#admin-app .owner-health-grid article{padding:var(--admin-space) calc(var(--admin-space) * 1.5);border-radius:10px}
+#admin-app .owner-health-grid article{padding:var(--admin-space) calc(var(--admin-space) * 1.5);border-radius:var(--radius-md)}
 #admin-app .owner-health-grid article div{gap:2px}
 
 /* Today: Needs you now, the health strip and the platform snapshot. */
 .admin-today h2{font-size:16px;margin:calc(var(--admin-space) * 2) 0 var(--admin-space)}
 .admin-today h2:first-child{margin-top:0}
 .admin-needs-list,.admin-health-strip{display:grid;gap:4px;margin:0;padding:0;list-style:none}
-.admin-needs-list a,.admin-health-strip a{display:flex;align-items:center;justify-content:space-between;gap:var(--admin-space);min-height:var(--admin-row);padding:0 calc(var(--admin-space) * 1.5);border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-size:var(--admin-text)}
+.admin-needs-list a,.admin-health-strip a{display:flex;align-items:center;justify-content:space-between;gap:var(--admin-space);min-height:var(--admin-row);padding:0 calc(var(--admin-space) * 1.5);border:1px solid var(--line);border-radius:var(--radius-md);color:var(--ink);text-decoration:none;font-size:var(--admin-text)}
 .admin-needs-list a:hover,.admin-health-strip a:hover{background:var(--soft)}
 .admin-needs-list strong{font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
 .admin-needs-empty{margin:0;padding:var(--admin-space) 0;font-size:var(--admin-text);font-weight:600}
@@ -732,7 +744,7 @@ body.mlos-app{--admin-text:14px;--admin-space:8px;--admin-row:40px;--admin-menu-
 .admin-pipeline-stream h2{font-size:16px;margin:0 0 var(--admin-space)}
 .admin-pipeline-stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
 @media (min-width:900px){.admin-pipeline-stages{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.admin-pipeline-stage a{display:grid;gap:2px;height:100%;padding:var(--admin-space) calc(var(--admin-space) * 1.5);border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;box-sizing:border-box}
+.admin-pipeline-stage a{display:grid;gap:2px;height:100%;padding:var(--admin-space) calc(var(--admin-space) * 1.5);border:1px solid var(--line);border-radius:var(--radius-md);color:var(--ink);text-decoration:none;box-sizing:border-box}
 .admin-pipeline-stage a:hover{background:var(--soft)}
 .admin-pipeline-stage span,.admin-pipeline-stage small{font-size:12px;color:var(--muted)}
 .admin-pipeline-stage strong{font-size:20px;font-variant-numeric:tabular-nums}
@@ -741,7 +753,7 @@ body.mlos-app{--admin-text:14px;--admin-space:8px;--admin-row:40px;--admin-menu-
 
 /* One table style for Admin: sticky header, numbers right-aligned in fixed-width digits,
    sortable headers, and sideways scroll inside the table's own box on phone. */
-#admin-app .owner-table-wrap,#admin-app .admin-table-wrap{overflow:auto;max-height:70vh;margin-top:var(--admin-space);border:1px solid var(--line);border-radius:10px;overscroll-behavior-x:contain}
+#admin-app .owner-table-wrap,#admin-app .admin-table-wrap{overflow:auto;max-height:70vh;margin-top:var(--admin-space);border:1px solid var(--line);border-radius:var(--radius-md);overscroll-behavior-x:contain}
 #admin-app .owner-table,#admin-app .admin-table{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--admin-text)}
 #admin-app .owner-table th,#admin-app .owner-table td,#admin-app .admin-table th,#admin-app .admin-table td{padding:var(--admin-space) calc(var(--admin-space) * 1.5);text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 #admin-app .owner-table th,#admin-app .admin-table th{position:sticky;top:0;z-index:var(--z-table-head,1);background:var(--surface);color:var(--muted);font-size:12px;font-weight:700;text-transform:none;letter-spacing:0;white-space:nowrap}
@@ -759,7 +771,7 @@ th[aria-sort="descending"] .admin-sort::after{opacity:1}
    that say "Not measured yet" or "Not connected" so they never read as zero. */
 .admin-evidence-chart{margin:var(--admin-space,8px) 0;max-width:min(100%,720px)}
 .admin-not-measured,.admin-health-rows{display:grid;gap:4px;margin:var(--admin-space,8px) 0 0;padding:0;list-style:none}
-.admin-not-measured li,.admin-health-rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--admin-space,8px);align-items:baseline;padding:var(--admin-space,8px) calc(var(--admin-space,8px) * 1.5);border:1px dashed var(--line);border-radius:10px;font-size:var(--admin-text,14px)}
+.admin-not-measured li,.admin-health-rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--admin-space,8px);align-items:baseline;padding:var(--admin-space,8px) calc(var(--admin-space,8px) * 1.5);border:1px dashed var(--line);border-radius:var(--radius-md);font-size:var(--admin-text,14px)}
 .admin-health-rows li{border-style:solid}
 .admin-not-measured strong,.admin-health-rows strong{font-variant-numeric:tabular-nums}
 .admin-not-measured small,.admin-health-rows small{grid-column:1 / -1;color:var(--muted);font-size:12px}
@@ -769,7 +781,7 @@ th[aria-sort="descending"] .admin-sort::after{opacity:1}
 
 
 /* ADR-240 (data visualisation brief PR 6): Jump to, menu counts, typed confirmation receipts. */
-.admin-menu-jump{display:flex;align-items:center;gap:var(--admin-space,8px);width:calc(100% - var(--admin-space,8px) * 2);min-height:var(--admin-row,40px);margin:0 var(--admin-space,8px) calc(var(--admin-space,8px) * 2);padding:0 var(--admin-space,8px);background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:10px;font:inherit;font-size:var(--admin-text,14px);text-align:left}
+.admin-menu-jump{display:flex;align-items:center;gap:var(--admin-space,8px);width:calc(100% - var(--admin-space,8px) * 2);min-height:var(--admin-row,40px);margin:0 var(--admin-space,8px) calc(var(--admin-space,8px) * 2);padding:0 var(--admin-space,8px);background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:var(--radius-md);font:inherit;font-size:var(--admin-text,14px);text-align:left}
 .admin-menu-jump .mlos-icon{flex-shrink:0;width:16px;height:16px}
 .admin-menu-jump kbd{margin-left:auto;font:inherit;font-size:12px;color:var(--muted)}
 .admin-menu-count{margin-left:auto;min-width:1.5em;padding:0 6px;border-radius:999px;background:var(--soft);color:var(--ink);font-size:12px;font-weight:700;line-height:20px;text-align:center;font-variant-numeric:tabular-nums}
@@ -781,10 +793,34 @@ th[aria-sort="descending"] .admin-sort::after{opacity:1}
 .admin-jump-form h2{margin:0;font-size:16px}
 .admin-jump-form input{width:100%;min-width:0;min-height:44px}
 .admin-jump-list{flex:1 1 auto;min-height:0;overflow:auto;margin:0;padding:0;list-style:none}
-.admin-jump-option{display:flex;align-items:baseline;justify-content:space-between;gap:var(--admin-space,8px);min-height:44px;padding:10px 12px;border-radius:10px;cursor:pointer;overflow-wrap:anywhere}
+.admin-jump-option{display:flex;align-items:baseline;justify-content:space-between;gap:var(--admin-space,8px);min-height:44px;padding:10px 12px;border-radius:var(--radius-md);cursor:pointer;overflow-wrap:anywhere}
 .admin-jump-option small{flex-shrink:0;color:var(--muted);font-size:12px}
 .admin-jump-option[aria-selected="true"]{background:var(--soft);color:var(--accent);box-shadow:inset 3px 0 0 currentColor}
 .admin-jump-status,.admin-jump-hint{margin:0;font-size:12px;color:var(--muted)}
-.admin-receipt{margin:0;padding:var(--admin-space,8px) 12px;border:1px solid var(--line);border-radius:10px;font-size:var(--admin-text,14px)}
+.admin-receipt{margin:0;padding:var(--admin-space,8px) 12px;border:1px solid var(--line);border-radius:var(--radius-md);font-size:var(--admin-text,14px)}
 #owner-audit tr[aria-current="true"] td{background:var(--soft)}
 #owner-audit tr[aria-current="true"]:focus{outline:2px solid var(--accent);outline-offset:-2px}
+
+/* UI audit polish (15 Dec 2026). #10: no stranded single words in headings or text. */
+h1,h2,h3{text-wrap:balance}
+p,li,.explanation{text-wrap:pretty}
+/* #11: text selection in the palette's own colours. */
+::selection{background:var(--soft);color:var(--ink)}
+/* #12: "Increase contrast" in the device settings: stronger lines and full-strength secondary text.
+   Selectors match the palette blocks in navigation.css so these win in every palette and theme. */
+@media (prefers-contrast:more){
+  :root,:root[data-palette],:root[data-appearance],:root[data-palette][data-appearance]{
+    --muted:var(--ink);
+    --line:color-mix(in srgb,var(--ink) 55%,var(--surface));
+  }
+  .mlos-app :focus-visible,:focus-visible{outline-width:3px}
+}
+/* #14: printing a note, explanation or result: no app chrome, white paper, no split cards.
+   Selectors start with "html body" so they outrank the app rules without an important flag. */
+@media print{
+  html body :is(.mlos-header,.mlos-panel,.mlos-tabbar,.mlos-resume,.mlos-flyout,.mlos-nav-pill,.mlos-drawer-scrim,.skip,#notice,.study-check-bar,.public-policy-footer){display:none}
+  html body.mlos-app.mlos-app{padding:0}
+  html body,html body.mlos-app :is(main,.panel,.hero,.explanation,.option){background:#fff;color:#000;box-shadow:none}
+  .panel,.option,.explanation,figure,table,.exam-question{break-inside:avoid}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:.8em}
+}
