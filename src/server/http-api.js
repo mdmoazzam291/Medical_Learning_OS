@@ -10,6 +10,7 @@ async function body(req) {
       if (bytes > 8192) {
         exceeded = true; chunks = [];
         reject(new ServiceError(413, 'body_too_large'));
+        req.pause(); // stop reading; the 413 is sent and the socket closed by the caller
       } else if (!exceeded) chunks.push(chunk);
     });
     req.on('end', () => {
@@ -18,12 +19,13 @@ async function body(req) {
       catch { reject(new ServiceError(400, 'invalid_json')); }
     });
     req.on('error', reject);
-    req.on('aborted', () => reject(new ServiceError(400, 'request_aborted')));
+    req.on('close', () => { if (!req.complete) reject(new ServiceError(400, 'request_aborted')); });
   });
 }
 export function createStudyApi(service) {
   const server = createServer(async (req, res) => {
     const send = (status, data) => {
+      if (status === 413) res.setHeader('Connection', 'close'); // drop the rest of an oversized body
       res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store',
         'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'" });
       res.end(JSON.stringify(data));

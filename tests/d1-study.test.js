@@ -120,3 +120,11 @@ test('jsonb equality compares numbers numerically and objects by key set', () =>
   assert.equal(jsonbEqual([1, 2], [2, 1]), false);
   assert.equal(jsonbEqual('1', 1), false);
 });
+
+test('resuming an open session restarts the current question timer', async () => {
+  const { d1 } = await fixture();
+  await startSession(d1, { learner: L, id: S1, ids: [QV], started });
+  const later = '2026-11-27T15:00:00.000Z';
+  assert.deepEqual(await startSession(d1, { learner: L, id: S2, ids: [QV], started: later }), { id: S1 });
+  assert.equal(d1.raw.prepare('SELECT question_started_at FROM study_sessions WHERE id = ?').get(S1).question_started_at, later);
+});

@@ -46,6 +46,13 @@ import { buildGtAutopsyV1 } from '../../supabase/functions/study-api/_shared/gt-
 import { readLearnerNavigation } from '../../supabase/functions/study-api/_shared/learner-navigation.js';
 import { readLearnerAttemptReview } from '../../supabase/functions/study-api/_shared/attempt-review.js';
 
+// Time on one question, capped at an hour: a question left open (closed tab, phone asleep)
+// must not write hours into the attempt ledger or calibration evidence.
+export const MAX_ANSWER_DURATION_MS = 3_600_000;
+export function answerDurationMs(nowMs, startedMs) {
+  return Math.min(MAX_ANSWER_DURATION_MS, Math.max(0, Number.isFinite(startedMs) ? nowMs - startedMs : 0));
+}
+
 // Tables the shared read modules query, with their column types.
 const REST_TABLES = {
   study_attempts: { uuid: ['id', 'learner_id'], ts: ['recorded_at'], json: ['event', 'receipt', 'presentation'] },
@@ -1144,7 +1151,7 @@ export async function handleStudyRequest(request, deps) {
       const prompt = await learnerMedia(qv);
       if (!Array.isArray(prompt.media) || !prompt.media.some((m) => m?.mediaAssetVersionId === mediaAssetVersionId)) fail(400, 'visual_media_not_in_prompt');
       const at = now(); const nowMs = at.getTime(); const startedMs = new Date(s.question_started_at).getTime(); const occurredAt = new Date(nowMs).toISOString();
-      const durationMs = Math.min(3600000, Math.max(0, Number.isFinite(startedMs) ? nowMs - startedMs : 0));
+      const durationMs = answerDurationMs(nowMs, startedMs);
       const attemptEvent = { schemaVersion: 1, type: 'question.answered', eventId: crypto.randomUUID(), learnerId: learner, questionVersionId: qv, conceptId: primary.conceptId,
         occurredAt, correct: question.answerOptionId === optionId, durationMs };
       const sources = (cat.body.sources || []).filter((src) => question.sourceIds?.includes(src.sourceId)).map((src) => ({ sourceId: src.sourceId, title: src.title, url: src.url ?? null, version: src.version ?? null }));
@@ -1218,7 +1225,7 @@ export async function handleStudyRequest(request, deps) {
       if (!primary?.conceptId) fail(500, 'catalog_invalid');
       const at = now(); const nowMs = at.getTime(); const startedMs = new Date(s.question_started_at).getTime();
       const event = { schemaVersion: 1, type: 'question.answered', eventId: crypto.randomUUID(), learnerId: learner, questionVersionId: q.questionVersionId, conceptId: primary.conceptId,
-        occurredAt: new Date(nowMs).toISOString(), correct: q.answerOptionId === optionId, durationMs: Math.max(0, Number.isFinite(startedMs) ? nowMs - startedMs : 0) };
+        occurredAt: new Date(nowMs).toISOString(), correct: q.answerOptionId === optionId, durationMs: answerDurationMs(nowMs, startedMs) };
       const sources = (cat.body.sources || []).filter((src) => q.sourceIds?.includes(src.sourceId)).map((src) => ({ sourceId: src.sourceId, title: src.title, url: src.url ?? null, version: src.version }));
       const teaching = buildCanonicalPostAnswerTeaching({ correct: event.correct, conceptId: primary.conceptId, explanation: q.explanation, sources });
       const receipt = { event, selectedOptionId: optionId, answerOptionId: q.answerOptionId, explanation: q.explanation, sources, catalogVersion: cat.version,

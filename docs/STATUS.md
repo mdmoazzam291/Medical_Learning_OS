@@ -9,6 +9,8 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-15 — Answer timing on resume and review-found server fixes (ADR-246, Claude)
+- Owner's "Fix the bugs if any" (13:20 IST) after a read-only review by another agent, checked claim by claim against `d7afb2f`. On `fix/review-bugs` from `d7afb2f`: resuming an open session restarts the question timer and every answer route caps `durationMs` at one hour (the ordinary D1 answer route had no cap); typed 500 in `scripts/serve.js`; oversized bodies stop being read in `src/server/http-api.js`; edge 503 gets a CSP and an `origin-config` reason; two broken Razorpay doc links fixed. `npm test` 2,185 pass / 49 skipped / 0 fail and `npm run check` and Biome 2.6.10 lint pass on Node 24. Not merged or deployed (needs the owner's go-ahead). Strict Admin MFA left off until the owner confirms enrolment.
 ## 2026-12-14 — Admin two-factor labels in sentence case (ADR-245, Claude)
 - Owner's "Fix it if safe" (22:17 IST): on `fix/admin-mfa-eyebrows` from `ada2cb7`, the two capital eyebrows on the Admin two-factor screens now read "Admin · two-factor sign-in" and "Admin security · step 2 of 2", matching the other Admin labels. Text only. New `tests/admin-mfa-labels.test.js`; `npm test` (2,182 pass, 49 skip without the private NMC copy) and `npm run check` pass locally.
 ## 2026-12-14 — Research-gate labels follow the Admin wording rule (ADR-243, Claude)

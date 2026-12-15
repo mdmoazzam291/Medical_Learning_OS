@@ -229,3 +229,16 @@ test('retirement and a byte-preserving catalog restore retain exact historical l
   assert.deepEqual(service.questions('learner-a'),[]);
   assert.throws(()=>service.start('learner-b',{}),/no_published_questions/);
 });
+test('resuming an open session times the question from the resume, capped at an hour', t => {
+  let now = 1_000;
+  const { service } = setup(t, { clock: () => now }); service.importCatalog(published());
+  const session = service.start('one', {});
+  now = 1_000 + 5 * 3_600_000; // learner closed the tab and came back five hours later
+  assert.equal(service.start('one', {}).sessionId, session.sessionId);
+  now += 30_000;
+  assert.equal(answer(service, 'one', session).event.durationMs, 30_000);
+  const other = setup(t, { clock: () => now }); other.service.importCatalog(published());
+  const left = other.service.start('two', {});
+  now += 5 * 3_600_000; // left open without resuming
+  assert.equal(answer(other.service, 'two', left).event.durationMs, 3_600_000);
+});
