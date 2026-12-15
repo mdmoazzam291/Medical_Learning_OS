@@ -74,7 +74,7 @@ export function decodeRecalledText(doc) {
 
 export function validateRecalledQuestion(input) {
   const doc = decodeRecalledText(input);
-  need(only(doc, ['format', 'id', 'subject', 'label', 'recalledIn', 'stem', 'options', 'answerKey', 'explanation', 'questionImages', 'explanationImages', 'completeness', 'holdReason', 'concepts', 'enrichment', 'explanationSource', 'sourceRef']), 'keys');
+  need(only(doc, ['format', 'id', 'subject', 'label', 'recalledIn', 'stem', 'options', 'answerKey', 'explanation', 'questionImages', 'explanationImages', 'completeness', 'holdReason', 'concepts', 'enrichment', 'explanationSource']), 'keys');
   need(doc.format === RECALLED_QUESTION_FORMAT, 'format');
   need(typeof doc.id === 'string' && /^UPYQ-[0-9a-f]{6,34}$/.test(doc.id), 'id');
   need(str(doc.subject, 60), 'subject');
@@ -99,9 +99,6 @@ export function validateRecalledQuestion(input) {
     need(e.taskType === null || e.taskType === undefined || TASKS.includes(e.taskType), 'enrichment.taskType');
     need(Array.isArray(e.distractors) && e.distractors.length <= 5 && e.distractors.every((d) => only(d, ['option', 'whyWrong', 'misconceptionId', 'newMisconception']) && doc.options.some((o) => o.id === d.option) && d.option !== doc.answerKey && optStr(d.whyWrong, 300) && (d.misconceptionId === null || d.misconceptionId === undefined || /^mc:[0-9a-f]{16}$/.test(d.misconceptionId)) && optStr(d.newMisconception, 300)), 'enrichment.distractors');
   }
-  // ADR-255: optional source the question's point comes from (book or guideline, and chapter or section), for
-  // grouping by source. Not the question's own origin (recalled questions carry no source provenance, ADR-198).
-  need(doc.sourceRef === undefined || doc.sourceRef === null || (only(doc.sourceRef, ['book', 'chapter']) && str(doc.sourceRef.book, 160) && optStr(doc.sourceRef.chapter, 160)), 'sourceRef');
   const explanationSource = normalizeExplanationSource(doc.explanationSource);
   need(explanationSource !== null, 'explanationSource');
   return { ...doc, explanationSource, practiceEligible: practiceEligible(doc) };

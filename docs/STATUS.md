@@ -11,9 +11,6 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 ## Recent
 ## 2026-12-16 — Category extras parked (Claude)
 - Owner "Keep it for future": difficulty, source book and possible duplicates moved off PR #652 to branch `park/recalled-categories-extras` (tests passed there). #652 keeps ADR-253 and ADR-254.
-## 2026-12-16 — Difficulty, source book and possibly-the-same questions (ADR-255, Claude)
-- Owner "Implement this". On PR #652 with ADR-253 and ADR-254. Optional intake field `sourceRef`; categories gain difficulty (first answers, 20 learners minimum, Admin excluded), source book counts and a "Possibly the same question" list. No migration.
-- Verified locally: `npm test` 2,227 pass, `npm run check`, Biome. Not verified: real learner answers (none released yet), signed-in Admin view in production.
 ## 2026-12-16 — Bulk withdraw and question categories (ADR-254, Claude)
 - Owner's request (01:20 IST). Added to PR #652: "Manage open questions" on each reviewer card (filter, select, withdraw, give more days, reassign); "Questions by category" in Admin › Questions (subject → with/without image, with breakdowns); assign by category. No migration. `npm test` 2,224 pass, 0 fail; `npm run check` and Biome pass.
 ## 2026-12-16 — Unclear explanation needs a reason (ADR-253, Claude)

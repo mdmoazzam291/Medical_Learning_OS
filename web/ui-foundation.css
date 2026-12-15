@@ -977,10 +977,3 @@ p,li,.explanation{text-wrap:pretty}
 .rv-manage-list li{padding:8px 10px;border-bottom:1px solid var(--line)}
 .rv-manage-list label{display:flex;gap:10px;align-items:flex-start;font-weight:400}
 .rv-manage [aria-disabled=true]{opacity:.55}
-/* ADR-255: possibly the same question. */
-.rc-similar{margin:8px 0 16px}
-.rc-similar summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
-.rc-pairs{display:grid;gap:12px;margin:8px 0;padding:0;list-style:none}
-.rc-pairs li{padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius-md)}
-.rc-pairs p{margin:0 0 4px}
-.rc-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
