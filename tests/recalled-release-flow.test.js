@@ -35,6 +35,10 @@ test('ADR-204: release needs the owner check and confirmation; undo works for 10
   await call('POST', '/nmc-preview/recalled-questions/check', { questionVersionId: v1, checked: true });
   assert.equal((await release([v1], 'yes')).body.error, 'recalled_release_confirmation_required');
   r = await release([v1], 'release');
+  assert.deepEqual(r.body.refused, [{ id: v1, reason: 'not_reviewed' }], 'ADR-251: no release without a finished review');
+  const keep = (qv) => call('POST', '/nmc-preview/recalled-questions/keep-key', { questionVersionId: qv, note: 'Owner checked the key; no reviewer in this test.' });
+  await keep(v1);
+  r = await release([v1], 'release');
   assert.equal(r.body.status, 'recalled_released', JSON.stringify(r));
   let cat = (await readCatalog(d1)).body;
   assert.equal(cat.questions.find((x) => x.questionVersionId === v1).status, 'published');
@@ -49,6 +53,7 @@ test('ADR-204: release needs the owner check and confirmation; undo works for 10
   assert.equal((await call('POST', '/nmc-preview/recalled-questions/undo-release', { questionVersionId: v1 })).body.error, 'recalled_undo_not_available');
 
   await call('POST', '/nmc-preview/recalled-questions/check', { questionVersionId: v2, checked: true });
+  await keep(v2);
   assert.equal((await release([v1, v2], 'release')).body.error, 'recalled_release_confirmation_required', 'Release all needs the typed phrase');
   assert.equal((await release([v1, v2], 'RELEASE TO ALL LEARNERS')).body.released.length, 2);
   clock.at = new Date('2026-12-11T12:16:00.000Z');

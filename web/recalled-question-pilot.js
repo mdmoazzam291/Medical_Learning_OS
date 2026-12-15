@@ -34,13 +34,15 @@ export function questionMarkup(q, s) {
 }
 
 // ADR-249: reviewer results on a question, and the Founding Reviewers panel.
-const STATE_TEXT = { pending: 'not answered yet', agrees: '✓ agrees with the key', reviewer_wrong: 'answered differently, then: I was wrong', key_wrong: '✗ says the key is wrong', unsure: '? unsure', answered_differently: 'answered differently (no verdict yet)' };
+const STATE_TEXT = { pending: 'not answered yet', agrees: '✓ agrees with the key', guessed: '? matched the key while guessing', reviewer_wrong: 'answered differently, then: I was wrong', key_wrong: '✗ says the key is wrong', unsure: '? unsure', answered_differently: 'answered differently (no verdict yet)' };
 export function reviewMarkup(review) {
   if (!review || !Array.isArray(review.reviews) || !review.reviews.length) return '';
-  return '<ul class="rq-reviews">' + review.reviews.map((r) => '<li>' + e(r.reviewer) + ': ' + e(STATE_TEXT[r.state] || r.state) + (r.chosen && r.state !== 'agrees' ? ' (chose ' + e(r.chosen) + ')' : '') +
+  return '<ul class="rq-reviews">' + review.reviews.map((r) => '<li>' + e(r.reviewer) + ': ' + e(STATE_TEXT[r.state] || r.state) + (r.chosen && r.state !== 'agrees' && r.state !== 'guessed' ? ' (chose ' + e(r.chosen) + ')' : '') +
+    (r.overdue ? ' · overdue' : '') + (r.recheck ? ' · re-check, not blind' : '') +
     (r.source ? ' · source: ' + e(r.source) : '') + (r.comment ? ' · ' + e(r.comment) : '') + '</li>').join('') + '</ul>' +
     (review.kept ? '<p class="muted">You kept the key: ' + e(review.kept.note) + '</p>' : '');
 }
+const keepKeyMarkup = (x) => '<label>Keep the key: why? <input data-rq-keep-note="' + e(x.questionVersionId) + '" autocomplete="off"></label> <button type="button" data-rq-keep="' + e(x.questionVersionId) + '">Keep key</button>';
 // ADR-204: move eligible questions into the Admin's Study screens, then release checked versions to all learners.
 const RELEASE_ALL = 'RELEASE TO ALL LEARNERS';
 export function releaseTrayMarkup(state) {
@@ -49,7 +51,10 @@ export function releaseTrayMarkup(state) {
     '<p>' + e(q.releasedTotal) + ' released to learners · ' + e(q.ready.length) + ' checked and ready · ' + e(q.notChecked.length) + ' not checked yet' + (Array.isArray(q.imageNeedsReplacing) && q.imageNeedsReplacing.length ? ' · ' + e(q.imageNeedsReplacing.length) + ' blocked: image needs replacing' : '') +'.</p>' +
       '<p><button type="button" data-rq-promote>Move new questions into my Study screens</button> <span class="muted">(Admin preview only; learners see nothing)</span></p>' +
     (Array.isArray(q.needsYou) && q.needsYou.length ? '<h5>Needs you: reviewer flags and disagreements</h5><ul>' + q.needsYou.map((x) => item(x, reviewMarkup(x.review) +
-      (x.review?.blocked ? '<label>Keep the key: why? <input data-rq-keep-note="' + e(x.questionVersionId) + '" autocomplete="off"></label> <button type="button" data-rq-keep="' + e(x.questionVersionId) + '">Keep key</button> <span class="muted">or edit the question in Study</span>' : ''))).join('') + '</ul>' : '') +
+      (x.review?.blocked || !x.review?.reviewed ? keepKeyMarkup(x) + ' <span class="muted">or edit the question in Study</span>' : ''))).join('') + '</ul>' : '') +
+    // ADR-251: release needs a finished review; the owner may keep the key with a note instead (a signed override).
+    (Array.isArray(q.notReviewed) && q.notReviewed.length ? '<details><summary>Not reviewed yet (' + e(q.notReviewed.length) + ')</summary><p class="muted">Assign them in <a href="/web/admin.html#admin-reviewers">Admin › Reviewers</a>. To release one without a review, keep its key with a note.</p><ul>' +
+      q.notReviewed.map((x) => item(x, reviewMarkup(x.review) + keepKeyMarkup(x))).join('') + '</ul></details>' : '') +
     (q.undoable.length ? '<h5>Released in the last 10 minutes</h5><ul>' + q.undoable.map((x) => item(x, ' <button type="button" data-rq-undo="' + e(x.questionVersionId) + '">Undo</button>')).join('') + '</ul>' : '') +
     (q.ready.length ? '<h5>Checked by you — ready to release</h5><ul>' + q.ready.map((x) => item(x, reviewMarkup(x.review) + ' <button type="button" data-rq-release="' + e(x.questionVersionId) + '">Release to all learners</button>')).join('') + '</ul>' +
       (q.ready.length > 1 ? '<label>Release all ' + e(q.ready.length) + ': type <b>' + RELEASE_ALL + '</b> <input data-rq-confirm autocomplete="off"></label> <button type="button" data-rq-release-all>Release all</button>' : '') : '<p>No checked questions yet. Answer a question in Study and tap “I’ve checked this version”.</p>') +
@@ -81,7 +86,7 @@ export function mountRecalledPilot({ root, load, stage, uploadImage = null, imag
     if (queue) { try { const q = await queue(); state.queue = q && ['ready', 'notChecked', 'undoable'].every((k) => Array.isArray(q[k])) ? q : null; } catch { state.queue = null; } }
     render();
   }
-  const errText = (err) => err?.code === 'recalled_release_refused' ? 'Some were not ready (check each version; a reviewer flag needs Keep key or an edit). The list is refreshed.' : (err?.code || err?.message || 'error');
+  const errText = (err) => err?.code === 'recalled_release_refused' ? 'Some were not ready (each needs your check and a finished review; a reviewer flag needs Keep key or an edit). The list is refreshed.' : (err?.code || err?.message || 'error');
   async function act(fn, done) {
     if (state.busy) return; state.busy = true; state.message = 'Working…'; render();
     try { state.message = done(await fn()); } catch (err) { state.message = 'Not done: ' + errText(err); }
@@ -146,7 +151,7 @@ export function mountRecalledPilot({ root, load, stage, uploadImage = null, imag
     if (keep && keepKey) {
       const id = keep.getAttribute('data-rq-keep'), note = (root.querySelector('[data-rq-keep-note="' + CSS.escape(id) + '"]')?.value || '').trim();
       if (note.length < 3) { state.message = 'Write why you keep the key (at least 3 characters).'; return render(); }
-      return act(() => keepKey(id, note), () => 'Key kept. The question can be released once you have checked it.');
+      return act(() => keepKey(id, note), () => 'Key kept (counts as reviewed). The question can be released once you have checked it.');
     }
     const u = ev.target.closest('[data-rq-undo]');
     if (u && undo) return act(() => undo(u.getAttribute('data-rq-undo')), () => 'Undone: back to Admin preview.');

@@ -8,6 +8,8 @@ import { cloudConfig } from '/web/cloud-config.js';
 import '/web/phone-navigation.js';
 // ADR-234: error text under the field for forms marked data-field-errors.
 import '/web/form-fields.js';
+// ADR-251: the reviewer page sets this flag when the signed-in account is a Founding Reviewer.
+const reviewerFlag = () => { try { return globalThis.localStorage?.getItem('mlos-reviewer-v1') === '1'; } catch { return false; } };
 const store = preferenceStore();
 const navigationAuth = createSupabaseAuth(cloudConfig);
 // ADR-215: the same width ranges as the CSS (ADR-214). Phone below 600px; small tablet 600–899px.
@@ -66,7 +68,7 @@ function render(focusSelector, captureSearch = true) {
   closeWorkspaceMenu();
   applyAppearance();
   navigationUser = navigationAuth.currentUser();
-  shell.innerHTML = navigationMarkup({ ...identity, prefs: { ...prefs, expanded: expanded() }, isAdmin, signedIn: Boolean(navigationUser), userEmail: navigationUser?.email || '', phone, currentHref: location.pathname + location.search + location.hash });
+  shell.innerHTML = navigationMarkup({ ...identity, prefs: { ...prefs, expanded: expanded() }, isAdmin, isReviewer: Boolean(navigationUser) && reviewerFlag(), signedIn: Boolean(navigationUser), userEmail: navigationUser?.email || '', phone, currentHref: location.pathname + location.search + location.hash });
   const nextSearch = shell.querySelector('#mlos-global-search');
   if (nextSearch) nextSearch.value = searchQuery;
   opener = null;

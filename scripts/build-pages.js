@@ -28,7 +28,8 @@ const securityHeaders = `/*
 const productionOrigin = 'https://iyapppmeieqhflnzslao.supabase.co';
 const stagingOrigin = 'https://vwtdwafjrraptrgeshzt.supabase.co';
 
-const redirects = `/oauth/consent /web/oauth-consent.html 200\n`;
+// ADR-251: /reviewer is the short address sent to Founding Reviewers.
+const redirects = `/oauth/consent /web/oauth-consent.html 200\n/reviewer /web/reviewer 301\n`;
 
 // ADR-212: pages load their code as ES modules that import more modules (31 files, 4 levels deep on Study).
 // Listing the whole static import graph as <link rel="modulepreload"> lets the browser fetch every file in one

@@ -9,6 +9,10 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-15 — Founding Reviewer features and release rule (ADR-251, Claude)
+- Owner's "Yes i approve and build all this" (23:31 IST). On `feat/reviewer-features` from `main` `dd70b55`: release needs a finished review (or keep key with a note); guessed matches go to Needs you; assign preview, load balancing and edited versions to an unseen reviewer; overdue list; Admin › Reviewers redesign (metrics, pipeline, cards, add by email, copy invite/reminder, spot-check, AI vs reviewers); reviewer page redesign (tabs, history with owner decisions, keys 1–9, image zoom, report another problem, source suggestions, trace mark); account-menu link; `/reviewer` redirect. No migration.
+- Verified locally: `npm test` and `npm run check` pass; Biome lint passes; layout check run with local Chrome 158: reviewer pages pass except the search-hint width that fails on every page in this Chrome build. Not verified: real devices, production.
+- Next: PR B (migration 0020) on a branch stacked on this one.
 ## 2026-12-15 — Admin › Reviewers view (ADR-250, Claude)
 - Owner's request (21:01 IST). On `feat/admin-reviewers-view` from `main` `a29f906`: reviewer controls moved from Questions into a new Content › Reviewers view; Questions keeps reviewer results, "Needs you" and Keep key. Migration 0019 (ADR-249) was applied to production D1 at 20:45 IST on the owner's go-ahead (6 tables, 2 indexes, 10 triggers verified). `npm test` 2,205 pass / 49 skip / 0 fail and `npm run check` pass (Node 22). Not checked in a browser here.
 ## 2026-12-15 — Founding Reviewers: blind review inside Medretica (ADR-249, Claude)

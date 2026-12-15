@@ -64,7 +64,7 @@ test('Pages bundle preserves security headers and only the required static rewri
     assert.match(headers, /frame-ancestors 'none'/);
     assert.match(headers, /https:\/\/iyapppmeieqhflnzslao\.supabase\.co/);
     assert.match(headers, /https:\/\/o4512152153751552\.ingest\.us\.sentry\.io/);
-    assert.equal(redirects, '/oauth/consent /web/oauth-consent.html 200\n');
+    assert.equal(redirects, '/oauth/consent /web/oauth-consent.html 200\n/reviewer /web/reviewer 301\n');
     assert.doesNotMatch(redirects, /mcp|onrender\.com/i);
   } finally {
     await rm(output, { recursive: true, force: true });

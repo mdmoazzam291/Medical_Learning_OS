@@ -3,14 +3,14 @@
 import { validateRecalledQuestion, RecalledQuestionError } from '../domain/recalled-question.js';
 import { promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck, releaseRecalledQuestions, undoRecalledRelease, recalledReleaseQueue, setExplanationClearance } from '../adapters/d1-recalled-release.js';
 import { setImageFlag, imageFlagged, flaggedImagePaths, RecalledImageFlagError } from '../adapters/d1-recalled-image-flags.js';
-import { listReviewers, setReviewer, assignForReview, keepKey, RecalledReviewError, DEFAULT_DUE_DAYS } from '../adapters/d1-recalled-review.js';
+import { listReviewers, reviewOverview, setReviewer, assignForReview, keepKey, RecalledReviewError, DEFAULT_DUE_DAYS } from '../adapters/d1-recalled-review.js';
 import { checkImageUpload, objectKey, MAX_IMAGE_BYTES, newImagePath, sniffImageType } from '../domain/recalled-images.js';
 
 const sha256Hex = async (bytes) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
 
 const LABEL = (col) => `(SELECT json_extract(accepted_document,'$.label') FROM content_concept_current_identities i WHERE i.concept_id = ${col})`;
 
-export async function recalledQuestionRoutes(request, sub, url, db, actor, respond, fail, jsonBody, now = new Date(), media = null) {
+export async function recalledQuestionRoutes(request, sub, url, db, actor, respond, fail, jsonBody, now = new Date(), media = null, signin = null) {
   // ADR-201: image upload (raw bytes, one file per request) and upload status. Bytes go to the private R2 bucket.
   // ADR-206: the owner's "image needs replacing" flag; blocks release of any version showing the image.
   if (sub === '/recalled-images/flag' && request.method === 'POST') {
@@ -190,18 +190,30 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
   if (sub === '/recalled-reviewers') {
     if (request.method === 'GET') {
       if (url.search) fail(400, 'query_not_supported');
-      try { return respond(200, await listReviewers(db)); } catch (e) { reviewFail(e, 'recalled_reviewers_unavailable'); }
+      // ADR-251: reviewers with their progress, plus the review pipeline, overdue questions, spot-check and AI tally.
+      try { return respond(200, { ...(await listReviewers(db, now)), overview: await reviewOverview(db, now) }); } catch (e) { reviewFail(e, 'recalled_reviewers_unavailable'); }
     }
     if (request.method !== 'POST') return null;
     const body = await jsonBody(request, 4096);
-    const allowed = ['active', 'displayName', 'registrationNo', 'userId', 'verified'];
-    if (!body || !Object.keys(body).includes('userId') || Object.keys(body).some((k) => !allowed.includes(k))) fail(400, 'recalled_reviewer_invalid');
-    try { return respond(200, await setReviewer(db, { ...body, actor, now })); } catch (e) { reviewFail(e, 'recalled_reviewers_unavailable'); }
+    const allowed = ['active', 'displayName', 'email', 'registrationNo', 'userId', 'verified'];
+    if (!body || Object.keys(body).some((k) => !allowed.includes(k)) || (body.userId === undefined) === (body.email === undefined)) fail(400, 'recalled_reviewer_invalid');
+    // ADR-251: add by email. The sign-in directory must hold exactly one account with that address.
+    let input = body;
+    if (body.email !== undefined) {
+      const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+      if (!/^[^\s@]{1,64}@[^\s@]{1,255}$/.test(email)) fail(400, 'recalled_reviewer_invalid');
+      if (!signin) fail(503, 'recalled_reviewers_unavailable');
+      let users; try { users = (await signin.search(email)).users ?? []; } catch { fail(503, 'recalled_reviewers_unavailable'); }
+      const exact = users.filter((u) => String(u.email ?? '').toLowerCase() === email);
+      if (exact.length !== 1) fail(404, 'recalled_reviewer_email_not_found');
+      const { email: _drop, ...rest } = body; input = { ...rest, userId: exact[0].id };
+    }
+    try { return respond(200, await setReviewer(db, { ...input, actor, now })); } catch (e) { reviewFail(e, 'recalled_reviewers_unavailable'); }
   }
   if (sub === '/recalled-questions/assign-review' && request.method === 'POST') {
     const body = await jsonBody(request, 1024);
-    if (!body || Object.keys(body).some((k) => k !== 'dueDays')) fail(400, 'recalled_assign_invalid');
-    try { return respond(200, await assignForReview(db, { dueDays: body.dueDays ?? DEFAULT_DUE_DAYS, actor, now })); } catch (e) { reviewFail(e, 'recalled_assign_unavailable'); }
+    if (!body || Object.keys(body).some((k) => !['dueDays', 'preview'].includes(k))) fail(400, 'recalled_assign_invalid');
+    try { return respond(200, await assignForReview(db, { dueDays: body.dueDays ?? DEFAULT_DUE_DAYS, preview: body.preview ?? false, actor, now })); } catch (e) { reviewFail(e, 'recalled_assign_unavailable'); }
   }
   if (sub === '/recalled-questions/keep-key' && request.method === 'POST') {
     const body = await jsonBody(request, 2048);

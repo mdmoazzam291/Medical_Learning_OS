@@ -205,6 +205,9 @@ export function createCloudStudy({ projectUrl, apiUrl = projectUrl, publishableK
     reviewerAgree(input) { return request('/reviewer/agree', { method: 'POST', body: input }); },
     reviewerAnswer(input) { return request('/reviewer/answer', { method: 'POST', body: input }); },
     reviewerVerdict(input) { return request('/reviewer/verdict', { method: 'POST', body: input }); },
+    // ADR-251.
+    reviewerHistory() { return request('/reviewer/history'); },
+    reviewerReport(input) { return request('/reviewer/report', { method: 'POST', body: input }); },
     answerConfidence(sessionId, confidence) {
       return request('/answer-confidence', {
         method: 'POST',

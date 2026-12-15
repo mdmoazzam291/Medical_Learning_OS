@@ -1,40 +1,7 @@
 // ADR-249: Founding Reviewers check recalled questions blind inside Medretica; the owner releases. Synthetic only.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { sampleDoc } from './helpers/recalled-question-sample.js';
-import { contentFixture, ADMIN } from './helpers/d1-content-fixture.js';
-import { handleContentRequest, allowedOriginSet } from '../src/server/content-d1-api.js';
-import { handleStudyRequest, studyOriginSet } from '../src/server/study-d1-api.js';
-import { validateBatch } from '../src/domain/nmc-concept-batch.js';
-
-const R1 = 'aaaaaaaa-0000-4000-8000-000000000001';
-const R2 = 'aaaaaaaa-0000-4000-8000-000000000002';
-const L = 'bbbbbbbb-0000-4000-8000-000000000003';
-
-async function setup() {
-  const clock = { at: new Date('2026-12-15T12:00:00.000Z') };
-  const d1 = await contentFixture();
-  const pilot = validateBatch(JSON.parse(readFileSync('docs/evidence/2026-11-16-nmc-physiology-concept-batch-v3.json', 'utf8')));
-  const deps = { db: d1, allowedOrigins: allowedOriginSet(''), now: () => clock.at, authenticate: async () => ({ userId: ADMIN, aal: 'aal2', enrollmentRecommended: false }),
-    foundationData: async () => ({ pack: { objectives: [] } }), nmcBatch: async () => ({ batch: pilot, sha256: 'f'.repeat(64), isRevision: false }) };
-  const owner = async (method, path, body) => { const r = await handleContentRequest(new Request(`https://w.example/functions/v1/owner-api${path}`, { method, headers: { 'content-type': 'application/json', authorization: 'Bearer t' }, body: body === undefined ? undefined : JSON.stringify(body) }), deps); return { status: r.status, body: await r.json() }; };
-  const as = (user) => async (method, path, body) => {
-    const r = await handleStudyRequest(new Request(`https://w.example/functions/v1/study-api${path}`, { method, headers: { 'content-type': 'application/json', authorization: 'Bearer t' }, body: body === undefined ? undefined : JSON.stringify(body) }),
-      { db: d1, allowedOrigins: studyOriginSet(''), now: () => clock.at, authenticate: async () => ({ userId: user }) });
-    return { status: r.status, body: await r.json() };
-  };
-  const concepts = [{ conceptKey: 'nmc-concept:' + '0'.padStart(16, 'b'), existingConceptId: null, document: { label: 'Review concept', aliases: [], classification: { subjects: ['anaesthesia'], systems: ['general'], organs: [], domains: ['normal-function'], tasks: ['mechanism'] }, sourceEvidence: 'Synthetic source', changeReason: 'Synthetic test' }, linkedCodes: [], reviewFlags: [] }];
-  const batch = { schemaVersion: 1, batchId: 'recalled-review-v1', subjectId: 'physiology', counts: { concepts: 1, newConcepts: 1, reusedAcceptedIdentities: 0, objectives: 0 }, learnerActivation: false, clinicalApproval: false, concepts, objectives: [] };
-  await owner('POST', '/nmc-preview/staged-batches', { batch });
-  const [c] = (await owner('POST', '/nmc-preview/batch-accept', { batchId: batch.batchId, requestId: crypto.randomUUID(), reviewNotes: 'Owner reviewed identity and classification for this synthetic test.', attested: true })).body.receipts.map((r) => r.conceptId);
-  const doc = (id, guideline) => sampleDoc({ id, explanationSource: { kind: 'owner-written' }, questionImages: [], concepts: [{ conceptId: c, role: 'primary', fit: 'exact', testedPoint: null }],
-    enrichment: { ...sampleDoc().enrichment, guidelineDependent: guideline } });
-  const qs = [doc('UPYQ-1111111111aaaaaaaaaa', false), doc('UPYQ-2222222222bbbbbbbbbb', false), doc('UPYQ-3333333333cccccccccc', true)];
-  await owner('POST', '/nmc-preview/recalled-questions', { source: 'review v1', questions: qs });
-  await owner('POST', '/nmc-preview/recalled-questions/promote', {});
-  return { d1, clock, owner, as, v: qs.map((q) => q.id + '@1') };
-}
+import { setup, ADMIN, R1, R2, L } from './helpers/recalled-review-setup.js';
 
 test('ADR-249: blind review by two reviewers, flags block release until the owner keeps the key', async () => {
   const { d1, owner, as, v: [v1, v2, v3] } = await setup();
@@ -64,7 +31,8 @@ test('ADR-249: blind review by two reviewers, flags block release until the owne
 
   const right = (await r1('POST', '/reviewer/answer', { assignmentId: a1.assignmentId, optionId: 'a', confidence: 3 })).body;
   assert.deepEqual([right.matched, right.answerOptionId, right.needsVerdict], [true, 'a', false]);
-  assert.equal((await r1('POST', '/reviewer/answer', { assignmentId: a1.assignmentId, optionId: 'b', confidence: 1 })).status, 409, 'a saved answer never changes');
+  const repeat = await r1('POST', '/reviewer/answer', { assignmentId: a1.assignmentId, optionId: 'b', confidence: 1 });
+  assert.deepEqual([repeat.status, repeat.body.chosenOptionId, repeat.body.alreadySaved], [200, 'a', true], 'a repeat Save returns the saved answer, which never changes (ADR-251)');
   assert.equal((await r1('POST', '/reviewer/answer', { assignmentId: a3.assignmentId, optionId: 'z', confidence: 2 })).status, 400);
   const wrong = (await r1('POST', '/reviewer/answer', { assignmentId: a3.assignmentId, optionId: 'b', confidence: 3 })).body;
   assert.deepEqual([wrong.matched, wrong.needsVerdict], [false, true]);
@@ -73,7 +41,8 @@ test('ADR-249: blind review by two reviewers, flags block release until the owne
   assert.equal((await r1('POST', '/reviewer/verdict', { assignmentId: a3.assignmentId, verdict: 'key_wrong' })).body.error, 'recalled_review_source_required');
   assert.equal((await r1('POST', '/reviewer/verdict', { assignmentId: a1.assignmentId, verdict: 'key_wrong', source: 'Miller 9e' })).body.error, 'recalled_review_no_verdict_needed');
   assert.equal((await r1('POST', '/reviewer/verdict', { assignmentId: a3.assignmentId, verdict: 'key_wrong', source: 'Miller 9e, ch 20', comment: 'Guideline changed' })).status, 200);
-  assert.deepEqual((await r1('GET', '/reviewer/queue')).body, { contractId: 'recalled-reviewer-queue-v1', done: 2, open: 0, items: [] });
+  const emptyQ = (await r1('GET', '/reviewer/queue')).body;
+  assert.deepEqual([emptyQ.done, emptyQ.open, emptyQ.items, emptyQ.sources], [2, 0, [], ['Miller 9e, ch 20']]);
 
   const q2 = (await r2('GET', '/reviewer/queue')).body.items;
   assert.equal((await r2('POST', '/reviewer/answer', { assignmentId: a1.assignmentId, optionId: 'a', confidence: 3 })).status, 404, "a reviewer cannot answer someone else's question");

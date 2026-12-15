@@ -17,7 +17,7 @@ import { readCatalog } from '../adapters/d1-catalog.js';
 import { restRow } from '../adapters/d1-owner.js';
 import { pgJsonbText, parsePgJson } from '../domain/pg-jsonb.js';
 import { quotaBucketForRoute } from '../domain/access-protection.js';
-import { reviewerMe, agree as reviewerAgree, reviewerQueue, submitAnswer as reviewerAnswer, submitVerdict as reviewerVerdict, reviewerMayViewImage, RecalledReviewError } from '../adapters/d1-recalled-review.js';
+import { reviewerMe, agree as reviewerAgree, reviewerQueue, reviewerHistory, reviewerReportTarget, submitAnswer as reviewerAnswer, submitVerdict as reviewerVerdict, reviewerMayViewImage, RecalledReviewError } from '../adapters/d1-recalled-review.js';
 import { embedWatermark, watermarkCode } from '../domain/content-watermark.js';
 import { buildSessionSummary } from '../../supabase/functions/study-api/_shared/session-summary.js';
 import { buildCanonicalPostAnswerTeaching } from '../../supabase/functions/study-api/_shared/post-answer-teaching.js';
@@ -1101,7 +1101,34 @@ export async function handleStudyRequest(request, deps) {
         }
       };
       if (request.method === 'GET' && path === '/reviewer/me') return await reviewerCall(() => reviewerMe(db, learner));
-      if (request.method === 'GET' && path === '/reviewer/queue') { if (url.search) fail(400, 'query_not_supported'); return await reviewerCall(() => reviewerQueue(db, { userId: learner, now: now() })); }
+      // ADR-251: question stems carry the reviewer's invisible trace mark (ADR-143), so a leaked unreleased question
+      // can be traced to the account that saw it.
+      const mark = async (items) => { const code = await watermarkCode(learner, deps.watermarkSalt || 'medretica-watermark-v1'); return items.map((x) => ({ ...x, stem: embedWatermark(x.stem, code) })); };
+      if (request.method === 'GET' && path === '/reviewer/queue') {
+        if (url.search) fail(400, 'query_not_supported');
+        return await reviewerCall(async () => { const q = await reviewerQueue(db, { userId: learner, now: now() }); return { ...q, items: await mark(q.items) }; });
+      }
+      if (request.method === 'GET' && path === '/reviewer/history') {
+        if (url.search) fail(400, 'query_not_supported');
+        return await reviewerCall(async () => { const h = await reviewerHistory(db, { userId: learner }); return { ...h, items: await mark(h.items) }; });
+      }
+      // ADR-251: "Report another problem" on an assigned question goes into the existing content reports (ADR-200).
+      if (request.method === 'POST' && path === '/reviewer/report') {
+        const body = await jsonBody(request, 8192);
+        const keys = Object.keys(body ?? {});
+        if (!keys.includes('assignmentId') || !keys.includes('reportKind') || keys.some((k) => !['assignmentId', 'details', 'reportKind'].includes(k))) fail(400, 'recalled_review_invalid');
+        if (!['incorrect', 'outdated', 'ambiguous', 'missing_context', 'other'].includes(body.reportKind)) fail(400, 'recalled_review_invalid');
+        const details = typeof body.details === 'string' && body.details.trim() ? body.details.trim() : null;
+        if (body.details !== undefined && body.details !== null && typeof body.details !== 'string') fail(400, 'recalled_review_invalid');
+        if (details && details.length > 4000) fail(400, 'recalled_review_invalid');
+        return await reviewerCall(async () => {
+          const target = await reviewerReportTarget(db, { userId: learner, assignmentId: body.assignmentId });
+          const data = await reportContentIssue(db, { learner, conceptId: target.conceptId, targetType: 'question_version', targetId: target.questionVersionId, reportKind: body.reportKind,
+            details, correctionAnnotationId: null, shareCorrection: false, now: now(), includeAdminPreview: true });
+          if (data?.error) fail(data.error === 'learner_content_report_already_submitted' ? 409 : 400, data.error);
+          return { contractId: 'recalled-reviewer-report-v1', reportId: data.reportId ?? data.id ?? null, questionVersionId: target.questionVersionId };
+        });
+      }
       if (request.method === 'POST' && path === '/reviewer/agree') {
         const body = await jsonBody(request, 1024);
         if (Object.keys(body).sort().join() !== 'consentCertificate,consentName') fail(400, 'recalled_reviewer_agree_invalid');
