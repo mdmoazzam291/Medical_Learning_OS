@@ -1,6 +1,6 @@
 # AI handoff — current state
 
-Checked: 2026-12-15T19:45Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
+Checked: 2026-12-15T20:50Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
 ## Owner standing instructions
 - **No-git rule (from 2026-11-25) lifted for landing the NMC work** on the owner's go-ahead 2026-12-03 18:27 IST ("Ok do recommend work if safe"): commit, push and a PR only; merging and deploying still need the owner. Checkpoint `54cb4eb` on `feat/nmc-prerequisite-phase-review`; landing branch `feat/nmc-foundation-landing` merges it into `main` `1a7e9ce`. Registry @38 (3,096 objectives, 1,730 concepts). Split identities accepted in production before the 28 Nov D1 copy: Surgery 74, Paediatrics 30, Medicine/OBG/Microbiology/Psychiatry/Community 47, round-2 29, Anaesthesiology 6.
@@ -12,11 +12,12 @@ Checked: 2026-12-15T19:45Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 - Low-risk merge rule (ADR-224, owner 2026-12-13; in force only once its pull request is merged): a pull request touching only `web/*.css`, `docs/**`, or tests and browser checks for those files may be merged by an agent after CI passes, a review comment ending "Reviewed: OK to merge" from a Claude session that did not write it, and the owner's standing approval for that brief. Not low-risk: new or changed ADRs, owner standing instructions, content contracts, continuity, product principles, `docs/workflows/`, and pull requests that only change checks. Everything else needs the owner's go-ahead naming the pull request.
 
-## Active task — reviewer follow-ups in one PR (2026-12-16, Claude)
-- Checked 2026-12-15T19:50Z. Owner (01:09 IST 16 Dec): "Create pr now until i gave you more edits or modification then in one pr": one open PR on `feat/explanation-unclear-reason` from `main` `bb4e30a`; add the owner's next edits to it; no merge until the owner says so.
-- PR #652 (draft). In it so far: ADR-253 (unclear explanation needs a reason; migration `0021_explanation_unclear_reason.sql`, not applied: apply on the owner's go-ahead before merging) and ADR-254 (bulk withdraw/extend/reassign of open questions; questions by category; assign by category; no migration).
-- Parked for later (owner 01:33 IST 16 Dec, "Keep it for future"): difficulty from learners' first answers, source book/chapter at intake, possible duplicates. Built and tested on branch `park/recalled-categories-extras` (`b300cee`, ADR-255 text there); reverted from #652. Renumber its ADR when it is picked up.
-- Owner 01:33 IST 16 Dec "Release and merge": apply 0021 to production D1, mark #652 ready, merge after CI. Next free ADR: ADR-255.
+## Done — reviewer follow-ups (2026-12-16, Claude; #652 merged `36f785d`; 0021 applied)
+- Checked 2026-12-15T20:50Z. Owner "Release and merge" (01:33 IST 16 Dec). ADR-253 (unclear explanation needs a reason) and ADR-254 (bulk withdraw/extend/reassign; questions by category; assign by category).
+- Migration `0021_explanation_unclear_reason.sql` applied to production D1 by the agent before the merge; verified columns `issues` and `note`, the existing rating row and both append-only triggers unchanged.
+- CI caught `current.dispose is not a function` when leaving Admin › Reviewers: `mountRecalledCategories` returned nothing. Fixed (`73948ed`, test in `tests/reviewer-categories.test.js`) before merging. Workers Builds deployed it; live file checked.
+- Parked (owner "Keep it for future"): difficulty from learners' first answers, source book/chapter at intake, possible duplicates. Built and tested on branch `park/recalled-categories-extras` (`b300cee`; its ADR is numbered ADR-255 there, renumber when picked up).
+- Not verified: signed-in Admin and reviewer screens in production. Next free ADR: ADR-255.
 
 ## Done — Founding Reviewer features (2026-12-15, Claude; #650 merged `30841fc`, #651 merged `bb4e30a`; 0020 applied)
 - Checked 2026-12-15T18:45Z. Owner "Yes i approve and build all this" (23:31 IST). ADR-251, branch `feat/reviewer-features` from `main` `dd70b55` (#649 merged). Design in the claude.ai Project: `claude/reviewer-features-design-v2.md`.
