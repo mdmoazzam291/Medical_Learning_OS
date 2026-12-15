@@ -164,6 +164,7 @@ function dashboardMarkup(data) {
     </section>
 
     <section id="admin-questions" class="panel" data-admin-panel="questions" hidden aria-label="Questions">
+      <section id="owner-recalled-categories" class="concept-editor" aria-label="Questions by category"></section>
       <section id="owner-recalled-pilot" class="concept-editor" aria-label="Recalled questions pilot"></section>
     </section>
 

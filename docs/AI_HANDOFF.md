@@ -12,7 +12,13 @@ Checked: 2026-12-15T19:45Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 - Low-risk merge rule (ADR-224, owner 2026-12-13; in force only once its pull request is merged): a pull request touching only `web/*.css`, `docs/**`, or tests and browser checks for those files may be merged by an agent after CI passes, a review comment ending "Reviewed: OK to merge" from a Claude session that did not write it, and the owner's standing approval for that brief. Not low-risk: new or changed ADRs, owner standing instructions, content contracts, continuity, product principles, `docs/workflows/`, and pull requests that only change checks. Everything else needs the owner's go-ahead naming the pull request.
 
-## Active task — Founding Reviewer features (2026-12-15, Claude; #650 merged `30841fc`, #651 open)
+## Active task — reviewer follow-ups in one PR (2026-12-16, Claude)
+- Checked 2026-12-15T19:50Z. Owner (01:09 IST 16 Dec): "Create pr now until i gave you more edits or modification then in one pr": one open PR on `feat/explanation-unclear-reason` from `main` `bb4e30a`; add the owner's next edits to it; no merge until the owner says so.
+- PR #652 (draft). In it so far: ADR-253 (unclear explanation needs a reason; migration `0021_explanation_unclear_reason.sql`, not applied: apply on the owner's go-ahead before merging) and ADR-254 (bulk withdraw/extend/reassign of open questions; questions by category; assign by category; no migration).
+- Parked for later (owner 01:33 IST 16 Dec, "Keep it for future"): difficulty from learners' first answers, source book/chapter at intake, possible duplicates. Built and tested on branch `park/recalled-categories-extras` (`b300cee`, ADR-255 text there); reverted from #652. Renumber its ADR when it is picked up.
+- Owner 01:33 IST 16 Dec "Release and merge": apply 0021 to production D1, mark #652 ready, merge after CI. Next free ADR: ADR-255.
+
+## Done — Founding Reviewer features (2026-12-15, Claude; #650 merged `30841fc`, #651 merged `bb4e30a`; 0020 applied)
 - Checked 2026-12-15T18:45Z. Owner "Yes i approve and build all this" (23:31 IST). ADR-251, branch `feat/reviewer-features` from `main` `dd70b55` (#649 merged). Design in the claude.ai Project: `claude/reviewer-features-design-v2.md`.
 - PR B (migration 0020: can't judge, withdraw/reassign/extend, structured source, level change, away-until, time on question, explanation rating) goes on a branch stacked on this one; migration needs the owner's go-ahead before it is applied, and must be applied before that PR is merged.
 - PR A is #650. PR B (ADR-252) is on `feat/reviewer-features-b`, based on `feat/reviewer-features`; migration `0020_recalled_review_more.sql` is in it, not applied.

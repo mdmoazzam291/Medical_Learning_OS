@@ -60,3 +60,14 @@ test("ADR-252: can't judge, source in parts, explanation rating, last answer and
   assert.match(page, /Paused until 31 Dec[\s\S]*data-away-clear/);
   assert.match(pageMarkup({ phase: 'work', tab: 'work', queue, me: {} }), /Taking a break\?[\s\S]*data-away-date/);
 });
+
+test('ADR-253: Unclear opens the "what is wrong" form', async () => {
+  const { rateMarkup } = await import('../web/reviewer-view.js');
+  const form = rateMarkup(7, {}, { id: 7, issues: ['confusing'], note: 'Too <long>', error: 'Tick at least one problem or say what is wrong.' });
+  assert.match(form, /What is wrong with the explanation\?/);
+  assert.equal((form.match(/data-unclear-issue/g) || []).length, 5);
+  assert.match(form, /value="confusing" checked/);
+  assert.match(form, /Too &lt;long&gt;<\/textarea>/);
+  assert.match(form, /role="alert">Tick at least one problem/);
+  assert.match(rateMarkup(7, {}, { id: 8 }), /data-rate="unclear" data-rate-id="7"/, 'the form opens only for its own question');
+});

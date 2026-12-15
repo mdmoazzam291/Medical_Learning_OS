@@ -5,6 +5,9 @@
 // ADR-252: level, away-until, time to answer, can't-judge and unclear-explanation counts; extend, withdraw or reassign
 // overdue work.
 import { statusToken } from './admin-today-view.js';
+import { WORDS } from './recalled-categories-view.js';
+// ADR-254: assign by category (subject, image, guideline-dependent, task type); withdraw, extend or reassign open
+// questions in bulk from a reviewer's card.
 
 const e = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -49,6 +52,7 @@ function cardMarkup(r, overdueByName) {
     '<p class="rv-counts">' + e(counts) + '</p>' +
     '<p class="rv-actions"><button type="button" class="secondary" data-rv-copy="reminder" data-rv-user="' + e(r.userId) + '"' + (nextDue ? ' data-rv-due="' + e(nextDue) + '"' : '') + '>Copy reminder</button> ' +
       '<button type="button" class="secondary" data-rv-copy="invite" data-rv-user="' + e(r.userId) + '">Copy invite</button> ' +
+      (n(r.open) ? '<button type="button" class="secondary" data-rv-manage="' + e(r.userId) + '">Manage open questions (' + e(r.open) + ')</button> ' : '') +
       '<button type="button" class="text-button" data-rv-toggle="' + e(r.userId) + '" data-active="' + (r.active ? '1' : '0') + '">' + (r.active ? 'Turn off' : 'Turn on') + '</button>' +
       (r.verified ? '' : ' <button type="button" class="text-button" data-rv-verify="' + e(r.userId) + '">Mark verified</button>') +
       ' <label class="rv-level">Level <select data-rv-level="' + e(r.userId) + '">' + ['L1', 'L2', 'L3', 'L4'].map((l) => '<option' + (r.level === l ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></label></p></li>';
@@ -61,6 +65,37 @@ function aiMarkup(ai) {
   return '<div class="owner-table-wrap"><table class="owner-table rv-ai"><thead><tr><th scope="col">Intake AI check</th><th scope="col">Agreed</th><th scope="col">Guessed</th><th scope="col">Was wrong</th><th scope="col">Key is wrong</th><th scope="col">Unsure</th><th scope="col">Verdict awaited</th></tr></thead><tbody>' +
     keys.map((k) => { const x = ai[k]; return '<tr><th scope="row">' + e(AI_WORD[k] || k) + '</th><td>' + [x.agrees, x.guessed, x.reviewer_wrong, x.key_wrong, x.unsure, x.awaiting_verdict].map((v) => e(n(v))).join('</td><td>') + '</td></tr>'; }).join('') +
     '</tbody></table></div><p class="muted">Counts per reviewer answer. When reviewers find wrong keys the AI passed, the AI check cannot yet be trusted to sort questions on its own.</p>';
+}
+
+const opt = (v, t, sel) => '<option value="' + e(v) + '"' + (sel === v ? ' selected' : '') + '>' + e(t) + '</option>';
+export function filterControls(state) {
+  const f = state.filter || {}, subjects = (state.categories?.subjects || []).map((x) => x.subject);
+  return '<div class="rv-filters" role="group" aria-label="Which questions to assign">' +
+    '<label>Subject <select data-rv-filter="subject">' + opt('', 'All subjects', f.subject ?? '') + subjects.map((x) => opt(x, x, f.subject)).join('') + '</select></label>' +
+    '<label>Image <select data-rv-filter="image">' + opt('', 'With or without', f.image ?? '') + opt('with', 'With image', f.image) + opt('without', 'Without image', f.image) + '</select></label>' +
+    '<label>Task type <select data-rv-filter="taskType">' + opt('', 'Any', f.taskType ?? '') + Object.entries(WORDS.taskType).filter(([k]) => k !== 'not_set').map(([k, t]) => opt(k, t, f.taskType)).join('') + '</select></label>' +
+    '<label class="rv-check"><input type="checkbox" data-rv-filter="guideline"' + (f.guideline ? ' checked' : '') + '> Guideline-dependent only</label></div>';
+}
+export function manageMarkup(m, reviewers) {
+  if (!m) return '';
+  const who = reviewers.find((r) => r.userId === m.userId);
+  if (!m.items) return '<section class="rv-manage" aria-label="Open questions"><p class="muted" role="status">Loading open questions…</p></section>';
+  const shown = m.items.filter((x) => (!m.subject || x.subject === m.subject) && (!m.image || (m.image === 'with') === x.image));
+  const subjects = [...new Set(m.items.map((x) => x.subject).filter(Boolean))];
+  const others = reviewers.filter((r) => r.active && r.userId !== m.userId);
+  const chosen = shown.filter((x) => m.selected.includes(x.assignmentId)).length;
+  return '<section class="rv-manage" aria-labelledby="rv-manage-title"><h3 id="rv-manage-title">Open questions: ' + e(who?.displayName || '') + '</h3>' +
+    '<p class="muted">Not answered yet. Withdrawn questions leave the reviewer’s list and can be assigned to someone else. Answered questions cannot be withdrawn.</p>' +
+    '<div class="rv-filters"><label>Subject <select data-rv-mfilter="subject">' + opt('', 'All', m.subject ?? '') + subjects.map((x) => opt(x, x, m.subject)).join('') + '</select></label>' +
+    '<label>Image <select data-rv-mfilter="image">' + opt('', 'With or without', m.image ?? '') + opt('with', 'With image', m.image) + opt('without', 'Without image', m.image) + '</select></label>' +
+    '<label class="rv-check"><input type="checkbox" data-rv-mall' + (shown.length && chosen === shown.length ? ' checked' : '') + '> Select all shown (' + e(shown.length) + ')</label></div>' +
+    (shown.length ? '<ul class="rv-manage-list">' + shown.map((x) => '<li><label class="rv-check"><input type="checkbox" data-rv-mpick="' + e(x.assignmentId) + '"' + (m.selected.includes(x.assignmentId) ? ' checked' : '') + '> <span><span class="muted">' +
+      e([x.subject, x.label, x.image ? 'image' : '', x.doubleCheck ? 'to every reviewer' : '', 'due ' + day(x.dueAt)].filter(Boolean).join(' · ')) + '</span><br>' + e(x.stem) + '</span></label></li>').join('') + '</ul>'
+      : '<p>No open questions match.</p>') +
+    '<p class="rv-actions"><span>' + e(chosen) + ' selected</span> <button type="button" data-rv-bulk="withdraw"' + (chosen ? '' : ' aria-disabled="true"') + '>Withdraw</button> ' +
+      '<button type="button" class="secondary" data-rv-bulk="extend"' + (chosen ? '' : ' aria-disabled="true"') + '>Give 3 more days</button>' +
+      (others.length ? ' <label>Reassign to <select data-rv-bulk-to>' + others.map((r) => opt(r.userId, r.displayName, '')).join('') + '</select></label> <button type="button" class="secondary" data-rv-bulk="reassign"' + (chosen ? '' : ' aria-disabled="true"') + '>Reassign</button>' : '') +
+      ' <button type="button" class="text-button" data-rv-manage-close>Close</button></p></section>';
 }
 
 function addDialog(state) {
@@ -91,8 +126,10 @@ export function reviewersAdminMarkup(state) {
     '<ol class="rv-pipeline" aria-label="Review pipeline for questions in Admin preview">' + stages.map(([label, value]) => '<li><span>' + e(label) + '</span><strong>' + e(n(value)) + '</strong></li>').join('') + '</ol>' +
     (list.length ? '<ul class="card-grid rv-cards">' + list.map((r) => cardMarkup(r, nextDue)).join('') + '</ul>'
       : '<div class="state-block state-block-empty"><h3>Add your first reviewer</h3><p>Ask them to create a Medretica account, then add them here by email.</p></div>') +
+    manageMarkup(state.manage, list) +
     '<section class="rv-assign" aria-labelledby="rv-assign-title"><h3 id="rv-assign-title">Assign questions</h3>' +
       '<p class="muted">Assigns current preview questions not yet assigned. Guideline-dependent ones go to every active reviewer; the rest go to whoever has the fewest waiting. An edited question goes to a reviewer who has not seen its key.</p>' +
+      filterControls(state) +
       '<p class="rv-assign-row"><label>Due in <input type="number" min="1" max="30" value="' + e(state.dueDays ?? 7) + '" data-rv-due> days</label> ' +
       '<button type="button" class="secondary" data-rv-preview>Preview</button>' +
       (pre ? ' <button type="button" data-rv-assign' + (pre.questions ? '' : ' disabled') + '>Assign ' + e(pre.questions) + '</button>' : '') + '</p>' +
@@ -119,8 +156,16 @@ async function copy(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
 }
 
-export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview, changeAssignment = null }) {
-  let state = { reviewers: null, overview: null, message: '', busy: false, preview: null, dueDays: 7, addOpen: false, addError: '', copyFallback: '' };
+export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview, changeAssignment = null, categories = null, openAssignments = null, changeAssignments = null }) {
+  let state = { reviewers: null, overview: null, message: '', busy: false, preview: null, dueDays: 7, addOpen: false, addError: '', copyFallback: '', filter: {}, categories: null, manage: null };
+  const activeFilter = () => { const f = {}; for (const [k, v] of Object.entries(state.filter)) if (v !== '' && v !== false && v != null) f[k] = v; return Object.keys(f).length ? f : null; };
+  if (categories) categories().then((c) => { state.categories = c; render(); }, () => {});
+  async function openManage(userId) {
+    state.manage = { userId, items: null, selected: [], subject: '', image: '' }; render();
+    try { const r = await openAssignments(userId); if (state.manage?.userId === userId) state.manage.items = r.items || []; }
+    catch (err) { state.manage = null; state.message = 'Could not load open questions (' + (err?.code || 'error') + ').'; }
+    render();
+  }
   const render = () => { root.innerHTML = reviewersAdminMarkup(state); if (state.addOpen) root.querySelector('[data-rv-id]')?.focus(); };
   async function load(message = state.message) {
     try { const r = await reviewers(); state = { ...state, reviewers: Array.isArray(r?.reviewers) ? r.reviewers : [], overview: r?.overview ?? null, message }; }
@@ -168,6 +213,25 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     }
     const tog = ev.target.closest('[data-rv-toggle]');
     if (tog) return act(() => setReviewer({ userId: tog.getAttribute('data-rv-toggle'), active: tog.getAttribute('data-active') !== '1' }), (r) => r.displayName + (r.active ? ' turned on.' : ' turned off.'));
+    const mg = ev.target.closest('[data-rv-manage]');
+    if (mg && openAssignments) return openManage(mg.getAttribute('data-rv-manage'));
+    if (ev.target.closest('[data-rv-manage-close]')) { state.manage = null; return render(); }
+    const bulk = ev.target.closest('[data-rv-bulk]');
+    if (bulk && changeAssignments && state.manage) {
+      const m = state.manage, action = bulk.getAttribute('data-rv-bulk');
+      const shown = new Set(m.items.filter((x) => (!m.subject || x.subject === m.subject) && (!m.image || (m.image === 'with') === x.image)).map((x) => x.assignmentId));
+      const ids = m.selected.filter((x) => shown.has(x));
+      if (!ids.length) { state.message = 'Tick the questions first.'; return render(); }
+      const toUserId = action === 'reassign' ? root.querySelector('[data-rv-bulk-to]')?.value : null;
+      if (state.busy) return; state.busy = true;
+      try {
+        const r = await changeAssignments({ assignmentIds: ids, action, ...(action === 'withdraw' ? {} : { dueDays: 3 }), ...(toUserId ? { toUserId } : {}) });
+        state.busy = false;
+        const word = action === 'withdraw' ? 'Withdrew' : action === 'extend' ? 'Gave 3 more days on' : 'Reassigned';
+        const msg = word + ' ' + r.changed.length + ' question' + (r.changed.length === 1 ? '' : 's') + (r.refused.length ? '; ' + r.refused.length + ' could not be changed (already answered, or the new reviewer had it).' : '.');
+        await load(msg); return openManage(m.userId);
+      } catch (err) { state.busy = false; state.message = 'Not saved: ' + (err?.code || err?.message || 'error'); return render(); }
+    }
     const ch = ev.target.closest('[data-rv-change]');
     if (ch && changeAssignment) {
       const assignmentId = Number(ch.getAttribute('data-rv-assignment')), action = ch.getAttribute('data-rv-change');
@@ -180,16 +244,27 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     if (ev.target.closest('[data-rv-preview]')) {
       const days = dueDays();
       if (state.busy) return; state.busy = true;
-      try { state.preview = await assignReview(days, true); state.dueDays = days; state.message = ''; }
+      try { state.preview = await assignReview(days, true, activeFilter()); state.dueDays = days; state.message = ''; }
       catch (err) { state.message = 'Could not preview: ' + (err?.code === 'recalled_assign_no_reviewers' ? 'turn on at least one reviewer first.' : (err?.code || err?.message || 'error')); state.preview = null; }
       state.busy = false; return render();
     }
     if (ev.target.closest('[data-rv-assign]')) {
       const days = state.dueDays;
-      return act(async () => { const r = await assignReview(days); state.preview = null; return r; }, (r) => 'Assigned ' + r.questions + ' questions (' + r.doubleChecked + ' to every reviewer).');
+      return act(async () => { const r = await assignReview(days, false, activeFilter()); state.preview = null; return r; }, (r) => 'Assigned ' + r.questions + ' questions (' + r.doubleChecked + ' to every reviewer).');
     }
   };
   const change = (ev) => {
+    const fl = ev.target.closest('[data-rv-filter]');
+    if (fl) { const k = fl.getAttribute('data-rv-filter'); state.filter = { ...state.filter, [k]: fl.type === 'checkbox' ? fl.checked : fl.value }; state.preview = null; return render(); }
+    const mf = ev.target.closest('[data-rv-mfilter]');
+    if (mf && state.manage) { state.manage = { ...state.manage, [mf.getAttribute('data-rv-mfilter')]: mf.value }; return render(); }
+    const pick = ev.target.closest('[data-rv-mpick]');
+    if (pick && state.manage) { const id = Number(pick.getAttribute('data-rv-mpick')); const sel = new Set(state.manage.selected); if (pick.checked) sel.add(id); else sel.delete(id); state.manage = { ...state.manage, selected: [...sel] }; return render(); }
+    if (ev.target.closest('[data-rv-mall]') && state.manage) {
+      const m = state.manage, shown = m.items.filter((x) => (!m.subject || x.subject === m.subject) && (!m.image || (m.image === 'with') === x.image)).map((x) => x.assignmentId);
+      state.manage = { ...m, selected: ev.target.checked ? [...new Set([...m.selected, ...shown])] : m.selected.filter((x) => !shown.includes(x)) };
+      return render();
+    }
     const lv = ev.target.closest('[data-rv-level]');
     if (lv) act(() => setReviewer({ userId: lv.getAttribute('data-rv-level'), level: lv.value }), (r) => r.displayName + ' is now ' + r.level + '.');
   };

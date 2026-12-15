@@ -2651,3 +2651,17 @@ Owner, 15 December 2026 (23:31 IST): "Yes i approve and build all this". Follows
 - **Level** L1–L4 is set from the reviewer card (logged). **Away until** a date, set by the reviewer (or the owner): no new assignments until the day after.
 - **Time on question**: seconds from first showing to the saved answer (server clock); the card shows the median and how many answers took under 15 seconds.
 - Checks: `tests/reviewer-features-b.test.js`, additions in `tests/reviewer-view.test.js` and `tests/reviewers-admin.test.js`.
+
+## ADR-253 — An unclear explanation needs a reason (16 December 2026)
+Owner, 16 December 2026 (01:08 IST): "When reviewer looking at explanations there must be a way that the reviewer mentions whats wrong when un clear explanation". Amends ADR-252. Migration `0021_explanation_unclear_reason.sql` (two columns on `recalled_review_explanation_ratings`: `issues` JSON list, `note`) must be applied to production D1, on the owner's go-ahead, before the pull request is merged; merging needs the owner's go-ahead naming it.
+- Tapping **Unclear** opens "What is wrong with the explanation?": five problems to tick (doesn't explain why the key is right; doesn't explain why the other options are wrong; wrong or out of date; confusing or too long; missing a value, image or reference) and a note. At least one tick or a note is required (`recalled_review_explanation_reason_required`). A "clear" rating carries no reason. A saved rating never changes.
+- The owner sees the reason with that reviewer's result in Admin › Questions ("explanation unclear: …").
+- Checks: added to `tests/reviewer-features-b.test.js` and `tests/reviewer-view.test.js`.
+
+## ADR-254 — Withdraw open questions in bulk; questions by category (16 December 2026)
+Owner, 16 December 2026 (01:20 IST): withdraw some of a reviewer's assigned questions that are not reviewed yet; after the AI intake, categorise questions by subject, then image-based and non-image, "or suggest what more to add". Amends ADR-251 and ADR-252. No migration. Same pull request as ADR-253; merging needs the owner's go-ahead naming it.
+- **Bulk manage:** each reviewer card has "Manage open questions (N)": their unanswered questions on current versions, filtered by subject and image, with tick boxes and "Select all shown"; Withdraw, Give 3 more days, or Reassign to another active reviewer. Each question is changed on its own: answered ones and ones the new reviewer already had are refused and counted. Withdrawn questions leave the reviewer's list; the next Assign gives them to someone who has not had them. Routes: `GET /nmc-preview/recalled-reviewers/open?reviewer=`, `POST /nmc-preview/recalled-questions/assignments` (up to 200).
+- **Categories** (Admin › Questions, "Questions by category"), from what the intake already stores: subject → with image / without image; each group shows in practice vs held out, guideline-dependent, AI key check, task type, exam and year, and review stage (not moved to Study, not assigned, with reviewers, needs you, reviewed, released). Route `GET /nmc-preview/recalled-questions/categories`.
+- **Assign by category:** subject, with or without image, task type, guideline-dependent only; Preview shows the count for that category.
+- Suggested but not built (need data the intake does not store): difficulty (from learner answers once released), source book or chapter, duplicate or near-duplicate questions.
+- Checks: `tests/reviewer-categories.test.js`, additions in `tests/reviewers-admin.test.js`.

@@ -63,3 +63,34 @@ test('ADR-252: reviewer card shows level, away, timing; overdue work can be exte
   assert.match(html, /data-rv-change="extend" data-rv-assignment="9"/);
   assert.match(html, /data-rv-to="9"><option value="u2">Dr B<\/option><\/select>/, 'reassign offers only other active reviewers');
 });
+
+test('ADR-254: category filters for assigning, bulk manage panel, categories view', async () => {
+  const { filterControls, manageMarkup } = await import('../web/reviewers-admin.js');
+  const { categoriesMarkup } = await import('../web/recalled-categories-view.js');
+  const f = filterControls({ filter: { subject: 'Anaesthesia', image: 'with', guideline: true }, categories: { subjects: [{ subject: 'Anaesthesia' }, { subject: 'Pharmacology <x>' }] } });
+  assert.match(f, /<option value="Anaesthesia" selected>Anaesthesia/);
+  assert.match(f, /Pharmacology &lt;x&gt;/);
+  assert.match(f, /<option value="with" selected>With image/);
+  assert.match(f, /data-rv-filter="guideline" checked/);
+  const reviewers = [{ userId: 'u1', displayName: 'Dr A', active: true }, { userId: 'u2', displayName: 'Dr B', active: true }, { userId: 'u3', displayName: 'Dr C', active: false }];
+  const items = [{ assignmentId: 1, subject: 'Anaesthesia', label: 'T', image: true, doubleCheck: false, dueAt: '2026-12-20T00:00:00Z', stem: 'S <1>' },
+    { assignmentId: 2, subject: 'Pharmacology', label: 'T', image: false, doubleCheck: true, dueAt: '2026-12-20T00:00:00Z', stem: 'S2' }];
+  const m = manageMarkup({ userId: 'u1', items, selected: [1], subject: '', image: 'with' }, reviewers);
+  assert.match(m, /Open questions: Dr A/);
+  assert.match(m, /Select all shown \(1\)/);
+  assert.match(m, /data-rv-mpick="1" checked/);
+  assert.doesNotMatch(m, /data-rv-mpick="2"/, 'the image filter hides the question without an image');
+  assert.match(m, /S &lt;1&gt;/);
+  assert.match(m, /1 selected<\/span> <button type="button" data-rv-bulk="withdraw">Withdraw/);
+  assert.match(m, /data-rv-bulk-to><option value="u2">Dr B<\/option><\/select>/, 'reassign offers only other active reviewers');
+  assert.match(manageMarkup({ userId: 'u1', items: null, selected: [] }, reviewers), /Loading open questions/);
+  const g = { total: 2, inPractice: 2, heldOut: 0, guidelineDependent: 1, keyCheck: { agrees: 2 }, taskType: { recall: 1, application: 1 }, exam: { 'INI-CET 2021': 2 }, review: { not_assigned: 2 } };
+  const c = categoriesMarkup({ data: { subjects: [{ subject: 'Anaesthesia', total: 2, withImage: { ...g, total: 0 }, withoutImage: g }] } });
+  assert.match(c, /Anaesthesia <span class="muted">2 questions/);
+  assert.match(c, /With image: 0/);
+  assert.match(c, /Without image: 2<\/summary>/);
+  assert.match(c, /AI agrees with the key<\/span><b>2/);
+  assert.match(c, /INI-CET 2021<\/span><b>2/);
+  assert.match(c, /Not assigned<\/span><b>2/);
+  assert.doesNotMatch(c, /style=/);
+});

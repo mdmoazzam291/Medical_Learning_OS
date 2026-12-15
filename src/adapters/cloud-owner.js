@@ -69,7 +69,11 @@ export function createCloudOwner({ projectUrl, apiUrl = projectUrl, publishableK
     // ADR-249: Founding Reviewers.
     recalledReviewers() { return request('/nmc-preview/recalled-reviewers'); },
     setRecalledReviewer(input) { return request('/nmc-preview/recalled-reviewers', { method: 'POST', body: input }); },
-    assignRecalledReview(dueDays, preview = false) { return request('/nmc-preview/recalled-questions/assign-review', { method: 'POST', body: preview ? { dueDays, preview: true } : { dueDays } }); },
+    assignRecalledReview(dueDays, preview = false, filter = null) { return request('/nmc-preview/recalled-questions/assign-review', { method: 'POST', body: { dueDays, ...(preview ? { preview: true } : {}), ...(filter ? { filter } : {}) } }); },
+    // ADR-254.
+    recalledCategories() { return request('/nmc-preview/recalled-questions/categories'); },
+    openRecalledAssignments(reviewerId) { return request('/nmc-preview/recalled-reviewers/open?reviewer=' + encodeURIComponent(reviewerId)); },
+    changeRecalledAssignments(input) { return request('/nmc-preview/recalled-questions/assignments', { method: 'POST', body: input }); },
     // ADR-252: withdraw, extend or reassign one open assignment.
     changeRecalledAssignment(input) { return request('/nmc-preview/recalled-questions/assignment', { method: 'POST', body: input }); },
     keepRecalledKey(questionVersionId, note) { return request('/nmc-preview/recalled-questions/keep-key', { method: 'POST', body: { questionVersionId, note } }); },
