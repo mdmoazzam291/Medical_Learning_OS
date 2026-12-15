@@ -3,6 +3,7 @@
 // "I was wrong", "key is wrong" or "unsure" with a source. The owner sees each reviewer's result in the release
 // tray; an unresolved "key is wrong" or "unsure" blocks release until the owner keeps the key (with a note) or
 // edits the question (a new version). Reviewers never release, edit questions or see learner data.
+import { similarQuestions, difficultyBand, DIFFICULTY_MIN_LEARNERS } from '../domain/recalled-similarity.js';
 export class RecalledReviewError extends Error { constructor(code) { super(code); this.code = code; } }
 const fail = (code) => { throw new RecalledReviewError(code); };
 
@@ -508,12 +509,22 @@ export async function recalledCategories(db, now = new Date()) {
   const drafts = await all(db, `SELECT d.question_id id, d.subject, d.practice_eligible eligible, json_array_length(d.document, '$.questionImages') imgs,
       json_extract(d.document, '$.enrichment.keyCheck') kc, json_extract(d.document, '$.enrichment.guidelineDependent') gd,
       json_extract(d.document, '$.enrichment.taskType') task, json_extract(d.document, '$.recalledIn') recalled,
+      json_extract(d.document, '$.sourceRef.book') book, json_extract(d.document, '$.sourceRef.chapter') chapter, json_extract(d.document, '$.stem') stem,
+      json_extract(d.document, '$.options') options, json_extract(d.document, '$.label') label,
       (SELECT q.question_version_id FROM catalog_questions q WHERE q.question_id = d.question_id ORDER BY q.version DESC LIMIT 1) qv,
       (SELECT q.status FROM catalog_questions q WHERE q.question_id = d.question_id ORDER BY q.version DESC LIMIT 1) status
     FROM content_recalled_question_drafts d ORDER BY d.subject, d.question_id`);
   const sums = await reviewSummaries(db, drafts.filter((x) => x.status === 'admin_preview').map((x) => x.qv), now);
   const bump = (o, k) => { o[k] = (o[k] ?? 0) + 1; };
-  const group = () => ({ total: 0, inPractice: 0, heldOut: 0, guidelineDependent: 0, keyCheck: {}, taskType: {}, exam: {}, review: {} });
+  const group = () => ({ total: 0, inPractice: 0, heldOut: 0, guidelineDependent: 0, keyCheck: {}, taskType: {}, exam: {}, review: {}, source: {}, difficulty: {} });
+  // ADR-255: learners' first answers per released question (any version), the owner and other admins left out.
+  const first = await all(db, `SELECT qid, sum(correct) right_n, count(*) total FROM (
+      SELECT cq.question_id qid, a.learner_id, json_extract(a.event, '$.correct') correct,
+        row_number() OVER (PARTITION BY cq.question_id, a.learner_id ORDER BY a.recorded_at, a.id) rn
+      FROM study_attempts a JOIN catalog_questions cq ON cq.question_version_id = json_extract(a.event, '$.questionVersionId')
+      WHERE cq.status = 'published' AND json_extract(cq.provenance, '$.kind') = 'recalled_pyq'
+        AND a.learner_id NOT IN (SELECT admin_user_id FROM content_admin_account)) WHERE rn = 1 GROUP BY qid`);
+  const answers = new Map(first.map((x) => [x.qid, { right: x.right_n ?? 0, total: x.total }]));
   const subjects = new Map();
   for (const x of drafts) {
     if (!subjects.has(x.subject)) subjects.set(x.subject, { subject: x.subject, total: 0, withImage: group(), withoutImage: group() });
@@ -524,11 +535,21 @@ export async function recalledCategories(db, now = new Date()) {
     if (x.gd === 1) g.guidelineDependent++;
     bump(g.keyCheck, x.kc ?? 'none'); bump(g.taskType, x.task ?? 'not_set');
     try { for (const r of JSON.parse(x.recalled ?? '[]')) for (const y of r.years ?? []) bump(g.exam, r.exam + ' ' + y); } catch { /* checked at intake */ }
+    bump(g.source, x.book ? x.book + (x.chapter ? ' › ' + x.chapter : '') : 'not_set');
+    const ans = answers.get(x.id);
+    bump(g.difficulty, x.status === 'published' ? difficultyBand(ans?.right ?? 0, ans?.total ?? 0) : 'not_released');
     const sum = sums[x.qv];
     bump(g.review, x.status === 'published' ? 'released' : !x.status ? 'not_in_preview' : x.status !== 'admin_preview' ? 'other'
       : !sum?.reviews.length ? 'not_assigned' : sum.needsYou ? 'needs_you' : sum.reviewed ? 'reviewed' : 'with_reviewers');
   }
-  return { contractId: 'recalled-categories-v1', subjects: [...subjects.values()] };
+  // ADR-255: possibly the same question twice, within a subject.
+  const byId = new Map(drafts.map((x) => [x.id, x]));
+  const parse = (v) => { try { return JSON.parse(v ?? '[]'); } catch { return []; } };
+  const similar = similarQuestions(drafts.map((x) => ({ id: x.id, subject: x.subject, stem: x.stem, options: parse(x.options).map((o) => o.text) })))
+    .map((p) => { const a = byId.get(p.a), b = byId.get(p.b); return { ...p,
+      first: { id: a.id, label: a.label, stem: String(a.stem ?? '').slice(0, 220), recalledIn: parse(a.recalled), status: a.status ?? 'not_in_preview' },
+      second: { id: b.id, label: b.label, stem: String(b.stem ?? '').slice(0, 220), recalledIn: parse(b.recalled), status: b.status ?? 'not_in_preview' } }; });
+  return { contractId: 'recalled-categories-v1', subjects: [...subjects.values()], similar, difficultyMinLearners: DIFFICULTY_MIN_LEARNERS };
 }
 
 // ADR-254: one reviewer's open (unanswered, not withdrawn) work on current versions, for withdrawing in bulk.
