@@ -167,6 +167,10 @@ function dashboardMarkup(data) {
       <section id="owner-recalled-pilot" class="concept-editor" aria-label="Recalled questions pilot"></section>
     </section>
 
+    <section id="admin-reviewers" class="panel" data-admin-panel="reviewers" hidden aria-label="Reviewers">
+      <section id="owner-reviewers" class="concept-editor" aria-label="Founding Reviewers"></section>
+    </section>
+
     <section id="admin-content-pipeline" class="panel" data-admin-panel="pipeline" hidden aria-label="Content pipeline">
       <div id="admin-content-pipeline-board" aria-live="polite">${pipeline.drafts === undefined ? '<p class="muted">Loading the pipeline…</p>' : pipelineMarkup({ dashboard: data, ...pipeline })}</div>
     </section>

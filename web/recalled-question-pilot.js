@@ -41,19 +41,6 @@ export function reviewMarkup(review) {
     (r.source ? ' · source: ' + e(r.source) : '') + (r.comment ? ' · ' + e(r.comment) : '') + '</li>').join('') + '</ul>' +
     (review.kept ? '<p class="muted">You kept the key: ' + e(review.kept.note) + '</p>' : '');
 }
-export function reviewersMarkup(state) {
-  const list = state.reviewers;
-  if (!list) return '';
-  return '<section class="rq-reviewers"><h4>Founding Reviewers</h4>' +
-    (list.length ? '<ul>' + list.map((r) => '<li>' + e(r.displayName) + ' · ' + e(r.level) + ' · ' + (r.active ? 'active' : 'off') + ' · ' + (r.agreed ? 'agreement accepted' : 'agreement not accepted yet') +
-      ' · ' + (r.verified ? 'registration verified' : 'registration not verified') + ' · ' + e(r.answered) + ' of ' + e(r.assigned) + ' answered ' +
-      '<button type="button" data-rq-reviewer-toggle="' + e(r.userId) + '" data-active="' + (r.active ? '1' : '0') + '">' + (r.active ? 'Turn off' : 'Turn on') + '</button>' +
-      (r.verified ? '' : ' <button type="button" data-rq-reviewer-verify="' + e(r.userId) + '">Mark registration verified</button>') + '</li>').join('') + '</ul>' : '<p>No reviewers yet.</p>') +
-    '<p><label>Account ID <input data-rq-reviewer-id autocomplete="off" placeholder="from Learner accounts"></label> <label>Name <input data-rq-reviewer-name autocomplete="off" placeholder="Dr A"></label> <button type="button" data-rq-reviewer-add>Add reviewer</button></p>' +
-    '<p><label>Due in <input type="number" min="1" max="30" value="7" data-rq-due> days</label> <button type="button" data-rq-assign>Assign new questions for review</button> <span class="muted">(guideline-dependent ones go to every reviewer; the rest are split)</span></p>' +
-    '<p class="muted">Reviewers sign in with their own account and open /web/reviewer.html. They never see the key before answering, and they cannot release.</p></section>';
-}
-
 // ADR-204: move eligible questions into the Admin's Study screens, then release checked versions to all learners.
 const RELEASE_ALL = 'RELEASE TO ALL LEARNERS';
 export function releaseTrayMarkup(state) {
@@ -74,7 +61,7 @@ export function pilotMarkup(state) {
   const subjects = state.subjects || [];
   return '<h3>Recalled questions (pilot)</h3><p>Admin only; not published. Teaching notes are internal drafts.</p>' +
     '<label>Upload question file (.json) <input type="file" accept=".json,application/json" data-rq-file multiple></label>' +
-    (state.queue ? releaseTrayMarkup(state) : '') + reviewersMarkup(state) +
+    (state.queue ? releaseTrayMarkup(state) : '') + '<p class="muted">Reviewers and assigning questions: <a href="/web/admin.html#admin-reviewers">Admin › Reviewers</a>.</p>' +
     (state.images ? '<label>Upload images (select whole unzipped folders; only needed IMG-… files are sent) <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-rq-images multiple></label>' +
       '<p>Images: ' + e(state.images.uploaded) + ' of ' + e(state.images.referenced) + ' uploaded' + (state.images.missing?.length ? ' · missing: ' + e(state.images.missing.slice(0, 5).map((p) => p.replace('assets/', '')).join(', ')) + (state.images.missing.length > 5 ? '…' : '') : '') + '</p>' : '') +
     '<p role="status">' + e(state.message || '') + '</p>' +
@@ -84,14 +71,13 @@ export function pilotMarkup(state) {
 }
 
 // ADR-201: uploadImage(assetPath, file) and imageStatus() are optional; without them the image controls are hidden.
-export function mountRecalledPilot({ root, load, stage, uploadImage = null, imageStatus = null, queue = null, promote = null, release = null, undo = null, reviewers = null, setReviewer = null, assignReview = null, keepKey = null, random = Math.random }) {
-  let state = { reviewers: null, images: null, queue: null, pendingRelease: null, busy: false, subjects: [], subject: null, list: [], question: null, confidence: null, choice: null, showAll: false, message: '' }, disposed = false;
+export function mountRecalledPilot({ root, load, stage, uploadImage = null, imageStatus = null, queue = null, promote = null, release = null, undo = null, keepKey = null, random = Math.random }) {
+  let state = { images: null, queue: null, pendingRelease: null, busy: false, subjects: [], subject: null, list: [], question: null, confidence: null, choice: null, showAll: false, message: '' }, disposed = false;
   const render = () => { if (!disposed) root.innerHTML = pilotMarkup(state); };
   async function refresh() {
     try { state.subjects = (await load({})).subjects; } catch (err) { state.message = 'Could not load (' + (err?.code || err?.message || 'error') + ').'; }
     if (imageStatus) { try { const im = await imageStatus(); state.images = im && Number.isInteger(im.referenced) && Array.isArray(im.missing) ? im : null; } catch { state.images = null; } }
     // Show the tray only for a well-formed reply; an outage or an older server leaves it hidden instead of breaking the page.
-    if (reviewers) { try { const r = await reviewers(); state.reviewers = Array.isArray(r?.reviewers) ? r.reviewers : null; } catch { state.reviewers = null; } }
     if (queue) { try { const q = await queue(); state.queue = q && ['ready', 'notChecked', 'undoable'].every((k) => Array.isArray(q[k])) ? q : null; } catch { state.queue = null; } }
     render();
   }
@@ -155,19 +141,6 @@ export function mountRecalledPilot({ root, load, stage, uploadImage = null, imag
       if (typed !== RELEASE_ALL) { state.message = 'Type ' + RELEASE_ALL + ' exactly to release all.'; return render(); }
       const ids = state.queue.ready.map((x) => x.questionVersionId);
       return act(() => release(ids, RELEASE_ALL), (r) => 'Released ' + r.released.length + ' to all learners. You can undo each for 10 minutes.');
-    }
-    if (ev.target.closest('[data-rq-reviewer-add]') && setReviewer) {
-      const userId = (root.querySelector('[data-rq-reviewer-id]')?.value || '').trim(), displayName = (root.querySelector('[data-rq-reviewer-name]')?.value || '').trim();
-      if (!userId || !displayName) { state.message = 'Enter the reviewer’s account ID and name.'; return render(); }
-      return act(() => setReviewer({ userId, displayName }), (r) => 'Added ' + r.displayName + '. Ask them to open /web/reviewer.html and accept the agreement.');
-    }
-    const tog = ev.target.closest('[data-rq-reviewer-toggle]');
-    if (tog && setReviewer) return act(() => setReviewer({ userId: tog.getAttribute('data-rq-reviewer-toggle'), active: tog.getAttribute('data-active') !== '1' }), (r) => r.displayName + (r.active ? ' turned on.' : ' turned off.'));
-    const ver = ev.target.closest('[data-rq-reviewer-verify]');
-    if (ver && setReviewer) return act(() => setReviewer({ userId: ver.getAttribute('data-rq-reviewer-verify'), verified: true }), (r) => r.displayName + ': registration marked verified.');
-    if (ev.target.closest('[data-rq-assign]') && assignReview) {
-      const days = Number(root.querySelector('[data-rq-due]')?.value || 7);
-      return act(() => assignReview(days), (r) => 'Assigned ' + r.questions + ' questions (' + r.doubleChecked + ' to every reviewer).');
     }
     const keep = ev.target.closest('[data-rq-keep]');
     if (keep && keepKey) {

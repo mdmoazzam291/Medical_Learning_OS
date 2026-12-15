@@ -2622,3 +2622,9 @@ Owner, 15 December 2026 (18:52 IST): "Implement this" (the Founding Reviewer PR 
 - **Not in this change:** credit line on questions, monthly feedback card, certificate, contributors page, navigation link for reviewers (they use the page link), and the v7 future target (gold items, second-vendor AI check, labels V1–V4, sampling, reviewer two-factor).
 - **Checks:** `tests/recalled-review.test.js`. Not checked in a browser here.
 - **Undo:** one revert; the new tables can stay empty.
+
+## ADR-250 — Reviewers get their own Admin view (15 December 2026)
+Owner, 15 December 2026 (21:01 IST): "Add reviewer control in seperate navigation in admin section and move from question". Amends ADR-249. Needs the owner's go-ahead naming the pull request.
+- New Admin view **Content › Reviewers** (`#admin-reviewers`, after Questions): reviewers table (status, agreement, registration, answered of assigned), Turn on/off, Mark verified, Add reviewer (account ID, name, optional registration number), Assign new questions (due 1–30 days), and the reviewer link `https://medretica.com/web/reviewer`. Code: `web/reviewers-admin.js`, mounted from `web/content-coverage-boot.js`; panel in `web/owner-console.js`; registry entry in `src/domain/admin-view-registry.js`.
+- **Questions** keeps only what approval needs: each reviewer's result, "Needs you" and Keep key, plus a link to Reviewers. The add/turn-off/verify/assign controls are removed from it.
+- No server or database change. Checks: `tests/reviewers-admin.test.js`; view counts updated in `tests/admin-shell-map.test.js`, `tests/app-navigation.test.js` and `scripts/navigation-browser-check.js` (14 → 15 listed views).

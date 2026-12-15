@@ -64,13 +64,13 @@ test('every row of the audit table, old links included, opens the right view', (
   for (const [page, tail] of AUDIT) if (page === '/web/admin.html' && tail) assert.equal(isAdminRouteHref(page + tail), true, tail);
 });
 
-test('five areas and fourteen views, with ids that keep old pins and preferences valid', () => {
+test('five areas and fifteen views, with ids that keep old pins and preferences valid', () => {
   assert.deepEqual(ADMIN_AREAS.map(area => [area.id, area.label]), [
     ['overview', 'Today'], ['content', 'Content'], ['learners', 'Learners'], ['research', 'Learning evidence'], ['operations', 'System']
   ]);
   const listed = listedAdminViews();
-  assert.equal(listed.length, 14);
-  assert.deepEqual(listed.map(entry => entry.id), ['overview', 'questions', 'import', 'pipeline', 'foundation', 'concept-drafts', 'inventory', 'reviews', 'learners', 'audit', 'learning', 'health', 'features', 'security']);
+  assert.equal(listed.length, 15);
+  assert.deepEqual(listed.map(entry => entry.id), ['overview', 'questions', 'reviewers', 'import', 'pipeline', 'foundation', 'concept-drafts', 'inventory', 'reviews', 'learners', 'audit', 'learning', 'health', 'features', 'security']);
   const ids = ADMIN_VIEW_REGISTRY.map(entry => entry.id);
   assert.equal(new Set(ids).size, ids.length);
   for (const entry of ADMIN_VIEW_REGISTRY) {
@@ -110,9 +110,9 @@ test('payments shows once any payment, subscription or price offer exists', () =
   assert.equal(billingHasRecords({ ...empty, sandbox: { subscriptions: { active: 1 } } }), true);
 });
 
-test('the side menu lists fourteen views, marks the current one and keeps identity at its foot', () => {
+test('the side menu lists fifteen views, marks the current one and keeps identity at its foot', () => {
   const html = adminMenuMarkup({ current: 'health', email: 'owner@example.invalid', gates: 'medical, references' });
-  assert.equal((html.match(/class="admin-menu-link"/g) || []).length, 14);
+  assert.equal((html.match(/class="admin-menu-link"/g) || []).length, 15);
   assert.equal((html.match(/aria-current="page"/g) || []).length, 1);
   assert.match(html, /href="\/web\/admin.html#owner-infrastructure" data-admin-menu-view="health" aria-current="page"/);
   assert.equal((html.match(/class="admin-menu-rail-link"/g) || []).length, 5);
@@ -123,7 +123,7 @@ test('the side menu lists fourteen views, marks the current one and keeps identi
   assert.match(html, /data-admin-menu-toggle aria-expanded="false" aria-controls="admin-menu-body"/);
   assert.doesNotMatch(html, /style=|OWNER ONLY|class="eyebrow"/);
   const all = adminMenuMarkup({ current: 'overview', showHidden: true, signals: { payments: true } });
-  assert.equal((all.match(/class="admin-menu-link"/g) || []).length, 18);
+  assert.equal((all.match(/class="admin-menu-link"/g) || []).length, 19);
   assert.equal((all.match(/admin-menu-note">Hidden/g) || []).length, 3, 'payments has its signal, so it is not marked Hidden');
   assert.match(all, /data-admin-show-hidden checked/);
 });
