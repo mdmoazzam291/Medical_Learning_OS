@@ -2603,3 +2603,11 @@ Owner, 15 December 2026 (14:56 IST): "Do 5 to 15 safely", item 9 of the 15 Decem
 - **Not changed:** palette and surface style defaults; learners who already have a saved theme; the offline page (follows the device through `offline.css`).
 - **Checks:** `tests/os-dark-default.test.js`; a new case in `tests/appearance-boot.test.js`. Browser checks run with a light device, so their screenshots are unchanged.
 - **Undo:** one revert.
+
+## ADR-248 — Smooth sections, a crossfading appearance switch, and steady question-image frames (15 December 2026)
+Owner, 15 December 2026 (17:03 IST): "Implement u1,2,5 and rest save for future updates" (UI review round 4). Needs the owner's go-ahead naming the pull request (JavaScript and a browser-check change). The parked items are in `docs/designs/ui-backlog-round4.md`.
+- **U1 collapsible sections:** `<details>` sections open and close over 200ms (`interpolate-size` + `::details-content`), only where the browser supports both and only without reduced motion; elsewhere they snap as before. Menus (`.mlos-account`, `.mlos-public-menu`), the phone filter sheet (`.cw-filter-disclosure`) and the frozen sign-in page are left out.
+- **U2 appearance switch:** light/dark and palette changes from the header and account menu crossfade over 200ms with a view transition (`withViewTransition` in `web/navigation.js`), skipped with reduced motion or without browser support. The new appearance lands one frame after the click, so `scripts/public-home-browser-check.js` now waits for it.
+- **U5 question images:** when the server sends an image's size, the `<img>` gets `width`/`height` so the browser reserves exactly that space; images without a size get a 4:3 frame with the image contained, so the question does not jump while it loads.
+- **Checks:** `tests/ui-round4-motion-media.test.js`. All CI browser checks were run locally with Chrome: same results as `main` (known local font and avatar differences only).
+- **Undo:** one revert.
