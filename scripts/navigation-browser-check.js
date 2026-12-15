@@ -526,7 +526,7 @@ try {
     await page.waitForFunction(mode => document.body.dataset.adminMenu === mode, menuMode);
     const sideMenu = page.locator('#admin-side-menu');
     if (menuMode === 'column') {
-      assert.equal(await sideMenu.locator('.admin-menu-link').count(), 14, 'the menu shows fourteen views');
+      assert.equal(await sideMenu.locator('.admin-menu-link').count(), 15, 'the menu shows fifteen views');
       assert.deepEqual(await sideMenu.locator('.admin-menu-link[aria-current="page"]').evaluateAll(links => links.map(link => link.getAttribute('href'))), ['/web/admin.html']);
       assert.equal(Math.round(await sideMenu.evaluate(node => node.getBoundingClientRect().width)), 248);
       assert.equal(await page.evaluate(() => document.querySelector('#admin-app main').getBoundingClientRect().left >= 248), true, 'content starts beside the menu');
@@ -544,7 +544,7 @@ try {
       assert.equal(await sideMenu.locator('.admin-menu-body').isVisible(), false);
       await activate(sideMenu.locator('[data-admin-menu-toggle]'));
       await sideMenu.locator('.admin-menu-body').waitFor();
-      assert.equal(await sideMenu.locator('.admin-menu-link').count(), 14);
+      assert.equal(await sideMenu.locator('.admin-menu-link').count(), 15);
       await page.keyboard.press('Escape');
       await page.waitForFunction(() => document.getElementById('admin-side-menu')?.dataset.expanded !== 'true');
     } else {

@@ -9,6 +9,8 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-15 — Admin › Reviewers view (ADR-250, Claude)
+- Owner's request (21:01 IST). On `feat/admin-reviewers-view` from `main` `a29f906`: reviewer controls moved from Questions into a new Content › Reviewers view; Questions keeps reviewer results, "Needs you" and Keep key. Migration 0019 (ADR-249) was applied to production D1 at 20:45 IST on the owner's go-ahead (6 tables, 2 indexes, 10 triggers verified). `npm test` 2,205 pass / 49 skip / 0 fail and `npm run check` pass (Node 22). Not checked in a browser here.
 ## 2026-12-15 — Founding Reviewers: blind review inside Medretica (ADR-249, Claude)
 - Owner's "Implement this" (18:52 IST). On `feat/founding-reviewers` from `main` `3d410ab`: migration `0019_recalled_reviewers.sql` (not applied), adapter `src/adapters/d1-recalled-review.js`, owner routes (`/nmc-preview/recalled-reviewers`, `/recalled-questions/assign-review`, `/recalled-questions/keep-key`), study-api `/reviewer/me|queue|agree|answer|verdict`, release block `review_flag_unresolved`, release-tray reviewer results and "Needs you", Founding Reviewers panel, new page `web/reviewer.html`. `npm test` 2,202 pass / 49 skip / 0 fail, `npm run check` and Biome 2.6.10 lint pass (Node 22 here). Not checked in a browser; not merged, migrated or deployed (needs the owner's go-ahead).
 ## 2026-12-15 — UI round 4: smooth sections, crossfading appearance switch, steady image frames (ADR-248, Claude)
