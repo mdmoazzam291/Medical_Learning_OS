@@ -9,6 +9,8 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-16 — Bulk withdraw and question categories (ADR-254, Claude)
+- Owner's request (01:20 IST). Added to PR #652: "Manage open questions" on each reviewer card (filter, select, withdraw, give more days, reassign); "Questions by category" in Admin › Questions (subject → with/without image, with breakdowns); assign by category. No migration. `npm test` 2,224 pass, 0 fail; `npm run check` and Biome pass.
 ## 2026-12-16 — Unclear explanation needs a reason (ADR-253, Claude)
 - Owner's request (01:08 IST). On `feat/explanation-unclear-reason` from `main` `bb4e30a`: "Unclear" asks what is wrong (five problems to tick and/or a note); the owner sees it in Admin › Questions. Migration `0021_explanation_unclear_reason.sql` not applied. Owner (01:09 IST): keep one open PR and add further edits to it before merging. `npm test` 2,220 pass, 0 fail; `npm run check` and Biome pass.
 ## 2026-12-16 — Founding Reviewer features PR B: migration 0020 (ADR-252, Claude)

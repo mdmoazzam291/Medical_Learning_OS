@@ -3,7 +3,7 @@
 import { validateRecalledQuestion, RecalledQuestionError } from '../domain/recalled-question.js';
 import { promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck, releaseRecalledQuestions, undoRecalledRelease, recalledReleaseQueue, setExplanationClearance } from '../adapters/d1-recalled-release.js';
 import { setImageFlag, imageFlagged, flaggedImagePaths, RecalledImageFlagError } from '../adapters/d1-recalled-image-flags.js';
-import { listReviewers, reviewOverview, setReviewer, assignForReview, changeAssignment, keepKey, RecalledReviewError, DEFAULT_DUE_DAYS } from '../adapters/d1-recalled-review.js';
+import { listReviewers, reviewOverview, setReviewer, assignForReview, changeAssignment, changeAssignments, openAssignments, recalledCategories, keepKey, RecalledReviewError, DEFAULT_DUE_DAYS } from '../adapters/d1-recalled-review.js';
 import { checkImageUpload, objectKey, MAX_IMAGE_BYTES, newImagePath, sniffImageType } from '../domain/recalled-images.js';
 
 const sha256Hex = async (bytes) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -213,8 +213,23 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
   }
   if (sub === '/recalled-questions/assign-review' && request.method === 'POST') {
     const body = await jsonBody(request, 1024);
-    if (!body || Object.keys(body).some((k) => !['dueDays', 'preview'].includes(k))) fail(400, 'recalled_assign_invalid');
-    try { return respond(200, await assignForReview(db, { dueDays: body.dueDays ?? DEFAULT_DUE_DAYS, preview: body.preview ?? false, actor, now })); } catch (e) { reviewFail(e, 'recalled_assign_unavailable'); }
+    if (!body || Object.keys(body).some((k) => !['dueDays', 'filter', 'preview'].includes(k))) fail(400, 'recalled_assign_invalid');
+    try { return respond(200, await assignForReview(db, { dueDays: body.dueDays ?? DEFAULT_DUE_DAYS, preview: body.preview ?? false, filter: body.filter ?? null, actor, now })); } catch (e) { reviewFail(e, 'recalled_assign_unavailable'); }
+  }
+  // ADR-254: categories after the intake check; one reviewer's open work; the same change for many assignments.
+  if (sub === '/recalled-questions/categories' && request.method === 'GET') {
+    if (url.search) fail(400, 'query_not_supported');
+    try { return respond(200, await recalledCategories(db, now)); } catch (e) { reviewFail(e, 'recalled_categories_unavailable'); }
+  }
+  if (sub === '/recalled-reviewers/open' && request.method === 'GET') {
+    const keys = [...url.searchParams.keys()];
+    if (keys.length !== 1 || keys[0] !== 'reviewer') fail(400, 'recalled_reviewer_invalid');
+    try { return respond(200, await openAssignments(db, { reviewerId: url.searchParams.get('reviewer') })); } catch (e) { reviewFail(e, 'recalled_reviewers_unavailable'); }
+  }
+  if (sub === '/recalled-questions/assignments' && request.method === 'POST') {
+    const body = await jsonBody(request, 16384);
+    if (!body || !('assignmentIds' in body) || !('action' in body) || Object.keys(body).some((k) => !['action', 'assignmentIds', 'dueDays', 'note', 'toUserId'].includes(k))) fail(400, 'recalled_assignment_change_invalid');
+    try { return respond(200, await changeAssignments(db, { dueDays: null, toUserId: null, note: null, ...body, actor, now })); } catch (e) { reviewFail(e, 'recalled_assign_unavailable'); }
   }
   // ADR-252: withdraw, extend or reassign one open assignment.
   if (sub === '/recalled-questions/assignment' && request.method === 'POST') {

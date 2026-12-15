@@ -957,3 +957,23 @@ p,li,.explanation{text-wrap:pretty}
 .rv-unclear legend{font-weight:600;padding:0 4px}
 .rv-unclear label{font-weight:400}
 .rv-unclear textarea{width:100%;min-width:0}
+/* ADR-254: questions by category; assign filters; bulk manage of open questions. */
+.rc-subjects{display:grid;gap:12px;margin:8px 0 16px}
+.rc-subject{padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-lg)}
+.rc-subject h5{margin:0 0 8px;font-size:1rem}
+.rc-group{margin:4px 0}
+.rc-group summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.rc-group-empty{color:var(--muted);min-height:32px;display:flex;align-items:center}
+.rc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:6px 0 10px}
+.rc-grid h5{margin:0 0 4px;font-size:.875rem;color:var(--muted)}
+.rc-counts{display:grid;gap:2px;margin:0;padding:0;list-style:none;font-size:.875rem}
+.rc-counts li{display:flex;justify-content:space-between;gap:8px}
+.rv-filters{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end;margin:4px 0}
+.rv-filters label{display:grid;gap:4px;font-size:.875rem;font-weight:600}
+.rv-filters label.rv-check{display:flex;align-items:center;gap:8px}
+.rv-manage{display:grid;gap:10px;margin:0 0 20px;padding:16px;border:2px solid var(--accent);border-radius:var(--radius-lg)}
+.rv-manage h3,.rv-manage p{margin:0}
+.rv-manage-list{display:grid;gap:4px;margin:0;padding:0;list-style:none;max-height:60vh;overflow:auto}
+.rv-manage-list li{padding:8px 10px;border-bottom:1px solid var(--line)}
+.rv-manage-list label{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.rv-manage [aria-disabled=true]{opacity:.55}
