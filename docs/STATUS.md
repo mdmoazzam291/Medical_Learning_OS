@@ -9,6 +9,8 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-16 — Reviewer follow-ups merged (Claude)
+- #652 merged as `36f785d` (ADR-253, ADR-254); migration 0021 applied first. A CI-found error on leaving Admin › Reviewers was fixed before the merge. Category extras parked on `park/recalled-categories-extras`.
 ## 2026-12-16 — Category extras parked (Claude)
 - Owner "Keep it for future": difficulty, source book and possible duplicates moved off PR #652 to branch `park/recalled-categories-extras` (tests passed there). #652 keeps ADR-253 and ADR-254.
 ## 2026-12-16 — Bulk withdraw and question categories (ADR-254, Claude)
