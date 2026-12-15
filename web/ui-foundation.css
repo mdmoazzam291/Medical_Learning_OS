@@ -85,8 +85,7 @@ main{max-width:var(--container);padding:var(--space-page-block) var(--space-page
 .two-column{gap:var(--space-gap)}
 
 /* iPhone Safari zooms into any text field below 16px. */
-/* UI audit #13: fields follow the body text (16px on phones, up to 18px on wide screens) and never go below 16px. */
-input,select,textarea,input[type=search]{font-size:max(16px,var(--text-body))!important}
+input,select,textarea,input[type=search]{font-size:16px!important}
 
 /* Small labels stay readable: 14px floor, calmer letter-spacing. */
 .eyebrow,.account-kicker{font-size:var(--text-small)!important;letter-spacing:.08em}
@@ -579,7 +578,7 @@ button[aria-busy="true"]::after{content:"";display:inline-block;width:.45em;heig
    a 2px focus ring in the accent colour, a red border and error text under the field when it is invalid.
    16px text (rule above) so iPhone does not zoom. Not applied to the frozen sign-in landing
    (.account-landing-active) or the policy pages, which keep their own styles. ADR-238 brings the admin console in. */
-body.mlos-app:not(.account-landing-active) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color],[type=hidden],[type=submit],[type=button],[type=reset],[type=image]),select,textarea):not(:where(.policy-document *)){box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid var(--muted);border-radius:var(--radius-sm);background:var(--bg);color:var(--ink);line-height:1.4}
+body.mlos-app:not(.account-landing-active) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color],[type=hidden],[type=submit],[type=button],[type=reset],[type=image]),select,textarea):not(:where(.policy-document *)){box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid var(--muted);border-radius:8px;background:var(--bg);color:var(--ink);line-height:1.4}
 /* :not([hidden]) matches the shared rule's weight, so this later rule wins for text areas. */
 body.mlos-app:not(.account-landing-active) textarea:not([hidden]):not(:where(.policy-document *)){min-height:120px;resize:vertical}
 body.mlos-app:not(.account-landing-active) select:not([multiple]):not(:where(.policy-document *)){padding-block:0;cursor:pointer}

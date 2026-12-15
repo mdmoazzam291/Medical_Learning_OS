@@ -1,6 +1,6 @@
 // UI audit polish (15 Dec 2026), items 5–8 and 10–14: corner scale per palette, shared page width,
 // named stacking layers, heading tokens, text wrapping, selection and hover, increased contrast,
-// field size and print. Sage keeps its exact earlier corner values; layer numbers are unchanged.
+// and print. #13 (larger fields on desktop) is not taken: ADR-234 fixes fields at 16px with 8px corners. Sage keeps its exact earlier corner values; layer numbers are unchanged.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -16,9 +16,12 @@ test('#5 each palette sets a corner scale; Sage keeps 8/10/12px and Lavender is 
   assert.match(block(nav, ':root,:root[data-palette="sage_precision"]'), /--radius-sm:8px;--radius-md:10px;--radius-lg:12px;/);
   assert.match(block(nav, ':root[data-palette="lavender_precision"]'), /--radius-sm:10px;--radius-md:12px;--radius-lg:16px;/);
   assert.match(ui, /--radius-sm:8px;--radius-md:10px;--radius-lg:12px;/, 'fallback for pages without navigation.css');
-  for (const [name, css] of [['styles.css', styles], ['ui-foundation.css', ui]]) {
-    assert.doesNotMatch(css, /border-radius:(8|10|12)px[;}]/, name + ' uses the corner tokens');
-  }
+  // ADR-234 keeps one field style with 8px corners in every palette; everything else uses the tokens.
+  const field = ui.slice(ui.indexOf('/* ADR-234 (visual brief 8)'));
+  const fieldRule = field.slice(0, field.indexOf('}') + 1);
+  assert.match(fieldRule, /border-radius:8px/, 'ADR-234 field corners stay 8px');
+  assert.doesNotMatch(styles, /border-radius:(8|10|12)px[;}]/, 'styles.css uses the corner tokens');
+  assert.doesNotMatch(ui.replace(fieldRule, ''), /border-radius:(8|10|12)px[;}]/, 'ui-foundation.css uses the corner tokens outside the field rule');
   assert.match(styles, /\.panel\{[^}]*border-radius:var\(--radius-lg\)/);
 });
 
@@ -50,7 +53,7 @@ test('#10–#14 wrapping, selection, hover, increased contrast, field size and p
   assert.doesNotMatch(styles.replace(/@media \(hover:hover\)\{[^}]*\}\}/, ''), /button:hover:not\(:disabled\)\{filter/);
   const contrast = ui.slice(ui.indexOf('@media (prefers-contrast:more)'));
   assert.match(contrast, /:root\[data-palette\]\[data-appearance\]\{\s*--muted:var\(--ink\);\s*--line:color-mix/);
-  assert.match(ui, /input,select,textarea,input\[type=search\]\{font-size:max\(16px,var\(--text-body\)\)!important\}/);
+  assert.match(ui, /input,select,textarea,input\[type=search\]\{font-size:16px!important\}/, '#13 not taken: ADR-234 keeps fields at 16px');
   const print = ui.slice(ui.lastIndexOf('@media print{'));
   assert.match(print, /\.mlos-header,\.mlos-panel,\.mlos-tabbar/);
   assert.match(print, /break-inside:avoid/);
