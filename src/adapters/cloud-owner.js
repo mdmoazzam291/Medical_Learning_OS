@@ -69,7 +69,7 @@ export function createCloudOwner({ projectUrl, apiUrl = projectUrl, publishableK
     // ADR-249: Founding Reviewers.
     recalledReviewers() { return request('/nmc-preview/recalled-reviewers'); },
     setRecalledReviewer(input) { return request('/nmc-preview/recalled-reviewers', { method: 'POST', body: input }); },
-    assignRecalledReview(dueDays) { return request('/nmc-preview/recalled-questions/assign-review', { method: 'POST', body: { dueDays } }); },
+    assignRecalledReview(dueDays, preview = false) { return request('/nmc-preview/recalled-questions/assign-review', { method: 'POST', body: preview ? { dueDays, preview: true } : { dueDays } }); },
     keepRecalledKey(questionVersionId, note) { return request('/nmc-preview/recalled-questions/keep-key', { method: 'POST', body: { questionVersionId, note } }); },
     releaseRecalled(questionVersionIds, confirm) { return request('/nmc-preview/recalled-questions/release', { method: 'POST', body: { questionVersionIds, confirm } }); },
     undoRecalledRelease(questionVersionId) { return request('/nmc-preview/recalled-questions/undo-release', { method: 'POST', body: { questionVersionId } }); },

@@ -1,0 +1,204 @@
+// ADR-249/ADR-251: Founding Reviewer page (view and behaviour; reviewer.js boots it). A reviewer answers each assigned
+// recalled question before the key is shown; on a mismatch they record "I was wrong", "The key is wrong" or "Unsure"
+// with a source. The server never sends the key before the answer is saved. Reviewers cannot release, edit questions
+// or see learner data. Tabs: To review, History (what the owner decided), Agreement.
+import { skeleton } from './learner-states.js';
+
+const e = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const para = (t) => e(t).replace(/\n+/g, '<br>');
+const SURE = [[1, 'Guessing'], [2, 'Fairly sure'], [3, 'Certain']];
+const VERDICT = [['reviewer_wrong', 'I was wrong', 'The key is right'], ['key_wrong', 'The key is wrong', 'Source needed'], ['unsure', 'Unsure', 'Source needed']];
+const REPORT_KINDS = [['incorrect', 'Something is incorrect'], ['outdated', 'Out of date (guideline changed)'], ['ambiguous', 'Ambiguous wording'], ['missing_context', 'Missing information or image'], ['other', 'Something else']];
+const OUTCOME = { waiting: 'Waiting for the owner', key_kept: 'Owner kept the key', edited: 'Owner edited the question', released: 'Released to learners' };
+export const REVIEWER_FLAG = 'mlos-reviewer-v1';
+const day = (iso) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }); };
+
+export function agreementMarkup({ readOnly = false, consentName = false, consentCertificate = true } = {}) {
+  return '<h2>Founding Reviewer agreement</h2>' +
+    '<ul class="rv-agreement"><li>Reviewing is voluntary and unpaid. You can stop at any time.</li>' +
+    '<li>Questions you see are unreleased. Do not copy or share them. Each copy you see carries an invisible mark linked to your account.</li>' +
+    '<li>Medretica may use and edit your answers, verdicts, reports and comments.</li>' +
+    '<li>Medretica, not you, decides what is released to learners.</li></ul>' +
+    (readOnly
+      ? '<p>Your choices: ' + (consentName ? 'your name may be shown on questions you reviewed, once your registration is verified' : 'your name is not shown') + '; ' +
+        (consentCertificate ? 'you would like a certificate' : 'no certificate') + '. To change these, ask the owner.</p>'
+      : '<fieldset><legend>Your choices (you can change these later by asking the owner)</legend>' +
+        '<label class="rv-check"><input type="checkbox" data-consent-name> Show my name on questions I reviewed (only after my registration is verified)</label>' +
+        '<label class="rv-check"><input type="checkbox" data-consent-certificate checked> I would like a certificate of my reviewing</label></fieldset>' +
+        '<p><button type="button" data-agree>I agree</button></p>');
+}
+
+function imagesMarkup(item) {
+  return Array.from({ length: item.images || 0 }, (_, i) => '<button type="button" class="rv-image-button" data-zoom aria-label="Open image ' + (i + 1) + ' larger">' +
+    '<img class="rv-image" alt="Question image ' + (i + 1) + '" data-qv="' + e(item.questionVersionId) + '" data-role="prompt" data-pos="' + i + '"></button>').join('');
+}
+
+function reportMarkup(s) {
+  return '<details class="rv-report"' + (s.reportOpen ? ' open' : '') + ' data-report-details><summary>Report another problem</summary>' +
+    '<p class="muted">Even if the key is right: a typo, an unclear image, outdated content.</p>' +
+    '<label>What is wrong? <select data-report-kind>' + REPORT_KINDS.map(([v, t]) => '<option value="' + v + '"' + (s.reportKind === v ? ' selected' : '') + '>' + e(t) + '</option>').join('') + '</select></label>' +
+    '<label>Details (optional) <textarea rows="2" data-report-details-text maxlength="4000">' + e(s.reportText || '') + '</textarea></label>' +
+    '<p><button type="button" class="secondary" data-report-send>Send report</button></p></details>';
+}
+
+export function itemMarkup(item, s) {
+  const chips = (item.overdue ? '<span class="rv-chip rv-chip-warn">Overdue</span>' : '') + (item.recheck ? '<span class="rv-chip">Re-check: you saw an earlier version</span>' : '');
+  const head = '<p class="rv-eyebrow"><span>' + e(item.label) + '</span>' + chips + '</p><p class="rq-stem rv-stem">' + para(item.stem) + '</p>' + imagesMarkup(item);
+  if (item.stage === 'answer') {
+    const ready = Boolean(s.choice && s.sure);
+    return '<article class="rv-item" aria-labelledby="rv-q-title"><h2 id="rv-q-title" class="mlos-sr-only">Question</h2>' + head +
+      '<fieldset class="rv-options"><legend>Your answer <span class="muted">(keys 1–' + item.options.length + ')</span></legend>' + item.options.map((o, i) =>
+        '<label class="rv-option' + (s.choice === o.optionId ? ' is-selected' : '') + '"><input type="radio" name="rv-option" value="' + e(o.optionId) + '"' + (s.choice === o.optionId ? ' checked' : '') + '>' +
+        '<span class="rv-key" aria-hidden="true">' + (i + 1) + '</span><span>' + e(o.text) + '</span></label>').join('') + '</fieldset>' +
+      '<fieldset class="rv-sure"><legend>How sure are you?</legend><div class="button-row">' + SURE.map(([v, t]) => '<label class="confidence-choice"><input type="radio" name="rv-sure" value="' + v + '"' + (s.sure === v ? ' checked' : '') + '><span>' + t + '</span></label>').join('') + '</div></fieldset>' +
+      reportMarkup(s) +
+      '<div class="rv-bar"><span class="muted">' + (ready ? 'Enter saves' : s.choice ? 'Choose how sure you are' : 'Choose an answer') + '</span><button type="button" data-answer' + (ready ? '' : ' aria-disabled="true"') + '>Save and show the key</button></div></article>';
+  }
+  const text = (id) => item.options.find((o) => o.optionId === id)?.text ?? '';
+  const needSource = s.verdict && s.verdict !== 'reviewer_wrong';
+  return '<article class="rv-item" aria-labelledby="rv-v-title">' + head +
+    '<h2 id="rv-v-title" class="rv-subhead">Your answer differs from the key</h2>' +
+    '<p class="rv-result rv-result-wrong"><span aria-hidden="true">✗</span> You chose <b>' + e(item.chosenOptionId) + ')</b> ' + e(text(item.chosenOptionId)) + '</p>' +
+    '<p class="rv-result rv-result-right"><span aria-hidden="true">✓</span> The key says <b>' + e(item.answerOptionId) + ')</b> ' + e(text(item.answerOptionId)) + '</p>' +
+    (item.explanation ? '<details class="rv-explanation"><summary>Explanation</summary><p>' + para(item.explanation) + '</p></details>' : '') +
+    '<fieldset class="rv-verdicts"><legend>What do you think now?</legend>' + VERDICT.map(([v, t, sub]) =>
+      '<label class="rv-verdict' + (s.verdict === v ? ' is-selected' : '') + '"><input type="radio" name="rv-verdict" value="' + v + '"' + (s.verdict === v ? ' checked' : '') + '><b>' + e(t) + '</b><small>' + e(sub) + '</small></label>').join('') + '</fieldset>' +
+    '<label>Source: book and edition, or guideline and year, with page or section' + (needSource ? ' (required)' : '') +
+      ' <input data-source list="rv-sources" autocomplete="off" value="' + e(s.source || '') + '"' + (needSource ? ' required aria-required="true"' : '') + '></label>' +
+    '<datalist id="rv-sources">' + (s.sources || []).map((x) => '<option value="' + e(x) + '"></option>').join('') + '</datalist>' +
+    (s.sourceError ? '<p class="field-error" role="alert">' + e(s.sourceError) + '</p>' : '') +
+    '<label>Comment (optional) <input data-comment autocomplete="off" value="' + e(s.comment || '') + '"></label>' +
+    reportMarkup(s) +
+    '<div class="rv-bar"><span class="muted">' + (s.verdict ? '' : 'Choose one') + '</span><button type="button" data-verdict' + (s.verdict ? '' : ' aria-disabled="true"') + '>Save</button></div></article>';
+}
+
+export function historyMarkup(h) {
+  if (!h) return skeleton('results', 'Loading your history');
+  if (!h.items.length) return '<div class="state-block state-block-empty"><h2>No answers yet</h2><p>Questions you answer appear here with what the owner decided.</p></div>';
+  return '<ul class="rv-history">' + h.items.map((x) => '<li><p class="rv-eyebrow"><span>' + e(x.label) + ' · ' + e(day(x.answeredAt)) + '</span><span class="rv-chip' + (x.outcome === 'waiting' ? '' : ' rv-chip-done') + '">' + e(OUTCOME[x.outcome] || x.outcome) + '</span></p>' +
+    '<p>' + e(x.stem) + '</p>' +
+    '<p class="rv-result ' + (x.matched ? 'rv-result-right' : 'rv-result-wrong') + '"><span aria-hidden="true">' + (x.matched ? '✓' : '✗') + '</span> You chose ' + e(x.chosenOptionId) + ') ' + e(x.chosenText) +
+      (x.matched ? '' : ' · key ' + e(x.answerOptionId) + ') ' + e(x.answerText)) + '</p>' +
+    (x.verdict ? '<p class="muted">You said: ' + e({ reviewer_wrong: 'I was wrong', key_wrong: 'the key is wrong', unsure: 'unsure' }[x.verdict]) + (x.source ? ' · ' + e(x.source) : '') + '</p>' : '') +
+    (x.ownerNote ? '<p class="muted">Owner’s note: ' + e(x.ownerNote) + '</p>' : '') + '</li>').join('') + '</ul>';
+}
+
+function summaryMarkup(q) {
+  const total = q.done + q.open;
+  return '<div class="rv-summary"><p><b>' + e(q.done) + '</b> of ' + e(total) + ' done' + (q.doneThisWeek ? ' · ' + e(q.doneThisWeek) + ' this week' : '') + '</p>' +
+    (q.nextDueAt ? '<p class="muted">Next due ' + e(day(q.nextDueAt)) + '</p>' : '') + '</div>' +
+    '<progress class="rv-progress" max="' + Math.max(1, total) + '" value="' + e(q.done) + '" aria-label="' + e(q.done + ' of ' + total + ' done') + '"></progress>';
+}
+
+const TABS = [['work', 'To review'], ['history', 'History'], ['agreement', 'Agreement']];
+export function pageMarkup(st, signInHref = '/web/account.html') {
+  const title = '<h1>Review questions</h1>';
+  if (st.phase === 'loading') return title + skeleton('question', 'Loading your questions');
+  if (st.phase === 'signed-out') return title + '<div class="state-block state-block-empty"><h2>Sign in to review</h2><p>Use the account you gave the owner.</p><p><a class="button" href="' + e(signInHref) + '">Sign in</a></p></div>';
+  if (st.phase === 'not-reviewer') return title + '<div class="state-block state-block-empty"><h2>This account is not a reviewer</h2><p>If you were invited, ask the owner to add this account.</p></div>';
+  if (st.phase === 'agree') return title + agreementMarkup();
+  if (st.phase === 'error') return title + '<div class="state-block state-block-error" role="alert"><h2>Could not load</h2><p>' + e(st.error) + '. Check your connection.</p><p><button type="button" class="secondary" data-retry>Try again</button></p></div>';
+  const tabs = '<nav class="rv-tabs" aria-label="Reviewer sections">' + TABS.map(([id, t]) => '<button type="button" data-tab="' + id + '"' + (st.tab === id ? ' aria-current="page"' : '') + '>' + t + '</button>').join('') + '</nav>';
+  const message = st.message ? '<p role="status" class="rv-message">' + e(st.message) + '</p>' : '';
+  if (st.tab === 'history') return title + tabs + message + historyMarkup(st.history);
+  if (st.tab === 'agreement') return title + tabs + agreementMarkup({ readOnly: true, consentName: st.me?.consentName, consentCertificate: st.me?.consentCertificate });
+  const q = st.queue, item = q.items[0];
+  return title + tabs + summaryMarkup(q) + message +
+    (item ? itemMarkup(item, { ...st, sources: q.sources })
+      : '<div class="state-block state-block-empty"><h2>All done for now</h2><p>Thank you. New questions appear here when the owner assigns them.</p><p><button type="button" class="secondary" data-tab="history">See your history</button></p></div>');
+}
+
+export function mountReviewer({ root, cloud, getSession, loadImage = null, signInHref = '/web/account.html', storage = globalThis.localStorage, doc = globalThis.document }) {
+  let st = { phase: 'loading', tab: 'work', queue: null, history: null, me: null, choice: null, sure: null, verdict: null, source: '', comment: '', sourceError: '',
+    reportOpen: false, reportKind: 'incorrect', reportText: '', message: '', busy: false };
+  const flag = (on) => { try { if (on) storage?.setItem(REVIEWER_FLAG, '1'); else storage?.removeItem(REVIEWER_FLAG); } catch { /* storage may be unavailable */ } };
+  const render = () => {
+    root.innerHTML = '<main id="main" class="account-page reviewer-page">' + pageMarkup(st, signInHref) + '</main>';
+    if (loadImage) for (const img of root.querySelectorAll('img[data-qv]')) loadImage(img).catch(() => { img.alt = 'Image could not load'; });
+  };
+  const fresh = () => ({ choice: null, sure: null, verdict: null, source: '', comment: '', sourceError: '', reportOpen: false, reportKind: 'incorrect', reportText: '' });
+  async function load(message = '') {
+    try {
+      if (!(await getSession())) { st = { ...st, phase: 'signed-out' }; return render(); }
+      const me = await cloud.reviewerMe();
+      flag(me.reviewer);
+      if (!me.reviewer) { st = { ...st, phase: 'not-reviewer' }; return render(); }
+      if (!me.agreed) { st = { ...st, phase: 'agree', me }; return render(); }
+      st = { ...st, ...fresh(), me, phase: 'work', queue: await cloud.reviewerQueue(), history: null, message };
+      if (st.tab === 'history') st.history = await cloud.reviewerHistory();
+    } catch (err) { st = { ...st, phase: 'error', error: err?.code || err?.message || 'error' }; }
+    render();
+  }
+  async function act(fn, done) {
+    if (st.busy) return; st.busy = true;
+    try { const r = await fn(); st.busy = false; return load(done(r)); } catch (err) { st.busy = false; st.message = 'Not saved: ' + (err?.code || err?.message || 'error') + '. Try again.'; render(); }
+  }
+  const keepFields = () => {
+    st.source = root.querySelector('[data-source]')?.value ?? st.source; st.comment = root.querySelector('[data-comment]')?.value ?? st.comment;
+    st.reportText = root.querySelector('[data-report-details-text]')?.value ?? st.reportText; st.reportKind = root.querySelector('[data-report-kind]')?.value ?? st.reportKind;
+    st.reportOpen = Boolean(root.querySelector('[data-report-details]')?.open);
+  };
+  const item = () => st.queue?.items?.[0];
+  function saveAnswer() {
+    const it = item(); if (!it || !st.choice || !st.sure) { st.message = st.choice ? 'Choose how sure you are.' : 'Choose an answer first.'; return render(); }
+    return act(() => cloud.reviewerAnswer({ assignmentId: it.assignmentId, optionId: st.choice, confidence: st.sure }), (r) => r.matched ? '✓ Your answer matches the key.' : 'Your answer differs from the key. Tell us what you think.');
+  }
+  function saveVerdict() {
+    const it = item(); keepFields();
+    if (!it || !st.verdict) { st.message = 'Choose one of the three.'; return render(); }
+    const source = st.source.trim(), comment = st.comment.trim();
+    if (st.verdict !== 'reviewer_wrong' && source.length < 3) { st.sourceError = 'Add a source: book and edition, or guideline and year.'; return render(); }
+    return act(() => cloud.reviewerVerdict({ assignmentId: it.assignmentId, verdict: st.verdict, ...(source ? { source } : {}), ...(comment ? { comment } : {}) }), () => 'Saved. Thank you.');
+  }
+  async function sendReport() {
+    const it = item(); keepFields(); if (!it || st.busy) return;
+    st.busy = true;
+    try {
+      await cloud.reviewerReport({ assignmentId: it.assignmentId, reportKind: st.reportKind, ...(st.reportText.trim() ? { details: st.reportText.trim() } : {}) });
+      st = { ...st, busy: false, reportOpen: false, reportText: '', message: 'Report sent to the owner. Carry on with the question.' };
+    } catch (err) { st = { ...st, busy: false, message: err?.code === 'learner_content_report_already_submitted' ? 'You already reported this question.' : 'Report not sent: ' + (err?.code || err?.message || 'error') + '.' }; }
+    render();
+  }
+  function zoom(btn) {
+    const img = btn.querySelector('img'); if (!img?.src || !doc) return;
+    let viewer = doc.querySelector('dialog.media-viewer');
+    if (!viewer) { viewer = doc.createElement('dialog'); viewer.className = 'media-viewer'; doc.body.append(viewer); viewer.addEventListener('click', () => viewer.close()); }
+    viewer.innerHTML = '<form method="dialog" class="media-viewer-bar"><button type="submit" class="secondary">Close</button></form><img class="media-viewer-image" alt="' + e(img.alt) + '" src="' + e(img.src) + '">';
+    viewer.showModal?.();
+  }
+  const click = async (ev) => {
+    if (ev.target.closest('[data-retry]')) { st.phase = 'loading'; render(); return load(); }
+    const tab = ev.target.closest('[data-tab]');
+    if (tab) {
+      keepFields(); st.tab = tab.getAttribute('data-tab'); st.message = ''; render();
+      if (st.tab === 'history' && !st.history) { try { st.history = await cloud.reviewerHistory(); } catch (err) { st.message = 'Could not load history (' + (err?.code || 'error') + ').'; st.history = { items: [] }; } render(); }
+      return;
+    }
+    if (ev.target.closest('[data-agree]')) {
+      const consentName = Boolean(root.querySelector('[data-consent-name]')?.checked), consentCertificate = Boolean(root.querySelector('[data-consent-certificate]')?.checked);
+      return act(() => cloud.reviewerAgree({ consentName, consentCertificate }), () => 'Thank you. Your first questions are below.');
+    }
+    const z = ev.target.closest('[data-zoom]'); if (z) return zoom(z);
+    if (ev.target.closest('[data-report-send]')) return sendReport();
+    if (ev.target.closest('[data-answer]')) return saveAnswer();
+    if (ev.target.closest('[data-verdict]')) return saveVerdict();
+  };
+  const change = (ev) => {
+    if (ev.target.name === 'rv-option') st.choice = ev.target.value;
+    else if (ev.target.name === 'rv-sure') st.sure = Number(ev.target.value);
+    else if (ev.target.name === 'rv-verdict') { keepFields(); st.verdict = ev.target.value; st.sourceError = ''; }
+    else return;
+    keepFields(); render();
+  };
+  const keydown = (ev) => {
+    if (st.phase !== 'work' || st.tab !== 'work' || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    if (ev.target.closest?.('input[type="text"], input:not([type]), textarea, select')) return;
+    const it = item(); if (!it) return;
+    if (it.stage === 'answer' && /^[1-9]$/.test(ev.key) && it.options[Number(ev.key) - 1]) { ev.preventDefault(); keepFields(); st.choice = it.options[Number(ev.key) - 1].optionId; return render(); }
+    if (ev.key === 'Enter' && !ev.target.closest?.('button, summary, a')) { ev.preventDefault(); return it.stage === 'answer' ? saveAnswer() : saveVerdict(); }
+  };
+  const keys = doc ?? root;
+  root.addEventListener('click', click); root.addEventListener('change', change); keys.addEventListener('keydown', keydown);
+  render(); load();
+  return () => { root.removeEventListener('click', click); root.removeEventListener('change', change); keys.removeEventListener('keydown', keydown); };
+}

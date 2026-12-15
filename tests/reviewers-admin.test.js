@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { reviewersAdminMarkup } from '../web/reviewers-admin.js';
+import { reviewersAdminMarkup, inviteText, reminderText } from '../web/reviewers-admin.js';
 import { adminView, adminViewFor } from '../src/domain/admin-view-registry.js';
 
 test('ADR-250: Reviewers view in the Admin content area', () => {
@@ -20,15 +20,33 @@ test('ADR-250: reviewer controls moved out of the Questions tray', () => {
   assert.match(pilot, /#admin-reviewers/);
 });
 
-test('ADR-250: reviewers table escapes names and shows actions', () => {
-  const html = reviewersAdminMarkup({ reviewers: [
-    { userId: 'u1', displayName: 'Dr <A>', level: 'L1', active: true, agreed: true, consentName: true, verified: false, registrationNo: 'R-1', assigned: 4, answered: 1 },
+test('ADR-250/251: reviewer cards escape names and show actions, metrics, pipeline and the assign preview', () => {
+  const overview = { pipeline: { unassigned: 2, waiting: 5, reviewed: 7, needsYou: 1 }, overdue: [{ questionVersionId: 'UPYQ-1@1', label: 'Topic', stem: 'Stem <x>', reviewer: 'Dr <A>', dueAt: '2026-12-20T00:00:00Z' }],
+    spotCheck: [{ questionVersionId: 'UPYQ-2@1', label: 'T', stem: 'S', reviewer: 'Dr B', confidence: 3, key: 'a', keyText: 'Alpha' }], aiVsHuman: { agrees: { agrees: 3, guessed: 1, reviewer_wrong: 0, key_wrong: 1, unsure: 0, awaiting_verdict: 0 } } };
+  const html = reviewersAdminMarkup({ overview, preview: { questions: 6, doubleChecked: 2, editedVersions: 1, rechecks: 0, dueAt: '2026-12-22T00:00:00Z', perReviewer: [{ displayName: 'Dr <A>', assigned: 4 }, { displayName: 'Dr B', assigned: 4 }] },
+    reviewers: [
+    { userId: 'u1', displayName: 'Dr <A>', level: 'L1', active: true, agreed: true, consentName: true, verified: false, registrationNo: 'R-1', assigned: 4, answered: 1, matched: 1, guessed: 1, flagged: 0, open: 3, overdue: 1 },
     { userId: 'u2', displayName: 'Dr B', level: 'L1', active: false, agreed: false, verified: true, registrationNo: null, assigned: 0, answered: 0 }] });
   assert.match(html, /Dr &lt;A&gt;/);
+  assert.doesNotMatch(html, /Dr <A>|Stem <x>/, 'all text escaped');
   assert.match(html, /data-rv-toggle="u1" data-active="1">Turn off/);
   assert.match(html, /data-rv-verify="u1"/);
   assert.doesNotMatch(html, /data-rv-verify="u2"/);
-  assert.match(html, /1 of 4/);
-  assert.match(html, /data-rv-assign/);
-  assert.match(reviewersAdminMarkup({ reviewers: [] }), /No reviewers yet/);
+  assert.match(html, /1 of 4 answered · matched the key 1 of 1 · guessed 1 · overdue 1/, 'counts, never percentages');
+  assert.match(html, /<progress class="rv-progress" max="4" value="1"/);
+  assert.match(html, /data-rv-copy="reminder" data-rv-user="u1" data-rv-due=/);
+  assert.match(html, /Assign 6<\/button>/);
+  assert.match(html, /6 new · 2 to every reviewer · Dr &lt;A&gt; 4, Dr B 4 · 1 edited/);
+  assert.match(html, /With reviewers<\/span><strong>5/);
+  assert.match(html, /Spot-check agreements \(1\)/);
+  assert.match(html, /AI said the key is right<\/th><td>3<\/td><td>1<\/td><td>0<\/td><td>1/);
+  assert.doesNotMatch(html, /style=/, 'no inline styles (CSP)');
+  assert.match(reviewersAdminMarkup({ reviewers: [] }), /Add your first reviewer/);
+  assert.match(reviewersAdminMarkup({ reviewers: null }), /Loading reviewers/);
+});
+
+test('ADR-251: invite and reminder texts carry the short reviewer link', () => {
+  assert.match(inviteText({ displayName: 'Dr A' }), /https:\/\/medretica\.com\/reviewer/);
+  assert.equal(reminderText({ displayName: 'Dr A', open: 3, overdue: 1 }), 'Hi Dr A, you have 3 Medretica questions to review (1 overdue). https://medretica.com/reviewer');
+  assert.equal(reminderText({ displayName: 'Dr A', open: 1, overdue: 0 }), 'Hi Dr A, you have 1 Medretica question to review. https://medretica.com/reviewer');
 });

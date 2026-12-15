@@ -75,6 +75,8 @@ test('ADR-221 flow: the explanation source is recorded for Admin only and never 
   assert.equal((await call('POST', '/nmc-preview/recalled-questions/promote', {})).body.promoted.length, 4);
   const v = Object.fromEntries(Object.entries(docs).map(([k, d]) => [k, d.id + '@1']));
   for (const qv of Object.values(v)) await call('POST', '/nmc-preview/recalled-questions/check', { questionVersionId: qv, checked: true });
+  // ADR-251: release needs a finished review; with no reviewer here the owner keeps each key (signed override).
+  for (const qv of Object.values(v)) await call('POST', '/nmc-preview/recalled-questions/keep-key', { questionVersionId: qv, note: 'Owner checked the key; no reviewer in this test.' });
   assert.equal(d1.raw.prepare('SELECT method FROM catalog_question_teaching WHERE question_version_id = ?').get(v.ai).method, 'ai_draft', 'AI-drafted text keeps its AI-draft label');
 
   // ADR-221 (owner 2026-12-13): the source is information only; it never blocks release and the tray has no source counts.
@@ -95,6 +97,7 @@ test('ADR-221 flow: the explanation source is recorded for Admin only and never 
   const third2 = docs.third.id + '@2';
   assert.deepEqual((await readRecalledTeaching(d1, third2)).explanationSource, { kind: 'third-party', name: 'A coaching platform' }, 'the source is stored with the new version');
   await call('POST', '/nmc-preview/recalled-questions/check', { questionVersionId: third2, checked: true });
+  await call('POST', '/nmc-preview/recalled-questions/keep-key', { questionVersionId: third2, note: 'Owner checked the key; no reviewer in this test.' });
 
   const release = (ids) => call('POST', '/nmc-preview/recalled-questions/release', { questionVersionIds: ids, confirm: ids.length === 1 ? 'release' : 'RELEASE TO ALL LEARNERS' });
   const r = await release([v.unknown, third2, v.ai, v.owner]);

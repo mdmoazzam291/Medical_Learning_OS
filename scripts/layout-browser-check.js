@@ -146,6 +146,10 @@ function routeApi(page, state) {
       const id = decodeURIComponent(path.split('/').at(-1));
       return fulfill({ concept: concepts.find(c => c.conceptId === id) || concepts[0], canonicalNote: { noteVersionId: '11111111-1111-4111-8111-111111111112', version: 1, title: 'Synthetic concept reading surface', bodyMarkdown: library.notes[0].bodyMarkdown, contentSha256: 'e'.repeat(64), sourceIds: [] }, annotations: [] });
     }
+    // ADR-251: Founding Reviewer page (answer stage, or the verdict stage after a mismatch).
+    if (path === '/reviewer/me') return fulfill({ contractId: 'recalled-reviewer-me-v1', reviewer: true, displayName: 'Dr A', level: 'L1', agreed: true, consentName: false, consentCertificate: true });
+    if (path === '/reviewer/queue') return fulfill(reviewerQueue(state.reviewer));
+    if (path === '/reviewer/history') return fulfill({ contractId: 'recalled-reviewer-history-v1', items: [] });
     return fulfill({ error: 'not_found' }, 404);
   });
 }
@@ -153,6 +157,15 @@ function routeApi(page, state) {
 const signedIn = () => localStorage.setItem('mlos-supabase-auth-v1', JSON.stringify({ accessToken: 'jwt-test', refreshToken: 'refresh-test', expiresAt: 2100000000, user: { id: '11111111-1111-4111-8111-111111111111', email: 'learner@example.com', app_metadata: { provider: 'email', providers: ['email'] } } }));
 
 // Each page: where to go, whether signed in, and what to do before the screenshot.
+// ADR-251: a synthetic reviewer queue item (no real question text).
+const reviewerQueue = (stage) => {
+  const base = { assignmentId: 1, questionVersionId: 'UPYQ-1111111111aaaaaaaaaa@1', label: 'Synthetic topic', stem: 'A synthetic patient presents with a synthetic finding. Which synthetic option is preferred?',
+    options: [{ optionId: 'a', text: 'Synthetic option A' }, { optionId: 'b', text: 'Synthetic option B' }, { optionId: 'c', text: 'Synthetic option C' }, { optionId: 'd', text: 'Synthetic option D' }],
+    dueAt: '2026-12-20T00:00:00.000Z', images: 0, overdue: false, recheck: false };
+  const item = stage === 'verdict' ? { ...base, stage: 'verdict', chosenOptionId: 'b', answerOptionId: 'c', explanation: 'Synthetic explanation of the key.' } : { ...base, stage: 'answer' };
+  return { contractId: 'recalled-reviewer-queue-v2', done: 12, open: 33, doneThisWeek: 5, nextDueAt: base.dueAt, sources: ['Synthetic textbook 9e, p 410'], items: [item] };
+};
+
 const PAGES = [
   { id: 'public-home', url: '/', signedIn: false, ready: p => p.getByRole('heading', { name: 'Your Medical Learning Operating System.' }).waitFor() },
   { id: 'home', url: '/', ready: p => p.getByRole('link', { name: /^(Start \d+ min|Open Study)/ }).first().waitFor() },
@@ -175,7 +188,10 @@ const PAGES = [
   { id: 'exam-active', url: '/web/exam.html', state: { exam: true }, ready: p => p.getByText('Question 1 of 36', { exact: true }).waitFor() },
   // ADR-236: Study's workspace with reviews coming up, and a completed exam with its section chart.
   { id: 'study-workspace', url: '/web/medical.html', ready: p => p.locator('[data-forecast="study"] figure.chart').waitFor() },
-  { id: 'exam-result', url: '/web/exam.html', state: { examResult: true }, ready: p => p.locator('[data-learner-chart="exam-sections"] figure.chart').waitFor() }
+  { id: 'exam-result', url: '/web/exam.html', state: { examResult: true }, ready: p => p.locator('[data-learner-chart="exam-sections"] figure.chart').waitFor() },
+  // ADR-251: the Founding Reviewer page, answering blind and after a mismatch.
+  { id: 'reviewer-answer', url: '/web/reviewer.html', state: { reviewer: 'answer' }, ready: p => p.getByRole('button', { name: 'Save and show the key' }).waitFor() },
+  { id: 'reviewer-verdict', url: '/web/reviewer.html', state: { reviewer: 'verdict' }, ready: p => p.getByRole('heading', { name: 'Your answer differs from the key' }).waitFor() }
 ];
 
 // ADR-218: phones (narrower than 600px, or short in landscape) open the Exam navigator as a bottom sheet.
