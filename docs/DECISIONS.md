@@ -2651,3 +2651,9 @@ Owner, 15 December 2026 (23:31 IST): "Yes i approve and build all this". Follows
 - **Level** L1–L4 is set from the reviewer card (logged). **Away until** a date, set by the reviewer (or the owner): no new assignments until the day after.
 - **Time on question**: seconds from first showing to the saved answer (server clock); the card shows the median and how many answers took under 15 seconds.
 - Checks: `tests/reviewer-features-b.test.js`, additions in `tests/reviewer-view.test.js` and `tests/reviewers-admin.test.js`.
+
+## ADR-253 — An unclear explanation needs a reason (16 December 2026)
+Owner, 16 December 2026 (01:08 IST): "When reviewer looking at explanations there must be a way that the reviewer mentions whats wrong when un clear explanation". Amends ADR-252. Migration `0021_explanation_unclear_reason.sql` (two columns on `recalled_review_explanation_ratings`: `issues` JSON list, `note`) must be applied to production D1, on the owner's go-ahead, before the pull request is merged; merging needs the owner's go-ahead naming it.
+- Tapping **Unclear** opens "What is wrong with the explanation?": five problems to tick (doesn't explain why the key is right; doesn't explain why the other options are wrong; wrong or out of date; confusing or too long; missing a value, image or reference) and a note. At least one tick or a note is required (`recalled_review_explanation_reason_required`). A "clear" rating carries no reason. A saved rating never changes.
+- The owner sees the reason with that reviewer's result in Admin › Questions ("explanation unclear: …").
+- Checks: added to `tests/reviewer-features-b.test.js` and `tests/reviewer-view.test.js`.

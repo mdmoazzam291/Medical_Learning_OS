@@ -43,14 +43,24 @@ function reportMarkup(s) {
 }
 
 // ADR-252: one tap on the explanation, after answering.
-export function rateMarkup(assignmentId, rated) {
+// ADR-253: "Unclear" asks what is wrong: common problems to tick and/or a note. One of them is required.
+export const EXPLANATION_ISSUES = [['why_key', 'Doesn’t explain why the key is right'], ['why_not_others', 'Doesn’t explain why the other options are wrong'],
+  ['wrong_or_outdated', 'Wrong or out of date'], ['confusing', 'Confusing or too long'], ['missing_data', 'Missing a value, image or reference']];
+export function rateMarkup(assignmentId, rated, unclear = null) {
   if (rated?.[assignmentId]) return '<p class="muted rv-rate">Thanks: you rated the explanation ' + e(rated[assignmentId]) + '.</p>';
+  if (unclear?.id === assignmentId) {
+    return '<fieldset class="rv-unclear"><legend>What is wrong with the explanation?</legend>' +
+      EXPLANATION_ISSUES.map(([v, t]) => '<label class="rv-check"><input type="checkbox" data-unclear-issue value="' + v + '"' + ((unclear.issues || []).includes(v) ? ' checked' : '') + '> ' + e(t) + '</label>').join('') +
+      '<label>Say what is wrong or what is missing <textarea rows="3" maxlength="1000" data-unclear-note>' + e(unclear.note || '') + '</textarea></label>' +
+      (unclear.error ? '<p class="field-error" role="alert">' + e(unclear.error) + '</p>' : '') +
+      '<p class="rv-rate"><button type="button" data-unclear-send data-rate-id="' + e(assignmentId) + '">Send</button> <button type="button" class="text-button" data-unclear-cancel>Cancel</button></p></fieldset>';
+  }
   return '<p class="rv-rate"><span>Was the explanation clear?</span> <button type="button" class="secondary" data-rate="clear" data-rate-id="' + e(assignmentId) + '">Clear</button> ' +
     '<button type="button" class="secondary" data-rate="unclear" data-rate-id="' + e(assignmentId) + '">Unclear</button></p>';
 }
-function lastMarkup(last, rated) {
+function lastMarkup(last, rated, unclear) {
   if (!last?.explanation) return '';
-  return '<section class="rv-last" aria-label="Your last answer"><p>✓ Your last answer matched the key.</p><details><summary>Explanation</summary><p>' + para(last.explanation) + '</p></details>' + rateMarkup(last.assignmentId, rated) + '</section>';
+  return '<section class="rv-last" aria-label="Your last answer"><p>✓ Your last answer matched the key.</p><details><summary>Explanation</summary><p>' + para(last.explanation) + '</p></details>' + rateMarkup(last.assignmentId, rated, unclear) + '</section>';
 }
 function awayMarkup(me, s) {
   return '<details class="rv-away"' + (s.awayOpen ? ' open' : '') + '><summary>' + (me?.awayUntil ? 'Paused until ' + e(day(me.awayUntil + 'T00:00:00Z')) : 'Taking a break?') + '</summary>' +
@@ -78,7 +88,7 @@ export function itemMarkup(item, s) {
     '<h2 id="rv-v-title" class="rv-subhead">Your answer differs from the key</h2>' +
     '<p class="rv-result rv-result-wrong"><span aria-hidden="true">✗</span> You chose <b>' + e(item.chosenOptionId) + ')</b> ' + e(text(item.chosenOptionId)) + '</p>' +
     '<p class="rv-result rv-result-right"><span aria-hidden="true">✓</span> The key says <b>' + e(item.answerOptionId) + ')</b> ' + e(text(item.answerOptionId)) + '</p>' +
-    (item.explanation ? '<details class="rv-explanation"><summary>Explanation</summary><p>' + para(item.explanation) + '</p></details>' + rateMarkup(item.assignmentId, s.rated) : '') +
+    (item.explanation ? '<details class="rv-explanation"><summary>Explanation</summary><p>' + para(item.explanation) + '</p></details>' + rateMarkup(item.assignmentId, s.rated, s.unclear) : '') +
     '<fieldset class="rv-verdicts"><legend>What do you think now?</legend>' + VERDICT.map(([v, t, sub]) =>
       '<label class="rv-verdict' + (s.verdict === v ? ' is-selected' : '') + '"><input type="radio" name="rv-verdict" value="' + v + '"' + (s.verdict === v ? ' checked' : '') + '><b>' + e(t) + '</b><small>' + e(sub) + '</small></label>').join('') + '</fieldset>' +
     '<fieldset class="rv-source"><legend>Source' + (needSource ? ' (required)' : ' (optional)') + '</legend>' +
@@ -123,7 +133,7 @@ export function pageMarkup(st, signInHref = '/web/account.html') {
   if (st.tab === 'history') return title + tabs + message + historyMarkup(st.history);
   if (st.tab === 'agreement') return title + tabs + agreementMarkup({ readOnly: true, consentName: st.me?.consentName, consentCertificate: st.me?.consentCertificate });
   const q = st.queue, item = q.items[0];
-  return title + tabs + summaryMarkup(q) + message + lastMarkup(st.last, st.rated) +
+  return title + tabs + summaryMarkup(q) + message + lastMarkup(st.last, st.rated, st.unclear) +
     (item ? itemMarkup(item, { ...st, sources: q.sources })
       : '<div class="state-block state-block-empty"><h2>All done for now</h2><p>Thank you. New questions appear here when the owner assigns them.</p><p><button type="button" class="secondary" data-tab="history">See your history</button></p></div>') +
     awayMarkup(st.me, st);
@@ -131,7 +141,7 @@ export function pageMarkup(st, signInHref = '/web/account.html') {
 
 export function mountReviewer({ root, cloud, getSession, loadImage = null, signInHref = '/web/account.html', storage = globalThis.localStorage, doc = globalThis.document }) {
   let st = { phase: 'loading', tab: 'work', queue: null, history: null, me: null, choice: null, sure: null, verdict: null, source: '', comment: '', sourceError: '',
-    reportOpen: false, reportKind: 'incorrect', reportText: '', message: '', busy: false, last: null, rated: {}, edition: '', locator: '', awayOpen: false };
+    reportOpen: false, reportKind: 'incorrect', reportText: '', message: '', busy: false, last: null, rated: {}, unclear: null, edition: '', locator: '', awayOpen: false };
   const flag = (on) => { try { if (on) storage?.setItem(REVIEWER_FLAG, '1'); else storage?.removeItem(REVIEWER_FLAG); } catch { /* storage may be unavailable */ } };
   const render = () => {
     root.innerHTML = '<main id="main" class="account-page reviewer-page">' + pageMarkup(st, signInHref) + '</main>';
@@ -204,10 +214,23 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
       return act(() => cloud.reviewerAgree({ consentName, consentCertificate }), () => 'Thank you. Your first questions are below.');
     }
     const z = ev.target.closest('[data-zoom]'); if (z) return zoom(z);
+    if (ev.target.closest('[data-unclear-cancel]')) { keepFields(); st.unclear = null; return render(); }
+    const send = ev.target.closest('[data-unclear-send]');
+    if (send) {
+      keepFields();
+      const id = Number(send.getAttribute('data-rate-id'));
+      const issues = [...root.querySelectorAll('[data-unclear-issue]:checked')].map((x) => x.value);
+      const note = (root.querySelector('[data-unclear-note]')?.value || '').trim();
+      if (!issues.length && !note) { st.unclear = { id, issues, note, error: 'Tick at least one problem or say what is wrong.' }; return render(); }
+      try { const r = await cloud.reviewerRate({ assignmentId: id, rating: 'unclear', ...(issues.length ? { issues } : {}), ...(note ? { note } : {}) }); st.rated = { ...st.rated, [id]: r.rating }; st.unclear = null; }
+      catch (err) { st.unclear = { id, issues, note, error: 'Not saved: ' + (err?.code || 'error') + '.' }; }
+      return render();
+    }
     const rate = ev.target.closest('[data-rate]');
     if (rate) {
       const id = Number(rate.getAttribute('data-rate-id')), rating = rate.getAttribute('data-rate');
       keepFields();
+      if (rating === 'unclear') { st.unclear = { id, issues: [], note: '' }; return render(); }
       try { const r = await cloud.reviewerRate({ assignmentId: id, rating }); st.rated = { ...st.rated, [id]: r.rating }; } catch (err) { st.message = 'Rating not saved: ' + (err?.code || 'error') + '.'; }
       return render();
     }

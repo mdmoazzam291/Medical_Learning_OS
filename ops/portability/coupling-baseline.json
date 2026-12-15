@@ -1109,6 +1109,9 @@
   "cloudflare/d1-content/0020_recalled_review_more.sql": [
     "cloudflare"
   ],
+  "cloudflare/d1-content/0021_explanation_unclear_reason.sql": [
+    "cloudflare"
+  ],
   "scripts/layout-browser-check.js": [
     "supabase"
   ],

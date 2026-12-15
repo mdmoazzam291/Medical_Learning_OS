@@ -9,6 +9,8 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-16 — Unclear explanation needs a reason (ADR-253, Claude)
+- Owner's request (01:08 IST). On `feat/explanation-unclear-reason` from `main` `bb4e30a`: "Unclear" asks what is wrong (five problems to tick and/or a note); the owner sees it in Admin › Questions. Migration `0021_explanation_unclear_reason.sql` not applied. Owner (01:09 IST): keep one open PR and add further edits to it before merging. `npm test` 2,220 pass, 0 fail; `npm run check` and Biome pass.
 ## 2026-12-16 — Founding Reviewer features PR B: migration 0020 (ADR-252, Claude)
 - On `feat/reviewer-features-b`, stacked on `feat/reviewer-features` (#650): can't judge, withdraw/extend/reassign, source in parts, explanation rating, level, away-until, time on question. Migration `0020_recalled_review_more.sql` applied to production D1 on the owner's go-ahead (16 Dec, 00:24 IST) after #650 merged and before #651; verified 4 tables, 8 triggers, 1 index and column `away_until`.
 - Verified locally: `npm test` 2,218 pass, 0 fail; `npm run check`; Biome lint; layout check with local Chrome 158: reviewer pages pass (other failures are the known Chrome-build hint widths). Not verified: real devices, production.

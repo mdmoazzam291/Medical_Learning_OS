@@ -952,3 +952,8 @@ p,li,.explanation{text-wrap:pretty}
 .rv-away label{display:inline-grid;gap:4px;margin-right:8px}
 .rv-level{display:inline-flex;align-items:center;gap:6px;font-size:.875rem}
 @media (max-width:599.98px){.rv-source{grid-template-columns:1fr}}
+/* ADR-253: what is wrong with an unclear explanation. */
+.rv-unclear{display:grid;gap:8px;margin:0;padding:12px;border:1px solid var(--line);border-radius:var(--radius-md);min-width:0}
+.rv-unclear legend{font-weight:600;padding:0 4px}
+.rv-unclear label{font-weight:400}
+.rv-unclear textarea{width:100%;min-width:0}

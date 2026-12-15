@@ -73,7 +73,7 @@ test('ADR-252: structured source, explanation rating, level, away-until and time
   assert.equal([...tray.needsYou].find((x) => x.questionVersionId === first.questionVersionId).review.reviews.find((r) => r.reviewer === 'Dr A').source, "Miller's Anesthesia, 9e, p 410");
 
   assert.equal((await r1('POST', '/reviewer/rate', { assignmentId: q[1].assignmentId, rating: 'clear' })).body.error, 'recalled_review_answer_first');
-  assert.equal((await r1('POST', '/reviewer/rate', { assignmentId: first.assignmentId, rating: 'unclear' })).body.rating, 'unclear');
+  assert.equal((await r1('POST', '/reviewer/rate', { assignmentId: first.assignmentId, rating: 'unclear', issues: ['confusing'] })).body.rating, 'unclear');
   assert.equal((await r1('POST', '/reviewer/rate', { assignmentId: first.assignmentId, rating: 'clear' })).body.rating, 'unclear', 'a saved rating never changes');
 
   let list = (await owner('GET', '/nmc-preview/recalled-reviewers')).body.reviewers;
@@ -92,4 +92,27 @@ test('ADR-252: structured source, explanation rating, level, away-until and time
   assert.deepEqual(pre.perReviewer.map((p) => p.userId), [R1], 'an away reviewer gets nothing new');
   assert.equal((await r2('POST', '/reviewer/away', { awayUntil: null })).body.awayUntil, null);
   assert.ok(v1 && v3);
+});
+
+test('ADR-253: an unclear explanation needs a reason; the owner sees it with the result', async () => {
+  const { owner, r1, r2 } = await twoReviewers();
+  await owner('POST', '/nmc-preview/recalled-questions/assign-review', {});
+  const [a, b] = (await r1('GET', '/reviewer/queue')).body.items;
+  await r1('POST', '/reviewer/answer', { assignmentId: a.assignmentId, optionId: 'a', confidence: 3 });
+  await r1('POST', '/reviewer/answer', { assignmentId: b.assignmentId, optionId: 'a', confidence: 3 });
+  const rate = (body) => r1('POST', '/reviewer/rate', { assignmentId: a.assignmentId, ...body });
+  assert.equal((await rate({ rating: 'unclear' })).body.error, 'recalled_review_explanation_reason_required');
+  assert.equal((await rate({ rating: 'unclear', issues: ['nonsense'] })).status, 400);
+  assert.equal((await rate({ rating: 'clear', note: 'x y z' })).status, 400, 'a clear rating carries no reason');
+  const ok = await rate({ rating: 'unclear', issues: ['why_not_others'], note: 'Option C is not discussed <b>' });
+  assert.deepEqual([ok.status, ok.body.issues, ok.body.note], [200, ['why_not_others'], 'Option C is not discussed <b>']);
+  assert.equal((await r1('POST', '/reviewer/rate', { assignmentId: b.assignmentId, rating: 'unclear', note: 'Missing the dose' })).status, 200, 'a note alone is enough');
+  const tray = (await owner('GET', '/nmc-preview/recalled-questions/release-queue')).body;
+  const all = [...tray.ready, ...tray.needsYou, ...tray.notChecked];
+  const r = all.find((x) => x.questionVersionId === a.questionVersionId).review.reviews.find((x) => x.reviewer === 'Dr A');
+  assert.deepEqual([r.explanation, r.explanationIssues, r.explanationNote], ['unclear', ['why_not_others'], 'Option C is not discussed <b>']);
+  const { reviewMarkup } = await import('../web/recalled-question-pilot.js');
+  const html = reviewMarkup({ reviews: [r] });
+  assert.match(html, /explanation unclear: why the other options are wrong is not explained; “Option C is not discussed &lt;b&gt;”/);
+  assert.ok(r2);
 });

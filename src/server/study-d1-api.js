@@ -1153,8 +1153,9 @@ export async function handleStudyRequest(request, deps) {
       }
       if (request.method === 'POST' && path === '/reviewer/rate') {
         const body = await jsonBody(request, 1024);
-        if (Object.keys(body ?? {}).sort().join() !== 'assignmentId,rating') fail(400, 'recalled_review_invalid');
-        return await reviewerCall(() => reviewerRate(db, { userId: learner, ...body, now: now() }));
+        const keys = Object.keys(body ?? {});
+        if (!keys.includes('assignmentId') || !keys.includes('rating') || keys.some((k) => !['assignmentId', 'issues', 'note', 'rating'].includes(k))) fail(400, 'recalled_review_invalid');
+        return await reviewerCall(() => reviewerRate(db, { userId: learner, issues: [], note: null, ...body, now: now() }));
       }
       if (request.method === 'POST' && path === '/reviewer/away') {
         const body = await jsonBody(request, 1024);

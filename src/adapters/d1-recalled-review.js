@@ -220,7 +220,9 @@ export async function reviewSummaries(db, questionVersionIds, now = new Date()) 
         (SELECT x.action FROM recalled_review_assignment_events x WHERE x.assignment_id = a.id AND x.action IN ('withdrawn','cant_judge') ORDER BY x.id LIMIT 1) closed,
         (SELECT x.recorded_at FROM recalled_review_assignment_events x WHERE x.assignment_id = a.id AND x.action = 'cant_judge' ORDER BY x.id LIMIT 1) cant_at,
         (SELECT x.note FROM recalled_review_assignment_events x WHERE x.assignment_id = a.id AND x.action = 'cant_judge' ORDER BY x.id LIMIT 1) cant_note,
-        (SELECT x.rating FROM recalled_review_explanation_ratings x WHERE x.assignment_id = a.id) rating, s.chosen_option_id chosen, s.matched, s.confidence, s.answered_at, v.verdict, v.source, v.comment, v.recorded_at verdict_at,
+        (SELECT x.rating FROM recalled_review_explanation_ratings x WHERE x.assignment_id = a.id) rating,
+        (SELECT x.issues FROM recalled_review_explanation_ratings x WHERE x.assignment_id = a.id) rating_issues,
+        (SELECT x.note FROM recalled_review_explanation_ratings x WHERE x.assignment_id = a.id) rating_note, s.chosen_option_id chosen, s.matched, s.confidence, s.answered_at, v.verdict, v.source, v.comment, v.recorded_at verdict_at,
         EXISTS (SELECT 1 FROM recalled_review_assignments e JOIN catalog_questions eq ON eq.question_version_id = e.question_version_id JOIN catalog_questions cq ON cq.question_version_id = a.question_version_id
           WHERE e.reviewer_id = a.reviewer_id AND eq.question_id = cq.question_id AND eq.version < cq.version) recheck
       FROM recalled_review_assignments a JOIN recalled_reviewers r ON r.user_id = a.reviewer_id
@@ -232,7 +234,8 @@ export async function reviewSummaries(db, questionVersionIds, now = new Date()) 
       if (r.closed === 'withdrawn') continue;
       const state = r.closed === 'cant_judge' ? 'cant_judge' : !r.answered_at ? 'pending' : r.matched === 1 ? (r.confidence === 1 ? 'guessed' : 'agrees') : r.verdict ?? 'answered_differently';
       out[r.qv].reviews.push({ assignmentId: r.aid, reviewerId: r.rid, reviewer: r.name, state, chosen: r.chosen ?? null, confidence: r.confidence ?? null, source: r.source ?? null, comment: r.comment ?? r.cant_note ?? null,
-        dueAt: r.due_at, overdue: state === 'pending' && Date.parse(r.due_at) < t, recheck: r.recheck === 1, explanation: r.rating ?? null, at: r.cant_at ?? r.verdict_at ?? r.answered_at ?? null });
+        dueAt: r.due_at, overdue: state === 'pending' && Date.parse(r.due_at) < t, recheck: r.recheck === 1, explanation: r.rating ?? null,
+        explanationIssues: r.rating_issues ? JSON.parse(r.rating_issues) : [], explanationNote: r.rating_note ?? null, at: r.cant_at ?? r.verdict_at ?? r.answered_at ?? null });
     }
   }
   for (const qv of questionVersionIds) {
@@ -424,14 +427,22 @@ export async function cantJudge(db, { userId, assignmentId, note = null, now }) 
 }
 
 // ADR-252: one-tap rating of the explanation, after answering. A repeat returns the saved rating.
-export async function rateExplanation(db, { userId, assignmentId, rating, now }) {
+// ADR-253: "unclear" needs at least one problem from the list or a note saying what is wrong.
+export const EXPLANATION_ISSUES = Object.freeze(['why_key', 'why_not_others', 'wrong_or_outdated', 'confusing', 'missing_data']);
+export async function rateExplanation(db, { userId, assignmentId, rating, issues = [], note = null, now }) {
   if (!['clear', 'unclear'].includes(rating)) fail('recalled_review_invalid');
+  if (!Array.isArray(issues) || issues.some((x) => !EXPLANATION_ISSUES.includes(x)) || new Set(issues).size !== issues.length) fail('recalled_review_invalid');
+  const n = note === null || note === '' ? null : text(note, 1000);
+  if (note !== null && note !== '' && !n) fail('recalled_review_invalid');
+  if (rating === 'clear' && (issues.length || n)) fail('recalled_review_invalid');
+  if (rating === 'unclear' && !issues.length && !n) fail('recalled_review_explanation_reason_required');
   await ownAssignment(db, userId, assignmentId, true);
   if (!(await one(db, 'SELECT 1 ok FROM recalled_review_answers WHERE assignment_id = ?', assignmentId))) fail('recalled_review_answer_first');
-  const saved = await one(db, 'SELECT rating FROM recalled_review_explanation_ratings WHERE assignment_id = ?', assignmentId);
-  if (saved) return { contractId: 'recalled-review-rating-v1', assignmentId, rating: saved.rating, alreadySaved: true };
-  await db.prepare('INSERT INTO recalled_review_explanation_ratings (assignment_id, rating, recorded_at) VALUES (?,?,?)').bind(assignmentId, rating, now.toISOString()).run();
-  return { contractId: 'recalled-review-rating-v1', assignmentId, rating };
+  const saved = await one(db, 'SELECT rating, issues, note FROM recalled_review_explanation_ratings WHERE assignment_id = ?', assignmentId);
+  if (saved) return { contractId: 'recalled-review-rating-v1', assignmentId, rating: saved.rating, issues: saved.issues ? JSON.parse(saved.issues) : [], note: saved.note ?? null, alreadySaved: true };
+  await db.prepare('INSERT INTO recalled_review_explanation_ratings (assignment_id, rating, issues, note, recorded_at) VALUES (?,?,?,?,?)')
+    .bind(assignmentId, rating, issues.length ? JSON.stringify(issues) : null, n, now.toISOString()).run();
+  return { contractId: 'recalled-review-rating-v1', assignmentId, rating, issues, note: n };
 }
 
 // ADR-252: the reviewer says they are away until a date (or back: null). Nothing new is assigned meanwhile.
