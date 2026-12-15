@@ -95,7 +95,8 @@ const server = createServer(async (req, res) => {
     });
     res.end(req.method === 'HEAD' ? undefined : data);
   } catch {
-    res.writeHead(500);
+    if (res.headersSent) return res.destroy();
+    res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', ...securityHeaders });
     res.end('Unable to serve application');
   }
 });

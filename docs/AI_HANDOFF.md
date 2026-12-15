@@ -1,6 +1,6 @@
 # AI handoff — current state
 
-Checked: 2026-12-14T17:20Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
+Checked: 2026-12-15T08:10Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
 ## Owner standing instructions
 - **No-git rule (from 2026-11-25) lifted for landing the NMC work** on the owner's go-ahead 2026-12-03 18:27 IST ("Ok do recommend work if safe"): commit, push and a PR only; merging and deploying still need the owner. Checkpoint `54cb4eb` on `feat/nmc-prerequisite-phase-review`; landing branch `feat/nmc-foundation-landing` merges it into `main` `1a7e9ce`. Registry @38 (3,096 objectives, 1,730 concepts). Split identities accepted in production before the 28 Nov D1 copy: Surgery 74, Paediatrics 30, Medicine/OBG/Microbiology/Psychiatry/Community 47, round-2 29, Anaesthesiology 6.
@@ -11,6 +11,10 @@ Checked: 2026-12-14T17:20Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Deploy via the Supabase MCP tools or, for edge functions, the manual workflow `deploy-supabase-function.yml` (ADR-140, owner 2026-11-19); do not work around environment permission checks.
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 - Low-risk merge rule (ADR-224, owner 2026-12-13; in force only once its pull request is merged): a pull request touching only `web/*.css`, `docs/**`, or tests and browser checks for those files may be merged by an agent after CI passes, a review comment ending "Reviewed: OK to merge" from a Claude session that did not write it, and the owner's standing approval for that brief. Not low-risk: new or changed ADRs, owner standing instructions, content contracts, continuity, product principles, `docs/workflows/`, and pull requests that only change checks. Everything else needs the owner's go-ahead naming the pull request.
+
+## Active task — review-found bug fixes (2026-12-15, Claude)
+- Checked 2026-12-15T08:10Z. Owner "Fix the bugs if any" (13:20 IST). ADR-246, branch `fix/review-bugs` from `main` `d7afb2f`. Files: `src/server/study-d1-api.js`, `src/adapters/d1-study.js`, `src/server/study-service.js`, `src/server/http-api.js`, `scripts/serve.js`, `cloudflare/edge-worker.js`, two doc links, tests. No migration.
+- Exact next action: CI (check, browser, Workers Builds) → owner merges on a go-ahead naming the PR. Owner: enrol TOTP, then set `MLOS_ADMIN_MFA_STRICT` to `"true"` in `wrangler.content.jsonc`. Next free ADR: ADR-247.
 
 ## Active task — NMC foundation drafts out of the public repository (2026-12-14, Claude)
 - Checked 2026-12-14T14:40Z. Owner request (19:10 IST): move the NMC foundation drafts out of the public tree to private storage, CI check against their return, ADR, PR, merge once every check passes (owner's go-ahead for this PR; no history rewrite, no force-push).

@@ -116,7 +116,11 @@ export async function startSession(db, { learner, id, ids, started, now = new Da
   const l = pgUuid(learner); const sid = pgUuid(id); const list = asJsonb(ids); const at = iso(instant(started));
   return serialised(async () => {
     const open = await first(db, `SELECT s.id FROM study_sessions s WHERE ${OPEN_ORDINARY} ORDER BY s.created_at, s.id LIMIT 1`, l, l);
-    if (open) return asRpc({ id: open.id });
+    if (open) {
+      // Resuming: time the current question from now, not from when it was first shown.
+      await commit(db, [st(db, 'UPDATE study_sessions SET question_started_at = ? WHERE id = ?', at, open.id)]);
+      return asRpc({ id: open.id });
+    }
     if (list === undefined || list === null) raise();
     await commit(db, [
       assertion(db, 'no_open_ordinary_session', `NOT EXISTS (SELECT 1 FROM study_sessions s WHERE ${OPEN_ORDINARY})`, l, l),

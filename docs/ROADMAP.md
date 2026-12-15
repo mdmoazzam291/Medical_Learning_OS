@@ -19,7 +19,7 @@ The owner selected **Cashfree primary** and **PhonePe fallback**. Retire inactiv
 
 
 ## Consumer commercial workstream — owner scope 2026-10-14
-Order: (1) deterministic Free/Pro/AI Pro entitlement contract and tests; (2) account-linked preview-only pricing UI using existing Sage/Lavender appearance; (3) default-disabled Razorpay test-mode adapter and webhook verification primitives. This does not open checkout or imply live recurring payments. Next gate is independent CI/browser verification; integration with authenticated trusted server persistence only after sufficient published content and owner release approval. **Institutional B2B/tenant/seat/marketplace work deferred.** See [consumer contract](CONSUMER_COMMERCIAL_PLAN.md) and [Razorpay preparation](RAZORPAY_SANDBOX_PREPARATION.md).
+Order: (1) deterministic Free/Pro/AI Pro entitlement contract and tests; (2) account-linked preview-only pricing UI using existing Sage/Lavender appearance; (3) default-disabled Razorpay test-mode adapter and webhook verification primitives. This does not open checkout or imply live recurring payments. Next gate is independent CI/browser verification; integration with authenticated trusted server persistence only after sufficient published content and owner release approval. **Institutional B2B/tenant/seat/marketplace work deferred.** See [consumer contract](CONSUMER_COMMERCIAL_PLAN.md). (The Razorpay preparation note was removed when Cashfree replaced Razorpay.)
 
 
 ## Current-state precedence — 2026-10-08

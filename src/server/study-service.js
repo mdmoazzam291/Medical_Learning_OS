@@ -137,7 +137,10 @@ export class StudyService {
     if (!Number.isInteger(limit) || limit < 1 || limit > 50) fail(400, 'invalid_limit');
     return this.transaction(() => {
       const existing = this.db.prepare('SELECT id FROM sessions WHERE learner=? AND closed=0').get(learner);
-      if (existing) return this.session(learner, existing.id);
+      if (existing) {
+        this.db.prepare('UPDATE sessions SET started=? WHERE id=?').run(this.clock(), existing.id);
+        return this.session(learner, existing.id);
+      }
       const ids = this.questions(learner, input.filter).slice(0, limit).map(q => q.questionVersionId);
       if (!ids.length) fail(409, 'no_published_questions');
       const id = randomUUID();
@@ -166,7 +169,7 @@ export class StudyService {
       const now = this.clock();
       const event = validateAttempt({ schemaVersion: 1, type: 'question.answered', eventId: randomUUID(), learnerId: learner,
         questionVersionId: version, conceptId: q.conceptLinks.find(l => l.role === 'primary').conceptId,
-        occurredAt: new Date(now).toISOString(), correct: q.answerOptionId === input.optionId, durationMs: Math.max(0, now - session.started) });
+        occurredAt: new Date(now).toISOString(), correct: q.answerOptionId === input.optionId, durationMs: Math.min(3_600_000, Math.max(0, now - session.started)) });
       const receipt = { event, selectedOptionId: input.optionId, answerOptionId: q.answerOptionId, explanation: q.explanation,
         sources: catalog.sources.filter(s => q.sourceIds.includes(s.sourceId)).map(({ sourceId, title, url, version }) => ({ sourceId, title, url, version })) };
       this.db.prepare('INSERT INTO attempts VALUES(?,?,?,?,?,?,?,?)').run(event.eventId, learner, input.requestId, id, input.position, input.optionId, JSON.stringify(event), JSON.stringify(receipt));

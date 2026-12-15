@@ -33,7 +33,9 @@ function edgeHealth(env = {}) {
   });
 }
 
-function unavailableResponse() {
+const ERROR_CSP = "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+
+function unavailableResponse(reason = 'origin-unreachable') {
   return new Response(`<!doctype html>
 <html lang="en">
 <head>
@@ -53,8 +55,10 @@ function unavailableResponse() {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'no-store',
+      'Content-Security-Policy': ERROR_CSP,
       'X-Content-Type-Options': 'nosniff',
-      'X-MLOS-Edge': 'cloudflare'
+      'X-MLOS-Edge': 'cloudflare',
+      'X-MLOS-Edge-Reason': reason
     }
   });
 }
@@ -70,8 +74,10 @@ export default {
     let upstreamUrl;
     try {
       upstreamUrl = originUrlFor(request, env);
-    } catch {
-      return unavailableResponse();
+    } catch (error) {
+      // A deploy-time misconfiguration, not an outage: log it and say so in a header.
+      console.error('edge_origin_config_error', error?.message);
+      return unavailableResponse('origin-config');
     }
 
     try {

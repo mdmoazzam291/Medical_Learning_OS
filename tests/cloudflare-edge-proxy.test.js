@@ -82,6 +82,7 @@ test('edge fails closed with a learner-readable 503 if origin fetch fails', asyn
     assert.equal(response.status, 503);
     assert.equal(response.headers.get('x-mlos-edge'), 'cloudflare');
     assert.match(await response.text(), /temporarily unavailable/i);
+    assert.equal(response.headers.get('X-MLOS-Edge-Reason'), 'origin-unreachable');
   } finally {
     globalThis.fetch = originalFetch;
   }
@@ -93,4 +94,6 @@ test('edge rejects an accidental self-referential origin configuration', async (
     { ORIGIN_BASE_URL: 'https://medical-learning-os-edge.example' }
   );
   assert.equal(response.status, 503);
+  assert.equal(response.headers.get('X-MLOS-Edge-Reason'), 'origin-config');
+  assert.match(response.headers.get('Content-Security-Policy'), /default-src 'none'/);
 });
