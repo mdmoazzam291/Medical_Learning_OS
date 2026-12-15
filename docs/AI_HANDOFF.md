@@ -14,7 +14,8 @@ Checked: 2026-12-15T08:10Z. Full history up to this date: [archive/AI_HANDOFF-th
 
 ## Active task — review-found bug fixes (2026-12-15, Claude)
 - Checked 2026-12-15T08:10Z. Owner "Fix the bugs if any" (13:20 IST). ADR-246, branch `fix/review-bugs` from `main` `d7afb2f`. Files: `src/server/study-d1-api.js`, `src/adapters/d1-study.js`, `src/server/study-service.js`, `src/server/http-api.js`, `scripts/serve.js`, `cloudflare/edge-worker.js`, two doc links, tests. No migration.
-- Exact next action: CI (check, browser, Workers Builds) → owner merges on a go-ahead naming the PR. Owner: enrol TOTP, then set `MLOS_ADMIN_MFA_STRICT` to `"true"` in `wrangler.content.jsonc`. Next free ADR: ADR-247.
+- Pushed `fix/review-bugs`. The agent could not open the PR: the GitHub connector returns 403 for create, `gh` has no valid token, and CI runs only on `pull_request`, so CI has not run yet. Owner go-ahead 13:30 IST ("You do this safely").
+- Exact next action: owner opens the PR from https://github.com/mdmoazzam291/Medical_Learning_OS/compare/main...fix/review-bugs → CI (check, browser, Workers Builds) → owner merges. Owner: enrol TOTP, then set `MLOS_ADMIN_MFA_STRICT` to `"true"` in `wrangler.content.jsonc`. Next free ADR: ADR-247.
 
 ## Active task — NMC foundation drafts out of the public repository (2026-12-14, Claude)
 - Checked 2026-12-14T14:40Z. Owner request (19:10 IST): move the NMC foundation drafts out of the public tree to private storage, CI check against their return, ADR, PR, merge once every check passes (owner's go-ahead for this PR; no history rewrite, no force-push).
