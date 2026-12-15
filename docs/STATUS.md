@@ -9,6 +9,8 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-16 — Category extras parked (Claude)
+- Owner "Keep it for future": difficulty, source book and possible duplicates moved off PR #652 to branch `park/recalled-categories-extras` (tests passed there). #652 keeps ADR-253 and ADR-254.
 ## 2026-12-16 — Difficulty, source book and possibly-the-same questions (ADR-255, Claude)
 - Owner "Implement this". On PR #652 with ADR-253 and ADR-254. Optional intake field `sourceRef`; categories gain difficulty (first answers, 20 learners minimum, Admin excluded), source book counts and a "Possibly the same question" list. No migration.
 - Verified locally: `npm test` 2,227 pass, `npm run check`, Biome. Not verified: real learner answers (none released yet), signed-in Admin view in production.
