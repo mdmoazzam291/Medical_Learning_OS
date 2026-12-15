@@ -81,8 +81,13 @@ export function changePreference(value, action) {
 export function pinnedSections(prefs, isAdmin = false) {
   return (prefs.pins || []).flatMap(key => { const [master, id] = key.split(':'); const row = navigationFor(master, { isAdmin }).find(x => x.id === id); return row ? [{ ...row, master, key }] : []; });
 }
-export function preferenceStore(storageAccess = () => globalThis.localStorage) {
-  let memory = validatePreferences({ version: 1, expanded: true }), persistence = 'session';
+// UI audit #9: on a first visit (nothing saved) the theme follows the device's light/dark setting;
+// web/appearance-boot.js makes the same choice before first paint. A saved choice always wins.
+export function systemTheme(matchMediaAccess = () => globalThis.matchMedia) {
+  try { const query = matchMediaAccess(); return typeof query === 'function' && query('(prefers-color-scheme: dark)').matches === true ? 'dark' : 'light'; } catch { return 'light'; }
+}
+export function preferenceStore(storageAccess = () => globalThis.localStorage, deviceTheme = systemTheme) {
+  let memory = validatePreferences({ version: 1, expanded: true, theme: deviceTheme() }), persistence = 'session';
   try { const storage = storageAccess(); const saved = storage.getItem('mlos-navigation-v1'); memory = saved ? validatePreferences(JSON.parse(saved)) : memory; storage.setItem('mlos-navigation-v1', JSON.stringify(memory)); persistence = 'device'; } catch { /* Page memory remains usable. */ }
   return { get persistence() { return persistence; }, read: () => structuredClone(memory), write(value) { memory = validatePreferences(value); try { storageAccess().setItem('mlos-navigation-v1', JSON.stringify(memory)); persistence = 'device'; } catch { persistence = 'session'; } return this.read(); } };
 }

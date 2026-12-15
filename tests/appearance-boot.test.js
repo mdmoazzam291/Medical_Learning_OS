@@ -72,3 +72,19 @@ test('ADR-229 every app page has light and dark theme-color variants instead of 
     assert.ok(html.includes('<meta name="theme-color" content="#213128" media="(prefers-color-scheme: dark)">'), name + ' needs a dark theme-color');
   }
 });
+
+test('UI audit #9: with nothing saved, the first paint follows the device dark setting; a saved choice wins', () => {
+  const run = (stored, dark) => {
+    const dataset = {};
+    const localStorage = { getItem: key => key === 'mlos-navigation-v1' ? stored : null };
+    vm.runInNewContext(source, { document: { documentElement: { dataset } }, localStorage, JSON, matchMedia: query => ({ matches: dark && query === '(prefers-color-scheme: dark)' }) });
+    return dataset.appearance;
+  };
+  assert.equal(run(null, true), 'dark');
+  assert.equal(run(null, false), 'light');
+  assert.equal(run(JSON.stringify({ theme: 'light' }), true), 'light');
+  assert.equal(run(JSON.stringify({ theme: 'dark' }), false), 'dark');
+  const dataset = {};
+  vm.runInNewContext(source, { document: { documentElement: { dataset } }, localStorage: { getItem: () => null }, JSON, matchMedia: () => { throw new Error('no media'); } });
+  assert.equal(dataset.appearance, 'light');
+});

@@ -6,7 +6,11 @@
   var root = document.documentElement;
   var prefs = {};
   try { prefs = JSON.parse(localStorage.getItem('mlos-navigation-v1') || '{}') || {}; } catch (error) { prefs = {}; }
-  root.dataset.appearance = prefs.theme === 'dark' ? 'dark' : 'light';
+  // UI audit #9: with no saved choice (first visit), follow the device's light/dark setting.
+  // preferenceStore() in src/domain/app-navigation.js makes the same choice, so the page never flips after load.
+  var systemDark = false;
+  try { systemDark = typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches === true; } catch (error) { systemDark = false; }
+  root.dataset.appearance = prefs.theme === 'dark' || prefs.theme === 'light' ? prefs.theme : (systemDark ? 'dark' : 'light');
   root.dataset.palette = prefs.palette === 'lavender_precision' ? 'lavender_precision' : 'sage_precision';
   root.dataset.surfaceStyle = prefs.surfaceStyle === 'glass' ? 'glass' : 'standard';
 
