@@ -2596,3 +2596,10 @@ Owner, 15 December 2026 (13:20 IST): "Fix the bugs if any", about a read-only co
 - **Not changed:** `MLOS_ADMIN_MFA_STRICT` stays `"false"` until the owner confirms every Admin has enrolled (ADR-141). Lint, docs and config-duplication suggestions from the same review are not bugs and are left for a later decision.
 - **Checks:** `tests/answer-duration.test.js`; resume tests in `tests/server-study.test.js` and `tests/d1-study.test.js`; edge reason/CSP in `tests/cloudflare-edge-proxy.test.js`.
 - **Undo:** one revert.
+
+## ADR-247 — First visit follows the device's light or dark setting (15 December 2026)
+Owner, 15 December 2026 (14:56 IST): "Do 5 to 15 safely", item 9 of the 15 December UI audit. Needs the owner's go-ahead naming the pull request (JavaScript). Amends ADR-108 (light was the fixed default).
+- **Change:** with no saved navigation preference, the theme is the device's `prefers-color-scheme`. `web/appearance-boot.js` applies it before first paint and `preferenceStore()` in `src/domain/app-navigation.js` starts from the same value (new `systemTheme()`), so the page never flips after loading. The store saves preferences on first load, so that first value is then remembered; the learner's own choice (the theme switch) always wins.
+- **Not changed:** palette and surface style defaults; learners who already have a saved theme; the offline page (follows the device through `offline.css`).
+- **Checks:** `tests/os-dark-default.test.js`; a new case in `tests/appearance-boot.test.js`. Browser checks run with a light device, so their screenshots are unchanged.
+- **Undo:** one revert.
