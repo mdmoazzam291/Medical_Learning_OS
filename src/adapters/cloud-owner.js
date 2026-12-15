@@ -66,6 +66,11 @@ export function createCloudOwner({ projectUrl, apiUrl = projectUrl, publishableK
     recalledEdit(input) { return request('/nmc-preview/recalled-questions/edit', { method: 'POST', body: input }); },
     promoteRecalled() { return request('/nmc-preview/recalled-questions/promote', { method: 'POST', body: {} }); },
     recalledReleaseQueue() { return request('/nmc-preview/recalled-questions/release-queue'); },
+    // ADR-249: Founding Reviewers.
+    recalledReviewers() { return request('/nmc-preview/recalled-reviewers'); },
+    setRecalledReviewer(input) { return request('/nmc-preview/recalled-reviewers', { method: 'POST', body: input }); },
+    assignRecalledReview(dueDays) { return request('/nmc-preview/recalled-questions/assign-review', { method: 'POST', body: { dueDays } }); },
+    keepRecalledKey(questionVersionId, note) { return request('/nmc-preview/recalled-questions/keep-key', { method: 'POST', body: { questionVersionId, note } }); },
     releaseRecalled(questionVersionIds, confirm) { return request('/nmc-preview/recalled-questions/release', { method: 'POST', body: { questionVersionIds, confirm } }); },
     undoRecalledRelease(questionVersionId) { return request('/nmc-preview/recalled-questions/undo-release', { method: 'POST', body: { questionVersionId } }); },
     recalledCheck(input) { return request('/nmc-preview/recalled-questions/check', { method: 'POST', body: input }); },

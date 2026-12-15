@@ -1,5 +1,5 @@
 // Navigation intent only: never store credentials or authorization decisions here.
-const allowed = new Set(['/', '/web/medical', '/web/medical.html', '/web/library', '/web/library.html', '/web/exam', '/web/exam.html', '/web/vault', '/web/vault.html', '/web/workspace', '/web/workspace.html']);
+const allowed = new Set(['/', '/web/medical', '/web/medical.html', '/web/library', '/web/library.html', '/web/exam', '/web/exam.html', '/web/vault', '/web/vault.html', '/web/workspace', '/web/workspace.html', '/web/reviewer', '/web/reviewer.html']);
 const workspaceReturns = new Set(['home:progress','home:recent','study:mistakes','study:revision','exams:dna','exams:past','exams:autopsy','exams:rules','account:preferences','account:data']);
 const key = 'mlos-learner-return-v1';
 const maxAge = 30 * 60 * 1000;

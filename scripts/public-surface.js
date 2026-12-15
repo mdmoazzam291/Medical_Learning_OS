@@ -140,6 +140,8 @@ export const publicFiles = Object.freeze([
   'web/exam.js',
   'web/vault.html',
   'web/vault.js',
+  'web/reviewer.html',
+  'web/reviewer.js',
   'web/vault-drafts.js',
   'web/retention.html',
   'web/retention.js',

@@ -9,6 +9,8 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-15 — Founding Reviewers: blind review inside Medretica (ADR-249, Claude)
+- Owner's "Implement this" (18:52 IST). On `feat/founding-reviewers` from `main` `3d410ab`: migration `0019_recalled_reviewers.sql` (not applied), adapter `src/adapters/d1-recalled-review.js`, owner routes (`/nmc-preview/recalled-reviewers`, `/recalled-questions/assign-review`, `/recalled-questions/keep-key`), study-api `/reviewer/me|queue|agree|answer|verdict`, release block `review_flag_unresolved`, release-tray reviewer results and "Needs you", Founding Reviewers panel, new page `web/reviewer.html`. `npm test` 2,202 pass / 49 skip / 0 fail, `npm run check` and Biome 2.6.10 lint pass (Node 22 here). Not checked in a browser; not merged, migrated or deployed (needs the owner's go-ahead).
 ## 2026-12-15 — UI round 4: smooth sections, crossfading appearance switch, steady image frames (ADR-248, Claude)
 - Owner's "Implement u1,2,5 and rest save for future updates" (17:03 IST). On `feat/ui-motion-media` from `main` `cb14bd1`: collapsible sections animate (not menus, not the frozen sign-in page; reduced motion and older browsers snap as before); the light/dark and palette switch crossfades over 200ms; question images reserve their space while loading. Parked items with priorities: `docs/designs/ui-backlog-round4.md`. `npm test` and `npm run check` pass on Node 24; all CI browser checks run locally with Chrome match `main` (known local font and avatar differences). Not merged (needs the owner's go-ahead).
 ## 2026-12-15 — UI audit polish, CSS part (items 5–8, 10–14; Claude)

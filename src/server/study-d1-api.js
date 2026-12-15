@@ -17,6 +17,7 @@ import { readCatalog } from '../adapters/d1-catalog.js';
 import { restRow } from '../adapters/d1-owner.js';
 import { pgJsonbText, parsePgJson } from '../domain/pg-jsonb.js';
 import { quotaBucketForRoute } from '../domain/access-protection.js';
+import { reviewerMe, agree as reviewerAgree, reviewerQueue, submitAnswer as reviewerAnswer, submitVerdict as reviewerVerdict, reviewerMayViewImage, RecalledReviewError } from '../adapters/d1-recalled-review.js';
 import { embedWatermark, watermarkCode } from '../domain/content-watermark.js';
 import { buildSessionSummary } from '../../supabase/functions/study-api/_shared/session-summary.js';
 import { buildCanonicalPostAnswerTeaching } from '../../supabase/functions/study-api/_shared/post-answer-teaching.js';
@@ -1085,6 +1086,41 @@ export async function handleStudyRequest(request, deps) {
       return respond(200, await learnerMedia(qv));
     }
 
+    // ADR-249: Founding Reviewer routes. Any signed-in account may ask whether it is a reviewer; the rest need an
+    // active reviewer who has accepted the agreement. The key is sent only after the reviewer's answer is saved.
+    if (path === '/reviewer/me' || path.startsWith('/reviewer/')) {
+      const reviewerCall = async (fn) => {
+        try { return respond(200, await fn()); } catch (e) {
+          if (e instanceof RecalledReviewError) {
+            const status = ['recalled_reviewer_required', 'recalled_reviewer_agreement_required'].includes(e.code) ? 403 : e.code === 'recalled_review_not_found' ? 404
+              : ['recalled_review_stale', 'recalled_review_already_answered', 'recalled_review_answer_first', 'recalled_review_no_verdict_needed'].includes(e.code) ? 409 : 400;
+            fail(status, e.code);
+          }
+          if (e?.status) throw e;
+          fail(503, 'recalled_review_unavailable');
+        }
+      };
+      if (request.method === 'GET' && path === '/reviewer/me') return await reviewerCall(() => reviewerMe(db, learner));
+      if (request.method === 'GET' && path === '/reviewer/queue') { if (url.search) fail(400, 'query_not_supported'); return await reviewerCall(() => reviewerQueue(db, { userId: learner, now: now() })); }
+      if (request.method === 'POST' && path === '/reviewer/agree') {
+        const body = await jsonBody(request, 1024);
+        if (Object.keys(body).sort().join() !== 'consentCertificate,consentName') fail(400, 'recalled_reviewer_agree_invalid');
+        return await reviewerCall(() => reviewerAgree(db, { userId: learner, ...body, now: now() }));
+      }
+      if (request.method === 'POST' && path === '/reviewer/answer') {
+        const body = await jsonBody(request, 1024);
+        if (Object.keys(body).sort().join() !== 'assignmentId,confidence,optionId') fail(400, 'recalled_review_invalid');
+        return await reviewerCall(() => reviewerAnswer(db, { userId: learner, ...body, now: now() }));
+      }
+      if (request.method === 'POST' && path === '/reviewer/verdict') {
+        const body = await jsonBody(request, 4096);
+        const keys = Object.keys(body);
+        if (!keys.includes('assignmentId') || !keys.includes('verdict') || keys.some((k) => !['assignmentId', 'comment', 'source', 'verdict'].includes(k))) fail(400, 'recalled_review_invalid');
+        return await reviewerCall(() => reviewerVerdict(db, { userId: learner, source: null, comment: null, ...body, now: now() }));
+      }
+      fail(404, 'route_not_found');
+    }
+
     // ADR-201: recalled-question images, fetched by the signed-in app (no public links). A prompt image needs
     // a question the caller may see; an explanation image also needs the caller's own attempt on it.
     if (request.method === 'GET' && path === '/recalled-images') {
@@ -1097,7 +1133,8 @@ export async function handleStudyRequest(request, deps) {
       if (!deps.recalledMedia) fail(503, 'recalled_images_storage_unavailable');
       const { body } = await catalog();
       const q = body.questions.find((x) => x.questionVersionId === qv && (x.status === 'published' || x.status === 'admin_preview'));
-      if (!q || (q.status === 'admin_preview' && !(await isAdmin()))) fail(404, 'recalled_image_not_found');
+      // ADR-249: an assigned reviewer may see the prompt images of the question they are reviewing.
+      if (!q || (q.status === 'admin_preview' && !(await isAdmin()) && !(role === 'prompt' && await reviewerMayViewImage(db, learner, qv)))) fail(404, 'recalled_image_not_found');
       if (role === 'explanation' && !(await one("SELECT 1 AS ok FROM study_attempts WHERE learner_id = ? AND json_extract(event, '$.questionVersionId') = ? LIMIT 1", learner, qv))) fail(404, 'recalled_image_not_found');
       const row = await one('SELECT i.object_key, i.mime_type, i.content_sha256 FROM catalog_question_recalled_images c JOIN content_recalled_question_images i ON i.asset_path = c.asset_path WHERE c.question_version_id = ? AND c.role = ? AND c.position = ?', qv, role, position);
       if (!row) fail(404, 'recalled_image_not_found');
