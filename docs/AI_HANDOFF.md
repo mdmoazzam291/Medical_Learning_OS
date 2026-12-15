@@ -12,7 +12,11 @@ Checked: 2026-12-15T08:10Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 - Low-risk merge rule (ADR-224, owner 2026-12-13; in force only once its pull request is merged): a pull request touching only `web/*.css`, `docs/**`, or tests and browser checks for those files may be merged by an agent after CI passes, a review comment ending "Reviewed: OK to merge" from a Claude session that did not write it, and the owner's standing approval for that brief. Not low-risk: new or changed ADRs, owner standing instructions, content contracts, continuity, product principles, `docs/workflows/`, and pull requests that only change checks. Everything else needs the owner's go-ahead naming the pull request.
 
-## Active task — UI audit fixes 1–4 (2026-12-15, Claude)
+## Active task — UI audit polish 5–15 (2026-12-15, Claude)
+- Checked 2026-12-15T09:50Z. Owner "Do 5 to 15 safely" (14:56 IST). Two branches from `main` `6885092`: `polish/ui-audit-css` (CSS, tests, docs; ADR-224 low-risk) and `feat/os-dark-default` (#9, JavaScript; needs the owner's go-ahead naming the PR).
+- Exact next action: owner opens both PRs (agent gets 403) → CI → owner merges. Skipped on purpose: sign-in card blur (frozen page), offline dark (already done by `offline.css`), theme-colour tags (correct as is).
+
+## Done — UI audit fixes 1–4 (2026-12-15, Claude; #644 merged)
 - Checked 2026-12-15T09:10Z. Owner "Ok do it" (14:20 IST). Branch `fix/ui-contrast-graph-dead-css` from `main` `1aaaa87`: `web/styles.css`, `web/library.css`, `web/navigation.css`, `tests/ui-contrast-graph-dead-css.test.js`, STATUS and this file. No ADR, so it fits the ADR-224 low-risk rule (CSS, its test, docs).
 - Exact next action: owner opens the PR (agent gets 403) → CI → a separate Claude session reviews ("Reviewed: OK to merge") → merge. Backlog from the same audit, not started: radius/shadow tokens, page widths, z-index tokens, h3/h4 tokens, OS dark default on first visit (JS), text-wrap, selection/hover guard, prefers-contrast, input font size, print styles, offline dark mode.
 

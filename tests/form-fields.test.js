@@ -58,14 +58,14 @@ test('ADR-234: one field style in the shared layer, not on the frozen landing or
   assert.ok(block.length > 100, 'ADR-234 block present');
   const main = block.split('\n').find(line => line.includes('min-height:44px'));
   assert.ok(main, 'shared rule sets a 44px minimum height');
-  for (const part of ['body.mlos-app:not(.account-landing-active)', 'select', 'textarea', 'border:1px solid var(--muted)', 'border-radius:8px', '.policy-document *'])
+  for (const part of ['body.mlos-app:not(.account-landing-active)', 'select', 'textarea', 'border:1px solid var(--muted)', 'border-radius:var(--radius-sm)', '.policy-document *'])
     assert.ok(main.includes(part), 'shared rule includes ' + part);
   for (const type of ['checkbox', 'radio', 'range', 'file', 'hidden']) assert.ok(main.includes('[type=' + type + ']'), type + ' inputs are left alone');
   assert.match(block, /textarea:not\(\[hidden\]\):not\(:where\([^)]*\)\)\{min-height:120px/, 'the text area rule outweighs the shared 44px rule');
   assert.match(block, /:focus-visible[^{]*\{outline:2px solid var\(--accent\);outline-offset:2px/);
   assert.match(block, /\[aria-invalid=true\][^{]*\{border-color:var\(--danger/);
   assert.match(block, /\.field-error\{[^}]*color:var\(--danger/);
-  assert.match(css, /input,select,textarea,input\[type=search\]\{font-size:16px!important\}/, 'fields stay at 16px so iPhone does not zoom');
+  assert.match(css, /input,select,textarea,input\[type=search\]\{font-size:max\(16px,var\(--text-body\)\)!important\}/, 'fields never go below 16px so iPhone does not zoom (UI audit #13: they follow the body text above that)');
   assert.doesNotMatch(block, /style=/);
 });
 
