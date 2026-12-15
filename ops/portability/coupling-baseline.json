@@ -885,6 +885,12 @@
     "sentry",
     "supabase"
   ],
+  "web/reviewer.html": [
+    "sentry"
+  ],
+  "web/reviewer.js": [
+    "supabase"
+  ],
   "web/vault.html": [
     "sentry"
   ],
@@ -1095,6 +1101,9 @@
     "cloudflare"
   ],
   "cloudflare/d1-content/0018_recalled_explanation_source.sql": [
+    "cloudflare"
+  ],
+  "cloudflare/d1-content/0019_recalled_reviewers.sql": [
     "cloudflare"
   ],
   "scripts/layout-browser-check.js": [

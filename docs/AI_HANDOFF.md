@@ -12,6 +12,10 @@ Checked: 2026-12-15T08:10Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 - Low-risk merge rule (ADR-224, owner 2026-12-13; in force only once its pull request is merged): a pull request touching only `web/*.css`, `docs/**`, or tests and browser checks for those files may be merged by an agent after CI passes, a review comment ending "Reviewed: OK to merge" from a Claude session that did not write it, and the owner's standing approval for that brief. Not low-risk: new or changed ADRs, owner standing instructions, content contracts, continuity, product principles, `docs/workflows/`, and pull requests that only change checks. Everything else needs the owner's go-ahead naming the pull request.
 
+## Active task — Founding Reviewers, PR 1 (2026-12-15, Claude)
+- Checked 2026-12-15T13:45Z. Owner "Implement this" (18:52 IST) for the claude.ai Project brief `claude/founding-reviewer-pr1-brief.md`. ADR-249, branch `feat/founding-reviewers` from `main` `3d410ab`.
+- Exact next action: owner opens the PR if the agent cannot (403) → CI (check, browser, Workers Builds) → owner applies `0019_recalled_reviewers.sql` to production D1 → owner merges → owner adds the two reviewers (account IDs from Learner accounts) and presses "Assign new questions for review". Next free ADR: ADR-250.
+
 ## Active task — UI round 4: U1, U2, U5 (2026-12-15, Claude)
 - Checked 2026-12-15T12:30Z. Owner "Implement u1,2,5 and rest save for future updates" (17:03 IST). ADR-248, branch `feat/ui-motion-media` from `main` `cb14bd1`. Parked items: `docs/designs/ui-backlog-round4.md`.
 - Local browser checks: Playwright 1.62.1 in `/tmp/pw` with a shim pointing at `/usr/bin/google-chrome` (workspace only, not committed). On `main` this Chrome build differs in 15 layout field-hint widths and the navigation avatar alignment; compare against `main`, not against zero.

@@ -8,6 +8,7 @@ import { questionImagesWithFlags, flaggedExpr } from './d1-recalled-image-flags.
 import { recalledCatalogEntry, catalogConceptFromIdentity } from '../domain/recalled-release.js';
 import { applyRecalledEdit, RecalledEditError } from '../domain/recalled-edit.js';
 import { normalizeExplanationSource, explanationSourceCleared, EXPLANATION_CLEARANCES } from '../domain/recalled-question.js';
+import { releaseBlocked, reviewSummaries } from './d1-recalled-review.js';
 
 // ADR-220: a stored explanation source (NULL before migration 0018 means unknown).
 const parseSource = (raw) => { try { return (raw ? normalizeExplanationSource(JSON.parse(raw)) : null) ?? { kind: 'unknown' }; } catch { return { kind: 'unknown' }; } };
@@ -213,6 +214,8 @@ export async function releaseRecalledQuestions(db, { questionVersionIds, confirm
     if (q.version !== latest || q.status !== 'admin_preview' || JSON.parse(q.provenance).kind !== 'recalled_pyq' || sources) { refused.push({ id: qv, reason: 'not_current_preview' }); continue; }
     if (!(await readRecalledCheck(db, qv)).checked) { refused.push({ id: qv, reason: 'not_checked' }); continue; }
     if ((await questionImagesWithFlags(db, qv)).some((i) => i.needsReplacing)) { refused.push({ id: qv, reason: 'image_needs_replacing' }); continue; }
+    // ADR-249: a reviewer's "key is wrong" or "unsure" blocks release until the owner keeps the key or edits the question.
+    if (await releaseBlocked(db, qv)) { refused.push({ id: qv, reason: 'review_flag_unresolved' }); continue; }
     const d = await db.prepare('SELECT practice_eligible FROM content_recalled_question_drafts WHERE question_id = ?').bind(q.question_id).first();
     if (d?.practice_eligible !== 1) refused.push({ id: qv, reason: 'not_practice_eligible' });
   }
@@ -261,10 +264,13 @@ export async function recalledReleaseQueue(db, { now }) {
     WHERE e.action = 'released' AND e.recorded_at >= ? AND q.status = 'published'
       AND e.id = (SELECT max(id) FROM content_recalled_question_release_events x WHERE x.question_version_id = e.question_version_id) ORDER BY e.id DESC`, since);
   const released = (await db.prepare("SELECT count(*) n FROM catalog_questions WHERE status = 'published' AND json_extract(provenance, '$.kind') = 'recalled_pyq'").first()).n;
-  const pick = (r) => ({ questionVersionId: r.qv, label: r.label, stem: r.stem });
+  // ADR-249: each reviewer's result per version; "Needs you" = a flag, a disagreement or a mismatch without a verdict yet.
+  const reviews = await reviewSummaries(db, rows.map((r) => r.qv));
+  const pick = (r) => ({ questionVersionId: r.qv, label: r.label, stem: r.stem, review: reviews[r.qv] });
   // ADR-221 (owner 2026-12-13): the explanation source is information only and never blocks release.
   return { contractId: 'recalled-release-queue-v1', releasedTotal: released,
-    ready: rows.filter((r) => r.chk === 'checked' && !r.img).map(pick),
+    ready: rows.filter((r) => r.chk === 'checked' && !r.img && !reviews[r.qv].blocked).map(pick),
+    needsYou: rows.filter((r) => reviews[r.qv].needsYou).map(pick),
     notChecked: rows.filter((r) => r.chk !== 'checked' && !r.img).map(pick),
     imageNeedsReplacing: rows.filter((r) => r.img).map(pick),
     undoable: recent.map((r) => ({ questionVersionId: r.qv, stem: r.stem, undoUntil: new Date(Date.parse(r.at) + UNDO_WINDOW_MS).toISOString() })) };

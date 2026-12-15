@@ -3,6 +3,7 @@
 import { validateRecalledQuestion, RecalledQuestionError } from '../domain/recalled-question.js';
 import { promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck, releaseRecalledQuestions, undoRecalledRelease, recalledReleaseQueue, setExplanationClearance } from '../adapters/d1-recalled-release.js';
 import { setImageFlag, imageFlagged, flaggedImagePaths, RecalledImageFlagError } from '../adapters/d1-recalled-image-flags.js';
+import { listReviewers, setReviewer, assignForReview, keepKey, RecalledReviewError, DEFAULT_DUE_DAYS } from '../adapters/d1-recalled-review.js';
 import { checkImageUpload, objectKey, MAX_IMAGE_BYTES, newImagePath, sniffImageType } from '../domain/recalled-images.js';
 
 const sha256Hex = async (bytes) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -178,6 +179,34 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
     if (keys.length !== 1 || keys[0] !== 'id') fail(400, 'recalled_edit_invalid');
     try { return respond(200, await recalledHistory(db, url.searchParams.get('id'))); }
     catch (e) { if (e instanceof RecalledReleaseError) fail(400, e.code); if (e?.status) throw e; fail(503, 'recalled_edit_unavailable'); }
+  }
+  // ADR-249: Founding Reviewers. The owner adds or turns off reviewers, assigns current Admin-preview questions
+  // for review, and keeps a flagged key with a note. Reviewers themselves use study-api's /reviewer routes.
+  const reviewFail = (e, unavailable) => {
+    if (e instanceof RecalledReviewError) fail(['recalled_resolution_not_current'].includes(e.code) ? 409 : e.code === 'recalled_assign_no_reviewers' ? 409 : 400, e.code);
+    if (e?.status) throw e;
+    fail(503, unavailable);
+  };
+  if (sub === '/recalled-reviewers') {
+    if (request.method === 'GET') {
+      if (url.search) fail(400, 'query_not_supported');
+      try { return respond(200, await listReviewers(db)); } catch (e) { reviewFail(e, 'recalled_reviewers_unavailable'); }
+    }
+    if (request.method !== 'POST') return null;
+    const body = await jsonBody(request, 4096);
+    const allowed = ['active', 'displayName', 'registrationNo', 'userId', 'verified'];
+    if (!body || !Object.keys(body).includes('userId') || Object.keys(body).some((k) => !allowed.includes(k))) fail(400, 'recalled_reviewer_invalid');
+    try { return respond(200, await setReviewer(db, { ...body, actor, now })); } catch (e) { reviewFail(e, 'recalled_reviewers_unavailable'); }
+  }
+  if (sub === '/recalled-questions/assign-review' && request.method === 'POST') {
+    const body = await jsonBody(request, 1024);
+    if (!body || Object.keys(body).some((k) => k !== 'dueDays')) fail(400, 'recalled_assign_invalid');
+    try { return respond(200, await assignForReview(db, { dueDays: body.dueDays ?? DEFAULT_DUE_DAYS, actor, now })); } catch (e) { reviewFail(e, 'recalled_assign_unavailable'); }
+  }
+  if (sub === '/recalled-questions/keep-key' && request.method === 'POST') {
+    const body = await jsonBody(request, 2048);
+    if (!body || Object.keys(body).sort().join() !== 'note,questionVersionId') fail(400, 'recalled_resolution_invalid');
+    try { return respond(200, await keepKey(db, { ...body, actor, now })); } catch (e) { reviewFail(e, 'recalled_resolution_unavailable'); }
   }
   if (sub !== '/recalled-questions') return null;
   if (request.method === 'POST') {

@@ -199,6 +199,12 @@ export function createCloudStudy({ projectUrl, apiUrl = projectUrl, publishableK
       return request('/memory-judgments', { method: 'POST', body: { attemptId, rating } });
     },
     answerCalibration() { return request('/answer-confidence/calibration'); },
+    // ADR-249: Founding Reviewer routes.
+    reviewerMe() { return request('/reviewer/me'); },
+    reviewerQueue() { return request('/reviewer/queue'); },
+    reviewerAgree(input) { return request('/reviewer/agree', { method: 'POST', body: input }); },
+    reviewerAnswer(input) { return request('/reviewer/answer', { method: 'POST', body: input }); },
+    reviewerVerdict(input) { return request('/reviewer/verdict', { method: 'POST', body: input }); },
     answerConfidence(sessionId, confidence) {
       return request('/answer-confidence', {
         method: 'POST',
