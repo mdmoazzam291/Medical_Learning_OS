@@ -824,3 +824,19 @@ p,li,.explanation{text-wrap:pretty}
   .panel,.option,.explanation,figure,table,.exam-question{break-inside:avoid}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:.8em}
 }
+
+/* UI round 4 (15 Dec 2026). U1: collapsible sections (not menus) open and close smoothly where the browser can animate
+   to and from auto height; elsewhere, and with reduced motion, they snap as before. */
+@supports (interpolate-size:allow-keywords) and selector(::details-content){
+  @media (prefers-reduced-motion:no-preference){
+    :root{interpolate-size:allow-keywords}
+    /* Menus and the phone filter sheet open at once, as menus should; the frozen sign-in page is left as it is. */
+    body:not(.account-landing-active) details:not(.mlos-account,.mlos-public-menu,.cw-filter-disclosure)::details-content{block-size:0;overflow:clip;overflow-clip-margin:6px;transition:block-size .2s ease,content-visibility .2s allow-discrete}
+    body:not(.account-landing-active) details[open]:not(.mlos-account,.mlos-public-menu,.cw-filter-disclosure)::details-content{block-size:auto}
+  }
+}
+/* U2: the light/dark and palette switch crossfades (navigation.js skips it with reduced motion). */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+/* U5: question images keep a steady frame while loading. With a known size (width/height on the img) the frame
+   matches the image; otherwise it is 4:3 and the image sits inside it (object-fit: contain). */
+.question-media img:not([width]){aspect-ratio:4/3}

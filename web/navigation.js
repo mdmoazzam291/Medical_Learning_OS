@@ -41,6 +41,14 @@ shell.id = 'mlos-navigation';
 const skipLink = document.querySelector('body > a.skip');
 if (typeof skipLink?.after === 'function') skipLink.after(shell); else document.body.prepend(shell);
 document.body.classList.add('mlos-app');
+// UI round 4 U2: light/dark and palette switches crossfade (200ms, see ui-foundation.css) where the browser
+// supports view transitions and the learner has not asked for reduced motion; otherwise they switch at once.
+function withViewTransition(update) {
+  let reduce = false;
+  try { reduce = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true; } catch { reduce = false; }
+  if (reduce || typeof document.startViewTransition !== 'function') { update(); return; }
+  try { document.startViewTransition(update); } catch { update(); }
+}
 function applyAppearance() {
   document.documentElement.dataset.appearance = prefs.theme;
   document.documentElement.dataset.palette = prefs.palette;
@@ -206,13 +214,13 @@ shell.addEventListener('click', event => {
   }
   if (button.hasAttribute('data-theme')) {
     const fromMenu = Boolean(button.closest?.('.mlos-account'));
-    closeDrawer(); closeAccount(); closePublicMenu(); save({ type: 'theme' });
-    render(fromMenu ? '.mlos-account summary' : '[data-theme]');
+    closeDrawer(); closeAccount(); closePublicMenu();
+    withViewTransition(() => { save({ type: 'theme' }); render(fromMenu ? '.mlos-account summary' : '[data-theme]'); });
   }
   if (button.hasAttribute('data-palette-toggle')) {
     closeDrawer(); closeAccount(); closePublicMenu();
-    save({ type: 'palette', value: prefs.palette === 'lavender_precision' ? 'sage_precision' : 'lavender_precision' });
-    render('.mlos-account summary');
+    const palette = prefs.palette === 'lavender_precision' ? 'sage_precision' : 'lavender_precision';
+    withViewTransition(() => { save({ type: 'palette', value: palette }); render('.mlos-account summary'); });
   }
   if (button.dataset.pin) {
     event.preventDefault();

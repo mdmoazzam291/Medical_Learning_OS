@@ -65,6 +65,11 @@ function safeMediaUrl(value) {
   }
 }
 
+// UI round 4 U5: when the server knows an image's size, the browser reserves exactly that space before it loads.
+function mediaSize(item) {
+  const w = Number(item?.width), h = Number(item?.height);
+  return Number.isSafeInteger(w) && Number.isSafeInteger(h) && w > 0 && h > 0 && w <= 20000 && h <= 20000 ? ' width="' + w + '" height="' + h + '"' : '';
+}
 function questionMedia(media) {
   if (!Array.isArray(media) || !media.length) return '';
   const items = media.map((item, index) => {
@@ -74,7 +79,7 @@ function questionMedia(media) {
     if (!url) {
       return '<div class="question-media-unavailable" role="status"><strong>Image unavailable.</strong><span>The exam has preserved this question, but its signed media could not be loaded.</span></div>';
     }
-    return '<figure class="question-media"><img src="' + escape(url) + '" alt="' + escape(label) + '" loading="eager" decoding="async" referrerpolicy="no-referrer"><figcaption>' + modality + ' · blind first look</figcaption></figure>';
+    return '<figure class="question-media"><img src="' + escape(url) + '" alt="' + escape(label) + '"' + mediaSize(item) + ' loading="eager" decoding="async" referrerpolicy="no-referrer"><figcaption>' + modality + ' · blind first look</figcaption></figure>';
   }).join('');
   return '<div class="question-media-list" aria-label="Exam question media">' + items + '</div>';
 }

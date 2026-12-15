@@ -68,6 +68,8 @@ try {
         assert.equal(await page.locator('.mlos-account-menu a').filter({ hasText: /Sign in|Create account/ }).count(), 0);
         await page.getByLabel('Open public menu',{exact:true}).click();
         await page.locator('.mlos-theme').click();
+        // UI round 4 U2: the switch crossfades, so the new appearance lands a frame after the click.
+        await page.waitForFunction(() => document.documentElement.dataset.appearance === 'dark', null, { timeout: 2000 });
         assert.equal(await page.locator('html').getAttribute('data-appearance'), 'dark');
         assert.equal(await page.locator('.mlos-theme').evaluate(el => el === document.activeElement), true);
         await page.reload();
