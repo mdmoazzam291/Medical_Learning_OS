@@ -33,7 +33,10 @@ export function categoriesMarkup(state) {
 
 export function mountRecalledCategories({ root, load }) {
   let state = { data: null, error: '' };
-  const render = () => { root.innerHTML = categoriesMarkup(state); };
+  let live = true;
+  const render = () => { if (live) root.innerHTML = categoriesMarkup(state); };
   render();
   load().then((data) => { state = { data, error: '' }; render(); }, (err) => { state = { data: null, error: err?.code || err?.message || 'error' }; render(); });
+  // The Admin view switcher (content-coverage-boot.js) calls this when the view is left.
+  return () => { live = false; };
 }

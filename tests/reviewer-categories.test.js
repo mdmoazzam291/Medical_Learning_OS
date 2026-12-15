@@ -61,3 +61,16 @@ test('ADR-254: withdraw, extend or reassign many open questions at once', async 
   await owner('POST', '/nmc-preview/recalled-reviewers', { userId: R2, active: true });
   assert.equal((await owner('POST', '/nmc-preview/recalled-questions/assign-review', {})).body.questions, 2, 'withdrawn questions go to another reviewer');
 });
+
+test('ADR-254: the categories view returns a clean-up function and stops drawing after it', async () => {
+  const { mountRecalledCategories } = await import('../web/recalled-categories-view.js');
+  const root = { innerHTML: '' };
+  let finish;
+  const dispose = mountRecalledCategories({ root, load: () => new Promise((r) => { finish = r; }) });
+  assert.equal(typeof dispose, 'function');
+  const before = root.innerHTML;
+  dispose();
+  finish({ subjects: [{ subject: 'Anaesthesia', total: 1 }] });
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(root.innerHTML, before);
+});
