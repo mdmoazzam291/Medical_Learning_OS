@@ -34,11 +34,11 @@ export function questionMarkup(q, s) {
 }
 
 // ADR-249: reviewer results on a question, and the Founding Reviewers panel.
-const STATE_TEXT = { pending: 'not answered yet', agrees: '✓ agrees with the key', guessed: '? matched the key while guessing', reviewer_wrong: 'answered differently, then: I was wrong', key_wrong: '✗ says the key is wrong', unsure: '? unsure', answered_differently: 'answered differently (no verdict yet)' };
+const STATE_TEXT = { pending: 'not answered yet', agrees: '✓ agrees with the key', guessed: '? matched the key while guessing', cant_judge: '↩ could not judge (sent back)', reviewer_wrong: 'answered differently, then: I was wrong', key_wrong: '✗ says the key is wrong', unsure: '? unsure', answered_differently: 'answered differently (no verdict yet)' };
 export function reviewMarkup(review) {
   if (!review || !Array.isArray(review.reviews) || !review.reviews.length) return '';
   return '<ul class="rq-reviews">' + review.reviews.map((r) => '<li>' + e(r.reviewer) + ': ' + e(STATE_TEXT[r.state] || r.state) + (r.chosen && r.state !== 'agrees' && r.state !== 'guessed' ? ' (chose ' + e(r.chosen) + ')' : '') +
-    (r.overdue ? ' · overdue' : '') + (r.recheck ? ' · re-check, not blind' : '') +
+    (r.overdue ? ' · overdue' : '') + (r.recheck ? ' · re-check, not blind' : '') + (r.explanation === 'unclear' ? ' · explanation unclear' : '') +
     (r.source ? ' · source: ' + e(r.source) : '') + (r.comment ? ' · ' + e(r.comment) : '') + '</li>').join('') + '</ul>' +
     (review.kept ? '<p class="muted">You kept the key: ' + e(review.kept.note) + '</p>' : '');
 }

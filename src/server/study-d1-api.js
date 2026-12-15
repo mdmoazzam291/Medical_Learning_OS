@@ -17,7 +17,7 @@ import { readCatalog } from '../adapters/d1-catalog.js';
 import { restRow } from '../adapters/d1-owner.js';
 import { pgJsonbText, parsePgJson } from '../domain/pg-jsonb.js';
 import { quotaBucketForRoute } from '../domain/access-protection.js';
-import { reviewerMe, agree as reviewerAgree, reviewerQueue, reviewerHistory, reviewerReportTarget, submitAnswer as reviewerAnswer, submitVerdict as reviewerVerdict, reviewerMayViewImage, RecalledReviewError } from '../adapters/d1-recalled-review.js';
+import { reviewerMe, agree as reviewerAgree, reviewerQueue, reviewerHistory, reviewerReportTarget, cantJudge as reviewerCantJudge, rateExplanation as reviewerRate, setAway as reviewerAway, submitAnswer as reviewerAnswer, submitVerdict as reviewerVerdict, reviewerMayViewImage, RecalledReviewError } from '../adapters/d1-recalled-review.js';
 import { embedWatermark, watermarkCode } from '../domain/content-watermark.js';
 import { buildSessionSummary } from '../../supabase/functions/study-api/_shared/session-summary.js';
 import { buildCanonicalPostAnswerTeaching } from '../../supabase/functions/study-api/_shared/post-answer-teaching.js';
@@ -1093,7 +1093,7 @@ export async function handleStudyRequest(request, deps) {
         try { return respond(200, await fn()); } catch (e) {
           if (e instanceof RecalledReviewError) {
             const status = ['recalled_reviewer_required', 'recalled_reviewer_agreement_required'].includes(e.code) ? 403 : e.code === 'recalled_review_not_found' ? 404
-              : ['recalled_review_stale', 'recalled_review_already_answered', 'recalled_review_answer_first', 'recalled_review_no_verdict_needed'].includes(e.code) ? 409 : 400;
+              : ['recalled_review_stale', 'recalled_review_already_answered', 'recalled_review_answer_first', 'recalled_review_no_verdict_needed', 'recalled_review_closed'].includes(e.code) ? 409 : 400;
             fail(status, e.code);
           }
           if (e?.status) throw e;
@@ -1142,8 +1142,24 @@ export async function handleStudyRequest(request, deps) {
       if (request.method === 'POST' && path === '/reviewer/verdict') {
         const body = await jsonBody(request, 4096);
         const keys = Object.keys(body);
-        if (!keys.includes('assignmentId') || !keys.includes('verdict') || keys.some((k) => !['assignmentId', 'comment', 'source', 'verdict'].includes(k))) fail(400, 'recalled_review_invalid');
-        return await reviewerCall(() => reviewerVerdict(db, { userId: learner, source: null, comment: null, ...body, now: now() }));
+        if (!keys.includes('assignmentId') || !keys.includes('verdict') || keys.some((k) => !['assignmentId', 'comment', 'source', 'sourceParts', 'verdict'].includes(k))) fail(400, 'recalled_review_invalid');
+        return await reviewerCall(() => reviewerVerdict(db, { userId: learner, source: null, sourceParts: null, comment: null, ...body, now: now() }));
+      }
+      // ADR-252: can't judge, explanation rating, away until.
+      if (request.method === 'POST' && path === '/reviewer/cant-judge') {
+        const body = await jsonBody(request, 2048); const keys = Object.keys(body ?? {});
+        if (!keys.includes('assignmentId') || keys.some((k) => !['assignmentId', 'note'].includes(k))) fail(400, 'recalled_review_invalid');
+        return await reviewerCall(() => reviewerCantJudge(db, { userId: learner, note: null, ...body, now: now() }));
+      }
+      if (request.method === 'POST' && path === '/reviewer/rate') {
+        const body = await jsonBody(request, 1024);
+        if (Object.keys(body ?? {}).sort().join() !== 'assignmentId,rating') fail(400, 'recalled_review_invalid');
+        return await reviewerCall(() => reviewerRate(db, { userId: learner, ...body, now: now() }));
+      }
+      if (request.method === 'POST' && path === '/reviewer/away') {
+        const body = await jsonBody(request, 1024);
+        if (Object.keys(body ?? {}).join() !== 'awayUntil') fail(400, 'recalled_reviewer_invalid');
+        return await reviewerCall(() => reviewerAway(db, { userId: learner, awayUntil: body.awayUntil, now: now() }));
       }
       fail(404, 'route_not_found');
     }

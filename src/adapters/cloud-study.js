@@ -208,6 +208,10 @@ export function createCloudStudy({ projectUrl, apiUrl = projectUrl, publishableK
     // ADR-251.
     reviewerHistory() { return request('/reviewer/history'); },
     reviewerReport(input) { return request('/reviewer/report', { method: 'POST', body: input }); },
+    // ADR-252.
+    reviewerCantJudge(input) { return request('/reviewer/cant-judge', { method: 'POST', body: input }); },
+    reviewerRate(input) { return request('/reviewer/rate', { method: 'POST', body: input }); },
+    reviewerAway(awayUntil) { return request('/reviewer/away', { method: 'POST', body: { awayUntil } }); },
     answerConfidence(sessionId, confidence) {
       return request('/answer-confidence', {
         method: 'POST',

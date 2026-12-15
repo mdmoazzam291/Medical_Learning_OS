@@ -3,7 +3,7 @@
 import { validateRecalledQuestion, RecalledQuestionError } from '../domain/recalled-question.js';
 import { promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck, releaseRecalledQuestions, undoRecalledRelease, recalledReleaseQueue, setExplanationClearance } from '../adapters/d1-recalled-release.js';
 import { setImageFlag, imageFlagged, flaggedImagePaths, RecalledImageFlagError } from '../adapters/d1-recalled-image-flags.js';
-import { listReviewers, reviewOverview, setReviewer, assignForReview, keepKey, RecalledReviewError, DEFAULT_DUE_DAYS } from '../adapters/d1-recalled-review.js';
+import { listReviewers, reviewOverview, setReviewer, assignForReview, changeAssignment, keepKey, RecalledReviewError, DEFAULT_DUE_DAYS } from '../adapters/d1-recalled-review.js';
 import { checkImageUpload, objectKey, MAX_IMAGE_BYTES, newImagePath, sniffImageType } from '../domain/recalled-images.js';
 
 const sha256Hex = async (bytes) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -183,7 +183,8 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
   // ADR-249: Founding Reviewers. The owner adds or turns off reviewers, assigns current Admin-preview questions
   // for review, and keeps a flagged key with a note. Reviewers themselves use study-api's /reviewer routes.
   const reviewFail = (e, unavailable) => {
-    if (e instanceof RecalledReviewError) fail(['recalled_resolution_not_current'].includes(e.code) ? 409 : e.code === 'recalled_assign_no_reviewers' ? 409 : 400, e.code);
+    if (e instanceof RecalledReviewError) fail(e.code === 'recalled_assignment_not_found' ? 404
+      : ['recalled_resolution_not_current', 'recalled_assign_no_reviewers', 'recalled_assignment_not_open', 'recalled_assignment_reviewer_had_it', 'recalled_assignment_reviewer_unavailable', 'recalled_assignment_same_reviewer'].includes(e.code) ? 409 : 400, e.code);
     if (e?.status) throw e;
     fail(503, unavailable);
   };
@@ -195,7 +196,7 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
     }
     if (request.method !== 'POST') return null;
     const body = await jsonBody(request, 4096);
-    const allowed = ['active', 'displayName', 'email', 'registrationNo', 'userId', 'verified'];
+    const allowed = ['active', 'awayUntil', 'displayName', 'email', 'level', 'registrationNo', 'userId', 'verified'];
     if (!body || Object.keys(body).some((k) => !allowed.includes(k)) || (body.userId === undefined) === (body.email === undefined)) fail(400, 'recalled_reviewer_invalid');
     // ADR-251: add by email. The sign-in directory must hold exactly one account with that address.
     let input = body;
@@ -214,6 +215,12 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
     const body = await jsonBody(request, 1024);
     if (!body || Object.keys(body).some((k) => !['dueDays', 'preview'].includes(k))) fail(400, 'recalled_assign_invalid');
     try { return respond(200, await assignForReview(db, { dueDays: body.dueDays ?? DEFAULT_DUE_DAYS, preview: body.preview ?? false, actor, now })); } catch (e) { reviewFail(e, 'recalled_assign_unavailable'); }
+  }
+  // ADR-252: withdraw, extend or reassign one open assignment.
+  if (sub === '/recalled-questions/assignment' && request.method === 'POST') {
+    const body = await jsonBody(request, 2048);
+    if (!body || !('assignmentId' in body) || !('action' in body) || Object.keys(body).some((k) => !['action', 'assignmentId', 'dueDays', 'note', 'toUserId'].includes(k))) fail(400, 'recalled_assignment_change_invalid');
+    try { return respond(200, await changeAssignment(db, { dueDays: null, toUserId: null, note: null, ...body, actor, now })); } catch (e) { reviewFail(e, 'recalled_assign_unavailable'); }
   }
   if (sub === '/recalled-questions/keep-key' && request.method === 'POST') {
     const body = await jsonBody(request, 2048);

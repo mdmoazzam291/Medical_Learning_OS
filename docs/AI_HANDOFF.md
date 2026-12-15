@@ -1,6 +1,6 @@
 # AI handoff — current state
 
-Checked: 2026-12-15T18:45Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
+Checked: 2026-12-15T19:45Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
 ## Owner standing instructions
 - **No-git rule (from 2026-11-25) lifted for landing the NMC work** on the owner's go-ahead 2026-12-03 18:27 IST ("Ok do recommend work if safe"): commit, push and a PR only; merging and deploying still need the owner. Checkpoint `54cb4eb` on `feat/nmc-prerequisite-phase-review`; landing branch `feat/nmc-foundation-landing` merges it into `main` `1a7e9ce`. Registry @38 (3,096 objectives, 1,730 concepts). Split identities accepted in production before the 28 Nov D1 copy: Surgery 74, Paediatrics 30, Medicine/OBG/Microbiology/Psychiatry/Community 47, round-2 29, Anaesthesiology 6.
@@ -12,10 +12,12 @@ Checked: 2026-12-15T18:45Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 - Low-risk merge rule (ADR-224, owner 2026-12-13; in force only once its pull request is merged): a pull request touching only `web/*.css`, `docs/**`, or tests and browser checks for those files may be merged by an agent after CI passes, a review comment ending "Reviewed: OK to merge" from a Claude session that did not write it, and the owner's standing approval for that brief. Not low-risk: new or changed ADRs, owner standing instructions, content contracts, continuity, product principles, `docs/workflows/`, and pull requests that only change checks. Everything else needs the owner's go-ahead naming the pull request.
 
-## Active task — Founding Reviewer features PR A (2026-12-15, Claude)
+## Active task — Founding Reviewer features (2026-12-15, Claude; #650 merged `30841fc`, #651 open)
 - Checked 2026-12-15T18:45Z. Owner "Yes i approve and build all this" (23:31 IST). ADR-251, branch `feat/reviewer-features` from `main` `dd70b55` (#649 merged). Design in the claude.ai Project: `claude/reviewer-features-design-v2.md`.
 - PR B (migration 0020: can't judge, withdraw/reassign/extend, structured source, level change, away-until, time on question, explanation rating) goes on a branch stacked on this one; migration needs the owner's go-ahead before it is applied, and must be applied before that PR is merged.
-- Exact next action: CI on the PR → owner merges on a go-ahead naming the PR. Next free ADR: ADR-252.
+- PR A is #650. PR B (ADR-252) is on `feat/reviewer-features-b`, based on `feat/reviewer-features`; migration `0020_recalled_review_more.sql` is in it, not applied.
+- 2026-12-15T19:00Z, owner "Ok merge one after another safely" (00:24 IST 16 Dec): #650 squash-merged as `30841fc`, Workers Builds deployed it (`/reviewer` now 301 → `/web/reviewer`). Migration 0020 applied to production D1 by the agent before merging #651; verified 4 tables, 8 triggers, 1 index, column `away_until`; the existing reviewer row untouched. #651 retargeted to `main` (main merged in, PR B's tree unchanged).
+- Exact next action: CI on #651 → agent merges (owner's go-ahead above) → check the deploy. Next free ADR: ADR-253.
 
 ## Done — Admin › Reviewers view (2026-12-15, Claude; #649 merged `dd70b55`)
 - Checked 2026-12-15T15:45Z. Owner "Add reviewer control in seperate navigation in admin section and move from question" (21:01 IST). ADR-250, branch `feat/admin-reviewers-view` from `main` `a29f906`.

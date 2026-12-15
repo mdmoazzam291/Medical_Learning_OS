@@ -2640,3 +2640,14 @@ Owner, 15 December 2026 (23:31 IST): "Yes i approve and build all this" (design 
 - **Safety.** A repeated Save returns the saved answer or verdict and never changes it. Question stems sent to reviewers carry the reviewer's invisible trace mark (ADR-143). The account menu shows "Review questions" when the reviewer page has seen a Founding Reviewer on this device. `/reviewer` redirects to `/web/reviewer`.
 - Not in this ADR (need a migration, PR B): "Can't judge this", withdraw/reassign/extend, structured source, level change, away-until, time on question, explanation rating.
 - Checks: `tests/reviewer-features.test.js`, `tests/reviewer-view.test.js`, `tests/reviewers-admin.test.js`, updated `tests/recalled-review.test.js`, release tests now keep the key before release; layout check pages `reviewer-answer` and `reviewer-verdict`.
+
+## ADR-252 — Founding Reviewer features that need storage (16 December 2026)
+Owner, 15 December 2026 (23:31 IST): "Yes i approve and build all this". Follows ADR-251 (stacked on its pull request). Migration `cloudflare/d1-content/0020_recalled_review_more.sql` must be applied to production D1, on the owner's go-ahead, **before** this pull request is merged; merging needs the owner's go-ahead naming it.
+- Migration 0020: `recalled_reviewers.away_until`; append-only tables `recalled_review_assignment_events` (cant_judge, withdrawn, extended with due date), `recalled_review_views` (first time a question was shown), `recalled_review_verdict_sources` (work, edition, locator) and `recalled_review_explanation_ratings` (clear or unclear).
+- **Can't judge this**: before answering, a reviewer may send a question back. It goes to Needs you (state `cant_judge`), does not count as a review, and the next Assign gives it to a reviewer who has not had that version.
+- **Withdraw, extend, reassign** (owner, from the overdue list): only open, unanswered work on the current version. Reassign = withdraw + a new assignment to another active reviewer who has not had that version. Withdrawn work is left out of results; the extended date is the due date everywhere.
+- **Source in parts**: book or guideline, edition or year, page or section; the joined text stays the verdict's source.
+- **Explanation rating**: one tap after answering (also shown after a matched answer); a saved rating never changes. Unclear ratings show on the owner's result list and reviewer card.
+- **Level** L1–L4 is set from the reviewer card (logged). **Away until** a date, set by the reviewer (or the owner): no new assignments until the day after.
+- **Time on question**: seconds from first showing to the saved answer (server clock); the card shows the median and how many answers took under 15 seconds.
+- Checks: `tests/reviewer-features-b.test.js`, additions in `tests/reviewer-view.test.js` and `tests/reviewers-admin.test.js`.
