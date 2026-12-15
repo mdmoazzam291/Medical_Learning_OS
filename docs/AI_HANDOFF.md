@@ -15,7 +15,8 @@ Checked: 2026-12-15T19:45Z. Full history up to this date: [archive/AI_HANDOFF-th
 ## Active task — reviewer follow-ups in one PR (2026-12-16, Claude)
 - Checked 2026-12-15T19:50Z. Owner (01:09 IST 16 Dec): "Create pr now until i gave you more edits or modification then in one pr": one open PR on `feat/explanation-unclear-reason` from `main` `bb4e30a`; add the owner's next edits to it; no merge until the owner says so.
 - PR #652 (draft). In it so far: ADR-253 (unclear explanation needs a reason; migration `0021_explanation_unclear_reason.sql`, not applied: apply on the owner's go-ahead before merging) and ADR-254 (bulk withdraw/extend/reassign of open questions; questions by category; assign by category; no migration).
-- Exact next action: wait for the owner's further edits; keep CI green. Next free ADR: ADR-255.
+- Parked for later (owner 01:33 IST 16 Dec, "Keep it for future"): difficulty from learners' first answers, source book/chapter at intake, possible duplicates. Built and tested on branch `park/recalled-categories-extras` (`b300cee`, ADR-255 text there); reverted from #652. Renumber its ADR when it is picked up.
+- Owner 01:33 IST 16 Dec "Release and merge": apply 0021 to production D1, mark #652 ready, merge after CI. Next free ADR: ADR-255.
 
 ## Done — Founding Reviewer features (2026-12-15, Claude; #650 merged `30841fc`, #651 merged `bb4e30a`; 0020 applied)
 - Checked 2026-12-15T18:45Z. Owner "Yes i approve and build all this" (23:31 IST). ADR-251, branch `feat/reviewer-features` from `main` `dd70b55` (#649 merged). Design in the claude.ai Project: `claude/reviewer-features-design-v2.md`.
