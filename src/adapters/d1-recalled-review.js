@@ -242,11 +242,22 @@ function filterSql(filter, d = 'd', q = 'q') {
   if (filter.taskType !== undefined) { if (!TASK_TYPES.includes(filter.taskType)) fail('recalled_assign_invalid'); sql.push(`json_extract(${d}.document, '$.enrichment.taskType') = ?`); params.push(filter.taskType); }
   return { sql: sql.map((x) => ' AND ' + x).join(''), params };
 }
-export async function assignForReview(db, { dueDays = DEFAULT_DUE_DAYS, preview = false, filter = null, actor, now }) {
+// ADR-256: reviewerIds (optional) limits the assignment to the reviewers the owner ticked; limit (optional) caps how
+// many questions this run assigns. With chosen reviewers, a question never goes to a chosen reviewer who already saw
+// an earlier version (and so its key); if none of them is left, the question is skipped and counted.
+export async function assignForReview(db, { dueDays = DEFAULT_DUE_DAYS, preview = false, filter = null, reviewerIds = null, limit = null, actor, now }) {
   if (!Number.isInteger(dueDays) || dueDays < 1 || dueDays > 30 || typeof preview !== 'boolean') fail('recalled_assign_invalid');
+  if (limit !== null && (!Number.isInteger(limit) || limit < 1 || limit > 500)) fail('recalled_assign_invalid');
+  let chosen = null;
+  if (reviewerIds !== null) {
+    if (!Array.isArray(reviewerIds) || !reviewerIds.length || reviewerIds.length > 50 || reviewerIds.some((x) => typeof x !== 'string' || !UUID.test(x))) fail('recalled_assign_invalid');
+    chosen = new Set(reviewerIds.map((x) => x.toLowerCase()));
+  }
   const f = filterSql(filter);
   // ADR-252: reviewers who said they are away get nothing new until the day after their date.
-  const reviewers = (await all(db, 'SELECT user_id, display_name FROM recalled_reviewers WHERE active = 1 AND (away_until IS NULL OR away_until < ?) ORDER BY added_at, user_id', now.toISOString().slice(0, 10)));
+  const available = (await all(db, 'SELECT user_id, display_name FROM recalled_reviewers WHERE active = 1 AND (away_until IS NULL OR away_until < ?) ORDER BY added_at, user_id', now.toISOString().slice(0, 10)));
+  if (chosen && [...chosen].some((x) => !available.some((r) => r.user_id === x))) fail('recalled_assignment_reviewer_unavailable');
+  const reviewers = chosen ? available.filter((r) => chosen.has(r.user_id)) : available;
   if (!reviewers.length) fail('recalled_assign_no_reviewers');
   const ids = reviewers.map((r) => r.user_id);
   const rows = await all(db, `SELECT q.question_version_id qv, q.question_id qid, json_extract(d.document, '$.enrichment.guidelineDependent') gd
@@ -267,11 +278,13 @@ export async function assignForReview(db, { dueDays = DEFAULT_DUE_DAYS, preview 
   for (const x of seenRows) { if (!seen.has(x.qid)) seen.set(x.qid, new Set()); seen.get(x.qid).add(x.rid); }
   const at = now.toISOString(), due = new Date(now.getTime() + dueDays * DAY_MS).toISOString();
   const put = db.prepare('INSERT INTO recalled_review_assignments (question_version_id, reviewer_id, double_check, assigned_by, assigned_at, due_at) VALUES (?,?,?,?,?,?)');
-  const st = []; const per = Object.fromEntries(ids.map((r) => [r, 0])); let double = 0, recheck = 0, edited = 0, noReviewer = 0;
+  const st = []; const per = Object.fromEntries(ids.map((r) => [r, 0])); let double = 0, recheck = 0, edited = 0, noReviewer = 0, seenKey = 0, assigned = 0, overLimit = 0;
   for (const r of rows) {
+    if (limit !== null && assigned >= limit) { overLimit++; continue; }
     const saw = seen.get(r.qid) ?? new Set(), taken = had.get(r.qv) ?? new Set();
-    const open = ids.filter((who) => !taken.has(who));
-    if (!open.length) { noReviewer++; continue; }
+    const open = ids.filter((who) => !taken.has(who) && !(chosen && saw.has(who)));
+    if (!open.length) { if (chosen && ids.some((who) => !taken.has(who))) seenKey++; else noReviewer++; continue; }
+    assigned++;
     if (saw.size && !taken.size) edited++;
     if ((r.gd === 1 || r.gd === true) && open.length > 1 && !taken.size) {
       double++;
@@ -285,7 +298,8 @@ export async function assignForReview(db, { dueDays = DEFAULT_DUE_DAYS, preview 
     st.push(put.bind(r.qv, who, 0, actor, at, due)); per[who]++; load[who]++;
   }
   if (!preview) for (let i = 0; i < st.length; i += 90) await db.batch(st.slice(i, i + 90));
-  return { contractId: 'recalled-assign-v2', preview, questions: rows.length - noReviewer, doubleChecked: double, editedVersions: edited, rechecks: recheck, noReviewer, dueAt: due,
+  return { contractId: 'recalled-assign-v2', preview, questions: assigned, doubleChecked: double, editedVersions: edited, rechecks: recheck, noReviewer, skippedSeenKey: seenKey, notAssignedOverLimit: overLimit, dueAt: due,
+    chosen: Boolean(chosen),
     perReviewer: reviewers.map((r) => ({ userId: r.user_id, displayName: r.display_name, assigned: per[r.user_id] })) };
 }
 

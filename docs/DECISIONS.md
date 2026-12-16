@@ -2673,3 +2673,13 @@ Owner, 16 December 2026 (15:38 IST): the five dialog fixes, and "do this also �
 - **Linking:** an invite becomes a reviewer only when an account holds exactly that email, the email is confirmed (so the person owns the mailbox) and the account is not suspended; never for the owner's own account; an existing reviewer row (for example one the owner turned off) is never turned back on. It happens on the person's first visit to the reviewer page (`/reviewer/me`, the only learner route that asks the sign-in directory, and only while an invite is open) or when the owner opens Admin › Reviewers. Until the email is confirmed the reviewer page says the invite is waiting. The reviewer row is recorded as added by the owner who invited, and the person still accepts the agreement.
 - Invites are never deleted; an open invite closes once, as linked or cancelled (triggers). Adding someone directly closes their open invite as linked.
 - Checks: `tests/reviewer-invites.test.js`.
+
+## ADR-256: Assign questions to chosen reviewers, with an optional cap (16 December 2026)
+Owner, 16 December 2026 (16:57 IST): choose reviewers when assigning, and merge after the checks pass. Amends ADR-251 and ADR-254 (assigning). No migration.
+- **Assign to:** a tick box per active reviewer who is not on a break, all ticked by default (the old behaviour: balanced across everyone). Unticking sends this run only to the ticked reviewers; guideline-dependent questions go to every ticked reviewer.
+- **At most N questions** (optional, 1–500) caps the run; the preview says how many are left for later.
+- With chosen reviewers, a question never goes to a chosen reviewer who already saw an earlier version (and so its key). If none of them is left it is skipped and the preview says so. Without a choice the earlier rule stays (a re-check, marked "not blind", when nobody fresh is left).
+- Each active reviewer's card has "Assign questions", which ticks only that reviewer and moves to the Assign section.
+- A reviewer who is turned off, on a break or not a reviewer is refused (409); empty or malformed choices are refused (400).
+- Fixed: check boxes in Admin › Reviewers were drawn full width on phones (a site-wide input rule); they are tick-sized now.
+- Checks: `tests/reviewer-assign-to.test.js`.

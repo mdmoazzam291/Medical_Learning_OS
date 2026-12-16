@@ -233,9 +233,9 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
     try { return respond(200, await cancelInvite(db, { id: body.id, actor, now })); } catch (e) { reviewFail(e, 'recalled_reviewers_unavailable'); }
   }
   if (sub === '/recalled-questions/assign-review' && request.method === 'POST') {
-    const body = await jsonBody(request, 1024);
-    if (!body || Object.keys(body).some((k) => !['dueDays', 'filter', 'preview'].includes(k))) fail(400, 'recalled_assign_invalid');
-    try { return respond(200, await assignForReview(db, { dueDays: body.dueDays ?? DEFAULT_DUE_DAYS, preview: body.preview ?? false, filter: body.filter ?? null, actor, now })); } catch (e) { reviewFail(e, 'recalled_assign_unavailable'); }
+    const body = await jsonBody(request, 8192);
+    if (!body || Object.keys(body).some((k) => !['dueDays', 'filter', 'limit', 'preview', 'reviewerIds'].includes(k))) fail(400, 'recalled_assign_invalid');
+    try { return respond(200, await assignForReview(db, { dueDays: body.dueDays ?? DEFAULT_DUE_DAYS, preview: body.preview ?? false, filter: body.filter ?? null, reviewerIds: body.reviewerIds ?? null, limit: body.limit ?? null, actor, now })); } catch (e) { reviewFail(e, 'recalled_assign_unavailable'); }
   }
   // ADR-254: categories after the intake check; one reviewer's open work; the same change for many assignments.
   if (sub === '/recalled-questions/categories' && request.method === 'GET') {

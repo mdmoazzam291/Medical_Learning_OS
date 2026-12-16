@@ -977,3 +977,11 @@ p,li,.explanation{text-wrap:pretty}
 .rv-manage-list li{padding:8px 10px;border-bottom:1px solid var(--line)}
 .rv-manage-list label{display:flex;gap:10px;align-items:flex-start;font-weight:400}
 .rv-manage [aria-disabled=true]{opacity:.55}
+/* ADR-256: tick boxes in Admin › Reviewers stay tick-sized (styles.css makes every input full width), and the
+   Assign to list. */
+#owner-reviewers input[type=checkbox]{display:inline-block;width:20px;height:20px;min-height:0;margin:2px 0 0;padding:0;flex:0 0 auto;accent-color:var(--accent)}
+.rv-assign-to{display:grid;gap:4px;margin:4px 0;padding:0;border:0;min-width:0}
+.rv-assign-to legend{padding:0;margin-bottom:4px;font-size:.875rem;font-weight:600}
+.rv-assign-to .rv-check{align-items:center}
+.rv-limit{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.875rem;font-weight:400}
+.rv-limit input{width:7rem;margin:0}
