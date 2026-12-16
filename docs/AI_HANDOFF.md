@@ -12,6 +12,11 @@ Checked: 2026-12-16T11:05Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 - Low-risk merge rule (ADR-224, owner 2026-12-13; in force only once its pull request is merged): a pull request touching only `web/*.css`, `docs/**`, or tests and browser checks for those files may be merged by an agent after CI passes, a review comment ending "Reviewed: OK to merge" from a Claude session that did not write it, and the owner's standing approval for that brief. Not low-risk: new or changed ADRs, owner standing instructions, content contracts, continuity, product principles, `docs/workflows/`, and pull requests that only change checks. Everything else needs the owner's go-ahead naming the pull request.
 
+## Active task — Admin Review Desk (2026-12-16, Dot)
+- Checked 2026-12-16T22:14:34Z. Owner asked to implement the responsive Review Desk. Branch `feat/admin-review-desk`, base `14a1392`, code commit `d68cc03`.
+- Default work queue separates owner decisions, overdue items and pending invites; owner decisions still link to Questions. Reviewer roster keeps existing controls; native assignment panel preserves Preview → Assign and invalidates a preview when inputs change. No new runtime dependencies, API, migrations or production writes.
+- Full local suite: 2,241 passed, 49 skipped, zero failures. Project check, Pages build and synthetic Chromium checks (390/820/1440px) passed. No authenticated production check. Next: review the draft PR and CI; do not merge or deploy without the owner's explicit approval.
+
 ## Active task — assign to chosen reviewers (2026-12-16, Claude)
 - Checked 2026-12-16T11:40Z. Owner "Yes and merge after successful check" (16:57 IST). ADR-256, branch `feat/assign-to-reviewers` from `main` `93033b8`. No migration. Exact next action: CI green → agent merges → check the deploy. Next free ADR: ADR-257.
 

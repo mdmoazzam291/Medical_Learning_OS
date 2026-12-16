@@ -90,7 +90,7 @@ test('ADR-255: the dialog keeps what was typed, names the email, offers the invi
   assert.match(html, /data-rv-copy-signup/);
   assert.match(html, /Name \(used in your invite message\)/);
   assert.doesNotMatch(reviewersAdminMarkup({ ...base, draft: {} }), /data-rv-invite-save/, 'offered only after the lookup failed');
-  const list = reviewersAdminMarkup({ ...base, addOpen: false, invites: [{ id: 3, email: 'a@example.com', displayName: 'Dr <A>', invitedAt: '2026-12-16T00:00:00Z' }] });
+  const list = reviewersAdminMarkup({ ...base, addOpen: false, queue: 'invites', invites: [{ id: 3, email: 'a@example.com', displayName: 'Dr <A>', invitedAt: '2026-12-16T00:00:00Z' }] });
   assert.match(list, /Waiting for sign-up \(1\)/);
   assert.match(list, /Dr &lt;A&gt;/);
   assert.match(list, /data-rv-invite-cancel="3"/);

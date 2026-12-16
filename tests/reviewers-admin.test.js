@@ -61,7 +61,7 @@ test('ADR-251: invite and reminder texts carry the short reviewer link', () => {
 });
 
 test('ADR-252: reviewer card shows level, away, timing; overdue work can be extended, withdrawn or reassigned', () => {
-  const html = reviewersAdminMarkup({ overview: { pipeline: { unassigned: 0, waiting: 1, reviewed: 0, needsYou: 1 },
+  const html = reviewersAdminMarkup({ queue: 'overdue', overdueItem: '0', overview: { pipeline: { unassigned: 0, waiting: 1, reviewed: 0, needsYou: 1 },
     overdue: [{ assignmentId: 9, reviewerId: 'u1', questionVersionId: 'UPYQ-1@1', label: 'T', stem: 'S', reviewer: 'Dr A', dueAt: '2026-12-10T00:00:00Z' }], spotCheck: [], aiVsHuman: {} },
     reviewers: [
       { userId: 'u1', displayName: 'Dr A', level: 'L2', active: true, agreed: true, verified: true, assigned: 3, answered: 2, matched: 2, cantJudge: 1, medianSecondsToAnswer: 45, fastAnswers: 1, unclearExplanations: 2, awayUntil: '2026-12-31' },
