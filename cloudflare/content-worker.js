@@ -52,7 +52,8 @@ export default {
     if (segments.includes('study-api')) {
       fsrsLib ??= (await import('./fsrs-lib.js')).fsrsLib;
       return handleStudyRequest(request, { db: env.CONTENT_DB, identity, keyFor, supabaseUrl: env.SUPABASE_URL,
-        watermarkSalt: env.MLOS_WATERMARK_SALT, allowedOrigins: studyOriginSet(env.MLOS_ALLOWED_ORIGINS), fsrsLib, conceptWatch: conceptWatchFor(env.FOUNDATION_DATA), recalledMedia: env.RECALLED_MEDIA ?? null });
+        watermarkSalt: env.MLOS_WATERMARK_SALT, allowedOrigins: studyOriginSet(env.MLOS_ALLOWED_ORIGINS), fsrsLib, conceptWatch: conceptWatchFor(env.FOUNDATION_DATA), recalledMedia: env.RECALLED_MEDIA ?? null,
+        signin: signinFor(env) }); // ADR-255: reviewer invites only (/reviewer/me)
     }
     owner ??= ownerData(env);
     return handleContentRequest(request, {

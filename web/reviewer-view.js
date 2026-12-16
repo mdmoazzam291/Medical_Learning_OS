@@ -125,7 +125,9 @@ export function pageMarkup(st, signInHref = '/web/account.html') {
   const title = '<h1>Review questions</h1>';
   if (st.phase === 'loading') return title + skeleton('question', 'Loading your questions');
   if (st.phase === 'signed-out') return title + '<div class="state-block state-block-empty"><h2>Sign in to review</h2><p>Use the account you gave the owner.</p><p><a class="button" href="' + e(signInHref) + '">Sign in</a></p></div>';
-  if (st.phase === 'not-reviewer') return title + '<div class="state-block state-block-empty"><h2>This account is not a reviewer</h2><p>If you were invited, ask the owner to add this account.</p></div>';
+  // ADR-255: an invite for this account's email waits only for the email to be confirmed.
+  if (st.phase === 'not-reviewer' && st.me?.inviteWaiting === 'confirm_email') return title + '<div class="state-block state-block-empty"><h2>Your reviewer invite is waiting</h2><p>Confirm your email from the message Medretica sent you, then reload this page.</p></div>';
+  if (st.phase === 'not-reviewer') return title + '<div class="state-block state-block-empty"><h2>This account is not a reviewer</h2><p>If you were invited, check that you signed in with the email you gave the owner. Otherwise, ask the owner to add this account.</p></div>';
   if (st.phase === 'agree') return title + agreementMarkup();
   if (st.phase === 'error') return title + '<div class="state-block state-block-error" role="alert"><h2>Could not load</h2><p>' + e(st.error) + '. Check your connection.</p><p><button type="button" class="secondary" data-retry>Try again</button></p></div>';
   const tabs = '<nav class="rv-tabs" aria-label="Reviewer sections">' + TABS.map(([id, t]) => '<button type="button" data-tab="' + id + '"' + (st.tab === id ? ' aria-current="page"' : '') + '>' + t + '</button>').join('') + '</nav>';
@@ -153,7 +155,7 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
       if (!(await getSession())) { st = { ...st, phase: 'signed-out' }; return render(); }
       const me = await cloud.reviewerMe();
       flag(me.reviewer);
-      if (!me.reviewer) { st = { ...st, phase: 'not-reviewer' }; return render(); }
+      if (!me.reviewer) { st = { ...st, phase: 'not-reviewer', me }; return render(); }
       if (!me.agreed) { st = { ...st, phase: 'agree', me }; return render(); }
       st = { ...st, ...fresh(), me, phase: 'work', queue: await cloud.reviewerQueue(), history: null, message };
       if (st.tab === 'history') st.history = await cloud.reviewerHistory();

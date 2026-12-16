@@ -1112,6 +1112,9 @@
   "cloudflare/d1-content/0021_explanation_unclear_reason.sql": [
     "cloudflare"
   ],
+  "cloudflare/d1-content/0022_recalled_reviewer_invites.sql": [
+    "cloudflare"
+  ],
   "scripts/layout-browser-check.js": [
     "supabase"
   ],

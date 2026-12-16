@@ -3,7 +3,7 @@
 import { validateRecalledQuestion, RecalledQuestionError } from '../domain/recalled-question.js';
 import { promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck, releaseRecalledQuestions, undoRecalledRelease, recalledReleaseQueue, setExplanationClearance } from '../adapters/d1-recalled-release.js';
 import { setImageFlag, imageFlagged, flaggedImagePaths, RecalledImageFlagError } from '../adapters/d1-recalled-image-flags.js';
-import { listReviewers, reviewOverview, setReviewer, assignForReview, changeAssignment, changeAssignments, openAssignments, recalledCategories, keepKey, RecalledReviewError, DEFAULT_DUE_DAYS } from '../adapters/d1-recalled-review.js';
+import { listReviewers, reviewOverview, setReviewer, assignForReview, changeAssignment, changeAssignments, openAssignments, recalledCategories, keepKey, RecalledReviewError, DEFAULT_DUE_DAYS, listInvites, inviteReviewer, cancelInvite, closeInviteAsLinked, resolveInvites } from '../adapters/d1-recalled-review.js';
 import { checkImageUpload, objectKey, MAX_IMAGE_BYTES, newImagePath, sniffImageType } from '../domain/recalled-images.js';
 
 const sha256Hex = async (bytes) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -184,6 +184,7 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
   // for review, and keeps a flagged key with a note. Reviewers themselves use study-api's /reviewer routes.
   const reviewFail = (e, unavailable) => {
     if (e instanceof RecalledReviewError) fail(e.code === 'recalled_assignment_not_found' ? 404
+      : e.code === 'recalled_reviewer_invite_not_found' ? 404 : e.code === 'recalled_reviewer_invite_exists' ? 409
       : ['recalled_resolution_not_current', 'recalled_assign_no_reviewers', 'recalled_assignment_not_open', 'recalled_assignment_reviewer_had_it', 'recalled_assignment_reviewer_unavailable', 'recalled_assignment_same_reviewer'].includes(e.code) ? 409 : 400, e.code);
     if (e?.status) throw e;
     fail(503, unavailable);
@@ -192,12 +193,18 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
     if (request.method === 'GET') {
       if (url.search) fail(400, 'query_not_supported');
       // ADR-251: reviewers with their progress, plus the review pipeline, overdue questions, spot-check and AI tally.
-      try { return respond(200, { ...(await listReviewers(db, now)), overview: await reviewOverview(db, now) }); } catch (e) { reviewFail(e, 'recalled_reviewers_unavailable'); }
+      // ADR-255: first turn any pending invite whose account now exists into a reviewer, then list the rest.
+      try {
+        await resolveInvites(db, signin, now);
+        return respond(200, { ...(await listReviewers(db, now)), overview: await reviewOverview(db, now), invites: await listInvites(db) });
+      } catch (e) { reviewFail(e, 'recalled_reviewers_unavailable'); }
     }
     if (request.method !== 'POST') return null;
     const body = await jsonBody(request, 4096);
-    const allowed = ['active', 'awayUntil', 'displayName', 'email', 'level', 'registrationNo', 'userId', 'verified'];
+    const allowed = ['active', 'awayUntil', 'displayName', 'email', 'level', 'pendingInvite', 'registrationNo', 'userId', 'verified'];
     if (!body || Object.keys(body).some((k) => !allowed.includes(k)) || (body.userId === undefined) === (body.email === undefined)) fail(400, 'recalled_reviewer_invalid');
+    // ADR-255: pendingInvite is only for an email, only with a name, and only the owner's explicit second step.
+    if (body.pendingInvite !== undefined && (body.pendingInvite !== true || body.email === undefined || Object.keys(body).some((k) => !['email', 'displayName', 'registrationNo', 'pendingInvite'].includes(k)))) fail(400, 'recalled_reviewer_invalid');
     // ADR-251: add by email. The sign-in directory must hold exactly one account with that address.
     let input = body;
     if (body.email !== undefined) {
@@ -206,10 +213,24 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
       if (!signin) fail(503, 'recalled_reviewers_unavailable');
       let users; try { users = (await signin.search(email)).users ?? []; } catch { fail(503, 'recalled_reviewers_unavailable'); }
       const exact = users.filter((u) => String(u.email ?? '').toLowerCase() === email);
-      if (exact.length !== 1) fail(404, 'recalled_reviewer_email_not_found');
-      const { email: _drop, ...rest } = body; input = { ...rest, userId: exact[0].id };
+      if (exact.length > 1) fail(404, 'recalled_reviewer_email_not_found');
+      if (exact.length === 0) {
+        if (!body.pendingInvite) fail(404, 'recalled_reviewer_email_not_found');
+        try { return respond(200, await inviteReviewer(db, { email, displayName: body.displayName, registrationNo: body.registrationNo, actor, now })); } catch (e) { reviewFail(e, 'recalled_reviewers_unavailable'); }
+      }
+      const { email: _drop, pendingInvite: _p, ...rest } = body; input = { ...rest, userId: exact[0].id };
+      try {
+        const added = await setReviewer(db, { ...input, actor, now });
+        await closeInviteAsLinked(db, { email, userId: exact[0].id, now });
+        return respond(200, added);
+      } catch (e) { reviewFail(e, 'recalled_reviewers_unavailable'); }
     }
     try { return respond(200, await setReviewer(db, { ...input, actor, now })); } catch (e) { reviewFail(e, 'recalled_reviewers_unavailable'); }
+  }
+  if (sub === '/recalled-reviewers/invites/cancel' && request.method === 'POST') {
+    const body = await jsonBody(request, 256);
+    if (!body || Object.keys(body).some((k) => k !== 'id')) fail(400, 'recalled_reviewer_invalid');
+    try { return respond(200, await cancelInvite(db, { id: body.id, actor, now })); } catch (e) { reviewFail(e, 'recalled_reviewers_unavailable'); }
   }
   if (sub === '/recalled-questions/assign-review' && request.method === 'POST') {
     const body = await jsonBody(request, 1024);
