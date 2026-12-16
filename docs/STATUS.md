@@ -10,7 +10,7 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 ## 2026-12-16 — Pending reviewer invites, clearer Add a reviewer dialog (ADR-255, Claude)
-- Owner go-ahead 15:38 IST. Dialog keeps typed values, names the email and causes, clears the error on edit; "Save as pending invite" and "Copy sign-up message"; "Waiting for sign-up" list with cancel. Invites link to a reviewer once an account with that confirmed email exists (reviewer page visit or Admin › Reviewers). Migration 0022, not applied: apply before merging.
+- Owner go-ahead 15:38 IST. Dialog keeps typed values, names the email and causes, clears the error on edit; "Save as pending invite" and "Copy sign-up message"; "Waiting for sign-up" list with cancel. Invites link to a reviewer once an account with that confirmed email exists (reviewer page visit or Admin › Reviewers). Migration 0022 applied to production D1; merged as #656 `decdfba` and deployed.
 - Verified locally: `npm test` 2,231 pass, `npm run check`, Biome (no new warnings). Not verified: a real sign-up and confirmation in production.
 ## 2026-12-16 — Reviewer invite wording (Claude)
 - Owner "Impliment this" (12:32 IST): the Admin › Reviewers "Copy invite" message no longer suggests creating an account (a reviewer can only be added once their account exists), says "thank you for agreeing to review", walks through the page with its own button labels (how sure, Can't judge this, verdicts with source, explanation rating, Report another problem, Taking a break?), asks not to share questions and points to WhatsApp for help. Test checks each label exists on the reviewer page. No ADR, no migration.
