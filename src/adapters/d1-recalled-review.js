@@ -141,6 +141,86 @@ export async function setReviewer(db, { userId, displayName, active, registratio
   return { contractId: 'recalled-reviewer-v1', ...(await listReviewers(db)).reviewers.find((r) => r.userId === id) };
 }
 
+// ---- ADR-255: pending invites ----
+// An invite holds an email that has no Medretica account yet. It becomes a reviewer only when an account holds
+// exactly that email, the email is confirmed (so the person owns the mailbox) and the account is not suspended.
+const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,255}$/;
+export const normEmail = (v) => (typeof v === 'string' ? v.trim().toLowerCase() : '');
+const inviteOut = (r) => ({ id: r.id, email: r.email, displayName: r.display_name, registrationNo: r.registration_no ?? null, invitedAt: r.invited_at });
+
+export async function listInvites(db) {
+  return (await all(db, 'SELECT id, email, display_name, registration_no, invited_at FROM recalled_reviewer_invites WHERE closed_at IS NULL ORDER BY invited_at, id')).map(inviteOut);
+}
+
+export async function inviteReviewer(db, { email, displayName, registrationNo, actor, now }) {
+  const e = normEmail(email);
+  if (!EMAIL.test(e) || e.length > 320 || !text(displayName, 120)) fail('recalled_reviewer_invalid');
+  if (registrationNo !== undefined && registrationNo !== null && !text(registrationNo, 80)) fail('recalled_reviewer_invalid');
+  if (await one(db, 'SELECT id FROM recalled_reviewer_invites WHERE email = ? AND closed_at IS NULL', e)) fail('recalled_reviewer_invite_exists');
+  await db.prepare('INSERT INTO recalled_reviewer_invites (email, display_name, registration_no, invited_by, invited_at) VALUES (?,?,?,?,?)')
+    .bind(e, text(displayName, 120), registrationNo ? text(registrationNo, 80) : null, actor, now.toISOString()).run();
+  return { contractId: 'recalled-reviewer-invite-v1', ...(await listInvites(db)).find((i) => i.email === e) };
+}
+
+export async function cancelInvite(db, { id, actor, now }) {
+  if (!Number.isInteger(id) || id < 1) fail('recalled_reviewer_invalid');
+  const r = await db.prepare("UPDATE recalled_reviewer_invites SET closed_at = ?, closed_reason = 'cancelled', closed_by = ? WHERE id = ? AND closed_at IS NULL")
+    .bind(now.toISOString(), actor, id).run();
+  if (!r.meta?.changes) fail('recalled_reviewer_invite_not_found');
+  return { contractId: 'recalled-reviewer-invite-v1', cancelled: id };
+}
+
+// Closes the open invite for an email once that person was added directly (the owner found their account).
+export async function closeInviteAsLinked(db, { email, userId, now }) {
+  await db.prepare("UPDATE recalled_reviewer_invites SET closed_at = ?, closed_reason = 'linked', closed_by = ?, linked_user_id = ? WHERE email = ? AND closed_at IS NULL")
+    .bind(now.toISOString(), String(userId).toLowerCase(), String(userId).toLowerCase(), normEmail(email)).run();
+}
+
+// user: a sign-in directory record ({ id, email, emailConfirmedAt, bannedUntil }). Returns { linked, invite } or null.
+// A reviewer row that already exists (for example one the owner turned off) is never turned back on here.
+export async function linkInvite(db, { user, now }) {
+  if (!user || !UUID.test(String(user.id ?? ''))) return null;
+  const inv = await one(db, 'SELECT id, display_name, registration_no, invited_by FROM recalled_reviewer_invites WHERE email = ? AND closed_at IS NULL', normEmail(user.email));
+  if (!inv) return null;
+  if (!user.emailConfirmedAt) return { linked: false, waiting: 'confirm_email', invite: inv.id };
+  if (user.bannedUntil && Date.parse(user.bannedUntil) > now.getTime()) return null;
+  const id = String(user.id).toLowerCase();
+  if (id === String(inv.invited_by).toLowerCase()) return null;
+  const at = now.toISOString();
+  const close = db.prepare("UPDATE recalled_reviewer_invites SET closed_at = ?, closed_reason = 'linked', closed_by = ?, linked_user_id = ? WHERE id = ? AND closed_at IS NULL").bind(at, id, id, inv.id);
+  if (await one(db, 'SELECT user_id FROM recalled_reviewers WHERE user_id = ?', id)) { await close.run(); return { linked: true, existing: true, invite: inv.id }; }
+  await db.batch([
+    db.prepare('INSERT INTO recalled_reviewers (user_id, display_name, active, registration_no, added_by, added_at, updated_at) VALUES (?,?,1,?,?,?,?)')
+      .bind(id, inv.display_name, inv.registration_no ?? null, inv.invited_by, at, at),
+    db.prepare("INSERT INTO recalled_reviewer_events (user_id, action, detail, actor_id, recorded_at) VALUES (?, 'added', ?, ?, ?)")
+      .bind(id, JSON.stringify({ invite: inv.id }), inv.invited_by, at),
+    close,
+  ]);
+  return { linked: true, existing: false, invite: inv.id };
+}
+
+// Owner side: try each open invite against the sign-in directory. Best effort: a lookup that fails leaves it open.
+export async function resolveInvites(db, signin, now, limit = 20) {
+  if (!signin) return 0;
+  let linked = 0;
+  for (const inv of (await listInvites(db)).slice(0, limit)) {
+    try {
+      const exact = ((await signin.search(inv.email)).users ?? []).filter((u) => normEmail(u.email) === inv.email);
+      if (exact.length === 1 && (await linkInvite(db, { user: exact[0], now }))?.linked) linked += 1;
+    } catch { /* stays open; tried again next time */ }
+  }
+  return linked;
+}
+
+// Reviewer side, on the reviewer page: a signed-in account that is not a reviewer yet claims its invite.
+export async function claimInvite(db, signin, userId, now) {
+  if (!signin || !UUID.test(String(userId))) return null;
+  if (await one(db, 'SELECT user_id FROM recalled_reviewers WHERE user_id = ?', String(userId).toLowerCase())) return null;
+  if (!(await one(db, 'SELECT id FROM recalled_reviewer_invites WHERE closed_at IS NULL LIMIT 1'))) return null;
+  const user = ((await signin.users([String(userId).toLowerCase()])) ?? [])[0];
+  return user ? linkInvite(db, { user, now }) : null;
+}
+
 // Guideline-dependent questions (from the intake AI check) go to every active reviewer; the rest go to the reviewer
 // with the fewest open questions. A new version of a question someone already reviewed goes to a reviewer who has not
 // seen that question (and so not its key) when there is one; otherwise it is a re-check, not blind.

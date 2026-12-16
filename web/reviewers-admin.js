@@ -28,6 +28,14 @@ export function inviteText(r) {
     'If you need a break, use "Taking a break?" to pause new questions until a date.\n' +
     'The questions are unreleased, so please don\'t copy or share them. If anything doesn\'t work, reply to me here on WhatsApp.';
 }
+// ADR-255: for a pending invite (no account yet). The reviewer page's Sign in leads to sign-up and back.
+export function signUpText(inv) {
+  return 'Hi ' + inv.displayName + ', thank you for agreeing to review questions for Medretica.\n' +
+    '1. Open ' + REVIEWER_LINK + ', tap "Sign in", then create an account (or use "Continue with Google") with this email: ' + inv.email + '\n' +
+    '2. Confirm your email from the message Medretica sends you, then open the link again. Your reviewer access is linked to that email, so it will be ready.\n' +
+    '3. Read the reviewer agreement, choose whether your name may be shown and whether you\'d like a certificate, then tap "I agree".\n' +
+    'I will send you the review steps once you are in. If anything doesn\'t work, reply to me here on WhatsApp.';
+}
 export function reminderText(r, nextDueAt = null) {
   return 'Hi ' + r.displayName + ', you have ' + n(r.open) + ' Medretica question' + (n(r.open) === 1 ? '' : 's') + ' to review' +
     (n(r.overdue) ? ' (' + r.overdue + ' overdue)' : nextDueAt ? ' (next due ' + day(nextDueAt) + ')' : '') + '. ' + REVIEWER_LINK;
@@ -104,14 +112,28 @@ export function manageMarkup(m, reviewers) {
       ' <button type="button" class="text-button" data-rv-manage-close>Close</button></p></section>';
 }
 
+// ADR-255: the dialog keeps what was typed through every redraw; when no account has the email it offers a pending
+// invite (linked automatically once they sign up and confirm that email) or a sign-up message to send.
 function addDialog(state) {
+  const d = state.draft ?? {};
+  const notFound = state.addNotFound;
   return '<dialog class="rv-dialog" data-rv-dialog' + (state.addOpen ? ' open' : '') + ' aria-labelledby="rv-add-title"><form method="dialog" data-rv-add-form>' +
-    '<h3 id="rv-add-title">Add a reviewer</h3><p class="muted">They need a Medretica account first. Use the email they signed up with, or their account ID from Learner accounts.</p>' +
-    '<label>Email or account ID <input data-rv-id autocomplete="off" inputmode="email" required></label>' +
-    '<label>Name shown to you <input data-rv-name autocomplete="off" placeholder="Dr A" required></label>' +
-    '<label>Registration number (optional) <input data-rv-reg autocomplete="off"></label>' +
+    '<h3 id="rv-add-title">Add a reviewer</h3><p class="muted">Use the email they signed up with, or their account ID from Learner accounts. No account yet? You can save a pending invite instead.</p>' +
+    '<label>Email or account ID <input data-rv-id autocomplete="off" inputmode="email" required value="' + e(d.who || '') + '"></label>' +
+    '<label>Name (used in your invite message) <input data-rv-name autocomplete="off" placeholder="e.g. Dr Momin Choudhary" required value="' + e(d.name || '') + '"></label>' +
+    '<label>Registration number (optional) <input data-rv-reg autocomplete="off" value="' + e(d.reg || '') + '"></label>' +
     (state.addError ? '<p class="field-error" role="alert">' + e(state.addError) + '</p>' : '') +
-    '<p class="rv-dialog-actions"><button type="button" class="secondary" data-rv-add-cancel>Cancel</button> <button type="submit" data-rv-add>Add reviewer</button></p></form></dialog>';
+    (notFound ? '<p class="rv-dialog-actions"><button type="button" data-rv-invite-save>Save as pending invite</button> <button type="button" class="secondary" data-rv-copy-signup>Copy sign-up message</button></p>' : '') +
+    '<p class="rv-dialog-actions"><button type="button" class="secondary" data-rv-add-cancel>Cancel</button> <button type="submit"' + (notFound ? ' class="secondary"' : '') + ' data-rv-add>' + (notFound ? 'Try again' : 'Add reviewer') + '</button></p></form></dialog>';
+}
+
+function invitesMarkup(invites) {
+  if (!invites?.length) return '';
+  return '<section class="rv-invites" aria-labelledby="rv-invites-title"><h3 id="rv-invites-title">Waiting for sign-up (' + e(invites.length) + ')</h3>' +
+    '<p class="muted">Each becomes a reviewer once they create an account with that email and confirm it, on their first visit to the reviewer page or the next time you open this page.</p>' +
+    '<ul class="rv-list">' + invites.map((i) => '<li><b>' + e(i.displayName) + '</b> <span class="muted">' + e(i.email) + ' · invited ' + e(day(i.invitedAt)) + '</span>' +
+      '<p class="rv-actions"><button type="button" class="secondary" data-rv-copy-signup-for="' + e(i.id) + '">Copy sign-up message</button> ' +
+      '<button type="button" class="text-button" data-rv-invite-cancel="' + e(i.id) + '">Cancel invite</button></p></li>').join('') + '</ul></section>';
 }
 
 export function reviewersAdminMarkup(state) {
@@ -132,6 +154,7 @@ export function reviewersAdminMarkup(state) {
     '<ol class="rv-pipeline" aria-label="Review pipeline for questions in Admin preview">' + stages.map(([label, value]) => '<li><span>' + e(label) + '</span><strong>' + e(n(value)) + '</strong></li>').join('') + '</ol>' +
     (list.length ? '<ul class="card-grid rv-cards">' + list.map((r) => cardMarkup(r, nextDue)).join('') + '</ul>'
       : '<div class="state-block state-block-empty"><h3>Add your first reviewer</h3><p>Ask them to create a Medretica account, then add them here by email.</p></div>') +
+    invitesMarkup(state.invites) +
     manageMarkup(state.manage, list) +
     '<section class="rv-assign" aria-labelledby="rv-assign-title"><h3 id="rv-assign-title">Assign questions</h3>' +
       '<p class="muted">Assigns current preview questions not yet assigned. Guideline-dependent ones go to every active reviewer; the rest go to whoever has the fewest waiting. An edited question goes to a reviewer who has not seen its key.</p>' +
@@ -162,8 +185,9 @@ async function copy(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
 }
 
-export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview, changeAssignment = null, categories = null, openAssignments = null, changeAssignments = null }) {
-  let state = { reviewers: null, overview: null, message: '', busy: false, preview: null, dueDays: 7, addOpen: false, addError: '', copyFallback: '', filter: {}, categories: null, manage: null };
+export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview, changeAssignment = null, categories = null, openAssignments = null, changeAssignments = null, cancelInvite = null }) {
+  let state = { reviewers: null, overview: null, invites: [], message: '', busy: false, preview: null, dueDays: 7, addOpen: false, addError: '', addNotFound: false, draft: {}, copyFallback: '', filter: {}, categories: null, manage: null };
+  const closeAdd = () => ({ addOpen: false, addError: '', addNotFound: false, draft: {} });
   const activeFilter = () => { const f = {}; for (const [k, v] of Object.entries(state.filter)) if (v !== '' && v !== false && v != null) f[k] = v; return Object.keys(f).length ? f : null; };
   if (categories) categories().then((c) => { state.categories = c; render(); }, () => {});
   async function openManage(userId) {
@@ -172,9 +196,14 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     catch (err) { state.manage = null; state.message = 'Could not load open questions (' + (err?.code || 'error') + ').'; }
     render();
   }
-  const render = () => { root.innerHTML = reviewersAdminMarkup(state); if (state.addOpen) root.querySelector('[data-rv-id]')?.focus(); };
+  const render = () => {
+    const active = root.ownerDocument?.activeElement;
+    const focused = ['data-rv-id', 'data-rv-name', 'data-rv-reg'].find((a) => active?.hasAttribute?.(a)) || 'data-rv-id';
+    root.innerHTML = reviewersAdminMarkup(state);
+    if (state.addOpen) root.querySelector('[' + focused + ']')?.focus();
+  };
   async function load(message = state.message) {
-    try { const r = await reviewers(); state = { ...state, reviewers: Array.isArray(r?.reviewers) ? r.reviewers : [], overview: r?.overview ?? null, message }; }
+    try { const r = await reviewers(); state = { ...state, reviewers: Array.isArray(r?.reviewers) ? r.reviewers : [], overview: r?.overview ?? null, invites: Array.isArray(r?.invites) ? r.invites : [], message }; }
     catch (err) { state = { ...state, reviewers: [], message: 'Could not load reviewers (' + (err?.code || err?.message || 'error') + ').' }; }
     render();
   }
@@ -185,30 +214,55 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
   }
   const dueDays = () => { const d = Math.round(Number(root.querySelector('[data-rv-due]')?.value || 7)); return Math.min(30, Math.max(1, d || 7)); };
   const byId = (id) => state.reviewers?.find((r) => r.userId === id);
-  async function addReviewer() {
-    const val = (sel) => (root.querySelector(sel)?.value || '').trim();
-    const who = val('[data-rv-id]'), displayName = val('[data-rv-name]'), registrationNo = val('[data-rv-reg]');
+  const readDraft = () => {
+    const val = (sel) => (root.querySelector(sel)?.value ?? '').trim();
+    if (root.querySelector('[data-rv-id]')) state.draft = { who: val('[data-rv-id]'), name: val('[data-rv-name]'), reg: val('[data-rv-reg]') };
+    return state.draft;
+  };
+  async function addReviewer(pendingInvite = false) {
+    const { who = '', name: displayName = '', reg: registrationNo = '' } = readDraft();
     if (!who || !displayName) { state.addError = 'Enter their email (or account ID) and a name.'; return render(); }
     const key = UUID.test(who) ? { userId: who } : who.includes('@') ? { email: who } : null;
     if (!key) { state.addError = 'That is neither an email nor an account ID.'; return render(); }
     if (state.busy) return; state.busy = true;
     try {
-      const r = await setReviewer({ ...key, displayName, ...(registrationNo ? { registrationNo } : {}) });
-      state.busy = false; state.addOpen = false; state.addError = '';
+      const r = await setReviewer({ ...key, displayName, ...(registrationNo ? { registrationNo } : {}), ...(pendingInvite ? { pendingInvite: true } : {}) });
+      state.busy = false; state = { ...state, ...closeAdd() };
+      if (r?.contractId === 'recalled-reviewer-invite-v1') {
+        const copied = await copy(signUpText(r));
+        state.copyFallback = copied ? '' : signUpText(r);
+        return await load('Saved a pending invite for ' + r.email + '. ' + (copied ? 'Sign-up message copied: paste it into WhatsApp.' : 'Copy the sign-up message below.'));
+      }
       const copied = await copy(inviteText(r));
       state.copyFallback = copied ? '' : inviteText(r);
       await load('Added ' + r.displayName + '. ' + (copied ? 'Invite message copied: paste it into WhatsApp.' : 'Copy the invite message below.'));
     } catch (err) {
       state.busy = false;
-      state.addError = err?.code === 'recalled_reviewer_email_not_found' ? 'No account with that email. Ask them to create one first, then try again.'
+      state.addNotFound = err?.code === 'recalled_reviewer_email_not_found';
+      state.addError = state.addNotFound
+        ? 'No Medretica account for ' + who.toLowerCase() + '. Check the spelling, or whether they signed up with a different email (for example through Google). If they have no account yet, save a pending invite and send them the sign-up message.'
+        : err?.code === 'recalled_reviewer_invite_exists' ? 'There is already a pending invite for ' + who.toLowerCase() + '. You can copy its sign-up message from "Waiting for sign-up".'
         : err?.code === 'recalled_reviewer_self' ? 'You cannot add yourself.' : 'Not saved: ' + (err?.code || err?.message || 'error');
       render();
     }
   }
   const click = async (ev) => {
-    if (ev.target.closest('[data-rv-add-open]')) { state = { ...state, addOpen: true, addError: '' }; return render(); }
-    if (ev.target.closest('[data-rv-add-cancel]')) { state = { ...state, addOpen: false, addError: '' }; return render(); }
+    if (ev.target.closest('[data-rv-add-open]')) { state = { ...state, ...closeAdd(), addOpen: true }; return render(); }
+    if (ev.target.closest('[data-rv-add-cancel]')) { state = { ...state, ...closeAdd() }; return render(); }
     if (ev.target.closest('[data-rv-add]')) { ev.preventDefault(); return addReviewer(); }
+    if (ev.target.closest('[data-rv-invite-save]')) { ev.preventDefault(); return addReviewer(true); }
+    const su = ev.target.closest('[data-rv-copy-signup],[data-rv-copy-signup-for]');
+    if (su) {
+      let inv;
+      if (su.hasAttribute('data-rv-copy-signup-for')) inv = state.invites.find((i) => String(i.id) === su.getAttribute('data-rv-copy-signup-for'));
+      else { const d = readDraft(); inv = d.who && d.name ? { email: d.who.toLowerCase(), displayName: d.name } : null; }
+      if (!inv) { state.addError = 'Enter their email and a name first.'; return render(); }
+      const text = signUpText(inv), ok = await copy(text);
+      state = { ...state, copyFallback: ok ? '' : text, message: ok ? 'Sign-up message copied. Paste it into WhatsApp.' : 'Copy the sign-up message below.' };
+      return render();
+    }
+    const ic = ev.target.closest('[data-rv-invite-cancel]');
+    if (ic && cancelInvite) return act(() => cancelInvite(Number(ic.getAttribute('data-rv-invite-cancel'))), () => 'Invite cancelled.');
     const cp = ev.target.closest('[data-rv-copy]');
     if (cp) {
       const r = byId(cp.getAttribute('data-rv-user')); if (!r) return;
@@ -275,8 +329,19 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     if (lv) act(() => setReviewer({ userId: lv.getAttribute('data-rv-level'), level: lv.value }), (r) => r.displayName + ' is now ' + r.level + '.');
   };
   const submit = (ev) => { if (ev.target.closest('[data-rv-add-form]')) { ev.preventDefault(); addReviewer(); } };
-  const keydown = (ev) => { if (ev.key === 'Escape' && state.addOpen) { state = { ...state, addOpen: false, addError: '' }; render(); } };
-  root.addEventListener('click', click); root.addEventListener('submit', submit); root.addEventListener('keydown', keydown); root.addEventListener('change', change);
+  const keydown = (ev) => { if (ev.key === 'Escape' && state.addOpen) { state = { ...state, ...closeAdd() }; render(); } };
+  // Typing keeps the draft; editing the email clears an old error so it never sits under a corrected address.
+  const input = (ev) => {
+    if (!ev.target.closest('[data-rv-add-form]')) return;
+    readDraft();
+    if (ev.target.hasAttribute('data-rv-id') && (state.addError || state.addNotFound)) {
+      state = { ...state, addError: '', addNotFound: false };
+      root.querySelector('[data-rv-add-form] .field-error')?.remove();
+      root.querySelector('[data-rv-invite-save]')?.closest('p')?.remove();
+      const btn = root.querySelector('[data-rv-add]'); if (btn) { btn.textContent = 'Add reviewer'; btn.classList.remove('secondary'); }
+    }
+  };
+  root.addEventListener('click', click); root.addEventListener('submit', submit); root.addEventListener('keydown', keydown); root.addEventListener('change', change); root.addEventListener('input', input);
   render(); load('');
-  return () => { root.removeEventListener('click', click); root.removeEventListener('submit', submit); root.removeEventListener('keydown', keydown); root.removeEventListener('change', change); };
+  return () => { root.removeEventListener('click', click); root.removeEventListener('submit', submit); root.removeEventListener('keydown', keydown); root.removeEventListener('change', change); root.removeEventListener('input', input); };
 }

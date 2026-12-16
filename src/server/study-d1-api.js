@@ -17,7 +17,7 @@ import { readCatalog } from '../adapters/d1-catalog.js';
 import { restRow } from '../adapters/d1-owner.js';
 import { pgJsonbText, parsePgJson } from '../domain/pg-jsonb.js';
 import { quotaBucketForRoute } from '../domain/access-protection.js';
-import { reviewerMe, agree as reviewerAgree, reviewerQueue, reviewerHistory, reviewerReportTarget, cantJudge as reviewerCantJudge, rateExplanation as reviewerRate, setAway as reviewerAway, submitAnswer as reviewerAnswer, submitVerdict as reviewerVerdict, reviewerMayViewImage, RecalledReviewError } from '../adapters/d1-recalled-review.js';
+import { reviewerMe, agree as reviewerAgree, reviewerQueue, reviewerHistory, reviewerReportTarget, cantJudge as reviewerCantJudge, rateExplanation as reviewerRate, setAway as reviewerAway, submitAnswer as reviewerAnswer, submitVerdict as reviewerVerdict, reviewerMayViewImage, claimInvite as reviewerClaimInvite, RecalledReviewError } from '../adapters/d1-recalled-review.js';
 import { embedWatermark, watermarkCode } from '../domain/content-watermark.js';
 import { buildSessionSummary } from '../../supabase/functions/study-api/_shared/session-summary.js';
 import { buildCanonicalPostAnswerTeaching } from '../../supabase/functions/study-api/_shared/post-answer-teaching.js';
@@ -1100,7 +1100,16 @@ export async function handleStudyRequest(request, deps) {
           fail(503, 'recalled_review_unavailable');
         }
       };
-      if (request.method === 'GET' && path === '/reviewer/me') return await reviewerCall(() => reviewerMe(db, learner));
+      // ADR-255: an account that is not a reviewer yet claims a pending invite for its confirmed email. Only this
+      // route asks the sign-in directory, and only while an invite is open; a failed lookup changes nothing.
+      if (request.method === 'GET' && path === '/reviewer/me') {
+        return await reviewerCall(async () => {
+          let claim = null;
+          try { claim = await reviewerClaimInvite(db, deps.signin ?? null, learner, now()); } catch { claim = null; }
+          const me = await reviewerMe(db, learner);
+          return !me.reviewer && claim?.waiting === 'confirm_email' ? { ...me, inviteWaiting: 'confirm_email' } : me;
+        });
+      }
       // ADR-251: question stems carry the reviewer's invisible trace mark (ADR-143), so a leaked unreleased question
       // can be traced to the account that saw it.
       const mark = async (items) => { const code = await watermarkCode(learner, deps.watermarkSalt || 'medretica-watermark-v1'); return items.map((x) => ({ ...x, stem: embedWatermark(x.stem, code) })); };
