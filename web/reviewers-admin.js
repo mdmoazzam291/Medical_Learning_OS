@@ -41,8 +41,6 @@ export function reminderText(r, nextDueAt = null) {
     (n(r.overdue) ? ' (' + r.overdue + ' overdue)' : nextDueAt ? ' (next due ' + day(nextDueAt) + ')' : '') + '. ' + REVIEWER_LINK;
 }
 
-const metric = (label, value, context = '') => '<article class="owner-metric"><span>' + e(label) + '</span><strong>' + e(value) + '</strong>' + (context ? '<small>' + e(context) + '</small>' : '') + '</article>';
-
 function cardMarkup(r, overdueByName) {
   const lastSeen = r.lastActiveAt ? 'last answered ' + day(r.lastActiveAt) : 'no answers yet';
   const counts = [n(r.answered) + ' of ' + n(r.assigned) + ' answered',
@@ -58,19 +56,23 @@ function cardMarkup(r, overdueByName) {
   return '<li class="rv-card" data-reviewer="' + e(r.userId) + '">' +
     '<div class="rv-card-head"><span class="rv-avatar" aria-hidden="true">' + e(initials(r.displayName)) + '</span>' +
     '<div><h3>' + e(r.displayName) + '</h3><p class="muted">' + e(r.level) + ' · ' + e(lastSeen) + (r.awayUntil ? ' · away until ' + e(day(r.awayUntil + 'T00:00:00Z')) : '') + '</p></div></div>' +
-    '<p class="rv-card-status">' + statusToken(r.active ? 'ok' : 'unknown', r.active ? 'Active' : 'Off') + ' ' +
-      statusToken(r.agreed ? 'ok' : 'warning', r.agreed ? 'Agreement accepted' : 'Agreement not yet') + ' ' +
+    '<p class="rv-card-status">' + statusToken(r.active && !r.awayUntil ? 'ok' : 'unknown', !r.active ? 'Off' : r.awayUntil ? 'Away' : 'Active') + '</p>' +
+    '<p class="rv-desk-answered">' + e(n(r.answered) + ' of ' + n(r.assigned) + ' answered') + '</p>' +
+    '<progress class="rv-progress" max="' + Math.max(1, n(r.assigned)) + '" value="' + n(r.answered) + '" aria-label="' + e(n(r.answered) + ' of ' + n(r.assigned) + ' answered') + '"></progress>' +
+    ((n(r.overdue) || n(r.flagged)) ? '<p class="rv-desk-exceptions">' + e([n(r.overdue) ? r.overdue + ' overdue' : '', n(r.flagged) ? r.flagged + ' flagged' : ''].filter(Boolean).join(' · ')) + '</p>' : '') +
+    '<p class="rv-actions">' +
+      (r.active && !r.awayUntil ? '<button type="button" class="secondary" data-rv-assign-to="' + e(r.userId) + '">Assign questions</button> ' : '') +
+      (n(r.open) ? '<button type="button" class="secondary" data-rv-manage="' + e(r.userId) + '">Manage open questions (' + e(r.open) + ')</button> ' : '') + '</p>' +
+    '<details class="rv-card-details"><summary>Reviewer details</summary>' +
+    '<p class="rv-card-status">' + statusToken(r.agreed ? 'ok' : 'warning', r.agreed ? 'Agreement accepted' : 'Agreement not yet') + ' ' +
       statusToken(r.verified ? 'ok' : 'warning', r.verified ? 'Registration verified' : 'Not verified') + '</p>' +
     (r.registrationNo ? '<p class="muted">Registration ' + e(r.registrationNo) + (r.consentName ? ' · name may be shown' : '') + '</p>' : '') +
-    '<progress class="rv-progress" max="' + Math.max(1, n(r.assigned)) + '" value="' + n(r.answered) + '" aria-label="' + e(n(r.answered) + ' of ' + n(r.assigned) + ' answered') + '"></progress>' +
     '<p class="rv-counts">' + e(counts) + '</p>' +
     '<p class="rv-actions"><button type="button" class="secondary" data-rv-copy="reminder" data-rv-user="' + e(r.userId) + '"' + (nextDue ? ' data-rv-due="' + e(nextDue) + '"' : '') + '>Copy reminder</button> ' +
       '<button type="button" class="secondary" data-rv-copy="invite" data-rv-user="' + e(r.userId) + '">Copy invite</button> ' +
-      (r.active && !r.awayUntil ? '<button type="button" class="secondary" data-rv-assign-to="' + e(r.userId) + '">Assign questions</button> ' : '') +
-      (n(r.open) ? '<button type="button" class="secondary" data-rv-manage="' + e(r.userId) + '">Manage open questions (' + e(r.open) + ')</button> ' : '') +
       '<button type="button" class="text-button" data-rv-toggle="' + e(r.userId) + '" data-active="' + (r.active ? '1' : '0') + '">' + (r.active ? 'Turn off' : 'Turn on') + '</button>' +
       (r.verified ? '' : ' <button type="button" class="text-button" data-rv-verify="' + e(r.userId) + '">Mark verified</button>') +
-      ' <label class="rv-level">Level <select data-rv-level="' + e(r.userId) + '">' + ['L1', 'L2', 'L3', 'L4'].map((l) => '<option' + (r.level === l ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></label></p></li>';
+      ' <label class="rv-level">Level <select data-rv-level="' + e(r.userId) + '">' + ['L1', 'L2', 'L3', 'L4'].map((l) => '<option' + (r.level === l ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></label></p></details></li>';
 }
 
 const AI_WORD = { agrees: 'AI said the key is right', disagrees: 'AI said the key is wrong', cannot_judge: 'AI could not judge', none: 'No AI check' };
@@ -147,51 +149,82 @@ function invitesMarkup(invites) {
       '<button type="button" class="text-button" data-rv-invite-cancel="' + e(i.id) + '">Cancel invite</button></p></li>').join('') + '</ul></section>';
 }
 
+function overdueDetail(x, list) {
+  if (!x) return '<p class="muted">Choose an overdue question to see its details.</p>';
+  return '<div class="rv-desk-overdue-detail" id="rv-overdue-detail"><button type="button" class="secondary rv-desk-back" data-rv-overdue-back>Back to overdue list</button><h3 tabindex="-1" data-rv-detail-focus>Overdue question</h3><p class="muted">' +
+    e(x.label) + ' · ' + e(x.reviewer) + ' · due ' + e(day(x.dueAt)) + '</p><p>' + e(x.stem) + '</p>' +
+    (x.assignmentId ? '<p class="rv-actions"><button type="button" class="secondary" data-rv-change="extend" data-rv-assignment="' + e(x.assignmentId) + '">Give 3 more days</button> ' +
+          '<button type="button" class="text-button" data-rv-change="withdraw" data-rv-assignment="' + e(x.assignmentId) + '">Withdraw</button>' +
+          (list.some((r) => r.active && r.userId !== x.reviewerId) ? ' <label>Reassign to <select data-rv-to="' + e(x.assignmentId) + '">' +
+            list.filter((r) => r.active && r.userId !== x.reviewerId).map((r) => '<option value="' + e(r.userId) + '">' + e(r.displayName) + '</option>').join('') + '</select></label> ' +
+            '<button type="button" class="text-button" data-rv-change="reassign" data-rv-assignment="' + e(x.assignmentId) + '">Reassign</button>' : '') + '</p>' : '') + '</div>';
+}
+
+function assignDialog(state) {
+  const pre = state.preview;
+  const f = state.filter || {};
+  const selected = (state.reviewers || []).filter((r) => r.active && !r.awayUntil && (!state.assignTo || state.assignTo.includes(r.userId)));
+  const summary = [selected.map((r) => r.displayName).join(', ') || 'No available reviewers', f.subject || 'All subjects',
+    f.image ? (f.image === 'with' ? 'With image' : 'Without image') : 'Any image',
+    f.taskType ? (WORDS.taskType[f.taskType] || f.taskType) : 'Any task type',
+    f.guideline ? 'Guideline-dependent only' : '', state.limit ? 'At most ' + state.limit : 'No question cap',
+    'Due in ' + (state.dueDays ?? 7) + ' days'].filter(Boolean).join(' · ');
+  return '<dialog class="rv-assign rv-desk-drawer" aria-labelledby="rv-assign-title" data-rv-assign-dialog><div class="rv-desk-drawer-head"><h3 id="rv-assign-title">Assign questions</h3><button type="button" class="secondary" data-rv-assign-close>Close</button></div>' +
+      '<p class="muted">Assigns current preview questions not yet assigned. With automatic distribution, guideline-dependent questions go to every available reviewer. When specific reviewers are picked, the preview shows how many each will receive. An edited question goes to a reviewer who has not seen its key.</p>' +
+      (state.message && state.assignOpen ? '<p role="status" class="rv-message">' + e(state.message) + '</p>' : '') +
+      filterControls(state) + assignToMarkup(state) +
+      '<p class="rv-assign-row"><label>Due in <input type="number" min="1" max="30" value="' + e(state.dueDays ?? 7) + '" data-rv-due> days</label> ' +
+      '<button type="button" class="secondary" data-rv-preview' + (state.busy ? ' disabled' : '') + '>' + (state.busy ? 'Working…' : 'Preview') + '</button>' +
+      (pre ? ' <button type="button" data-rv-assign' + (pre.questions && !state.busy ? '' : ' disabled') + '>Assign ' + e(pre.questions) + '</button>' : '') + '</p>' +
+      (pre ? '<div class="rv-desk-plan"><strong>Server preview</strong><p class="muted">' + e(summary) + '</p><p class="rv-preview" role="status">' + (pre.questions
+        ? e(pre.questions + ' new · ' + pre.doubleChecked + ' to every reviewer · ' + pre.perReviewer.map((x) => x.displayName + ' ' + x.assigned).join(', ') +
+          (pre.editedVersions ? ' · ' + pre.editedVersions + ' edited' + (pre.rechecks ? ' (' + pre.rechecks + ' re-check, not blind)' : '') : '') + ' · due ' + day(pre.dueAt) +
+          (pre.skippedSeenKey ? ' · ' + pre.skippedSeenKey + ' skipped: the chosen reviewers already saw their key' : '') +
+          (pre.notAssignedOverLimit ? ' · ' + pre.notAssignedOverLimit + ' more left for later (limit)' : ''))
+        : 'Nothing new to assign.' + (pre.skippedSeenKey ? ' ' + pre.skippedSeenKey + ' skipped: the chosen reviewers already saw their key.' : '')) + '</p></div>' : '') + '</dialog>';
+}
+
 export function reviewersAdminMarkup(state) {
   const list = state.reviewers, o = state.overview;
   if (!list) return '<div class="section-heading"><div><h2>Reviewers</h2></div></div><p class="muted" role="status">Loading reviewers…</p>';
   const overdue = o?.overdue ?? [];
   const nextDue = new Map(); for (const x of overdue) if (!nextDue.has(x.reviewer)) nextDue.set(x.reviewer, x.dueAt);
-  const p = o?.pipeline ?? { unassigned: 0, waiting: 0, reviewed: 0, needsYou: 0 };
-  const active = list.filter((r) => r.active).length;
-  const stages = [['Not assigned', p.unassigned], ['With reviewers', p.waiting], ['Reviewed', p.reviewed], ['Needs you', p.needsYou]];
-  const pre = state.preview;
-  return '<div class="section-heading"><div><h2>Reviewers</h2><p>Founding Reviewers check recalled questions blind, before you release them. You approve their results in <a href="/web/admin.html#admin-questions">Questions</a>.</p></div>' +
-      '<div><button type="button" data-rv-add-open>Add reviewer</button></div></div>' +
-    (state.message ? '<p role="status" class="rv-message">' + e(state.message) + '</p>' : '') +
+  const p = o?.pipeline;
+  const stages = [['Not assigned', p?.unassigned], ['With reviewers', p?.waiting], ['Reviewed', p?.reviewed]];
+  const view = state.view || 'queue';
+  const queue = state.queue || 'needs';
+  const overdueItem = state.overdueItem == null ? null : overdue[Number(state.overdueItem)];
+  const status = (key, label, count) => '<button class="rv-desk-queue-button" type="button" data-rv-queue="' + key + '" aria-pressed="' + (queue === key) + '"><span>' + label + '</span><strong>' + e(count ?? '—') + '</strong></button>';
+  const tab = (key, label) => '<button type="button" class="secondary" data-rv-view="' + key + '" aria-pressed="' + (view === key) + '">' + label + '</button>';
+  const detail = queue === 'invites' ? (state.invites?.length ? invitesMarkup(state.invites) : '<h3>Waiting for sign-up</h3><p class="muted">No pending invitations.</p>')
+    : queue === 'overdue' ? '<h3>Overdue</h3>' + (overdue.length ? '<div class="rv-desk-overdue' + (overdueItem ? ' rv-desk-overdue-selected' : '') + '"><div class="rv-desk-overdue-list"><ul class="rv-list">' +
+      overdue.map((x, i) => '<li><button type="button" class="secondary" data-rv-overdue-item="' + i + '" aria-pressed="' + (String(i) === state.overdueItem) + '"><strong>' + e(x.label || 'Question ' + (i + 1)) + '</strong><span>' + e(x.reviewer) + ' · due ' + e(day(x.dueAt)) + '</span></button></li>').join('') + '</ul></div>' +
+      overdueDetail(overdueItem, list) + '</div>' : '<p class="muted">Nothing overdue.</p>')
+    : '<h3>Needs you</h3><p class="muted">' + (!p ? 'Could not load the decision count.' : p.needsYou ? e(p.needsYou) + (p.needsYou === 1 ? ' question needs' : ' questions need') + ' an owner decision. Handle flags, guesses and disagreements in Questions.' : 'No questions currently need an owner decision.') + '</p>' +
+      '<a class="action-link" href="/web/admin.html#admin-questions">Open Questions →</a>';
+  return '<section class="rv-desk"><div class="section-heading"><div><p class="rv-desk-kicker">Content operations</p><h2>Reviewers</h2><p>Founding Reviewers check recalled questions blind. Owner decisions and release stay in Questions.</p></div>' +
+    '<div class="rv-actions"><button type="button" class="secondary" data-rv-add-open>Add reviewer</button> <button type="button" data-rv-assign-open>Assign questions</button></div></div>' +
+    (state.message && !state.assignOpen ? '<p role="status" class="rv-message">' + e(state.message) + '</p>' : '') +
     (state.copyFallback ? '<label class="rv-copy-fallback">Copy this text <textarea readonly rows="4" data-rv-copy-text>' + e(state.copyFallback) + '</textarea></label>' : '') +
-    '<div class="owner-metrics admin-stats">' + metric('Active reviewers', active, list.length - active ? (list.length - active) + ' turned off' : '') +
-      metric('With reviewers', p.waiting, 'Assigned, not finished') + metric('Overdue', overdue.length, 'Never released automatically') + metric('Needs you', p.needsYou, 'Flags, guesses, disagreements') + '</div>' +
-    '<ol class="rv-pipeline" aria-label="Review pipeline for questions in Admin preview">' + stages.map(([label, value]) => '<li><span>' + e(label) + '</span><strong>' + e(n(value)) + '</strong></li>').join('') + '</ol>' +
-    (list.length ? '<ul class="card-grid rv-cards">' + list.map((r) => cardMarkup(r, nextDue)).join('') + '</ul>'
-      : '<div class="state-block state-block-empty"><h3>Add your first reviewer</h3><p>Ask them to create a Medretica account, then add them here by email.</p></div>') +
-    invitesMarkup(state.invites) +
-    manageMarkup(state.manage, list) +
-    '<section class="rv-assign" aria-labelledby="rv-assign-title"><h3 id="rv-assign-title">Assign questions</h3>' +
-      '<p class="muted">Assigns current preview questions not yet assigned. Guideline-dependent ones go to every active reviewer; the rest go to whoever has the fewest waiting. An edited question goes to a reviewer who has not seen its key.</p>' +
-      filterControls(state) + assignToMarkup(state) +
-      '<p class="rv-assign-row"><label>Due in <input type="number" min="1" max="30" value="' + e(state.dueDays ?? 7) + '" data-rv-due> days</label> ' +
-      '<button type="button" class="secondary" data-rv-preview>Preview</button>' +
-      (pre ? ' <button type="button" data-rv-assign' + (pre.questions ? '' : ' disabled') + '>Assign ' + e(pre.questions) + '</button>' : '') + '</p>' +
-      (pre ? '<p class="rv-preview" role="status">' + (pre.questions
-        ? e(pre.questions + ' new · ' + pre.doubleChecked + ' to every reviewer · ' + pre.perReviewer.map((x) => x.displayName + ' ' + x.assigned).join(', ') +
-          (pre.editedVersions ? ' · ' + pre.editedVersions + ' edited' + (pre.rechecks ? ' (' + pre.rechecks + ' re-check, not blind)' : '') : '') + ' · due ' + day(pre.dueAt) +
-          (pre.skippedSeenKey ? ' · ' + pre.skippedSeenKey + ' skipped: the chosen reviewers already saw their key' : '') +
-          (pre.notAssignedOverLimit ? ' · ' + pre.notAssignedOverLimit + ' more left for later (limit)' : ''))
-        : 'Nothing new to assign.' + (pre.skippedSeenKey ? ' ' + pre.skippedSeenKey + ' skipped: the chosen reviewers already saw their key.' : '')) + '</p>' : '') + '</section>' +
-    '<section aria-labelledby="rv-overdue-title"><h3 id="rv-overdue-title">Overdue</h3>' + (overdue.length
-      ? '<ul class="rv-list">' + overdue.map((x) => '<li><span class="muted">' + e(x.label) + ' · ' + e(x.reviewer) + ' · due ' + e(day(x.dueAt)) + '</span><br>' + e(x.stem) +
-        (x.assignmentId ? '<p class="rv-actions"><button type="button" class="secondary" data-rv-change="extend" data-rv-assignment="' + e(x.assignmentId) + '">Give 3 more days</button> ' +
-          '<button type="button" class="text-button" data-rv-change="withdraw" data-rv-assignment="' + e(x.assignmentId) + '">Withdraw</button>' +
-          (list.some((r) => r.active && r.userId !== x.reviewerId) ? ' <label>Reassign to <select data-rv-to="' + e(x.assignmentId) + '">' +
-            list.filter((r) => r.active && r.userId !== x.reviewerId).map((r) => '<option value="' + e(r.userId) + '">' + e(r.displayName) + '</option>').join('') + '</select></label> ' +
-            '<button type="button" class="text-button" data-rv-change="reassign" data-rv-assignment="' + e(x.assignmentId) + '">Reassign</button>' : '') + '</p>' : '') + '</li>').join('') + '</ul>'
-      : '<p class="muted">Nothing overdue.</p>') + '</section>' +
-    '<details class="rv-spot"><summary>Spot-check agreements (' + e((o?.spotCheck ?? []).length) + ')</summary><p class="muted">About 1 in 10 agreements, at least one per reviewer. You see disagreements anyway; this is how you notice a reviewer who agrees with everything.</p>' +
+    '<div class="rv-desk-views" role="group" aria-label="Review Desk views">' + tab('queue', 'Work queue') + tab('reviewers', 'Reviewers') + '</div>' +
+    '<section id="rv-work-queue" aria-label="Work queue"' + (view === 'queue' ? '' : ' hidden') + '>' +
+      '<div class="rv-desk-queue"><div class="rv-desk-queue-filters" role="group" aria-label="Work queue filter">' +
+      status('needs', 'Needs you', p?.needsYou) + status('overdue', 'Overdue', o ? overdue.length : null) + status('invites', 'Waiting for sign-up', state.invites?.length ?? 0) +
+      '</div><div class="rv-desk-queue-detail">' + detail + '</div></div>' +
+      '<ol class="rv-pipeline rv-desk-pipeline" aria-label="Review pipeline for questions in Admin preview">' + stages.map(([label, value]) => '<li><span>' + e(label) + '</span><strong>' + e(value ?? '—') + '</strong></li>').join('') + '</ol>' +
+      auditMarkup(o) + '</section>' +
+    '<section id="rv-roster" aria-label="Reviewer roster"' + (view === 'reviewers' ? '' : ' hidden') + '><h3>Reviewer roster <small>· ' + e(list.filter((r) => r.active).length) + ' active</small></h3>' +
+    manageMarkup(state.manage, list) + (list.length ? '<ul class="card-grid rv-cards">' + list.map((r) => cardMarkup(r, nextDue)).join('') + '</ul>'
+      : '<div class="state-block state-block-empty"><h3>Add your first reviewer</h3><p>Ask them to create a Medretica account, then add them here by email.</p></div>') + '</section>' +
+    assignDialog(state) + addDialog(state) + '</section>';
+}
+
+function auditMarkup(o) {
+  return '<details class="rv-spot"><summary>Spot-check agreements (' + e((o?.spotCheck ?? []).length) + ')</summary><p class="muted">About 1 in 10 agreements, at least one per reviewer. You see disagreements anyway; this is how you notice a reviewer who agrees with everything.</p>' +
       ((o?.spotCheck ?? []).length ? '<ul class="rv-list">' + o.spotCheck.map((x) => '<li><span class="muted">' + e(x.label) + ' · ' + e(x.reviewer) + (x.confidence === 3 ? ' · certain' : x.confidence === 2 ? ' · fairly sure' : ' · guessing') + '</span><br>' + e(x.stem) +
         '<br><span>Key: ' + e(x.key) + ') ' + e(x.keyText) + '</span></li>').join('') + '</ul>' : '<p class="muted">No agreements yet.</p>') + '</details>' +
     '<details class="rv-ai-block"><summary>Intake AI check against reviewers</summary>' + aiMarkup(o?.aiVsHuman) + '</details>' +
-    '<p class="muted">Reviewer link: <code>' + REVIEWER_LINK + '</code></p>' + addDialog(state);
+    '<p class="muted">Reviewer link: <code>' + REVIEWER_LINK + '</code></p>';
 }
 
 async function copy(text) {
@@ -199,7 +232,14 @@ async function copy(text) {
 }
 
 export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview, changeAssignment = null, categories = null, openAssignments = null, changeAssignments = null, cancelInvite = null }) {
-  let state = { reviewers: null, overview: null, invites: [], message: '', busy: false, preview: null, dueDays: 7, addOpen: false, addError: '', addNotFound: false, draft: {}, copyFallback: '', filter: {}, categories: null, manage: null };
+  let state = { reviewers: null, overview: null, invites: [], message: '', busy: false, preview: null, dueDays: 7, addOpen: false, addError: '', addNotFound: false, draft: {}, copyFallback: '', filter: {}, categories: null, manage: null, view: 'queue', queue: 'needs', overdueItem: null, assignOpen: false };
+  let assignmentRevision = 0, assignmentOpener = null, disposed = false;
+  const invalidate = () => { assignmentRevision += 1; state.preview = null; };
+  const clearPreviewControls = () => {
+    invalidate();
+    root.querySelector('.rv-desk-plan')?.remove();
+    root.querySelector('[data-rv-assign]')?.remove();
+  };
   const closeAdd = () => ({ addOpen: false, addError: '', addNotFound: false, draft: {} });
   const activeFilter = () => { const f = {}; for (const [k, v] of Object.entries(state.filter)) if (v !== '' && v !== false && v != null) f[k] = v; return Object.keys(f).length ? f : null; };
   if (categories) categories().then((c) => { state.categories = c; render(); }, () => {});
@@ -209,16 +249,55 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     catch (err) { state.manage = null; state.message = 'Could not load open questions (' + (err?.code || 'error') + ').'; }
     render();
   }
-  const render = () => {
+  const focusAttrs = ['data-rv-view', 'data-rv-queue', 'data-rv-overdue-item', 'data-rv-filter', 'data-rv-due', 'data-rv-limit',
+    'data-rv-to-pick', 'data-rv-preview', 'data-rv-assign', 'data-rv-manage', 'data-rv-mfilter', 'data-rv-mpick', 'data-rv-mall',
+    'data-rv-assign-to', 'data-rv-assign-open', 'data-rv-assign-close'];
+  const findControl = (attr, value) => Array.from(root.querySelectorAll?.((attr === 'data-rv-due' ? 'input[data-rv-due]' : '[' + attr + ']')) ?? []).find((node) => node.getAttribute(attr) === value);
+  const render = (target = null) => {
+    if (disposed) return;
     const active = root.ownerDocument?.activeElement;
     const focused = ['data-rv-id', 'data-rv-name', 'data-rv-reg'].find((a) => active?.hasAttribute?.(a)) || 'data-rv-id';
+    const previous = focusAttrs.find((attr) => active?.hasAttribute?.(attr));
+    const scroll = root.querySelector('[data-rv-assign-dialog]')?.scrollTop || 0;
+    const openDetails = Array.from(root.querySelectorAll?.('.rv-card-details[open]') ?? []).map((node) => node.closest('[data-reviewer]')?.getAttribute('data-reviewer'));
     root.innerHTML = reviewersAdminMarkup(state);
+    for (const id of openDetails) {
+      const details = findControl('data-reviewer', id)?.querySelector('.rv-card-details');
+      if (details) details.open = true;
+    }
+    const dialog = root.querySelector('[data-rv-assign-dialog]');
+    if (state.assignOpen && dialog) {
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.open = true;
+      dialog.scrollTop = scroll;
+    }
     if (state.addOpen) root.querySelector('[' + focused + ']')?.focus();
+    else if (target) target()?.focus({ preventScroll: true });
+    else if (previous) findControl(previous, active.getAttribute(previous))?.focus({ preventScroll: true });
   };
-  async function load(message = state.message) {
-    try { const r = await reviewers(); state = { ...state, reviewers: Array.isArray(r?.reviewers) ? r.reviewers : [], overview: r?.overview ?? null, invites: Array.isArray(r?.invites) ? r.invites : [], message }; }
+  const openAssign = (opener, userId = null) => {
+    if (state.busy) return;
+    assignmentOpener = opener;
+    if (userId) state.assignTo = [userId];
+    state.message = '';
+    state.assignOpen = true;
+    invalidate();
+    render(() => root.querySelector('[data-rv-assign-close]'));
+  };
+  const focusAssignmentOpener = () => {
+    const id = assignmentOpener?.getAttribute?.('data-rv-assign-to');
+    return (id ? findControl('data-rv-assign-to', id) : null) || root.querySelector('[data-rv-assign-open]');
+  };
+  const closeAssign = () => {
+    if (!state.assignOpen || state.busy) return;
+    invalidate();
+    state.assignOpen = false;
+    render(focusAssignmentOpener);
+  };
+  async function load(message = state.message, target = null) {
+    try { const r = await reviewers(); state = { ...state, reviewers: Array.isArray(r?.reviewers) ? r.reviewers : [], overview: r?.overview ?? null, invites: Array.isArray(r?.invites) ? r.invites : [], overdueItem: null, message }; }
     catch (err) { state = { ...state, reviewers: [], message: 'Could not load reviewers (' + (err?.code || err?.message || 'error') + ').' }; }
-    render();
+    render(target);
   }
   async function act(fn, done) {
     if (state.busy) return; state.busy = true;
@@ -233,7 +312,7 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     const all = !ids || ids.length === avail.length;
     return { ...(all ? {} : { reviewerIds: ids }), ...(state.limit ? { limit: state.limit } : {}) };
   };
-  const dueDays = () => { const d = Math.round(Number(root.querySelector('[data-rv-due]')?.value || 7)); return Math.min(30, Math.max(1, d || 7)); };
+  const dueDays = () => { const d = Math.round(Number(root.querySelector('input[data-rv-due]')?.value || 7)); return Math.min(30, Math.max(1, d || 7)); };
   const byId = (id) => state.reviewers?.find((r) => r.userId === id);
   const readDraft = () => {
     const val = (sel) => (root.querySelector(sel)?.value ?? '').trim();
@@ -268,12 +347,25 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     }
   }
   const click = async (ev) => {
-    const at = ev.target.closest('[data-rv-assign-to]');
-    if (at) {
-      state = { ...state, assignTo: [at.getAttribute('data-rv-assign-to')], preview: null, message: '' }; render();
-      const sec = root.querySelector('.rv-assign'); sec?.scrollIntoView?.({ block: 'start' }); sec?.querySelector('[data-rv-preview]')?.focus();
-      return;
+    const v = ev.target.closest('[data-rv-view]');
+    if (v) { state.view = v.getAttribute('data-rv-view'); return render(); }
+    const q = ev.target.closest('[data-rv-queue]');
+    if (q) { state.queue = q.getAttribute('data-rv-queue'); state.overdueItem = null; return render(); }
+    const item = ev.target.closest('[data-rv-overdue-item]');
+    if (item) {
+      state.overdueItem = item.getAttribute('data-rv-overdue-item');
+      return render(() => root.querySelector('[data-rv-detail-focus]'));
     }
+    if (ev.target.closest('[data-rv-overdue-back]')) {
+      const id = state.overdueItem;
+      state.overdueItem = null;
+      return render(() => findControl('data-rv-overdue-item', id));
+    }
+    const at = ev.target.closest('[data-rv-assign-to]');
+    if (at) return openAssign(at, at.getAttribute('data-rv-assign-to'));
+    const ao = ev.target.closest('[data-rv-assign-open]');
+    if (ao) return openAssign(ao);
+    if (ev.target.closest('[data-rv-assign-close]')) return closeAssign();
     if (ev.target.closest('[data-rv-add-open]')) { state = { ...state, ...closeAdd(), addOpen: true }; return render(); }
     if (ev.target.closest('[data-rv-add-cancel]')) { state = { ...state, ...closeAdd() }; return render(); }
     if (ev.target.closest('[data-rv-add]')) { ev.preventDefault(); return addReviewer(); }
@@ -329,23 +421,48 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     const ver = ev.target.closest('[data-rv-verify]');
     if (ver) return act(() => setReviewer({ userId: ver.getAttribute('data-rv-verify'), verified: true }), (r) => r.displayName + ': registration marked verified.');
     if (ev.target.closest('[data-rv-preview]')) {
-      const days = dueDays();
-      if (state.busy) return; state.busy = true;
-      const p = pick(); if (p === false) { state.message = 'Tick at least one reviewer.'; return render(); }
-      try { state.preview = await assignReview(days, true, activeFilter(), p); state.dueDays = days; state.message = ''; }
-      catch (err) { state.message = 'Could not preview: ' + (err?.code === 'recalled_assign_no_reviewers' ? 'turn on at least one reviewer first.' : (err?.code || err?.message || 'error')); state.preview = null; }
-      state.busy = false; return render();
+      if (state.busy || !state.assignOpen) return;
+      const days = dueDays(), p = pick();
+      if (p === false) { state.message = 'Tick at least one reviewer.'; return render(); }
+      invalidate();
+      const revision = assignmentRevision;
+      state.dueDays = days;
+      state.busy = true;
+      state.message = '';
+      render();
+      try {
+        const preview = await assignReview(days, true, activeFilter(), p);
+        if (revision === assignmentRevision && state.assignOpen) state.preview = preview;
+      } catch (err) {
+        if (revision === assignmentRevision) state.message = 'Could not preview: ' + (err?.code === 'recalled_assign_no_reviewers' ? 'turn on at least one reviewer first.' : (err?.code || err?.message || 'error'));
+      }
+      state.busy = false;
+      return render(() => root.querySelector(state.preview?.questions ? '[data-rv-assign]' : '[data-rv-preview]'));
     }
     if (ev.target.closest('[data-rv-assign]')) {
-      const days = state.dueDays;
-      const p = pick(); if (p === false) { state.message = 'Tick at least one reviewer.'; return render(); }
-      return act(async () => { const r = await assignReview(days, false, activeFilter(), p); state.preview = null; return r; },
-        (r) => 'Assigned ' + r.questions + ' questions' + (r.doubleChecked ? ' (' + r.doubleChecked + ' to every chosen reviewer)' : '') + ': ' + r.perReviewer.filter((x) => x.assigned).map((x) => x.displayName + ' ' + x.assigned).join(', ') + '.');
+      if (state.busy || !state.assignOpen || !state.preview?.questions || dueDays() !== state.dueDays) return;
+      const p = pick();
+      if (p === false) { state.message = 'Tick at least one reviewer.'; return render(); }
+      state.busy = true;
+      render();
+      try {
+        const r = await assignReview(state.dueDays, false, activeFilter(), p);
+        invalidate();
+        state.assignOpen = false;
+        state.busy = false;
+        return load('Assigned ' + r.questions + ' questions' + (r.doubleChecked ? ' (' + r.doubleChecked + ' to every chosen reviewer)' : '') + ': ' + r.perReviewer.filter((x) => x.assigned).map((x) => x.displayName + ' ' + x.assigned).join(', ') + '.', focusAssignmentOpener);
+      } catch (err) {
+        state.busy = false;
+        invalidate();
+        state.message = 'Not saved: ' + (err?.code || err?.message || 'error') + '. Preview again before assigning.';
+        return render(() => root.querySelector('[data-rv-preview]'));
+      }
     }
   };
   const change = (ev) => {
+    if (ev.target.closest('[data-rv-due]')) { state.dueDays = dueDays(); return clearPreviewControls(); }
     const fl = ev.target.closest('[data-rv-filter]');
-    if (fl) { const k = fl.getAttribute('data-rv-filter'); state.filter = { ...state.filter, [k]: fl.type === 'checkbox' ? fl.checked : fl.value }; state.preview = null; return render(); }
+    if (fl) { const k = fl.getAttribute('data-rv-filter'); state.filter = { ...state.filter, [k]: fl.type === 'checkbox' ? fl.checked : fl.value }; invalidate(); return render(); }
     const mf = ev.target.closest('[data-rv-mfilter]');
     if (mf && state.manage) { state.manage = { ...state.manage, [mf.getAttribute('data-rv-mfilter')]: mf.value }; return render(); }
     const pick = ev.target.closest('[data-rv-mpick]');
@@ -359,17 +476,23 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     if (tp) {
       const avail = (state.reviewers || []).filter((r) => r.active && !r.awayUntil).map((r) => r.userId);
       const cur = new Set(state.assignTo ?? avail); if (tp.checked) cur.add(tp.getAttribute('data-rv-to-pick')); else cur.delete(tp.getAttribute('data-rv-to-pick'));
-      state = { ...state, assignTo: [...cur], preview: null }; return render();
+      state.assignTo = [...cur]; invalidate(); return render();
     }
     const lim = ev.target.closest('[data-rv-limit]');
-    if (lim) { const v = Math.round(Number(lim.value)); state = { ...state, limit: v >= 1 && v <= 500 ? v : null, preview: null }; return render(); }
+    if (lim) { const v = Math.round(Number(lim.value)); state.limit = v >= 1 && v <= 500 ? v : null; return clearPreviewControls(); }
     const lv = ev.target.closest('[data-rv-level]');
     if (lv) act(() => setReviewer({ userId: lv.getAttribute('data-rv-level'), level: lv.value }), (r) => r.displayName + ' is now ' + r.level + '.');
   };
   const submit = (ev) => { if (ev.target.closest('[data-rv-add-form]')) { ev.preventDefault(); addReviewer(); } };
   const keydown = (ev) => { if (ev.key === 'Escape' && state.addOpen) { state = { ...state, ...closeAdd() }; render(); } };
   // Typing keeps the draft; editing the email clears an old error so it never sits under a corrected address.
+  const cancel = (ev) => {
+    if (ev.target.hasAttribute?.('data-rv-assign-dialog')) { ev.preventDefault(); closeAssign(); }
+  };
   const input = (ev) => {
+    if (ev.target.closest('[data-rv-assign-dialog]') && ev.target.matches?.('[data-rv-due],[data-rv-limit]')) {
+      clearPreviewControls();
+    }
     if (!ev.target.closest('[data-rv-add-form]')) return;
     readDraft();
     if (ev.target.hasAttribute('data-rv-id') && (state.addError || state.addNotFound)) {
@@ -380,6 +503,7 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     }
   };
   root.addEventListener('click', click); root.addEventListener('submit', submit); root.addEventListener('keydown', keydown); root.addEventListener('change', change); root.addEventListener('input', input);
+  root.addEventListener('cancel', cancel, true);
   render(); load('');
-  return () => { root.removeEventListener('click', click); root.removeEventListener('submit', submit); root.removeEventListener('keydown', keydown); root.removeEventListener('change', change); root.removeEventListener('input', input); };
+  return () => { disposed = true; root.removeEventListener('cancel', cancel, true); root.removeEventListener('click', click); root.removeEventListener('submit', submit); root.removeEventListener('keydown', keydown); root.removeEventListener('change', change); root.removeEventListener('input', input); };
 }
