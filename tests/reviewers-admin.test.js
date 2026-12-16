@@ -47,6 +47,15 @@ test('ADR-250/251: reviewer cards escape names and show actions, metrics, pipeli
 
 test('ADR-251: invite and reminder texts carry the short reviewer link', () => {
   assert.match(inviteText({ displayName: 'Dr A' }), /https:\/\/medretica\.com\/reviewer/);
+  // The invite must not suggest a new account, and its button names must be the reviewer page's own labels.
+  const invite = inviteText({ displayName: 'Dr A' });
+  assert.match(invite, /^Hi Dr A, thank you for agreeing to review/);
+  assert.doesNotMatch(invite, /create an account/);
+  const page = readFileSync(new URL('../web/reviewer-view.js', import.meta.url), 'utf8');
+  for (const label of ['I agree', 'Save and show the key', 'Can\u2019t judge this', 'I was wrong', 'The key is wrong', 'Unsure', 'Report another problem', 'Taking a break?']) {
+    assert.ok(invite.includes('"' + label + '"'), 'invite names ' + label);
+    assert.ok(page.includes(label), 'reviewer page has ' + label);
+  }
   assert.equal(reminderText({ displayName: 'Dr A', open: 3, overdue: 1 }), 'Hi Dr A, you have 3 Medretica questions to review (1 overdue). https://medretica.com/reviewer');
   assert.equal(reminderText({ displayName: 'Dr A', open: 1, overdue: 0 }), 'Hi Dr A, you have 1 Medretica question to review. https://medretica.com/reviewer');
 });

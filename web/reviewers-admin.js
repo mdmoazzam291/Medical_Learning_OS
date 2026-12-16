@@ -17,10 +17,16 @@ const initials = (name) => String(name || '?').replace(/^dr\.?\s+/i, '').split(/
 const n = (v) => (Number.isFinite(v) ? v : 0);
 
 export function inviteText(r) {
-  return 'Hi ' + r.displayName + ', thank you for reviewing questions for Medretica.\n' +
-    '1. Open ' + REVIEWER_LINK + ' and sign in (or create an account) with the email you gave me.\n' +
-    '2. Read and accept the reviewer agreement.\n' +
-    '3. Answer each question before the key is shown, then tell me if you think the key is wrong.';
+  // Owner, 16 Dec 2026: wording matched to the reviewer page's own labels. A reviewer can only be added once their
+  // account exists, so the message must not suggest creating one.
+  return 'Hi ' + r.displayName + ', thank you for agreeing to review questions for Medretica.\n' +
+    '1. Open ' + REVIEWER_LINK + ' and sign in with the email you gave me. Your reviewer access is already set up on that account, so please don\'t create a new one.\n' +
+    '2. Read the reviewer agreement, choose whether your name may be shown and whether you\'d like a certificate, then tap "I agree".\n' +
+    '3. For each question, choose your answer and how sure you are, then tap "Save and show the key". If a question is outside your area, tap "Can\u2019t judge this" instead of guessing.\n' +
+    '4. If your answer differs from the key, choose "I was wrong", "The key is wrong" or "Unsure". For the last two, please add a source (book or guideline, edition or year, and page or section).\n' +
+    '5. Please mark whether each explanation was clear; if not, tick what\'s wrong. For any other problem, such as wording or an image, use "Report another problem".\n' +
+    'If you need a break, use "Taking a break?" to pause new questions until a date.\n' +
+    'The questions are unreleased, so please don\'t copy or share them. If anything doesn\'t work, reply to me here on WhatsApp.';
 }
 export function reminderText(r, nextDueAt = null) {
   return 'Hi ' + r.displayName + ', you have ' + n(r.open) + ' Medretica question' + (n(r.open) === 1 ? '' : 's') + ' to review' +
