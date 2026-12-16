@@ -9,6 +9,8 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-16 — Reviewer invite wording (Claude)
+- Owner "Impliment this" (12:32 IST): the Admin › Reviewers "Copy invite" message no longer suggests creating an account (a reviewer can only be added once their account exists), says "thank you for agreeing to review", walks through the page with its own button labels (how sure, Can't judge this, verdicts with source, explanation rating, Report another problem, Taking a break?), asks not to share questions and points to WhatsApp for help. Test checks each label exists on the reviewer page. No ADR, no migration.
 ## 2026-12-16 — Reviewer follow-ups merged (Claude)
 - #652 merged as `36f785d` (ADR-253, ADR-254); migration 0021 applied first. A CI-found error on leaving Admin › Reviewers was fixed before the merge. Category extras parked on `park/recalled-categories-extras`.
 ## 2026-12-16 — Category extras parked (Claude)
