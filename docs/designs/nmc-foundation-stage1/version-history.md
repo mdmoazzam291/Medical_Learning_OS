@@ -1,0 +1,13 @@
+# Version history and rubric scores
+
+Each round, two fresh reviewers who had not written the design scored it blind (versions were relabelled) against a frozen suite of 51 stress cases and a 9-item rubric (each item 0–3, maximum 27). The planned second model was unavailable without paid usage credits, so both reviewers were separate fresh Claude contexts every round. The suite and the rubric were frozen on 16 December 2026 before round 1.
+
+| Version | Main change | Reviewer scores (mean) | Reviewer trace (pass / partial / fail) | Decision |
+|---|---|---|---|---|
+| v0 | The 5-AI consensus (option C) plus the linking skill v1, as written | 15 / 14 (14.5) | about 20 / 29 / 2; two critical failures (aspect-specific confusion pair; retired SNOMED code) | baseline |
+| v1 | Aspects in relation IDs; no stored polarity; context tags on misconceptions and tags; option map; MCQ flag yes/no; a 4th kind; links and objective map as draft-store layers; supersession; SNOMED crosswalk spec; pre-registered gates | 19 / 16 (17.5) | 35 / 16 / 0 and 34 / 17 / 0 | accepted (+3). Regression: an aspect-specific prerequisite became unstorable before the value test |
+| v2 | Named vs implied member links; context in link ID; fail-closed misconceptions; kind and depth derived; separate option map table; all 25 legacy task values mapped; aspect serving order | 19 / 16 (17.5) | 38 / 13 / 0 and 43 / 8 / 0 | tie, not accepted; kept as base because more cases passed |
+| v3 | Own append-only link tables (no dependence on the unapproved draft store); context as tags or concept IDs; links Tier B; implied links narrowed; row status from domain tokens | 18 / 16 (17.0) | 38 / 13 / 0 and 38 / 13 / 0 | not accepted; kept as base because both reviewers named the same three gaps |
+| v4 | Row status from links; relation and learning layers in their own append-only review tables; link context vs item context; misconceptions on items only through the option map; append-only tag revisions; umbrella rule; links Tier B with an expert checker; kind dropped; 10% new-concept stop | 18 / 17 (17.5) | 36 / 15 / 0 and 40 / 11 / 0 | **chosen as final**, owner to confirm (see below) |
+
+**Why v4 and not v1.** The loop's strict rule accepts a version only if it scores higher, and v4 ties v1 at 17.5, so the strict rule would keep v1. v4 is recommended because both final reviewers passed more cases than v1's reviewers did (36–40 against 34–35), it fixes v1's prerequisite regression, and it does not depend on the unapproved draft store. Reviewer totals varied by 2–3 points between the two reviewers in every round, which is larger than the gaps between versions. The loop stopped at its five-round limit.
