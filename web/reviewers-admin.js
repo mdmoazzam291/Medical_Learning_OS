@@ -66,6 +66,7 @@ function cardMarkup(r, overdueByName) {
     '<p class="rv-counts">' + e(counts) + '</p>' +
     '<p class="rv-actions"><button type="button" class="secondary" data-rv-copy="reminder" data-rv-user="' + e(r.userId) + '"' + (nextDue ? ' data-rv-due="' + e(nextDue) + '"' : '') + '>Copy reminder</button> ' +
       '<button type="button" class="secondary" data-rv-copy="invite" data-rv-user="' + e(r.userId) + '">Copy invite</button> ' +
+      (r.active && !r.awayUntil ? '<button type="button" class="secondary" data-rv-assign-to="' + e(r.userId) + '">Assign questions</button> ' : '') +
       (n(r.open) ? '<button type="button" class="secondary" data-rv-manage="' + e(r.userId) + '">Manage open questions (' + e(r.open) + ')</button> ' : '') +
       '<button type="button" class="text-button" data-rv-toggle="' + e(r.userId) + '" data-active="' + (r.active ? '1' : '0') + '">' + (r.active ? 'Turn off' : 'Turn on') + '</button>' +
       (r.verified ? '' : ' <button type="button" class="text-button" data-rv-verify="' + e(r.userId) + '">Mark verified</button>') +
@@ -89,6 +90,16 @@ export function filterControls(state) {
     '<label>Image <select data-rv-filter="image">' + opt('', 'With or without', f.image ?? '') + opt('with', 'With image', f.image) + opt('without', 'Without image', f.image) + '</select></label>' +
     '<label>Task type <select data-rv-filter="taskType">' + opt('', 'Any', f.taskType ?? '') + Object.entries(WORDS.taskType).filter(([k]) => k !== 'not_set').map(([k, t]) => opt(k, t, f.taskType)).join('') + '</select></label>' +
     '<label class="rv-check"><input type="checkbox" data-rv-filter="guideline"' + (f.guideline ? ' checked' : '') + '> Guideline-dependent only</label></div>';
+}
+// ADR-256: which reviewers get this run (all available ticked by default) and an optional cap on questions.
+export function assignToMarkup(state) {
+  const avail = (state.reviewers || []).filter((r) => r.active && !r.awayUntil);
+  if (!avail.length) return '';
+  const picked = state.assignTo ?? avail.map((r) => r.userId);
+  return '<fieldset class="rv-assign-to"><legend>Assign to</legend>' +
+    avail.map((r) => '<label class="rv-check"><input type="checkbox" data-rv-to-pick="' + e(r.userId) + '"' + (picked.includes(r.userId) ? ' checked' : '') + '> ' + e(r.displayName) +
+      ' <span class="muted">' + e(n(r.open)) + ' waiting</span></label>').join('') +
+    '<label class="rv-limit">At most <input type="number" min="1" max="500" inputmode="numeric" placeholder="no limit" value="' + e(state.limit ?? '') + '" data-rv-limit> questions (optional)</label></fieldset>';
 }
 export function manageMarkup(m, reviewers) {
   if (!m) return '';
@@ -158,14 +169,16 @@ export function reviewersAdminMarkup(state) {
     manageMarkup(state.manage, list) +
     '<section class="rv-assign" aria-labelledby="rv-assign-title"><h3 id="rv-assign-title">Assign questions</h3>' +
       '<p class="muted">Assigns current preview questions not yet assigned. Guideline-dependent ones go to every active reviewer; the rest go to whoever has the fewest waiting. An edited question goes to a reviewer who has not seen its key.</p>' +
-      filterControls(state) +
+      filterControls(state) + assignToMarkup(state) +
       '<p class="rv-assign-row"><label>Due in <input type="number" min="1" max="30" value="' + e(state.dueDays ?? 7) + '" data-rv-due> days</label> ' +
       '<button type="button" class="secondary" data-rv-preview>Preview</button>' +
       (pre ? ' <button type="button" data-rv-assign' + (pre.questions ? '' : ' disabled') + '>Assign ' + e(pre.questions) + '</button>' : '') + '</p>' +
       (pre ? '<p class="rv-preview" role="status">' + (pre.questions
         ? e(pre.questions + ' new · ' + pre.doubleChecked + ' to every reviewer · ' + pre.perReviewer.map((x) => x.displayName + ' ' + x.assigned).join(', ') +
-          (pre.editedVersions ? ' · ' + pre.editedVersions + ' edited' + (pre.rechecks ? ' (' + pre.rechecks + ' re-check, not blind)' : '') : '') + ' · due ' + day(pre.dueAt))
-        : 'Nothing new to assign.') + '</p>' : '') + '</section>' +
+          (pre.editedVersions ? ' · ' + pre.editedVersions + ' edited' + (pre.rechecks ? ' (' + pre.rechecks + ' re-check, not blind)' : '') : '') + ' · due ' + day(pre.dueAt) +
+          (pre.skippedSeenKey ? ' · ' + pre.skippedSeenKey + ' skipped: the chosen reviewers already saw their key' : '') +
+          (pre.notAssignedOverLimit ? ' · ' + pre.notAssignedOverLimit + ' more left for later (limit)' : ''))
+        : 'Nothing new to assign.' + (pre.skippedSeenKey ? ' ' + pre.skippedSeenKey + ' skipped: the chosen reviewers already saw their key.' : '')) + '</p>' : '') + '</section>' +
     '<section aria-labelledby="rv-overdue-title"><h3 id="rv-overdue-title">Overdue</h3>' + (overdue.length
       ? '<ul class="rv-list">' + overdue.map((x) => '<li><span class="muted">' + e(x.label) + ' · ' + e(x.reviewer) + ' · due ' + e(day(x.dueAt)) + '</span><br>' + e(x.stem) +
         (x.assignmentId ? '<p class="rv-actions"><button type="button" class="secondary" data-rv-change="extend" data-rv-assignment="' + e(x.assignmentId) + '">Give 3 more days</button> ' +
@@ -212,6 +225,14 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     try { const r = await fn(); state.busy = false; await load(done(r)); }
     catch (err) { state.busy = false; state.message = 'Not saved: ' + (err?.code || err?.message || 'error'); render(); }
   }
+  // ADR-256: null ticks = everyone available (the server's default); a cap is sent only when given.
+  const pick = () => {
+    const avail = (state.reviewers || []).filter((r) => r.active && !r.awayUntil).map((r) => r.userId);
+    const ids = state.assignTo ? state.assignTo.filter((x) => avail.includes(x)) : null;
+    if (ids && !ids.length) return false;
+    const all = !ids || ids.length === avail.length;
+    return { ...(all ? {} : { reviewerIds: ids }), ...(state.limit ? { limit: state.limit } : {}) };
+  };
   const dueDays = () => { const d = Math.round(Number(root.querySelector('[data-rv-due]')?.value || 7)); return Math.min(30, Math.max(1, d || 7)); };
   const byId = (id) => state.reviewers?.find((r) => r.userId === id);
   const readDraft = () => {
@@ -247,6 +268,12 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     }
   }
   const click = async (ev) => {
+    const at = ev.target.closest('[data-rv-assign-to]');
+    if (at) {
+      state = { ...state, assignTo: [at.getAttribute('data-rv-assign-to')], preview: null, message: '' }; render();
+      const sec = root.querySelector('.rv-assign'); sec?.scrollIntoView?.({ block: 'start' }); sec?.querySelector('[data-rv-preview]')?.focus();
+      return;
+    }
     if (ev.target.closest('[data-rv-add-open]')) { state = { ...state, ...closeAdd(), addOpen: true }; return render(); }
     if (ev.target.closest('[data-rv-add-cancel]')) { state = { ...state, ...closeAdd() }; return render(); }
     if (ev.target.closest('[data-rv-add]')) { ev.preventDefault(); return addReviewer(); }
@@ -304,13 +331,16 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     if (ev.target.closest('[data-rv-preview]')) {
       const days = dueDays();
       if (state.busy) return; state.busy = true;
-      try { state.preview = await assignReview(days, true, activeFilter()); state.dueDays = days; state.message = ''; }
+      const p = pick(); if (p === false) { state.message = 'Tick at least one reviewer.'; return render(); }
+      try { state.preview = await assignReview(days, true, activeFilter(), p); state.dueDays = days; state.message = ''; }
       catch (err) { state.message = 'Could not preview: ' + (err?.code === 'recalled_assign_no_reviewers' ? 'turn on at least one reviewer first.' : (err?.code || err?.message || 'error')); state.preview = null; }
       state.busy = false; return render();
     }
     if (ev.target.closest('[data-rv-assign]')) {
       const days = state.dueDays;
-      return act(async () => { const r = await assignReview(days, false, activeFilter()); state.preview = null; return r; }, (r) => 'Assigned ' + r.questions + ' questions (' + r.doubleChecked + ' to every reviewer).');
+      const p = pick(); if (p === false) { state.message = 'Tick at least one reviewer.'; return render(); }
+      return act(async () => { const r = await assignReview(days, false, activeFilter(), p); state.preview = null; return r; },
+        (r) => 'Assigned ' + r.questions + ' questions' + (r.doubleChecked ? ' (' + r.doubleChecked + ' to every chosen reviewer)' : '') + ': ' + r.perReviewer.filter((x) => x.assigned).map((x) => x.displayName + ' ' + x.assigned).join(', ') + '.');
     }
   };
   const change = (ev) => {
@@ -325,6 +355,14 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
       state.manage = { ...m, selected: ev.target.checked ? [...new Set([...m.selected, ...shown])] : m.selected.filter((x) => !shown.includes(x)) };
       return render();
     }
+    const tp = ev.target.closest('[data-rv-to-pick]');
+    if (tp) {
+      const avail = (state.reviewers || []).filter((r) => r.active && !r.awayUntil).map((r) => r.userId);
+      const cur = new Set(state.assignTo ?? avail); if (tp.checked) cur.add(tp.getAttribute('data-rv-to-pick')); else cur.delete(tp.getAttribute('data-rv-to-pick'));
+      state = { ...state, assignTo: [...cur], preview: null }; return render();
+    }
+    const lim = ev.target.closest('[data-rv-limit]');
+    if (lim) { const v = Math.round(Number(lim.value)); state = { ...state, limit: v >= 1 && v <= 500 ? v : null, preview: null }; return render(); }
     const lv = ev.target.closest('[data-rv-level]');
     if (lv) act(() => setReviewer({ userId: lv.getAttribute('data-rv-level'), level: lv.value }), (r) => r.displayName + ' is now ' + r.level + '.');
   };

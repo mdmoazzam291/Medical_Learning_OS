@@ -9,6 +9,8 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-16 — Assign to chosen reviewers (ADR-256, Claude)
+- Owner go-ahead 16:57 IST (merge after checks). "Assign to" tick boxes, optional "At most N questions", "Assign questions" on each reviewer card; edited questions skip chosen reviewers who saw the key. Tick boxes in Admin › Reviewers no longer full width on phones. No migration.
 ## 2026-12-16 — Pending reviewer invites, clearer Add a reviewer dialog (ADR-255, Claude)
 - Owner go-ahead 15:38 IST. Dialog keeps typed values, names the email and causes, clears the error on edit; "Save as pending invite" and "Copy sign-up message"; "Waiting for sign-up" list with cancel. Invites link to a reviewer once an account with that confirmed email exists (reviewer page visit or Admin › Reviewers). Migration 0022 applied to production D1; merged as #656 `decdfba` and deployed.
 - Verified locally: `npm test` 2,231 pass, `npm run check`, Biome (no new warnings). Not verified: a real sign-up and confirmation in production.
