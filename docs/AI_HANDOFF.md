@@ -1,6 +1,6 @@
 # AI handoff — current state
 
-Checked: 2026-12-15T20:50Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
+Checked: 2026-12-16T10:00Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
 ## Owner standing instructions
 - **No-git rule (from 2026-11-25) lifted for landing the NMC work** on the owner's go-ahead 2026-12-03 18:27 IST ("Ok do recommend work if safe"): commit, push and a PR only; merging and deploying still need the owner. Checkpoint `54cb4eb` on `feat/nmc-prerequisite-phase-review`; landing branch `feat/nmc-foundation-landing` merges it into `main` `1a7e9ce`. Registry @38 (3,096 objectives, 1,730 concepts). Split identities accepted in production before the 28 Nov D1 copy: Surgery 74, Paediatrics 30, Medicine/OBG/Microbiology/Psychiatry/Community 47, round-2 29, Anaesthesiology 6.
@@ -12,8 +12,8 @@ Checked: 2026-12-15T20:50Z. Full history up to this date: [archive/AI_HANDOFF-th
 - Merge only after Workers Builds and `check` pass, plus `browser` when it runs; macOS `webkit` runs monthly and on manual runs (ADR-192, owner 2026-12-05: private repository on GitHub Free). Agents never push to `main`.
 - Low-risk merge rule (ADR-224, owner 2026-12-13; in force only once its pull request is merged): a pull request touching only `web/*.css`, `docs/**`, or tests and browser checks for those files may be merged by an agent after CI passes, a review comment ending "Reviewed: OK to merge" from a Claude session that did not write it, and the owner's standing approval for that brief. Not low-risk: new or changed ADRs, owner standing instructions, content contracts, continuity, product principles, `docs/workflows/`, and pull requests that only change checks. Everything else needs the owner's go-ahead naming the pull request.
 
-## Active task — reviewer invite wording (2026-12-16, Claude)
-- Checked 2026-12-16T07:10Z. Owner "Impliment this" (12:32 IST). Branch `fix/reviewer-invite-text` from `main` `654ff9a`: `web/reviewers-admin.js` (`inviteText`), `tests/reviewers-admin.test.js`, STATUS, this file. JavaScript, so merging needs the owner's go-ahead naming the PR. Next free ADR: ADR-255.
+## Done — reviewer invite wording (2026-12-16, Claude; #654 merged `18f9aa2`)
+- Checked 2026-12-16T10:00Z. Owner "Impliment this" (12:32 IST), merge go-ahead 13:21 IST. `inviteText` in `web/reviewers-admin.js`: no "create an account", the reviewer page's own labels, WhatsApp for help; test checks each label exists on the reviewer page. Workers Builds deployed; live file checked. Next free ADR: ADR-255.
 
 ## Done — reviewer follow-ups (2026-12-16, Claude; #652 merged `36f785d`; 0021 applied)
 - Checked 2026-12-15T20:50Z. Owner "Release and merge" (01:33 IST 16 Dec). ADR-253 (unclear explanation needs a reason) and ADR-254 (bulk withdraw/extend/reassign; questions by category; assign by category).
