@@ -12,4 +12,6 @@ Pick a visual from the data that already exists.
 
 "Matched the key" means the reviewer chose the stored key. It does not mean the key was verified as clinically correct.
 
+The reliability pass did not add a chart, a percentage, or a Needs-you list. Those are still the wrong picture for this payload.
+
 If the useful picture needs a field the server does not send, write a proposal. Do not add the field in a visual pass.

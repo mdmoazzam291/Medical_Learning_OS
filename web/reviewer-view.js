@@ -28,6 +28,34 @@ export function reviewerImageKey(qv, role, pos) {
   return String(qv ?? '') + '|' + String(role || 'prompt') + '|' + String(pos ?? '0');
 }
 
+// One cache per signed-in mount. Failed loads stay failed until the reviewer asks again, and the map cannot grow without bound.
+export function createReviewerImageCache(limit = 32) {
+  const map = new Map();
+  const ops = new Map();
+  const trim = () => { while (map.size > limit) map.delete(map.keys().next().value); };
+  return {
+    get(key) {
+      if (!map.has(key)) return undefined;
+      const value = map.get(key);
+      map.delete(key); map.set(key, value);
+      return value;
+    },
+    set(key, value) { if (map.has(key)) map.delete(key); map.set(key, value); trim(); },
+    delete(key) { map.delete(key); },
+    clear() { map.clear(); ops.clear(); },
+    begin(key) { const op = (ops.get(key) || 0) + 1; ops.set(key, op); return op; },
+    current(key, op) { return ops.get(key) === op; },
+    get size() { return map.size; }
+  };
+}
+
+// Production sessions carry user.id. The synthetic checks use session.id. A missing session is signed out.
+export function reviewerActorId(session) {
+  if (!session || typeof session !== 'object') return null;
+  const id = session.user && typeof session.user === 'object' ? session.user.id : session.id;
+  return typeof id === 'string' && id ? id : 'signed-in';
+}
+
 export function filterHistoryItems(items, filter = {}) {
   return (items || []).filter((x) => {
     if (filter.outcome && x.outcome !== filter.outcome) return false;
@@ -81,9 +109,9 @@ export function rateMarkup(assignmentId, rated, unclear = null) {
   return '<p class="rv-rate"><span>Was the explanation clear?</span> <button type="button" class="secondary" data-rate="clear" data-rate-id="' + e(assignmentId) + '">Clear</button> ' +
     '<button type="button" class="secondary" data-rate="unclear" data-rate-id="' + e(assignmentId) + '">Unclear</button></p>';
 }
-function lastMarkup(last, rated, unclear) {
+function lastMarkup(last, rated, unclear, lastOpen) {
   if (!last?.explanation) return '';
-  return '<section class="rv-last" aria-label="Your last answer"><p>✓ Your last answer matched the key.</p><details><summary>Explanation</summary><p>' + para(last.explanation) + '</p></details>' + rateMarkup(last.assignmentId, rated, unclear) + '</section>';
+  return '<section class="rv-last" aria-label="Your last answer"><p>✓ Your last answer matched the key.</p><details class="rv-last-details"' + (lastOpen ? ' open' : '') + '><summary>Explanation</summary><p>' + para(last.explanation) + '</p></details>' + rateMarkup(last.assignmentId, rated, unclear) + '</section>';
 }
 function awayMarkup(me, s) {
   return '<details class="rv-away"' + (s.awayOpen ? ' open' : '') + '><summary>' + (me?.awayUntil ? 'Paused until ' + e(day(me.awayUntil + 'T00:00:00Z')) : 'Taking a break?') + '</summary>' +
@@ -155,31 +183,36 @@ function summaryMarkup(q) {
 const TABS = [['work', 'To review'], ['history', 'History'], ['agreement', 'Agreement']];
 export function pageMarkup(st, signInHref = '/web/account.html') {
   const title = '<h1>Review questions</h1>';
-  if (st.phase === 'loading') return title + skeleton('question', 'Loading your questions');
-  if (st.phase === 'signed-out') return title + '<div class="state-block state-block-empty"><h2>Sign in to review</h2><p>Use the account you gave the owner.</p><p><a class="button" href="' + e(signInHref) + '">Sign in</a></p></div>';
+  // The tab row stays outside the scrollport. A sticky row inside it covers the
+  // explanation rating after a lower verdict is scrolled into view (WCAG 2.5.8).
+  const scroll = (inner) => title + '<div class="reviewer-page">' + inner + '</div>';
+  if (st.phase === 'loading') return scroll(skeleton('question', 'Loading your questions'));
+  if (st.phase === 'signed-out') return scroll('<div class="state-block state-block-empty"><h2>Sign in to review</h2><p>Use the account you gave the owner.</p><p><a class="button" href="' + e(signInHref) + '">Sign in</a></p></div>');
   // ADR-255: an invite for this account's email waits only for the email to be confirmed.
-  if (st.phase === 'not-reviewer' && st.me?.inviteWaiting === 'confirm_email') return title + '<div class="state-block state-block-empty"><h2>Your reviewer invite is waiting</h2><p>Confirm your email from the message Medretica sent you, then reload this page.</p></div>';
-  if (st.phase === 'not-reviewer') return title + '<div class="state-block state-block-empty"><h2>This account is not a reviewer</h2><p>If you were invited, check that you signed in with the email you gave the owner. Otherwise, ask the owner to add this account.</p></div>';
-  if (st.phase === 'agree') return title + agreementMarkup();
-  if (st.phase === 'error') return title + '<div class="state-block state-block-error" role="alert"><h2>Could not load</h2><p>' + e(st.error) + '. Check your connection.</p><p><button type="button" class="secondary" data-retry>Try again</button></p></div>';
+  if (st.phase === 'not-reviewer' && st.me?.inviteWaiting === 'confirm_email') return scroll('<div class="state-block state-block-empty"><h2>Your reviewer invite is waiting</h2><p>Confirm your email from the message Medretica sent you, then reload this page.</p></div>');
+  if (st.phase === 'not-reviewer') return scroll('<div class="state-block state-block-empty"><h2>This account is not a reviewer</h2><p>If you were invited, check that you signed in with the email you gave the owner. Otherwise, ask the owner to add this account.</p></div>');
+  if (st.phase === 'agree') return scroll(agreementMarkup());
+  if (st.phase === 'error') return scroll('<div class="state-block state-block-error" role="alert"><h2>Could not load</h2><p>' + e(st.error) + '. Check your connection.</p><p><button type="button" class="secondary" data-retry>Try again</button></p></div>');
   const tabs = '<nav class="rv-tabs" aria-label="Reviewer sections">' + TABS.map(([id, t]) => '<button type="button" data-tab="' + id + '"' + (st.tab === id ? ' aria-current="page"' : '') + '>' + t + '</button>').join('') + '</nav>';
+  const frame = (inner) => title + tabs + '<div class="reviewer-page">' + inner + '</div>';
   const message = st.message ? '<p role="status" class="rv-message">' + e(st.message) + '</p>' : '';
-  if (st.tab === 'history') return title + tabs + message + historyMarkup(st.history ? { ...st.history, filter: st.historyFilter || st.history.filter } : st.history);
-  if (st.tab === 'agreement') return title + tabs + agreementMarkup({ readOnly: true, consentName: st.me?.consentName, consentCertificate: st.me?.consentCertificate });
+  if (st.tab === 'history') return frame(message + historyMarkup(st.history ? { ...st.history, filter: st.historyFilter || st.history.filter } : st.history));
+  if (st.tab === 'agreement') return frame(agreementMarkup({ readOnly: true, consentName: st.me?.consentName, consentCertificate: st.me?.consentCertificate }));
   const q = st.queue, item = q.items[0];
   const paused = st.me?.awayUntil ? '<p class="rv-paused" role="status">Paused until ' + e(day(st.me.awayUntil + 'T00:00:00Z')) + '. New questions wait. Questions already here stay.</p>' : '';
-  return title + tabs + summaryMarkup(q) + paused + message +
+  return frame(summaryMarkup(q) + paused + message +
     (item ? itemMarkup(item, { ...st, sources: q.sources })
       : '<div class="state-block state-block-empty"><h2 id="rv-done" tabindex="-1">All done for now</h2><p>Thank you. New questions appear here when the owner assigns them.</p><p><button type="button" class="secondary" data-tab="history">See your history</button></p></div>') +
-    lastMarkup(st.last, st.rated, st.unclear) +
-    awayMarkup(st.me, st);
+    lastMarkup(st.last, st.rated, st.unclear, st.lastOpen) +
+    awayMarkup(st.me, st));
 }
 
 export function mountReviewer({ root, cloud, getSession, loadImage = null, signInHref = '/web/account.html', storage = globalThis.localStorage, doc = globalThis.document }) {
-  let st = { phase: 'loading', tab: 'work', queue: null, history: null, historyFilter: { outcome: '', matched: '' }, me: null, choice: null, sure: null, verdict: null, source: '', comment: '', sourceError: '',
-    reportOpen: false, reportKind: 'incorrect', reportText: '', message: '', busy: false, last: null, rated: {}, unclear: null, edition: '', locator: '', awayOpen: false, awayDate: '', explanationOpen: true };
+  let st = { phase: 'loading', tab: 'work', queue: null, history: null, historyFilter: { outcome: '', matched: '' }, me: null, userId: null, choice: null, sure: null, verdict: null, source: '', comment: '', sourceError: '',
+    reportOpen: false, reportKind: 'incorrect', reportText: '', message: '', busy: false, last: null, rated: {}, unclear: null, edition: '', locator: '', awayOpen: false, awayDate: '', explanationOpen: true, lastOpen: false };
   let painted = { phase: st.phase, tab: st.tab, assignmentId: null };
-  const imageSrc = new Map();
+  let epoch = 0, historyEpoch = 0, writeEpoch = 0, disposed = false;
+  const images = createReviewerImageCache();
   const flag = (on) => { try { if (on) storage?.setItem(REVIEWER_FLAG, '1'); else storage?.removeItem(REVIEWER_FLAG); } catch { /* storage may be unavailable */ } };
   const cssValue = (v) => String(v ?? '').replace(/["\\]/g, '\\$&');
   const currentId = () => (st.phase === 'work' && st.tab === 'work' ? (st.queue?.items?.[0]?.assignmentId ?? null) : null);
@@ -196,7 +229,7 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
     if (node.hasAttribute?.('data-tab')) return '[data-tab="' + cssValue(node.getAttribute('data-tab')) + '"]';
     if (node.hasAttribute?.('data-rate')) return '[data-rate="' + cssValue(node.getAttribute('data-rate')) + '"][data-rate-id="' + cssValue(node.getAttribute('data-rate-id')) + '"]';
     if (node.hasAttribute?.('data-unclear-issue')) return '[data-unclear-issue][value="' + cssValue(node.value) + '"]';
-    const attr = ['data-answer', 'data-verdict', 'data-cant-judge', 'data-report-send', 'data-away-save', 'data-away-clear', 'data-retry', 'data-unclear-send', 'data-unclear-cancel', 'data-source', 'data-source-edition', 'data-source-locator', 'data-comment', 'data-report-details-text', 'data-report-kind', 'data-unclear-note', 'data-away-date'].find((a) => node.hasAttribute?.(a));
+    const attr = ['data-history-outcome', 'data-history-match', 'data-answer', 'data-verdict', 'data-cant-judge', 'data-report-send', 'data-away-save', 'data-away-clear', 'data-retry', 'data-unclear-send', 'data-unclear-cancel', 'data-source', 'data-source-edition', 'data-source-locator', 'data-comment', 'data-report-details-text', 'data-report-kind', 'data-unclear-note', 'data-away-date'].find((a) => node.hasAttribute?.(a));
     if (attr) return '[' + attr + ']';
     if (node.tagName === 'SUMMARY') {
       const det = node.parentElement;
@@ -210,17 +243,25 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
   const rememberImages = () => {
     for (const img of root.querySelectorAll?.('img[data-qv]') || []) {
       const src = img.getAttribute('src');
-      if (src) imageSrc.set(reviewerImageKey(img.getAttribute('data-qv'), img.getAttribute('data-role'), img.getAttribute('data-pos')), src);
+      if (src) images.set(reviewerImageKey(img.getAttribute('data-qv'), img.getAttribute('data-role'), img.getAttribute('data-pos')), src);
     }
   };
   const paintImages = () => {
     if (!loadImage) return;
     for (const img of root.querySelectorAll('img[data-qv]')) {
       const key = reviewerImageKey(img.getAttribute('data-qv'), img.getAttribute('data-role'), img.getAttribute('data-pos'));
-      const known = imageSrc.get(key);
-      if (known === 'failed') { img.alt = 'Image could not load'; continue; }
+      const known = images.get(key);
+      if (known === 'failed') { img.alt = 'Image could not load'; img.closest?.('button')?.setAttribute('aria-label', 'Try loading this image again'); continue; }
       if (known) { img.setAttribute('src', known); continue; }
-      Promise.resolve(loadImage(img)).then(() => { const src = img.getAttribute('src'); if (src) imageSrc.set(key, src); }).catch(() => { imageSrc.set(key, 'failed'); img.alt = 'Image could not load'; });
+      const op = images.begin(key);
+      Promise.resolve(loadImage(img)).then(() => {
+        if (!images.current(key, op)) return;
+        const src = img.getAttribute('src'); if (src) images.set(key, src);
+      }).catch(() => {
+        if (!images.current(key, op)) return;
+        images.set(key, 'failed');
+        if (img.isConnected !== false) { img.alt = 'Image could not load'; img.closest?.('button')?.setAttribute('aria-label', 'Try loading this image again'); }
+      });
     }
   };
   const placeFocus = (selector) => {
@@ -231,9 +272,11 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
     const rect = node.getBoundingClientRect?.();
     const bar = root.querySelector('.rv-bar')?.getBoundingClientRect?.();
     const viewH = doc?.documentElement?.clientHeight || 0;
+    const port = root.querySelector('.reviewer-page')?.getBoundingClientRect?.();
     const covered = Boolean(rect && bar && rect.bottom > bar.top + 4 && rect.top < bar.bottom);
     const outside = Boolean(rect && viewH && (rect.bottom < 0 || rect.top > viewH - 4));
-    if (covered || outside) node.scrollIntoView?.({ block: 'nearest' });
+    const clipped = Boolean(rect && port && port.height > 0 && (rect.bottom > port.bottom - 1 || rect.top < port.top + 1));
+    if (covered || outside || clipped) node.scrollIntoView?.({ block: 'nearest' });
     return node;
   };
   const render = (hint = {}) => {
@@ -243,9 +286,12 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
     const caret = doc?.activeElement && root.contains?.(doc.activeElement) && 'selectionStart' in doc.activeElement ? { start: doc.activeElement.selectionStart, end: doc.activeElement.selectionEnd } : null;
     const y = plan.scroll === 'restore' && !hint.notice ? scrollY() : 0;
     rememberImages();
-    root.innerHTML = '<main id="main" class="account-page reviewer-page">' + pageMarkup(st, signInHref) + '</main>';
+    root.innerHTML = '<main id="main" class="account-page reviewer-shell">' + pageMarkup(st, signInHref) + '</main>';
     paintImages();
-    const viewerOpen = Boolean(doc?.querySelector?.('dialog.media-viewer[open]'));
+    if (!hint.notice && plan.scroll === 'restore') setScroll(y);
+    else if (!hint.notice && plan.scroll === 'stem') root.querySelector('#rv-stem')?.scrollIntoView?.({ block: 'start' });
+    else if (!hint.notice && plan.scroll === 'top') setScroll(0);
+    const viewerOpen = Boolean(doc?.querySelector?.('dialog[open]'));
     if (!viewerOpen) {
       if (hint.notice && st.sourceError) placeFocus('[data-source]');
       else if (selector) {
@@ -256,30 +302,58 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
       else if (plan.focus === 'tab') placeFocus('[data-tab="' + cssValue(st.tab) + '"]');
     }
     if (hint.notice) root.querySelector('.rv-message, .field-error')?.scrollIntoView?.({ block: 'nearest' });
-    else if (plan.scroll === 'restore') setScroll(y);
-    else if (plan.scroll === 'stem') root.querySelector('#rv-stem')?.scrollIntoView?.({ block: 'start' });
-    else if (plan.scroll === 'top') setScroll(0);
     painted = next;
   };
-  const fresh = () => ({ choice: null, sure: null, verdict: null, source: '', edition: '', locator: '', comment: '', sourceError: '', reportOpen: false, reportKind: 'incorrect', reportText: '', awayDate: '', explanationOpen: true });
+  const fresh = () => ({ choice: null, sure: null, verdict: null, source: '', edition: '', locator: '', comment: '', sourceError: '', reportOpen: false, reportKind: 'incorrect', reportText: '', awayDate: '', explanationOpen: true, unclear: null });
+  const item = () => st.queue?.items?.[0];
+  const questionScope = () => { const it = item(); return it ? String(it.assignmentId) + '\n' + String(it.questionVersionId ?? '') + '\n' + String(it.stage ?? '') : ''; };
+  const dropActor = () => { images.clear(); st.rated = {}; st.unclear = null; st.last = null; st.lastOpen = false; st.history = null; st.historyFilter = { outcome: '', matched: '' }; st.awayOpen = false; Object.assign(st, fresh()); };
   async function load(message = '') {
+    const gen = ++epoch;
     try {
-      if (!(await getSession())) { st = { ...st, phase: 'signed-out' }; return render(); }
+      const session = await getSession();
+      if (disposed || gen !== epoch) return;
+      const actor = reviewerActorId(session);
+      if (!actor) { dropActor(); st = { ...st, userId: null, phase: 'signed-out', busy: false, queue: null, me: null }; return render(); }
+      const switched = Boolean(st.userId && st.userId !== actor);
+      if (switched) dropActor();
+      st.userId = actor;
       const me = await cloud.reviewerMe();
+      if (disposed || gen !== epoch) return;
       flag(me.reviewer);
-      if (!me.reviewer) { st = { ...st, phase: 'not-reviewer', me }; return render(); }
-      if (!me.agreed) { st = { ...st, phase: 'agree', me }; return render(); }
-      st = { ...st, ...fresh(), me, phase: 'work', queue: await cloud.reviewerQueue(), history: null, message };
-      if (st.tab === 'history') st.history = { ...(await cloud.reviewerHistory()), filter: st.historyFilter };
-    } catch (err) { st = { ...st, phase: 'error', error: err?.code || err?.message || 'error' }; }
+      if (!me.reviewer) { st = { ...st, phase: 'not-reviewer', me, busy: false }; return render(); }
+      if (!me.agreed) { st = { ...st, phase: 'agree', me, busy: false }; return render(); }
+      const previous = item();
+      const queue = await cloud.reviewerQueue();
+      if (disposed || gen !== epoch) return;
+      const next = queue?.items?.[0] || null;
+      const same = !switched && Boolean(previous && next && previous.assignmentId === next.assignmentId && previous.questionVersionId === next.questionVersionId && previous.stage === next.stage);
+      const kept = same ? { choice: st.choice, sure: st.sure, verdict: st.verdict, source: st.source, edition: st.edition, locator: st.locator, comment: st.comment, sourceError: st.sourceError, reportOpen: st.reportOpen, reportKind: st.reportKind, reportText: st.reportText, awayOpen: st.awayOpen, awayDate: st.awayDate, explanationOpen: st.explanationOpen, unclear: st.unclear, lastOpen: st.lastOpen } : fresh();
+      let history = null;
+      if (st.tab === 'history') {
+        const hgen = ++historyEpoch;
+        history = { ...(await cloud.reviewerHistory()), filter: st.historyFilter };
+        if (disposed || gen !== epoch || hgen !== historyEpoch || st.userId !== actor) return;
+      }
+      st = { ...st, ...kept, userId: actor, me, phase: 'work', queue, history, message, busy: false };
+    } catch (err) {
+      if (disposed || gen !== epoch) return;
+      st = { ...st, phase: 'error', error: err?.code || err?.message || 'error', busy: false };
+    }
     render();
   }
   async function act(fn, done) {
-    if (st.busy) return;
+    if (st.busy || disposed) return;
+    keepFields();
+    const gen = ++epoch;
     st.busy = true;
     render();
-    try { const r = await fn(); st.busy = false; return load(done(r)); }
-    catch (err) {
+    try {
+      const r = await fn();
+      if (disposed || gen !== epoch) return;
+      return await load(done(r));
+    } catch (err) {
+      if (disposed || gen !== epoch) return;
       st.busy = false;
       const code = err?.code || err?.message || 'error';
       // The assignment is gone. Drop the unsaved answer so it cannot stick to the next question.
@@ -292,12 +366,14 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
     st.source = root.querySelector('[data-source]')?.value ?? st.source; st.comment = root.querySelector('[data-comment]')?.value ?? st.comment;
     st.edition = root.querySelector('[data-source-edition]')?.value ?? st.edition; st.locator = root.querySelector('[data-source-locator]')?.value ?? st.locator;
     st.reportText = root.querySelector('[data-report-details-text]')?.value ?? st.reportText; st.reportKind = root.querySelector('[data-report-kind]')?.value ?? st.reportKind;
-    st.reportOpen = Boolean(root.querySelector('[data-report-details]')?.open);
+    const report = root.querySelector('[data-report-details]'); if (report) st.reportOpen = report.open;
     st.awayDate = root.querySelector('[data-away-date]')?.value ?? st.awayDate;
     const explanation = root.querySelector('.rv-explanation'); if (explanation) st.explanationOpen = explanation.open;
     const away = root.querySelector('.rv-away'); if (away) st.awayOpen = away.open;
+    const note = root.querySelector('[data-unclear-note]');
+    if (note && st.unclear) st.unclear = { ...st.unclear, note: note.value, issues: [...(root.querySelectorAll?.('[data-unclear-issue]:checked') || [])].map((x) => x.value) };
+    const last = root.querySelector('.rv-last-details'); if (last) st.lastOpen = last.open;
   };
-  const item = () => st.queue?.items?.[0];
   function saveAnswer() {
     const it = item(); if (!it || st.busy) return;
     keepFields();
@@ -318,14 +394,20 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
     return act(() => cloud.reviewerVerdict({ assignmentId, verdict, ...(sourceParts ? { sourceParts } : {}), ...(comment ? { comment } : {}) }), () => 'Saved. Thank you.');
   }
   async function sendReport() {
-    const it = item(); keepFields(); if (!it || st.busy) return;
+    const it = item(); keepFields(); if (!it || st.busy || disposed) return;
     const reportKind = st.reportKind, details = st.reportText.trim(), assignmentId = it.assignmentId;
+    const scope = { userId: st.userId, question: questionScope() };
+    const op = ++writeEpoch;
     st.busy = true;
     render();
     try {
       await cloud.reviewerReport({ assignmentId, reportKind, ...(details ? { details } : {}) });
+      if (disposed || op !== writeEpoch || st.userId !== scope.userId || questionScope() !== scope.question) return;
       st = { ...st, busy: false, reportOpen: false, reportText: '', message: 'Report sent to the owner. Carry on with the question.' };
-    } catch (err) { st = { ...st, busy: false, message: err?.code === 'learner_content_report_already_submitted' ? 'You already reported this question.' : 'Report not sent: ' + (err?.code || err?.message || 'error') + '.' }; }
+    } catch (err) {
+      if (disposed || op !== writeEpoch || st.userId !== scope.userId || questionScope() !== scope.question) return;
+      st = { ...st, busy: false, message: err?.code === 'learner_content_report_already_submitted' ? 'You already reported this question.' : 'Report not sent: ' + (err?.code || err?.message || 'error') + '.' };
+    }
     render({ notice: true });
   }
   function zoom(btn) {
@@ -340,24 +422,54 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
     const tab = ev.target.closest('[data-tab]');
     if (tab) {
       keepFields(); st.tab = tab.getAttribute('data-tab'); st.message = ''; render();
-      if (st.tab === 'history' && !st.history) { try { st.history = { ...(await cloud.reviewerHistory()), filter: st.historyFilter }; } catch (err) { st.message = 'Could not load history (' + (err?.code || 'error') + ').'; st.history = { items: [], filter: st.historyFilter }; } render(); }
+      if (st.tab === 'history' && !st.history) {
+        const hgen = ++historyEpoch;
+        const actor = st.userId;
+        try {
+          const history = { ...(await cloud.reviewerHistory()), filter: st.historyFilter };
+          if (disposed || hgen !== historyEpoch || st.userId !== actor) return;
+          st.history = history;
+        } catch (err) {
+          if (disposed || hgen !== historyEpoch || st.userId !== actor) return;
+          st.message = 'Could not load history (' + (err?.code || 'error') + ').';
+          st.history = { items: [], filter: st.historyFilter };
+        }
+        if (st.tab === 'history') render();
+      }
       return;
     }
     if (ev.target.closest('[data-agree]')) {
       const consentName = Boolean(root.querySelector('[data-consent-name]')?.checked), consentCertificate = Boolean(root.querySelector('[data-consent-certificate]')?.checked);
       return act(() => cloud.reviewerAgree({ consentName, consentCertificate }), () => 'Thank you. Your first questions are below.');
     }
-    const z = ev.target.closest('[data-zoom]'); if (z) return zoom(z);
+    const z = ev.target.closest('[data-zoom]');
+    if (z) {
+      const img = z.querySelector?.('img');
+      const key = img ? reviewerImageKey(img.getAttribute('data-qv'), img.getAttribute('data-role'), img.getAttribute('data-pos')) : '';
+      if (key && images.get(key) === 'failed') { images.delete(key); paintImages(); return; }
+      return zoom(z);
+    }
     if (ev.target.closest('[data-unclear-cancel]')) { keepFields(); st.unclear = null; return render(); }
     const send = ev.target.closest('[data-unclear-send]');
     if (send) {
       keepFields();
+      if (st.busy) return;
       const id = Number(send.getAttribute('data-rate-id'));
       const issues = [...root.querySelectorAll('[data-unclear-issue]:checked')].map((x) => x.value);
       const note = (root.querySelector('[data-unclear-note]')?.value || '').trim();
       if (!issues.length && !note) { st.unclear = { id, issues, note, error: 'Tick at least one problem or say what is wrong.' }; return render(); }
-      try { const r = await cloud.reviewerRate({ assignmentId: id, rating: 'unclear', ...(issues.length ? { issues } : {}), ...(note ? { note } : {}) }); st.rated = { ...st.rated, [id]: r.rating }; st.unclear = null; }
-      catch (err) { st.unclear = { id, issues, note, error: 'Not saved: ' + (err?.code || 'error') + '.' }; }
+      const scope = { userId: st.userId, question: questionScope() };
+      const op = ++writeEpoch;
+      st.busy = true;
+      render();
+      try {
+        const r = await cloud.reviewerRate({ assignmentId: id, rating: 'unclear', ...(issues.length ? { issues } : {}), ...(note ? { note } : {}) });
+        if (disposed || op !== writeEpoch || st.userId !== scope.userId || questionScope() !== scope.question) return;
+        st.rated = { ...st.rated, [id]: r.rating }; st.unclear = null; st.busy = false;
+      } catch (err) {
+        if (disposed || op !== writeEpoch || st.userId !== scope.userId || questionScope() !== scope.question) return;
+        st.busy = false; st.unclear = { id, issues, note, error: 'Not saved: ' + (err?.code || 'error') + '.' };
+      }
       return render();
     }
     const rate = ev.target.closest('[data-rate]');
@@ -365,7 +477,19 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
       const id = Number(rate.getAttribute('data-rate-id')), rating = rate.getAttribute('data-rate');
       keepFields();
       if (rating === 'unclear') { st.unclear = { id, issues: [], note: '' }; return render(); }
-      try { const r = await cloud.reviewerRate({ assignmentId: id, rating }); st.rated = { ...st.rated, [id]: r.rating }; } catch (err) { st.message = 'Rating not saved: ' + (err?.code || 'error') + '.'; }
+      if (st.busy) return;
+      const scope = { userId: st.userId, question: questionScope() };
+      const op = ++writeEpoch;
+      st.busy = true;
+      render();
+      try {
+        const r = await cloud.reviewerRate({ assignmentId: id, rating });
+        if (disposed || op !== writeEpoch || st.userId !== scope.userId || questionScope() !== scope.question) return;
+        st.rated = { ...st.rated, [id]: r.rating }; st.busy = false;
+      } catch (err) {
+        if (disposed || op !== writeEpoch || st.userId !== scope.userId || questionScope() !== scope.question) return;
+        st.busy = false; st.message = 'Rating not saved: ' + (err?.code || 'error') + '.';
+      }
       return render();
     }
     if (ev.target.closest('[data-cant-judge]')) {
@@ -385,9 +509,10 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
   };
   const change = (ev) => {
     if (ev.target.matches?.('[data-history-outcome], [data-history-match]')) {
+      const attr = ev.target.hasAttribute?.('data-history-outcome') ? 'data-history-outcome' : 'data-history-match';
       st.historyFilter = { outcome: root.querySelector('[data-history-outcome]')?.value || '', matched: root.querySelector('[data-history-match]')?.value || '' };
       if (st.history) st.history = { ...st.history, filter: st.historyFilter };
-      return render();
+      return render({ focusSelector: '[' + attr + ']' });
     }
     if (ev.target.name === 'rv-option') st.choice = ev.target.value;
     else if (ev.target.name === 'rv-sure') st.sure = Number(ev.target.value);
@@ -396,8 +521,12 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
     keepFields(); render();
   };
   const keydown = (ev) => {
-    if (st.busy || st.phase !== 'work' || st.tab !== 'work' || ev.ctrlKey || ev.metaKey || ev.altKey) return;
-    if (ev.target.closest?.('input[type="text"], input:not([type]), textarea, select')) return;
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.isComposing) return;
+    if (doc?.querySelector?.('dialog[open]')) return;
+    if (ev.target?.closest?.('dialog, [role="dialog"], textarea, select, [contenteditable="true"]')) return;
+    const field = ev.target?.closest?.('input');
+    if (field && field.type !== 'radio') return;
+    if (st.busy || st.phase !== 'work' || st.tab !== 'work') return;
     const it = item(); if (!it) return;
     if (it.stage === 'answer' && /^[1-9]$/.test(ev.key) && it.options[Number(ev.key) - 1]) {
       ev.preventDefault(); keepFields();
@@ -410,11 +539,12 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
   const toggle = (ev) => {
     if (ev.target?.classList?.contains('rv-explanation')) st.explanationOpen = ev.target.open;
     if (ev.target?.classList?.contains('rv-away')) st.awayOpen = ev.target.open;
+    if (ev.target?.classList?.contains('rv-last-details')) st.lastOpen = ev.target.open;
   };
   const keys = doc ?? root;
   root.addEventListener('click', click); root.addEventListener('change', change); root.addEventListener('toggle', toggle, true);
   root.addEventListener('submit', (ev) => { if (ev.target?.classList?.contains('rv-history-filter')) ev.preventDefault(); });
   keys.addEventListener('keydown', keydown);
   render(); load();
-  return () => { root.removeEventListener('click', click); root.removeEventListener('change', change); root.removeEventListener('toggle', toggle, true); keys.removeEventListener('keydown', keydown); };
+  return () => { disposed = true; epoch += 1; historyEpoch += 1; writeEpoch += 1; root.removeEventListener('click', click); root.removeEventListener('change', change); root.removeEventListener('toggle', toggle, true); keys.removeEventListener('keydown', keydown); };
 }

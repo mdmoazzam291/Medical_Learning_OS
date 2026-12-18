@@ -843,8 +843,9 @@ p,li,.explanation{text-wrap:pretty}
 
 /* ADR-251: Founding Reviewer page and Admin › Reviewers. Reuses the Study question look (48px options, sticky
    save bar on phones, image viewer), result colours with ✓/✗ (ADR-209) and Admin metric cards (ADR-238). */
-.reviewer-page{max-width:min(760px,100%)}
-.rv-tabs{display:flex;gap:6px;margin:4px 0 16px;border-bottom:1px solid var(--line)}
+.reviewer-shell{max-width:min(760px,100%)}
+.reviewer-page{min-width:0}
+.rv-tabs{display:flex;gap:6px;margin:4px 0 16px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:var(--z-sticky);background:var(--bg)}
 .rv-tabs button{min-height:44px;padding:8px 14px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);font-weight:600}
 .rv-tabs button[aria-current=page]{color:var(--ink);border-bottom-color:var(--accent)}
 .rv-summary{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
@@ -865,9 +866,9 @@ p,li,.explanation{text-wrap:pretty}
 .rv-image{display:block;max-width:100%;max-height:360px;margin:0 auto;object-fit:contain}
 .rv-options,.rv-sure,.rv-verdicts{display:grid;gap:8px;margin:0;padding:0;border:0;min-width:0}
 .rv-options legend,.rv-sure legend,.rv-verdicts legend{margin-bottom:6px;font-weight:600}
-.rv-option{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface);cursor:pointer}
+.rv-option{position:relative;display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface);cursor:pointer}
 .rv-option span{min-width:0;overflow-wrap:anywhere}
-.rv-option input,.rv-verdict input{position:absolute;opacity:0;width:1px;height:1px}
+.rv-option input,.rv-verdict input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;pointer-events:none}
 .rv-option.is-selected,.rv-option:has(input:checked){border:2px solid var(--accent);padding:9px 13px;background:color-mix(in srgb,var(--surface) 88%,var(--accent) 12%);box-shadow:inset 4px 0 0 var(--accent)}
 .rv-option:has(input:focus-visible),.rv-verdict:has(input:focus-visible),.rv-sure label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 .rv-key{display:inline-grid;place-items:center;flex:0 0 28px;height:28px;border:1px solid var(--line);border-radius:50%;font-size:.8125rem;font-weight:700;color:var(--muted)}
@@ -897,7 +898,7 @@ p,li,.explanation{text-wrap:pretty}
 .rv-bar [aria-disabled=true]{opacity:.55}
 .rv-message{margin:0 0 12px;font-weight:600}
 .rv-history{display:grid;gap:12px;margin:0;padding:0;list-style:none}
-.rv-history-filter{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end;margin:0 0 12px}
+.rv-history-filter{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end;margin:0 0 12px;scroll-margin-top:3.5rem}
 .rv-history-filter label{display:grid;gap:4px;font-size:.875rem;font-weight:600}
 .rv-history-filter select{min-height:44px;font-weight:400}
 .rv-paused{margin:0 0 12px;color:var(--due,var(--ink));font-weight:650}
@@ -914,7 +915,11 @@ p,li,.explanation{text-wrap:pretty}
   body:has(.reviewer-page):has(.mlos-tabbar){padding-bottom:0}
   body:has(.mlos-tabbar):not([data-nav-collapsed=true]):has(.reviewer-page){padding-bottom:calc(60px + 4.75rem + var(--safe-bottom))}
   body:has(.reviewer-page) :is(#reviewer-app,#root){flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
-  .reviewer-page{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding-bottom:12px;scroll-padding-bottom:16px;margin-bottom:0}
+  /* Tabs are a sibling of the scrollport, not a sticky layer on top of it.
+     Sticky tabs inside the scroller left a 13px sliver of "Clear" (WCAG 2.5.8). */
+  .reviewer-shell{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;width:100%}
+  .reviewer-shell>.rv-tabs{position:static;flex:0 0 auto;z-index:auto}
+  .reviewer-shell>.reviewer-page{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding-bottom:12px;scroll-padding-bottom:16px;margin-bottom:0}
   .rv-item :is(a,button,input,select,textarea,summary,label),.rv-stem{scroll-margin-bottom:12px}
   .rv-stem{scroll-margin-top:12px}
   .rv-verdicts{grid-template-columns:1fr}
@@ -923,7 +928,7 @@ p,li,.explanation{text-wrap:pretty}
   .rv-bar{position:fixed;z-index:var(--z-sticky);left:0;right:0;width:min(760px,100%);box-sizing:border-box;margin-inline:auto;top:calc(100dvh - 4.75rem - var(--safe-bottom));bottom:auto;padding:10px var(--space-card,16px);background:var(--surface);border-top:1px solid var(--line)}
   body:has(.mlos-tabbar):not([data-nav-collapsed=true]) .rv-bar{top:calc(100dvh - 60px - 4.75rem - var(--safe-bottom))}
   .rv-bar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .rv-bar button{flex:0 0 auto;white-space:nowrap}
+  .rv-bar button{flex:0 0 auto;white-space:nowrap;min-height:2.75rem}
 }
 /* Admin › Reviewers */
 .rv-pipeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 18px;padding:0;list-style:none}
@@ -995,10 +1000,10 @@ p,li,.explanation{text-wrap:pretty}
 .rv-filters label.rv-check{display:flex;align-items:center;gap:8px}
 .rv-manage{display:grid;gap:10px;margin:0 0 20px;padding:16px;border:2px solid var(--accent);border-radius:var(--radius-lg);background:var(--surface)}
 @media (min-width:1100px){
-  #rv-roster{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);column-gap:var(--rv-desk-gap,16px);align-items:start}
-  #rv-roster>h3{grid-column:1 / -1}
-  #rv-roster>.rv-cards,#rv-roster>.state-block{grid-column:1;grid-row:2}
-  #rv-roster>.rv-manage{grid-column:2;grid-row:2;position:sticky;top:12px;z-index:var(--z-sticky);max-height:min(70vh,40rem);overflow:auto;margin:0}
+  #rv-roster:has(> .rv-manage){display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);column-gap:var(--rv-desk-gap,16px);align-items:start}
+  #rv-roster:has(> .rv-manage)>h3{grid-column:1 / -1}
+  #rv-roster:has(> .rv-manage)>.rv-cards,#rv-roster:has(> .rv-manage)>.state-block{grid-column:1;grid-row:2}
+  #rv-roster>.rv-manage{grid-column:2;grid-row:2;position:sticky;top:12px;z-index:var(--z-sticky);margin:0}
 }
 .rv-manage h3,.rv-manage p{margin:0}
 .rv-manage-list{display:grid;gap:4px;margin:0;padding:0;list-style:none;max-height:60vh;overflow:auto}

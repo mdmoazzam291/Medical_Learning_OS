@@ -218,16 +218,18 @@ export function reviewersAdminMarkup(state) {
       status('needs', 'Needs you', p?.needsYou) + status('overdue', 'Overdue', o ? overdue.length : null) + status('invites', 'Waiting for sign-up', state.invites?.length ?? 0) +
       '</div><div class="rv-desk-queue-detail">' + detail + '</div></div>' +
       '<ol class="rv-pipeline rv-desk-pipeline" aria-label="Review pipeline for questions in Admin preview">' + stages.map(([label, value]) => '<li><span>' + e(label) + '</span><strong>' + e(value ?? '—') + '</strong></li>').join('') + '</ol>' +
-      auditMarkup(o) + '</section>' +
+      auditMarkup(o, state.spotOpen) + '</section>' +
     '<section id="rv-roster" aria-label="Reviewer roster"' + (view === 'reviewers' ? '' : ' hidden') + '><h3>Reviewer roster <small>· ' + e(list.filter((r) => r.active).length) + ' active</small></h3>' +
     manageMarkup(state.manage, list) + (list.length ? '<ul class="card-grid rv-cards">' + list.map((r) => cardMarkup(r, nextDue)).join('') + '</ul>'
       : '<div class="state-block state-block-empty"><h3>Add your first reviewer</h3><p>Ask them to create a Medretica account, then add them here by email.</p></div>') + '</section>' +
     assignDialog(state) + addDialog(state) + '</section>';
 }
 
-function auditMarkup(o) {
-  return '<details class="rv-spot"><summary>Spot-check agreements (' + e((o?.spotCheck ?? []).length) + ')</summary><p class="muted">About 1 in 10 agreements, at least one per reviewer. You see disagreements anyway; this is how you notice a reviewer who agrees with everything.</p>' +
-      ((o?.spotCheck ?? []).length ? '<ul class="rv-list">' + o.spotCheck.map((x) => '<li><span class="muted">' + e(x.label) + ' · ' + e(x.reviewer) + (x.confidence === 3 ? ' · certain' : x.confidence === 2 ? ' · fairly sure' : ' · guessing') + '</span><br>' + e(x.stem) +
+function auditMarkup(o, spotOpen = null) {
+  const sample = o?.spotCheck ?? [];
+  const open = spotOpen == null ? sample.length > 0 : Boolean(spotOpen);
+  return '<details class="rv-spot"' + (open ? ' open' : '') + '><summary>Spot-check agreements (' + e(sample.length) + ')</summary><p class="muted">About 1 in 10 agreements, at least one per reviewer. You see disagreements anyway; this is how you notice a reviewer who agrees with everything.</p>' +
+      (sample.length ? '<ul class="rv-list">' + sample.map((x) => '<li><span class="muted">' + e(x.label) + ' · ' + e(x.reviewer) + (x.confidence === 3 ? ' · certain' : x.confidence === 2 ? ' · fairly sure' : ' · guessing') + '</span><br>' + e(x.stem) +
         '<br><span>Key: ' + e(x.key) + ') ' + e(x.keyText) + '</span></li>').join('') + '</ul>' : '<p class="muted">No agreements yet.</p>') + '</details>' +
     '<details class="rv-ai-block"><summary>Intake AI check against reviewers</summary>' + aiMarkup(o?.aiVsHuman) + '</details>' +
     '<p class="muted">Reviewer link: <code>' + REVIEWER_LINK + '</code></p>';
@@ -238,8 +240,8 @@ async function copy(text) {
 }
 
 export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview, changeAssignment = null, categories = null, openAssignments = null, changeAssignments = null, cancelInvite = null }) {
-  let state = { reviewers: null, overview: null, invites: [], message: '', busy: false, preview: null, dueDays: 7, addOpen: false, addError: '', addNotFound: false, draft: {}, copyFallback: '', filter: {}, categories: null, manage: null, view: 'queue', queue: 'needs', overdueItem: null, assignOpen: false };
-  let assignmentRevision = 0, assignmentOpener = null, disposed = false;
+  let state = { reviewers: null, overview: null, invites: [], message: '', busy: false, preview: null, dueDays: 7, addOpen: false, addError: '', addNotFound: false, draft: {}, copyFallback: '', filter: {}, categories: null, manage: null, view: 'queue', queue: 'needs', overdueItem: null, assignOpen: false, spotOpen: null };
+  let assignmentRevision = 0, assignmentOpener = null, disposed = false, rosterEpoch = 0, manageEpoch = 0;
   const invalidate = () => { assignmentRevision += 1; state.preview = null; };
   const clearPreviewControls = () => {
     invalidate();
@@ -248,12 +250,22 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
   };
   const closeAdd = () => ({ addOpen: false, addError: '', addNotFound: false, draft: {} });
   const activeFilter = () => { const f = {}; for (const [k, v] of Object.entries(state.filter)) if (v !== '' && v !== false && v != null) f[k] = v; return Object.keys(f).length ? f : null; };
-  if (categories) categories().then((c) => { state.categories = c; render(); }, () => {});
+  if (categories) categories().then((c) => { if (!disposed) { state.categories = c; render(); } }, () => {});
   async function openManage(userId) {
+    if (state.busy || !openAssignments) return;
+    const gen = ++manageEpoch;
     state.manage = { userId, items: null, selected: [], subject: '', image: '' };
     render(() => root.querySelector('.rv-manage [role="status"]'));
-    try { const r = await openAssignments(userId); if (state.manage?.userId === userId) state.manage.items = r.items || []; }
-    catch (err) { state.manage = null; state.message = 'Could not load open questions (' + (err?.code || 'error') + ').'; }
+    try {
+      const r = await openAssignments(userId);
+      if (disposed || gen !== manageEpoch || state.manage?.userId !== userId) return;
+      state.manage.items = r.items || [];
+    } catch (err) {
+      if (disposed || gen !== manageEpoch || state.manage?.userId !== userId) return;
+      state.manage = null;
+      state.message = 'Could not load open questions (' + (err?.code || 'error') + ').';
+    }
+    if (disposed || gen !== manageEpoch) return;
     render(() => root.querySelector('#rv-manage-title'));
   }
   const focusAttrs = ['data-rv-view', 'data-rv-queue', 'data-rv-overdue-item', 'data-rv-filter', 'data-rv-due', 'data-rv-limit',
@@ -302,14 +314,32 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     render(focusAssignmentOpener);
   };
   async function load(message = state.message, target = null) {
-    try { const r = await reviewers(); state = { ...state, reviewers: Array.isArray(r?.reviewers) ? r.reviewers : [], overview: r?.overview ?? null, invites: Array.isArray(r?.invites) ? r.invites : [], overdueItem: null, message }; }
-    catch (err) { state = { ...state, reviewers: [], message: 'Could not load reviewers (' + (err?.code || err?.message || 'error') + ').' }; }
+    const gen = ++rosterEpoch;
+    try {
+      const r = await reviewers();
+      if (disposed || gen !== rosterEpoch) return;
+      state = { ...state, reviewers: Array.isArray(r?.reviewers) ? r.reviewers : [], overview: r?.overview ?? null, invites: Array.isArray(r?.invites) ? r.invites : [], overdueItem: null, message, busy: false };
+    } catch (err) {
+      if (disposed || gen !== rosterEpoch) return;
+      state = { ...state, reviewers: [], message: 'Could not load reviewers (' + (err?.code || err?.message || 'error') + ').', busy: false };
+    }
     render(target);
   }
   async function act(fn, done) {
-    if (state.busy) return; state.busy = true;
-    try { const r = await fn(); state.busy = false; await load(done(r)); }
-    catch (err) { state.busy = false; state.message = 'Not saved: ' + (err?.code || err?.message || 'error'); render(); }
+    if (state.busy || disposed) return;
+    state.busy = true;
+    const gen = ++rosterEpoch;
+    render();
+    try {
+      const r = await fn();
+      if (disposed || gen !== rosterEpoch) return;
+      await load(done(r));
+    } catch (err) {
+      if (disposed || gen !== rosterEpoch) return;
+      state.busy = false;
+      state.message = 'Not saved: ' + (err?.code || err?.message || 'error');
+      render();
+    }
   }
   // ADR-256: null ticks = everyone available (the server's default); a cap is sent only when given.
   const pick = () => {
@@ -401,7 +431,7 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     if (tog) return act(() => setReviewer({ userId: tog.getAttribute('data-rv-toggle'), active: tog.getAttribute('data-active') !== '1' }), (r) => r.displayName + (r.active ? ' turned on.' : ' turned off.'));
     const mg = ev.target.closest('[data-rv-manage]');
     if (mg && openAssignments) return openManage(mg.getAttribute('data-rv-manage'));
-    if (ev.target.closest('[data-rv-manage-close]')) { state.manage = null; return render(); }
+    if (ev.target.closest('[data-rv-manage-close]')) { manageEpoch += 1; state.manage = null; return render(); }
     const bulk = ev.target.closest('[data-rv-bulk]');
     if (bulk && changeAssignments && state.manage) {
       const m = state.manage, action = bulk.getAttribute('data-rv-bulk');
@@ -409,14 +439,25 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
       const ids = m.selected.filter((x) => shown.has(x));
       if (!ids.length) { state.message = 'Tick the questions first.'; return render(); }
       const toUserId = action === 'reassign' ? root.querySelector('[data-rv-bulk-to]')?.value : null;
-      if (state.busy) return; state.busy = true;
+      if (state.busy) return;
+      const userId = m.userId;
+      const gen = ++manageEpoch;
+      state.busy = true;
+      render();
       try {
         const r = await changeAssignments({ assignmentIds: ids, action, ...(action === 'withdraw' ? {} : { dueDays: 3 }), ...(toUserId ? { toUserId } : {}) });
-        state.busy = false;
+        if (disposed || gen !== manageEpoch) return;
         const word = action === 'withdraw' ? 'Withdrew' : action === 'extend' ? 'Gave 3 more days on' : 'Reassigned';
         const msg = word + ' ' + r.changed.length + ' question' + (r.changed.length === 1 ? '' : 's') + (r.refused.length ? '; ' + r.refused.length + ' could not be changed (already answered, or the new reviewer had it).' : '.');
-        await load(msg); return openManage(m.userId);
-      } catch (err) { state.busy = false; state.message = 'Not saved: ' + (err?.code || err?.message || 'error'); return render(); }
+        await load(msg);
+        if (disposed || gen !== manageEpoch) return;
+        return openManage(userId);
+      } catch (err) {
+        if (disposed || gen !== manageEpoch) return;
+        state.busy = false;
+        state.message = 'Not saved: ' + (err?.code || err?.message || 'error');
+        return render();
+      }
     }
     const ch = ev.target.closest('[data-rv-change]');
     if (ch && changeAssignment) {
@@ -509,8 +550,9 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
       const btn = root.querySelector('[data-rv-add]'); if (btn) { btn.textContent = 'Add reviewer'; btn.classList.remove('secondary'); }
     }
   };
-  root.addEventListener('click', click); root.addEventListener('submit', submit); root.addEventListener('keydown', keydown); root.addEventListener('change', change); root.addEventListener('input', input);
+  const toggle = (ev) => { if (ev.target?.classList?.contains('rv-spot')) state.spotOpen = Boolean(ev.target.open); };
+  root.addEventListener('click', click); root.addEventListener('submit', submit); root.addEventListener('keydown', keydown); root.addEventListener('change', change); root.addEventListener('input', input); root.addEventListener('toggle', toggle, true);
   root.addEventListener('cancel', cancel, true);
   render(); load('');
-  return () => { disposed = true; root.removeEventListener('cancel', cancel, true); root.removeEventListener('click', click); root.removeEventListener('submit', submit); root.removeEventListener('keydown', keydown); root.removeEventListener('change', change); root.removeEventListener('input', input); };
+  return () => { disposed = true; rosterEpoch += 1; manageEpoch += 1; root.removeEventListener('cancel', cancel, true); root.removeEventListener('click', click); root.removeEventListener('submit', submit); root.removeEventListener('keydown', keydown); root.removeEventListener('change', change); root.removeEventListener('input', input); root.removeEventListener('toggle', toggle, true); };
 }

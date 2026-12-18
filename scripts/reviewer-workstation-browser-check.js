@@ -41,7 +41,8 @@ function pageHtml(attrs) {
       reviewerVerdict: () => { window.verdictCalls += 1; return new Promise((resolve) => { window.releaseVerdict = () => { stage = 'done'; resolve({}); }; }); },
       reviewerHistory: async () => ({ items: [
         { label: 'Synthetic', answeredAt: '2026-12-15T00:00:00Z', stem: 'Kept fictional stem', chosenOptionId: 'a', chosenText: 'Alpha pathway', matched: true, outcome: 'key_kept' },
-        { label: 'Synthetic', answeredAt: '2026-12-16T00:00:00Z', stem: 'Waiting fictional stem', chosenOptionId: 'b', chosenText: 'Beta pathway', answerOptionId: 'a', answerText: 'Alpha pathway', matched: false, outcome: 'waiting' }
+        { label: 'Synthetic', answeredAt: '2026-12-16T00:00:00Z', stem: 'Waiting fictional stem', chosenOptionId: 'b', chosenText: 'Beta pathway', answerOptionId: 'a', answerText: 'Alpha pathway', matched: false, outcome: 'waiting' },
+        ...Array.from({ length: 14 }, (_, i) => ({ label: 'Synthetic', answeredAt: '2026-12-16T00:00:00Z', stem: 'Padding row ' + i, chosenOptionId: 'b', chosenText: 'Beta pathway', matched: false, outcome: 'waiting' }))
       ] }),
       recalledImage: async () => { window.imageLoads += 1; return new Blob([new Uint8Array([71, 73, 70, 56, 57, 97])], { type: 'image/gif' }); }
     };
@@ -78,6 +79,18 @@ try {
   const loads = await page.evaluate(() => window.imageLoads);
   await page.keyboard.press('1');
   assert.equal(await page.evaluate(() => window.imageLoads), loads, 'a same-question redraw must not fetch the image again');
+  await page.evaluate(() => { const port = document.querySelector('.reviewer-page'); if (port) port.scrollTop = port.scrollHeight; });
+  await page.locator('text=Fairly sure').click();
+  const placed = await page.evaluate(() => {
+    const node = document.activeElement;
+    const bar = document.querySelector('.rv-bar').getBoundingClientRect();
+    const port = document.querySelector('.reviewer-page').getBoundingClientRect();
+    const r = node.getBoundingClientRect();
+    const overlap = Math.min(r.bottom, bar.bottom) - Math.max(r.top, bar.top);
+    return { overlap: overlap > 0 ? overlap : 0, inPort: r.bottom > port.top + 1 && r.top < port.bottom - 1, name: node?.name || '' };
+  });
+  assert.equal(placed.name, 'rv-sure', 'redraw restores focus on the confidence control');
+  assert.ok(placed.inPort && placed.overlap < 8, 'restored focus stays clear of the save bar ' + JSON.stringify(placed));
   await page.locator('text=Certain').click();
   await page.locator('[data-answer]').click();
   await page.locator('text=Not saved: offline').waitFor();
@@ -103,12 +116,16 @@ try {
   await page.getByRole('button', { name: 'History', exact: true }).click();
   await page.locator('text=Waiting fictional stem').waitFor();
   await page.locator('[data-history-outcome]').selectOption('waiting');
+  assert.equal(await page.locator('[data-history-outcome]').evaluate((node) => node === document.activeElement), true, 'the history filter keeps focus');
   assert.equal(await page.locator('text=Kept fictional stem').count(), 0);
   assert.equal(await page.locator('text=Waiting fictional stem').count(), 1);
+  await page.evaluate(() => { const port = document.querySelector('.reviewer-page'); port.scrollTop = port.scrollHeight; });
+  const agreement = await page.locator('[data-tab="agreement"]').boundingBox();
+  assert.ok(agreement && agreement.y >= 0 && agreement.y < 140, 'Agreement stays on screen while a long history is scrolled');
   assert.deepEqual(errors, []);
   await page.close();
 
-  for (const [width, height] of [[375, 812], [393, 852], [430, 932], [768, 1024], [820, 1180], [1024, 768], [1180, 820], [1440, 900]]) {
+  for (const [width, height] of [[375, 812], [393, 852], [430, 932], [768, 1024], [820, 1180], [844, 390], [1024, 768], [1180, 820], [1440, 900]]) {
     const themed = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
     await themed.route(origin + '/__reviewer-check', (route) => route.fulfill({ contentType: 'text/html', body: pageHtml('data-palette="sage_precision"') }));
     await themed.goto(origin + '/__reviewer-check');
@@ -116,8 +133,15 @@ try {
     await themed.keyboard.press('4');
     const box = await themed.locator('.rv-option.is-selected').boundingBox();
     const bar = await themed.locator('.rv-bar').boundingBox();
-    const overflow = await themed.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
-    assert.equal(overflow, true, 'overflow at ' + width + 'x' + height);
+    const overflow = await themed.evaluate(() => {
+      const nested = [...document.querySelectorAll('.reviewer-page *')].filter((node) => {
+        const style = getComputedStyle(node);
+        return (style.overflowY === 'auto' || style.overflowY === 'scroll') && node.scrollHeight > node.clientHeight + 2;
+      }).map((node) => node.className);
+      return { page: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1, nested };
+    });
+    assert.equal(overflow.page, true, 'overflow at ' + width + 'x' + height);
+    assert.deepEqual(overflow.nested, [], 'the question must not nest a second scroller at ' + width + 'x' + height);
     const covered = await themed.evaluate(() => {
       const barRect = document.querySelector('.rv-bar').getBoundingClientRect();
       const port = document.querySelector('.reviewer-page').getBoundingClientRect();
@@ -223,8 +247,67 @@ try {
     return !(manage.right <= card.left + 1 || card.right <= manage.left + 1 || manage.bottom <= card.top + 1 || card.bottom <= manage.top + 1);
   });
   assert.equal(overlap, false, 'wide Manage sits beside the roster instead of covering it');
+  const scrolls = await desk.evaluate(() => ({
+    panel: getComputedStyle(document.querySelector('.rv-manage')).overflowY,
+    list: getComputedStyle(document.querySelector('.rv-manage-list')).overflowY
+  }));
+  assert.notEqual(scrolls.panel, 'auto', 'Manage itself must not scroll as well as its list');
+  assert.equal(scrolls.list, 'auto');
+  await desk.locator('[data-rv-manage-close]').click();
+  assert.equal(await desk.locator('#rv-roster').evaluate((node) => getComputedStyle(node).gridTemplateColumns), 'none', 'the side column is not reserved after Manage closes');
   if (shotDir) await desk.screenshot({ path: shotDir + '/desk-1180-manage.png' });
   await desk.close();
+
+  const shell = await browser.newPage({ viewport: { width: 1180, height: 800 }, reducedMotion: 'reduce' });
+  await shell.route(origin + '/__desk-shell', (route) => route.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="/web/styles.css"><link rel="stylesheet" href="/web/navigation.css"><link rel="stylesheet" href="/web/ui-foundation.css"></head>
+    <body class="mlos-app" data-admin-menu="column"><nav class="admin-side-menu" aria-label="Admin"><div class="admin-menu-body"><p>Content</p></div></nav><main id="admin-app"><section id="owner-reviewers"></section></main><script type="module">
+    import { mountReviewersAdmin } from '/web/reviewers-admin.js';
+    mountReviewersAdmin({
+      root: document.querySelector('#owner-reviewers'),
+      reviewers: async () => ({ reviewers: [
+        { userId: 'r1', displayName: 'Synthetic A', active: true, agreed: true, verified: true, level: 'L2', assigned: 4, answered: 2, matched: 1, open: 2, overdue: 1, flagged: 1 }
+      ], invites: [], overview: { pipeline: { unassigned: 1, waiting: 1, reviewed: 1, needsYou: 0 }, overdue: [] } }),
+      openAssignments: async () => ({ items: [{ assignmentId: 3, subject: 'Synthetic', label: 'S1', stem: 'A fictional open question.', dueAt: '2026-12-20', image: false }] }),
+      setReviewer: async () => ({}), assignReview: async () => ({ questions: 0, doubleChecked: 0, perReviewer: [], dueAt: '2026-12-25' })
+    });
+    </script></body></html>` }));
+  await shell.goto(origin + '/__desk-shell');
+  await shell.locator('[data-rv-view="reviewers"]').click();
+  await shell.locator('[data-rv-manage="r1"]').click();
+  await shell.locator('#rv-manage-title').waitFor();
+  const shellBoxes = await shell.evaluate(() => {
+    const menu = document.querySelector('.admin-side-menu').getBoundingClientRect();
+    const manage = document.querySelector('.rv-manage').getBoundingClientRect();
+    const card = document.querySelector('.rv-card').getBoundingClientRect();
+    const overlaps = (a, b) => !(a.right <= b.left + 1 || b.right <= a.left + 1 || a.bottom <= b.top + 1 || b.bottom <= a.top + 1);
+    return { menuRight: menu.right, manageLeft: manage.left, overMenu: overlaps(menu, manage), overCard: overlaps(manage, card) };
+  });
+  assert.equal(shellBoxes.overMenu, false, 'Manage stays clear of the admin menu ' + JSON.stringify(shellBoxes));
+  assert.equal(shellBoxes.overCard, false, 'Manage stays clear of the roster inside the admin shell');
+  assert.ok(shellBoxes.manageLeft >= shellBoxes.menuRight - 1);
+  await shell.close();
+
+  const zoomed = await browser.newPage({ viewport: { width: 393, height: 852 }, reducedMotion: 'reduce' });
+  await zoomed.route(origin + '/__reviewer-check', (route) => route.fulfill({ contentType: 'text/html', body: pageHtml('data-palette="sage_precision"') }));
+  await zoomed.goto(origin + '/__reviewer-check');
+  await zoomed.locator('#rv-stem').waitFor();
+  for (const size of ['12px', '24px']) {
+    await zoomed.addStyleTag({ content: 'html { font-size: ' + size + '; }' });
+    await zoomed.keyboard.press('4');
+    const fit = await zoomed.evaluate(() => {
+      const bar = document.querySelector('.rv-bar').getBoundingClientRect();
+      const port = document.querySelector('.reviewer-page').getBoundingClientRect();
+      const hint = document.querySelector('[data-cant-judge]').getBoundingClientRect();
+      const top = Math.max(hint.top, port.top);
+      const bottom = Math.min(hint.bottom, port.bottom);
+      const overlap = bottom - top > 1 ? Math.min(bottom, bar.bottom) - Math.max(top, bar.top) : 0;
+      return { overlap, barTop: bar.top, portBottom: port.bottom, barHeight: bar.height };
+    });
+    assert.ok(fit.portBottom <= fit.barTop + 1, 'at ' + size + ' the scrollport still ends above the bar ' + JSON.stringify(fit));
+    assert.ok(fit.overlap < 1, 'at ' + size + ' the bar covers Can\'t judge ' + JSON.stringify(fit));
+  }
+  await zoomed.close();
   notes.push('Reviewer focus, image cache, failed save, single submit, history filter, eight widths, themes, and Manage placement passed.');
   console.log(notes[0]);
 } finally {

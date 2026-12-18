@@ -52,7 +52,10 @@ function reviewerHtml(attrs, boot = 'answer') {
         if (window.mode === 'boom') throw new Error('offline');
         return { reviewer: true, agreed: true };
       },
-      reviewerQueue: async () => queue(),
+      reviewerQueue: async () => {
+        if (window.holdQueue) await new Promise((r) => { window.releaseQueue = r; });
+        return queue();
+      },
       reviewerAnswer: async (body) => {
         window.answerCalls += 1;
         if (window.mode === 'slow') await new Promise((r) => { window.release = r; });
@@ -163,7 +166,12 @@ try {
   assert.equal(await page.locator('[data-answer]').isDisabled(), true);
   assert.equal(await page.locator('input[name="rv-option"][value="a"]').isDisabled(), true, 'options cannot change during the save');
   const before = await page.evaluate(() => history.length);
-  await page.evaluate(() => window.release());
+  await page.evaluate(() => { window.holdQueue = true; window.release(); });
+  await page.keyboard.press('Enter');
+  await page.locator('[data-answer]').click({ force: true });
+  assert.equal(await page.evaluate(() => window.answerCalls), 1, 'Enter during the queue refresh must not send again');
+  assert.equal(await page.locator('[data-answer]').isDisabled(), true, 'the save stays locked until the refreshed queue is shown');
+  await page.evaluate(() => { window.holdQueue = false; window.releaseQueue(); });
   await page.locator('text=The key says').waitFor();
   assert.equal(await page.evaluate(() => history.length), before, 'saving does not push a history entry');
   await axe(page, 'reviewer-mismatch', '393x852');
@@ -171,6 +179,14 @@ try {
   for (const label of ['I was wrong', 'The key is wrong', 'Unsure']) {
     await page.getByText(label, { exact: true }).click();
     if (label !== 'I was wrong') await page.locator('[data-source]').waitFor();
+    const clearHit = await page.evaluate(() => {
+      const btn = document.querySelector('button[data-rate="clear"]');
+      const tabs = document.querySelector('.rv-tabs').getBoundingClientRect();
+      const r = btn.getBoundingClientRect();
+      const overlap = Math.max(0, Math.min(r.bottom, tabs.bottom) - Math.max(r.top, tabs.top));
+      return { w: r.width, h: r.height, overlap, uncovered: r.height - overlap };
+    });
+    assert.ok(clearHit.w >= 24 && clearHit.h >= 24 && (clearHit.overlap < 1 || clearHit.uncovered >= 24), 'Clear stays a 24px target beside the tabs after ' + label + ': ' + JSON.stringify(clearHit));
     await axe(page, 'reviewer-verdict-' + label, '393x852');
   }
   await page.locator('[data-source]').fill('M');

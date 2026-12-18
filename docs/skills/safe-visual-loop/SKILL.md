@@ -31,3 +31,8 @@ Audit the live files, not an older note. Research mechanisms, not whole layouts.
 - History can be filtered only with fields the history payload already has.
 - Embed fixture data in the browser page. Variables from the Node script are not visible there.
 - Measure rectangles. A prose description of a screenshot can mis-state the layout.
+- Hold a submission lock until the authoritative refresh finishes. Test a duplicate click and Enter during the write and again during the refresh.
+- Give each async read a generation. Ignore the response when a newer read, a disposed view, or a different user is current. An older failure must not clear a newer panel.
+- Scope drafts to the authenticated id, the assignment id, and the question version. Switching user drops the previous person's ratings and cache.
+- Chrome that must stay reachable (the reviewer tabs) goes outside the scrollport. Sticky chrome inside the scroller can cover a target that was not the focused one.
+- A 1px visually hidden radio is the wrong element to scroll into view. Size it to the control. If it covers the label text, set `pointer-events: none` so the text remains clickable.
