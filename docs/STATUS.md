@@ -9,6 +9,10 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-19 — Reviewer sections: agreement off the tab row (draft #662)
+- Rebased onto `a9643d8`. Agreement commit `f3ee084` on `visual/reviewer-section-priority`, draft #662, stacked on #661. Not merged, not deployed. To review and History are the only tabs. Your agreement is a button outside the phone scrollport. Spot-check opens when the sample has rows unless the reviewer collapsed it. The closure in `20153c3` stays: old images are not reused, and history does not hold the save.
+- Verified on this rebase before this note: reviewer, desk, and CSS-health tests passed (39), and both Chromium reviewer scripts passed (workstation, and loop3 with axe 23 states, 0 serious or critical). Not re-run here: full `npm test`, WebKit, a screen reader, a physical phone.
+
 ## 2026-12-19 — Reviewer reliability closure (draft #661)
 - Code commit `20153c3` on `visual/reviewer-workstation-1` (draft PR #661, not merged, not deployed). A previous account's image still in the DOM is not copied back into the cache. Clearing revokes blob URLs, and a late load after that clear cannot refill it. A stale or closed assignment stays locked until the replacement queue paints. History does not hold that lock, and an older history cannot replace a newer one. Counts stay counts. The key stays hidden until the answer is saved.
 - Verified locally: `npm test` 2,262 pass, 0 fail, 49 skipped; `npm run check`; Chromium workstation script and loop3 (axe 23 states, 0 serious or critical). Not verified: WebKit (missing GTK, GStreamer, and related libraries), a screen reader, a physical phone, the on-screen keyboard, a device safe-area inset. The browser scripts are not in CI. Draft #662 stays stacked and separate.
