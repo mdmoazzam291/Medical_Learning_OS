@@ -28,11 +28,26 @@ export function reviewerImageKey(qv, role, pos) {
   return String(qv ?? '') + '|' + String(role || 'prompt') + '|' + String(pos ?? '0');
 }
 
-// One cache per signed-in mount. Failed loads stay failed until the reviewer asks again, and the map cannot grow without bound.
+// One cache per signed-in mount. Failed loads stay failed until the reviewer asks again.
+// Clearing bumps a generation so an in-flight load cannot write back, and blob URLs are revoked.
 export function createReviewerImageCache(limit = 32) {
   const map = new Map();
   const ops = new Map();
-  const trim = () => { while (map.size > limit) map.delete(map.keys().next().value); };
+  let generation = 0;
+  let nextOp = 0;
+  const revoke = (value) => {
+    if (typeof value === 'string' && value.startsWith('blob:')) {
+      try { URL.revokeObjectURL(value); } catch { /* the URL may already be revoked */ }
+    }
+  };
+  const trim = () => {
+    while (map.size > limit) {
+      const key = map.keys().next().value;
+      revoke(map.get(key));
+      map.delete(key);
+    }
+  };
+  const trimOps = () => { while (ops.size > limit) ops.delete(ops.keys().next().value); };
   return {
     get(key) {
       if (!map.has(key)) return undefined;
@@ -40,12 +55,30 @@ export function createReviewerImageCache(limit = 32) {
       map.delete(key); map.set(key, value);
       return value;
     },
-    set(key, value) { if (map.has(key)) map.delete(key); map.set(key, value); trim(); },
-    delete(key) { map.delete(key); },
-    clear() { map.clear(); ops.clear(); },
-    begin(key) { const op = (ops.get(key) || 0) + 1; ops.set(key, op); return op; },
-    current(key, op) { return ops.get(key) === op; },
-    get size() { return map.size; }
+    set(key, value) {
+      const prev = map.get(key);
+      if (map.has(key)) map.delete(key);
+      map.set(key, value);
+      trim();
+      if (prev !== undefined && prev !== value) revoke(prev);
+    },
+    delete(key) { revoke(map.get(key)); map.delete(key); },
+    clear() {
+      for (const value of map.values()) revoke(value);
+      map.clear();
+      ops.clear();
+      generation += 1;
+    },
+    begin(key) {
+      const op = ++nextOp;
+      if (ops.has(key)) ops.delete(key);
+      ops.set(key, op);
+      trimOps();
+      return { generation, op };
+    },
+    current(key, token) { return Boolean(token) && token.generation === generation && ops.get(key) === token.op; },
+    get size() { return map.size; },
+    get opsSize() { return ops.size; }
   };
 }
 
@@ -241,9 +274,15 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
     return null;
   };
   const rememberImages = () => {
+    // Only refresh keys this actor still has. After clear(), the previous account's
+    // <img> nodes are still in the DOM until this render replaces them.
     for (const img of root.querySelectorAll?.('img[data-qv]') || []) {
       const src = img.getAttribute('src');
-      if (src) images.set(reviewerImageKey(img.getAttribute('data-qv'), img.getAttribute('data-role'), img.getAttribute('data-pos')), src);
+      if (!src) continue;
+      const key = reviewerImageKey(img.getAttribute('data-qv'), img.getAttribute('data-role'), img.getAttribute('data-pos'));
+      const known = images.get(key);
+      if (known === undefined || known === 'failed') continue;
+      images.set(key, src);
     }
   };
   const paintImages = () => {
@@ -253,12 +292,18 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
       const known = images.get(key);
       if (known === 'failed') { img.alt = 'Image could not load'; img.closest?.('button')?.setAttribute('aria-label', 'Try loading this image again'); continue; }
       if (known) { img.setAttribute('src', known); continue; }
-      const op = images.begin(key);
+      const token = images.begin(key);
+      // A stale or detached completion still created a blob. Revoke it unless this cache entry is that URL.
+      const releaseDiscarded = () => {
+        const src = img.getAttribute('src');
+        if (typeof src !== 'string' || !src.startsWith('blob:') || images.get(key) === src) return;
+        try { URL.revokeObjectURL(src); } catch { /* the URL may already be revoked */ }
+      };
       Promise.resolve(loadImage(img)).then(() => {
-        if (!images.current(key, op)) return;
+        if (!images.current(key, token) || img.isConnected === false) { releaseDiscarded(); return; }
         const src = img.getAttribute('src'); if (src) images.set(key, src);
       }).catch(() => {
-        if (!images.current(key, op)) return;
+        if (!images.current(key, token) || img.isConnected === false) { releaseDiscarded(); return; }
         images.set(key, 'failed');
         if (img.isConnected !== false) { img.alt = 'Image could not load'; img.closest?.('button')?.setAttribute('aria-label', 'Try loading this image again'); }
       });
@@ -310,6 +355,7 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
   const dropActor = () => { images.clear(); st.rated = {}; st.unclear = null; st.last = null; st.lastOpen = false; st.history = null; st.historyFilter = { outcome: '', matched: '' }; st.awayOpen = false; Object.assign(st, fresh()); };
   async function load(message = '') {
     const gen = ++epoch;
+    historyEpoch += 1;
     try {
       const session = await getSession();
       if (disposed || gen !== epoch) return;
@@ -321,7 +367,7 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
       const me = await cloud.reviewerMe();
       if (disposed || gen !== epoch) return;
       flag(me.reviewer);
-      if (!me.reviewer) { st = { ...st, phase: 'not-reviewer', me, busy: false }; return render(); }
+      if (!me.reviewer) { dropActor(); st = { ...st, userId: actor, phase: 'not-reviewer', me, busy: false, queue: null }; return render(); }
       if (!me.agreed) { st = { ...st, phase: 'agree', me, busy: false }; return render(); }
       const previous = item();
       const queue = await cloud.reviewerQueue();
@@ -329,18 +375,32 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
       const next = queue?.items?.[0] || null;
       const same = !switched && Boolean(previous && next && previous.assignmentId === next.assignmentId && previous.questionVersionId === next.questionVersionId && previous.stage === next.stage);
       const kept = same ? { choice: st.choice, sure: st.sure, verdict: st.verdict, source: st.source, edition: st.edition, locator: st.locator, comment: st.comment, sourceError: st.sourceError, reportOpen: st.reportOpen, reportKind: st.reportKind, reportText: st.reportText, awayOpen: st.awayOpen, awayDate: st.awayDate, explanationOpen: st.explanationOpen, unclear: st.unclear, lastOpen: st.lastOpen } : fresh();
-      let history = null;
-      if (st.tab === 'history') {
-        const hgen = ++historyEpoch;
-        history = { ...(await cloud.reviewerHistory()), filter: st.historyFilter };
-        if (disposed || gen !== epoch || hgen !== historyEpoch || st.userId !== actor) return;
-      }
+      // History is not part of the queue refresh. Waiting for it here left the
+      // page busy, and an older history response could paint over the new queue.
+      const history = st.tab === 'history' ? st.history : null;
+      if (disposed || gen !== epoch) return;
       st = { ...st, ...kept, userId: actor, me, phase: 'work', queue, history, message, busy: false };
+      render();
+      if (!disposed && gen === epoch && st.tab === 'history') startHistory(actor, gen);
+      return;
     } catch (err) {
       if (disposed || gen !== epoch) return;
       st = { ...st, phase: 'error', error: err?.code || err?.message || 'error', busy: false };
     }
     render();
+  }
+  function startHistory(actor, queueGen) {
+    const hgen = ++historyEpoch;
+    Promise.resolve().then(() => cloud.reviewerHistory()).then((rows) => {
+      if (disposed || st.busy || hgen !== historyEpoch || queueGen !== epoch || st.userId !== actor) return;
+      st.history = { ...(rows || {}), filter: st.historyFilter };
+      if (st.tab === 'history') render();
+    }).catch((err) => {
+      if (disposed || st.busy || hgen !== historyEpoch || queueGen !== epoch || st.userId !== actor) return;
+      st.message = 'Could not load history (' + (err?.code || 'error') + ').';
+      st.history = { items: [], filter: st.historyFilter };
+      if (st.tab === 'history') render();
+    });
   }
   async function act(fn, done) {
     if (st.busy || disposed) return;
@@ -354,10 +414,10 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
       return await load(done(r));
     } catch (err) {
       if (disposed || gen !== epoch) return;
-      st.busy = false;
       const code = err?.code || err?.message || 'error';
-      // The assignment is gone. Drop the unsaved answer so it cannot stick to the next question.
+      // The assignment is gone. Stay busy until that reload paints, so Enter cannot send again.
       if (code === 'recalled_review_stale' || code === 'recalled_review_closed') return load('That question is no longer open (' + code + ').');
+      st.busy = false;
       st.message = 'Not saved: ' + code + '. Try again.';
       render({ notice: true });
     }
@@ -421,21 +481,9 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
     if (ev.target.closest('[data-retry]')) { st.phase = 'loading'; render(); return load(); }
     const tab = ev.target.closest('[data-tab]');
     if (tab) {
+      if (st.busy || disposed) return;
       keepFields(); st.tab = tab.getAttribute('data-tab'); st.message = ''; render();
-      if (st.tab === 'history' && !st.history) {
-        const hgen = ++historyEpoch;
-        const actor = st.userId;
-        try {
-          const history = { ...(await cloud.reviewerHistory()), filter: st.historyFilter };
-          if (disposed || hgen !== historyEpoch || st.userId !== actor) return;
-          st.history = history;
-        } catch (err) {
-          if (disposed || hgen !== historyEpoch || st.userId !== actor) return;
-          st.message = 'Could not load history (' + (err?.code || 'error') + ').';
-          st.history = { items: [], filter: st.historyFilter };
-        }
-        if (st.tab === 'history') render();
-      }
+      if (st.tab === 'history' && !st.history) startHistory(st.userId, epoch);
       return;
     }
     if (ev.target.closest('[data-agree]')) {
@@ -546,5 +594,5 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
   root.addEventListener('submit', (ev) => { if (ev.target?.classList?.contains('rv-history-filter')) ev.preventDefault(); });
   keys.addEventListener('keydown', keydown);
   render(); load();
-  return () => { disposed = true; epoch += 1; historyEpoch += 1; writeEpoch += 1; root.removeEventListener('click', click); root.removeEventListener('change', change); root.removeEventListener('toggle', toggle, true); keys.removeEventListener('keydown', keydown); };
+  return () => { disposed = true; epoch += 1; historyEpoch += 1; writeEpoch += 1; images.clear(); root.removeEventListener('click', click); root.removeEventListener('change', change); root.removeEventListener('toggle', toggle, true); keys.removeEventListener('keydown', keydown); };
 }
