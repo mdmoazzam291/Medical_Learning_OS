@@ -17,9 +17,10 @@ Proposal only. Nothing here is authorised to change a schema, an API, or the NMC
 - Sort the roster by overdue and flagged counts. Confirm no test locks today's order first.
 - Stack the AI comparison on a phone and rename "Agreed" only if the tests that lock that header are updated in the same change. The table already scrolls sideways.
 - Page history if the payload grows. There is no paging field today; filtering the loaded rows is the limit.
-- Run axe on `/web/reviewer` and Admin › Reviewers, then wire `scripts/reviewer-workstation-browser-check.js` into CI. A workflow edit needs the owner's go-ahead.
+- Wire `scripts/reviewer-workstation-browser-check.js` and `scripts/reviewer-loop3-check.js` into CI. A workflow edit needs the owner's go-ahead. Axe itself was run locally on a synthetic fixture (see the skills). That run is not a CI gate.
 
 ## Observed and left in place
 
-- The fixed save bar can cover the "Can't judge" hint until the reviewer scrolls. A focused option is scrolled clear (measured). Making the hint always visible would need a shorter page or a shorter bar, not a new API.
-- Full `innerHTML` redraws remain. Focus, scroll, typed fields, and already-loaded images are now kept when the assignment id does not change.
+- Under 900px the save bar used to cover "Can't judge" at scroll 0. That is corrected on this branch: the page scrolls inside `.reviewer-page`, and the bar is placed with `top` rather than `bottom`. A focused control is still scrolled clear. Not measured: a physical home indicator, or the keyboard covering the bar.
+- Full `innerHTML` redraws remain. Focus, scroll, typed fields, a loaded image, and a failed image are kept when the assignment id does not change.
+- Three layout directions (minimal clinical, productivity, data-rich) were drawn as local prototypes only. They are not in this pull request. The data-rich board refuses a Needs-you list and any percentage, because those are not in the payload.

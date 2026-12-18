@@ -118,13 +118,62 @@ try {
     const bar = await themed.locator('.rv-bar').boundingBox();
     const overflow = await themed.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
     assert.equal(overflow, true, 'overflow at ' + width + 'x' + height);
-    if (bar && box && width <= 899) {
+    const covered = await themed.evaluate(() => {
+      const barRect = document.querySelector('.rv-bar').getBoundingClientRect();
+      const port = document.querySelector('.reviewer-page').getBoundingClientRect();
+      const visibleOverlap = (node) => {
+        const r = node.getBoundingClientRect();
+        const top = Math.max(r.top, port.top);
+        const bottom = Math.min(r.bottom, port.bottom);
+        if (bottom - top <= 1 || r.right <= port.left || r.left >= port.right) return 0;
+        return Math.min(bottom, barRect.bottom) - Math.max(top, barRect.top);
+      };
+      const hint = document.querySelector('[data-cant-judge]');
+      const option = document.querySelector('.rv-option.is-selected');
+      return { hint: hint ? visibleOverlap(hint) : 0, option: option ? visibleOverlap(option) : 0, portBottom: port.bottom, barTop: barRect.top };
+    });
+    if (width <= 899) {
+      assert.ok(covered.portBottom <= covered.barTop + 1, 'scrollport must end above the save bar at ' + width + 'x' + height + ' port ' + covered.portBottom + ' bar ' + covered.barTop);
+      assert.ok(covered.hint < 1, 'save bar covers Can\'t judge at ' + width + 'x' + height + ' overlap ' + covered.hint);
+      assert.ok(covered.option < 8, 'fixed save bar covers the selected option at ' + width + 'x' + height + ' overlap ' + covered.option);
+      await themed.locator('[data-cant-judge]').scrollIntoViewIfNeeded();
+      const after = await themed.evaluate(() => {
+        const barRect = document.querySelector('.rv-bar').getBoundingClientRect();
+        const port = document.querySelector('.reviewer-page').getBoundingClientRect();
+        const r = document.querySelector('[data-cant-judge]').getBoundingClientRect();
+        const top = Math.max(r.top, port.top);
+        const bottom = Math.min(r.bottom, port.bottom);
+        return bottom - top > 1 ? Math.min(bottom, barRect.bottom) - Math.max(top, barRect.top) : 0;
+      });
+      assert.ok(after < 1, 'Can\'t judge stays under the save bar after scroll at ' + width);
+    } else if (bar && box) {
       const overlap = Math.min(box.y + box.height, bar.y + bar.height) - Math.max(box.y, bar.y);
-      assert.ok(overlap < 8, 'fixed save bar covers the selected option at ' + width + 'x' + height + ' overlap ' + overlap);
+      assert.ok(overlap < 8, 'save bar covers the selected option at ' + width + 'x' + height + ' overlap ' + overlap);
     }
     if (shotDir && (width === 393 || width === 820 || width === 1440)) await themed.screenshot({ path: shotDir + '/reviewer-' + width + 'x' + height + '.png', fullPage: false });
     await themed.close();
   }
+
+  const phone = await browser.newPage({ viewport: { width: 393, height: 852 }, reducedMotion: 'reduce' });
+  await phone.route(origin + '/__reviewer-check', (route) => route.fulfill({ contentType: 'text/html', body: pageHtml('data-palette="sage_precision"').replace('<body>', '<body><nav class="mlos-tabbar" aria-label="App"><a href="#a" aria-current="page">Home</a><a href="#b">Study</a><a href="#c">Exams</a><a href="#d">Account</a></nav>') }));
+  await phone.goto(origin + '/__reviewer-check');
+  await phone.locator('#rv-stem').waitFor();
+  await phone.keyboard.press('1');
+  const dock = await phone.evaluate(() => {
+    const bar = document.querySelector('.rv-bar').getBoundingClientRect();
+    const tab = document.querySelector('.mlos-tabbar').getBoundingClientRect();
+    const port = document.querySelector('.reviewer-page').getBoundingClientRect();
+    const hint = document.querySelector('[data-cant-judge]').getBoundingClientRect();
+    const hintTop = Math.max(hint.top, port.top);
+    const hintBottom = Math.min(hint.bottom, port.bottom);
+    const hintOverlap = hintBottom - hintTop > 1 ? Math.min(hintBottom, bar.bottom) - Math.max(hintTop, bar.top) : 0;
+    return { portBottom: port.bottom, barTop: bar.top, barBottom: bar.bottom, tabTop: tab.top, hintOverlap };
+  });
+  assert.ok(dock.portBottom <= dock.barTop + 1, 'with the app tab bar, the question still ends above the save bar');
+  assert.ok(dock.barBottom <= dock.tabTop + 1, 'the save bar sits above the app tab bar');
+  assert.ok(dock.hintOverlap < 1, 'Can\'t judge is not under the save bar when the tab bar is open');
+  if (shotDir) await phone.screenshot({ path: shotDir + '/reviewer-393-tabbar.png' });
+  await phone.close();
 
   for (const appearance of ['', 'data-appearance="dark"']) {
     for (const palette of ['data-palette="sage_precision"', 'data-palette="lavender_precision"']) {

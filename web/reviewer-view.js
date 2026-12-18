@@ -96,14 +96,14 @@ export function itemMarkup(item, s) {
   const head = '<p class="rv-eyebrow"><span>' + e(item.label) + '</span>' + chips + '</p><h2 id="rv-stem" tabindex="-1" class="rq-stem rv-stem">' + para(item.stem) + '</h2>' + imagesMarkup(item);
   if (item.stage === 'answer') {
     const ready = Boolean(s.choice && s.sure);
-    return '<article class="rv-item" aria-labelledby="rv-stem">' + head +
+    return '<div class="rv-card"><article class="rv-item" aria-labelledby="rv-stem">' + head +
       '<fieldset class="rv-options"><legend>Your answer <span class="muted">(keys 1–' + item.options.length + ')</span></legend>' + item.options.map((o, i) =>
         '<label class="rv-option' + (s.choice === o.optionId ? ' is-selected' : '') + '"><input type="radio" name="rv-option" value="' + e(o.optionId) + '"' + (s.choice === o.optionId ? ' checked' : '') + (s.busy ? ' disabled' : '') + '>' +
         '<span class="rv-key" aria-hidden="true">' + (i + 1) + '</span><span>' + e(o.text) + '</span></label>').join('') + '</fieldset>' +
       '<fieldset class="rv-sure"><legend>How sure are you?</legend><div class="button-row">' + SURE.map(([v, t]) => '<label class="confidence-choice"><input type="radio" name="rv-sure" value="' + v + '"' + (s.sure === v ? ' checked' : '') + (s.busy ? ' disabled' : '') + '><span>' + t + '</span></label>').join('') + '</div></fieldset>' +
       '<p class="rv-cant"><button type="button" class="text-button" data-cant-judge' + (s.busy ? ' disabled' : '') + '>Can’t judge this</button> <span class="muted">Outside your knowledge? Send it back instead of guessing.</span></p>' +
       reportMarkup(s) +
-      '<div class="rv-bar"><span class="muted">' + (s.busy ? 'Saving…' : ready ? 'Enter saves' : s.choice ? 'Choose how sure you are' : 'Choose an answer') + '</span><button type="button" data-answer' + (ready && !s.busy ? '' : ' aria-disabled="true" disabled') + '>' + (s.busy ? 'Saving…' : 'Save and show the key') + '</button></div></article>';
+      '</article><div class="rv-bar"><span class="muted">' + (s.busy ? 'Saving…' : ready ? 'Enter saves' : s.choice ? 'Choose how sure you are' : 'Choose an answer') + '</span><button type="button" data-answer' + (ready && !s.busy ? '' : ' aria-disabled="true" disabled') + '>' + (s.busy ? 'Saving…' : 'Save and show the key') + '</button></div></div>';
   }
   const text = (id) => item.options.find((o) => o.optionId === id)?.text ?? '';
   const shown = (id) => { const i = item.options.findIndex((o) => o.optionId === id); return e(i >= 0 ? String(i + 1) : id); };
@@ -115,7 +115,7 @@ export function itemMarkup(item, s) {
     '<datalist id="rv-sources">' + (s.sources || []).map((x) => '<option value="' + e(x) + '"></option>').join('') + '</datalist>' +
     (s.sourceError ? '<p class="field-error" role="alert">' + e(s.sourceError) + '</p>' : '') +
     '<label>Comment (optional) <input data-comment autocomplete="off" value="' + e(s.comment || '') + '"></label>';
-  return '<article class="rv-item" aria-labelledby="rv-stem">' + head +
+  return '<div class="rv-card"><article class="rv-item" aria-labelledby="rv-stem">' + head +
     '<h3 id="rv-v-title" class="rv-subhead">Your answer differs from the key</h3>' +
     '<p class="rv-result rv-result-wrong"><span aria-hidden="true">✗</span> You chose <b>' + shown(item.chosenOptionId) + ')</b> ' + e(text(item.chosenOptionId)) + '</p>' +
     '<p class="rv-result rv-result-right"><span aria-hidden="true">✓</span> The key says <b>' + shown(item.answerOptionId) + ')</b> ' + e(text(item.answerOptionId)) + '</p>' +
@@ -124,7 +124,7 @@ export function itemMarkup(item, s) {
       '<label class="rv-verdict' + (s.verdict === v ? ' is-selected' : '') + '"><input type="radio" name="rv-verdict" value="' + v + '"' + (s.verdict === v ? ' checked' : '') + (s.busy ? ' disabled' : '') + '><b>' + e(t) + '</b><small>' + e(sub) + '</small></label>').join('') + '</fieldset>' +
     (s.verdict ? sourceFields : '') +
     reportMarkup(s) +
-    '<div class="rv-bar"><span class="muted">' + (s.busy ? 'Saving…' : s.verdict ? '' : 'Choose one') + '</span><button type="button" data-verdict' + (s.verdict && !s.busy ? '' : ' aria-disabled="true" disabled') + '>' + (s.busy ? 'Saving…' : 'Save') + '</button></div></article>';
+    '</article><div class="rv-bar"><span class="muted">' + (s.busy ? 'Saving…' : s.verdict ? '' : 'Choose one') + '</span><button type="button" data-verdict' + (s.verdict && !s.busy ? '' : ' aria-disabled="true" disabled') + '>' + (s.busy ? 'Saving…' : 'Save') + '</button></div></div>';
 }
 
 export function historyMarkup(h) {
@@ -183,8 +183,13 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
   const flag = (on) => { try { if (on) storage?.setItem(REVIEWER_FLAG, '1'); else storage?.removeItem(REVIEWER_FLAG); } catch { /* storage may be unavailable */ } };
   const cssValue = (v) => String(v ?? '').replace(/["\\]/g, '\\$&');
   const currentId = () => (st.phase === 'work' && st.tab === 'work' ? (st.queue?.items?.[0]?.assignmentId ?? null) : null);
-  const scrollY = () => doc?.scrollingElement?.scrollTop ?? doc?.documentElement?.scrollTop ?? 0;
-  const setScroll = (y) => { if (doc?.scrollingElement) doc.scrollingElement.scrollTop = y; else if (doc?.documentElement) doc.documentElement.scrollTop = y; };
+  const scroller = () => {
+    const page = root.querySelector?.('.reviewer-page');
+    if (page && page.scrollHeight > page.clientHeight + 1) return page;
+    return doc?.scrollingElement || doc?.documentElement || null;
+  };
+  const scrollY = () => scroller()?.scrollTop ?? 0;
+  const setScroll = (y) => { const node = scroller(); if (node) node.scrollTop = y; };
   const focusSelector = (node) => {
     if (!node || !root.contains?.(node)) return null;
     if (node.name === 'rv-option' || node.name === 'rv-sure' || node.name === 'rv-verdict') return 'input[name="' + node.name + '"][value="' + cssValue(node.value) + '"]';
@@ -213,8 +218,9 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
     for (const img of root.querySelectorAll('img[data-qv]')) {
       const key = reviewerImageKey(img.getAttribute('data-qv'), img.getAttribute('data-role'), img.getAttribute('data-pos'));
       const known = imageSrc.get(key);
+      if (known === 'failed') { img.alt = 'Image could not load'; continue; }
       if (known) { img.setAttribute('src', known); continue; }
-      Promise.resolve(loadImage(img)).then(() => { const src = img.getAttribute('src'); if (src) imageSrc.set(key, src); }).catch(() => { img.alt = 'Image could not load'; });
+      Promise.resolve(loadImage(img)).then(() => { const src = img.getAttribute('src'); if (src) imageSrc.set(key, src); }).catch(() => { imageSrc.set(key, 'failed'); img.alt = 'Image could not load'; });
     }
   };
   const placeFocus = (selector) => {
@@ -273,7 +279,14 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
     st.busy = true;
     render();
     try { const r = await fn(); st.busy = false; return load(done(r)); }
-    catch (err) { st.busy = false; st.message = 'Not saved: ' + (err?.code || err?.message || 'error') + '. Try again.'; render({ notice: true }); }
+    catch (err) {
+      st.busy = false;
+      const code = err?.code || err?.message || 'error';
+      // The assignment is gone. Drop the unsaved answer so it cannot stick to the next question.
+      if (code === 'recalled_review_stale' || code === 'recalled_review_closed') return load('That question is no longer open (' + code + ').');
+      st.message = 'Not saved: ' + code + '. Try again.';
+      render({ notice: true });
+    }
   }
   const keepFields = () => {
     st.source = root.querySelector('[data-source]')?.value ?? st.source; st.comment = root.querySelector('[data-comment]')?.value ?? st.comment;

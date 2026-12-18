@@ -19,10 +19,15 @@ Audit the live files, not an older note. Research mechanisms, not whole layouts.
 
 - A passing string test does not prove focus, scroll, or that a sticky bar is clear of the control.
 - Same-question redraws may restore focus and scroll. A new assignment must not restore the previous control.
-- Cache an image by question version, role, and position. A new version must still load.
+- Cache an image by question version, role, and position, including a failed load. A new version must still load. A known failure must not be requested again on the same question.
 - A `disabled` Save blocks a click. The Enter handler must still refuse a second send while `busy` is set.
 - A sticky panel in a single column covers the list. Put it beside the list only when the width allows, or leave it in normal flow.
-- A fixed save bar will cover whatever sits at the bottom of the viewport. Scroll a focused control clear; do not claim the whole page is uncovered.
+- Under 900px the reviewer page itself scrolls (`.reviewer-page`). Padding the document does not clear a fixed bar at scroll 0.
+- Do not put `position:fixed` inside a grid item. On a tall question Chromium keeps the used `bottom` at 0. Place the bar with `top: calc(100dvh - 4.75rem - var(--safe-bottom))` and `bottom: auto`, as a sibling of the article.
+- `recalled_review_stale` and `recalled_review_closed` reload the queue and drop the choice. Any other save error keeps the unsaved choice.
+- Setting `--safe-bottom` after paint does not recompute a stylesheet `var()` in this Chromium. The token is `env(safe-area-inset-bottom)`. Playwright cannot set that env. Do not claim a device inset.
+- A synthetic axe page needs its own `<title>`. A missing title on the fixture is not a product bug.
+- WebKit was downloaded here and did not launch (`install-deps` cannot `setgroups`). Do not claim a WebKit pass.
 - History can be filtered only with fields the history payload already has.
 - Embed fixture data in the browser page. Variables from the Node script are not visible there.
 - Measure rectangles. A prose description of a screenshot can mis-state the layout.
