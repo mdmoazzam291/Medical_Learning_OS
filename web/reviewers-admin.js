@@ -53,12 +53,18 @@ function cardMarkup(r, overdueByName) {
     n(r.fastAnswers) ? r.fastAnswers + ' answered in under 15 s' : '',
     n(r.unclearExplanations) ? 'found ' + r.unclearExplanations + ' explanation' + (r.unclearExplanations === 1 ? '' : 's') + ' unclear' : ''].filter(Boolean).join(' · ');
   const nextDue = overdueByName.get(r.displayName) ?? null;
+  const face = [r.answered ? 'matched ' + n(r.matched) + ' of ' + n(r.answered) : '',
+    n(r.guessed) ? 'guessed ' + n(r.guessed) : '',
+    r.medianSecondsToAnswer != null ? (r.medianSecondsToAnswer < 90 ? r.medianSecondsToAnswer + ' s' : Math.round(r.medianSecondsToAnswer / 60) + ' min') : '',
+    n(r.fastAnswers) ? r.fastAnswers + ' under 15 s' : '',
+    n(r.unclearExplanations) ? r.unclearExplanations + ' unclear' : ''].filter(Boolean).join(' · ');
   return '<li class="rv-card" data-reviewer="' + e(r.userId) + '">' +
     '<div class="rv-card-head"><span class="rv-avatar" aria-hidden="true">' + e(initials(r.displayName)) + '</span>' +
     '<div><h3>' + e(r.displayName) + '</h3><p class="muted">' + e(r.level) + ' · ' + e(lastSeen) + (r.awayUntil ? ' · away until ' + e(day(r.awayUntil + 'T00:00:00Z')) : '') + '</p></div></div>' +
     '<p class="rv-card-status">' + statusToken(r.active && !r.awayUntil ? 'ok' : 'unknown', !r.active ? 'Off' : r.awayUntil ? 'Away' : 'Active') + '</p>' +
     '<p class="rv-desk-answered">' + e(n(r.answered) + ' of ' + n(r.assigned) + ' answered') + '</p>' +
     '<progress class="rv-progress" max="' + Math.max(1, n(r.assigned)) + '" value="' + n(r.answered) + '" aria-label="' + e(n(r.answered) + ' of ' + n(r.assigned) + ' answered') + '"></progress>' +
+    (face ? '<p class="rv-face">' + e(face) + '</p>' : '') +
     ((n(r.overdue) || n(r.flagged)) ? '<p class="rv-desk-exceptions">' + e([n(r.overdue) ? r.overdue + ' overdue' : '', n(r.flagged) ? r.flagged + ' flagged' : ''].filter(Boolean).join(' · ')) + '</p>' : '') +
     '<p class="rv-actions">' +
       (r.active && !r.awayUntil ? '<button type="button" class="secondary" data-rv-assign-to="' + e(r.userId) + '">Assign questions</button> ' : '') +

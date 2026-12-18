@@ -21,8 +21,9 @@ test('ADR-251: answer stage — numbered options, confidence chips, report, stic
 
 test('ADR-251: verdict stage — right and wrong with words and marks, three verdict buttons, source suggestions', () => {
   const html = itemMarkup({ ...item, stage: 'verdict', chosenOptionId: 'b', answerOptionId: 'a', explanation: 'Because.' }, { verdict: 'key_wrong', sources: ['Miller 9e <p>'], sourceError: 'Add a source' });
-  assert.match(html, /rv-result-wrong"><span aria-hidden="true">✗<\/span> You chose <b>b\)<\/b> Beta/);
-  assert.match(html, /rv-result-right"><span aria-hidden="true">✓<\/span> The key says <b>a\)<\/b> Alpha/);
+  assert.match(html, /id="rv-stem"/);
+  assert.match(html, /rv-result-right"><span aria-hidden="true">✓<\/span> The key says <b>1\)<\/b> Alpha/);
+  assert.match(html, /<details class="rv-explanation" open>/);
   assert.equal((html.match(/class="rv-verdict( is-selected)?"/g) || []).length, 3);
   assert.match(html, /\(required\)[\s\S]*required aria-required="true"/);
   assert.match(html, /<option value="Miller 9e &lt;p&gt;">/);

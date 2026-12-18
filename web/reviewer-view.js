@@ -69,37 +69,39 @@ function awayMarkup(me, s) {
 }
 
 export function itemMarkup(item, s) {
-  const chips = (item.overdue ? '<span class="rv-chip rv-chip-warn">Overdue</span>' : '') + (item.recheck ? '<span class="rv-chip">Re-check: you saw an earlier version</span>' : '');
-  const head = '<p class="rv-eyebrow"><span>' + e(item.label) + '</span>' + chips + '</p><p class="rq-stem rv-stem">' + para(item.stem) + '</p>' + imagesMarkup(item);
+  const chips = (item.overdue ? '<span class="rv-chip rv-chip-warn">Overdue</span>' : '') + (item.recheck ? '<span class="rv-chip rv-chip-recheck">Re-check: you saw an earlier version</span>' : '');
+  const head = '<p class="rv-eyebrow"><span>' + e(item.label) + '</span>' + chips + '</p><h2 id="rv-stem" class="rq-stem rv-stem">' + para(item.stem) + '</h2>' + imagesMarkup(item);
   if (item.stage === 'answer') {
     const ready = Boolean(s.choice && s.sure);
-    return '<article class="rv-item" aria-labelledby="rv-q-title"><h2 id="rv-q-title" class="mlos-sr-only">Question</h2>' + head +
+    return '<article class="rv-item" aria-labelledby="rv-stem">' + head +
       '<fieldset class="rv-options"><legend>Your answer <span class="muted">(keys 1–' + item.options.length + ')</span></legend>' + item.options.map((o, i) =>
         '<label class="rv-option' + (s.choice === o.optionId ? ' is-selected' : '') + '"><input type="radio" name="rv-option" value="' + e(o.optionId) + '"' + (s.choice === o.optionId ? ' checked' : '') + '>' +
         '<span class="rv-key" aria-hidden="true">' + (i + 1) + '</span><span>' + e(o.text) + '</span></label>').join('') + '</fieldset>' +
       '<fieldset class="rv-sure"><legend>How sure are you?</legend><div class="button-row">' + SURE.map(([v, t]) => '<label class="confidence-choice"><input type="radio" name="rv-sure" value="' + v + '"' + (s.sure === v ? ' checked' : '') + '><span>' + t + '</span></label>').join('') + '</div></fieldset>' +
       '<p class="rv-cant"><button type="button" class="text-button" data-cant-judge>Can’t judge this</button> <span class="muted">Outside your knowledge? Send it back instead of guessing.</span></p>' +
       reportMarkup(s) +
-      '<div class="rv-bar"><span class="muted">' + (ready ? 'Enter saves' : s.choice ? 'Choose how sure you are' : 'Choose an answer') + '</span><button type="button" data-answer' + (ready ? '' : ' aria-disabled="true"') + '>Save and show the key</button></div></article>';
+      '<div class="rv-bar"><span class="muted">' + (ready ? 'Enter saves' : s.choice ? 'Choose how sure you are' : 'Choose an answer') + '</span><button type="button" data-answer' + (ready ? '' : ' aria-disabled="true" disabled') + '>Save and show the key</button></div></article>';
   }
   const text = (id) => item.options.find((o) => o.optionId === id)?.text ?? '';
+  const shown = (id) => { const i = item.options.findIndex((o) => o.optionId === id); return e(i >= 0 ? String(i + 1) : id); };
   const needSource = s.verdict && s.verdict !== 'reviewer_wrong';
-  return '<article class="rv-item" aria-labelledby="rv-v-title">' + head +
-    '<h2 id="rv-v-title" class="rv-subhead">Your answer differs from the key</h2>' +
-    '<p class="rv-result rv-result-wrong"><span aria-hidden="true">✗</span> You chose <b>' + e(item.chosenOptionId) + ')</b> ' + e(text(item.chosenOptionId)) + '</p>' +
-    '<p class="rv-result rv-result-right"><span aria-hidden="true">✓</span> The key says <b>' + e(item.answerOptionId) + ')</b> ' + e(text(item.answerOptionId)) + '</p>' +
-    (item.explanation ? '<details class="rv-explanation"><summary>Explanation</summary><p>' + para(item.explanation) + '</p></details>' + rateMarkup(item.assignmentId, s.rated, s.unclear) : '') +
-    '<fieldset class="rv-verdicts"><legend>What do you think now?</legend>' + VERDICT.map(([v, t, sub]) =>
-      '<label class="rv-verdict' + (s.verdict === v ? ' is-selected' : '') + '"><input type="radio" name="rv-verdict" value="' + v + '"' + (s.verdict === v ? ' checked' : '') + '><b>' + e(t) + '</b><small>' + e(sub) + '</small></label>').join('') + '</fieldset>' +
-    '<fieldset class="rv-source"><legend>Source' + (needSource ? ' (required)' : ' (optional)') + '</legend>' +
+  const sourceFields = '<fieldset class="rv-source"><legend>Source' + (needSource ? ' (required)' : ' (optional)') + '</legend>' +
       '<label>Book or guideline <input data-source list="rv-sources" autocomplete="off" value="' + e(s.source || '') + '"' + (needSource ? ' required aria-required="true"' : '') + '></label>' +
       '<label>Edition or year <input data-source-edition autocomplete="off" value="' + e(s.edition || '') + '" placeholder="9e or 2024"></label>' +
       '<label>Page or section <input data-source-locator autocomplete="off" value="' + e(s.locator || '') + '" placeholder="p 410"></label></fieldset>' +
     '<datalist id="rv-sources">' + (s.sources || []).map((x) => '<option value="' + e(x) + '"></option>').join('') + '</datalist>' +
     (s.sourceError ? '<p class="field-error" role="alert">' + e(s.sourceError) + '</p>' : '') +
-    '<label>Comment (optional) <input data-comment autocomplete="off" value="' + e(s.comment || '') + '"></label>' +
+    '<label>Comment (optional) <input data-comment autocomplete="off" value="' + e(s.comment || '') + '"></label>';
+  return '<article class="rv-item" aria-labelledby="rv-stem">' + head +
+    '<h3 id="rv-v-title" class="rv-subhead">Your answer differs from the key</h3>' +
+    '<p class="rv-result rv-result-wrong"><span aria-hidden="true">✗</span> You chose <b>' + shown(item.chosenOptionId) + ')</b> ' + e(text(item.chosenOptionId)) + '</p>' +
+    '<p class="rv-result rv-result-right"><span aria-hidden="true">✓</span> The key says <b>' + shown(item.answerOptionId) + ')</b> ' + e(text(item.answerOptionId)) + '</p>' +
+    (item.explanation ? '<details class="rv-explanation" open><summary>Explanation</summary><p>' + para(item.explanation) + '</p>' + rateMarkup(item.assignmentId, s.rated, s.unclear) + '</details>' : '') +
+    '<fieldset class="rv-verdicts"><legend>What do you think now?</legend>' + VERDICT.map(([v, t, sub]) =>
+      '<label class="rv-verdict' + (s.verdict === v ? ' is-selected' : '') + '"><input type="radio" name="rv-verdict" value="' + v + '"' + (s.verdict === v ? ' checked' : '') + '><b>' + e(t) + '</b><small>' + e(sub) + '</small></label>').join('') + '</fieldset>' +
+    (s.verdict ? sourceFields : '') +
     reportMarkup(s) +
-    '<div class="rv-bar"><span class="muted">' + (s.verdict ? '' : 'Choose one') + '</span><button type="button" data-verdict' + (s.verdict ? '' : ' aria-disabled="true"') + '>Save</button></div></article>';
+    '<div class="rv-bar"><span class="muted">' + (s.verdict ? '' : 'Choose one') + '</span><button type="button" data-verdict' + (s.verdict ? '' : ' aria-disabled="true" disabled') + '>Save</button></div></article>';
 }
 
 export function historyMarkup(h) {
@@ -135,9 +137,10 @@ export function pageMarkup(st, signInHref = '/web/account.html') {
   if (st.tab === 'history') return title + tabs + message + historyMarkup(st.history);
   if (st.tab === 'agreement') return title + tabs + agreementMarkup({ readOnly: true, consentName: st.me?.consentName, consentCertificate: st.me?.consentCertificate });
   const q = st.queue, item = q.items[0];
-  return title + tabs + summaryMarkup(q) + message + lastMarkup(st.last, st.rated, st.unclear) +
+  return title + tabs + summaryMarkup(q) + message +
     (item ? itemMarkup(item, { ...st, sources: q.sources })
       : '<div class="state-block state-block-empty"><h2>All done for now</h2><p>Thank you. New questions appear here when the owner assigns them.</p><p><button type="button" class="secondary" data-tab="history">See your history</button></p></div>') +
+    lastMarkup(st.last, st.rated, st.unclear) +
     awayMarkup(st.me, st);
 }
 
