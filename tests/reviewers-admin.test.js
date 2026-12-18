@@ -68,7 +68,7 @@ test('ADR-252: reviewer card shows level, away, timing; overdue work can be exte
       { userId: 'u2', displayName: 'Dr B', level: 'L1', active: true, agreed: true, verified: true, assigned: 0, answered: 0 }] });
   assert.match(html, /away until 31 Dec/);
   assert.match(html, /couldn’t judge 1 · usually 45 s per question · 1 answered in under 15 s · found 2 explanations unclear/);
-  assert.match(html, /<p class="rv-face">matched 2 of 2 · 45 s · 1 under 15 s · 2 unclear<\/p>/);
+  assert.match(html, /<p class="rv-face">matched the key 2 of 2 · 45 s · 1 under 15 s · 2 unclear<\/p>/);
   assert.match(html, /<select data-rv-level="u1"><option>L1<\/option><option selected>L2/);
   assert.match(html, /data-rv-change="extend" data-rv-assignment="9"/);
   assert.match(html, /data-rv-to="9"><option value="u2">Dr B<\/option><\/select>/, 'reassign offers only other active reviewers');

@@ -1,7 +1,7 @@
 // ADR-251: Founding Reviewer page markup (tabs, Study-style question, verdict buttons, history, report).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pageMarkup, itemMarkup, historyMarkup } from '../web/reviewer-view.js';
+import { pageMarkup, itemMarkup, historyMarkup, reviewerRedrawPlan, filterHistoryItems } from '../web/reviewer-view.js';
 import { accountMarkup } from '../web/navigation-view.js';
 
 const item = { assignmentId: 7, questionVersionId: 'UPYQ-1@2', label: 'Topic <t>', stem: 'Which <drug>?', options: [{ optionId: 'a', text: 'Alpha' }, { optionId: 'b', text: 'Beta' }], dueAt: '2026-12-20T00:00:00Z', images: 1, stage: 'answer', overdue: true, recheck: true };
@@ -72,4 +72,36 @@ test('ADR-253: Unclear opens the "what is wrong" form', async () => {
   assert.match(form, /Too &lt;long&gt;<\/textarea>/);
   assert.match(form, /role="alert">Tick at least one problem/);
   assert.match(rateMarkup(7, {}, { id: 8 }), /data-rate="unclear" data-rate-id="7"/, 'the form opens only for its own question');
+});
+
+test('same-question redraws restore place; a new question does not', () => {
+  const here = { phase: 'work', tab: 'work', assignmentId: 7 };
+  assert.deepEqual(reviewerRedrawPlan(here, here), { focus: 'restore', scroll: 'restore' });
+  assert.deepEqual(reviewerRedrawPlan(here, { ...here, assignmentId: 8 }), { focus: 'stem', scroll: 'stem' });
+  assert.deepEqual(reviewerRedrawPlan(here, { ...here, assignmentId: null }), { focus: 'done', scroll: 'top' });
+  assert.deepEqual(reviewerRedrawPlan(here, { ...here, tab: 'history', assignmentId: null }), { focus: 'tab', scroll: 'top' });
+  assert.equal(reviewerRedrawPlan(null, here).focus, 'stem');
+});
+
+test('the key and the source stay hidden until the reviewer has answered and chosen a verdict', () => {
+  assert.doesNotMatch(itemMarkup(item, { choice: 'a', sure: 2 }), /The key says|data-source/);
+  const verdict = itemMarkup({ ...item, stage: 'verdict', chosenOptionId: 'b', answerOptionId: 'a', explanation: 'Because.' }, {});
+  assert.match(verdict, /The key says/);
+  assert.doesNotMatch(verdict, /data-source/);
+  assert.match(itemMarkup({ ...item, stage: 'verdict', chosenOptionId: 'b', answerOptionId: 'a', explanation: 'Because.' }, { verdict: 'reviewer_wrong' }), /Source \(optional\)/);
+});
+
+test('history filters use the fields the history payload already has', () => {
+  const items = [
+    { label: 'T', answeredAt: '2026-12-15T00:00:00Z', stem: 'Kept stem', chosenOptionId: 'a', chosenText: 'Alpha', matched: true, outcome: 'key_kept' },
+    { label: 'T', answeredAt: '2026-12-16T00:00:00Z', stem: 'Waiting stem', chosenOptionId: 'b', chosenText: 'Beta', answerOptionId: 'a', answerText: 'Alpha', matched: false, outcome: 'waiting' }
+  ];
+  assert.deepEqual(filterHistoryItems(items, { outcome: 'waiting' }).map((x) => x.stem), ['Waiting stem']);
+  assert.deepEqual(filterHistoryItems(items, { matched: 'matched' }).map((x) => x.stem), ['Kept stem']);
+  const html = historyMarkup({ items, filter: { outcome: 'key_kept' } });
+  assert.match(html, /Kept stem/);
+  assert.doesNotMatch(html, /Waiting stem/);
+  assert.match(html, /data-history-outcome/);
+  assert.match(historyMarkup({ items: [] }), /No answers yet/);
+  assert.doesNotMatch(historyMarkup({ items: [], filter: { outcome: 'waiting' } }), /data-history-outcome/);
 });

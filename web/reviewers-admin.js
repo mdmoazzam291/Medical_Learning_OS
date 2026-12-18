@@ -53,7 +53,7 @@ function cardMarkup(r, overdueByName) {
     n(r.fastAnswers) ? r.fastAnswers + ' answered in under 15 s' : '',
     n(r.unclearExplanations) ? 'found ' + r.unclearExplanations + ' explanation' + (r.unclearExplanations === 1 ? '' : 's') + ' unclear' : ''].filter(Boolean).join(' · ');
   const nextDue = overdueByName.get(r.displayName) ?? null;
-  const face = [r.answered ? 'matched ' + n(r.matched) + ' of ' + n(r.answered) : '',
+  const face = [r.answered ? 'matched the key ' + n(r.matched) + ' of ' + n(r.answered) : '',
     n(r.guessed) ? 'guessed ' + n(r.guessed) : '',
     r.medianSecondsToAnswer != null ? (r.medianSecondsToAnswer < 90 ? r.medianSecondsToAnswer + ' s' : Math.round(r.medianSecondsToAnswer / 60) + ' min') : '',
     n(r.fastAnswers) ? r.fastAnswers + ' under 15 s' : '',
@@ -112,12 +112,12 @@ export function assignToMarkup(state) {
 export function manageMarkup(m, reviewers) {
   if (!m) return '';
   const who = reviewers.find((r) => r.userId === m.userId);
-  if (!m.items) return '<section class="rv-manage" aria-label="Open questions"><p class="muted" role="status">Loading open questions…</p></section>';
+  if (!m.items) return '<section class="rv-manage" aria-label="Open questions"><p class="muted" tabindex="-1" role="status">Loading open questions…</p></section>';
   const shown = m.items.filter((x) => (!m.subject || x.subject === m.subject) && (!m.image || (m.image === 'with') === x.image));
   const subjects = [...new Set(m.items.map((x) => x.subject).filter(Boolean))];
   const others = reviewers.filter((r) => r.active && r.userId !== m.userId);
   const chosen = shown.filter((x) => m.selected.includes(x.assignmentId)).length;
-  return '<section class="rv-manage" aria-labelledby="rv-manage-title"><h3 id="rv-manage-title">Open questions: ' + e(who?.displayName || '') + '</h3>' +
+  return '<section class="rv-manage" aria-labelledby="rv-manage-title"><h3 id="rv-manage-title" tabindex="-1">Open questions: ' + e(who?.displayName || '') + '</h3>' +
     '<p class="muted">Not answered yet. Withdrawn questions leave the reviewer’s list and can be assigned to someone else. Answered questions cannot be withdrawn.</p>' +
     '<div class="rv-filters"><label>Subject <select data-rv-mfilter="subject">' + opt('', 'All', m.subject ?? '') + subjects.map((x) => opt(x, x, m.subject)).join('') + '</select></label>' +
     '<label>Image <select data-rv-mfilter="image">' + opt('', 'With or without', m.image ?? '') + opt('with', 'With image', m.image) + opt('without', 'Without image', m.image) + '</select></label>' +
@@ -250,10 +250,11 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
   const activeFilter = () => { const f = {}; for (const [k, v] of Object.entries(state.filter)) if (v !== '' && v !== false && v != null) f[k] = v; return Object.keys(f).length ? f : null; };
   if (categories) categories().then((c) => { state.categories = c; render(); }, () => {});
   async function openManage(userId) {
-    state.manage = { userId, items: null, selected: [], subject: '', image: '' }; render();
+    state.manage = { userId, items: null, selected: [], subject: '', image: '' };
+    render(() => root.querySelector('.rv-manage [role="status"]'));
     try { const r = await openAssignments(userId); if (state.manage?.userId === userId) state.manage.items = r.items || []; }
     catch (err) { state.manage = null; state.message = 'Could not load open questions (' + (err?.code || 'error') + ').'; }
-    render();
+    render(() => root.querySelector('#rv-manage-title'));
   }
   const focusAttrs = ['data-rv-view', 'data-rv-queue', 'data-rv-overdue-item', 'data-rv-filter', 'data-rv-due', 'data-rv-limit',
     'data-rv-to-pick', 'data-rv-preview', 'data-rv-assign', 'data-rv-manage', 'data-rv-mfilter', 'data-rv-mpick', 'data-rv-mall',
