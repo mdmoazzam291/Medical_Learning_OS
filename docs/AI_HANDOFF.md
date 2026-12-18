@@ -1,6 +1,13 @@
 # AI handoff — current state
 
-Checked: 2026-12-16T11:05Z. Full history up to this date: [archive/AI_HANDOFF-through-2026-11-17.md](archive/AI_HANDOFF-through-2026-11-17.md) (read only when an older decision is needed). Always verify live `main`, open PRs and production before acting; this file is a snapshot.
+Checked: 2026-12-18T15:56Z. Full history up to 2026-12-16: the sections below. Always verify live `main`, open PRs and production before acting; this file is a snapshot.
+
+## Active task — reviewer workstation visual loop (2026-12-18, Grok)
+- Checked 2026-12-18T15:56Z. Owner asked for a second autonomous visual pass on the normal reviewer page and Admin Review Desk. Branch `visual/reviewer-workstation-1` from `main` `b373401`. Draft PR [#661](https://github.com/mdmoazzam291/Medical_Learning_OS/pull/661). Not merged. Not deployed.
+- Code commit `94cd1d4` (after `daa42c9` and `69d40bc`). Same-question redraws keep focus, scroll, typed fields and a loaded image. A new assignment moves focus to the stem and does not restore the previous control. Save is `disabled` while busy and the in-flight ids are captured before the request. History filters use outcome and matched, which the history payload already has. The card face says "matched the key". Manage is in normal flow under 1100px and beside the roster from 1100px.
+- Verified: `node --test` on reviewer-view, reviewers-admin, admin-review-desk, reviewer-invites and css-health-ratchet: pass. `scripts/reviewer-workstation-browser-check.js` with Playwright 1.56.1 passed (fictional fixtures; focus, one image fetch, failed save, single submit, history filter, overflow at 375/393/430/768/820/1024/1180/1440, sage and lavender, light and dark, glass and solid, Manage placement). Not run: full `npm test`, `npm run check`, axe, a signed-in production session, a real phone, the on-screen keyboard. The browser script is not in CI (a workflow edit needs the owner's go-ahead).
+- Do not touch draft #659 (`design/nmc-foundation-stage1`). No other open pull request edits these reviewer files.
+- Exact next action: owner reviews draft #661. Do not merge. Next engineering step, only if asked: run axe against the synthetic reviewer fixture. Merge still needs the owner's go-ahead naming this pull request.
 
 ## Owner standing instructions
 - **No-git rule (from 2026-11-25) lifted for landing the NMC work** on the owner's go-ahead 2026-12-03 18:27 IST ("Ok do recommend work if safe"): commit, push and a PR only; merging and deploying still need the owner. Checkpoint `54cb4eb` on `feat/nmc-prerequisite-phase-review`; landing branch `feat/nmc-foundation-landing` merges it into `main` `1a7e9ce`. Registry @38 (3,096 objectives, 1,730 concepts). Split identities accepted in production before the 28 Nov D1 copy: Surgery 74, Paediatrics 30, Medicine/OBG/Microbiology/Psychiatry/Community 47, round-2 29, Anaesthesiology 6.

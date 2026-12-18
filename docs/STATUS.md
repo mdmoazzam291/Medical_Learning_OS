@@ -9,6 +9,10 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-18 — Reviewer workstation, interaction pass (draft #661)
+- Code commit `94cd1d4` on `visual/reviewer-workstation-1` (draft PR #661, not merged, not deployed). Same-question redraws keep focus, scroll, typed text and a loaded image. A new question moves to the stem. Save cannot be sent twice while the request is in flight. History filters use fields the history payload already has. Manage no longer covers the roster on a phone. Counts stay counts; the card face says "matched the key".
+- Verified locally: reviewer, desk and CSS-health tests passed; a synthetic Chromium check passed at eight widths and both palettes in light and dark. Not verified: full `npm test`, axe, a signed-in device, the on-screen keyboard. The new browser script is not in CI.
+
 ## 2026-12-16 — Admin Review Desk (feature branch)
 - Code commit `d68cc03` on `feat/admin-review-desk`. Queue-first reviewer workspace, responsive overdue detail and assignment panel, preserved blind-review and approval rules. Not merged or deployed.
 
