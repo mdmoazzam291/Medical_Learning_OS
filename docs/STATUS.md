@@ -9,6 +9,10 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-19 — Reviewer reliability and state isolation (draft #661)
+- Code commit `c84dfd8` on `visual/reviewer-workstation-1` (draft PR #661, not merged, not deployed). Saves stay locked until the queue refresh finishes. Drafts stay with the same user, assignment, and question version. A stale Manage response cannot close a newer panel. Under 900px the tab row sits outside the scrollport, so it cannot cover Clear and Agreement stays reachable. Counts stay counts. The key stays hidden until the answer is saved.
+- Verified locally: `npm test` 2,253 pass, 0 fail, 49 skipped; `npm run check`; Chromium workstation script and loop3 (axe 23 states, 0 serious or critical). Not verified: WebKit (missing GTK and GStreamer libraries), a screen reader, a physical phone, the on-screen keyboard, a device safe-area inset. The browser scripts are not in CI.
+
 ## 2026-12-18 — Reviewer workstation, phone bar clear (draft #661)
 - Code commit `200860b` on `visual/reviewer-workstation-1` (draft PR #661, not merged, not deployed). Under 900px the question scrolls inside the page and the save bar is placed with `top`, so Can't judge is not under the bar at scroll 0. A failed image is not requested again. A stale or closed assignment reloads the queue. Other save errors keep the unsaved choice. Counts stay counts.
 - Verified locally after those files: `npm test` 2,244 pass, 0 fail, 49 skipped; `npm run check`; reviewer-view and CSS-health tests; a synthetic Chromium check at eight widths and both palettes; axe on 23 synthetic reviewer and desk states, 0 serious or critical. Not verified: WebKit, a screen reader, a physical phone, the on-screen keyboard, a device safe-area inset. The new browser script is not in CI.
