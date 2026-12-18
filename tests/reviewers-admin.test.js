@@ -38,7 +38,7 @@ test('ADR-250/251: reviewer cards escape names and show actions, metrics, pipeli
   assert.match(html, /Assign 6<\/button>/);
   assert.match(html, /6 new · 2 to every reviewer · Dr &lt;A&gt; 4, Dr B 4 · 1 edited/);
   assert.match(html, /With reviewers<\/span><strong>5/);
-  assert.match(html, /Spot-check agreements \(1\)/);
+  assert.match(html, /<details class="rv-spot" open><summary>Spot-check agreements \(1\)/);
   assert.match(html, /AI said the key is right<\/th><td>3<\/td><td>1<\/td><td>0<\/td><td>1/);
   assert.doesNotMatch(html, /style=/, 'no inline styles (CSP)');
   assert.match(reviewersAdminMarkup({ reviewers: [] }), /Add your first reviewer/);
@@ -72,6 +72,8 @@ test('ADR-252: reviewer card shows level, away, timing; overdue work can be exte
   assert.match(html, /<select data-rv-level="u1"><option>L1<\/option><option selected>L2/);
   assert.match(html, /data-rv-change="extend" data-rv-assignment="9"/);
   assert.match(html, /data-rv-to="9"><option value="u2">Dr B<\/option><\/select>/, 'reassign offers only other active reviewers');
+  assert.match(html, /<details class="rv-spot"><summary>Spot-check agreements \(0\)/);
+  assert.doesNotMatch(html, /<details class="rv-spot" open>/, 'an empty sample stays closed');
 });
 
 test('ADR-254: category filters for assigning, bulk manage panel, categories view', async () => {

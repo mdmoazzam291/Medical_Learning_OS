@@ -1,7 +1,8 @@
 // ADR-249/ADR-251: Founding Reviewer page (view and behaviour; reviewer.js boots it). A reviewer answers each assigned
 // recalled question before the key is shown; on a mismatch they record "I was wrong", "The key is wrong" or "Unsure"
 // with a source. The server never sends the key before the answer is saved. Reviewers cannot release, edit questions
-// or see learner data. Tabs: To review, History (what the owner decided), Agreement.
+// or see learner data. Tabs: To review and History (what the owner decided). The saved agreement
+// is a text button, not a third tab. The first visit is still the full agreement step.
 // ADR-252: can't judge, source in parts, explanation rating, away-until.
 import { skeleton } from './learner-states.js';
 
@@ -213,7 +214,14 @@ function summaryMarkup(q) {
     '<progress class="rv-progress" max="' + Math.max(1, total) + '" value="' + e(q.done) + '" aria-label="' + e(q.done + ' of ' + total + ' done') + '"></progress>';
 }
 
-const TABS = [['work', 'To review'], ['history', 'History'], ['agreement', 'Agreement']];
+const WORK_TABS = [['work', 'To review'], ['history', 'History']];
+function tabsMarkup(st) {
+  return '<nav class="rv-tabs" aria-label="Reviewer sections">' + WORK_TABS.map(([id, t]) => '<button type="button" data-tab="' + id + '"' + (st.tab === id ? ' aria-current="page"' : '') + '>' + t + '</button>').join('') + '</nav>';
+}
+// The agreement is not a review task. It stays reachable, including while that section is open, so a tab change can focus it.
+function agreementLink(st) {
+  return '<p class="rv-agreement-link"><button type="button" class="text-button" data-tab="agreement"' + (st.tab === 'agreement' ? ' aria-current="page"' : '') + '>Your agreement</button></p>';
+}
 export function pageMarkup(st, signInHref = '/web/account.html') {
   const title = '<h1>Review questions</h1>';
   // The tab row stays outside the scrollport. A sticky row inside it covers the
@@ -226,8 +234,9 @@ export function pageMarkup(st, signInHref = '/web/account.html') {
   if (st.phase === 'not-reviewer') return scroll('<div class="state-block state-block-empty"><h2>This account is not a reviewer</h2><p>If you were invited, check that you signed in with the email you gave the owner. Otherwise, ask the owner to add this account.</p></div>');
   if (st.phase === 'agree') return scroll(agreementMarkup());
   if (st.phase === 'error') return scroll('<div class="state-block state-block-error" role="alert"><h2>Could not load</h2><p>' + e(st.error) + '. Check your connection.</p><p><button type="button" class="secondary" data-retry>Try again</button></p></div>');
-  const tabs = '<nav class="rv-tabs" aria-label="Reviewer sections">' + TABS.map(([id, t]) => '<button type="button" data-tab="' + id + '"' + (st.tab === id ? ' aria-current="page"' : '') + '>' + t + '</button>').join('') + '</nav>';
-  const frame = (inner) => title + tabs + '<div class="reviewer-page">' + inner + '</div>';
+  const tabs = tabsMarkup(st);
+  // The agreement link sits with the tabs, outside the scrollport, so a long history cannot carry it away.
+  const frame = (inner) => title + tabs + agreementLink(st) + '<div class="reviewer-page">' + inner + '</div>';
   const message = st.message ? '<p role="status" class="rv-message">' + e(st.message) + '</p>' : '';
   if (st.tab === 'history') return frame(message + historyMarkup(st.history ? { ...st.history, filter: st.historyFilter || st.history.filter } : st.history));
   if (st.tab === 'agreement') return frame(agreementMarkup({ readOnly: true, consentName: st.me?.consentName, consentCertificate: st.me?.consentCertificate }));

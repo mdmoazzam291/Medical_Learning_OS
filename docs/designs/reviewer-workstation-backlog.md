@@ -12,12 +12,15 @@ Proposal only. Nothing here is authorised to change a schema, an API, or the NMC
 
 ## Still presentation, not started
 
-- Keep the Agreement text off the three-tab row without removing the agreement step.
-- Spot-check open when the list is non-empty.
 - Sort the roster by overdue and flagged counts. Confirm no test locks today's order first.
-- Stack the AI comparison on a phone and rename "Agreed" only if the tests that lock that header are updated in the same change. The table already scrolls sideways.
+- The intake comparison is a seven-column table. It already scrolls sideways. Stacking it with `display:block` would drop the table semantics, so it stays a table. Renaming "Agreed" still needs the tests that lock that header updated in the same change.
 - Page history if the payload grows. There is no paging field today; filtering the loaded rows is the limit.
 - Wire `scripts/reviewer-workstation-browser-check.js` and `scripts/reviewer-loop3-check.js` into CI. A workflow edit needs the owner's go-ahead. Axe itself was run locally on a synthetic fixture (see the skills). That run is not a CI gate.
+
+## Done as presentation
+
+- The saved agreement is no longer a third tab. To review and History stay. "Your agreement" is a text button. The first-visit agreement step is unchanged.
+- Spot-check is open when the sample has rows, and closed when it is empty.
 
 ## Observed and left in place
 

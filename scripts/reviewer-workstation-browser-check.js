@@ -119,9 +119,10 @@ try {
   assert.equal(await page.locator('[data-history-outcome]').evaluate((node) => node === document.activeElement), true, 'the history filter keeps focus');
   assert.equal(await page.locator('text=Kept fictional stem').count(), 0);
   assert.equal(await page.locator('text=Waiting fictional stem').count(), 1);
+  const beforeAgreement = await page.locator('[data-tab="agreement"]').boundingBox();
   await page.evaluate(() => { const port = document.querySelector('.reviewer-page'); port.scrollTop = port.scrollHeight; });
   const agreement = await page.locator('[data-tab="agreement"]').boundingBox();
-  assert.ok(agreement && agreement.y >= 0 && agreement.y < 140, 'Agreement stays on screen while a long history is scrolled');
+  assert.ok(agreement && beforeAgreement && Math.abs(agreement.y - beforeAgreement.y) < 1 && agreement.y >= 0 && agreement.y < 280, 'Agreement stays on screen while a long history is scrolled: ' + JSON.stringify({ before: beforeAgreement, after: agreement }));
   assert.deepEqual(errors, []);
   await page.close();
 

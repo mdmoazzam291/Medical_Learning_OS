@@ -6,6 +6,7 @@ The normal reviewer page is `web/reviewer.html` plus `web/reviewer-view.js`. The
 
 - One question. The stem is the heading (`h2#rv-stem`). The mismatch title is an `h3`.
 - Options are keys 1–N before the key is shown. After the key, the mismatch screen uses those same numbers. History rows have no options array, so they still show the option id.
+- The work tabs are To review and History. The saved agreement is a text button under the question, not a third tab. The first visit is still the full agreement step, with no tabs.
 - Source fields render only after a verdict. "The key is wrong" and "Unsure" still require a source. "I was wrong" may leave it blank.
 - The explanation opens with its Clear / Unclear rating inside it. The reviewer can close it; that choice survives a same-question redraw.
 - Save is actually `disabled` until the answer or verdict is complete, and while a save is in flight. Capture the ids and text before the request.
@@ -27,6 +28,7 @@ The normal reviewer page is `web/reviewer.html` plus `web/reviewer-view.js`. The
 ## Admin desk
 
 - Needs you is a count. Do not invent the question list.
+- Spot-check starts open when the sample has rows, and closed when it does not. The intake comparison stays a table that scrolls sideways. Do not turn that table into blocks; that drops the table semantics.
 - The card face repeats counts, including "matched the key", and the details string stays.
 - Manage sits in normal flow under 1100px and in a side column from 1100px, only while the panel is open, so a closed roster is one column. It is sticky only inside `#rv-roster` at that width. The list (`.rv-manage-list`) is the scroller, not the panel.
 - Opening Manage moves focus to its heading. The assign drawer already restores its own focus.
