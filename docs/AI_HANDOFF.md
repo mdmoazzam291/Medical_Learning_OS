@@ -2,7 +2,13 @@
 
 Checked: 2026-12-19T00:00Z. Full history up to 2026-12-16: the sections below. Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
-## Active task — reviewer section priority (2026-12-19, Grok)
+## Active task — reviewer phone reading area (2026-12-19, ChatGPT)
+- Owner's physical iPhone capture showed a small question scrollport while the reviewer title, tabs and agreement stayed pinned between the global navigation and Save. #661 and #662 are merged; base `a1feb8f`. New branch `fix/reviewer-phone-reading-space`, code commit `5e81644`. No production changes, no schema/API/permission changes, no Stage A/B work or draft #659 changes. Do not merge or deploy without owner approval.
+- Move reviewer title, section tabs and saved agreement into the existing single scrollport; tabs are non-sticky below 900px. Remove shell vertical padding on those widths and reserve the fixed Save dock only when present; phone tab bar reservation applies below 600px only. Existing focus/scroll, save lock and blind-answer behavior unchanged. The agreement is still reachable by scrolling to the top.
+- Unit validation: 8/8 reviewer-view tests passed using fetched main files plus the change. Expanded synthetic browser script includes global header, breadcrumb and tab bar at 375×667, 393×700, 430×800, asserts ≥50% of browser viewport for the port, no Save overlap, and scrolling section chrome. Browser test could not launch locally: installed Chromium wrapper has no /usr/lib/chromium/chromium, Playwright browser cache absent. Full npm test/check and axe/WebKit/device validation not run here.
+- Exact next step: verify the branch PR's CI, run both reviewer browser scripts with an installed Chromium, then reproduce the physical iPhone recording with the preview; also test mismatch source entry, history, agreement, keyboard and Safari. Keep draft until passed. No real questions or recording committed.
+
+## Historical task — reviewer section priority (2026-12-19, Grok)
 - #661 was squash-merged to `main` as `f192214` (same tree as `a9643d8`). This branch is rebased onto that commit. Agreement commit `e578476`. Not merged. Not deployed. The only change from `main` is the agreement control: To review and History are the tabs, and "Your agreement" is a text button outside `.reviewer-page`. Spot-check, the image cache, history reads, and the save lock are the copies already on `main`, not a second copy. No file from draft #659.
 - Verified on this rebase, before this note: `npm test` 2,262 pass, 0 fail, 49 skipped. `npm run check` passed. Both Chromium reviewer scripts passed (loop3: axe 23 states, 0 serious or critical). Not run: WebKit, a screen reader, a physical phone, the on-screen keyboard, a device safe-area inset.
 - Do not merge #662 until the owner names it. Do not touch draft #659.
