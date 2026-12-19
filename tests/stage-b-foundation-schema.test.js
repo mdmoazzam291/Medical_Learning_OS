@@ -149,3 +149,65 @@ test('append-only protections and point plan use indexed membership', t => {
   assert.match(plan, /s1_reference_member/);
   assert.doesNotMatch(plan, /SCAN m(?:\s|$)/);
 });
+
+test('context identity rejects alternate byte spellings including escaped NUL', t => {
+  const { raw: db } = open(t);
+  ref(db); link(db, { context: '["adult"]' }); publish(db);
+  const invalid = [
+    '["\\u0061\\u0064\\u0075\\u006c\\u0074"]', '["ad\\u0075lt"]', '["adult\\u0000hidden"]',
+    '["adult\\\\hidden"]', '["adult\0hidden"]', '["adult"]\0',
+  ];
+  const accepted = invalid.filter((context, i) => {
+    try { link(db, { id: 'alternate-' + i, context }); return true; } catch { return false; }
+  });
+  assert.deepEqual(accepted, []);
+  assert.equal(count(db, 's1_active_link'), 1);
+});
+test('context JSON is compact and has sorted, unique, bounded ASCII tags', t => {
+  const { raw: db } = open(t);
+  ref(db);
+  const invalid = [' []', '[ ]', '["a", "b"]', '["a","a"]', '["b","a"]', '[null]', 'null', '[true]', '[1]', '[{}]', '[[]]', '[""]', '["unknown"]', '["Adult"]', '["é"]', '["e\u0301"]', '["ａ"]'];
+  for (const context of invalid) assert.throws(() => link(db, { context }), context);
+  link(db, { context: '[]' });
+  link(db, { id: 'tag-48', context: JSON.stringify(['a'.repeat(48)]) });
+  assert.throws(() => link(db, { id: 'tag-49', context: JSON.stringify(['a'.repeat(49)]) }));
+  const tags = Array.from({ length: 16 }, (_, i) => String.fromCharCode(97 + i));
+  const atLimit = tags.map((c, i) => c.repeat(i < 14 ? 48 : i === 14 ? 46 : 1));
+  assert.equal(JSON.stringify(atLimit).length, 768);
+  link(db, { id: 'limits', context: JSON.stringify(atLimit) });
+  atLimit[15] = 'pp';
+  assert.equal(JSON.stringify(atLimit).length, 769);
+  assert.throws(() => link(db, { id: 'over-length', context: JSON.stringify(atLimit) }));
+  assert.throws(() => link(db, { id: 'over-count', context: JSON.stringify([...tags, 'q']) }));
+});
+test('exact concept, aspect, task code and evidence channel cannot alias', t => {
+  const { raw: db } = open(t);
+  ref(db);
+  for (const concept of ['C', 'c ', 'c\0hidden', 'ｃ']) assert.throws(() => link(db, { concept }));
+  for (const aspect of ['Mechanism', 'mechanism ', 'mechanism\0hidden']) assert.throws(() => link(db, { aspect }));
+  for (const channel of ['MCQ', 'mcq ', 'mcq\0hidden']) assert.throws(() => link(db, { channel }));
+  const invalid = ['Mechanism', 'mechanism ', 'unknown', 'méchanism', 'mechanism\0hidden', 'mechanism\0'];
+  const accepted = invalid.filter((task, i) => {
+    try { link(db, { id: 'task-alt-' + i, task }); return true; } catch { return false; }
+  });
+  assert.deepEqual(accepted, []);
+  link(db); link(db, { id: 'skill-evidence', channel: 'observed' });
+  assert.equal(db.prepare('SELECT count(DISTINCT task_id) AS n FROM s1_link').get().n, 2);
+});
+test('canonical contexts deduplicate across views but separate distinct demands', t => {
+  const { raw: db } = open(t);
+  ref(db); ref(db, 'path-r', 'pathology');
+  for (const fields of [
+    { id: 'phys', context: '["adult"]' },
+    { id: 'path', r: 'path-r', context: '["adult"]' },
+    { id: 'phys-other-context', context: '["child"]' },
+    { id: 'path-other-task', r: 'path-r', task: 'investigation', context: '["adult"]' },
+  ]) { link(db, fields); publish(db, fields.id); }
+  link(db, { id: 'duplicate-plain', context: '["adult"]' });
+  assert.throws(() => publish(db, 'duplicate-plain'), /s1_link_ineligible_or_duplicate/);
+  const bySubject = db.prepare('SELECT subject_id, COUNT(DISTINCT task_id) AS n FROM s1_eligible_task GROUP BY subject_id ORDER BY subject_id').all();
+  assert.deepEqual(bySubject.map(({ subject_id, n }) => [subject_id, n]), [['pathology', 2], ['physiology', 2]]);
+  const union = db.prepare("SELECT COUNT(DISTINCT task_id) AS n FROM s1_eligible_task WHERE subject_id IN ('physiology','pathology')").get().n;
+  const integrated = db.prepare("SELECT COUNT(DISTINCT task_id) AS n FROM s1_eligible_task WHERE concept_id='c'").get().n;
+  assert.equal(union, 3); assert.equal(integrated, union);
+});

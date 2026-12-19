@@ -9,6 +9,11 @@ A stable placement ID and revision carry scoped NMC provenance. A task ID is the
 
 Source split/merge/withdrawal records remain intact. Indexed membership is generated in the same statement, removing the prior per-reference scan of all unrelated changes. Lifecycle versions do not fall back to an older publication following withdrawal. Item bindings compare bounded private semantic material, so even a same-version stem/options/key edit can suspend structural eligibility. Projected reads do not return this material. An old binding or a restored current row is not a valid assessment-delivery token. Prospective delivery enforcement remains separately gated.
 
+## Task identity correction (PR #664)
+The insertion constraints reject equivalent escaped JSON spellings, raw NULs in context, and embedded NULs in task codes. Context remains a compact JSON array of sorted, unique, restricted ASCII tags. Existing valid identities, limits, task key formula, and subject placements are unchanged. Distinct contexts and evidence channels remain distinct. Consumers must count distinct task IDs after filtering the scope, not sum subject totals.
+
+The pre-correction regressions reproduced both the context alias and the embedded-NUL task-code bug. The original SQL and reproductions are retained privately. Corrected draft SQL SHA-256: `fe525137ed6ba17336dd793765799fa93df8f3a90dc2ef4bfabddff03abefd47`. Hosted D1 rehearsal and delivery authority are separate gates.
+
 ## Deferred extension points
 - Recalled PYQs and multiple exam appearances: retain canonical item/version identity; link reviewed appearances through existing exam evidence rather than forking tasks or attempts. Keep the current narrow admission policy until each provenance and scoring path is reviewed.
 - Images, audio, video and interactive items: later versioned material manifest should include reviewed asset identities and any format-dependent response rules. Current draft excludes multimedia binding, not catalogue storage.

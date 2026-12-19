@@ -60,8 +60,9 @@ CREATE TABLE s1_link (
  reference_id TEXT NOT NULL REFERENCES s1_reference(id),
  concept_id TEXT NOT NULL REFERENCES catalog_concepts(concept_id),
  aspect TEXT NOT NULL CHECK(aspect IN ('normal','cause','mechanism','features','tests','treatment','prevention','complications','skill','law','professional')),
- task_code TEXT NOT NULL CHECK(length(task_code) BETWEEN 1 AND 96 AND task_code NOT GLOB '*[^a-z0-9_-]*' AND task_code GLOB '[a-z]*' AND task_code<>'unknown'),
- context TEXT NOT NULL CHECK(length(context)<=768 AND json_valid(context) AND json_type(context)='array' AND json_array_length(context)<=16 AND context=json(context)),
+ task_code TEXT NOT NULL CHECK(length(task_code) BETWEEN 1 AND 96 AND task_code NOT GLOB '*[^a-z0-9_-]*' AND task_code GLOB '[a-z]*' AND task_code<>'unknown' AND instr(task_code,char(0))=0),
+ -- ASCII slugs never need JSON escapes. Reject alternate byte spellings and raw NUL before forming task_id.
+ context TEXT NOT NULL CHECK(length(context)<=768 AND instr(context,char(92))=0 AND instr(context,char(0))=0 AND json_valid(context) AND json_type(context)='array' AND json_array_length(context)<=16 AND context=json(context)),
  channel TEXT NOT NULL CHECK(channel IN ('mcq','observed')),
  basis TEXT NOT NULL CHECK(basis IN ('named','implied')),
  author TEXT NOT NULL CHECK(length(trim(author))>0),
