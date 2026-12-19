@@ -3,9 +3,9 @@
 Checked: 2026-12-19T00:00Z. Full history up to 2026-12-16: the sections below. Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
 ## Active task — reviewer section priority (2026-12-19, Grok)
-- Draft [#662](https://github.com/mdmoazzam291/Medical_Learning_OS/pull/662) is rebased onto `visual/reviewer-workstation-1` at `a9643d8`. Agreement commit `f3ee084`. Not merged. Not deployed. To review and History are the only section tabs. "Your agreement" is a text button in the chrome, outside `.reviewer-page`, so a long history cannot scroll it away. The first-visit agreement step is unchanged. Spot-check still opens when the sample has rows and the reviewer has not collapsed it; a collapse is remembered. The intake comparison stays a scrolling table. The image cache, history reads, and save lock from `20153c3` stay.
-- Verified on this rebase: reviewer, desk, and CSS-health tests passed, and both Chromium reviewer scripts passed (axe 23 states, 0 serious or critical). Not re-run on this rebase: full `npm test` (it passed on `20153c3`), WebKit, a screen reader, a physical phone.
-- Do not fold this into #661. Retarget #662 to `main` only after #661 merges. Do not merge either. Do not touch draft #659.
+- #661 was squash-merged to `main` as `f192214` (same tree as `a9643d8`). This branch is rebased onto that commit. Agreement commit `e578476`. Not merged. Not deployed. The only change from `main` is the agreement control: To review and History are the tabs, and "Your agreement" is a text button outside `.reviewer-page`. Spot-check, the image cache, history reads, and the save lock are the copies already on `main`, not a second copy. No file from draft #659.
+- Verified on this rebase, before this note: `npm test` 2,262 pass, 0 fail, 49 skipped. `npm run check` passed. Both Chromium reviewer scripts passed (loop3: axe 23 states, 0 serious or critical). Not run: WebKit, a screen reader, a physical phone, the on-screen keyboard, a device safe-area inset.
+- Do not merge #662 until the owner names it. Do not touch draft #659.
 
 ## Active task — reviewer reliability closure (2026-12-19, Grok)
 - Checked 2026-12-19. Owner asked for the remaining state-isolation holes on draft PR #661 only. Branch `visual/reviewer-workstation-1`. Code commit `20153c3` (after `c84dfd8`). Draft PR [#661](https://github.com/mdmoazzam291/Medical_Learning_OS/pull/661). Not merged. Not deployed. Not marked ready for review. No third implementation pull request. No CI workflow edit. Draft #659 was not touched.
