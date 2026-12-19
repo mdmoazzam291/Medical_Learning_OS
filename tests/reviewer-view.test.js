@@ -35,11 +35,16 @@ test('ADR-251: page tabs, empty state, history outcomes and the account menu lin
   const queue = { done: 3, open: 0, doneThisWeek: 2, nextDueAt: null, sources: [], items: [] };
   const work = pageMarkup({ phase: 'work', tab: 'work', queue });
   assert.match(work, /data-tab="work" aria-current="page">To review/);
+  const nav = work.match(/<nav class="rv-tabs"[^>]*>[\s\S]*?<\/nav>/)[0];
+  assert.doesNotMatch(nav, /agreement/i, 'the saved agreement is not a third tab');
+  assert.match(work, /class="text-button" data-tab="agreement">Your agreement/);
+  assert.doesNotMatch(pageMarkup({ phase: 'agree' }), /rv-tabs/, 'the first agreement step has no section tabs');
   assert.match(work, /<b>3<\/b> of 3 done · 2 this week/);
   assert.match(work, /All done for now/);
   assert.match(pageMarkup({ phase: 'loading' }), /data-skeleton/);
   assert.match(pageMarkup({ phase: 'agree' }), /data-agree/);
   const agreement = pageMarkup({ phase: 'work', tab: 'agreement', queue, me: { consentName: true, consentCertificate: false } });
+  assert.match(agreement, /data-tab="agreement" aria-current="page">Your agreement/);
   assert.match(agreement, /your name may be shown[\s\S]*no certificate/);
   assert.match(agreement, /invisible mark linked to your account/);
   const h = historyMarkup({ items: [{ label: 'T', answeredAt: '2026-12-15T00:00:00Z', stem: 'S', chosenOptionId: 'b', chosenText: 'Beta', answerOptionId: 'a', answerText: 'Alpha', matched: false, verdict: 'key_wrong', source: 'Miller', outcome: 'key_kept', ownerNote: 'Checked <it>' }] });

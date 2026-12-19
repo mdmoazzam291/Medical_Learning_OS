@@ -268,7 +268,7 @@ try {
     await themed.close();
     const desk = await open(deskHtml(attrs), name.endsWith('dark') ? { width: 1180, height: 800 } : phone, { colorScheme: scheme });
     await desk.getByRole('heading', { name: 'Needs you' }).waitFor();
-    await desk.locator('.rv-spot summary').click();
+    if (!(await desk.locator('.rv-spot').evaluate((el) => el.open))) throw new Error('a non-empty spot-check should start open');
     await axe(desk, 'desk-queue-spot-' + name, name.endsWith('dark') ? '1180x800' : '393x852');
     await desk.locator('[data-rv-view="reviewers"]').click();
     await desk.locator('.rv-face').first().waitFor();
