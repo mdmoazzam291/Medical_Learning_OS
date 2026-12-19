@@ -256,14 +256,17 @@ test('a late Manage failure cannot close the reviewer opened next, and a collaps
   assert.match(root.html, /Reviewer B open question/);
 });
 
-test('reviewer tabs sit outside the scrollport so a sticky row cannot cover Clear', () => {
+test('reviewer chrome scrolls with the question and non-sticky tabs cannot cover Clear on phones', () => {
   const html = pageMarkup({ phase: 'work', tab: 'work', queue: queueOf(verdict), verdict: 'unsure', me: {} });
   const tabsAt = html.indexOf('class="rv-tabs"');
   const portAt = html.indexOf('<div class="reviewer-page">');
-  assert.ok(tabsAt > 0 && portAt > tabsAt, 'tabs precede the scrollport');
-  assert.equal(html.slice(portAt).includes('rv-tabs'), false);
+  const stemAt = html.indexOf('id="rv-stem"');
+  assert.ok(portAt === 0 && tabsAt > portAt && stemAt > tabsAt, 'question and reviewer navigation share the scrollport');
+  assert.match(html, /^<div class="reviewer-page"><h1>Review questions<\/h1>/);
+  assert.ok(html.indexOf('class="rv-agreement-link"') > tabsAt && html.indexOf('class="rv-agreement-link"') < stemAt);
   const css = readFileSync(new URL('../web/ui-foundation.css', import.meta.url), 'utf8');
-  assert.match(css, /\.reviewer-shell>\.rv-tabs\{position:static/);
+  assert.match(css, /\.reviewer-page \.rv-tabs\{position:static;z-index:auto\}/);
+  assert.match(css, /\.reviewer-shell>\.reviewer-page\{[^}]*overflow:auto/);
   assert.match(css, /\.rv-option input,\.rv-verdict input\{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;pointer-events:none\}/);
 });
 
