@@ -1115,6 +1115,9 @@
   "cloudflare/d1-content/0022_recalled_reviewer_invites.sql": [
     "cloudflare"
   ],
+  "cloudflare/d1-content/0023_stage1_foundation.sql": [
+    "cloudflare"
+  ],
   "scripts/layout-browser-check.js": [
     "supabase"
   ],
