@@ -9,6 +9,10 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-19 — Reviewer phone reading-area regression (draft candidate)
+- Owner recording confirms the question scrolls in a small window. Branch `fix/reviewer-phone-reading-space`, code `5e81644`, base `a1feb8f`: reviewer title/tabs/agreement now scroll in the existing port, Save dock stays accessible, inactive stages no longer reserve Save space. 8 reviewer-view tests pass; new full-chrome browser regression not run because Chromium executable is missing. Await reviewer-specific browser and physical iPhone verification. No merge/deploy or Stage A/B change.
+- CI run 50439683137: generic browser job passed, full test job failed only the old tab-placement assertion; corrected it without dropping the non-sticky safety check. 26/26 targeted tests now pass locally; fresh full CI pending.
+
 ## 2026-12-19 — Reviewer sections: agreement off the tab row (draft #662)
 - Rebased onto `main` `f192214` after #661's squash merge. Agreement commit `e578476` on `visual/reviewer-section-priority`. Not merged, not deployed. The diff from `main` is only the agreement control. To review and History are the only tabs. Your agreement is a button outside the phone scrollport. Spot-check and the save lock stay as they are on `main`. Draft #659 was not touched.
 - Verified on this rebase: `npm test` 2,262 pass, 0 fail, 49 skipped; `npm run check`; both Chromium reviewer scripts (loop3 axe 23 states, 0 serious or critical). Not verified: WebKit, a screen reader, a physical phone.

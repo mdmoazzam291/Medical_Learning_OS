@@ -224,9 +224,8 @@ function agreementLink(st) {
 }
 export function pageMarkup(st, signInHref = '/web/account.html') {
   const title = '<h1>Review questions</h1>';
-  // The tab row stays outside the scrollport. A sticky row inside it covers the
-  // explanation rating after a lower verdict is scrolled into view (WCAG 2.5.8).
-  const scroll = (inner) => title + '<div class="reviewer-page">' + inner + '</div>';
+  // The title and non-sticky section controls share the question scrollport on phones.
+  const scroll = (inner) => '<div class="reviewer-page">' + title + inner + '</div>';
   if (st.phase === 'loading') return scroll(skeleton('question', 'Loading your questions'));
   if (st.phase === 'signed-out') return scroll('<div class="state-block state-block-empty"><h2>Sign in to review</h2><p>Use the account you gave the owner.</p><p><a class="button" href="' + e(signInHref) + '">Sign in</a></p></div>');
   // ADR-255: an invite for this account's email waits only for the email to be confirmed.
@@ -235,8 +234,7 @@ export function pageMarkup(st, signInHref = '/web/account.html') {
   if (st.phase === 'agree') return scroll(agreementMarkup());
   if (st.phase === 'error') return scroll('<div class="state-block state-block-error" role="alert"><h2>Could not load</h2><p>' + e(st.error) + '. Check your connection.</p><p><button type="button" class="secondary" data-retry>Try again</button></p></div>');
   const tabs = tabsMarkup(st);
-  // The agreement link sits with the tabs, outside the scrollport, so a long history cannot carry it away.
-  const frame = (inner) => title + tabs + agreementLink(st) + '<div class="reviewer-page">' + inner + '</div>';
+  const frame = (inner) => scroll(tabs + agreementLink(st) + inner);
   const message = st.message ? '<p role="status" class="rv-message">' + e(st.message) + '</p>' : '';
   if (st.tab === 'history') return frame(message + historyMarkup(st.history ? { ...st.history, filter: st.historyFilter || st.history.filter } : st.history));
   if (st.tab === 'agreement') return frame(agreementMarkup({ readOnly: true, consentName: st.me?.consentName, consentCertificate: st.me?.consentCertificate }));

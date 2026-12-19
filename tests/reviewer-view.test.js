@@ -38,6 +38,7 @@ test('ADR-251: page tabs, empty state, history outcomes and the account menu lin
   const nav = work.match(/<nav class="rv-tabs"[^>]*>[\s\S]*?<\/nav>/)[0];
   assert.doesNotMatch(nav, /agreement/i, 'the saved agreement is not a third tab');
   assert.match(work, /class="text-button" data-tab="agreement">Your agreement/);
+  assert.match(work, /^<div class="reviewer-page"><h1>Review questions<\/h1><nav class="rv-tabs"/);
   assert.doesNotMatch(pageMarkup({ phase: 'agree' }), /rv-tabs/, 'the first agreement step has no section tabs');
   assert.match(work, /<b>3<\/b> of 3 done · 2 this week/);
   assert.match(work, /All done for now/);
