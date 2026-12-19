@@ -122,7 +122,10 @@ try {
   const beforeAgreement = await page.locator('[data-tab="agreement"]').boundingBox();
   await page.evaluate(() => { const port = document.querySelector('.reviewer-page'); port.scrollTop = port.scrollHeight; });
   const agreement = await page.locator('[data-tab="agreement"]').boundingBox();
-  assert.ok(agreement && beforeAgreement && Math.abs(agreement.y - beforeAgreement.y) < 1 && agreement.y >= 0 && agreement.y < 280, 'Agreement stays on screen while a long history is scrolled: ' + JSON.stringify({ before: beforeAgreement, after: agreement }));
+  assert.ok(agreement && beforeAgreement && agreement.y < beforeAgreement.y - 40, 'Agreement scrolls with long history instead of consuming reading space');
+  await page.locator('[data-tab="agreement"]').scrollIntoViewIfNeeded();
+  await page.locator('[data-tab="agreement"]').click();
+  assert.equal(await page.locator('[data-tab="agreement"]').getAttribute('aria-current'), 'page');
   assert.deepEqual(errors, []);
   await page.close();
 
@@ -199,6 +202,29 @@ try {
   assert.ok(dock.hintOverlap < 1, 'Can\'t judge is not under the save bar when the tab bar is open');
   if (shotDir) await phone.screenshot({ path: shotDir + '/reviewer-393-tabbar.png' });
   await phone.close();
+
+  // Production-like phone chrome, including the breadcrumb missing from the original fixture.
+  for (const [width, height] of [[375, 667], [393, 700], [430, 800]]) {
+    const compact = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
+    const shellHtml = pageHtml('data-palette="sage_precision"').replace('<body>', '<body class="mlos-app" data-navigation-layout="top" data-phone-area-nav="true"><div id="mlos-navigation"><header class="mlos-header"><span>Medretica</span></header><div class="mlos-crumb"><button>Home › Today</button></div><nav class="mlos-tabbar" aria-label="App"><a href="#a">Home</a><a href="#b">Study</a><a href="#c">Library</a><a href="#d">Exams</a></nav></div>');
+    await compact.route(origin + '/__reviewer-check', (route) => route.fulfill({ contentType: 'text/html', body: shellHtml }));
+    await compact.goto(origin + '/__reviewer-check');
+    await compact.locator('#rv-stem').waitFor();
+    const layout = await compact.evaluate(() => {
+      const port = document.querySelector('.reviewer-page');
+      const bar = document.querySelector('.rv-bar').getBoundingClientRect();
+      const tabs = document.querySelector('.rv-tabs');
+      const box = port.getBoundingClientRect();
+      port.scrollTop = 0;
+      const first = tabs.getBoundingClientRect().top;
+      port.scrollTop = port.scrollHeight;
+      return { height: box.height, viewport: innerHeight, barTop: bar.top, portBottom: box.bottom, tabMove: first - tabs.getBoundingClientRect().top, position: getComputedStyle(tabs).position };
+    });
+    assert.ok(layout.height >= layout.viewport * 0.5, 'the question gets at least half the browser viewport: ' + JSON.stringify(layout));
+    assert.ok(layout.portBottom <= layout.barTop + 1, 'Save does not overlay the scrollport');
+    assert.ok(layout.tabMove > 80 && layout.position === 'static', 'the reviewer chrome scrolls naturally');
+    await compact.close();
+  }
 
   for (const appearance of ['', 'data-appearance="dark"']) {
     for (const palette of ['data-palette="sage_precision"', 'data-palette="lavender_precision"']) {

@@ -913,14 +913,14 @@ p,li,.explanation{text-wrap:pretty}
      still scrolls the full viewport only clears the bar at the end of a long
      page; at scroll 0 it still covers "Can't judge" and the last option.
      The page is the scrollport and stops above the bar (and the phone tab bar). */
-  body:has(.reviewer-page){height:100dvh;overflow:hidden;display:flex;flex-direction:column;box-sizing:border-box;padding-bottom:calc(4.75rem + var(--safe-bottom))}
-  body:has(.reviewer-page):has(.mlos-tabbar){padding-bottom:0}
-  body:has(.mlos-tabbar):not([data-nav-collapsed=true]):has(.reviewer-page){padding-bottom:calc(60px + 4.75rem + var(--safe-bottom))}
+  body:has(.reviewer-page){height:100dvh;overflow:hidden;display:flex;flex-direction:column;box-sizing:border-box;padding-bottom:var(--safe-bottom)}
+  body:has(.reviewer-page):has(.rv-bar){padding-bottom:calc(4.75rem + var(--safe-bottom))}
   body:has(.reviewer-page) :is(#reviewer-app,#root){flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
-  /* Tabs are a sibling of the scrollport, not a sticky layer on top of it.
-     Sticky tabs inside the scroller left a 13px sliver of "Clear" (WCAG 2.5.8). */
-  .reviewer-shell{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;width:100%}
-  .reviewer-shell>.rv-tabs{position:static;flex:0 0 auto;z-index:auto}
+  /* Let the title, tabs and agreement scroll with the question. Never make these
+     tabs sticky inside the port: that previously covered the Clear control. */
+  body:has(.reviewer-page) .reviewer-shell{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;width:100%;padding-block:0}
+  .reviewer-page .rv-tabs{position:static;z-index:auto}
+  .reviewer-page .rv-agreement-link{margin:0 0 12px}
   .reviewer-shell>.reviewer-page{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding-bottom:12px;scroll-padding-bottom:16px;margin-bottom:0}
   .rv-item :is(a,button,input,select,textarea,summary,label),.rv-stem{scroll-margin-bottom:12px}
   .rv-stem{scroll-margin-top:12px}
@@ -928,9 +928,13 @@ p,li,.explanation{text-wrap:pretty}
   .rv-verdict{min-height:52px;text-align:left}
   /* bottom is ignored on a tall question (the used value stays 0). top is not. */
   .rv-bar{position:fixed;z-index:var(--z-sticky);left:0;right:0;width:min(760px,100%);box-sizing:border-box;margin-inline:auto;top:calc(100dvh - 4.75rem - var(--safe-bottom));bottom:auto;padding:10px var(--space-card,16px);background:var(--surface);border-top:1px solid var(--line)}
-  body:has(.mlos-tabbar):not([data-nav-collapsed=true]) .rv-bar{top:calc(100dvh - 60px - 4.75rem - var(--safe-bottom))}
   .rv-bar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .rv-bar button{flex:0 0 auto;white-space:nowrap;min-height:2.75rem}
+}
+@media (max-width:599.98px){
+  body:has(.reviewer-page):has(.mlos-tabbar):not([data-nav-collapsed=true]){padding-bottom:calc(64px + var(--safe-bottom))}
+  body:has(.reviewer-page):has(.rv-bar):has(.mlos-tabbar):not([data-nav-collapsed=true]){padding-bottom:calc(64px + 4.75rem + var(--safe-bottom))}
+  body:has(.reviewer-page):has(.mlos-tabbar):not([data-nav-collapsed=true]) .rv-bar{top:calc(100dvh - 64px - 4.75rem - var(--safe-bottom))}
 }
 /* Admin › Reviewers */
 .rv-pipeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 18px;padding:0;list-style:none}
