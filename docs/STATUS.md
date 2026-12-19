@@ -9,6 +9,12 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-19 — Stage B additive foundation schema (local draft)
+- Stage 1 foundation design is closed. The isolated draft adds reviewed exact-task mapping and source history without changing old readers or records.
+- No migration, merge, deployment, ingestion or activation. Draft review is held until non-main preview deployment is excluded or separately authorized.
+- [Permanent architectural evolution](ARCHITECTURAL_EVOLUTION.md) records versioned amendment rules; [schema ADR draft](designs/stage-b-additive-foundation-schema.md) is not adopted.
+
+
 ## 2026-12-19 — Reviewer phone reading-area regression (draft candidate)
 - Owner recording confirms the question scrolls in a small window. Branch `fix/reviewer-phone-reading-space`, code `5e81644`, base `a1feb8f`: reviewer title/tabs/agreement now scroll in the existing port, Save dock stays accessible, inactive stages no longer reserve Save space. 8 reviewer-view tests pass; new full-chrome browser regression not run because Chromium executable is missing. Await reviewer-specific browser and physical iPhone verification. No merge/deploy or Stage A/B change.
 - CI run 50439683137: generic browser job passed, full test job failed only the old tab-placement assertion; corrected it without dropping the non-sticky safety check. 26/26 targeted tests now pass locally; fresh full CI pending.
