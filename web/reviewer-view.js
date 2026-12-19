@@ -14,6 +14,90 @@ const OUTCOME = { waiting: 'Waiting for the owner', key_kept: 'Owner kept the ke
 export const REVIEWER_FLAG = 'mlos-reviewer-v1';
 const day = (iso) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }); };
 
+// Same-question redraws keep focus and scroll. A new assignment does not: the stem is the new landmark.
+export function reviewerRedrawPlan(before, after) {
+  const sameView = Boolean(before && before.phase === after.phase && before.tab === after.tab);
+  if (sameView && before.assignmentId === after.assignmentId) return { focus: 'restore', scroll: 'restore' };
+  if (after.phase === 'work' && after.tab === 'work' && after.assignmentId != null && (!sameView || before.assignmentId !== after.assignmentId)) return { focus: 'stem', scroll: 'stem' };
+  if (sameView && after.assignmentId == null && before.assignmentId != null) return { focus: 'done', scroll: 'top' };
+  if (before && before.phase === after.phase && before.tab !== after.tab) return { focus: 'tab', scroll: 'top' };
+  return { focus: 'none', scroll: 'top' };
+}
+
+export function reviewerImageKey(qv, role, pos) {
+  return String(qv ?? '') + '|' + String(role || 'prompt') + '|' + String(pos ?? '0');
+}
+
+// One cache per signed-in mount. Failed loads stay failed until the reviewer asks again.
+// Clearing bumps a generation so an in-flight load cannot write back, and blob URLs are revoked.
+export function createReviewerImageCache(limit = 32) {
+  const map = new Map();
+  const ops = new Map();
+  let generation = 0;
+  let nextOp = 0;
+  const revoke = (value) => {
+    if (typeof value === 'string' && value.startsWith('blob:')) {
+      try { URL.revokeObjectURL(value); } catch { /* the URL may already be revoked */ }
+    }
+  };
+  const trim = () => {
+    while (map.size > limit) {
+      const key = map.keys().next().value;
+      revoke(map.get(key));
+      map.delete(key);
+    }
+  };
+  const trimOps = () => { while (ops.size > limit) ops.delete(ops.keys().next().value); };
+  return {
+    get(key) {
+      if (!map.has(key)) return undefined;
+      const value = map.get(key);
+      map.delete(key); map.set(key, value);
+      return value;
+    },
+    set(key, value) {
+      const prev = map.get(key);
+      if (map.has(key)) map.delete(key);
+      map.set(key, value);
+      trim();
+      if (prev !== undefined && prev !== value) revoke(prev);
+    },
+    delete(key) { revoke(map.get(key)); map.delete(key); },
+    clear() {
+      for (const value of map.values()) revoke(value);
+      map.clear();
+      ops.clear();
+      generation += 1;
+    },
+    begin(key) {
+      const op = ++nextOp;
+      if (ops.has(key)) ops.delete(key);
+      ops.set(key, op);
+      trimOps();
+      return { generation, op };
+    },
+    current(key, token) { return Boolean(token) && token.generation === generation && ops.get(key) === token.op; },
+    get size() { return map.size; },
+    get opsSize() { return ops.size; }
+  };
+}
+
+// Production sessions carry user.id. The synthetic checks use session.id. A missing session is signed out.
+export function reviewerActorId(session) {
+  if (!session || typeof session !== 'object') return null;
+  const id = session.user && typeof session.user === 'object' ? session.user.id : session.id;
+  return typeof id === 'string' && id ? id : 'signed-in';
+}
+
+export function filterHistoryItems(items, filter = {}) {
+  return (items || []).filter((x) => {
+    if (filter.outcome && x.outcome !== filter.outcome) return false;
+    if (filter.matched === 'matched' && !x.matched) return false;
+    if (filter.matched === 'differed' && x.matched) return false;
+    return true;
+  });
+}
+
 export function agreementMarkup({ readOnly = false, consentName = false, consentCertificate = true } = {}) {
   return '<h2>Founding Reviewer agreement</h2>' +
     '<ul class="rv-agreement"><li>Reviewing is voluntary and unpaid. You can stop at any time.</li>' +
@@ -58,54 +142,63 @@ export function rateMarkup(assignmentId, rated, unclear = null) {
   return '<p class="rv-rate"><span>Was the explanation clear?</span> <button type="button" class="secondary" data-rate="clear" data-rate-id="' + e(assignmentId) + '">Clear</button> ' +
     '<button type="button" class="secondary" data-rate="unclear" data-rate-id="' + e(assignmentId) + '">Unclear</button></p>';
 }
-function lastMarkup(last, rated, unclear) {
+function lastMarkup(last, rated, unclear, lastOpen) {
   if (!last?.explanation) return '';
-  return '<section class="rv-last" aria-label="Your last answer"><p>✓ Your last answer matched the key.</p><details><summary>Explanation</summary><p>' + para(last.explanation) + '</p></details>' + rateMarkup(last.assignmentId, rated, unclear) + '</section>';
+  return '<section class="rv-last" aria-label="Your last answer"><p>✓ Your last answer matched the key.</p><details class="rv-last-details"' + (lastOpen ? ' open' : '') + '><summary>Explanation</summary><p>' + para(last.explanation) + '</p></details>' + rateMarkup(last.assignmentId, rated, unclear) + '</section>';
 }
 function awayMarkup(me, s) {
   return '<details class="rv-away"' + (s.awayOpen ? ' open' : '') + '><summary>' + (me?.awayUntil ? 'Paused until ' + e(day(me.awayUntil + 'T00:00:00Z')) : 'Taking a break?') + '</summary>' +
     (me?.awayUntil ? '<p>No new questions are sent to you until then. Questions already here stay.</p><p><button type="button" class="secondary" data-away-clear>I’m back</button></p>'
-      : '<p class="muted">Pause new questions until a date. Questions already here stay.</p><label>Until <input type="date" data-away-date></label> <button type="button" class="secondary" data-away-save>Pause</button>') + '</details>';
+      : '<p class="muted">Pause new questions until a date. Questions already here stay.</p><label>Until <input type="date" data-away-date value="' + e(s.awayDate || '') + '"></label> <button type="button" class="secondary" data-away-save>Pause</button>') + '</details>';
 }
 
 export function itemMarkup(item, s) {
-  const chips = (item.overdue ? '<span class="rv-chip rv-chip-warn">Overdue</span>' : '') + (item.recheck ? '<span class="rv-chip">Re-check: you saw an earlier version</span>' : '');
-  const head = '<p class="rv-eyebrow"><span>' + e(item.label) + '</span>' + chips + '</p><p class="rq-stem rv-stem">' + para(item.stem) + '</p>' + imagesMarkup(item);
+  const chips = (item.overdue ? '<span class="rv-chip rv-chip-warn">Overdue</span>' : '') + (item.recheck ? '<span class="rv-chip rv-chip-recheck">Re-check: you saw an earlier version</span>' : '');
+  const head = '<p class="rv-eyebrow"><span>' + e(item.label) + '</span>' + chips + '</p><h2 id="rv-stem" tabindex="-1" class="rq-stem rv-stem">' + para(item.stem) + '</h2>' + imagesMarkup(item);
   if (item.stage === 'answer') {
     const ready = Boolean(s.choice && s.sure);
-    return '<article class="rv-item" aria-labelledby="rv-q-title"><h2 id="rv-q-title" class="mlos-sr-only">Question</h2>' + head +
+    return '<div class="rv-card"><article class="rv-item" aria-labelledby="rv-stem">' + head +
       '<fieldset class="rv-options"><legend>Your answer <span class="muted">(keys 1–' + item.options.length + ')</span></legend>' + item.options.map((o, i) =>
-        '<label class="rv-option' + (s.choice === o.optionId ? ' is-selected' : '') + '"><input type="radio" name="rv-option" value="' + e(o.optionId) + '"' + (s.choice === o.optionId ? ' checked' : '') + '>' +
+        '<label class="rv-option' + (s.choice === o.optionId ? ' is-selected' : '') + '"><input type="radio" name="rv-option" value="' + e(o.optionId) + '"' + (s.choice === o.optionId ? ' checked' : '') + (s.busy ? ' disabled' : '') + '>' +
         '<span class="rv-key" aria-hidden="true">' + (i + 1) + '</span><span>' + e(o.text) + '</span></label>').join('') + '</fieldset>' +
-      '<fieldset class="rv-sure"><legend>How sure are you?</legend><div class="button-row">' + SURE.map(([v, t]) => '<label class="confidence-choice"><input type="radio" name="rv-sure" value="' + v + '"' + (s.sure === v ? ' checked' : '') + '><span>' + t + '</span></label>').join('') + '</div></fieldset>' +
-      '<p class="rv-cant"><button type="button" class="text-button" data-cant-judge>Can’t judge this</button> <span class="muted">Outside your knowledge? Send it back instead of guessing.</span></p>' +
+      '<fieldset class="rv-sure"><legend>How sure are you?</legend><div class="button-row">' + SURE.map(([v, t]) => '<label class="confidence-choice"><input type="radio" name="rv-sure" value="' + v + '"' + (s.sure === v ? ' checked' : '') + (s.busy ? ' disabled' : '') + '><span>' + t + '</span></label>').join('') + '</div></fieldset>' +
+      '<p class="rv-cant"><button type="button" class="text-button" data-cant-judge' + (s.busy ? ' disabled' : '') + '>Can’t judge this</button> <span class="muted">Outside your knowledge? Send it back instead of guessing.</span></p>' +
       reportMarkup(s) +
-      '<div class="rv-bar"><span class="muted">' + (ready ? 'Enter saves' : s.choice ? 'Choose how sure you are' : 'Choose an answer') + '</span><button type="button" data-answer' + (ready ? '' : ' aria-disabled="true"') + '>Save and show the key</button></div></article>';
+      '</article><div class="rv-bar"><span class="muted">' + (s.busy ? 'Saving…' : ready ? 'Enter saves' : s.choice ? 'Choose how sure you are' : 'Choose an answer') + '</span><button type="button" data-answer' + (ready && !s.busy ? '' : ' aria-disabled="true" disabled') + '>' + (s.busy ? 'Saving…' : 'Save and show the key') + '</button></div></div>';
   }
   const text = (id) => item.options.find((o) => o.optionId === id)?.text ?? '';
+  const shown = (id) => { const i = item.options.findIndex((o) => o.optionId === id); return e(i >= 0 ? String(i + 1) : id); };
   const needSource = s.verdict && s.verdict !== 'reviewer_wrong';
-  return '<article class="rv-item" aria-labelledby="rv-v-title">' + head +
-    '<h2 id="rv-v-title" class="rv-subhead">Your answer differs from the key</h2>' +
-    '<p class="rv-result rv-result-wrong"><span aria-hidden="true">✗</span> You chose <b>' + e(item.chosenOptionId) + ')</b> ' + e(text(item.chosenOptionId)) + '</p>' +
-    '<p class="rv-result rv-result-right"><span aria-hidden="true">✓</span> The key says <b>' + e(item.answerOptionId) + ')</b> ' + e(text(item.answerOptionId)) + '</p>' +
-    (item.explanation ? '<details class="rv-explanation"><summary>Explanation</summary><p>' + para(item.explanation) + '</p></details>' + rateMarkup(item.assignmentId, s.rated, s.unclear) : '') +
-    '<fieldset class="rv-verdicts"><legend>What do you think now?</legend>' + VERDICT.map(([v, t, sub]) =>
-      '<label class="rv-verdict' + (s.verdict === v ? ' is-selected' : '') + '"><input type="radio" name="rv-verdict" value="' + v + '"' + (s.verdict === v ? ' checked' : '') + '><b>' + e(t) + '</b><small>' + e(sub) + '</small></label>').join('') + '</fieldset>' +
-    '<fieldset class="rv-source"><legend>Source' + (needSource ? ' (required)' : ' (optional)') + '</legend>' +
+  const sourceFields = '<fieldset class="rv-source"><legend>Source' + (needSource ? ' (required)' : ' (optional)') + '</legend>' +
       '<label>Book or guideline <input data-source list="rv-sources" autocomplete="off" value="' + e(s.source || '') + '"' + (needSource ? ' required aria-required="true"' : '') + '></label>' +
       '<label>Edition or year <input data-source-edition autocomplete="off" value="' + e(s.edition || '') + '" placeholder="9e or 2024"></label>' +
       '<label>Page or section <input data-source-locator autocomplete="off" value="' + e(s.locator || '') + '" placeholder="p 410"></label></fieldset>' +
     '<datalist id="rv-sources">' + (s.sources || []).map((x) => '<option value="' + e(x) + '"></option>').join('') + '</datalist>' +
     (s.sourceError ? '<p class="field-error" role="alert">' + e(s.sourceError) + '</p>' : '') +
-    '<label>Comment (optional) <input data-comment autocomplete="off" value="' + e(s.comment || '') + '"></label>' +
+    '<label>Comment (optional) <input data-comment autocomplete="off" value="' + e(s.comment || '') + '"></label>';
+  return '<div class="rv-card"><article class="rv-item" aria-labelledby="rv-stem">' + head +
+    '<h3 id="rv-v-title" class="rv-subhead">Your answer differs from the key</h3>' +
+    '<p class="rv-result rv-result-wrong"><span aria-hidden="true">✗</span> You chose <b>' + shown(item.chosenOptionId) + ')</b> ' + e(text(item.chosenOptionId)) + '</p>' +
+    '<p class="rv-result rv-result-right"><span aria-hidden="true">✓</span> The key says <b>' + shown(item.answerOptionId) + ')</b> ' + e(text(item.answerOptionId)) + '</p>' +
+    (item.explanation ? '<details class="rv-explanation"' + (s.explanationOpen === false ? '' : ' open') + '><summary>Explanation</summary><p>' + para(item.explanation) + '</p>' + rateMarkup(item.assignmentId, s.rated, s.unclear) + '</details>' : '') +
+    '<fieldset class="rv-verdicts"><legend>What do you think now?</legend>' + VERDICT.map(([v, t, sub]) =>
+      '<label class="rv-verdict' + (s.verdict === v ? ' is-selected' : '') + '"><input type="radio" name="rv-verdict" value="' + v + '"' + (s.verdict === v ? ' checked' : '') + (s.busy ? ' disabled' : '') + '><b>' + e(t) + '</b><small>' + e(sub) + '</small></label>').join('') + '</fieldset>' +
+    (s.verdict ? sourceFields : '') +
     reportMarkup(s) +
-    '<div class="rv-bar"><span class="muted">' + (s.verdict ? '' : 'Choose one') + '</span><button type="button" data-verdict' + (s.verdict ? '' : ' aria-disabled="true"') + '>Save</button></div></article>';
+    '</article><div class="rv-bar"><span class="muted">' + (s.busy ? 'Saving…' : s.verdict ? '' : 'Choose one') + '</span><button type="button" data-verdict' + (s.verdict && !s.busy ? '' : ' aria-disabled="true" disabled') + '>' + (s.busy ? 'Saving…' : 'Save') + '</button></div></div>';
 }
 
 export function historyMarkup(h) {
   if (!h) return skeleton('results', 'Loading your history');
   if (!h.items.length) return '<div class="state-block state-block-empty"><h2>No answers yet</h2><p>Questions you answer appear here with what the owner decided.</p></div>';
-  return '<ul class="rv-history">' + h.items.map((x) => '<li><p class="rv-eyebrow"><span>' + e(x.label) + ' · ' + e(day(x.answeredAt)) + '</span><span class="rv-chip' + (x.outcome === 'waiting' ? '' : ' rv-chip-done') + '">' + e(OUTCOME[x.outcome] || x.outcome) + '</span></p>' +
+  const filter = h.filter || {};
+  const opt = (value, label, current) => '<option value="' + e(value) + '"' + (current === value ? ' selected' : '') + '>' + e(label) + '</option>';
+  const controls = '<form class="rv-history-filter"><label>Owner decision <select data-history-outcome>' + opt('', 'All', filter.outcome || '') +
+    Object.entries(OUTCOME).map(([k, label]) => opt(k, label, filter.outcome || '')).join('') + '</select></label><label>Your answer <select data-history-match>' +
+    opt('', 'All', filter.matched || '') + opt('matched', 'Matched the key', filter.matched || '') + opt('differed', 'Differed from the key', filter.matched || '') + '</select></label></form>';
+  const items = filterHistoryItems(h.items, filter);
+  if (!items.length) return controls + '<div class="state-block state-block-empty"><h2>Nothing matches</h2><p>Change the filter to see other answers.</p></div>';
+  return controls + '<ul class="rv-history">' + items.map((x) => '<li><p class="rv-eyebrow"><span>' + e(x.label) + ' · ' + e(day(x.answeredAt)) + '</span><span class="rv-chip' + (x.outcome === 'waiting' ? '' : ' rv-chip-done') + '">' + e(OUTCOME[x.outcome] || x.outcome) + '</span></p>' +
     '<p>' + e(x.stem) + '</p>' +
     '<p class="rv-result ' + (x.matched ? 'rv-result-right' : 'rv-result-wrong') + '"><span aria-hidden="true">' + (x.matched ? '✓' : '✗') + '</span> You chose ' + e(x.chosenOptionId) + ') ' + e(x.chosenText) +
       (x.matched ? '' : ' · key ' + e(x.answerOptionId) + ') ' + e(x.answerText)) + '</p>' +
@@ -123,78 +216,259 @@ function summaryMarkup(q) {
 const TABS = [['work', 'To review'], ['history', 'History'], ['agreement', 'Agreement']];
 export function pageMarkup(st, signInHref = '/web/account.html') {
   const title = '<h1>Review questions</h1>';
-  if (st.phase === 'loading') return title + skeleton('question', 'Loading your questions');
-  if (st.phase === 'signed-out') return title + '<div class="state-block state-block-empty"><h2>Sign in to review</h2><p>Use the account you gave the owner.</p><p><a class="button" href="' + e(signInHref) + '">Sign in</a></p></div>';
+  // The tab row stays outside the scrollport. A sticky row inside it covers the
+  // explanation rating after a lower verdict is scrolled into view (WCAG 2.5.8).
+  const scroll = (inner) => title + '<div class="reviewer-page">' + inner + '</div>';
+  if (st.phase === 'loading') return scroll(skeleton('question', 'Loading your questions'));
+  if (st.phase === 'signed-out') return scroll('<div class="state-block state-block-empty"><h2>Sign in to review</h2><p>Use the account you gave the owner.</p><p><a class="button" href="' + e(signInHref) + '">Sign in</a></p></div>');
   // ADR-255: an invite for this account's email waits only for the email to be confirmed.
-  if (st.phase === 'not-reviewer' && st.me?.inviteWaiting === 'confirm_email') return title + '<div class="state-block state-block-empty"><h2>Your reviewer invite is waiting</h2><p>Confirm your email from the message Medretica sent you, then reload this page.</p></div>';
-  if (st.phase === 'not-reviewer') return title + '<div class="state-block state-block-empty"><h2>This account is not a reviewer</h2><p>If you were invited, check that you signed in with the email you gave the owner. Otherwise, ask the owner to add this account.</p></div>';
-  if (st.phase === 'agree') return title + agreementMarkup();
-  if (st.phase === 'error') return title + '<div class="state-block state-block-error" role="alert"><h2>Could not load</h2><p>' + e(st.error) + '. Check your connection.</p><p><button type="button" class="secondary" data-retry>Try again</button></p></div>';
+  if (st.phase === 'not-reviewer' && st.me?.inviteWaiting === 'confirm_email') return scroll('<div class="state-block state-block-empty"><h2>Your reviewer invite is waiting</h2><p>Confirm your email from the message Medretica sent you, then reload this page.</p></div>');
+  if (st.phase === 'not-reviewer') return scroll('<div class="state-block state-block-empty"><h2>This account is not a reviewer</h2><p>If you were invited, check that you signed in with the email you gave the owner. Otherwise, ask the owner to add this account.</p></div>');
+  if (st.phase === 'agree') return scroll(agreementMarkup());
+  if (st.phase === 'error') return scroll('<div class="state-block state-block-error" role="alert"><h2>Could not load</h2><p>' + e(st.error) + '. Check your connection.</p><p><button type="button" class="secondary" data-retry>Try again</button></p></div>');
   const tabs = '<nav class="rv-tabs" aria-label="Reviewer sections">' + TABS.map(([id, t]) => '<button type="button" data-tab="' + id + '"' + (st.tab === id ? ' aria-current="page"' : '') + '>' + t + '</button>').join('') + '</nav>';
+  const frame = (inner) => title + tabs + '<div class="reviewer-page">' + inner + '</div>';
   const message = st.message ? '<p role="status" class="rv-message">' + e(st.message) + '</p>' : '';
-  if (st.tab === 'history') return title + tabs + message + historyMarkup(st.history);
-  if (st.tab === 'agreement') return title + tabs + agreementMarkup({ readOnly: true, consentName: st.me?.consentName, consentCertificate: st.me?.consentCertificate });
+  if (st.tab === 'history') return frame(message + historyMarkup(st.history ? { ...st.history, filter: st.historyFilter || st.history.filter } : st.history));
+  if (st.tab === 'agreement') return frame(agreementMarkup({ readOnly: true, consentName: st.me?.consentName, consentCertificate: st.me?.consentCertificate }));
   const q = st.queue, item = q.items[0];
-  return title + tabs + summaryMarkup(q) + message + lastMarkup(st.last, st.rated, st.unclear) +
+  const paused = st.me?.awayUntil ? '<p class="rv-paused" role="status">Paused until ' + e(day(st.me.awayUntil + 'T00:00:00Z')) + '. New questions wait. Questions already here stay.</p>' : '';
+  return frame(summaryMarkup(q) + paused + message +
     (item ? itemMarkup(item, { ...st, sources: q.sources })
-      : '<div class="state-block state-block-empty"><h2>All done for now</h2><p>Thank you. New questions appear here when the owner assigns them.</p><p><button type="button" class="secondary" data-tab="history">See your history</button></p></div>') +
-    awayMarkup(st.me, st);
+      : '<div class="state-block state-block-empty"><h2 id="rv-done" tabindex="-1">All done for now</h2><p>Thank you. New questions appear here when the owner assigns them.</p><p><button type="button" class="secondary" data-tab="history">See your history</button></p></div>') +
+    lastMarkup(st.last, st.rated, st.unclear, st.lastOpen) +
+    awayMarkup(st.me, st));
 }
 
 export function mountReviewer({ root, cloud, getSession, loadImage = null, signInHref = '/web/account.html', storage = globalThis.localStorage, doc = globalThis.document }) {
-  let st = { phase: 'loading', tab: 'work', queue: null, history: null, me: null, choice: null, sure: null, verdict: null, source: '', comment: '', sourceError: '',
-    reportOpen: false, reportKind: 'incorrect', reportText: '', message: '', busy: false, last: null, rated: {}, unclear: null, edition: '', locator: '', awayOpen: false };
+  let st = { phase: 'loading', tab: 'work', queue: null, history: null, historyFilter: { outcome: '', matched: '' }, me: null, userId: null, choice: null, sure: null, verdict: null, source: '', comment: '', sourceError: '',
+    reportOpen: false, reportKind: 'incorrect', reportText: '', message: '', busy: false, last: null, rated: {}, unclear: null, edition: '', locator: '', awayOpen: false, awayDate: '', explanationOpen: true, lastOpen: false };
+  let painted = { phase: st.phase, tab: st.tab, assignmentId: null };
+  let epoch = 0, historyEpoch = 0, writeEpoch = 0, disposed = false;
+  const images = createReviewerImageCache();
   const flag = (on) => { try { if (on) storage?.setItem(REVIEWER_FLAG, '1'); else storage?.removeItem(REVIEWER_FLAG); } catch { /* storage may be unavailable */ } };
-  const render = () => {
-    root.innerHTML = '<main id="main" class="account-page reviewer-page">' + pageMarkup(st, signInHref) + '</main>';
-    if (loadImage) for (const img of root.querySelectorAll('img[data-qv]')) loadImage(img).catch(() => { img.alt = 'Image could not load'; });
+  const cssValue = (v) => String(v ?? '').replace(/["\\]/g, '\\$&');
+  const currentId = () => (st.phase === 'work' && st.tab === 'work' ? (st.queue?.items?.[0]?.assignmentId ?? null) : null);
+  const scroller = () => {
+    const page = root.querySelector?.('.reviewer-page');
+    if (page && page.scrollHeight > page.clientHeight + 1) return page;
+    return doc?.scrollingElement || doc?.documentElement || null;
   };
-  const fresh = () => ({ choice: null, sure: null, verdict: null, source: '', edition: '', locator: '', comment: '', sourceError: '', reportOpen: false, reportKind: 'incorrect', reportText: '' });
+  const scrollY = () => scroller()?.scrollTop ?? 0;
+  const setScroll = (y) => { const node = scroller(); if (node) node.scrollTop = y; };
+  const focusSelector = (node) => {
+    if (!node || !root.contains?.(node)) return null;
+    if (node.name === 'rv-option' || node.name === 'rv-sure' || node.name === 'rv-verdict') return 'input[name="' + node.name + '"][value="' + cssValue(node.value) + '"]';
+    if (node.hasAttribute?.('data-tab')) return '[data-tab="' + cssValue(node.getAttribute('data-tab')) + '"]';
+    if (node.hasAttribute?.('data-rate')) return '[data-rate="' + cssValue(node.getAttribute('data-rate')) + '"][data-rate-id="' + cssValue(node.getAttribute('data-rate-id')) + '"]';
+    if (node.hasAttribute?.('data-unclear-issue')) return '[data-unclear-issue][value="' + cssValue(node.value) + '"]';
+    const attr = ['data-history-outcome', 'data-history-match', 'data-answer', 'data-verdict', 'data-cant-judge', 'data-report-send', 'data-away-save', 'data-away-clear', 'data-retry', 'data-unclear-send', 'data-unclear-cancel', 'data-source', 'data-source-edition', 'data-source-locator', 'data-comment', 'data-report-details-text', 'data-report-kind', 'data-unclear-note', 'data-away-date'].find((a) => node.hasAttribute?.(a));
+    if (attr) return '[' + attr + ']';
+    if (node.tagName === 'SUMMARY') {
+      const det = node.parentElement;
+      if (det?.classList.contains('rv-explanation')) return '.rv-explanation summary';
+      if (det?.classList.contains('rv-away')) return '.rv-away summary';
+      if (det?.hasAttribute('data-report-details')) return '[data-report-details] summary';
+      if (det?.closest('.rv-last')) return '.rv-last summary';
+    }
+    return null;
+  };
+  const rememberImages = () => {
+    // Only refresh keys this actor still has. After clear(), the previous account's
+    // <img> nodes are still in the DOM until this render replaces them.
+    for (const img of root.querySelectorAll?.('img[data-qv]') || []) {
+      const src = img.getAttribute('src');
+      if (!src) continue;
+      const key = reviewerImageKey(img.getAttribute('data-qv'), img.getAttribute('data-role'), img.getAttribute('data-pos'));
+      const known = images.get(key);
+      if (known === undefined || known === 'failed') continue;
+      images.set(key, src);
+    }
+  };
+  const paintImages = () => {
+    if (!loadImage) return;
+    for (const img of root.querySelectorAll('img[data-qv]')) {
+      const key = reviewerImageKey(img.getAttribute('data-qv'), img.getAttribute('data-role'), img.getAttribute('data-pos'));
+      const known = images.get(key);
+      if (known === 'failed') { img.alt = 'Image could not load'; img.closest?.('button')?.setAttribute('aria-label', 'Try loading this image again'); continue; }
+      if (known) { img.setAttribute('src', known); continue; }
+      const token = images.begin(key);
+      // A stale or detached completion still created a blob. Revoke it unless this cache entry is that URL.
+      const releaseDiscarded = () => {
+        const src = img.getAttribute('src');
+        if (typeof src !== 'string' || !src.startsWith('blob:') || images.get(key) === src) return;
+        try { URL.revokeObjectURL(src); } catch { /* the URL may already be revoked */ }
+      };
+      Promise.resolve(loadImage(img)).then(() => {
+        if (!images.current(key, token) || img.isConnected === false) { releaseDiscarded(); return; }
+        const src = img.getAttribute('src'); if (src) images.set(key, src);
+      }).catch(() => {
+        if (!images.current(key, token) || img.isConnected === false) { releaseDiscarded(); return; }
+        images.set(key, 'failed');
+        if (img.isConnected !== false) { img.alt = 'Image could not load'; img.closest?.('button')?.setAttribute('aria-label', 'Try loading this image again'); }
+      });
+    }
+  };
+  const placeFocus = (selector) => {
+    if (!selector) return null;
+    const node = root.querySelector(selector);
+    if (!node || node.disabled) return null;
+    node.focus?.({ preventScroll: true });
+    const rect = node.getBoundingClientRect?.();
+    const bar = root.querySelector('.rv-bar')?.getBoundingClientRect?.();
+    const viewH = doc?.documentElement?.clientHeight || 0;
+    const port = root.querySelector('.reviewer-page')?.getBoundingClientRect?.();
+    const covered = Boolean(rect && bar && rect.bottom > bar.top + 4 && rect.top < bar.bottom);
+    const outside = Boolean(rect && viewH && (rect.bottom < 0 || rect.top > viewH - 4));
+    const clipped = Boolean(rect && port && port.height > 0 && (rect.bottom > port.bottom - 1 || rect.top < port.top + 1));
+    if (covered || outside || clipped) node.scrollIntoView?.({ block: 'nearest' });
+    return node;
+  };
+  const render = (hint = {}) => {
+    const next = { phase: st.phase, tab: st.tab, assignmentId: currentId() };
+    const plan = reviewerRedrawPlan(painted, next);
+    const selector = hint.focusSelector || (plan.focus === 'restore' ? focusSelector(doc?.activeElement) : null);
+    const caret = doc?.activeElement && root.contains?.(doc.activeElement) && 'selectionStart' in doc.activeElement ? { start: doc.activeElement.selectionStart, end: doc.activeElement.selectionEnd } : null;
+    const y = plan.scroll === 'restore' && !hint.notice ? scrollY() : 0;
+    rememberImages();
+    root.innerHTML = '<main id="main" class="account-page reviewer-shell">' + pageMarkup(st, signInHref) + '</main>';
+    paintImages();
+    if (!hint.notice && plan.scroll === 'restore') setScroll(y);
+    else if (!hint.notice && plan.scroll === 'stem') root.querySelector('#rv-stem')?.scrollIntoView?.({ block: 'start' });
+    else if (!hint.notice && plan.scroll === 'top') setScroll(0);
+    const viewerOpen = Boolean(doc?.querySelector?.('dialog[open]'));
+    if (!viewerOpen) {
+      if (hint.notice && st.sourceError) placeFocus('[data-source]');
+      else if (selector) {
+        const node = placeFocus(selector);
+        if (node && caret && node.setSelectionRange && caret.start != null) { try { node.setSelectionRange(caret.start, caret.end); } catch { /* type=date and some inputs reject a range */ } }
+      } else if (plan.focus === 'stem') placeFocus('#rv-stem');
+      else if (plan.focus === 'done') placeFocus('#rv-done');
+      else if (plan.focus === 'tab') placeFocus('[data-tab="' + cssValue(st.tab) + '"]');
+    }
+    if (hint.notice) root.querySelector('.rv-message, .field-error')?.scrollIntoView?.({ block: 'nearest' });
+    painted = next;
+  };
+  const fresh = () => ({ choice: null, sure: null, verdict: null, source: '', edition: '', locator: '', comment: '', sourceError: '', reportOpen: false, reportKind: 'incorrect', reportText: '', awayDate: '', explanationOpen: true, unclear: null });
+  const item = () => st.queue?.items?.[0];
+  const questionScope = () => { const it = item(); return it ? String(it.assignmentId) + '\n' + String(it.questionVersionId ?? '') + '\n' + String(it.stage ?? '') : ''; };
+  const dropActor = () => { images.clear(); st.rated = {}; st.unclear = null; st.last = null; st.lastOpen = false; st.history = null; st.historyFilter = { outcome: '', matched: '' }; st.awayOpen = false; Object.assign(st, fresh()); };
   async function load(message = '') {
+    const gen = ++epoch;
+    historyEpoch += 1;
     try {
-      if (!(await getSession())) { st = { ...st, phase: 'signed-out' }; return render(); }
+      const session = await getSession();
+      if (disposed || gen !== epoch) return;
+      const actor = reviewerActorId(session);
+      if (!actor) { dropActor(); st = { ...st, userId: null, phase: 'signed-out', busy: false, queue: null, me: null }; return render(); }
+      const switched = Boolean(st.userId && st.userId !== actor);
+      if (switched) dropActor();
+      st.userId = actor;
       const me = await cloud.reviewerMe();
+      if (disposed || gen !== epoch) return;
       flag(me.reviewer);
-      if (!me.reviewer) { st = { ...st, phase: 'not-reviewer', me }; return render(); }
-      if (!me.agreed) { st = { ...st, phase: 'agree', me }; return render(); }
-      st = { ...st, ...fresh(), me, phase: 'work', queue: await cloud.reviewerQueue(), history: null, message };
-      if (st.tab === 'history') st.history = await cloud.reviewerHistory();
-    } catch (err) { st = { ...st, phase: 'error', error: err?.code || err?.message || 'error' }; }
+      if (!me.reviewer) { dropActor(); st = { ...st, userId: actor, phase: 'not-reviewer', me, busy: false, queue: null }; return render(); }
+      if (!me.agreed) { st = { ...st, phase: 'agree', me, busy: false }; return render(); }
+      const previous = item();
+      const queue = await cloud.reviewerQueue();
+      if (disposed || gen !== epoch) return;
+      const next = queue?.items?.[0] || null;
+      const same = !switched && Boolean(previous && next && previous.assignmentId === next.assignmentId && previous.questionVersionId === next.questionVersionId && previous.stage === next.stage);
+      const kept = same ? { choice: st.choice, sure: st.sure, verdict: st.verdict, source: st.source, edition: st.edition, locator: st.locator, comment: st.comment, sourceError: st.sourceError, reportOpen: st.reportOpen, reportKind: st.reportKind, reportText: st.reportText, awayOpen: st.awayOpen, awayDate: st.awayDate, explanationOpen: st.explanationOpen, unclear: st.unclear, lastOpen: st.lastOpen } : fresh();
+      // History is not part of the queue refresh. Waiting for it here left the
+      // page busy, and an older history response could paint over the new queue.
+      const history = st.tab === 'history' ? st.history : null;
+      if (disposed || gen !== epoch) return;
+      st = { ...st, ...kept, userId: actor, me, phase: 'work', queue, history, message, busy: false };
+      render();
+      if (!disposed && gen === epoch && st.tab === 'history') startHistory(actor, gen);
+      return;
+    } catch (err) {
+      if (disposed || gen !== epoch) return;
+      st = { ...st, phase: 'error', error: err?.code || err?.message || 'error', busy: false };
+    }
     render();
   }
+  function startHistory(actor, queueGen) {
+    const hgen = ++historyEpoch;
+    Promise.resolve().then(() => cloud.reviewerHistory()).then((rows) => {
+      if (disposed || st.busy || hgen !== historyEpoch || queueGen !== epoch || st.userId !== actor) return;
+      st.history = { ...(rows || {}), filter: st.historyFilter };
+      if (st.tab === 'history') render();
+    }).catch((err) => {
+      if (disposed || st.busy || hgen !== historyEpoch || queueGen !== epoch || st.userId !== actor) return;
+      st.message = 'Could not load history (' + (err?.code || 'error') + ').';
+      st.history = { items: [], filter: st.historyFilter };
+      if (st.tab === 'history') render();
+    });
+  }
   async function act(fn, done) {
-    if (st.busy) return; st.busy = true;
-    try { const r = await fn(); st.busy = false; return load(done(r)); } catch (err) { st.busy = false; st.message = 'Not saved: ' + (err?.code || err?.message || 'error') + '. Try again.'; render(); }
+    if (st.busy || disposed) return;
+    keepFields();
+    const gen = ++epoch;
+    st.busy = true;
+    render();
+    try {
+      const r = await fn();
+      if (disposed || gen !== epoch) return;
+      return await load(done(r));
+    } catch (err) {
+      if (disposed || gen !== epoch) return;
+      const code = err?.code || err?.message || 'error';
+      // The assignment is gone. Stay busy until that reload paints, so Enter cannot send again.
+      if (code === 'recalled_review_stale' || code === 'recalled_review_closed') return load('That question is no longer open (' + code + ').');
+      st.busy = false;
+      st.message = 'Not saved: ' + code + '. Try again.';
+      render({ notice: true });
+    }
   }
   const keepFields = () => {
     st.source = root.querySelector('[data-source]')?.value ?? st.source; st.comment = root.querySelector('[data-comment]')?.value ?? st.comment;
     st.edition = root.querySelector('[data-source-edition]')?.value ?? st.edition; st.locator = root.querySelector('[data-source-locator]')?.value ?? st.locator;
     st.reportText = root.querySelector('[data-report-details-text]')?.value ?? st.reportText; st.reportKind = root.querySelector('[data-report-kind]')?.value ?? st.reportKind;
-    st.reportOpen = Boolean(root.querySelector('[data-report-details]')?.open);
+    const report = root.querySelector('[data-report-details]'); if (report) st.reportOpen = report.open;
+    st.awayDate = root.querySelector('[data-away-date]')?.value ?? st.awayDate;
+    const explanation = root.querySelector('.rv-explanation'); if (explanation) st.explanationOpen = explanation.open;
+    const away = root.querySelector('.rv-away'); if (away) st.awayOpen = away.open;
+    const note = root.querySelector('[data-unclear-note]');
+    if (note && st.unclear) st.unclear = { ...st.unclear, note: note.value, issues: [...(root.querySelectorAll?.('[data-unclear-issue]:checked') || [])].map((x) => x.value) };
+    const last = root.querySelector('.rv-last-details'); if (last) st.lastOpen = last.open;
   };
-  const item = () => st.queue?.items?.[0];
   function saveAnswer() {
-    const it = item(); if (!it || !st.choice || !st.sure) { st.message = st.choice ? 'Choose how sure you are.' : 'Choose an answer first.'; return render(); }
-    return act(async () => { const r = await cloud.reviewerAnswer({ assignmentId: it.assignmentId, optionId: st.choice, confidence: st.sure }); st.last = r.matched ? { assignmentId: it.assignmentId, explanation: r.explanation } : null; return r; },
+    const it = item(); if (!it || st.busy) return;
+    keepFields();
+    if (!st.choice || !st.sure) { st.message = st.choice ? 'Choose how sure you are.' : 'Choose an answer first.'; return render({ notice: true }); }
+    const optionId = st.choice, confidence = st.sure, assignmentId = it.assignmentId;
+    return act(async () => { const r = await cloud.reviewerAnswer({ assignmentId, optionId, confidence }); st.last = r.matched ? { assignmentId, explanation: r.explanation } : null; return r; },
       (r) => r.matched ? '' : 'Your answer differs from the key. Tell us what you think.');
   }
   function saveVerdict() {
     const it = item(); keepFields();
-    if (!it || !st.verdict) { st.message = 'Choose one of the three.'; return render(); }
+    if (!it || st.busy) return;
+    if (!st.verdict) { st.message = 'Choose one of the three.'; return render({ notice: true }); }
     const work = st.source.trim(), edition = st.edition.trim(), locator = st.locator.trim(), comment = st.comment.trim();
-    if (st.verdict !== 'reviewer_wrong' && work.length < 2) { st.sourceError = 'Add a source: the book or guideline, with edition or year.'; return render(); }
+    const verdict = st.verdict, assignmentId = it.assignmentId;
+    if (verdict !== 'reviewer_wrong' && work.length < 2) { st.sourceError = 'Add a source: the book or guideline, with edition or year.'; return render({ notice: true }); }
     const sourceParts = work ? { work, ...(edition ? { edition } : {}), ...(locator ? { locator } : {}) } : null;
     st.last = null;
-    return act(() => cloud.reviewerVerdict({ assignmentId: it.assignmentId, verdict: st.verdict, ...(sourceParts ? { sourceParts } : {}), ...(comment ? { comment } : {}) }), () => 'Saved. Thank you.');
+    return act(() => cloud.reviewerVerdict({ assignmentId, verdict, ...(sourceParts ? { sourceParts } : {}), ...(comment ? { comment } : {}) }), () => 'Saved. Thank you.');
   }
   async function sendReport() {
-    const it = item(); keepFields(); if (!it || st.busy) return;
+    const it = item(); keepFields(); if (!it || st.busy || disposed) return;
+    const reportKind = st.reportKind, details = st.reportText.trim(), assignmentId = it.assignmentId;
+    const scope = { userId: st.userId, question: questionScope() };
+    const op = ++writeEpoch;
     st.busy = true;
-    try {
-      await cloud.reviewerReport({ assignmentId: it.assignmentId, reportKind: st.reportKind, ...(st.reportText.trim() ? { details: st.reportText.trim() } : {}) });
-      st = { ...st, busy: false, reportOpen: false, reportText: '', message: 'Report sent to the owner. Carry on with the question.' };
-    } catch (err) { st = { ...st, busy: false, message: err?.code === 'learner_content_report_already_submitted' ? 'You already reported this question.' : 'Report not sent: ' + (err?.code || err?.message || 'error') + '.' }; }
     render();
+    try {
+      await cloud.reviewerReport({ assignmentId, reportKind, ...(details ? { details } : {}) });
+      if (disposed || op !== writeEpoch || st.userId !== scope.userId || questionScope() !== scope.question) return;
+      st = { ...st, busy: false, reportOpen: false, reportText: '', message: 'Report sent to the owner. Carry on with the question.' };
+    } catch (err) {
+      if (disposed || op !== writeEpoch || st.userId !== scope.userId || questionScope() !== scope.question) return;
+      st = { ...st, busy: false, message: err?.code === 'learner_content_report_already_submitted' ? 'You already reported this question.' : 'Report not sent: ' + (err?.code || err?.message || 'error') + '.' };
+    }
+    render({ notice: true });
   }
   function zoom(btn) {
     const img = btn.querySelector('img'); if (!img?.src || !doc) return;
@@ -207,25 +481,43 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
     if (ev.target.closest('[data-retry]')) { st.phase = 'loading'; render(); return load(); }
     const tab = ev.target.closest('[data-tab]');
     if (tab) {
+      if (st.busy || disposed) return;
       keepFields(); st.tab = tab.getAttribute('data-tab'); st.message = ''; render();
-      if (st.tab === 'history' && !st.history) { try { st.history = await cloud.reviewerHistory(); } catch (err) { st.message = 'Could not load history (' + (err?.code || 'error') + ').'; st.history = { items: [] }; } render(); }
+      if (st.tab === 'history' && !st.history) startHistory(st.userId, epoch);
       return;
     }
     if (ev.target.closest('[data-agree]')) {
       const consentName = Boolean(root.querySelector('[data-consent-name]')?.checked), consentCertificate = Boolean(root.querySelector('[data-consent-certificate]')?.checked);
       return act(() => cloud.reviewerAgree({ consentName, consentCertificate }), () => 'Thank you. Your first questions are below.');
     }
-    const z = ev.target.closest('[data-zoom]'); if (z) return zoom(z);
+    const z = ev.target.closest('[data-zoom]');
+    if (z) {
+      const img = z.querySelector?.('img');
+      const key = img ? reviewerImageKey(img.getAttribute('data-qv'), img.getAttribute('data-role'), img.getAttribute('data-pos')) : '';
+      if (key && images.get(key) === 'failed') { images.delete(key); paintImages(); return; }
+      return zoom(z);
+    }
     if (ev.target.closest('[data-unclear-cancel]')) { keepFields(); st.unclear = null; return render(); }
     const send = ev.target.closest('[data-unclear-send]');
     if (send) {
       keepFields();
+      if (st.busy) return;
       const id = Number(send.getAttribute('data-rate-id'));
       const issues = [...root.querySelectorAll('[data-unclear-issue]:checked')].map((x) => x.value);
       const note = (root.querySelector('[data-unclear-note]')?.value || '').trim();
       if (!issues.length && !note) { st.unclear = { id, issues, note, error: 'Tick at least one problem or say what is wrong.' }; return render(); }
-      try { const r = await cloud.reviewerRate({ assignmentId: id, rating: 'unclear', ...(issues.length ? { issues } : {}), ...(note ? { note } : {}) }); st.rated = { ...st.rated, [id]: r.rating }; st.unclear = null; }
-      catch (err) { st.unclear = { id, issues, note, error: 'Not saved: ' + (err?.code || 'error') + '.' }; }
+      const scope = { userId: st.userId, question: questionScope() };
+      const op = ++writeEpoch;
+      st.busy = true;
+      render();
+      try {
+        const r = await cloud.reviewerRate({ assignmentId: id, rating: 'unclear', ...(issues.length ? { issues } : {}), ...(note ? { note } : {}) });
+        if (disposed || op !== writeEpoch || st.userId !== scope.userId || questionScope() !== scope.question) return;
+        st.rated = { ...st.rated, [id]: r.rating }; st.unclear = null; st.busy = false;
+      } catch (err) {
+        if (disposed || op !== writeEpoch || st.userId !== scope.userId || questionScope() !== scope.question) return;
+        st.busy = false; st.unclear = { id, issues, note, error: 'Not saved: ' + (err?.code || 'error') + '.' };
+      }
       return render();
     }
     const rate = ev.target.closest('[data-rate]');
@@ -233,7 +525,19 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
       const id = Number(rate.getAttribute('data-rate-id')), rating = rate.getAttribute('data-rate');
       keepFields();
       if (rating === 'unclear') { st.unclear = { id, issues: [], note: '' }; return render(); }
-      try { const r = await cloud.reviewerRate({ assignmentId: id, rating }); st.rated = { ...st.rated, [id]: r.rating }; } catch (err) { st.message = 'Rating not saved: ' + (err?.code || 'error') + '.'; }
+      if (st.busy) return;
+      const scope = { userId: st.userId, question: questionScope() };
+      const op = ++writeEpoch;
+      st.busy = true;
+      render();
+      try {
+        const r = await cloud.reviewerRate({ assignmentId: id, rating });
+        if (disposed || op !== writeEpoch || st.userId !== scope.userId || questionScope() !== scope.question) return;
+        st.rated = { ...st.rated, [id]: r.rating }; st.busy = false;
+      } catch (err) {
+        if (disposed || op !== writeEpoch || st.userId !== scope.userId || questionScope() !== scope.question) return;
+        st.busy = false; st.message = 'Rating not saved: ' + (err?.code || 'error') + '.';
+      }
       return render();
     }
     if (ev.target.closest('[data-cant-judge]')) {
@@ -252,6 +556,12 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
     if (ev.target.closest('[data-verdict]')) return saveVerdict();
   };
   const change = (ev) => {
+    if (ev.target.matches?.('[data-history-outcome], [data-history-match]')) {
+      const attr = ev.target.hasAttribute?.('data-history-outcome') ? 'data-history-outcome' : 'data-history-match';
+      st.historyFilter = { outcome: root.querySelector('[data-history-outcome]')?.value || '', matched: root.querySelector('[data-history-match]')?.value || '' };
+      if (st.history) st.history = { ...st.history, filter: st.historyFilter };
+      return render({ focusSelector: '[' + attr + ']' });
+    }
     if (ev.target.name === 'rv-option') st.choice = ev.target.value;
     else if (ev.target.name === 'rv-sure') st.sure = Number(ev.target.value);
     else if (ev.target.name === 'rv-verdict') { keepFields(); st.verdict = ev.target.value; st.sourceError = ''; }
@@ -259,14 +569,30 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
     keepFields(); render();
   };
   const keydown = (ev) => {
-    if (st.phase !== 'work' || st.tab !== 'work' || ev.ctrlKey || ev.metaKey || ev.altKey) return;
-    if (ev.target.closest?.('input[type="text"], input:not([type]), textarea, select')) return;
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.isComposing) return;
+    if (doc?.querySelector?.('dialog[open]')) return;
+    if (ev.target?.closest?.('dialog, [role="dialog"], textarea, select, [contenteditable="true"]')) return;
+    const field = ev.target?.closest?.('input');
+    if (field && field.type !== 'radio') return;
+    if (st.busy || st.phase !== 'work' || st.tab !== 'work') return;
     const it = item(); if (!it) return;
-    if (it.stage === 'answer' && /^[1-9]$/.test(ev.key) && it.options[Number(ev.key) - 1]) { ev.preventDefault(); keepFields(); st.choice = it.options[Number(ev.key) - 1].optionId; return render(); }
+    if (it.stage === 'answer' && /^[1-9]$/.test(ev.key) && it.options[Number(ev.key) - 1]) {
+      ev.preventDefault(); keepFields();
+      const optionId = it.options[Number(ev.key) - 1].optionId;
+      st.choice = optionId;
+      return render({ focusSelector: 'input[name="rv-option"][value="' + cssValue(optionId) + '"]' });
+    }
     if (ev.key === 'Enter' && !ev.target.closest?.('button, summary, a')) { ev.preventDefault(); return it.stage === 'answer' ? saveAnswer() : saveVerdict(); }
   };
+  const toggle = (ev) => {
+    if (ev.target?.classList?.contains('rv-explanation')) st.explanationOpen = ev.target.open;
+    if (ev.target?.classList?.contains('rv-away')) st.awayOpen = ev.target.open;
+    if (ev.target?.classList?.contains('rv-last-details')) st.lastOpen = ev.target.open;
+  };
   const keys = doc ?? root;
-  root.addEventListener('click', click); root.addEventListener('change', change); keys.addEventListener('keydown', keydown);
+  root.addEventListener('click', click); root.addEventListener('change', change); root.addEventListener('toggle', toggle, true);
+  root.addEventListener('submit', (ev) => { if (ev.target?.classList?.contains('rv-history-filter')) ev.preventDefault(); });
+  keys.addEventListener('keydown', keydown);
   render(); load();
-  return () => { root.removeEventListener('click', click); root.removeEventListener('change', change); keys.removeEventListener('keydown', keydown); };
+  return () => { disposed = true; epoch += 1; historyEpoch += 1; writeEpoch += 1; images.clear(); root.removeEventListener('click', click); root.removeEventListener('change', change); root.removeEventListener('toggle', toggle, true); keys.removeEventListener('keydown', keydown); };
 }
