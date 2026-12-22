@@ -59,6 +59,8 @@ export function releaseTrayMarkup(state) {
     // ADR-251: release needs a finished review; the owner may keep the key with a note instead (a signed override).
     (Array.isArray(q.notReviewed) && q.notReviewed.length ? '<details><summary>Not reviewed yet (' + e(q.notReviewed.length) + ')</summary><p class="muted">Assign them in <a href="/web/admin.html#admin-reviewers">Admin › Reviewers</a>. To release one without a review, keep its key with a note.</p><ul>' +
       q.notReviewed.map((x) => item(x, reviewMarkup(x.review) + keepKeyMarkup(x))).join('') + '</ul></details>' : '') +
+    (Array.isArray(q.notChecked) && q.notChecked.length ? '<details><summary>Not checked yet (' + e(q.notChecked.length) + ')</summary><p class="muted">Inspect a record here, or answer it in Study and tap “I’ve checked this version”.</p><ul>' +
+      q.notChecked.map((x) => item(x, reviewMarkup(x.review))).join('') + '</ul></details>' : '') +
     (q.undoable.length ? '<h5>Released in the last 10 minutes</h5><ul>' + q.undoable.map((x) => item(x, ' <button type="button" data-rq-undo="' + e(x.questionVersionId) + '">Undo</button>')).join('') + '</ul>' : '') +
     (q.ready.length ? '<h5>Checked by you — ready to release</h5><ul>' + q.ready.map((x) => item(x, reviewMarkup(x.review) + ' <button type="button" data-rq-release="' + e(x.questionVersionId) + '">Release to all learners</button>')).join('') + '</ul>' +
       (q.ready.length > 1 ? '<label>Release all ' + e(q.ready.length) + ': type <b>' + RELEASE_ALL + '</b> <input data-rq-confirm autocomplete="off"></label> <button type="button" data-rq-release-all>Release all</button>' : '') : '<p>No checked questions yet. Answer a question in Study and tap “I’ve checked this version”.</p>') +
