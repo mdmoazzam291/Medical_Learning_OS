@@ -1,6 +1,7 @@
 // ADR-199: Admin-only practice view for the recalled PYQ pilot. Upload checked question files, pick a subject,
 // answer with a confidence rating, then see the answer and teaching notes. Attempts are not stored in this pilot.
 // Learners never see how a note was made (owner rule 2026-12-11): no "AI draft" wording inside the question view.
+import { reviewerPanelMarkup } from './reviewer-panel.js';
 const e = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const para = (t) => e(t).replace(/\n+/g, '<br>');
 const CONF = [['guess', 'Guess'], ['unsure', 'Unsure'], ['sure', 'Sure']];
@@ -49,7 +50,7 @@ const keepKeyMarkup = (x) => '<label>Keep the key: why? <input data-rq-keep-note
 // ADR-204: move eligible questions into the Admin's Study screens, then release checked versions to all learners.
 const RELEASE_ALL = 'RELEASE TO ALL LEARNERS';
 export function releaseTrayMarkup(state) {
-  const q = state.queue, item = (x, btn) => '<li><span class="muted">' + e(x.label || '') + '</span> ' + e(x.stem) + (btn || '') + '</li>';
+  const q = state.queue, item = (x, btn) => '<li><span class="muted">' + e(x.label || '') + '</span> ' + e(x.stem) + ' <button type="button" class="rq-inspect" data-rq-inspect="' + e(x.questionVersionId) + '">Inspect</button>' + (btn || '') + '</li>';
   return '<section class="rq-tray"><h4>Learner release</h4>' +
     '<p>' + e(q.releasedTotal) + ' released to learners · ' + e(q.ready.length) + ' checked and ready · ' + e(q.notChecked.length) + ' not checked yet' + (Array.isArray(q.imageNeedsReplacing) && q.imageNeedsReplacing.length ? ' · ' + e(q.imageNeedsReplacing.length) + ' blocked: image needs replacing' : '') +'.</p>' +
       '<p><button type="button" data-rq-promote>Move new questions into my Study screens</button> <span class="muted">(Admin preview only; learners see nothing)</span></p>' +
@@ -58,6 +59,8 @@ export function releaseTrayMarkup(state) {
     // ADR-251: release needs a finished review; the owner may keep the key with a note instead (a signed override).
     (Array.isArray(q.notReviewed) && q.notReviewed.length ? '<details><summary>Not reviewed yet (' + e(q.notReviewed.length) + ')</summary><p class="muted">Assign them in <a href="/web/admin.html#admin-reviewers">Admin › Reviewers</a>. To release one without a review, keep its key with a note.</p><ul>' +
       q.notReviewed.map((x) => item(x, reviewMarkup(x.review) + keepKeyMarkup(x))).join('') + '</ul></details>' : '') +
+    (Array.isArray(q.notChecked) && q.notChecked.length ? '<details><summary>Not checked yet (' + e(q.notChecked.length) + ')</summary><p class="muted">Inspect a record here, or answer it in Study and tap “I’ve checked this version”.</p><ul>' +
+      q.notChecked.map((x) => item(x, reviewMarkup(x.review))).join('') + '</ul></details>' : '') +
     (q.undoable.length ? '<h5>Released in the last 10 minutes</h5><ul>' + q.undoable.map((x) => item(x, ' <button type="button" data-rq-undo="' + e(x.questionVersionId) + '">Undo</button>')).join('') + '</ul>' : '') +
     (q.ready.length ? '<h5>Checked by you — ready to release</h5><ul>' + q.ready.map((x) => item(x, reviewMarkup(x.review) + ' <button type="button" data-rq-release="' + e(x.questionVersionId) + '">Release to all learners</button>')).join('') + '</ul>' +
       (q.ready.length > 1 ? '<label>Release all ' + e(q.ready.length) + ': type <b>' + RELEASE_ALL + '</b> <input data-rq-confirm autocomplete="off"></label> <button type="button" data-rq-release-all>Release all</button>' : '') : '<p>No checked questions yet. Answer a question in Study and tap “I’ve checked this version”.</p>') +
@@ -69,7 +72,7 @@ export function pilotMarkup(state) {
   const subjects = state.subjects || [];
   return '<h3>Recalled questions (pilot)</h3><p>Admin only; not published. Teaching notes are internal drafts.</p>' +
     '<label>Upload question file (.json) <input type="file" accept=".json,application/json" data-rq-file multiple></label>' +
-    (state.queue ? releaseTrayMarkup(state) : '') + '<p class="muted">Reviewers and assigning questions: <a href="/web/admin.html#admin-reviewers">Admin › Reviewers</a>.</p>' +
+    (state.queue ? releaseTrayMarkup(state) : '') + (state.inspected ? reviewerPanelMarkup(state.inspected, state.inspectState || {}) : '') + '<p class="muted">Reviewers and assigning questions: <a href="/web/admin.html#admin-reviewers">Admin › Reviewers</a>.</p>' +
     (state.images ? '<label>Upload images (select whole unzipped folders; only needed IMG-… files are sent) <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-rq-images multiple></label>' +
       '<p>Images: ' + e(state.images.uploaded) + ' of ' + e(state.images.referenced) + ' uploaded' + (state.images.missing?.length ? ' · missing: ' + e(state.images.missing.slice(0, 5).map((p) => p.replace('assets/', '')).join(', ')) + (state.images.missing.length > 5 ? '…' : '') : '') + '</p>' : '') +
     '<p role="status">' + e(state.message || '') + '</p>' +
@@ -79,8 +82,9 @@ export function pilotMarkup(state) {
 }
 
 // ADR-201: uploadImage(assetPath, file) and imageStatus() are optional; without them the image controls are hidden.
-export function mountRecalledPilot({ root, load, stage, uploadImage = null, imageStatus = null, queue = null, promote = null, release = null, undo = null, keepKey = null, random = Math.random }) {
-  let state = { images: null, queue: null, pendingRelease: null, busy: false, subjects: [], subject: null, list: [], question: null, confidence: null, choice: null, showAll: false, message: '' }, disposed = false;
+export function mountRecalledPilot({ root, load, stage, uploadImage = null, imageStatus = null, queue = null, promote = null, release = null, undo = null, keepKey = null, inspect = null, random = Math.random }) {
+  let inspectSeq = 0;
+  let state = { images: null, queue: null, pendingRelease: null, busy: false, subjects: [], subject: null, list: [], question: null, confidence: null, choice: null, showAll: false, message: '', inspected: null, inspectState: { choice: null, revealed: false, postRevealChoice: null } }, disposed = false;
   const render = () => { if (!disposed) root.innerHTML = pilotMarkup(state); };
   async function refresh() {
     try { state.subjects = (await load({})).subjects; } catch (err) { state.message = 'Could not load (' + (err?.code || err?.message || 'error') + ').'; }
@@ -150,6 +154,11 @@ export function mountRecalledPilot({ root, load, stage, uploadImage = null, imag
       const ids = state.queue.ready.map((x) => x.questionVersionId);
       return act(() => release(ids, RELEASE_ALL), (r) => 'Released ' + r.released.length + ' to all learners. You can undo each for 10 minutes.');
     }
+    const insp = ev.target.closest('[data-rq-inspect]');
+    if (insp && inspect) { const id = insp.getAttribute('data-rq-inspect'); const mine = ++inspectSeq; state.inspected = null; state.inspectState = { choice: null, revealed: false, postRevealChoice: null }; state.message = 'Loading record…'; render();
+      return inspect(id).then((q) => { if (mine !== inspectSeq || disposed) return; state.inspected = q && typeof q === 'object' ? q : null; state.message = state.inspected ? '' : 'Could not load record: malformed response.'; render(); }).catch((err) => { if (mine !== inspectSeq || disposed) return; state.message = 'Could not load record: ' + errText(err); render(); }); }
+    const rc = ev.target.closest('[data-reviewer-choice]'); if (rc) { const id = rc.getAttribute('data-reviewer-choice'); state.inspectState = state.inspectState.revealed ? { ...state.inspectState, postRevealChoice: id } : { ...state.inspectState, choice: id }; return render(); }
+    if (ev.target.closest('[data-reviewer-reveal]')) { state.inspectState = { ...state.inspectState, revealed: true }; return render(); }
     const keep = ev.target.closest('[data-rq-keep]');
     if (keep && keepKey) {
       const id = keep.getAttribute('data-rq-keep'), note = (root.querySelector('[data-rq-keep-note="' + CSS.escape(id) + '"]')?.value || '').trim();

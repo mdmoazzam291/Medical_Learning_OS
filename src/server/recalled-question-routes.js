@@ -1,7 +1,7 @@
 // ADR-199: Admin-only recalled PYQ pilot. Upload checked question documents; list by subject; read one.
 // Nothing here reaches learners or the published catalogue.
 import { validateRecalledQuestion, RecalledQuestionError } from '../domain/recalled-question.js';
-import { promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck, releaseRecalledQuestions, undoRecalledRelease, recalledReleaseQueue, setExplanationClearance } from '../adapters/d1-recalled-release.js';
+import { promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck, releaseRecalledQuestions, undoRecalledRelease, recalledReleaseQueue, setExplanationClearance, readReviewerQuestion } from '../adapters/d1-recalled-release.js';
 import { setImageFlag, imageFlagged, flaggedImagePaths, RecalledImageFlagError } from '../adapters/d1-recalled-image-flags.js';
 import { listReviewers, reviewOverview, setReviewer, assignForReview, changeAssignment, changeAssignments, openAssignments, recalledCategories, keepKey, RecalledReviewError, DEFAULT_DUE_DAYS, listInvites, inviteReviewer, cancelInvite, closeInviteAsLinked, resolveInvites } from '../adapters/d1-recalled-review.js';
 import { checkImageUpload, objectKey, MAX_IMAGE_BYTES, newImagePath, sniffImageType } from '../domain/recalled-images.js';
@@ -173,6 +173,13 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
       if (e?.status) throw e;
       fail(503, 'recalled_release_unavailable');
     }
+  }
+  // Admin reviewer panel: read-only inspection; no attempt/review/publication mutation.
+  if (sub === '/recalled-questions/reviewer' && request.method === 'GET') {
+    const keys = [...url.searchParams.keys()];
+    if (keys.length !== 1 || keys[0] !== 'questionVersionId') fail(400, 'recalled_reviewer_invalid');
+    try { return respond(200, await readReviewerQuestion(db, { questionVersionId: url.searchParams.get('questionVersionId'), now })); }
+    catch (e) { if (e instanceof RecalledReleaseError) fail(e.code === 'recalled_reviewer_not_found' ? 404 : 400, e.code); if (e?.status) throw e; fail(503, 'recalled_reviewer_unavailable'); }
   }
   if (sub === '/recalled-questions/history' && request.method === 'GET') {
     const keys = [...url.searchParams.keys()];

@@ -280,3 +280,37 @@ export async function recalledReleaseQueue(db, { now }) {
     imageNeedsReplacing: rows.filter((r) => r.img).map(pick),
     undoable: recent.map((r) => ({ questionVersionId: r.qv, stem: r.stem, undoUntil: new Date(Date.parse(r.at) + UNDO_WINDOW_MS).toISOString() })) };
 }
+
+// Admin reviewer panel: read-only inspection of one question version. SELECTs only — opening or
+// revealing a record here creates no attempt, progress, review or publication change.
+export async function readReviewerQuestion(db, { questionVersionId, now = new Date() }) {
+  if (typeof questionVersionId !== 'string' || !QV_ID.test(questionVersionId)) fail('recalled_reviewer_invalid');
+  const q = await db.prepare(`SELECT question_version_id, question_id, version, supersedes, stem, options,
+      answer_option_id, explanation, provenance, status, published_at FROM catalog_questions
+    WHERE question_version_id = ?`).bind(questionVersionId).first();
+  if (!q) fail('recalled_reviewer_not_found');
+  const teaching = await readRecalledTeaching(db, questionVersionId);
+  const images = await all(db, `SELECT role, position, asset_path FROM catalog_question_recalled_images
+    WHERE question_version_id = ? ORDER BY role, position`, questionVersionId);
+  const concepts = await all(db, `SELECT concept_id, role FROM catalog_question_concepts
+    WHERE question_version_id = ? ORDER BY position`, questionVersionId);
+  const check = await readRecalledCheck(db, questionVersionId).catch(() => null);
+  const reviews = await reviewSummaries(db, [questionVersionId], now).catch(() => ({}));
+  const related = await all(db, `SELECT question_version_id, question_id, version, status, substr(stem, 1, 140) stem
+    FROM catalog_questions WHERE question_version_id != ?
+      AND (question_id = ? OR lower(trim(stem)) = lower(trim(?))) ORDER BY question_id, version LIMIT 20`,
+    questionVersionId, q.question_id, q.stem);
+  const parse = (v, fallback) => { try { return v ? JSON.parse(v) : fallback; } catch { return fallback; } };
+  return { contractId: 'admin-reviewer-question-v1',
+    questionVersionId: q.question_version_id, questionId: q.question_id, version: q.version,
+    supersedes: q.supersedes, stem: q.stem, options: parse(q.options, []),
+    answerOptionId: q.answer_option_id, explanation: q.explanation ?? null,
+    provenance: parse(q.provenance, null), status: q.status, publishedAt: q.published_at ?? null,
+    teaching, images: images.map((i) => ({ role: i.role, position: i.position, assetPath: i.asset_path })),
+    concepts: concepts.map((c) => ({ conceptId: c.concept_id, role: c.role })),
+    ownerCheck: check, review: reviews[questionVersionId] ?? null,
+    // Related = same-identity versions or exact-stem matches only; no semantic duplicate claim.
+    related: related.map((r) => ({ questionVersionId: r.question_version_id, questionId: r.question_id,
+      version: r.version, status: r.status, stem: r.stem,
+      matchType: r.question_id === q.question_id ? 'same_identity' : 'exact_stem' })) };
+}
