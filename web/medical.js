@@ -433,7 +433,7 @@ function overview() {
   const noContent = !state.loading && state.questionsAvailable && revision && !hasWork && state.questions.length === 0;
   const heading = state.busy ? 'Opening your session…' : state.loading ? 'Finding your next step…'
     : noContent ? 'Questions are being prepared.'
-    : !state.questionsAvailable ? 'Study temporarily unavailable.' : !revision ? 'Schedule temporarily unavailable.'
+    : (state.error === 'mfa_required' || state.revisionError === 'mfa_required') ? 'Finish two-factor sign-in.' : !state.questionsAvailable ? 'Study temporarily unavailable.' : !revision ? 'Schedule temporarily unavailable.'
       : revision.dueCount ? revision.dueCount + ' due now'
         : revision.unseenCount ? 'Build on something new.' : 'Your scheduled reviews are up to date.';
   const description = noContent ? 'No reviewed questions are published yet. Your sessions, mistakes and revision will appear here once they are.' : !state.questionsAvailable ? 'Reviewed questions could not be loaded. Reload Study to try again.' : !revision ? 'The medical QBank still works. Browse reviewed questions while your revision schedule is unavailable.'
@@ -446,9 +446,10 @@ function overview() {
       : noContent ? '<a class="primary action-link" href="/web/nmc-catalogue.html">Explore the NMC curriculum →</a>'
       : '<a class="primary action-link" href="#question-browser" data-action="browse-questions">Browse reviewed questions →</a>';
   // ADR-213: what happened, Retry (unless the main card already offers it), and where to go instead.
-  const failure = state.error ? stateBlock({
-    title: 'Study could not open.',
-    detail: 'Your session did not start, usually because of a brief connection problem. Your saved answers are unchanged.',
+  const mfaPending = state.error === 'mfa_required' || state.revisionError === 'mfa_required';
+  const failure = (state.error || mfaPending) ? stateBlock({
+    title: mfaPending ? 'Finish two-factor sign-in.' : 'Study could not open.',
+    detail: mfaPending ? 'Enter the 6-digit code from your authenticator app to continue. Your saved answers are unchanged.' : 'Your session did not start, usually because of a brief connection problem. Your saved answers are unchanged.',
     retry: state.questionsAvailable ? { action: 'reload', label: 'Reload Study', disabled: state.busy } : null,
     links: [{ href: '/', label: 'Go to Home →' }, { href: '/web/library.html', label: 'Open Library →' }],
     className: 'study-entry-error'

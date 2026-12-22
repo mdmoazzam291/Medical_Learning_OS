@@ -34,3 +34,8 @@ test('#8 turns closed phone area-nav search icon into a tinted Search pill and r
     /\.mlos-crumb button\{[^}]*min-height:44px[^}]*border-radius:22px/
   );
 });
+
+test('logo mask uses longhands and collapsed pill reserves scroll room', () => {
+  assert.match(navigationCss, /\.mlos-brand-mark::before[^{]*\{[^}]*-webkit-mask-image:url\('\/web\/medretica-mark\.svg\?v=2'\);-webkit-mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;mask-image:url/);
+  assert.match(navigationCss, /body\[data-nav-collapsed=true\]:has\(\.mlos-tabbar\)\{padding-bottom:calc\(76px \+ env\(safe-area-inset-bottom\)\)\}/);
+});
