@@ -20,3 +20,13 @@
 @media (max-width:599.98px){.owner-source-form{padding:12px}.owner-source-form button{width:100%}}
 .mlos-app #admin-app [hidden]{display:none!important}
 .owner-summary-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:20px}
+
+/* Admin reviewer panel (read-only inspection; CSP-safe classes, 44px touch targets). */
+.rq-inspect,.reviewer-reveal-button{min-height:44px}
+.reviewer-panel{display:grid;gap:10px;margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:16px}
+.reviewer-options{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.reviewer-option{min-height:44px;width:100%;text-align:left}
+.reviewer-option[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:1px}
+.reviewer-reveal{display:grid;gap:8px}
+.reviewer-panel-error{color:var(--muted)}
+@media (max-width:599.98px){.reviewer-panel{padding:12px}.rq-inspect,.reviewer-reveal-button{width:100%}}

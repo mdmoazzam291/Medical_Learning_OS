@@ -309,6 +309,8 @@ export async function readReviewerQuestion(db, { questionVersionId, now = new Da
     teaching, images: images.map((i) => ({ role: i.role, position: i.position, assetPath: i.asset_path })),
     concepts: concepts.map((c) => ({ conceptId: c.concept_id, role: c.role })),
     ownerCheck: check, review: reviews[questionVersionId] ?? null,
+    // Related = same-identity versions or exact-stem matches only; no semantic duplicate claim.
     related: related.map((r) => ({ questionVersionId: r.question_version_id, questionId: r.question_id,
-      version: r.version, status: r.status, stem: r.stem })) };
+      version: r.version, status: r.status, stem: r.stem,
+      matchType: r.question_id === q.question_id ? 'same_identity' : 'exact_stem' })) };
 }

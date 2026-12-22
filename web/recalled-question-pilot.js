@@ -50,7 +50,7 @@ const keepKeyMarkup = (x) => '<label>Keep the key: why? <input data-rq-keep-note
 // ADR-204: move eligible questions into the Admin's Study screens, then release checked versions to all learners.
 const RELEASE_ALL = 'RELEASE TO ALL LEARNERS';
 export function releaseTrayMarkup(state) {
-  const q = state.queue, item = (x, btn) => '<li><span class="muted">' + e(x.label || '') + '</span> ' + e(x.stem) + ' <button type="button" data-rq-inspect="' + e(x.questionVersionId) + '" style="min-height:44px">Inspect</button>' + (btn || '') + '</li>';
+  const q = state.queue, item = (x, btn) => '<li><span class="muted">' + e(x.label || '') + '</span> ' + e(x.stem) + ' <button type="button" class="rq-inspect" data-rq-inspect="' + e(x.questionVersionId) + '">Inspect</button>' + (btn || '') + '</li>';
   return '<section class="rq-tray"><h4>Learner release</h4>' +
     '<p>' + e(q.releasedTotal) + ' released to learners · ' + e(q.ready.length) + ' checked and ready · ' + e(q.notChecked.length) + ' not checked yet' + (Array.isArray(q.imageNeedsReplacing) && q.imageNeedsReplacing.length ? ' · ' + e(q.imageNeedsReplacing.length) + ' blocked: image needs replacing' : '') +'.</p>' +
       '<p><button type="button" data-rq-promote>Move new questions into my Study screens</button> <span class="muted">(Admin preview only; learners see nothing)</span></p>' +
@@ -81,7 +81,8 @@ export function pilotMarkup(state) {
 
 // ADR-201: uploadImage(assetPath, file) and imageStatus() are optional; without them the image controls are hidden.
 export function mountRecalledPilot({ root, load, stage, uploadImage = null, imageStatus = null, queue = null, promote = null, release = null, undo = null, keepKey = null, inspect = null, random = Math.random }) {
-  let state = { images: null, queue: null, pendingRelease: null, busy: false, subjects: [], subject: null, list: [], question: null, confidence: null, choice: null, showAll: false, message: '', inspected: null, inspectState: { choice: null, revealed: false } }, disposed = false;
+  let inspectSeq = 0;
+  let state = { images: null, queue: null, pendingRelease: null, busy: false, subjects: [], subject: null, list: [], question: null, confidence: null, choice: null, showAll: false, message: '', inspected: null, inspectState: { choice: null, revealed: false, postRevealChoice: null } }, disposed = false;
   const render = () => { if (!disposed) root.innerHTML = pilotMarkup(state); };
   async function refresh() {
     try { state.subjects = (await load({})).subjects; } catch (err) { state.message = 'Could not load (' + (err?.code || err?.message || 'error') + ').'; }
@@ -152,9 +153,9 @@ export function mountRecalledPilot({ root, load, stage, uploadImage = null, imag
       return act(() => release(ids, RELEASE_ALL), (r) => 'Released ' + r.released.length + ' to all learners. You can undo each for 10 minutes.');
     }
     const insp = ev.target.closest('[data-rq-inspect]');
-    if (insp && inspect) { const id = insp.getAttribute('data-rq-inspect'); state.inspected = null; state.inspectState = { choice: null, revealed: false }; state.message = 'Loading record…'; render();
-      return inspect(id).then((q) => { state.inspected = q; state.message = ''; render(); }).catch((err) => { state.message = 'Could not load record: ' + errText(err); render(); }); }
-    const rc = ev.target.closest('[data-reviewer-choice]'); if (rc) { state.inspectState = { ...state.inspectState, choice: rc.getAttribute('data-reviewer-choice') }; return render(); }
+    if (insp && inspect) { const id = insp.getAttribute('data-rq-inspect'); const mine = ++inspectSeq; state.inspected = null; state.inspectState = { choice: null, revealed: false, postRevealChoice: null }; state.message = 'Loading record…'; render();
+      return inspect(id).then((q) => { if (mine !== inspectSeq || disposed) return; state.inspected = q && typeof q === 'object' ? q : null; state.message = state.inspected ? '' : 'Could not load record: malformed response.'; render(); }).catch((err) => { if (mine !== inspectSeq || disposed) return; state.message = 'Could not load record: ' + errText(err); render(); }); }
+    const rc = ev.target.closest('[data-reviewer-choice]'); if (rc) { const id = rc.getAttribute('data-reviewer-choice'); state.inspectState = state.inspectState.revealed ? { ...state.inspectState, postRevealChoice: id } : { ...state.inspectState, choice: id }; return render(); }
     if (ev.target.closest('[data-reviewer-reveal]')) { state.inspectState = { ...state.inspectState, revealed: true }; return render(); }
     const keep = ev.target.closest('[data-rq-keep]');
     if (keep && keepKey) {
