@@ -321,7 +321,7 @@
    Future palettes supply a contrast-safe --accent and --surface, as the rest of the UI does.
    Optional --logo-primary/--logo-secondary overrides support special brand surfaces. */
 .mlos-brand-mark{flex:none;font-size:0;background:transparent;border-radius:0;color:var(--logo-primary,var(--accent));isolation:isolate}
-.mlos-brand-mark::before,.mlos-brand-mark::after{content:"";display:block;grid-area:1/1;width:100%;height:100%;background:currentColor;-webkit-mask:url('/web/medretica-mark.svg?v=2') center/contain no-repeat;mask:url('/web/medretica-mark.svg?v=2') center/contain no-repeat}
+.mlos-brand-mark::before,.mlos-brand-mark::after{content:"";display:block;grid-area:1/1;width:100%;height:100%;background:currentColor;-webkit-mask-image:url('/web/medretica-mark.svg?v=2');-webkit-mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;mask-image:url('/web/medretica-mark.svg?v=2');mask-position:center;mask-size:contain;mask-repeat:no-repeat}
 .mlos-brand-mark::after{-webkit-mask-image:url('/web/medretica-fold.svg?v=2');mask-image:url('/web/medretica-fold.svg?v=2');background:var(--logo-secondary,currentColor)}
 @supports(background:color-mix(in srgb,black,white)){
  .mlos-brand-mark::after{background:var(--logo-secondary,color-mix(in srgb,currentColor 85%,var(--surface)))}
@@ -419,6 +419,9 @@ body[data-nav-collapsed=true] .mlos-header{transform:translateY(-100%)}
 body[data-nav-collapsed=true] .mlos-tabbar,body[data-nav-collapsed=true] .mlos-resume{transform:translateY(calc(100% + 96px))}
 .mlos-nav-pill{display:none}
 body[data-nav-collapsed=true] .mlos-nav-pill{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:calc(var(--z-menu) + 1);transform:translateX(-50%);display:flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--ink);font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.16);cursor:pointer}
+/* Reserve scroll room so the floating pill never sits on the last heading, CTA or footer line. */
+body[data-nav-collapsed=true]:has(.mlos-tabbar){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+html:has(body[data-nav-collapsed=true]){scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){.mlos-header,.mlos-tabbar,.mlos-resume{transition:none}}
 #mlos-area-sheet[hidden]{display:none}
 .mlos-sheet-backdrop{position:fixed;left:0;right:0;top:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:calc(var(--z-sheet) - 1);border:0;padding:0;background:rgba(10,20,16,.4);cursor:default}

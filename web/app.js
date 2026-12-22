@@ -71,12 +71,15 @@ function home() {
   const hasWork = Boolean(due || unseen);
   // Nothing published yet: say so plainly instead of implying the learner is up to date.
   const noContent = !state.loading && revision && !hasWork && Array.isArray(state.questions) && state.questions.length === 0;
+  const mfaPending = state.error === 'mfa_required';
   const heading = state.loading ? 'Finding your next step…'
+    : mfaPending ? 'Finish two-factor sign-in.'
     : noContent ? 'Questions and notes are being prepared.'
     : !revision ? 'Check your next step in Study.'
       : due ? due + ' review' + (due === 1 ? ' is' : 's are') + ' ready.'
         : unseen ? 'Build on something new.' : 'Your scheduled reviews are up to date.';
   const reason = state.loading ? 'Reading your saved progress and review schedule.'
+    : mfaPending ? 'Enter the 6-digit code from your authenticator app to continue. Your saved answers are unaffected.'
     : noContent ? 'Nothing is published to study yet. You can set your exam goals now and explore the NMC curriculum while content is added.'
     : !revision ? 'Your revision schedule is temporarily unavailable. You can still open the reviewed QBank.'
       : due ? 'Return to what is due, then work through the next recommended questions.'
@@ -88,7 +91,7 @@ function home() {
   const exam = state.exam;
   const scheduleHint = nextDue ? '<small>Next scheduled review: ' + escape(nextDue) + '</small>' : '';
   // ADR-213: what happened, Retry, and where to go instead.
-  const error = state.error ? stateBlock({
+  const error = state.error && !mfaPending ? stateBlock({
     title: 'Some study information is unavailable.',
     detail: 'Part of your progress or review schedule did not load, usually because of a brief connection problem. Your saved answers are unaffected.',
     retry: { action: 'reload', label: 'Retry' },
@@ -155,7 +158,7 @@ async function loadHome() {
       forecast,
       isAdmin,
       firstRun,
-      error: reads.slice(0, 4).some(result => result.status === 'rejected') ? 'home_projection_unavailable' : null
+      error: reads.some(result => result.status === 'rejected' && result.reason?.code === 'mfa_required') ? 'mfa_required' : reads.slice(0, 4).some(result => result.status === 'rejected') ? 'home_projection_unavailable' : null
     };
   } catch (error) {
     reportUnexpected(error, 'load_home');
