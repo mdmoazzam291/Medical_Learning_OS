@@ -46,7 +46,7 @@ function clearAnswerRequestKey(servedEventId) {
 }
 
 function signedOutView() {
-  return `<main id="main" class="account-page"><a class="text-button" href="/web/account.html">← Account</a><div class="page-heading"><div><span class="eyebrow">OPTIONAL RETENTION CHECK</span><h1>Sign in to check for delayed retrieval work.</h1><p>This feasibility surface never starts a question automatically.</p></div></div><section class="panel"><a class="primary action-link" href="/web/account.html">Open account →</a></section></main>`;
+  return `<main id="main" class="account-page"><a class="text-button" href="/web/account.html">← Account</a><div class="page-heading"><div><span class="eyebrow">OPTIONAL RETENTION CHECK</span><h1>Sign in to check for delayed retrieval work.</h1><p>This optional check never starts a question automatically.</p></div></div><section class="panel"><a class="primary action-link" href="/web/account.html">Open account →</a></section></main>`;
 }
 
 function noneView() {

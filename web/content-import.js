@@ -24,8 +24,8 @@ function integrityMarkup(manifest){
     duplicates+repeats+links+
     '<p class="muted">This inspection is computed only from the uploaded manifest. PYQ claims, answer correctness, source rights and catalog-wide deduplication are not verified by these counts. The existing human review and server publication gates are unchanged.</p></section>';
 }
-const list=document.querySelector('#import-list'),detail=document.querySelector('#import-detail'),status=document.querySelector('#import-status');let selected=null,busy=false,inspectionGeneration=0,reviewDirty=false;
-async function load(){try{const data=await request('/imports');list.innerHTML=data.imports.map(i=>'<button data-import="'+e(i.import_id)+'">'+e(i.import_id)+'</button><span>'+e(i.status)+'</span>').join('')||'No imports staged yet.';}catch(error){list.textContent=error.message;}}
+const list=document.querySelector('#import-list'),detail=document.querySelector('#import-detail'),status=document.querySelector('#import-status'),stageFieldset=document.querySelector('#stage-fieldset'),authNote=document.querySelector('#import-auth-note');let selected=null,busy=false,inspectionGeneration=0,reviewDirty=false;
+async function load(){try{const data=await request('/imports');if(stageFieldset)stageFieldset.disabled=false;if(authNote)authNote.hidden=true;list.innerHTML=data.imports.map(i=>'<button data-import="'+e(i.import_id)+'">'+e(i.import_id)+'</button><span>'+e(i.status)+'</span>').join('')||'No imports staged yet.';}catch(error){if(stageFieldset)stageFieldset.disabled=true;if(authNote)authNote.hidden=error.code!=='authentication_required';list.textContent=error.message;}}
 // ADR-146 (owner 2026-11-20): rights are not reviewed for questions. "Not reviewed (owner waiver)" is the default;
 // a real decision can still be chosen. Note publication keeps its own rights gate.
 const OWNER_WAIVER_EVIDENCE='Owner decision 2026-11-20 (ADR-146): rights are not reviewed for questions. Not a licence or permission.';

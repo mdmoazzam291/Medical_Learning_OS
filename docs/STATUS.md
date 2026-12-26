@@ -9,6 +9,15 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-26 — Public and signed-out page audit fixes (Group 1)
+- Branch `fix/public-pages-audit` from `main` `d5f71cb`. Not merged or deployed (needs owner go-ahead naming the PR).
+- Locked down `web/content-import.html` when signed out (`#stage-fieldset` starts disabled, enables only after `/imports` succeeds, shows sign-in note); added favicons to `web/content-import.html` and `web/concept-http-check.html`.
+- Fixed `web/reviewer-view.js` signed-out **Sign in** link (`.button` → `.primary.action-link`).
+- Added `<meta name="robots" content="noindex">` to `admin`, `review`, `content-import`, `retention`, `retention-origin`, `oauth-consent`, and `offline`; extended `robots.txt` disallow rules; extracted shared `scripts/not-found-page.js` and emitted `404.html` in `scripts/build-pages.js` (updated `tests/cloudflare-pages-build.test.js`).
+- Finished `web/nmc-catalogue.html` (footer, meta description, `color-scheme`, canonical/OG, manifest, status-bar tag, `pwa-register.js`) and styled the `?view=integrated` signed-out state as a `.panel.guest-card`.
+- Raised shared public header targets (`brand`, `Explore Medretica`, theme toggle, menu button) and `offline.css` `.retry` to ≥44×44px; cleaned up signed-out wording (`review.js`, `retention.js`, `plans.html`, `services.html`, `guest-view.js`); added `og:title`/`og:description`/`og:site_name` across policy pages, `help`, `plans`, and `nmc-catalogue`; added `color-scheme`/`description` on `library.html` and `description` on `workspace.html`; added `help`, `plans`, and `nmc-catalogue` to `sitemap.xml` (updated `tests/search-discovery.test.js`).
+- Verified: full `npm test` (2,281 pass, 0 fail, 49 skipped before adding the 5-test regression suite `tests/public-pages-audit-fixes.test.js`, which passed 5/5), `npm run check` (passed after making `scripts/not-found-page.js` comment provider-neutral), and local Chromium checks at 1280×800 and 390×844 across all 12 modified checks (all pass; 0 overflow; 0 favicon 404s). Left untouched per owner locks/decisions: frozen `account.html` baseline, public header menu items, Android APK copy/link, and Render mention in `privacy.html`.
+
 ## 2026-12-19 — Stage B additive foundation schema (local draft)
 - Stage 1 foundation design is closed. The isolated draft adds reviewed exact-task mapping and source history without changing old readers or records.
 - No migration, merge, deployment, ingestion or activation. Draft review is held until non-main preview deployment is excluded or separately authorized.

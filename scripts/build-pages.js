@@ -1,6 +1,7 @@
 import { copyFile, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { notFoundPage } from './not-found-page.js';
 import { publicFiles } from './public-surface.js';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -104,10 +105,11 @@ export async function buildPages({
   const htmlFiles = ['index.html', ...(await readdir(resolve(output, 'web'))).filter((f) => f.endsWith('.html')).map((f) => 'web/' + f)];
   for (const htmlPath of htmlFiles) await addModulePreloads(output, htmlPath);
   const headers = staging ? securityHeaders.replaceAll(productionOrigin, stagingOrigin) : securityHeaders;
+  await writeFile(resolve(output, '404.html'), notFoundPage, 'utf8');
   await writeFile(resolve(output, '_headers'), headers, 'utf8');
   await writeFile(resolve(output, '_redirects'), redirects, 'utf8');
 
-  return { outputDirectory: output, fileCount: publicFiles.length + 3 };
+  return { outputDirectory: output, fileCount: publicFiles.length + 4 };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

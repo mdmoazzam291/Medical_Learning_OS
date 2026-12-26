@@ -25,5 +25,9 @@ User-agent: *
 Allow: /
 Disallow: /web/admin
 Disallow: /web/review
+Disallow: /web/content-import
+Disallow: /web/retention
+Disallow: /web/oauth-consent
+Disallow: /web/concept-http-check
 
 Sitemap: https://medretica.com/sitemap.xml

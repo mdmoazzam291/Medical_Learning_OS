@@ -24,10 +24,10 @@ test('Cloudflare Pages bundle exposes only the explicit learner public surface',
   const output = await mkdtemp(join(tmpdir(), 'mlos-pages-'));
   try {
     const result = await buildPages({ outputDirectory: output });
-    assert.equal(result.fileCount, publicFiles.length + 3);
+    assert.equal(result.fileCount, publicFiles.length + 4);
 
     const actual = await listFiles(output);
-    const expected = [...publicFiles, 'index.html', '_headers', '_redirects'].sort();
+    const expected = [...publicFiles, '404.html', 'index.html', '_headers', '_redirects'].sort();
     assert.deepEqual(actual, expected);
 
     const rootIndex = await readFile(join(output, 'index.html'), 'utf8');
