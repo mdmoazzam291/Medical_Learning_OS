@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { handleAdminMcpHttp, protectedResourceMetadata } from '../src/server/admin-mcp.js';
+import { notFoundPage } from './not-found-page.js';
 import { publicFileSet } from './public-surface.js';
 
 const root = new URL('../', import.meta.url);
@@ -15,16 +16,6 @@ const securityHeaders = {
 };
 
 const pageCsp = "default-src 'self'; script-src 'self' https://js.sentry-cdn.com https://browser.sentry-cdn.com https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' blob: https://iyapppmeieqhflnzslao.supabase.co; connect-src 'self' https://iyapppmeieqhflnzslao.supabase.co https://api.medretica.com https://o4512152153751552.ingest.us.sentry.io https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";
-
-// Unknown addresses get a page, not a bare body: with nosniff and no Content-Type the
-// browser downloaded "Not found" as a file. No inline styles or scripts, so pageCsp holds.
-const notFoundPage = '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
-  '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex">' +
-  '<title>Page not found · Medretica</title><link rel="icon" href="/web/favicon.svg?v=medretica-2" type="image/svg+xml">' +
-  '<link rel="stylesheet" href="/web/styles.css"><link rel="stylesheet" href="/web/navigation.css"><link rel="stylesheet" href="/web/public-policies.css"><link rel="stylesheet" href="/web/ui-foundation.css"></head>' +
-  '<body class="policy-document not-found-page"><header class="policy-header"><a class="policy-brand" href="/" aria-label="Medretica Home"><span class="mlos-brand-mark" aria-hidden="true"></span><span class="policy-brand-copy">Medretica</span></a></header>' +
-  '<main id="main" class="policy-main"><h1>Page not found</h1><p class="policy-lede">This address does not match a Medretica page. It may have been mistyped or moved.</p>' +
-  '<p><a href="/">Go to Home</a> · <a href="/web/library.html?view=questions">Search questions</a> · <a href="/web/help.html">Help</a></p></main></body></html>';
 
 const server = createServer(async (req, res) => {
   Object.entries(securityHeaders).forEach(([key, value]) => res.setHeader(key, value));

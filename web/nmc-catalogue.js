@@ -40,7 +40,7 @@ async function renderIntegrated(ticket){
  }catch(error){
   if(ticket!==revision)return;
   integrated.innerHTML=error.code==='authentication_required'
-   ?'<p><a href="/web/account.html?returnTo='+encodeURIComponent(location.pathname+location.search)+'">Sign in to browse published concepts</a></p>'
+   ?'<section class="panel guest-card" aria-label="Integrated concept explorer access"><h2>Sign in to browse published concepts</h2><p>Explore published concepts by system or organ once you sign in. The NMC subject reference list remains available without signing in.</p><div class="guest-actions"><a class="primary action-link" href="/web/account.html?returnTo='+encodeURIComponent(location.pathname+location.search)+'">Sign in to browse published concepts</a></div></section>'
    :stateBlock({title:'Published concepts could not be loaded.',detail:'Check your connection and try again.',retry:{action:'integrated-retry',label:'Retry'}});
  }
 }

@@ -383,7 +383,7 @@ function fullQuestionReviewBundlePanel(question, rightsReady) {
 }
 
 function signedOut() {
-  return `<main id="main" class="review-page"><a class="text-button" href="/web/account.html">← Cloud account</a><div class="page-heading"><div><span class="eyebrow">CONTENT REVIEW</span><h1>Sign in before reviewing.</h1><p>The review workspace uses your existing Supabase account session. Reviewer identity and privileges are resolved server-side.</p></div><span class="badge">M04c</span></div><section class="panel"><h2>No review session</h2><p>Sign in on the Cloud account page, then return here. Learner accounts do not become reviewers automatically.</p><a class="primary action-link" href="/web/account.html">Open cloud account</a></section></main>`;
+  return `<main id="main" class="review-page"><a class="text-button" href="/web/account.html">← Account</a><div class="page-heading"><div><span class="eyebrow">CONTENT REVIEW</span><h1>Sign in before reviewing.</h1><p>The review workspace uses your existing Medretica account. Reviewer identity and privileges are verified on the server.</p></div></div><section class="panel"><h2>No review session</h2><p>Sign in on your Account page, then return here. Learner accounts do not become reviewers automatically.</p><a class="primary action-link" href="/web/account.html">Open account</a></section></main>`;
 }
 
 function unauthorized() {

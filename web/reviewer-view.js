@@ -227,7 +227,7 @@ export function pageMarkup(st, signInHref = '/web/account.html') {
   // The title and non-sticky section controls share the question scrollport on phones.
   const scroll = (inner) => '<div class="reviewer-page">' + title + inner + '</div>';
   if (st.phase === 'loading') return scroll(skeleton('question', 'Loading your questions'));
-  if (st.phase === 'signed-out') return scroll('<div class="state-block state-block-empty"><h2>Sign in to review</h2><p>Use the account you gave the owner.</p><p><a class="button" href="' + e(signInHref) + '">Sign in</a></p></div>');
+  if (st.phase === 'signed-out') return scroll('<div class="state-block state-block-empty"><h2>Sign in to review</h2><p>Use the account you gave the owner.</p><p><a class="primary action-link" href="' + e(signInHref) + '">Sign in</a></p></div>');
   // ADR-255: an invite for this account's email waits only for the email to be confirmed.
   if (st.phase === 'not-reviewer' && st.me?.inviteWaiting === 'confirm_email') return scroll('<div class="state-block state-block-empty"><h2>Your reviewer invite is waiting</h2><p>Confirm your email from the message Medretica sent you, then reload this page.</p></div>');
   if (st.phase === 'not-reviewer') return scroll('<div class="state-block state-block-empty"><h2>This account is not a reviewer</h2><p>If you were invited, check that you signed in with the email you gave the owner. Otherwise, ask the owner to add this account.</p></div>');
