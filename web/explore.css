@@ -203,7 +203,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, canvas:focus-visib
   border: 1px solid var(--exp-line); font: inherit; font-weight: 700;
   display: flex; justify-content: space-between; gap: 10px; align-items: center;
 }
-.exp-tree-item[aria-selected="true"] { background: rgba(46, 230, 168, 0.2); border-color: var(--exp-green); }
+.exp-tree-item[aria-pressed="true"] { background: rgba(46, 230, 168, 0.2); border-color: var(--exp-green); }
 .exp-tree-detail { color: var(--exp-muted); line-height: 1.6; min-height: 3.2em; }
 
 /* Steps + workflow */

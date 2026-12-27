@@ -24,11 +24,13 @@ test('explore page is in the public bundle, marked noindex, CSP-clean, and prese
   assert.doesNotMatch(cssCode, /data:|!important/i, 'no data: URIs or !important declarations');
   assert.doesNotMatch(html, /tailwindcss\.min\.js|getlayers/i, 'no external prototype CDN or reference branding');
   assert.doesNotMatch(html, /Design Lab|Option 1|Option 2/i, 'design-lab framing must not ship');
+  assert.doesNotMatch(html + js, /illustrative|canonical concept|workspace tree|preserved verbatim|proposed plans|Version 1\.0|Device Reduced Motion|Focused option state|Secondary option|no fake score|generated drafts|concept identity/i, 'developer/internal wording must not ship');
+  assert.match(html, /<link rel="canonical" href="https:\/\/medretica\.com\/web\/explore">/);
+  assert.match(html, /property="og:title" content="Explore Medretica"/);
 
   for (const required of [
-    'About Medretica',
+    'Explore',
     'integrated medical learning platform',
-    '19 October 2026',
     'INR 0',
     'not a validated mastery score',
     'mobile app is <strong>planned</strong>',
