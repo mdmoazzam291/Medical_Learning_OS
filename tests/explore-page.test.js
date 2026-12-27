@@ -8,7 +8,7 @@ import { publicFileSet } from '../scripts/public-surface.js';
 
 const read = (p) => readFile(new URL(`../${p}`, import.meta.url), 'utf8');
 
-test('explore page is in the public bundle, marked noindex, CSP-clean, and preserves disclosures and footer', async () => {
+test('explore page is in the public bundle, indexable, CSP-clean, and preserves disclosures and footer', async () => {
   for (const file of ['web/explore.html', 'web/explore.css', 'web/explore.js']) {
     assert.ok(publicFileSet.has(file), `${file} must be in publicFiles`);
   }
@@ -17,7 +17,7 @@ test('explore page is in the public bundle, marked noindex, CSP-clean, and prese
   const css = await read('web/explore.css');
   const js = await read('web/explore.js');
 
-  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.doesNotMatch(html, /<meta name="robots" content="noindex">/, 'explore is indexable (owner approved 27 Dec 2026)');
   assert.doesNotMatch(html, /\sstyle=\\?["']|<style\b/i, 'strict CSP style-src self');
   assert.doesNotMatch(js, /\sstyle=\\?["']|<path d=/i, 'no inline style attributes or hand-drawn SVG paths');
   const cssCode = css.replace(/\/\*[\s\S]*?\*\//g, '');
@@ -65,7 +65,7 @@ test('explore page is in the public bundle, marked noindex, CSP-clean, and prese
       await assert.doesNotReject(readFile(join(output, target)), `explore link must resolve: ${target}`);
     }
     const sitemap = await readFile(join(output, 'sitemap.xml'), 'utf8');
-    assert.doesNotMatch(sitemap, /\/web\/explore/, 'explore stays out of sitemap until indexing is approved');
+    assert.match(sitemap, /<loc>https:\/\/medretica\.com\/web\/explore<\/loc>/, 'explore is in sitemap (owner approved indexing)');
   } finally {
     await rm(output, { recursive: true, force: true });
   }
