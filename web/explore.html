@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><script src="/web/appearance-boot.js"></script><script src="/web/api-preconnect.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Explore Medretica design comparison lab featuring Obsidian, Cobalt Atlas and Sage palettes plus three interactive 3D motion options.">
+  <title>Explore Medretica — Design Lab</title>
+  <meta name="application-name" content="Medretica">
+  <meta name="apple-mobile-web-app-title" content="Medretica">
+  <link rel="apple-touch-icon" href="/web/apple-touch-icon.png?v=medretica-2">
+  <link rel="manifest" href="/web/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#213128" media="(prefers-color-scheme: dark)">
+  <script src="/web/pwa-register.js"></script>
+  <link rel="icon" href="/web/favicon.svg?v=medretica-2" type="image/svg+xml">
+  <link rel="stylesheet" href="/web/ui-foundation.css">
+  <link rel="stylesheet" href="/web/explore.css">
+  <script type="module" src="/web/explore.js"></script>
+</head>
+<body>
+  <div id="exp-root" class="exp-root" data-palette="obsidian" data-mode="dark" data-reduce="false" data-depth="glass">
+    <a href="#main-title" class="exp-skip">Skip to content</a>
+    <div class="exp-scroll-track" aria-hidden="true"><div class="exp-scroll-bar" id="exp-scroll-bar"></div></div>
+
+    <header class="exp-header">
+      <div class="exp-header-inner">
+        <a href="/" class="exp-brand-pill exp-glass-pill" aria-label="Medretica Home">
+          <span class="exp-brand-mark" aria-hidden="true"></span>
+          <span>Medretica</span>
+        </a>
+
+        <nav aria-label="Page sections" class="exp-nav-pill exp-glass-pill">
+          <ul class="exp-nav-list">
+            <li><a href="#explore" data-nav="explore" class="exp-nav-link">Explore</a></li>
+            <li><a href="#capabilities" data-nav="capabilities" class="exp-nav-link">Capabilities</a></li>
+            <li><a href="#how-it-works" data-nav="how-it-works" class="exp-nav-link">How it works</a></li>
+            <li><a href="#pricing" data-nav="pricing" class="exp-nav-link">Pricing</a></li>
+            <li><a href="#faq" data-nav="faq" class="exp-nav-link">Service notes</a></li>
+          </ul>
+        </nav>
+
+        <div class="exp-controls">
+          <div class="exp-swatch-group exp-glass-pill" role="group" aria-label="Color palette">
+            <button type="button" class="exp-swatch exp-sw-obsidian" data-pal="obsidian" aria-label="Obsidian palette" aria-pressed="true"></button>
+            <button type="button" class="exp-swatch exp-sw-cobalt" data-pal="cobalt" aria-label="Cobalt Atlas palette" aria-pressed="false"></button>
+            <button type="button" class="exp-swatch exp-sw-sage" data-pal="sage" aria-label="Sage palette" aria-pressed="false"></button>
+          </div>
+
+          <button id="exp-mode-btn" type="button" class="exp-ctrl-btn exp-glass-pill" aria-label="Dark mode, switch to light">
+            <span id="exp-mode-icon" aria-hidden="true"></span>
+            <span id="exp-mode-label">Dark</span>
+          </button>
+
+          <button id="exp-motion-btn" type="button" class="exp-ctrl-btn exp-motion-btn exp-glass-pill">
+            <span class="exp-dot exp-dot-good" id="exp-motion-dot" aria-hidden="true"></span>
+            <span id="exp-motion-label">Pause motion</span>
+          </button>
+
+          <button id="exp-menu-btn" type="button" class="exp-menu-btn exp-glass-pill" aria-label="Menu" aria-expanded="false" aria-controls="exp-mobile-menu">
+            <span id="exp-menu-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <div id="exp-mobile-menu" class="exp-mobile-menu exp-glass-pill exp-hidden">
+        <ul class="exp-mobile-links">
+          <li><a href="#explore">Explore</a></li>
+          <li><a href="#capabilities">Capabilities</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">Service notes</a></li>
+        </ul>
+        <div class="exp-mobile-meta">
+          <div class="exp-mobile-pal-row">
+            <span>Palette</span>
+            <div class="exp-swatch-row" role="group" aria-label="Mobile color palette">
+              <button type="button" class="exp-swatch exp-sw-obsidian" data-pal="obsidian" aria-label="Obsidian palette" aria-pressed="true"></button>
+              <button type="button" class="exp-swatch exp-sw-cobalt" data-pal="cobalt" aria-label="Cobalt Atlas palette" aria-pressed="false"></button>
+              <button type="button" class="exp-swatch exp-sw-sage" data-pal="sage" aria-label="Sage palette" aria-pressed="false"></button>
+            </div>
+          </div>
+          <button id="exp-motion-btn-mob" type="button" class="exp-mobile-motion">
+            <span id="exp-motion-mob-label">Pause motion</span>
+            <span class="exp-dot exp-dot-good" id="exp-motion-mob-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="exp-main">
+      <section class="exp-hero-wrap">
+        <div class="exp-spotlight exp-hero" data-spotlight>
+          <div class="exp-beam" aria-hidden="true"></div>
+          <div class="exp-hero-inner">
+            <div class="exp-eyebrow-row">
+              <span class="exp-eyebrow">
+                <span class="exp-dot" aria-hidden="true"></span>
+                <span>Last updated <time datetime="2026-10-19">19 October 2026</time> · Version 1.0</span>
+              </span>
+              <span id="exp-os-reduce-badge" class="exp-eyebrow exp-eyebrow-warn exp-hidden">
+                Device Reduced Motion is on — 3D motion paused
+              </span>
+            </div>
+
+            <h1 id="main-title" tabindex="-1" class="exp-h1">
+              About Medretica<br>
+              <span class="exp-dim">&amp; Services</span>
+            </h1>
+
+            <p class="exp-lede">
+              An <strong>integrated medical learning platform</strong> for medical education and exam preparation — bringing <strong>study, practice, personal notes, revision and progress</strong> into one connected workspace.
+            </p>
+
+            <div class="exp-cta-row">
+              <a href="/web/account.html" class="exp-cta">
+                <span>Open learning workspace</span>
+                <span class="exp-orb" aria-hidden="true">→</span>
+              </a>
+              <a href="#explore" class="exp-secondary-btn">Explore Medretica ↓</a>
+            </div>
+
+            <p class="exp-mode-note" aria-live="polite">
+              <span class="exp-dot exp-dot-good" aria-hidden="true"></span>
+              <span id="exp-depth-note">Option 1 · Glass Depth (Recommended): hover cards for 3D tilt, scroll to flatten the Workspace window &amp; shift the phone.</span>
+            </p>
+          </div>
+
+          <div id="exp-book-wrap" class="exp-book-wrap">
+            <div class="exp-book-bar">
+              <span>Interactive 3D Open Knowledge Atlas · Drag to rotate</span>
+              <button id="exp-book-reset" type="button" class="exp-reset-btn">Reset angle</button>
+            </div>
+            <canvas id="exp-book-canvas" class="exp-book-canvas" aria-label="Interactive 3D Medretica Open Knowledge book demo. Drag to rotate.">
+              Medretica Open Knowledge Atlas: an open two-page book connected to orbiting concept nodes representing study, notes, revision and progress.
+            </canvas>
+            <div class="exp-book-foot">
+              Offline Canvas 3D demo (0 KB external libraries). Pauses automatically when scrolled off-screen or when tab is hidden.
+            </div>
+          </div>
+
+          <div id="exp-hero-peek" class="exp-hero-peek">
+            <div id="exp-hero-plane" class="exp-hero-plane">
+              <div class="exp-win-bar">
+                <div class="exp-win-title">
+                  <span>Workspace preview</span>
+                  <span class="exp-tag">Illustrative UI</span>
+                </div>
+                <div class="exp-tablist-pill" role="tablist" aria-label="Workspace preview tabs" id="exp-hero-tabs">
+                  <button type="button" role="tab" id="htab-study" data-htab="study" aria-selected="true" tabindex="0" class="exp-tab-sm">Study</button>
+                  <button type="button" role="tab" id="htab-notes" data-htab="notes" aria-selected="false" tabindex="-1" class="exp-tab-sm">Notes</button>
+                  <button type="button" role="tab" id="htab-progress" data-htab="progress" aria-selected="false" tabindex="-1" class="exp-tab-sm">Progress</button>
+                </div>
+              </div>
+              <div id="exp-hero-panels">
+                <div role="tabpanel" data-hpanel="study" aria-labelledby="htab-study" tabindex="0">
+                  <div class="exp-hero-panel exp-swap">
+                    <div class="exp-span-7 exp-bento-copy">
+                      <div class="exp-mini-row">
+                        <span class="exp-tag exp-tag-accent">Reviewed pool</span>
+                        <span class="exp-dim">Sample study layout</span>
+                      </div>
+                      <div class="exp-skel exp-w-90" aria-hidden="true"></div>
+                      <div class="exp-skel-sm exp-w-66" aria-hidden="true"></div>
+                      <div class="exp-opt-grid" role="group" aria-label="Sample option preview">
+                        <button type="button" data-hopt="a" aria-pressed="false" class="exp-opt-btn">Option A</button>
+                        <button type="button" data-hopt="b" aria-pressed="true" class="exp-opt-btn">Option B</button>
+                      </div>
+                    </div>
+                    <div class="exp-span-5 exp-mini-box">
+                      <div class="exp-mini-title">Connected workflows</div>
+                      <p>Open Study to see available reviewed questions. Some collections may be empty during beta.</p>
+                    </div>
+                  </div>
+                </div>
+                <div role="tabpanel" data-hpanel="notes" aria-labelledby="htab-notes" hidden="until-found">
+                  <div class="exp-hero-panel exp-swap">
+                    <div class="exp-span-6 exp-mini-box">
+                      <div class="exp-mini-row"><span class="exp-mini-title">Concept reference</span><span>Linked</span></div>
+                      <div class="exp-skel exp-w-full" aria-hidden="true"></div>
+                      <div class="exp-skel-sm exp-w-80" aria-hidden="true"></div>
+                    </div>
+                    <div class="exp-span-6 exp-mini-box exp-mini-box-good">
+                      <div class="exp-mini-row"><span class="exp-mini-title">My private note</span><span class="exp-tag exp-tag-good">Separate from drafts</span></div>
+                      <p>Personal notes and annotations stay linked to the same concept across devices.</p>
+                    </div>
+                  </div>
+                </div>
+                <div role="tabpanel" data-hpanel="progress" aria-labelledby="htab-progress" hidden="until-found">
+                  <div class="exp-hero-panel exp-swap">
+                    <div class="exp-span-7 exp-bento-copy">
+                      <span class="exp-mini-title">Recorded activity rhythm · Illustrative</span>
+                      <div class="exp-rhythm" aria-hidden="true">
+                        <div class="exp-r-cell"></div><div class="exp-r-cell exp-r-3"></div><div class="exp-r-cell exp-r-2"></div>
+                        <div class="exp-r-cell exp-r-4"></div><div class="exp-r-cell"></div><div class="exp-r-cell exp-r-3"></div><div class="exp-r-cell exp-r-2"></div>
+                      </div>
+                    </div>
+                    <div class="exp-span-5 exp-mini-box">
+                      <div class="exp-mini-title">Next useful action</div>
+                      <p>Practice accuracy is not a validated mastery score or a predicted rank.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="exp-hero-spacer" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section id="scroll-stage-section" class="exp-stage-sec" aria-label="3D Scroll Stage showcase">
+        <div id="exp-stage-track" class="exp-stage-track">
+          <div class="exp-stage-sticky exp-spotlight" data-spotlight>
+            <div class="exp-beam" aria-hidden="true"></div>
+            <div class="exp-stage-head">
+              <div>
+                <span class="exp-eyebrow">Option 2 · Scroll Stage</span>
+                <h2 class="exp-stage-h2">Scroll to unfold <span class="exp-dim">all 3 connected layers</span></h2>
+              </div>
+              <div class="exp-stage-presets" role="group" aria-label="Stage view presets">
+                <button type="button" data-stage-preset="0" aria-pressed="true" class="exp-preset-btn">Stack</button>
+                <button type="button" data-stage-preset="0.48" aria-pressed="false" class="exp-preset-btn">Mid</button>
+                <button type="button" data-stage-preset="1" aria-pressed="false" class="exp-preset-btn">Fan out</button>
+                <span id="exp-stage-pct" class="exp-stage-pct exp-tabular">0%</span>
+              </div>
+            </div>
+
+            <div class="exp-stage-viewport">
+              <article class="exp-stage-card exp-card" data-stage-card="0">
+                <div class="exp-mini-row"><span class="exp-tag exp-tag-accent">01 · Study &amp; practice</span><span class="exp-dim">Illustrative</span></div>
+                <div class="exp-skel exp-w-90" aria-hidden="true"></div>
+                <div class="exp-skel-sm exp-w-66" aria-hidden="true"></div>
+                <div class="exp-opt-grid" aria-hidden="true">
+                  <span class="exp-tag exp-tag-accent">Reviewed item</span>
+                  <span class="exp-tag">Next option</span>
+                </div>
+                <p class="exp-mod-desc">Available study and exam workflows drawn from reviewed content.</p>
+              </article>
+
+              <article class="exp-stage-card exp-stage-card-2 exp-card" data-stage-card="1">
+                <div class="exp-mini-row"><span class="exp-tag exp-tag-good">02 · Notes &amp; revision</span><span class="exp-dim">Private</span></div>
+                <div class="exp-mini-box exp-mini-box-good" aria-hidden="true">
+                  <div class="exp-skel-good exp-w-full"></div>
+                  <div class="exp-skel-good-sm exp-w-66"></div>
+                </div>
+                <p class="exp-mod-desc">Keep private notes and due reviews linked to the same canonical concept.</p>
+              </article>
+
+              <article class="exp-stage-card exp-stage-card-3 exp-card" data-stage-card="2">
+                <div class="exp-mini-row"><span class="exp-tag exp-tag-warn">03 · Progress</span><span class="exp-dim">Activity</span></div>
+                <div class="exp-rhythm" aria-hidden="true">
+                  <div class="exp-r-cell"></div><div class="exp-r-cell exp-r-2"></div><div class="exp-r-cell exp-r-4"></div>
+                  <div class="exp-r-cell"></div><div class="exp-r-cell exp-r-3"></div><div class="exp-r-cell exp-r-2"></div><div class="exp-r-cell exp-r-4"></div>
+                </div>
+                <p class="exp-mod-desc">Recorded practice activity guides your next step — never a mastery score or predicted rank.</p>
+              </article>
+            </div>
+
+            <div class="exp-stage-bar" aria-hidden="true"><div id="exp-stage-bar-fill" class="exp-stage-bar-fill"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="explore" class="exp-section">
+        <div class="exp-sec-head exp-sec-head-split exp-reveal">
+          <div class="exp-sec-title">
+            <span class="exp-eyebrow">Explore Medretica</span>
+            <h2 class="exp-h2">Connected study areas. <span class="exp-dim">One workspace.</span></h2>
+          </div>
+          <p class="exp-sec-note">Availability depends on what has actually been reviewed and published. Cards below show illustrative layout sketches, not live bank counts.</p>
+        </div>
+
+        <div class="exp-grid-3 exp-reveal" id="exp-module-primary"></div>
+
+        <div>
+          <div class="exp-more-wrap" id="exp-more-wrap" data-expanded="false">
+            <div class="exp-more-inner">
+              <div class="exp-grid-3" id="exp-module-secondary"></div>
+            </div>
+            <div class="exp-more-fade" aria-hidden="true"></div>
+          </div>
+          <div class="exp-more-anchor" id="exp-more-anchor">
+            <button id="exp-toggle-more" type="button" aria-expanded="false" aria-controls="exp-more-wrap" class="exp-more-btn exp-glass-pill">
+              <span id="exp-toggle-more-text">Show all 6 study areas</span>
+              <span id="exp-toggle-more-icon" class="exp-more-chev" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="capabilities" class="exp-section exp-defer">
+        <div class="exp-sec-title exp-reveal">
+          <span class="exp-eyebrow">Before you start</span>
+          <h2 class="exp-h2">Honest, connected, <span class="exp-dim">and built for the web</span></h2>
+        </div>
+
+        <div class="exp-bento exp-reveal">
+          <div class="exp-card exp-bento-card exp-bento-6">
+            <div class="exp-span-6 exp-bento-copy">
+              <div class="exp-ico-box exp-ico-box-good" id="exp-ico-shield" aria-hidden="true"></div>
+              <h3 class="exp-h3">No inflated claims</h3>
+              <p>Content depends on what is <strong>reviewed and published</strong>. An empty collection does not imply a paid question bank is available.</p>
+            </div>
+            <ul class="exp-span-6 exp-check-pills" role="list">
+              <li class="exp-pill-good">✓ Free beta · INR 0</li>
+              <li>✓ No AutoPay mandate</li>
+              <li>✓ Reviewed pool only</li>
+              <li>✓ Educational use only</li>
+              <li>✓ No rank guarantee</li>
+            </ul>
+          </div>
+
+          <div class="exp-card exp-bento-card exp-bento-6">
+            <div class="exp-span-6 exp-bento-copy">
+              <div class="exp-ico-box" id="exp-ico-devices" aria-hidden="true"></div>
+              <h3 class="exp-h3">Website across devices</h3>
+              <p>Currently available through the website. A mobile app is <strong>planned</strong>; no app-store availability or launch date is promised here.</p>
+            </div>
+            <div class="exp-span-6 exp-device-stage" id="exp-device-stage" aria-hidden="true">
+              <div class="exp-tablet">
+                <div class="exp-tab-top">
+                  <div class="exp-tab-brand"><span class="exp-tab-sq"></span><span class="exp-tab-bar"></span></div>
+                  <span class="exp-tab-bar-sm"></span>
+                </div>
+                <div class="exp-tab-grid">
+                  <div class="exp-tab-main"><div class="exp-skel exp-w-80"></div><div class="exp-skel-sm exp-w-full"></div><div class="exp-skel exp-w-60"></div></div>
+                  <div class="exp-tab-side"><div class="exp-tab-tile"></div><div class="exp-tab-tile-sm"></div></div>
+                </div>
+              </div>
+              <div class="exp-phone">
+                <div class="exp-phone-notch"></div>
+                <div class="exp-phone-body">
+                  <div class="exp-phone-hero"><span class="exp-dot"></span></div>
+                  <div class="exp-phone-line"></div>
+                  <div class="exp-phone-line exp-w-80"></div>
+                </div>
+                <div class="exp-phone-home"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-card exp-bento-card exp-bento-7">
+            <div class="exp-span-5 exp-tree-left">
+              <div class="exp-bento-copy">
+                <span class="exp-eyebrow">Workspace map</span>
+                <h3 class="exp-h3">Explore what lives inside</h3>
+                <p>Select any section in the tree (or use arrow keys) to see its role in your preparation.</p>
+              </div>
+              <div id="exp-tree-detail" class="exp-tree-detail" aria-live="polite"></div>
+            </div>
+            <div id="exp-workspace-tree" class="exp-span-7 exp-tree-box" role="listbox" aria-label="Medretica workspace sections"></div>
+          </div>
+
+          <div class="exp-card exp-bento-stack exp-bento-5">
+            <div class="exp-bento-copy">
+              <span class="exp-eyebrow">Progress note</span>
+              <h3 class="exp-h3">Recorded activity, <span class="exp-dim">not a verdict</span></h3>
+              <p>View recorded practice activity to help choose a next useful study action. Practice accuracy is <strong>not a validated mastery score</strong> or a predicted rank.</p>
+            </div>
+            <div class="exp-note-stack">
+              <div class="exp-note-row exp-note-row-good"><span aria-hidden="true">✓</span><div><strong>Shows:</strong> recorded practice history and due reviews to guide your next study step.</div></div>
+              <div class="exp-note-row"><span aria-hidden="true">—</span><div><strong>Never claims:</strong> validated mastery, predicted rank, or guaranteed admission.</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="exp-section exp-defer">
+        <div class="exp-sec-title exp-reveal">
+          <span class="exp-eyebrow">How it works</span>
+          <h2 class="exp-h2">Three steps <span class="exp-dim">from sign-in to steady revision</span></h2>
+        </div>
+        <div class="exp-flow-grid exp-reveal">
+          <div id="exp-flow-rail" class="exp-flow-rail"></div>
+          <div id="exp-flow-panels" class="exp-flow-panels"></div>
+        </div>
+      </section>
+
+      <section class="exp-section exp-reveal exp-defer" aria-label="Core pillars">
+        <div class="exp-card exp-pillar-shell" id="exp-pillar-panels">
+          <div role="tabpanel" data-ppanel="0" aria-labelledby="ptab-0" tabindex="0">
+            <div class="exp-pillar-grid exp-swap">
+              <div class="exp-span-5 exp-bento-copy">
+                <span class="exp-eyebrow">Core pillars</span>
+                <h2 class="exp-h2">Practise clearly, without noise</h2>
+                <ul class="exp-pillar-list">
+                  <li><span aria-hidden="true">✓</span>Use the available study and exam workflows with reviewed content.</li>
+                  <li><span aria-hidden="true">✓</span>Empty collections are honestly shown rather than implying a paid bank.</li>
+                  <li><span aria-hidden="true">✓</span>Shared concept identity links questions and topic references.</li>
+                </ul>
+              </div>
+              <div class="exp-span-7 exp-pillar-stage">
+                <div class="exp-mini-row"><span class="exp-eyebrow">Workflow preview</span><span class="exp-dim exp-tabular">1 / 3</span></div>
+                <div class="exp-mini-box exp-mini-box-card">
+                  <div class="exp-skel exp-w-80" aria-hidden="true"></div>
+                  <div class="exp-skel-sm exp-w-60" aria-hidden="true"></div>
+                  <div class="exp-opt-grid"><span class="exp-tag exp-tag-accent">Focused option state</span><span class="exp-tag">Secondary option</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" data-ppanel="1" aria-labelledby="ptab-1" hidden="until-found">
+            <div class="exp-pillar-grid exp-swap">
+              <div class="exp-span-5 exp-bento-copy">
+                <span class="exp-eyebrow">Core pillars</span>
+                <h2 class="exp-h2">Keep notes connected to what you study</h2>
+                <ul class="exp-pillar-list">
+                  <li><span aria-hidden="true">✓</span>Organise personal notes right beside concepts you revisit.</li>
+                  <li><span aria-hidden="true">✓</span>Personal annotations stay separate from generated drafts.</li>
+                  <li><span aria-hidden="true">✓</span>Return cleanly to recorded mistakes and due reviews.</li>
+                </ul>
+              </div>
+              <div class="exp-span-7 exp-pillar-stage">
+                <div class="exp-mini-row"><span class="exp-eyebrow">Revision preview</span><span class="exp-dim exp-tabular">2 / 3</span></div>
+                <div class="exp-mini-2">
+                  <div class="exp-mini-box exp-mini-box-card"><span class="exp-mini-title">Concept frame</span><div class="exp-skel exp-w-full" aria-hidden="true"></div><div class="exp-skel-sm exp-w-80" aria-hidden="true"></div><span class="exp-tag">Shared identity</span></div>
+                  <div class="exp-mini-box exp-mini-box-good"><span class="exp-mini-title">Personal note</span><p>Your own takeaway stays private and tied to this concept across visits.</p><span class="exp-tag exp-tag-good">Separate from drafts</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" data-ppanel="2" aria-labelledby="ptab-2" hidden="until-found">
+            <div class="exp-pillar-grid exp-swap">
+              <div class="exp-span-5 exp-bento-copy">
+                <span class="exp-eyebrow">Core pillars</span>
+                <h2 class="exp-h2">See recorded activity — never hype</h2>
+                <ul class="exp-pillar-list">
+                  <li><span aria-hidden="true">✓</span>Highlights past practice activity to choose a next useful action.</li>
+                  <li><span aria-hidden="true">✓</span>Practice accuracy is not a validated mastery score.</li>
+                  <li><span aria-hidden="true">✓</span>Never predicts exam rank or guarantees admission.</li>
+                </ul>
+              </div>
+              <div class="exp-span-7 exp-pillar-stage">
+                <div class="exp-mini-row"><span class="exp-eyebrow">Activity preview</span><span class="exp-dim exp-tabular">3 / 3</span></div>
+                <div class="exp-mini-box exp-mini-box-card">
+                  <div class="exp-mini-row"><span class="exp-mini-title">Study activity rhythm</span><span>Illustrative</span></div>
+                  <div class="exp-rhythm" aria-hidden="true">
+                    <div class="exp-r-cell exp-r-cell-lg"></div><div class="exp-r-cell exp-r-cell-lg exp-r-2"></div><div class="exp-r-cell exp-r-cell-lg exp-r-4"></div>
+                    <div class="exp-r-cell exp-r-cell-lg"></div><div class="exp-r-cell exp-r-cell-lg exp-r-3"></div><div class="exp-r-cell exp-r-cell-lg exp-r-2"></div><div class="exp-r-cell exp-r-cell-lg exp-r-4"></div>
+                  </div>
+                  <div class="exp-mini-row"><span>Guides next useful action</span><span class="exp-tag exp-tag-good">No fake score</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-grid-3" role="tablist" aria-label="Medretica core pillars" id="exp-pillar-tabs">
+          <button type="button" role="tab" id="ptab-0" data-ptab="0" aria-selected="true" tabindex="0" class="exp-card exp-pillar-tab">
+            <div class="exp-ico-box" id="exp-ico-p0" aria-hidden="true"></div>
+            <div><div class="exp-pillar-tab-title">Study and practice</div><div class="exp-pillar-tab-sub">Calm reviewed workflows</div></div>
+          </button>
+          <button type="button" role="tab" id="ptab-1" data-ptab="1" aria-selected="false" tabindex="-1" class="exp-card exp-pillar-tab">
+            <div class="exp-ico-box" id="exp-ico-p1" aria-hidden="true"></div>
+            <div><div class="exp-pillar-tab-title">Notes and revision</div><div class="exp-pillar-tab-sub">Private learning memory</div></div>
+          </button>
+          <button type="button" role="tab" id="ptab-2" data-ptab="2" aria-selected="false" tabindex="-1" class="exp-card exp-pillar-tab">
+            <div class="exp-ico-box" id="exp-ico-p2" aria-hidden="true"></div>
+            <div><div class="exp-pillar-tab-title">Progress</div><div class="exp-pillar-tab-sub">Descriptive next steps</div></div>
+          </button>
+        </div>
+      </section>
+
+      <section id="pricing" class="exp-section exp-reveal exp-defer">
+        <div class="exp-spotlight exp-pricing" data-spotlight>
+          <div class="exp-beam" aria-hidden="true"></div>
+          <div class="exp-pricing-inner">
+            <span class="exp-eyebrow"><span class="exp-dot exp-dot-good" aria-hidden="true"></span>Current access and pricing</span>
+            <div class="exp-price exp-tabular">INR 0</div>
+            <h2 class="exp-h2">Current free access. <span class="exp-dim">Paid plans are unavailable.</span></h2>
+            <p class="exp-pricing-copy">
+              Paid plans, checkout and recurring subscriptions are unavailable. There is no payment or AutoPay mandate to activate. Pro, AI Pro and advanced AI or adaptive features shown as proposals or previews are <strong>not active purchase offers</strong>. Future prices, limits and inclusions will be published before any paid launch.
+            </p>
+            <div class="exp-cta-row">
+              <a href="/web/account.html" class="exp-cta"><span>Start with Free access</span><span class="exp-orb" aria-hidden="true">→</span></a>
+              <a href="/web/plans.html" class="exp-secondary-btn">Preview proposed plans</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="exp-section exp-reveal exp-defer" aria-labelledby="faq-heading">
+        <div class="exp-faq-grid">
+          <div class="exp-faq-head">
+            <span class="exp-eyebrow">Service notes</span>
+            <h2 id="faq-heading" class="exp-h2">Clear answers <span class="exp-dim">before you sign in</span></h2>
+            <p class="exp-sec-note">All approved disclosures preserved verbatim from <code class="exp-mono">services.html</code>. Searchable with Find in page.</p>
+            <button type="button" id="exp-faq-all" class="exp-faq-all" aria-expanded="false">
+              <span class="exp-lbl-expand">Expand all</span>
+              <span class="exp-lbl-collapse">Collapse all</span>
+            </button>
+          </div>
+          <div class="exp-card exp-faq-tray" id="exp-faq-accordion">
+            <details class="exp-faq-item" open>
+              <summary><span class="exp-faq-chev" aria-hidden="true"></span><span>Where can I use Medretica?</span></summary>
+              <p>Currently available through the website. A mobile app is planned; no app-store availability or launch date is promised here.</p>
+            </details>
+            <details class="exp-faq-item">
+              <summary><span class="exp-faq-chev" aria-hidden="true"></span><span>What does “Medical Learning Operating System” mean?</span></summary>
+              <p>“Medical Learning Operating System” describes our connected learning platform. It is not a device operating system, clinical diagnosis service or treatment service.</p>
+            </details>
+            <details class="exp-faq-item">
+              <summary><span class="exp-faq-chev" aria-hidden="true"></span><span>Are exam results, ranks or admissions guaranteed?</span></summary>
+              <p>No exam result, rank or admission is guaranteed. Practice accuracy is not a validated mastery score or a predicted rank.</p>
+            </details>
+            <details class="exp-faq-item">
+              <summary><span class="exp-faq-chev" aria-hidden="true"></span><span>Why might a collection be empty?</span></summary>
+              <p>Content availability depends on what has actually been reviewed and published. Some collections may be empty during beta. An empty collection does not imply a paid question bank is available.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <footer class="exp-card exp-footer exp-reveal exp-defer" data-public-policies>
+        <div class="exp-footer-grid">
+          <div class="exp-foot-brand">
+            <div class="exp-win-title"><span class="exp-brand-mark" aria-hidden="true"></span><strong>Medretica</strong></div>
+            <p>Your Medical Learning Operating System. Medretica is owned and operated by <strong>Md Moazzam</strong> as a sole proprietor.</p>
+            <p><a href="mailto:support@medretica.com"><strong>support@medretica.com</strong></a> · Email support only</p>
+          </div>
+          <div class="exp-foot-col">
+            <div class="exp-foot-head">Explore</div>
+            <ul class="exp-foot-list">
+              <li><a href="/web/services.html">About Medretica &amp; Services</a></li>
+              <li><a href="/web/nmc-catalogue.html">NMC topic references</a></li>
+              <li><a href="/web/plans.html">Preview plans</a></li>
+              <li><a href="/web/help.html">Help</a></li>
+            </ul>
+          </div>
+          <div class="exp-foot-col-wide">
+            <div class="exp-foot-head">Policies</div>
+            <ul class="exp-foot-list">
+              <li><a href="/web/terms.html">Terms &amp; Conditions</a></li>
+              <li><a href="/web/privacy.html">Privacy Notice</a></li>
+              <li><a href="/web/refunds.html">Refunds &amp; Cancellations</a></li>
+              <li><a href="/web/delivery.html">Digital Service Delivery</a></li>
+            </ul>
+          </div>
+          <div class="exp-foot-col">
+            <div class="exp-foot-head">Support</div>
+            <ul class="exp-foot-list">
+              <li><a href="/web/contact.html">Contact Us</a></li>
+              <li>Email support only</li>
+            </ul>
+          </div>
+        </div>
+        <div class="exp-foot-note">
+          Design comparison lab (<code class="exp-mono">noindex</code>) · Uses Medretica’s canonical Open Knowledge mark and approved <code class="exp-mono">services.html</code> copy.
+        </div>
+        <div class="exp-watermark" aria-hidden="true">Medretica</div>
+      </footer>
+    </main>
+
+    <nav class="exp-depth-dock exp-glass-pill" id="exp-depth-dock" aria-label="Compare 3D motion options">
+      <button type="button" class="exp-depth-btn" data-depth-btn="glass" aria-pressed="true">
+        <span class="exp-dot exp-dot-good" aria-hidden="true"></span>
+        <span class="exp-lbl-sm">Glass</span><span class="exp-lbl-lg">1. Glass Depth</span>
+      </button>
+      <button type="button" class="exp-depth-btn" data-depth-btn="stage" aria-pressed="false">
+        <span class="exp-lbl-sm">Stage</span><span class="exp-lbl-lg">2. Scroll Stage</span>
+      </button>
+      <button type="button" class="exp-depth-btn" data-depth-btn="canvas3d" aria-pressed="false">
+        <span class="exp-lbl-sm">3D Book</span><span class="exp-lbl-lg">3. 3D Book</span>
+      </button>
+    </nav>
+  </div>
+</body>
+</html>
