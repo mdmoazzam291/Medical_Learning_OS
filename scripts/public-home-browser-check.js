@@ -45,7 +45,7 @@ try {
         // Exercise the documented preview server, which serves allowlisted .html paths.
         await page.getByLabel('Open public menu',{exact:true}).click();
         await page.getByRole('navigation',{name:'Public menu',exact:true}).getByRole('link',{name:'Explore Medretica',exact:true}).click();
-        await page.waitForURL(`${origin}/web/services.html`);
+        await page.waitForURL(`${origin}/web/explore.html`);
         await page.getByRole('heading',{name:'About Medretica & Services',exact:true}).waitFor();
         assert.equal(await page.locator('.mlos-public-menu').getAttribute('open'),null);
         await page.getByRole('link',{name:'Medretica Home',exact:true}).click();

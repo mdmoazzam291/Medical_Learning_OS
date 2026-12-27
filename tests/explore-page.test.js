@@ -8,7 +8,7 @@ import { publicFileSet } from '../scripts/public-surface.js';
 
 const read = (p) => readFile(new URL(`../${p}`, import.meta.url), 'utf8');
 
-test('explore comparison lab is in the public bundle, marked noindex, CSP-clean, and preserves disclosures', async () => {
+test('explore page is in the public bundle, marked noindex, CSP-clean, and preserves disclosures and footer', async () => {
   for (const file of ['web/explore.html', 'web/explore.css', 'web/explore.js']) {
     assert.ok(publicFileSet.has(file), `${file} must be in publicFiles`);
   }
@@ -23,20 +23,32 @@ test('explore comparison lab is in the public bundle, marked noindex, CSP-clean,
   const cssCode = css.replace(/\/\*[\s\S]*?\*\//g, '');
   assert.doesNotMatch(cssCode, /data:|!important/i, 'no data: URIs or !important declarations');
   assert.doesNotMatch(html, /tailwindcss\.min\.js|getlayers/i, 'no external prototype CDN or reference branding');
+  assert.doesNotMatch(html, /Design Lab|Option 1|Option 2/i, 'design-lab framing must not ship');
 
   for (const required of [
     'About Medretica',
     'integrated medical learning platform',
     '19 October 2026',
     'INR 0',
-    'Md Moazzam',
-    'support@medretica.com',
     'not a validated mastery score',
     'mobile app is <strong>planned</strong>',
     'clinical diagnosis service or treatment service',
-    'data-depth-btn="glass"',
-    'data-depth-btn="stage"',
-    'data-depth-btn="canvas3d"'
+    'Revision &gt; doomscrolling',
+    'id="exp-particles"',
+    'id="exp-atlas-canvas"',
+    'id="exp-tree"',
+    'data-flow-panel="0"',
+    // Approved footer, exact content and hrefs.
+    '<strong>Medretica</strong> · Medical Learning Operating System',
+    'Medretica is owned and operated by Md Moazzam as a sole proprietor.',
+    '<a href="/web/services.html">About Medretica &amp; Services</a>',
+    '<a href="/web/contact.html">Contact Us</a>',
+    '<a href="/web/refunds.html">Refunds &amp; Cancellations</a>',
+    '<a href="/web/delivery.html">Digital Service Delivery</a>',
+    '<a href="/web/terms.html">Terms &amp; Conditions</a>',
+    '<a href="/web/privacy.html">Privacy Notice</a>',
+    '<a href="mailto:support@medretica.com">support@medretica.com</a> · Email support only',
+    '>medretica.com</a>'
   ]) {
     assert.ok(html.includes(required), `missing required content: ${required}`);
   }
@@ -51,7 +63,7 @@ test('explore comparison lab is in the public bundle, marked noindex, CSP-clean,
       await assert.doesNotReject(readFile(join(output, target)), `explore link must resolve: ${target}`);
     }
     const sitemap = await readFile(join(output, 'sitemap.xml'), 'utf8');
-    assert.doesNotMatch(sitemap, /\/web\/explore/, 'comparison lab stays out of sitemap until approved');
+    assert.doesNotMatch(sitemap, /\/web\/explore/, 'explore stays out of sitemap until indexing is approved');
   } finally {
     await rm(output, { recursive: true, force: true });
   }
