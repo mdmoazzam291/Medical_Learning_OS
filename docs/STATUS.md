@@ -9,8 +9,15 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-27 — Explore Medretica design comparison lab (`/web/explore.html`)
+- Branch `feat/explore-medretica-lab` from `main` `bab76ae`. Not merged or deployed to production (HTML/JS/CSS changes require the owner's explicit go-ahead naming the PR).
+- Added a standalone, `noindex` live comparison page at `web/explore.html` (`web/explore.css`, `web/explore.js`, registered in `scripts/public-surface.js`, omitted from `sitemap.xml` and global navigation; `web/services.html` left untouched).
+- Preserves all approved `web/services.html` copy and disclosures verbatim, uses canonical `/web/medretica-mark.svg` and `/web/medretica-fold.svg` CSS masks plus shared Lucide icons from `web/icons.js`, and provides live toggles for 3 palettes (`Obsidian`, `Cobalt Atlas`, `Sage`) × Dark/Light, `Pause motion`, and 3 interactive 3D motion options (`1. Glass Depth`, `2. Scroll Stage`, `3. 3D Book` zero-dependency Canvas demo).
+- Hardened for strict CSP (`style-src 'self'`, zero inline `<script>`/`<style>`/`style=`/`data:` URIs, zero `!important`, zero literal `z-index`, zero hex outside tokens, `content-visibility: auto`, `prefers-reduced-motion`, `forced-colors`). Fixed CSS comment stripping in `tests/explore-page.test.js` and caught/fixed `.exp-hidden` cascade order (`.exp-root .exp-hidden`) plus single-line desktop `.exp-mode-note` pill alignment during visual inspection.
+- Verified: full `npm test` (2,287 pass, 0 fail, 49 skipped) and `npm run check` (pass) before the 2-line CSS polish; re-ran `tests/explore-page.test.js`, `tests/css-health-ratchet.test.js`, and `tests/csp-no-style-attributes.test.js` (5/5 pass) plus live strict-CSP Chromium verification against `scripts/serve.js` (0 CSP violations, 0 console/page errors, 0 bad responses, 0 horizontal overflow at 1280/768/390/360px, all 3 3D modes, palettes, Dark/Light, tabs, FAQ, mobile menu `Escape`, reduced-motion badge visibility, and forced colors). Not run: WebKit/Safari, real phone hardware, screen readers, and deployed Cloudflare Workers preview URL until the PR builds.
+
 ## 2026-12-26 — Public and signed-out page audit fixes (Group 1)
-- Branch `fix/public-pages-audit` from `main` `d5f71cb`. Not merged or deployed (needs owner go-ahead naming the PR).
+- Branch `fix/public-pages-audit` from `main` `d5f71cb`. Merged as #667 (`bab76ae`).
 - Locked down `web/content-import.html` when signed out (`#stage-fieldset` starts disabled, enables only after `/imports` succeeds, shows sign-in note); added favicons to `web/content-import.html` and `web/concept-http-check.html`.
 - Fixed `web/reviewer-view.js` signed-out **Sign in** link (`.button` → `.primary.action-link`).
 - Added `<meta name="robots" content="noindex">` to `admin`, `review`, `content-import`, `retention`, `retention-origin`, `oauth-consent`, and `offline`; extended `robots.txt` disallow rules; extracted shared `scripts/not-found-page.js` and emitted `404.html` in `scripts/build-pages.js` (updated `tests/cloudflare-pages-build.test.js`).
