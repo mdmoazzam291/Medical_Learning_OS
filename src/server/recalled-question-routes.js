@@ -1,7 +1,7 @@
 // ADR-199: Admin-only recalled PYQ pilot. Upload checked question documents; list by subject; read one.
 // Nothing here reaches learners or the published catalogue.
 import { validateRecalledQuestion, RecalledQuestionError } from '../domain/recalled-question.js';
-import { promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck, releaseRecalledQuestions, undoRecalledRelease, recalledReleaseQueue, setExplanationClearance, readReviewerQuestion } from '../adapters/d1-recalled-release.js';
+import { readRecalledDraftPractice, promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck, releaseRecalledQuestions, undoRecalledRelease, recalledReleaseQueue, setExplanationClearance, readReviewerQuestion } from '../adapters/d1-recalled-release.js';
 import { setImageFlag, imageFlagged, flaggedImagePaths, RecalledImageFlagError } from '../adapters/d1-recalled-image-flags.js';
 import { listReviewers, reviewOverview, setReviewer, assignForReview, changeAssignment, changeAssignments, openAssignments, recalledCategories, keepKey, RecalledReviewError, DEFAULT_DUE_DAYS, listInvites, inviteReviewer, cancelInvite, closeInviteAsLinked, resolveInvites } from '../adapters/d1-recalled-review.js';
 import { checkImageUpload, objectKey, MAX_IMAGE_BYTES, newImagePath, sniffImageType } from '../domain/recalled-images.js';
@@ -386,22 +386,25 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
   try {
     if (id) {
       if (!/^UPYQ-[0-9a-f]{6,34}$/.test(id)) fail(400, 'recalled_questions_invalid');
-      const row = await db.prepare('SELECT document, practice_eligible FROM content_recalled_question_drafts WHERE question_id = ?').bind(id).first();
-      if (!row) return respond(404, { error: 'recalled_question_not_found' });
-      const doc = JSON.parse(row.document);
+      const result = await readRecalledDraftPractice(db, { id });
+      if (!result) return respond(404, { error: 'recalled_question_not_found' });
+      const { row, practiceHoldReason } = result;
+      const raw = JSON.parse(row.document);
+      if (practiceHoldReason === 'invalid_stored_draft') return respond(200, { contractId: 'recalled-question-drafts-v1', question: { id, subject: row.subject, label: typeof raw?.label === 'string' ? raw.label : 'Recalled draft', stem: typeof raw?.stem === 'string' ? raw.stem : 'Stored draft needs repair.', options: [], concepts: [], questionImages: [], explanationImages: [], practiceEligible: false, practiceHoldReason } });
+      const doc = raw;
       const labels = (await db.prepare(`SELECT rc.concept_id conceptId, ${LABEL('rc.concept_id')} label FROM content_recalled_question_concepts rc WHERE rc.question_id = ?`).bind(id).all()).results ?? [];
       const byId = new Map(labels.map((l) => [l.conceptId, l.label]));
       doc.concepts = doc.concepts.map((c) => ({ ...c, label: byId.get(c.conceptId) ?? null }));
       const primary = doc.concepts.find((c) => c.role === 'primary');
       const askedWithConcept = primary ? (await db.prepare("SELECT count(*) n FROM content_recalled_question_concepts WHERE concept_id = ? AND role = 'primary'").bind(primary.conceptId).first())?.n ?? 0 : 0;
-      return respond(200, { contractId: 'recalled-question-drafts-v1', question: { ...doc, practiceEligible: row.practice_eligible === 1, askedWithConcept } });
+      return respond(200, { contractId: 'recalled-question-drafts-v1', question: { ...doc, practiceEligible: practiceHoldReason === null, practiceHoldReason, askedWithConcept } });
     }
     if (subject) {
       if (subject.length > 60) fail(400, 'recalled_questions_invalid');
-      const rows = (await db.prepare(`SELECT q.question_id id, json_extract(q.document,'$.label') label, q.practice_eligible eligible, ${LABEL('c.concept_id')} concept FROM content_recalled_question_drafts q LEFT JOIN content_recalled_question_concepts c ON c.question_id = q.question_id AND c.role = 'primary' WHERE q.subject = ? ORDER BY q.question_id LIMIT 800`).bind(subject).all()).results ?? [];
-      return respond(200, { contractId: 'recalled-question-drafts-v1', subject, questions: rows.map((r) => ({ ...r, eligible: r.eligible === 1 })) });
+      const questions = await readRecalledDraftPractice(db, { subject });
+      return respond(200, { contractId: 'recalled-question-drafts-v1', subject, questions });
     }
-    const subjects = (await db.prepare('SELECT subject, count(*) total, sum(practice_eligible) eligible FROM content_recalled_question_drafts GROUP BY subject ORDER BY subject').all()).results ?? [];
+    const subjects = await readRecalledDraftPractice(db);
     return respond(200, { contractId: 'recalled-question-drafts-v1', subjects });
   } catch (e) { if (e?.status) throw e; fail(503, 'recalled_questions_unavailable'); }
 }

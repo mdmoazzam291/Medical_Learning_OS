@@ -96,3 +96,42 @@ test('normalized stored-document limit is preflighted before any draft write',as
  const db=setup();const big=base(2,{recalledIn:[{exam:'Fictional',years:Array(13000).fill(2020)}]});const r=await req(db,[base(1),big,base(3)]);
  assert.equal(r.status,400);assert.equal(r.data.field,'document_length');assert.equal(count(db),0);
 });
+
+async function readPractice(db, queryString='') {
+ return recalledQuestionRoutes({method:'GET'},'/recalled-questions',new URL('https://invalid.example?'+queryString),db,'fictional-admin',(status,data)=>({status,data}),(status,error)=>{throw Object.assign(Error(error),{status})},async()=>null,now);
+}
+
+test('Admin practice detail, list and counts exclude held drafts without mutating intake or review history',async()=>{
+ const db=setup(), asset='assets/IMG-123456789abc.png', uploaded='assets/IMG-abcdef123456.png';
+ const fixtures=[
+  base(101,{subject:'Anaesthesia'}),
+  base(102,{subject:'Anaesthesia',concepts:[{conceptId:C,role:'primary',fit:'contains'}]}),
+  base(103,{subject:'Anaesthesia',questionImages:[asset]}),
+  base(104,{subject:'Anaesthesia',concepts:[{conceptId:C,role:'primary',fit:'none'}]}),
+  base(105,{subject:'Anaesthesia',answerKey:null}),
+  base(106,{subject:'Anaesthesia',completeness:'incomplete'}),
+  base(107,{subject:'Anaesthesia',concepts:[]}),
+  base(108,{subject:'Anaesthesia'}),
+  base(109,{subject:'Anaesthesia'}),
+  base(110,{subject:'Anaesthesia',questionImages:[uploaded]}),
+ ];
+ assert.equal((await req(db,fixtures)).status,200);
+ db.raw.prepare('UPDATE content_recalled_question_drafts SET practice_eligible=0 WHERE question_id=?').run(id(108));
+ db.raw.prepare('UPDATE content_recalled_question_concepts SET fit=? WHERE question_id=?').run('contains',id(109));
+ db.raw.prepare('INSERT INTO content_recalled_question_images (asset_path,object_key,mime_type,byte_size,content_sha256,uploaded_by,uploaded_at) VALUES (?,?,?,?,?,?,?)').run(uploaded,'recalled/IMG-abcdef123456.png','image/png',8,'a'.repeat(64),'fictional-admin',now.toISOString());
+ const before=fixtures.map((_,i)=>snap(db,101+i));
+ const list=(await readPractice(db,'subject=Anaesthesia')).data.questions;
+ assert.equal(list.length,10);
+ const expected=[true,true,false,false,false,false,false,false,false,false];
+ assert.deepEqual(list.map(q=>q.eligible),expected);
+ assert.deepEqual(list.map(q=>q.practiceHoldReason??null),[null,null,'images_pending','primary_concept_unsupported','not_practice_eligible','not_practice_eligible','primary_concept_missing','not_practice_eligible','draft_link_mismatch','practice_media_not_rendered']);
+ const subjects=(await readPractice(db)).data.subjects;
+ assert.deepEqual(subjects,[{subject:'Anaesthesia',total:10,eligible:2}]);
+ for(let i=0;i<fixtures.length;i++){
+  const q=(await readPractice(db,'id='+fixtures[i].id)).data.question;
+  assert.equal(q.practiceEligible,expected[i],fixtures[i].id);
+  assert.equal(q.practiceHoldReason??null,list[i].practiceHoldReason??null);
+ }
+ assert.deepEqual(fixtures.map((_,i)=>snap(db,101+i)),before);
+ for(const table of ['catalog_questions','recalled_review_assignments','recalled_review_answers','recalled_review_verdicts'])assert.equal(query(db,'SELECT count(*) n FROM '+table)[0].n,0);
+});

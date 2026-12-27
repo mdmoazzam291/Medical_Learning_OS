@@ -6,18 +6,22 @@ const e = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<'
 const para = (t) => e(t).replace(/\n+/g, '<br>');
 const CONF = [['guess', 'Guess'], ['unsure', 'Unsure'], ['sure', 'Sure']];
 
+// The pilot never renders image bytes. Defend against stale/older API responses too.
+const canPracticeInPilot = q => q?.practiceEligible === true && q.questionImages?.length === 0 && q.explanationImages?.length === 0;
 export function questionMarkup(q, s) {
-  const answered = Boolean(s.choice);
-  const imgs = (list) => list.length ? '<p class="rq-image-pending">' + list.length + ' image' + (list.length > 1 ? 's' : '') + ' not uploaded yet</p>' : '';
+  const canPractice = canPracticeInPilot(q);
+  const answered = canPractice && Boolean(s.choice);
+  const holdLabels = { images_pending: 'required image not uploaded', practice_media_not_rendered: 'required image cannot be displayed in this draft practice view', primary_concept_unsupported: 'unsupported primary concept relationship', primary_concept_missing: 'missing primary concept relationship', draft_link_mismatch: 'stored concept links disagree', draft_concept_unknown: 'unknown concept relationship', invalid_stored_draft: 'stored draft needs repair' };
+  const imgs = (list) => list.length ? '<p class="rq-image-pending">' + list.length + ' image' + (list.length > 1 ? 's' : '') + ' not displayed in this practice view</p>' : '';
   const opts = q.options.map((o) => {
     const cls = !answered ? '' : o.id === q.answerKey ? ' rq-right' : o.id === s.choice ? ' rq-wrong' : '';
-    return '<li><button type="button" class="rq-option' + cls + '" data-rq-choose="' + e(o.id) + '"' + (answered || !s.confidence ? ' disabled' : '') + ' aria-pressed="' + (o.id === s.choice) + '"><b>' + e(o.id) + ')</b> ' + e(o.text) + (cls === ' rq-right' ? ' <span class="rq-mark">✓ Correct answer</span>' : cls === ' rq-wrong' ? ' <span class="rq-mark">✗ Your answer</span>' : '') + '</button></li>';
+    return '<li><button type="button" class="rq-option' + cls + '" data-rq-choose="' + e(o.id) + '"' + (answered || !canPractice || !s.confidence ? ' disabled' : '') + ' aria-pressed="' + (answered && o.id === s.choice) + '"><b>' + e(o.id) + ')</b> ' + e(o.text) + (cls === ' rq-right' ? ' <span class="rq-mark">✓ Correct answer</span>' : cls === ' rq-wrong' ? ' <span class="rq-mark">✗ Your answer</span>' : '') + '</button></li>';
   }).join('');
   const primary = q.concepts.find((c) => c.role === 'primary');
   let out = '<article class="rq-question"><p class="rq-label">' + e(q.label) + (primary?.label ? ' · ' + e(primary.label) : '') + '</p>' +
-    (q.practiceEligible ? '' : '<p class="rq-hold" role="note">Not in practice: ' + e(q.completeness !== 'complete' && q.completeness !== 'recovered' ? 'question text incomplete' : !q.answerKey ? 'no answer key' : 'answer key disputed — ' + (q.enrichment?.keyCheckReason || 'needs your decision')) + '</p>') +
+    (canPractice ? '' : '<p class="rq-hold" role="note">Not in practice: ' + e(holdLabels[q.practiceHoldReason] || (q.questionImages.length || q.explanationImages.length ? holdLabels.practice_media_not_rendered : null) || (q.completeness !== 'complete' && q.completeness !== 'recovered' ? 'question text incomplete' : !q.answerKey ? 'no answer key' : q.enrichment?.keyCheck === 'disagrees' || q.enrichment?.keyCheck === 'explanation_contradicts_key' ? 'answer key disputed — ' + (q.enrichment.keyCheckReason || 'needs review') : 'stored practice hold; needs review')) + '</p>') +
     '<p class="rq-stem">' + para(q.stem) + '</p>' + imgs(q.questionImages) +
-    '<fieldset class="rq-confidence"' + (answered ? ' disabled' : '') + '><legend>How sure are you?</legend>' + CONF.map(([v, t]) => '<label><input type="radio" name="rq-conf" value="' + v + '"' + (s.confidence === v ? ' checked' : '') + '> ' + t + '</label>').join(' ') + '</fieldset>' +
+    '<fieldset class="rq-confidence"' + (answered || !canPractice ? ' disabled' : '') + '><legend>How sure are you?</legend>' + CONF.map(([v, t]) => '<label><input type="radio" name="rq-conf" value="' + v + '"' + (canPractice && s.confidence === v ? ' checked' : '') + '> ' + t + '</label>').join(' ') + '</fieldset>' +
     '<ol class="rq-options">' + opts + '</ol>';
   if (answered) {
     const en = q.enrichment, wrong = en?.distractors?.find((d) => d.option === s.choice);
@@ -86,7 +90,7 @@ export function pilotMarkup(state) {
 
 // ADR-201: uploadImage(assetPath, file) and imageStatus() are optional; without them the image controls are hidden.
 export function mountRecalledPilot({ root, load, stage, uploadImage = null, imageStatus = null, queue = null, promote = null, release = null, undo = null, keepKey = null, inspect = null, random = Math.random }) {
-  let inspectSeq = 0;
+  let inspectSeq = 0, practiceSeq = 0;
   let state = { images: null, queue: null, pendingRelease: null, busy: false, subjects: [], subject: null, list: [], question: null, confidence: null, choice: null, showAll: false, message: '', inspected: null, inspectState: { choice: null, revealed: false, postRevealChoice: null } }, disposed = false;
   const render = () => { if (!disposed) root.innerHTML = pilotMarkup(state); };
   async function refresh() {
@@ -118,16 +122,37 @@ export function mountRecalledPilot({ root, load, stage, uploadImage = null, imag
     await refresh();
   }
   async function next() {
-    const pool = state.list.filter((x) => state.showAll || x.eligible);
-    if (!pool.length) { state.question = null; state.message = 'No questions to show.'; return render(); }
+    const mine = ++practiceSeq, subject = state.subject;
+    const pool = state.list.filter((x) => state.showAll || x.eligible === true);
+    state = { ...state, question: null, confidence: null, choice: null, message: 'Loading…' };
+    if (!pool.length) { state.message = 'No questions to show.'; return render(); }
+    render();
     const pick = pool[Math.floor(random() * pool.length)];
-    try { state = { ...state, question: (await load({ id: pick.id })).question, confidence: null, choice: null, message: '' }; }
-    catch (err) { state.message = 'Could not load the question (' + (err?.code || err?.message || 'error') + ').'; }
+    try {
+      const question = (await load({ id: pick.id })).question;
+      if (mine !== practiceSeq || disposed) return;
+      if (question?.id !== pick.id || question.subject !== subject) throw new Error('Practice record mismatch');
+      if (!state.showAll && !canPracticeInPilot(question)) {
+        state.list = state.list.map(x => x.id === pick.id ? { ...x, eligible: false } : x);
+        state.message = 'Practice status changed. Reselect the subject or include held questions to inspect.';
+      } else state = { ...state, question, message: '' };
+    } catch (err) {
+      if (mine !== practiceSeq || disposed) return;
+      state.message = 'Could not load the question (' + (err?.code || err?.message || 'error') + ').';
+    }
     render();
   }
   async function pickSubject(subject) {
-    state = { ...state, subject, message: 'Loading…' }; render();
-    try { state.list = (await load({ subject })).questions; } catch (err) { state.message = 'Could not load (' + (err?.code || err?.message || 'error') + ').'; return render(); }
+    const mine = ++practiceSeq;
+    state = { ...state, subject, list: [], question: null, confidence: null, choice: null, message: 'Loading…' }; render();
+    try {
+      const result = await load({ subject });
+      if (mine !== practiceSeq || disposed) return;
+      state.list = result.questions;
+    } catch (err) {
+      if (mine !== practiceSeq || disposed) return;
+      state.message = 'Could not load (' + (err?.code || err?.message || 'error') + ').'; return render();
+    }
     await next();
   }
   async function upload(files) {
@@ -160,7 +185,7 @@ export function mountRecalledPilot({ root, load, stage, uploadImage = null, imag
   }
   const click = (ev) => {
     const s = ev.target.closest('[data-rq-subject]'); if (s) return pickSubject(s.getAttribute('data-rq-subject'));
-    const c = ev.target.closest('[data-rq-choose]'); if (c && state.confidence && !state.choice) { state.choice = c.getAttribute('data-rq-choose'); return render(); }
+    const c = ev.target.closest('[data-rq-choose]'); if (c && canPracticeInPilot(state.question) && state.confidence && !state.choice) { state.choice = c.getAttribute('data-rq-choose'); return render(); }
     if (ev.target.closest('[data-rq-next]')) return next();
     if (ev.target.closest('[data-rq-promote]') && promote) return act(promote, (r) => 'Moved ' + r.promoted.length + ' into your Study screens' + (r.skipped.length ? '; ' + r.skipped.length + ' waiting (' + [...new Set(r.skipped.map((x) => x.reason))].join(', ') + ')' : '') + '.');
     const rel = ev.target.closest('[data-rq-release]');
@@ -190,8 +215,8 @@ export function mountRecalledPilot({ root, load, stage, uploadImage = null, imag
   const change = (ev) => {
     if (ev.target.matches('[data-rq-file]') && ev.target.files?.length) return upload([...ev.target.files]);
     if (ev.target.matches('[data-rq-images]') && ev.target.files?.length && uploadImage) return uploadImages([...ev.target.files]);
-    if (ev.target.name === 'rq-conf') { state.confidence = ev.target.value; return render(); }
-    if (ev.target.matches('[data-rq-all]')) { state.showAll = ev.target.checked; return render(); }
+    if (ev.target.name === 'rq-conf' && canPracticeInPilot(state.question)) { state.confidence = ev.target.value; return render(); }
+    if (ev.target.matches('[data-rq-all]')) { state.showAll = ev.target.checked; if (!state.question || (!state.showAll && !canPracticeInPilot(state.question))) return next(); return render(); }
   };
   root.addEventListener('click', click); root.addEventListener('change', change); refresh();
   return () => { disposed = true; root.removeEventListener('click', click); root.removeEventListener('change', change); };

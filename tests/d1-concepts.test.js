@@ -229,7 +229,7 @@ test('ADR-195: prerequisite drafts upload validates ids, refuses cycles, and rea
   assert.equal((await (await call('POST', '/nmc-preview/parent-drafts', { source: 'p v2', links: [{ conceptId: c, parentConceptId: a }] })).json()).links, 1);
   assert.deepEqual((await (await call('GET', '/nmc-preview/prerequisite-drafts?q=prereq%20alpha')).json()).concept.children.map((x) => x.label).sort(), ['Prereq beta', 'Prereq gamma']);
   // ADR-199 recalled question pilot
-  const q1 = sampleDoc({ concepts: [{ conceptId: a, role: 'primary', fit: 'exact', testedPoint: 'x' }, { conceptId: b, role: 'secondary', fit: 'contains', testedPoint: null }] });
+  const q1 = sampleDoc({ questionImages: [], concepts: [{ conceptId: a, role: 'primary', fit: 'exact', testedPoint: 'x' }, { conceptId: b, role: 'secondary', fit: 'contains', testedPoint: null }] });
   const q2 = sampleDoc({ id: 'UPYQ-1111111111aaaaaaaaaa', concepts: [{ conceptId: a, role: 'primary', fit: 'contains', testedPoint: null }], enrichment: { ...q1.enrichment, keyCheck: 'disagrees', keyCheckReason: 'Two options true.' } });
   const up = await (await call('POST', '/nmc-preview/recalled-questions', { source: 'pilot v1', questions: [q1, q2] })).json();
   assert.deepEqual([up.questions, up.eligible], [2, 1]);

@@ -9,6 +9,12 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-27 — R3E recalled draft practice safeguards (draft PR #673)
+- The Admin draft list, detail and subject counts now derive practice readiness without changing stored intake flags, draft documents, review history or catalogue state. A supported primary relationship, consistent links, valid stored document, complete/key-supported record and usable stimulus are required. Image-bearing drafts stay inspectable but not answerable in this legacy pilot (it renders no image bytes); image-backed catalogue release remains independently held. Missing explanation is still a separate promotion/teaching issue, not a new draft-only key-practice condition.
+- Held records remain available via the existing include-held control; answering and feedback are disabled. Superseded async subject/detail requests cannot restore a stale displayed question. No migration or automatic promotion.
+- Fictional regressions reproduce the prior unsafe pool and cross-subject response; 74/74 focused checks passed locally. Hosted CI on the updated draft is required. Full archive scale, actual D1/R2 behavior and physical Safari remain unverified. Counts use bounded 250-row reads and existing subject listing remains capped at 800.
+- PR #673 stays draft; no merge, deploy, import, publication or activation without owner approval.
+
 ## 2026-12-27 — R3 recalled intake integrity (local candidate only)
 - Base main 69bcf41e835ebb385f7fe915b6f65e6be5c8fc85; branch fix/recalled-import-integrity-r3. No remote push, PR, merge, deployment, data or schema changes. R2 archive 189/189 checksums reproduced.
 - 59/59 focused tests, 12/12 R2 standalone guard tests, historical failure retained. R2 supplemental 3/3 and HTTP boundary 18/18; npm run check PASS. Source-only broad suite 2,096 passed / 64 failed / 28 skipped (2,188); omitted fixture dependencies and one unrelated assertion remain. Build blocked by omitted data; browser hardware unavailable. Additional local evidence in private R3 package. Exact-version source gate restored in proposed ADR-257; image-backed release held. Deployment gate HOLD.

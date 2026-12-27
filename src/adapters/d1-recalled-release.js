@@ -5,9 +5,10 @@
 import { validateCatalog } from '../domain/content.js';
 import { readCatalogFresh } from './d1-catalog.js';
 import { questionImagesWithFlags, flaggedExpr } from './d1-recalled-image-flags.js';
-import { recalledCatalogEntry, catalogConceptFromIdentity } from '../domain/recalled-release.js';
+import { recalledCatalogEntry, catalogConceptFromIdentity, recalledPracticeHold } from '../domain/recalled-release.js';
 import { applyRecalledEdit, RecalledEditError } from '../domain/recalled-edit.js';
-import { normalizeExplanationSource, explanationSourceCleared, EXPLANATION_CLEARANCES, practiceEligible, validateRecalledQuestion } from '../domain/recalled-question.js';
+import { normalizeExplanationSource, explanationSourceCleared, EXPLANATION_CLEARANCES, validateRecalledQuestion } from '../domain/recalled-question.js';
+import { documentImages } from '../domain/recalled-images.js';
 import { releaseReviewState, reviewSummaries } from './d1-recalled-review.js';
 
 // ADR-220: a stored explanation source (NULL before migration 0018 means unknown).
@@ -29,6 +30,63 @@ const linksAgree = (doc, links) => {
     return JSON.stringify(proposed)===JSON.stringify(JSON.parse(links));
   } catch { return false; }
 };
+
+// Admin draft practice is a read-only projection, not the stored intake bit or catalogue release.
+const PRACTICE_SELECT = `SELECT d.question_id, d.subject, d.document, d.practice_eligible, ${DRAFT_LINKS('d')} links,
+  (SELECT count(*) FROM content_recalled_question_concepts c WHERE c.question_id=d.question_id AND NOT EXISTS
+    (SELECT 1 FROM content_concept_identity_names n WHERE n.concept_id=c.concept_id)) unknown_links,
+  (SELECT json_extract(i.accepted_document,'$.label') FROM content_recalled_question_concepts c
+    JOIN content_concept_current_identities i ON i.concept_id=c.concept_id WHERE c.question_id=d.question_id AND c.role='primary' LIMIT 1) concept
+  FROM content_recalled_question_drafts d`;
+function draftPractice(row, uploaded) {
+  try {
+    const doc = JSON.parse(row.document);
+    validateRecalledQuestion(doc);
+    if (doc.id !== row.question_id || doc.subject !== row.subject) return 'invalid_stored_draft';
+    if (row.practice_eligible !== 1) return 'not_practice_eligible';
+    if (!linksAgree(doc, row.links)) return 'draft_link_mismatch';
+    if (row.unknown_links !== 0) return 'draft_concept_unknown';
+    const hold = recalledPracticeHold(doc);
+    if (hold) return hold;
+    const images = documentImages(doc);
+    if (images.some(i => !uploaded.has(i.assetPath))) return 'images_pending';
+    // The legacy draft-only pilot displays placeholders, not image bytes. Do not
+    // score image-dependent drafts there, even when media is registered.
+    if (images.length) return 'practice_media_not_rendered';
+    return null;
+  } catch { return 'invalid_stored_draft'; }
+}
+
+export async function readRecalledDraftPractice(db, { id = null, subject = null } = {}) {
+  const uploaded = new Set((await all(db, 'SELECT asset_path FROM content_recalled_question_images')).map(r => r.asset_path));
+  if (id) {
+    const row = await db.prepare(PRACTICE_SELECT + ' WHERE d.question_id=?').bind(id).first();
+    return row ? { row, practiceHoldReason: draftPractice(row, uploaded) } : null;
+  }
+  if (subject) {
+    const rows = await all(db, PRACTICE_SELECT + ' WHERE d.subject=? ORDER BY d.question_id LIMIT 800', subject);
+    return rows.map(row => {
+      const practiceHoldReason = draftPractice(row, uploaded);
+      return { id:row.question_id, label:JSON.parse(row.document)?.label ?? null, concept:row.concept,
+        eligible:practiceHoldReason === null, practiceHoldReason };
+    });
+  }
+  // Bound intermediate memory, preserve exact subject counts (not the 800-item list cap).
+  const counts = new Map();
+  let after = '';
+  for (;;) {
+    const rows = await all(db, PRACTICE_SELECT + ' WHERE d.question_id>? ORDER BY d.question_id LIMIT 250', after);
+    for (const row of rows) {
+      const count = counts.get(row.subject) ?? { subject: row.subject, total: 0, eligible: 0 };
+      count.total++;
+      if (draftPractice(row, uploaded) === null) count.eligible++;
+      counts.set(row.subject, count);
+    }
+    if (rows.length < 250) break;
+    after = rows[rows.length - 1].question_id;
+  }
+  return [...counts.values()].sort((a,b) => a.subject < b.subject ? -1 : a.subject > b.subject ? 1 : 0);
+}
 
 export async function promoteRecalledQuestions(db, { ids = null, actor, now }) {
   if (ids !== null && (!Array.isArray(ids) || !ids.length || ids.length > PROMOTE_LIMIT || ids.some((x) => typeof x !== 'string' || !ID.test(x)) || new Set(ids).size !== ids.length)) fail('recalled_promote_invalid');
@@ -244,7 +302,7 @@ function supportedDraft(doc, primaryIds, links) {
     validateRecalledQuestion(d);
     if (!linksAgree(d,links)) return false;
     const primary = d.concepts.filter(c=>c.role==='primary');
-    return practiceEligible(d) && primary.length===1 && ['exact','contains'].includes(primary[0].fit)
+    return recalledPracticeHold(d) === null
       && primaryIds.length===1 && primaryIds[0]===primary[0].conceptId;
   } catch { return false; }
 }

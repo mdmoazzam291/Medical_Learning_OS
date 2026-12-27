@@ -41,7 +41,7 @@ test('ADR-199: builder splits options, strips repeated options from the stem and
 });
 
 test('ADR-199: question view shows recall note and teaching notes but never draft wording', () => {
-  const q = { ...validateRecalledQuestion(sampleDoc()), concepts: [{ conceptId: CID, role: 'primary', fit: 'exact', label: 'Burns' }], askedWithConcept: 2 };
+  const q = { ...validateRecalledQuestion(sampleDoc({ questionImages: [] })), concepts: [{ conceptId: CID, role: 'primary', fit: 'exact', label: 'Burns' }], askedWithConcept: 2 };
   const before = questionMarkup(q, { confidence: null, choice: null });
   assert.match(before, /How sure are you\?/);
   assert.match(before, /disabled/);

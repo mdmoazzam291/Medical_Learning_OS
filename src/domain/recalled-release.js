@@ -9,11 +9,19 @@ export const RECALLED_CHANGE_REASON = 'Recalled PYQ promoted to Admin preview (A
 // the uploaded document; a question with no explanation, no primary concept or a question image is held back.
 // `uploaded` is the set of image asset paths already stored (ADR-201); a question waits until all of its
 // images are uploaded, so a stem never refers to an image the learner cannot see.
-export function recalledCatalogEntry(doc, { actor, now, uploaded = new Set() }) {
-  if (!practiceEligible(doc)) return { skip: 'not_practice_eligible' };
+// Shared structural practice prerequisites; not a release decision.
+export function recalledPracticeHold(doc) {
+  if (!practiceEligible(doc)) return 'not_practice_eligible';
   const primary = doc.concepts.filter((c) => c.role === 'primary');
-  if (primary.length !== 1) return { skip: 'primary_concept_missing' };
-  if (!['exact', 'contains'].includes(primary[0].fit)) return { skip: 'primary_concept_unsupported' };
+  if (primary.length !== 1) return 'primary_concept_missing';
+  if (!['exact', 'contains'].includes(primary[0].fit)) return 'primary_concept_unsupported';
+  return null;
+}
+
+export function recalledCatalogEntry(doc, { actor, now, uploaded = new Set() }) {
+  const hold = recalledPracticeHold(doc);
+  if (hold) return { skip: hold };
+  const primary = doc.concepts.filter((c) => c.role === 'primary');
   if (typeof doc.explanation !== 'string' || !doc.explanation.trim()) return { skip: 'explanation_missing' };
   const images = documentImages(doc);
   if (images.some((i) => !uploaded.has(i.assetPath))) return { skip: 'images_pending' };

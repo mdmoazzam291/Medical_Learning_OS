@@ -2,6 +2,12 @@
 
 Checked: 2026-12-27T08:00Z. Full history up to 2026-12-16: the sections below. Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
+## Active task — R3E recalled draft practice safeguards (2026-12-27)
+- Owner authorized narrow correction and update of existing draft PR #673 plus scoped CI only. Verified parent head 8fe2573f859ae58ff8460b95e05858aceb2efe15, main 26f2297aa0a8275538d18ee0a9bdf719cfa30a94. Prior hosted CI passed with R2 screenshot publication skipped.
+- Read-only effective practice readiness is separate from the stored intake bit and promotion/release gates. Original hold flags and links remain intact. Legacy image placeholders are not usable media; no image-bearing item is answerable in this pilot, even with registered media. Explicit held inspection remains possible; no resulting practice feedback. Version-specific image-release authority remains held.
+- Synthetic controls: 74/74 targeted tests; original failures preserved privately; wider hosted CI pending. Missing explanation remains separately gated at promotion. Subject listing retains its existing 800-row cap; counts use 250-row pages, advisory across concurrent inserts; measure hosted scale before bulk intake.
+- Next: require terminal scoped CI and independent review, then owner merge decision (main push triggers production builds). No deployment, production import, publication, migration or learner activation authorized.
+
 ## Active task — R3 recalled intake integrity (local candidate, 2026-12-27)
 - Owner authorized isolated engineering only; base main 69bcf41e835ebb385f7fe915b6f65e6be5c8fc85, local branch fix/recalled-import-integrity-r3. R2 archive 189/189 hashes valid. No remote writes.
 - 59/59 focused tests, 12/12 standalone R2 guards passed; supplemental 3/3 and HTTP 18/18 passed; static check PASS. Bounded broad suite 2,096 pass / 64 fail / 28 skip; missing fixtures and unrelated assertion remain. Build blocked; no actual browser verification. Evidence in private R3 package. First failure preserved. Exact-version release authority and receipt UI added; image version authority remains held.
