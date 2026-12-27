@@ -4,8 +4,14 @@
   <meta charset="utf-8"><script src="/web/appearance-boot.js"></script><script src="/web/api-preconnect.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="robots" content="noindex">
   <meta name="description" content="Explore Medretica — an integrated medical learning platform bringing study, practice, personal notes, revision and progress into one connected workspace. Free beta.">
+  <link rel="canonical" href="https://medretica.com/web/explore">
+  <meta property="og:url" content="https://medretica.com/web/explore">
+  <meta property="og:site_name" content="Medretica">
+  <meta property="og:title" content="Explore Medretica">
+  <meta property="og:description" content="Study, practice, personal notes, revision and progress in one connected workspace. Free beta.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
   <title>Explore Medretica</title>
   <meta name="application-name" content="Medretica">
   <meta name="apple-mobile-web-app-title" content="Medretica">
@@ -28,7 +34,7 @@
 
     <div class="exp-rail" aria-hidden="true">
       <div class="exp-rail-track"><div class="exp-rail-fill" id="exp-rail-fill"></div></div>
-      <span class="exp-rail-label" id="exp-rail-label">Hero</span>
+      <span class="exp-rail-label" id="exp-rail-label">Start</span>
       <span class="exp-rail-pct" id="exp-rail-pct">0%</span>
     </div>
 
@@ -39,10 +45,10 @@
       </a>
       <nav aria-label="Page sections" class="exp-nav">
         <a href="#study">Study</a>
-        <a href="#atlas">Atlas</a>
-        <a href="#flow">Flow</a>
-        <a href="#beta">Honest beta</a>
-        <a href="#faq">Service notes</a>
+        <a href="#atlas">How it connects</a>
+        <a href="#flow">How it works</a>
+        <a href="#beta">Free beta</a>
+        <a href="#faq">Questions</a>
       </nav>
       <div class="exp-header-actions">
         <button type="button" id="exp-motion-btn" class="exp-pill-btn" aria-pressed="false">Pause motion</button>
@@ -51,10 +57,10 @@
     </header>
 
     <main id="top" class="exp-main">
-      <section class="exp-hero" data-chapter="Hero" aria-labelledby="main-title">
-        <p class="exp-eyebrow"><span class="exp-dot" aria-hidden="true"></span>Last updated <time datetime="2026-10-19">19 October 2026</time> · Version 1.0</p>
-        <p id="exp-reduce-badge" class="exp-eyebrow exp-eyebrow-warn" hidden>Device Reduced Motion is on — motion paused</p>
-        <h1 id="main-title" tabindex="-1" class="exp-h1">About Medretica<br><span class="exp-grad">&amp; Services</span></h1>
+      <section class="exp-hero" data-chapter="Start" aria-labelledby="main-title">
+        <p class="exp-eyebrow"><span class="exp-dot" aria-hidden="true"></span>Medretica · Free beta</p>
+        <p id="exp-reduce-badge" class="exp-eyebrow exp-eyebrow-warn" hidden>Animations are paused to respect your motion setting</p>
+        <h1 id="main-title" tabindex="-1" class="exp-h1">Explore<br><span class="exp-grad">Medretica</span></h1>
         <p class="exp-lede">An <strong>integrated medical learning platform</strong> for medical education and exam preparation — bringing <strong>study, practice, personal notes, revision and progress</strong> into one connected workspace.</p>
         <div class="exp-chips" aria-label="What Medretica connects">
           <span class="exp-chip exp-tilt-l">Study</span>
@@ -81,21 +87,21 @@
       <section id="study" class="exp-section" data-chapter="Study" aria-labelledby="study-title">
         <p class="exp-eyebrow">01 · Study &amp; practice</p>
         <h2 id="study-title" class="exp-h2">Practise clearly, <span class="exp-grad">without noise</span></h2>
-        <p class="exp-copy">Available study and exam workflows drawn from reviewed content. Availability depends on what has actually been reviewed and published — cards here show illustrative layout sketches, not live bank counts.</p>
+        <p class="exp-copy">Study and exam practice drawn from reviewed content. What you can open depends on what has been reviewed and published — the cards below are previews, not a count of available questions.</p>
         <div class="exp-grid">
           <article class="exp-card exp-tilt-card">
-            <div class="exp-card-head"><span class="exp-tag">Reviewed pool</span><span class="exp-dim">Illustrative UI</span></div>
+            <div class="exp-card-head"><span class="exp-tag">Reviewed pool</span><span class="exp-dim">Preview</span></div>
             <div class="exp-skel exp-w-90" aria-hidden="true"></div>
             <div class="exp-skel exp-skel-sm exp-w-66" aria-hidden="true"></div>
-            <div class="exp-opt-row" aria-hidden="true"><span class="exp-opt">Option A</span><span class="exp-opt exp-opt-on">Option B</span></div>
-            <p>Open Study to see available reviewed questions. Some collections may be empty during beta.</p>
+            <div class="exp-opt-row" aria-hidden="true"><span class="exp-opt">Review the explanation</span><span class="exp-opt exp-opt-on">Next question</span></div>
+            <p>Open your workspace to see the reviewed questions available now. Some collections may be empty during beta.</p>
           </article>
           <article class="exp-card exp-tilt-card">
-            <h3>Connected workflows</h3>
+            <h3>Everything stays connected</h3>
             <ul class="exp-list">
-              <li>Use the available study and exam workflows with reviewed content.</li>
-              <li>Empty collections are honestly shown rather than implying a paid bank.</li>
-              <li>Shared concept identity links questions and topic references.</li>
+              <li>Practise with the reviewed study and exam content that is available.</li>
+              <li>If a collection is empty, it is shown as empty — never dressed up as a paid question bank.</li>
+              <li>Questions and topic pages stay linked, so you can move between them without losing your place.</li>
             </ul>
           </article>
         </div>
@@ -104,17 +110,17 @@
       <section id="notes" class="exp-section" data-chapter="Notes" aria-labelledby="notes-title">
         <p class="exp-eyebrow">02 · Notes &amp; revision</p>
         <h2 id="notes-title" class="exp-h2">Your notes, <span class="exp-grad">wired to the concept</span></h2>
-        <p class="exp-copy">Keep private notes and due reviews linked to the same canonical concept — personal annotations stay separate from generated drafts.</p>
+        <p class="exp-copy">Keep your private notes and the reviews that are due linked to the same topic. Your own notes stay yours — separate from anything generated for you.</p>
         <div class="exp-grid">
           <article class="exp-card exp-tilt-card">
             <div class="exp-card-head"><span class="exp-tag">Concept reference</span><span class="exp-dim">Linked</span></div>
             <div class="exp-skel exp-w-full" aria-hidden="true"></div>
             <div class="exp-skel exp-skel-sm exp-w-80" aria-hidden="true"></div>
-            <p>One canonical concept identity across study, questions and topic references.</p>
+            <p>The same topic, recognised across study, questions and reference pages.</p>
           </article>
           <article class="exp-card exp-card-good exp-tilt-card">
-            <div class="exp-card-head"><span class="exp-tag exp-tag-good">My private note</span><span class="exp-dim">Separate from drafts</span></div>
-            <p>Your own takeaway stays private and tied to this concept across visits and devices. Return cleanly to recorded mistakes and due reviews.</p>
+            <div class="exp-card-head"><span class="exp-tag exp-tag-good">My private note</span><span class="exp-dim">Private to you</span></div>
+            <p>Your own takeaway stays private and tied to this topic across visits and devices, so you can come back to your mistakes and the reviews that are due.</p>
           </article>
         </div>
       </section>
@@ -125,28 +131,28 @@
         <p class="exp-copy">View recorded practice activity to help choose a next useful study action. Practice accuracy is <strong>not a validated mastery score</strong> or a predicted rank.</p>
         <div class="exp-grid">
           <article class="exp-card exp-tilt-card">
-            <div class="exp-card-head"><span>Study activity rhythm</span><span class="exp-dim">Illustrative</span></div>
+            <div class="exp-card-head"><span>Study activity rhythm</span><span class="exp-dim">Preview</span></div>
             <div class="exp-rhythm" aria-hidden="true">
               <span></span><span class="exp-r2"></span><span class="exp-r4"></span><span></span><span class="exp-r3"></span><span class="exp-r2"></span><span class="exp-r4"></span>
             </div>
             <p><strong>Shows:</strong> recorded practice history and due reviews to guide your next study step.</p>
           </article>
           <article class="exp-card exp-tilt-card">
-            <h3>Never claims</h3>
+            <h3>What this does not claim</h3>
             <p>Validated mastery, predicted rank, or guaranteed admission. Recorded practice activity guides your next step — never a mastery score or predicted rank.</p>
           </article>
         </div>
       </section>
 
-      <section id="atlas" class="exp-section" data-chapter="Atlas" aria-labelledby="atlas-title">
-        <p class="exp-eyebrow">Open Knowledge Atlas</p>
+      <section id="atlas" class="exp-section" data-chapter="Connected" aria-labelledby="atlas-title">
+        <p class="exp-eyebrow">How it connects</p>
         <h2 id="atlas-title" class="exp-h2">One concept. <span class="exp-grad">Everything orbiting it.</span></h2>
-        <p class="exp-copy">Drag to rotate, use arrow keys, or tap a node. Select any section in the workspace tree to see its role in your preparation.</p>
+        <p class="exp-copy">Drag to turn it, use the arrow keys, or tap a part of the workspace to see how it helps your preparation.</p>
         <div class="exp-atlas-grid">
           <div class="exp-card exp-atlas-card">
-            <div class="exp-card-head"><span>Interactive Open Knowledge Atlas</span><button type="button" id="exp-atlas-reset" class="exp-pill-btn exp-pill-btn-sm">Reset angle</button></div>
-            <canvas id="exp-atlas-canvas" class="exp-atlas-canvas" tabindex="0" role="img" aria-label="Interactive Medretica Open Knowledge Atlas: an open two-page book connected to orbiting concept nodes representing study, practice, notes, revision and progress. Use left and right arrow keys to rotate."></canvas>
-            <div class="exp-node-row" role="group" aria-label="Atlas nodes">
+            <div class="exp-card-head"><span>One topic, connected</span><button type="button" id="exp-atlas-reset" class="exp-pill-btn exp-pill-btn-sm">Reset view</button></div>
+            <canvas id="exp-atlas-canvas" class="exp-atlas-canvas" tabindex="0" role="img" aria-label="An open book connected to study, practice, notes, revision and progress. Use the left and right arrow keys to turn it."></canvas>
+            <div class="exp-node-row" role="group" aria-label="Parts of the workspace">
               <button type="button" class="exp-node-btn" data-node="study" aria-pressed="true">Study</button>
               <button type="button" class="exp-node-btn" data-node="practice" aria-pressed="false">Practice</button>
               <button type="button" class="exp-node-btn" data-node="notes" aria-pressed="false">Notes</button>
@@ -155,47 +161,47 @@
             </div>
           </div>
           <div class="exp-card">
-            <p class="exp-eyebrow">Workspace map</p>
+            <p class="exp-eyebrow">Inside the workspace</p>
             <h3>Explore what lives inside</h3>
-            <div id="exp-tree" class="exp-tree" role="listbox" aria-label="Medretica workspace sections"></div>
+            <div id="exp-tree" class="exp-tree" role="group" aria-label="Parts of the Medretica workspace"></div>
             <div id="exp-tree-detail" class="exp-tree-detail" aria-live="polite"></div>
           </div>
         </div>
       </section>
 
-      <section id="flow" class="exp-section" data-chapter="Flow" aria-labelledby="flow-title">
+      <section id="flow" class="exp-section" data-chapter="How it works" aria-labelledby="flow-title">
         <p class="exp-eyebrow">How it works</p>
         <h2 id="flow-title" class="exp-h2">Sign in. Study. <span class="exp-grad">Repeat.</span></h2>
         <p class="exp-copy">Three steps from sign-in to steady revision.</p>
         <div class="exp-steps" id="exp-steps">
           <article class="exp-card exp-step"><span class="exp-step-num">1</span><h3>Sign in</h3><p>Open the learning workspace on the website — currently available through the website, with a mobile app <strong>planned</strong>.</p></article>
-          <article class="exp-card exp-step"><span class="exp-step-num">2</span><h3>Study &amp; practise</h3><p>Use available study and exam workflows drawn from reviewed content.</p></article>
-          <article class="exp-card exp-step"><span class="exp-step-num">3</span><h3>Revise steadily</h3><p>Private notes, due reviews and recorded activity guide your next useful step.</p></article>
+          <article class="exp-card exp-step"><span class="exp-step-num">2</span><h3>Study &amp; practise</h3><p>Practise with the reviewed study and exam content that is available.</p></article>
+          <article class="exp-card exp-step"><span class="exp-step-num">3</span><h3>Revise steadily</h3><p>Your private notes, reviews that are due and recorded activity point to your next useful step.</p></article>
         </div>
 
         <div class="exp-card exp-workflow">
           <div class="exp-card-head">
-            <span>Workflow preview</span>
+            <span>See the workspace</span>
             <span class="exp-dim" id="exp-flow-count">1 / 3</span>
           </div>
           <div class="exp-workflow-stage" id="exp-workflow-stage">
             <div class="exp-window" id="exp-window">
-              <div class="exp-window-bar"><span class="exp-win-dot"></span><span class="exp-win-dot"></span><span class="exp-win-dot"></span><span class="exp-dim">Workspace preview · Illustrative UI</span></div>
+              <div class="exp-window-bar"><span class="exp-win-dot"></span><span class="exp-win-dot"></span><span class="exp-win-dot"></span><span class="exp-dim">Workspace preview</span></div>
               <div class="exp-flow-panel" data-flow-panel="0">
                 <span class="exp-tag">Study and practice</span>
                 <div class="exp-skel exp-w-80" aria-hidden="true"></div>
-                <div class="exp-opt-row" aria-hidden="true"><span class="exp-opt exp-opt-on">Focused option state</span><span class="exp-opt">Secondary option</span></div>
-                <p>Calm reviewed workflows.</p>
+                <div class="exp-opt-row" aria-hidden="true"><span class="exp-opt exp-opt-on">Review the explanation</span><span class="exp-opt">Next question</span></div>
+                <p>Reviewed questions, without the noise.</p>
               </div>
               <div class="exp-flow-panel" data-flow-panel="1" hidden>
                 <span class="exp-tag exp-tag-good">Notes and revision</span>
-                <p>Personal note stays private, separate from drafts, tied to the same concept.</p>
+                <p>Your personal note stays private and tied to the same topic.</p>
                 <div class="exp-skel exp-w-full" aria-hidden="true"></div>
               </div>
               <div class="exp-flow-panel" data-flow-panel="2" hidden>
                 <span class="exp-tag exp-tag-amber">Progress</span>
                 <div class="exp-rhythm" aria-hidden="true"><span></span><span class="exp-r3"></span><span class="exp-r2"></span><span class="exp-r4"></span><span></span><span class="exp-r3"></span><span class="exp-r2"></span></div>
-                <p>Descriptive next steps — no fake score.</p>
+                <p>Your activity, described plainly — no made-up score.</p>
               </div>
             </div>
             <div class="exp-phone" aria-hidden="true">
@@ -205,24 +211,24 @@
           </div>
           <div class="exp-flow-controls">
             <button type="button" id="exp-flow-prev" class="exp-pill-btn">← Prev</button>
-            <div class="exp-flow-dots" role="group" aria-label="Workflow preview slides">
-              <button type="button" class="exp-flow-dot" data-flow-dot="0" aria-label="Preview 1" aria-pressed="true"></button>
-              <button type="button" class="exp-flow-dot" data-flow-dot="1" aria-label="Preview 2" aria-pressed="false"></button>
-              <button type="button" class="exp-flow-dot" data-flow-dot="2" aria-label="Preview 3" aria-pressed="false"></button>
+            <div class="exp-flow-dots" role="group" aria-label="Workspace preview slides">
+              <button type="button" class="exp-flow-dot" data-flow-dot="0" aria-label="Preview 1: study and practice" aria-pressed="true"></button>
+              <button type="button" class="exp-flow-dot" data-flow-dot="1" aria-label="Preview 2: notes and revision" aria-pressed="false"></button>
+              <button type="button" class="exp-flow-dot" data-flow-dot="2" aria-label="Preview 3: progress" aria-pressed="false"></button>
             </div>
             <button type="button" id="exp-flow-next" class="exp-pill-btn">Next →</button>
           </div>
         </div>
       </section>
 
-      <section class="exp-section" data-chapter="Pillars" aria-labelledby="pillars-title">
-        <p class="exp-eyebrow">Core pillars</p>
+      <section class="exp-section" data-chapter="Principles" aria-labelledby="pillars-title">
+        <p class="exp-eyebrow">Our principles</p>
         <h2 id="pillars-title" class="exp-h2">Four rules. <span class="exp-grad">No fine-print games.</span></h2>
         <div class="exp-grid exp-grid-4">
           <article class="exp-card exp-tilt-card"><h3>Reviewed only</h3><p>Content depends on what is <strong>reviewed and published</strong>.</p></article>
-          <article class="exp-card exp-tilt-card"><h3>Honest empties</h3><p>An empty collection does not imply a paid question bank is available.</p></article>
-          <article class="exp-card exp-tilt-card"><h3>One identity</h3><p>Shared concept identity links questions, notes and topic references.</p></article>
-          <article class="exp-card exp-tilt-card"><h3>No hype scores</h3><p>Practice accuracy is not a validated mastery score or a predicted rank.</p></article>
+          <article class="exp-card exp-tilt-card"><h3>Empty means empty</h3><p>An empty collection does not imply a paid question bank is available.</p></article>
+          <article class="exp-card exp-tilt-card"><h3>Linked by topic</h3><p>Questions, notes and topic pages stay connected, so nothing you learn sits in isolation.</p></article>
+          <article class="exp-card exp-tilt-card"><h3>No made-up scores</h3><p>Practice accuracy is not a validated mastery score or a predicted rank.</p></article>
         </div>
         <ul class="exp-check-pills" role="list">
           <li>✓ Free beta · INR 0</li>
@@ -233,22 +239,21 @@
         </ul>
       </section>
 
-      <section id="beta" class="exp-section" data-chapter="Beta" aria-labelledby="beta-title">
-        <p class="exp-eyebrow"><span class="exp-dot" aria-hidden="true"></span>Current access and pricing</p>
+      <section id="beta" class="exp-section" data-chapter="Free beta" aria-labelledby="beta-title">
+        <p class="exp-eyebrow"><span class="exp-dot" aria-hidden="true"></span>Access and pricing</p>
         <div class="exp-price">INR 0</div>
         <h2 id="beta-title" class="exp-h2">Current free access. <span class="exp-grad">Paid plans are unavailable.</span></h2>
-        <p class="exp-copy">Paid plans, checkout and recurring subscriptions are unavailable. There is no payment or AutoPay mandate to activate. Pro, AI Pro and advanced AI or adaptive features shown as proposals or previews are <strong>not active purchase offers</strong>. Future prices, limits and inclusions will be published before any paid launch.</p>
+        <p class="exp-copy">Paid plans, checkout and recurring subscriptions are unavailable. There is no payment or AutoPay mandate to activate. Any future paid or advanced features are <strong>not available to buy</strong>. Future prices, limits and inclusions will be published before any paid launch.</p>
         <p class="exp-copy">Currently available through the website. A mobile app is <strong>planned</strong>; no app-store availability or launch date is promised here.</p>
         <div class="exp-cta-row">
-          <a href="/web/account.html" class="exp-cta exp-magnetic">Start with Free access <span aria-hidden="true">→</span></a>
-          <a href="/web/plans.html" class="exp-secondary exp-magnetic">Preview proposed plans</a>
+          <a href="/web/account.html" class="exp-cta exp-magnetic">Start free <span aria-hidden="true">→</span></a>
         </div>
       </section>
 
-      <section id="faq" class="exp-section" data-chapter="Notes" aria-labelledby="faq-heading">
-        <p class="exp-eyebrow">Service notes</p>
+      <section id="faq" class="exp-section" data-chapter="Questions" aria-labelledby="faq-heading">
+        <p class="exp-eyebrow">Questions</p>
         <h2 id="faq-heading" class="exp-h2">Clear answers <span class="exp-grad">before you sign in</span></h2>
-        <p class="exp-copy">All approved disclosures preserved verbatim from <code>services.html</code>. Searchable with Find in page.</p>
+        <p class="exp-copy">Plain answers about access, pricing and what Medretica does not promise.</p>
         <div class="exp-faq">
           <details open>
             <summary>Where can I use Medretica?</summary>

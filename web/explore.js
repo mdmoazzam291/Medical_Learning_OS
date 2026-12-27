@@ -262,12 +262,12 @@ if (canvas && ctx) {
   else startParticles();
 }
 
-/* ---------- Atlas + workspace tree (synced) ---------- */
+/* ---------- Atlas + workspace sections (synced) ---------- */
 const NODES = [
-  { id: 'study', label: 'Study', detail: 'Study: available study workflows drawn from reviewed content, linked to the same canonical concept.' },
-  { id: 'practice', label: 'Practice', detail: 'Practice: exam workflows with reviewed questions. Some collections may be empty during beta — shown honestly.' },
-  { id: 'notes', label: 'Notes', detail: 'Notes: private personal notes and annotations, separate from generated drafts, tied to the concept.' },
-  { id: 'revision', label: 'Revision', detail: 'Revision: due reviews and recorded mistakes, returned to cleanly from the same concept identity.' },
+  { id: 'study', label: 'Study', detail: 'Study: learn from reviewed content, with every topic linked to your questions and notes.' },
+  { id: 'practice', label: 'Practice', detail: 'Practice: exam practice with reviewed questions. Some collections may be empty during beta — shown honestly.' },
+  { id: 'notes', label: 'Notes', detail: 'Notes: your private notes stay yours, tied to the topic you are learning.' },
+  { id: 'revision', label: 'Revision', detail: 'Revision: come back to the reviews that are due and the mistakes you recorded, topic by topic.' },
   { id: 'progress', label: 'Progress', detail: 'Progress: recorded practice activity to guide your next step — not a validated mastery score or predicted rank.' }
 ];
 let selectedNode = 'study';
@@ -287,7 +287,7 @@ function selectNode(id, focusTree = false) {
   if (treeEl) {
     [...treeEl.children].forEach((item) => {
       const active = item.dataset.node === id;
-      item.setAttribute('aria-selected', String(active));
+      item.setAttribute('aria-pressed', String(active));
       item.tabIndex = active ? 0 : -1;
       if (active && focusTree) item.focus();
     });
@@ -301,8 +301,7 @@ if (treeEl) {
     item.type = 'button';
     item.className = 'exp-tree-item';
     item.dataset.node = node.id;
-    item.setAttribute('role', 'option');
-    item.setAttribute('aria-selected', String(node.id === selectedNode));
+    item.setAttribute('aria-pressed', String(node.id === selectedNode));
     item.tabIndex = node.id === selectedNode ? 0 : -1;
     const name = document.createElement('span');
     name.textContent = node.label;
@@ -378,7 +377,7 @@ function drawAtlas() {
   atlasCtx.fillStyle = '#0b3d2c';
   atlasCtx.font = '800 15px system-ui, sans-serif';
   atlasCtx.textAlign = 'center';
-  atlasCtx.fillText('One canonical concept', cx, cy + bookH / 2 + 34);
+  atlasCtx.fillText('One topic', cx, cy + bookH / 2 + 34);
 
   // Orbiting nodes
   NODES.forEach((node, i) => {
