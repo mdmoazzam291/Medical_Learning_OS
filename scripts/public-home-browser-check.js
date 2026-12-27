@@ -46,7 +46,7 @@ try {
         await page.getByLabel('Open public menu',{exact:true}).click();
         await page.getByRole('navigation',{name:'Public menu',exact:true}).getByRole('link',{name:'Explore Medretica',exact:true}).click();
         await page.waitForURL(`${origin}/web/explore.html`);
-        await page.getByRole('heading',{name:'About Medretica & Services',exact:true}).waitFor();
+        await page.getByRole('heading',{name:'Explore Medretica',exact:true}).waitFor();
         assert.equal(await page.locator('.mlos-public-menu[open]').count(),0);
         await page.getByRole('link',{name:'Medretica Home',exact:true}).click();
         await page.getByRole('heading',{name:'Your Medical Learning Operating System.',exact:true}).waitFor();

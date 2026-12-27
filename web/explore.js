@@ -262,7 +262,7 @@ if (canvas && ctx) {
   else startParticles();
 }
 
-/* ---------- Atlas + workspace tree (synced) ---------- */
+/* ---------- Atlas + workspace sections (synced) ---------- */
 const NODES = [
   { id: 'study', label: 'Study', detail: 'Study: learn from reviewed content, with every topic linked to your questions and notes.' },
   { id: 'practice', label: 'Practice', detail: 'Practice: exam practice with reviewed questions. Some collections may be empty during beta — shown honestly.' },
