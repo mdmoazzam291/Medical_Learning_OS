@@ -136,6 +136,7 @@ export async function planLibraryPublish(state, input, { now, newId }) {
 
   const questionMap = {}; let added = 0; let linked = 0;
   for (const x of m.questions) {
+    if (/^UPYQ-/i.test(x.questionId)) fail('question_identity_conflict');
     for (const sid of x.sourceIds) if (!findSource(sid)) fail('source_unknown');
     if (x.conceptLinks.some((l) => !body.concepts.some((c) => c.conceptId === l.conceptId))) fail('concept_unknown');
     const sameId = body.questions.filter((q) => q.questionId === x.questionId).sort((a, b) => b.version - a.version)[0];
@@ -144,6 +145,7 @@ export async function planLibraryPublish(state, input, { now, newId }) {
     const dup = body.questions.filter((q) => librarySignature(q) === sig).sort((a, b) => b.version - a.version)[0];
     let qid; let versionId;
     if (dup) {
+      if (/^UPYQ-/i.test(dup.questionId) || (dup.provenance?.kind === 'recalled_pyq' && !dup.sourceIds.length)) fail('question_identity_conflict');
       if (libraryAnswer(dup) !== libraryAnswer(x)) fail('answer_conflict');
       if (dup.status !== 'published') fail('duplicate_target_not_published');
       const primary = (q) => q.conceptLinks.find((l) => l.role === 'primary')?.conceptId;

@@ -86,7 +86,7 @@ test('CI publishes after the layout check without failing the build and keeps th
   const fallback = browser.indexOf('name: layout-screenshots');
   assert.ok(layout > 0 && publish > layout && fallback > publish, 'layout check, then R2 publish, then artifact fallback');
   const step = browser.slice(browser.lastIndexOf('- name:', publish), publish);
-  assert.match(step, /if: always\(\) && github\.event_name == 'pull_request'/);
+  assert.match(step, /^\s*if: always\(\) && github\.event_name == 'pull_request' && toJSON\(github\.event\.pull_request\.draft\) == 'false'\s*$/m);
   assert.match(step, /continue-on-error: true/);
   assert.match(step, /secrets\.R2_SCREENSHOTS_ACCESS_KEY_ID/);
   assert.match(step, /secrets\.R2_SCREENSHOTS_SECRET_ACCESS_KEY/);

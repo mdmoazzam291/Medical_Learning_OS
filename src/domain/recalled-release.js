@@ -13,6 +13,7 @@ export function recalledCatalogEntry(doc, { actor, now, uploaded = new Set() }) 
   if (!practiceEligible(doc)) return { skip: 'not_practice_eligible' };
   const primary = doc.concepts.filter((c) => c.role === 'primary');
   if (primary.length !== 1) return { skip: 'primary_concept_missing' };
+  if (!['exact', 'contains'].includes(primary[0].fit)) return { skip: 'primary_concept_unsupported' };
   if (typeof doc.explanation !== 'string' || !doc.explanation.trim()) return { skip: 'explanation_missing' };
   const images = documentImages(doc);
   if (images.some((i) => !uploaded.has(i.assetPath))) return { skip: 'images_pending' };

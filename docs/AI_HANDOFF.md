@@ -2,6 +2,11 @@
 
 Checked: 2026-12-27T08:00Z. Full history up to 2026-12-16: the sections below. Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
+## Active task — R3 recalled intake integrity (local candidate, 2026-12-27)
+- Owner authorized isolated engineering only; base main 69bcf41e835ebb385f7fe915b6f65e6be5c8fc85, local branch fix/recalled-import-integrity-r3. R2 archive 189/189 hashes valid. No remote writes.
+- 59/59 focused tests, 12/12 standalone R2 guards passed; supplemental 3/3 and HTTP 18/18 passed; static check PASS. Bounded broad suite 2,096 pass / 64 fail / 28 skip; missing fixtures and unrelated assertion remain. Build blocked; no actual browser verification. Evidence in private R3 package. First failure preserved. Exact-version release authority and receipt UI added; image version authority remains held.
+- Checked 2026-12-27 UTC. Gate HOLD: PR CI uploads hosted R2 artifacts, preview deployment isolation unverified. Next: founder decision on a safe deployment route, not push/PR or import.
+
 ## Active task — Explore Medretica design comparison lab (2026-12-27, Antigravity)
 - Owner requested a live comparison page inside Medretica ("I mean create live page in medretica gor these comparisons then we will improve it"). Branch `feat/explore-medretica-lab`, base `main` `bab76ae` (PR #667 merged). Not merged to `main` (HTML/JS/CSS changes need the owner's explicit go-ahead naming the PR).
 - Added `web/explore.html`, `web/explore.css`, `web/explore.js`, registered all three in `scripts/public-surface.js`, and added `tests/explore-page.test.js`. Kept `web/services.html` and `sitemap.xml` untouched; `/web/explore.html` carries `<meta name="robots" content="noindex">` and is not linked in global nav.

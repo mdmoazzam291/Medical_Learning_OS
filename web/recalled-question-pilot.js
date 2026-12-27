@@ -54,6 +54,8 @@ export function releaseTrayMarkup(state) {
   return '<section class="rq-tray"><h4>Learner release</h4>' +
     '<p>' + e(q.releasedTotal) + ' released to learners · ' + e(q.ready.length) + ' checked and ready · ' + e(q.notChecked.length) + ' not checked yet' + (Array.isArray(q.imageNeedsReplacing) && q.imageNeedsReplacing.length ? ' · ' + e(q.imageNeedsReplacing.length) + ' blocked: image needs replacing' : '') +'.</p>' +
       '<p><button type="button" data-rq-promote>Move new questions into my Study screens</button> <span class="muted">(Admin preview only; learners see nothing)</span></p>' +
+    (Array.isArray(q.sourceOrDraftHeld) && q.sourceOrDraftHeld.length ? '<details><summary>Held: explanation source or draft relationship (' + e(q.sourceOrDraftHeld.length) + ')</summary><ul>' + q.sourceOrDraftHeld.map(x => item(x)).join('') + '</ul></details>' : '') +
+    (Array.isArray(q.imageVersionHeld) && q.imageVersionHeld.length ? '<details><summary>Held: image-version authority (' + e(q.imageVersionHeld.length) + ')</summary><p>Private preview only until immutable image-version authority is available.</p><ul>' + q.imageVersionHeld.map(x => item(x)).join('') + '</ul></details>' : '') +
     (Array.isArray(q.needsYou) && q.needsYou.length ? '<h5>Needs you: reviewer flags and disagreements</h5><ul>' + q.needsYou.map((x) => item(x, reviewMarkup(x.review) +
       (x.review?.blocked || !x.review?.reviewed ? keepKeyMarkup(x) + ' <span class="muted">or edit the question in Study</span>' : ''))).join('') + '</ul>' : '') +
     // ADR-251: release needs a finished review; the owner may keep the key with a note instead (a signed override).
@@ -76,6 +78,7 @@ export function pilotMarkup(state) {
     (state.images ? '<label>Upload images (select whole unzipped folders; only needed IMG-… files are sent) <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-rq-images multiple></label>' +
       '<p>Images: ' + e(state.images.uploaded) + ' of ' + e(state.images.referenced) + ' uploaded' + (state.images.missing?.length ? ' · missing: ' + e(state.images.missing.slice(0, 5).map((p) => p.replace('assets/', '')).join(', ')) + (state.images.missing.length > 5 ? '…' : '') : '') + '</p>' : '') +
     '<p role="status">' + e(state.message || '') + '</p>' +
+    (state.importReceipts?.length ? '<details><summary>Import receipts (' + e(state.importReceipts.length) + ')</summary><ul>' + state.importReceipts.map(r => '<li>' + e(r.file) + ' · ' + e(r.id) + ' · ' + e(r.status) + (r.reason ? ' · ' + e(r.reason) : '') + '</li>').join('') + '</ul></details>' : '') +
     (subjects.length ? '<p>' + subjects.map((s) => '<button type="button" class="link-button" data-rq-subject="' + e(s.subject) + '">' + e(s.subject) + '</button> (' + e(s.eligible) + ' of ' + e(s.total) + ' in practice)').join(' · ') + '</p>' : '<p>No questions uploaded yet.</p>') +
     (state.subject ? '<label><input type="checkbox" data-rq-all' + (state.showAll ? ' checked' : '') + '> Include questions held out of practice</label>' : '') +
     (state.question ? questionMarkup(state.question, state) : '');
@@ -93,7 +96,7 @@ export function mountRecalledPilot({ root, load, stage, uploadImage = null, imag
     if (queue) { try { const q = await queue(); state.queue = q && ['ready', 'notChecked', 'undoable'].every((k) => Array.isArray(q[k])) ? q : null; } catch { state.queue = null; } }
     render();
   }
-  const errText = (err) => err?.code === 'recalled_release_refused' ? 'Some were not ready (each needs your check and a finished review; a reviewer flag needs Keep key or an edit). The list is refreshed.' : (err?.code || err?.message || 'error');
+  const errText = (err) => err?.code === 'recalled_release_refused' ? 'Some were not ready: check, review, source, draft relationship or image authority may be held. The list is refreshed.' : (err?.code || err?.message || 'error');
   async function act(fn, done) {
     if (state.busy) return; state.busy = true; state.message = 'Working…'; render();
     try { state.message = done(await fn()); } catch (err) { state.message = 'Not done: ' + errText(err); }
@@ -128,15 +131,31 @@ export function mountRecalledPilot({ root, load, stage, uploadImage = null, imag
     await next();
   }
   async function upload(files) {
-    let stored = 0, eligible = 0;
+    if (state.busy) return;
+    state.busy = true;
+    let inserted = 0, unchanged = 0, reconciled = 0, legacy = 0, file = '';
+    state.importReceipts = [];
+    const countReceipts = (r) => {
+      if (!Array.isArray(r?.receipts)) { legacy += r?.questions || 0; return; }
+      state.importReceipts.push(...r.receipts.map(x => ({file, id:x.id, status:x.status, reason:x.reason})));
+      inserted += r.receipts.filter(x => x.status === 'inserted').length;
+      unchanged += r.receipts.filter(x => x.status === 'unchanged').length;
+      reconciled += r.receipts.filter(x => x.status === 'reconciled').length;
+    };
+    const summary = () => inserted + ' inserted · ' + unchanged + ' unchanged · ' + reconciled + ' reconciled' + (legacy ? ' · ' + legacy + ' legacy receipts (not independently reconciled)' : '') + '. Admin staging only.';
     try {
       for (const f of files) {
+        file = f.name;
         state.message = 'Uploading ' + f.name + '…'; render();
         const r = await stage(JSON.parse(await f.text()), f.name.replace(/[^a-z0-9:._ -]/gi, '').slice(0, 120) || 'upload');
-        stored += r.questions; eligible += r.eligible;
+        countReceipts(r);
       }
-      state.message = 'Stored ' + stored + ' questions (' + eligible + ' in practice).';
-    } catch (err) { state.message = 'Not stored: ' + (err?.code || err?.message || 'error') + (err?.body?.field ? ' (' + err.body.field + ')' : '') + (err?.body?.count ? ' (' + err.body.count + ' unknown concepts)' : ''); }
+      state.message = summary();
+    } catch (err) {
+      countReceipts(err?.body);
+      state.message = summary() + ' Stopped: ' + (err?.code || err?.message || 'error') + '. Reconcile the exact original file before retrying; do not overwrite existing records.';
+    }
+    state.busy = false;
     await refresh();
   }
   const click = (ev) => {
@@ -163,7 +182,7 @@ export function mountRecalledPilot({ root, load, stage, uploadImage = null, imag
     if (keep && keepKey) {
       const id = keep.getAttribute('data-rq-keep'), note = (root.querySelector('[data-rq-keep-note="' + CSS.escape(id) + '"]')?.value || '').trim();
       if (note.length < 3) { state.message = 'Write why you keep the key (at least 3 characters).'; return render(); }
-      return act(() => keepKey(id, note), () => 'Key kept (counts as reviewed). The question can be released once you have checked it.');
+      return act(() => keepKey(id, note), () => 'Key kept (counts as reviewed). Release still requires every independent gate.');
     }
     const u = ev.target.closest('[data-rq-undo]');
     if (u && undo) return act(() => undo(u.getAttribute('data-rq-undo')), () => 'Undone: back to Admin preview.');

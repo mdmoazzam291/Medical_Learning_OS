@@ -79,11 +79,11 @@ test('ADR-221 flow: the explanation source is recorded for Admin only and never 
   for (const qv of Object.values(v)) await call('POST', '/nmc-preview/recalled-questions/keep-key', { questionVersionId: qv, note: 'Owner checked the key; no reviewer in this test.' });
   assert.equal(d1.raw.prepare('SELECT method FROM catalog_question_teaching WHERE question_version_id = ?').get(v.ai).method, 'ai_draft', 'AI-drafted text keeps its AI-draft label');
 
-  // ADR-221 (owner 2026-12-13): the source is information only; it never blocks release and the tray has no source counts.
+  // ADR-257 supersedes ADR-221: exact-version clearance is a separate release gate.
   let queue = (await call('GET', '/nmc-preview/recalled-questions/release-queue')).body;
-  assert.deepEqual(queue.ready.map((x) => x.questionVersionId).sort(), Object.values(v).sort(), 'every checked version is ready, whatever its source');
-  assert.equal('explanationNotCleared' in queue || 'releasedExplanationNotCleared' in queue, false);
-  assert.doesNotMatch(releaseTrayMarkup({ queue }), /explanation source/i);
+  assert.deepEqual(queue.ready.map((x) => x.questionVersionId).sort(), [v.ai,v.owner].sort(), 'only source-cleared versions are ready');
+  assert.deepEqual(queue.sourceOrDraftHeld.map(x=>x.questionVersionId).sort(),[v.unknown,v.third].sort());
+  assert.match(releaseTrayMarkup({ queue }), /explanation source/i);
 
   // The optional mark still records the owner's note (information only).
   const clear = (body) => call('POST', '/nmc-preview/recalled-questions/explanation-clearance', body);
@@ -100,8 +100,14 @@ test('ADR-221 flow: the explanation source is recorded for Admin only and never 
   await call('POST', '/nmc-preview/recalled-questions/keep-key', { questionVersionId: third2, note: 'Owner checked the key; no reviewer in this test.' });
 
   const release = (ids) => call('POST', '/nmc-preview/recalled-questions/release', { questionVersionIds: ids, confirm: ids.length === 1 ? 'release' : 'RELEASE TO ALL LEARNERS' });
-  const r = await release([v.unknown, third2, v.ai, v.owner]);
-  assert.equal(r.body.status, 'recalled_released', 'unknown and third-party explanations release like any other: ' + JSON.stringify(r.body));
+  const denied = await release([v.unknown, third2, v.ai, v.owner]);
+  assert.equal(denied.status,409);
+  assert.deepEqual(denied.body.refused.map(x=>x.reason),['explanation_source_not_cleared','explanation_source_not_cleared']);
+  assert.equal((await readCatalog(d1)).body.questions.filter(q=>q.status==='published').length,0);
+  await clear({questionVersionId:v.unknown,clearance:'permission_recorded',note:'Fictional permission'});
+  await clear({questionVersionId:third2,clearance:'permission_recorded',note:'Fictional permission for new version'});
+  const r=await release([v.unknown,third2,v.ai,v.owner]);
+  assert.equal(r.body.status,'recalled_released');
   queue = (await call('GET', '/nmc-preview/recalled-questions/release-queue')).body;
   assert.equal(queue.releasedTotal, 4);
   assert.equal((await readCatalog(d1)).body.questions.find((q) => q.questionVersionId === v.owner).status, 'published');

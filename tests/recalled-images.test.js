@@ -70,6 +70,12 @@ test('ADR-201 routes: upload, status, promote with images, guarded re-upload, si
   assert.equal(d1.raw.prepare("SELECT count(*) n FROM content_recalled_image_flag_events WHERE action = 'replaced'").get().n, 1);
   assert.throws(() => d1.raw.prepare('DELETE FROM content_recalled_image_flag_events').run(), /append_only/);
   assert.equal((await put(PATH, JPEG)).status, 409, 'without a new flag the image is not replaced again');
+  // R3: mutable preview image authority is not sufficient for learner release.
+  const imageHeld=await (await owner('POST','/nmc-preview/recalled-questions/release',{questionVersionIds:[q.id+'@1'],confirm:'release'})).json();
+  assert.equal(imageHeld.refused[0].reason,'image_version_authority_held');
+  const imageQueue=await (await owner('GET','/nmc-preview/recalled-questions/release-queue')).json();
+  assert.equal(imageQueue.ready.length,0);assert.equal(imageQueue.imageVersionHeld.length,1);
+
 
   const study = (user, query) => handleStudyRequest(new Request(`https://w.example/functions/v1/study-api/recalled-images?${query}`, { headers: { authorization: 'Bearer t' } }),
     { db: d1, recalledMedia: media, allowedOrigins: studyOriginSet(''), now: () => NOW, authenticate: async () => ({ userId: user }) });
