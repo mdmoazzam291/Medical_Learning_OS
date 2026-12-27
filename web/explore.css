@@ -12,6 +12,7 @@
   --exp-card: rgba(16, 36, 27, 0.72);
   --exp-line: rgba(140, 230, 190, 0.18);
   --exp-radius: 22px;
+  --exp-on-accent: #04241a;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -25,17 +26,17 @@ body {
 .exp-root { position: relative; min-height: 100vh; }
 .exp-particles {
   position: fixed; inset: 0; width: 100%; height: 100%;
-  z-index: 0; pointer-events: none;
+  pointer-events: none;
 }
 .exp-vignette {
-  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  position: fixed; inset: 0; pointer-events: none;
   background:
     radial-gradient(120% 70% at 50% 0%, transparent 55%, rgba(3, 8, 6, 0.55) 100%),
     linear-gradient(180deg, rgba(7, 17, 13, 0.25), transparent 30%, transparent 70%, rgba(7, 17, 13, 0.6));
 }
 .exp-skip {
-  position: absolute; left: 16px; top: -60px; z-index: 60;
-  background: var(--exp-green); color: #04241a; padding: 12px 18px;
+  position: absolute; left: 16px; top: -60px; z-index: 2;
+  background: var(--exp-green); color: var(--exp-on-accent); padding: 12px 18px;
   border-radius: 999px; font-weight: 700; text-decoration: none;
 }
 .exp-skip:focus { top: 14px; }
@@ -46,7 +47,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, canvas:focus-visib
 /* Scroll rail */
 .exp-rail {
   position: fixed; right: 14px; top: 50%; transform: translateY(-50%);
-  z-index: 40; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px;
 }
 .exp-rail-track {
   width: 4px; height: 34vh; border-radius: 999px;
@@ -58,7 +59,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, canvas:focus-visib
 
 /* Header */
 .exp-header {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 2;
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
   padding: 14px clamp(16px, 4vw, 44px);
   transition: background 0.3s ease, border-color 0.3s ease;
@@ -84,7 +85,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, canvas:focus-visib
 .exp-pill-btn-sm { min-height: 44px; padding: 8px 14px; font-size: 0.9rem; }
 
 /* Layout */
-.exp-main { position: relative; z-index: 2; }
+.exp-main { position: relative; z-index: 1; }
 .exp-hero, .exp-section, .exp-finale {
   max-width: 1120px; margin: 0 auto;
   padding: clamp(56px, 9vh, 110px) clamp(20px, 5vw, 48px);
@@ -133,7 +134,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, canvas:focus-visib
   font-weight: 800; font-size: 1.02rem; will-change: transform;
   transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
 }
-.exp-cta { background: linear-gradient(92deg, var(--exp-green), var(--exp-teal)); color: #04241a; box-shadow: 0 10px 34px rgba(46, 230, 168, 0.35); }
+.exp-cta { background: linear-gradient(92deg, var(--exp-green), var(--exp-teal)); color: var(--exp-on-accent); box-shadow: 0 10px 34px rgba(46, 230, 168, 0.35); }
 .exp-cta:hover { box-shadow: 0 14px 44px rgba(46, 230, 168, 0.5); }
 .exp-cta:active, .exp-secondary:active { transform: scale(0.97); }
 .exp-cta-sm { min-height: 44px; padding: 10px 20px; font-size: 0.95rem; }
@@ -144,9 +145,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible, canvas:focus-visib
 
 /* Marquee */
 .exp-marquee {
-  position: relative; z-index: 2; overflow: hidden; transform: rotate(-1.2deg) scale(1.02);
+  position: relative; z-index: 1; overflow: hidden; transform: rotate(-1.2deg) scale(1.02);
   background: linear-gradient(92deg, rgba(46, 230, 168, 0.9), rgba(45, 212, 191, 0.9));
-  color: #04241a; padding: 12px 0; margin: 10px 0;
+  color: var(--exp-on-accent); padding: 12px 0; margin: 10px 0;
 }
 .exp-marquee-track { display: flex; gap: 28px; width: max-content; font-weight: 900; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.06em; animation: exp-marquee 26s linear infinite; }
 .exp-marquee-track span { white-space: nowrap; }
@@ -210,7 +211,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, canvas:focus-visib
 .exp-step-num {
   display: inline-flex; align-items: center; justify-content: center;
   width: 44px; height: 44px; border-radius: 50%; font-weight: 900; font-size: 1.15rem;
-  background: linear-gradient(140deg, var(--exp-green), var(--exp-teal)); color: #04241a; margin-bottom: 14px;
+  background: linear-gradient(140deg, var(--exp-green), var(--exp-teal)); color: var(--exp-on-accent); margin-bottom: 14px;
 }
 .exp-workflow-stage { position: relative; display: flex; justify-content: center; padding: 8px 0 4px; perspective: 1100px; }
 .exp-window {
@@ -263,7 +264,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, canvas:focus-visib
 
 /* Footer — exact approved footer content */
 .exp-footer {
-  position: relative; z-index: 2; max-width: 1120px; margin: 0 auto 40px;
+  position: relative; z-index: 1; max-width: 1120px; margin: 0 auto 40px;
   padding: clamp(30px, 5vw, 52px) clamp(20px, 5vw, 48px);
   border-top: 1px solid var(--exp-line); color: var(--exp-muted); line-height: 1.65;
 }
