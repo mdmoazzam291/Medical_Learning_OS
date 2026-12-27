@@ -229,7 +229,7 @@ test('ADR-195: prerequisite drafts upload validates ids, refuses cycles, and rea
   assert.equal((await (await call('POST', '/nmc-preview/parent-drafts', { source: 'p v2', links: [{ conceptId: c, parentConceptId: a }] })).json()).links, 1);
   assert.deepEqual((await (await call('GET', '/nmc-preview/prerequisite-drafts?q=prereq%20alpha')).json()).concept.children.map((x) => x.label).sort(), ['Prereq beta', 'Prereq gamma']);
   // ADR-199 recalled question pilot
-  const q1 = sampleDoc({ concepts: [{ conceptId: a, role: 'primary', fit: 'exact', testedPoint: 'x' }, { conceptId: b, role: 'secondary', fit: 'contains', testedPoint: null }] });
+  const q1 = sampleDoc({ questionImages: [], concepts: [{ conceptId: a, role: 'primary', fit: 'exact', testedPoint: 'x' }, { conceptId: b, role: 'secondary', fit: 'contains', testedPoint: null }] });
   const q2 = sampleDoc({ id: 'UPYQ-1111111111aaaaaaaaaa', concepts: [{ conceptId: a, role: 'primary', fit: 'contains', testedPoint: null }], enrichment: { ...q1.enrichment, keyCheck: 'disagrees', keyCheckReason: 'Two options true.' } });
   const up = await (await call('POST', '/nmc-preview/recalled-questions', { source: 'pilot v1', questions: [q1, q2] })).json();
   assert.deepEqual([up.questions, up.eligible], [2, 1]);
@@ -240,7 +240,12 @@ test('ADR-195: prerequisite drafts upload validates ids, refuses cycles, and rea
   assert.deepEqual(listed.map((x) => [x.eligible, x.concept]), [[true, 'Prereq alpha'], [false, 'Prereq alpha']]);
   const one = (await (await call('GET', '/nmc-preview/recalled-questions?id=' + q1.id)).json()).question;
   assert.equal(one.askedWithConcept, 2); assert.equal(one.concepts.find((x) => x.role === 'secondary').label, 'Prereq beta'); assert.equal(one.practiceEligible, true);
-  await call('POST', '/nmc-preview/recalled-questions', { source: 'pilot v2', questions: [{ ...q1, concepts: [{ conceptId: b, role: 'primary', fit: 'exact', testedPoint: null }] }] });
-  assert.equal((await (await call('GET', '/nmc-preview/recalled-questions?id=' + q1.id)).json()).question.concepts.length, 1);
+  // ADR-257: changed content/source for an existing recalled ID is a conflict,
+  // not the older destructive replace behavior. Original link rows remain intact.
+  const conflict = await call('POST', '/nmc-preview/recalled-questions', { source: 'pilot v2', questions: [{ ...q1, concepts: [{ conceptId: b, role: 'primary', fit: 'exact', testedPoint: null }] }] });
+  assert.deepEqual(await err(conflict), [409, 'recalled_questions_conflict']);
+  const preserved = (await (await call('GET', '/nmc-preview/recalled-questions?id=' + q1.id)).json()).question;
+  assert.equal(preserved.concepts.length, 2);
+  assert.equal(preserved.concepts.find(x => x.role === 'primary').label, 'Prereq alpha');
   assert.equal((await call('GET', '/nmc-preview/recalled-questions?id=UPYQ-ffffffffffffffffffff')).status, 404);
 });

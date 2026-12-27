@@ -5,9 +5,10 @@
 import { validateCatalog } from '../domain/content.js';
 import { readCatalogFresh } from './d1-catalog.js';
 import { questionImagesWithFlags, flaggedExpr } from './d1-recalled-image-flags.js';
-import { recalledCatalogEntry, catalogConceptFromIdentity } from '../domain/recalled-release.js';
+import { recalledCatalogEntry, catalogConceptFromIdentity, recalledPracticeHold } from '../domain/recalled-release.js';
 import { applyRecalledEdit, RecalledEditError } from '../domain/recalled-edit.js';
-import { normalizeExplanationSource, explanationSourceCleared, EXPLANATION_CLEARANCES } from '../domain/recalled-question.js';
+import { normalizeExplanationSource, explanationSourceCleared, EXPLANATION_CLEARANCES, validateRecalledQuestion } from '../domain/recalled-question.js';
+import { documentImages } from '../domain/recalled-images.js';
 import { releaseReviewState, reviewSummaries } from './d1-recalled-review.js';
 
 // ADR-220: a stored explanation source (NULL before migration 0018 means unknown).
@@ -20,12 +21,78 @@ const ID = /^UPYQ-[0-9a-f]{6,34}$/;
 
 async function all(db, sql, ...params) { return (await db.prepare(sql).bind(...params).all()).results ?? []; }
 const inList = (n) => Array.from({ length: n }, () => '?').join(',');
+// Stored document and denormalized links must agree; no automatic repair or semantic promotion.
+const DRAFT_LINKS = alias => `(SELECT json_group_array(json_array(concept_id,role,fit)) FROM
+  (SELECT concept_id,role,fit FROM content_recalled_question_concepts WHERE question_id=${alias}.question_id ORDER BY concept_id))`;
+const linksAgree = (doc, links) => {
+  try {
+    const proposed = doc.concepts.map(c=>[c.conceptId,c.role,c.fit]).sort((a,b)=>a[0].localeCompare(b[0]));
+    return JSON.stringify(proposed)===JSON.stringify(JSON.parse(links));
+  } catch { return false; }
+};
+
+// Admin draft practice is a read-only projection, not the stored intake bit or catalogue release.
+const PRACTICE_SELECT = `SELECT d.question_id, d.subject, d.document, d.practice_eligible, ${DRAFT_LINKS('d')} links,
+  (SELECT count(*) FROM content_recalled_question_concepts c WHERE c.question_id=d.question_id AND NOT EXISTS
+    (SELECT 1 FROM content_concept_identity_names n WHERE n.concept_id=c.concept_id)) unknown_links,
+  (SELECT json_extract(i.accepted_document,'$.label') FROM content_recalled_question_concepts c
+    JOIN content_concept_current_identities i ON i.concept_id=c.concept_id WHERE c.question_id=d.question_id AND c.role='primary' LIMIT 1) concept
+  FROM content_recalled_question_drafts d`;
+function draftPractice(row, uploaded) {
+  try {
+    const doc = JSON.parse(row.document);
+    validateRecalledQuestion(doc);
+    if (doc.id !== row.question_id || doc.subject !== row.subject) return 'invalid_stored_draft';
+    if (row.practice_eligible !== 1) return 'not_practice_eligible';
+    if (!linksAgree(doc, row.links)) return 'draft_link_mismatch';
+    if (row.unknown_links !== 0) return 'draft_concept_unknown';
+    const hold = recalledPracticeHold(doc);
+    if (hold) return hold;
+    const images = documentImages(doc);
+    if (images.some(i => !uploaded.has(i.assetPath))) return 'images_pending';
+    // The legacy draft-only pilot displays placeholders, not image bytes. Do not
+    // score image-dependent drafts there, even when media is registered.
+    if (images.length) return 'practice_media_not_rendered';
+    return null;
+  } catch { return 'invalid_stored_draft'; }
+}
+
+export async function readRecalledDraftPractice(db, { id = null, subject = null } = {}) {
+  const uploaded = new Set((await all(db, 'SELECT asset_path FROM content_recalled_question_images')).map(r => r.asset_path));
+  if (id) {
+    const row = await db.prepare(PRACTICE_SELECT + ' WHERE d.question_id=?').bind(id).first();
+    return row ? { row, practiceHoldReason: draftPractice(row, uploaded) } : null;
+  }
+  if (subject) {
+    const rows = await all(db, PRACTICE_SELECT + ' WHERE d.subject=? ORDER BY d.question_id LIMIT 800', subject);
+    return rows.map(row => {
+      const practiceHoldReason = draftPractice(row, uploaded);
+      return { id:row.question_id, label:JSON.parse(row.document)?.label ?? null, concept:row.concept,
+        eligible:practiceHoldReason === null, practiceHoldReason };
+    });
+  }
+  // Bound intermediate memory, preserve exact subject counts (not the 800-item list cap).
+  const counts = new Map();
+  let after = '';
+  for (;;) {
+    const rows = await all(db, PRACTICE_SELECT + ' WHERE d.question_id>? ORDER BY d.question_id LIMIT 250', after);
+    for (const row of rows) {
+      const count = counts.get(row.subject) ?? { subject: row.subject, total: 0, eligible: 0 };
+      count.total++;
+      if (draftPractice(row, uploaded) === null) count.eligible++;
+      counts.set(row.subject, count);
+    }
+    if (rows.length < 250) break;
+    after = rows[rows.length - 1].question_id;
+  }
+  return [...counts.values()].sort((a,b) => a.subject < b.subject ? -1 : a.subject > b.subject ? 1 : 0);
+}
 
 export async function promoteRecalledQuestions(db, { ids = null, actor, now }) {
   if (ids !== null && (!Array.isArray(ids) || !ids.length || ids.length > PROMOTE_LIMIT || ids.some((x) => typeof x !== 'string' || !ID.test(x)) || new Set(ids).size !== ids.length)) fail('recalled_promote_invalid');
   const drafts = ids
-    ? await all(db, `SELECT question_id, document FROM content_recalled_question_drafts WHERE question_id IN (${inList(ids.length)}) ORDER BY question_id`, ...ids)
-    : await all(db, `SELECT d.question_id, d.document FROM content_recalled_question_drafts d WHERE d.practice_eligible = 1
+    ? await all(db, `SELECT d.question_id, d.document, d.practice_eligible, ${DRAFT_LINKS('d')} links FROM content_recalled_question_drafts d WHERE d.question_id IN (${inList(ids.length)}) ORDER BY question_id`, ...ids)
+    : await all(db, `SELECT d.question_id, d.document, d.practice_eligible, ${DRAFT_LINKS('d')} links FROM content_recalled_question_drafts d WHERE d.practice_eligible = 1
         AND NOT EXISTS (SELECT 1 FROM catalog_questions q WHERE q.question_id = d.question_id) ORDER BY d.question_id LIMIT ${PROMOTE_LIMIT}`);
   if (ids && drafts.length !== ids.length) {
     const found = new Set(drafts.map((d) => d.question_id));
@@ -36,7 +103,11 @@ export async function promoteRecalledQuestions(db, { ids = null, actor, now }) {
   const skipped = [], entries = [];
   for (const d of drafts) {
     if (existing.has(d.question_id)) { skipped.push({ id: d.question_id, reason: 'already_promoted' }); continue; }
-    const r = recalledCatalogEntry(JSON.parse(d.document), { actor, now, uploaded });
+    if (d.practice_eligible !== 1) { skipped.push({ id: d.question_id, reason: 'not_practice_eligible' }); continue; }
+    let doc;
+    try { doc = JSON.parse(d.document); validateRecalledQuestion(doc); } catch { skipped.push({id:d.question_id,reason:'invalid_stored_draft'}); continue; }
+    if (!linksAgree(doc,d.links)) { skipped.push({id:d.question_id,reason:'draft_link_mismatch'}); continue; }
+    const r = recalledCatalogEntry(doc, { actor, now, uploaded });
     if (r.skip) skipped.push({ id: d.question_id, reason: r.skip }); else entries.push(r);
   }
   if (!entries.length) return { status: 'recalled_promoted', promoted: [], newConcepts: 0, skipped };
@@ -63,6 +134,9 @@ export async function promoteRecalledQuestions(db, { ids = null, actor, now }) {
   newConcepts.forEach((c, i) => st.push(db.prepare('INSERT INTO catalog_concepts (concept_id, position, label, aliases, subject_tags) VALUES (?,?,?,?,?)')
     .bind(c.conceptId, conceptPos + i, c.label, JSON.stringify(c.aliases), JSON.stringify(c.subjectTags))));
   entries.forEach(({ question: q, teaching: t, images }, i) => {
+    const draft = drafts.find((d) => d.question_id === q.questionId);
+    // Existing ADR-162 atomic assertion: a concurrent hold or substitution aborts the entire promotion.
+    st.push(db.prepare(`INSERT INTO mlos_batch_assertions (code, ok) SELECT 'recalled_promotion_stale', EXISTS (SELECT 1 FROM content_recalled_question_drafts d WHERE question_id=? AND practice_eligible=1 AND document=? AND ${DRAFT_LINKS('d')}=?) AND NOT EXISTS (SELECT 1 FROM catalog_questions WHERE question_id=?)`).bind(q.questionId, draft.document, draft.links, q.questionId));
     st.push(db.prepare('INSERT INTO catalog_questions (question_version_id, position, question_id, version, supersedes, author_id, change_reason, stem, options, answer_option_id, explanation, provenance, status, published_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
       .bind(q.questionVersionId, questionPos + i, q.questionId, q.version, q.supersedes, q.authorId, q.changeReason, q.stem, JSON.stringify(q.options), q.answerOptionId, q.explanation, JSON.stringify(q.provenance), q.status, q.publishedAt));
     q.conceptLinks.forEach((l, k) => st.push(db.prepare('INSERT INTO catalog_question_concepts (question_version_id, position, concept_id, role) VALUES (?,?,?,?)').bind(q.questionVersionId, k, l.conceptId, l.role)));
@@ -201,26 +275,64 @@ async function releaseState(db, qv) {
   const r = await db.prepare('SELECT action, recorded_at FROM content_recalled_question_release_events WHERE question_version_id = ? ORDER BY id DESC LIMIT 1').bind(qv).first();
   return r ?? null;
 }
+// Pin version-specific authority before preflight; recheck it in the same atomic batch as release.
+// Existing immutable event tables and per-assignment receipts; no new schema.
+const RELEASE_AUTHORITY = `SELECT json_array(
+    q.status, q.version, q.provenance, q.stem, q.options, q.answer_option_id, q.explanation,
+    t.key_point, t.why_correct, t.distractors, t.task_type, t.method,
+    (SELECT max(version) FROM catalog_questions WHERE question_id=q.question_id),
+    (SELECT count(*) FROM catalog_question_sources WHERE question_version_id=q.question_version_id),
+    d.practice_eligible, d.document, ${DRAFT_LINKS('d')}, t.explanation_source,
+    (SELECT max(id) FROM content_recalled_explanation_clearance_events WHERE question_version_id=q.question_version_id),
+    (SELECT max(id) FROM content_recalled_question_check_events WHERE question_version_id=q.question_version_id),
+    (SELECT count(*) FROM recalled_review_assignments WHERE question_version_id=q.question_version_id),
+    (SELECT count(*) FROM recalled_review_assignment_events e JOIN recalled_review_assignments a ON a.id=e.assignment_id WHERE a.question_version_id=q.question_version_id),
+    (SELECT count(*) FROM recalled_review_answers e JOIN recalled_review_assignments a ON a.id=e.assignment_id WHERE a.question_version_id=q.question_version_id),
+    (SELECT count(*) FROM recalled_review_verdicts e JOIN recalled_review_assignments a ON a.id=e.assignment_id WHERE a.question_version_id=q.question_version_id),
+    (SELECT max(id) FROM recalled_review_resolutions WHERE question_version_id=q.question_version_id),
+    (SELECT json_group_array(json_array(role,position,asset_path)) FROM (SELECT role,position,asset_path FROM catalog_question_recalled_images WHERE question_version_id=q.question_version_id ORDER BY role,position)),
+    (SELECT count(*) FROM catalog_question_recalled_images ri WHERE ri.question_version_id=q.question_version_id AND ${flaggedExpr('ri.asset_path')}='flagged'),
+    (SELECT json_group_array(concept_id) FROM (SELECT concept_id FROM catalog_question_concepts WHERE question_version_id=q.question_version_id AND role='primary' ORDER BY concept_id))
+  ) pin
+  FROM catalog_questions q LEFT JOIN content_recalled_question_drafts d ON d.question_id=q.question_id
+  LEFT JOIN catalog_question_teaching t ON t.question_version_id=q.question_version_id WHERE q.question_version_id=?`;
+function supportedDraft(doc, primaryIds, links) {
+  try {
+    const d = JSON.parse(doc);
+    validateRecalledQuestion(d);
+    if (!linksAgree(d,links)) return false;
+    const primary = d.concepts.filter(c=>c.role==='primary');
+    return recalledPracticeHold(d) === null
+      && primaryIds.length===1 && primaryIds[0]===primary[0].conceptId;
+  } catch { return false; }
+}
 export async function releaseRecalledQuestions(db, { questionVersionIds, confirm, actor, now }) {
   if (!Array.isArray(questionVersionIds) || !questionVersionIds.length || questionVersionIds.length > PROMOTE_LIMIT
     || questionVersionIds.some((x) => typeof x !== 'string' || !QV_ID.test(x)) || new Set(questionVersionIds).size !== questionVersionIds.length) fail('recalled_release_invalid');
   if (confirm !== (questionVersionIds.length === 1 ? 'release' : RELEASE_ALL_CONFIRMATION)) fail('recalled_release_confirmation_required');
-  const refused = [];
+  const refused = [], pins = new Map();
   for (const qv of questionVersionIds) {
+    const pin = (await db.prepare(RELEASE_AUTHORITY).bind(qv).first())?.pin;
+    if (pin) pins.set(qv,pin);
     const q = await db.prepare('SELECT question_id, version, status, provenance FROM catalog_questions WHERE question_version_id = ?').bind(qv).first();
-    if (!q) { refused.push({ id: qv, reason: 'not_found' }); continue; }
+    if (!q || !pin) { refused.push({ id: qv, reason: 'not_found' }); continue; }
     const latest = (await db.prepare('SELECT max(version) v FROM catalog_questions WHERE question_id = ?').bind(q.question_id).first()).v;
     const sources = (await db.prepare('SELECT count(*) n FROM catalog_question_sources WHERE question_version_id = ?').bind(qv).first()).n;
     if (q.version !== latest || q.status !== 'admin_preview' || JSON.parse(q.provenance).kind !== 'recalled_pyq' || sources) { refused.push({ id: qv, reason: 'not_current_preview' }); continue; }
     if (!(await readRecalledCheck(db, qv)).checked) { refused.push({ id: qv, reason: 'not_checked' }); continue; }
-    if ((await questionImagesWithFlags(db, qv)).some((i) => i.needsReplacing)) { refused.push({ id: qv, reason: 'image_needs_replacing' }); continue; }
+    const images = await questionImagesWithFlags(db, qv);
+    if (images.some((i) => i.needsReplacing)) { refused.push({ id: qv, reason: 'image_needs_replacing' }); continue; }
+    if (images.length) { refused.push({ id: qv, reason: 'image_version_authority_held' }); continue; }
     // ADR-249: a reviewer's "key is wrong" or "unsure" blocks release until the owner keeps the key or edits the question.
     // ADR-251: release also needs a finished review (or the owner's signed "keep key" override).
     const review = await releaseReviewState(db, qv, now);
     if (review.blocked) { refused.push({ id: qv, reason: 'review_flag_unresolved' }); continue; }
     if (!review.reviewed) { refused.push({ id: qv, reason: 'not_reviewed' }); continue; }
-    const d = await db.prepare('SELECT practice_eligible FROM content_recalled_question_drafts WHERE question_id = ?').bind(q.question_id).first();
-    if (d?.practice_eligible !== 1) refused.push({ id: qv, reason: 'not_practice_eligible' });
+    const d = await db.prepare(`SELECT practice_eligible, document, ${DRAFT_LINKS('d')} links FROM content_recalled_question_drafts d WHERE question_id = ?`).bind(q.question_id).first();
+    if (d?.practice_eligible !== 1) { refused.push({ id: qv, reason: 'not_practice_eligible' }); continue; }
+    const primaryIds = (await all(db, "SELECT concept_id FROM catalog_question_concepts WHERE question_version_id=? AND role='primary'", qv)).map(x=>x.concept_id);
+    if (!supportedDraft(d.document, primaryIds,d.links)) { refused.push({ id: qv, reason: 'unsupported_draft_relationship' }); continue; }
+    if (!(await explanationSourceState(db, qv)).cleared) refused.push({ id: qv, reason: 'explanation_source_not_cleared' });
   }
   if (refused.length) return { status: 'recalled_release_refused', error: 'recalled_release_refused', refused };
   const at = now.toISOString();
@@ -231,6 +343,7 @@ export async function releaseRecalledQuestions(db, { questionVersionIds, confirm
   catch { fail('recalled_promote_catalog_invalid'); }
   await db.batch([
     ...questionVersionIds.flatMap((qv) => [
+      db.prepare(`INSERT INTO mlos_batch_assertions (code, ok) SELECT 'recalled_release_stale', ((${RELEASE_AUTHORITY}) IS ?)`).bind(qv, pins.get(qv)),
       db.prepare("UPDATE catalog_questions SET status = 'published', published_at = ? WHERE question_version_id = ? AND status = 'admin_preview'").bind(at, qv),
       db.prepare("INSERT INTO content_recalled_question_release_events (question_version_id, action, actor_id, recorded_at) VALUES (?, 'released', ?, ?)").bind(qv, actor, at)]),
     db.prepare('UPDATE catalog_meta SET version = version + 1, updated_at = ? WHERE id = 1').bind(at),
@@ -256,10 +369,14 @@ export async function undoRecalledRelease(db, { questionVersionId, actor, now })
 
 // The release tray: current Admin-preview recalled versions (checked or not) and releases still undoable.
 export async function recalledReleaseQueue(db, { now }) {
-  const rows = await all(db, `SELECT q.question_version_id qv, q.question_id id, q.version, substr(q.stem, 1, 140) stem, t.label,
+  const rows = await all(db, `SELECT q.question_version_id qv, q.question_id id, q.version, substr(q.stem, 1, 140) stem, t.label, d.practice_eligible, d.document, ${DRAFT_LINKS('d')} links, t.explanation_source,
+      (SELECT action FROM content_recalled_explanation_clearance_events e WHERE e.question_version_id=q.question_version_id ORDER BY id DESC LIMIT 1) clearance,
+      (SELECT json_group_array(concept_id) FROM (SELECT concept_id FROM catalog_question_concepts WHERE question_version_id=q.question_version_id AND role='primary' ORDER BY concept_id)) primary_ids,
       (SELECT action FROM content_recalled_question_check_events c WHERE c.question_version_id = q.question_version_id ORDER BY c.id DESC LIMIT 1) chk,
+      EXISTS (SELECT 1 FROM catalog_question_recalled_images ri WHERE ri.question_version_id = q.question_version_id) has_images,
       EXISTS (SELECT 1 FROM catalog_question_recalled_images ri WHERE ri.question_version_id = q.question_version_id AND ${flaggedExpr('ri.asset_path')} = 'flagged') img
     FROM catalog_questions q JOIN catalog_question_teaching t ON t.question_version_id = q.question_version_id
+    LEFT JOIN content_recalled_question_drafts d ON d.question_id=q.question_id
     WHERE q.status = 'admin_preview' AND json_extract(q.provenance, '$.kind') = 'recalled_pyq' ORDER BY q.question_id LIMIT 500`);
   const since = new Date(now.getTime() - UNDO_WINDOW_MS).toISOString();
   const recent = await all(db, `SELECT e.question_version_id qv, e.recorded_at at, substr(q.stem, 1, 140) stem FROM content_recalled_question_release_events e
@@ -270,14 +387,17 @@ export async function recalledReleaseQueue(db, { now }) {
   // ADR-249: each reviewer's result per version; "Needs you" = a flag, a disagreement or a mismatch without a verdict yet.
   const reviews = await reviewSummaries(db, rows.map((r) => r.qv), now);
   const pick = (r) => ({ questionVersionId: r.qv, label: r.label, stem: r.stem, review: reviews[r.qv] });
-  // ADR-221 (owner 2026-12-13): the explanation source is information only and never blocks release.
+  // R2 candidate: restore version-specific explanation clearance per current owner instruction.
+  const privateHold = r => r.practice_eligible !== 1 || !supportedDraft(r.document, JSON.parse(r.primary_ids),r.links) || !explanationSourceCleared(parseSource(r.explanation_source),r.clearance);
   return { contractId: 'recalled-release-queue-v1', releasedTotal: released,
-    ready: rows.filter((r) => r.chk === 'checked' && !r.img && !reviews[r.qv].blocked && reviews[r.qv].reviewed).map(pick),
+    ready: rows.filter((r) => !privateHold(r) && r.chk === 'checked' && !r.has_images && !r.img && !reviews[r.qv].blocked && reviews[r.qv].reviewed).map(pick),
+    sourceOrDraftHeld: rows.filter(privateHold).map(pick),
     needsYou: rows.filter((r) => reviews[r.qv].needsYou).map(pick),
     // ADR-251: not reviewed yet and nothing for the owner to decide; the owner may still keep the key with a note.
     notReviewed: rows.filter((r) => !reviews[r.qv].reviewed && !reviews[r.qv].needsYou && !r.img).map(pick),
     notChecked: rows.filter((r) => r.chk !== 'checked' && !r.img).map(pick),
     imageNeedsReplacing: rows.filter((r) => r.img).map(pick),
+    imageVersionHeld: rows.filter((r) => r.has_images && !r.img).map(pick),
     undoable: recent.map((r) => ({ questionVersionId: r.qv, stem: r.stem, undoUntil: new Date(Date.parse(r.at) + UNDO_WINDOW_MS).toISOString() })) };
 }
 

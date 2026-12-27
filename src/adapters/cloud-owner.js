@@ -1,8 +1,9 @@
 export class CloudOwnerError extends Error {
-  constructor(status, code) {
+  constructor(status, code, body = null) {
     super(code);
     this.status = status;
     this.code = code;
+    this.body = body;
   }
 }
 
@@ -45,7 +46,7 @@ export function createCloudOwner({ projectUrl, apiUrl = projectUrl, publishableK
 
     let payload = null;
     try { payload = await response.json(); } catch {}
-    if (!response.ok) throw new CloudOwnerError(response.status, payload?.error || 'owner_request_failed');
+    if (!response.ok) throw new CloudOwnerError(response.status, payload?.error || 'owner_request_failed', payload);
     return payload;
   }
 

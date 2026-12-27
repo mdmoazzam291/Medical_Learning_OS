@@ -167,3 +167,18 @@ test('the import routes answer like content-library-api', async () => {
   res = await call('POST', '/imports/test-import-1/widen', { confirm: 'all-learners' }); assert.equal((await res.json()).widenedQuestionCount, 2);
   res = await call('POST', '/imports', { manifest: { ...manifest(), questions: [] , notes: [], noteQuestionLinks: [] } }); assert.equal(res.status, 400); assert.equal((await res.json()).error, 'manifest_invalid');
 });
+
+test('generic library publication cannot claim a reserved recalled identity', async()=>{
+ const m=manifest(); m.questions[0].questionId='UPYQ-abcdef';m.noteQuestionLinks[0].questionId='UPYQ-abcdef';
+ const {d1,digest}=await staged(m); await refused(publish(d1,digest),'question_identity_conflict');
+ assert.equal(d1.raw.prepare("SELECT count(*) n FROM catalog_questions WHERE question_id='UPYQ-abcdef'").get().n,0);
+});
+test('generic widening refuses a mixed legacy reserved-ID preview, preserving all previews',async()=>{
+ const {d1,digest}=await staged();await publish(d1,digest);
+ // Fictional historical malformed authority state injected directly; supported writer cannot create it.
+ const row=d1.raw.prepare("SELECT * FROM catalog_questions WHERE question_id='q-test-1'").get();
+ row.question_id='UPYQ-abcdef';row.question_version_id='UPYQ-abcdef@1';row.position=d1.raw.prepare('SELECT max(position)+1 p FROM catalog_questions').get().p;
+ const cols=Object.keys(row);d1.raw.prepare('INSERT INTO catalog_questions('+cols.join(',')+') VALUES('+cols.map(()=>'?').join(',')+')').run(...Object.values(row));
+ await refused(widenAudience(d1,'test-import-1',ADMIN,{now:NOW,newId:ids}),'question_identity_conflict');
+ assert.equal(d1.raw.prepare("SELECT count(*) n FROM catalog_questions WHERE author_id='import-source:test-import-1' AND status='published'").get().n,0);
+});

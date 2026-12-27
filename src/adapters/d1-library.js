@@ -128,10 +128,19 @@ export async function widenAudience(db, importId, actor, { now = new Date(), new
   if (!actor || !(await isContentAdmin(db, actor))) throw new LibraryError('content_admin_required');
   const imp = await db.prepare("SELECT 1 AS x FROM content_library_imports WHERE import_id = ? AND status = 'published'").bind(importId).first();
   if (!imp) throw new LibraryError('import_not_found');
-  const ids = (await rows(db, "SELECT question_version_id FROM catalog_questions WHERE author_id = ? AND status = 'admin_preview'", `import-source:${importId}`)).map((r) => r.question_version_id).sort(pgTextCompare);
+  const previews = await rows(db, `SELECT q.question_version_id, q.question_id, q.provenance,
+    EXISTS(SELECT 1 FROM catalog_question_sources s WHERE s.question_version_id=q.question_version_id) has_sources
+    FROM catalog_questions q WHERE q.author_id = ? AND q.status = 'admin_preview'`, `import-source:${importId}`);
+  if (previews.some(r => /^UPYQ-/i.test(r.question_id) || (JSON.parse(r.provenance).kind === 'recalled_pyq' && !r.has_sources))) throw new LibraryError('question_identity_conflict');
+  const ids = previews.map((r) => r.question_version_id).sort(pgTextCompare);
   const at = now.toISOString();
   const { version } = await db.prepare('SELECT version FROM catalog_meta WHERE id = 1').bind().first();
-  const st = [assert(db, 'catalog_unchanged', '(SELECT version FROM catalog_meta WHERE id = 1) = ?', version)];
+  const st = [assert(db, 'catalog_unchanged', '(SELECT version FROM catalog_meta WHERE id = 1) = ?', version),
+    assert(db, 'generic_widen_authority', `NOT EXISTS (SELECT 1 FROM json_each(?) j
+      LEFT JOIN catalog_questions q ON q.question_version_id=j.value
+      WHERE q.question_version_id IS NULL OR q.status <> 'admin_preview' OR q.author_id <> ?
+        OR lower(q.question_id) LIKE 'upyq-%' OR (json_extract(q.provenance,'$.kind')='recalled_pyq'
+          AND NOT EXISTS(SELECT 1 FROM catalog_question_sources s WHERE s.question_version_id=q.question_version_id)))`, JSON.stringify(ids), `import-source:${importId}`)];
   if (ids.length) {
     st.push(db.prepare("UPDATE catalog_questions SET status = 'published' WHERE status = 'admin_preview' AND question_version_id IN (SELECT value FROM json_each(?))").bind(JSON.stringify(ids)));
     st.push(db.prepare('UPDATE catalog_meta SET version = version + 1, updated_at = ? WHERE id = 1').bind(at));

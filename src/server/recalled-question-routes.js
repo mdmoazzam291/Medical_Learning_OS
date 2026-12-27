@@ -1,7 +1,7 @@
 // ADR-199: Admin-only recalled PYQ pilot. Upload checked question documents; list by subject; read one.
 // Nothing here reaches learners or the published catalogue.
 import { validateRecalledQuestion, RecalledQuestionError } from '../domain/recalled-question.js';
-import { promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck, releaseRecalledQuestions, undoRecalledRelease, recalledReleaseQueue, setExplanationClearance, readReviewerQuestion } from '../adapters/d1-recalled-release.js';
+import { readRecalledDraftPractice, promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck, releaseRecalledQuestions, undoRecalledRelease, recalledReleaseQueue, setExplanationClearance, readReviewerQuestion } from '../adapters/d1-recalled-release.js';
 import { setImageFlag, imageFlagged, flaggedImagePaths, RecalledImageFlagError } from '../adapters/d1-recalled-image-flags.js';
 import { listReviewers, reviewOverview, setReviewer, assignForReview, changeAssignment, changeAssignments, openAssignments, recalledCategories, keepKey, RecalledReviewError, DEFAULT_DUE_DAYS, listInvites, inviteReviewer, cancelInvite, closeInviteAsLinked, resolveInvites } from '../adapters/d1-recalled-review.js';
 import { checkImageUpload, objectKey, MAX_IMAGE_BYTES, newImagePath, sniffImageType } from '../domain/recalled-images.js';
@@ -274,7 +274,7 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
   if (request.method === 'POST') {
     const body = await jsonBody(request, 3 * 1024 * 1024);
     const { questions, source } = body ?? {};
-    if (Object.keys(body).length !== 2 || !Array.isArray(questions) || !questions.length || questions.length > 150 || typeof source !== 'string' || !/^[a-z0-9][a-z0-9:._ -]{0,119}$/i.test(source)) fail(400, 'recalled_questions_invalid');
+    if (!body || Object.keys(body).length !== 2 || !Array.isArray(questions) || !questions.length || questions.length > 150 || typeof source !== 'string' || !/^[a-z0-9][a-z0-9:._ -]{0,119}$/i.test(source)) fail(400, 'recalled_questions_invalid');
     let docs;
     try { docs = questions.map(validateRecalledQuestion); }
     catch (e) { if (e instanceof RecalledQuestionError) return respond(400, { error: 'recalled_questions_invalid', field: e.field }); throw e; }
@@ -290,16 +290,94 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
     } catch { fail(503, 'recalled_questions_unavailable'); }
     const unknown = ids.filter((x) => !known.has(x));
     if (unknown.length) return respond(400, { error: 'recalled_questions_unknown_concepts', unknown: unknown.slice(0, 20), count: unknown.length });
+    // A draft ID is immutable on this upload route. Compare normalized JSON and the
+    // denormalized link/eligibility/source rows; never repair an existing record here.
+    // Arrays keep their order, object-key order is not material. Preserve the first
+    // staged_by/staged_at even when another Admin retries an identical payload.
+    const canonical = (v) => Array.isArray(v)
+      ? '[' + v.map(canonical).join(',') + ']'
+      : v && typeof v === 'object'
+        ? '{' + Object.keys(v).sort().map((k) => JSON.stringify(k) + ':' + canonical(v[k])).join(',') + '}'
+        : JSON.stringify(v);
+    const entries = docs.map(({ practiceEligible, ...stored }) => ({
+      id: stored.id, subject: stored.subject, eligible: practiceEligible ? 1 : 0,
+      document: JSON.stringify(stored), concepts: stored.concepts,
+    }));
+    // SQLite length(TEXT) counts Unicode code points, not UTF-16 units. Reject
+    // oversize normalized documents before any question in this request is written.
+    if (entries.some(e => Array.from(e.document).length > 60000)) return respond(400, { error: 'recalled_questions_invalid', field: 'document_length' });
+    const classify = (entry, row) => {
+      if (!row) throw new Error('recalled_inspection_unavailable');
+      if (row.catalogued) return { status: 'conflict', reason: 'catalogue_id_exists' };
+      if (!row.question_id) return { status: 'absent' };
+      const linkKey = (xs) => xs.map(({ conceptId, role, fit }) => canonical({ conceptId, role, fit })).sort();
+      try {
+        if (row.subject === entry.subject && row.practice_eligible === entry.eligible && row.source === source
+          && canonical(JSON.parse(row.document)) === canonical(JSON.parse(entry.document))
+          && canonical(linkKey(JSON.parse(row.links))) === canonical(linkKey(entry.concepts))) return { status: 'unchanged' };
+      } catch { /* A malformed legacy record is a conflict, never silently repaired. */ }
+      return { status: 'conflict', reason: 'draft_payload_or_metadata_mismatch' };
+    };
+    const inspectMany = async (part) => {
+      // One query gives coherent draft, catalogue and link rows per identity.
+      // Bound parameters are chunked below D1's existing 90-ID convention.
+      const result = await db.prepare(`WITH incoming(id) AS (VALUES ${part.map(() => '(?)').join(',')})
+        SELECT i.id requested_id, EXISTS(SELECT 1 FROM catalog_questions q WHERE q.question_id = i.id) catalogued,
+          d.question_id, d.subject, d.practice_eligible, d.document, d.source,
+          (SELECT json_group_array(json_object('conceptId', c.concept_id, 'role', c.role, 'fit', c.fit))
+             FROM content_recalled_question_concepts c WHERE c.question_id = i.id) links
+        FROM incoming i LEFT JOIN content_recalled_question_drafts d ON d.question_id = i.id`).bind(...part.map((e) => e.id)).all();
+      const rows = new Map((result.results ?? []).map((row) => [row.requested_id, row]));
+      return part.map((entry) => classify(entry, rows.get(entry.id)));
+    };
+    const receipts = entries.map((e) => ({ id: e.id, status: 'not_attempted' }));
+    const reply = (status, error = null) => respond(status, {
+      ...(error ? { error } : { status: 'recalled_questions_staged' }),
+      questions: docs.length, eligible: docs.filter((d) => d.practiceEligible).length, source, receipts,
+    });
+    let preflight;
     try {
-      const put = db.prepare('INSERT OR REPLACE INTO content_recalled_question_drafts (question_id, subject, practice_eligible, document, source, staged_by) VALUES (?, ?, ?, ?, ?, ?)');
-      const clear = db.prepare('DELETE FROM content_recalled_question_concepts WHERE question_id = ?');
-      const link = db.prepare('INSERT INTO content_recalled_question_concepts (question_id, concept_id, role, fit) VALUES (?, ?, ?, ?)');
-      for (const d of docs) {
-        const { practiceEligible, ...stored } = d;
-        await db.batch([put.bind(d.id, d.subject, practiceEligible ? 1 : 0, JSON.stringify(stored), source, actor), clear.bind(d.id), ...d.concepts.map((c) => link.bind(d.id, c.conceptId, c.role, c.fit))]);
+      preflight = [];
+      for (let i = 0; i < entries.length; i += 90) preflight.push(...await inspectMany(entries.slice(i, i + 90)));
+    } catch { return reply(503, 'recalled_questions_unavailable'); }
+    for (let i = 0; i < entries.length; i++) {
+      if (preflight[i].status !== 'absent') receipts[i] = { id: entries[i].id, ...preflight[i] };
+    }
+    if (preflight.some((s) => s.status === 'conflict')) return reply(409, 'recalled_questions_conflict');
+    // ADR-162: inside each atomic write batch assert neither namespace contains
+    // the ID, then strictly INSERT the new draft and links. No REPLACE/DELETE;
+    // a race cannot change an earlier document or attach links to another writer.
+    const guard = db.prepare(`INSERT INTO mlos_batch_assertions(code, ok)
+      SELECT 'recalled_import_new_id', NOT EXISTS(SELECT 1 FROM content_recalled_question_drafts WHERE question_id = ?1)
+        AND NOT EXISTS(SELECT 1 FROM catalog_questions WHERE question_id = ?1)`);
+    const put = db.prepare('INSERT INTO content_recalled_question_drafts (question_id, subject, practice_eligible, document, source, staged_by) VALUES (?, ?, ?, ?, ?, ?)');
+    const link = db.prepare('INSERT INTO content_recalled_question_concepts (question_id, concept_id, role, fit) VALUES (?, ?, ?, ?)');
+    for (let i = 0; i < entries.length; i++) {
+      const d = entries[i];
+      if (preflight[i].status === 'unchanged') continue;
+      try {
+        await db.batch([guard.bind(d.id), put.bind(d.id, d.subject, d.eligible, d.document, source, actor),
+          ...d.concepts.map((c) => link.bind(d.id, c.conceptId, c.role, c.fit))]);
+        receipts[i] = { id: d.id, status: 'inserted' };
+      } catch {
+        // A rejected batch or lost network response is ambiguous. Inspect rather
+        // than retry the write: exact committed state is a safe reconciliation;
+        // a conflicting or missing state stops this request for explicit retry.
+        let state;
+        try { [state] = await inspectMany([d]); }
+        catch {
+          receipts[i] = { id: d.id, status: 'unknown' };
+          return reply(503, 'recalled_questions_unavailable');
+        }
+        if (state.status === 'unchanged') {
+          receipts[i] = { id: d.id, status: 'reconciled' };
+          continue;
+        }
+        receipts[i] = { id: d.id, ...state };
+        return state.status === 'conflict' ? reply(409, 'recalled_questions_conflict') : reply(503, 'recalled_questions_unavailable');
       }
-    } catch { fail(503, 'recalled_questions_unavailable'); }
-    return respond(200, { status: 'recalled_questions_staged', questions: docs.length, eligible: docs.filter((d) => d.practiceEligible).length, source });
+    }
+    return reply(200);
   }
   if (request.method !== 'GET') return null;
   const keys = [...url.searchParams.keys()];
@@ -308,22 +386,25 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
   try {
     if (id) {
       if (!/^UPYQ-[0-9a-f]{6,34}$/.test(id)) fail(400, 'recalled_questions_invalid');
-      const row = await db.prepare('SELECT document, practice_eligible FROM content_recalled_question_drafts WHERE question_id = ?').bind(id).first();
-      if (!row) return respond(404, { error: 'recalled_question_not_found' });
-      const doc = JSON.parse(row.document);
+      const result = await readRecalledDraftPractice(db, { id });
+      if (!result) return respond(404, { error: 'recalled_question_not_found' });
+      const { row, practiceHoldReason } = result;
+      const raw = JSON.parse(row.document);
+      if (practiceHoldReason === 'invalid_stored_draft') return respond(200, { contractId: 'recalled-question-drafts-v1', question: { id, subject: row.subject, label: typeof raw?.label === 'string' ? raw.label : 'Recalled draft', stem: typeof raw?.stem === 'string' ? raw.stem : 'Stored draft needs repair.', options: [], concepts: [], questionImages: [], explanationImages: [], practiceEligible: false, practiceHoldReason } });
+      const doc = raw;
       const labels = (await db.prepare(`SELECT rc.concept_id conceptId, ${LABEL('rc.concept_id')} label FROM content_recalled_question_concepts rc WHERE rc.question_id = ?`).bind(id).all()).results ?? [];
       const byId = new Map(labels.map((l) => [l.conceptId, l.label]));
       doc.concepts = doc.concepts.map((c) => ({ ...c, label: byId.get(c.conceptId) ?? null }));
       const primary = doc.concepts.find((c) => c.role === 'primary');
       const askedWithConcept = primary ? (await db.prepare("SELECT count(*) n FROM content_recalled_question_concepts WHERE concept_id = ? AND role = 'primary'").bind(primary.conceptId).first())?.n ?? 0 : 0;
-      return respond(200, { contractId: 'recalled-question-drafts-v1', question: { ...doc, practiceEligible: row.practice_eligible === 1, askedWithConcept } });
+      return respond(200, { contractId: 'recalled-question-drafts-v1', question: { ...doc, practiceEligible: practiceHoldReason === null, practiceHoldReason, askedWithConcept } });
     }
     if (subject) {
       if (subject.length > 60) fail(400, 'recalled_questions_invalid');
-      const rows = (await db.prepare(`SELECT q.question_id id, json_extract(q.document,'$.label') label, q.practice_eligible eligible, ${LABEL('c.concept_id')} concept FROM content_recalled_question_drafts q LEFT JOIN content_recalled_question_concepts c ON c.question_id = q.question_id AND c.role = 'primary' WHERE q.subject = ? ORDER BY q.question_id LIMIT 800`).bind(subject).all()).results ?? [];
-      return respond(200, { contractId: 'recalled-question-drafts-v1', subject, questions: rows.map((r) => ({ ...r, eligible: r.eligible === 1 })) });
+      const questions = await readRecalledDraftPractice(db, { subject });
+      return respond(200, { contractId: 'recalled-question-drafts-v1', subject, questions });
     }
-    const subjects = (await db.prepare('SELECT subject, count(*) total, sum(practice_eligible) eligible FROM content_recalled_question_drafts GROUP BY subject ORDER BY subject').all()).results ?? [];
+    const subjects = await readRecalledDraftPractice(db);
     return respond(200, { contractId: 'recalled-question-drafts-v1', subjects });
   } catch (e) { if (e?.status) throw e; fail(503, 'recalled_questions_unavailable'); }
 }

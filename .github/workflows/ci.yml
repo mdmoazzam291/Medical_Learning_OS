@@ -374,7 +374,8 @@ jobs:
       # days) and one pull request comment carries 7-day links. Skipped with a notice when the secrets
       # are absent (Dependabot, forked pull requests) or anything fails; it never fails the build.
       - name: Publish layout screenshots to R2 and link them on the pull request (ADR-219)
-        if: always() && github.event_name == 'pull_request'
+        # R3A: only an explicitly non-draft PR may resolve R2 publishing credentials.
+        if: always() && github.event_name == 'pull_request' && toJSON(github.event.pull_request.draft) == 'false'
         continue-on-error: true
         env:
           SCREENSHOT_ROOT: ${{ runner.temp }}/mlos-layout

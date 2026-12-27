@@ -2683,3 +2683,13 @@ Owner, 16 December 2026 (16:57 IST): choose reviewers when assigning, and merge 
 - A reviewer who is turned off, on a break or not a reviewer is refused (409); empty or malformed choices are refused (400).
 - Fixed: check boxes in Admin › Reviewers were drawn full width on phones (a site-wide input rule); they are tick-sized now.
 - Checks: `tests/reviewer-assign-to.test.js`.
+
+
+## ADR-257 — Recalled-question staging integrity and exact-version release authority (R3 candidate, 27 December 2026)
+
+Proposed implementation of the founder's R3 authorization; no merge, deployment, migration, import or learner publication authorized. This supersedes ADR-221's information-only release rule when separately approved and deployed; restores the exact-version ADR-220 clearance gate. Previous decisions remain historical.
+
+- Recalled staging is insert-only. Existing catalogue IDs are protected. Exact normalized draft, source, eligibility and link agreement is a no-op preserving original metadata. Conflicts are rejected before writing when found on preflight. The existing ADR-162 batch assertion checks both ID namespaces before each strict insert and atomic link writes. Multi-question requests are not globally atomic. Receipts distinguish inserted, unchanged, reconciled, conflicts, absent, unknown and not attempted. A normalized document exceeding the existing 60,000-code-point SQL boundary refuses the request before any write.
+- Promotion requires persisted eligibility and validated document/link agreement, one supported primary fit, existing image records and explanation. Never promotes fit:none. Recalled release independently requires exact-current version owner check, review and key resolution, supported draft relationship and exact-version explanation clearance; batch authority is pinned against stale races. Unknown/third-party explanation must be cleared by the owner on that version. Edits do not carry clearance, and keep-key does not imply rights or medical approval.
+- Private image replacement remains an Admin-only workflow under ADR-206/207. Existing mutable asset paths cannot prove immutable exact-version media authority: image-backed recalled learner release is held (including unflagged images) until a separate versioned media authority is approved. Generic library publication/widening cannot claim reserved UPYQ identities or bypass the dedicated no-source recall release path; existing source-backed nonreserved library workflow remains separate.
+- No schema change. Existing content, release history and reviews untouched. No automatic task binding, scoring, family merge, external rights approval or learner activation. Current deployment gate is HOLD; branch remains local.
