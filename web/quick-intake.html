@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><script src="/web/appearance-boot.js"></script><script src="/web/api-preconnect.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="robots" content="noindex"><meta name="description" content="Medretica admin-only content import and review workspace."><title>Quick upload · Medretica</title><meta name="application-name" content="Medretica"><meta name="apple-mobile-web-app-title" content="Medretica"><link rel="apple-touch-icon" href="/web/apple-touch-icon.png?v=medretica-2"><link rel="manifest" href="/web/manifest.webmanifest"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#213128" media="(prefers-color-scheme: dark)"><script src="/web/pwa-register.js"></script><link rel="icon" href="/web/favicon.svg?v=medretica-2" type="image/svg+xml"><link rel="stylesheet" href="/web/styles.css"><link rel="stylesheet" href="/web/library.css"><link rel="stylesheet" href="/web/content-workspace.css"><script type="module" src="/web/quick-intake.js"></script></head>
+<body><main class="account-page library-page" id="main">
+<a href="/web/content-import.html">Import &amp; review</a>
+<h1>Quick upload</h1>
+<section class="panel"><h2>Private drafts</h2>
+<p>Choose one JSON file. Use a library manifest for platform questions and notes, or a held recall batch with questions and source. Include explanations in their original records.</p>
+<p>For recalled images, include a sha256 object keyed by asset path in the batch. Select the original files from the extracted folder.</p>
+<fieldset disabled id="controls"><legend>Check files before staging</legend>
+<label>Batch JSON <input type="file" id="batch" accept=".json,application/json"></label>
+<label>Original images <input type="file" multiple id="assets" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+<button id="check">Validate locally</button>
+<button id="send" disabled>Stage private drafts</button></fieldset>
+<p id="status" role="status">Checking Admin access…</p>
+<details><summary>Receipts</summary><pre id="receipts"></pre></details>
+<a hidden id="save" download="intake-receipts.json">Save receipts</a>
+</section></main></body></html>
