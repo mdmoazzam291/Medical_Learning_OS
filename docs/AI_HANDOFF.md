@@ -2,7 +2,10 @@
 
 Checked: 2026-12-27T08:00Z. Full history up to 2026-12-16: the sections below. Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
-## Active task — bound private recalled draft practice read cost (2026-12-29)
+## Active task — private quick intake (2026-12-29)
+- Private quick intake on feat/lightweight-intake (code and tests through 5f38876504642612edcc8f219d7c457642b9769b). Local synthetic checks passed. Draft only, no production import or deployment. Validate live quota, exclusive access and independent inventory evidence separately before any production use. R2 and D1 writes are separate. Stop on orphaned media or unclear receipts.
+
+## Previous task — bound private recalled draft practice read cost (2026-12-29)
 - Owner authorized isolated optimization and feature-branch CI. Branch `fix/d1-practice-read-cost`, base `249706ee5841bcd94b22b0f9c0ec6f69b3ddeb5a`; source commit `3da9db2709bae6d8576080649e4c46d736014bef`, test commit `dd43cb0b64fb41c7ec78adc78b152475b4d8dfff`.
 - Read-only summary omits the unused current-identity label projection and skips validation lookups for stored holds. Subject list preserves label, hold reason and concept label; detail unchanged; candidate eligibility checks, pagination and cap unchanged. No schema, stored flags, data, publication or learner changes.
 - Four fictional SQLite regression tests passed, original/candidate result parity on a synthetic inventory passed; syntax and patch checks passed. Full repository CI not yet verified. Local cost instrumentation is not a hosted row-read measurement.
