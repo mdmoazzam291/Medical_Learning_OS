@@ -9,6 +9,8 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+
+- 2026-12-29 — Private quick intake on feat/lightweight-intake (code and tests through 5f38876504642612edcc8f219d7c457642b9769b). Local synthetic checks passed. Draft only, no production import or deployment. Validate live quota, exclusive access and independent inventory evidence separately before any production use. R2 and D1 writes are separate. Stop on orphaned media or unclear receipts.
 ## 2026-12-29 — Bound recalled draft practice read cost (isolated branch)
 - The private Admin summary projection avoids the unused current-identity label view and skips correlated validation lookups for held rows; list inspection preserves labels and reasons, detail is unchanged. Stored holds, eligibility rules, publication and all learner state remain unchanged.
 - Four fictional SQLite tests pass; synthetic original/candidate output parity passed. Full CI and independent review pending. No migration or production deployment from this branch.
