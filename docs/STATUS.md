@@ -9,6 +9,10 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-29 — Bound recalled draft practice read cost (isolated branch)
+- The private Admin summary projection avoids the unused current-identity label view and skips correlated validation lookups for held rows; list inspection preserves labels and reasons, detail is unchanged. Stored holds, eligibility rules, publication and all learner state remain unchanged.
+- Four fictional SQLite tests pass; synthetic original/candidate output parity passed. Full CI and independent review pending. No migration or production deployment from this branch.
+
 ## 2026-12-27 — R3E recalled draft practice safeguards (draft PR #673)
 - The Admin draft list, detail and subject counts now derive practice readiness without changing stored intake flags, draft documents, review history or catalogue state. A supported primary relationship, consistent links, valid stored document, complete/key-supported record and usable stimulus are required. Image-bearing drafts stay inspectable but not answerable in this legacy pilot (it renders no image bytes); image-backed catalogue release remains independently held. Missing explanation is still a separate promotion/teaching issue, not a new draft-only key-practice condition.
 - Held records remain available via the existing include-held control; answering and feedback are disabled. Superseded async subject/detail requests cannot restore a stale displayed question. No migration or automatic promotion.

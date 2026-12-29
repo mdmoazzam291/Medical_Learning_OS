@@ -2,6 +2,12 @@
 
 Checked: 2026-12-27T08:00Z. Full history up to 2026-12-16: the sections below. Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
+## Active task — bound private recalled draft practice read cost (2026-12-29)
+- Owner authorized isolated optimization and feature-branch CI. Branch `fix/d1-practice-read-cost`, base `249706ee5841bcd94b22b0f9c0ec6f69b3ddeb5a`; source commit `3da9db2709bae6d8576080649e4c46d736014bef`, test commit `dd43cb0b64fb41c7ec78adc78b152475b4d8dfff`.
+- Read-only summary omits the unused current-identity label projection and skips validation lookups for stored holds. Subject list preserves label, hold reason and concept label; detail unchanged; candidate eligibility checks, pagination and cap unchanged. No schema, stored flags, data, publication or learner changes.
+- Four fictional SQLite regression tests passed, original/candidate result parity on a synthetic inventory passed; syntax and patch checks passed. Full repository CI not yet verified. Local cost instrumentation is not a hosted row-read measurement.
+- Checked 2026-12-29 IST: all four Workers build triggers restricted to `main`; draft PR intended for code checks, no production deploy or merge authorized. Next: terminal CI, independent review, explicit owner merge decision; only then bounded production read-only verification.
+
 ## Active task — R3E recalled draft practice safeguards (2026-12-27)
 - Owner authorized narrow correction and update of existing draft PR #673 plus scoped CI only. Verified parent head 8fe2573f859ae58ff8460b95e05858aceb2efe15, main 26f2297aa0a8275538d18ee0a9bdf719cfa30a94. Prior hosted CI passed with R2 screenshot publication skipped.
 - Read-only effective practice readiness is separate from the stored intake bit and promotion/release gates. Original hold flags and links remain intact. Legacy image placeholders are not usable media; no image-bearing item is answerable in this pilot, even with registered media. Explicit held inspection remains possible; no resulting practice feedback. Version-specific image-release authority remains held.
