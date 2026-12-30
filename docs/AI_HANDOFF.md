@@ -2,6 +2,11 @@
 
 Checked: 2026-12-27T08:00Z. Full history up to 2026-12-16: the sections below. Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
+## Active task — bound recalled image reference scan (2026-12-30)
+- Owner authorized preparing this PR locally with no merge. Branch `fix/recalled-image-reference-scan`, base main `86c9f8f` (PR #674).
+- Migration `cloudflare/d1-content/0024_recalled_draft_images.sql` (not applied): derived `content_recalled_question_draft_images` table + asset-path index, backfill from draft documents (array and scalar-text legacy shapes; non-text values skipped), catalogue asset-path index. Staging writes image rows in the same atomic batch; upload referenced check and status listing use indexed lookups, no `json_each` over drafts.
+- Next: owner reviews PR and CI, then explicitly decides migration application before merge/deploy. No merge, deploy or production migration authorized in this task.
+
 ## Active task — bound private recalled draft practice read cost (2026-12-29)
 - Owner authorized isolated optimization and feature-branch CI. Branch `fix/d1-practice-read-cost`, base `249706ee5841bcd94b22b0f9c0ec6f69b3ddeb5a`; source commit `3da9db2709bae6d8576080649e4c46d736014bef`, test commit `dd43cb0b64fb41c7ec78adc78b152475b4d8dfff`.
 - Read-only summary omits the unused current-identity label projection and skips validation lookups for stored holds. Subject list preserves label, hold reason and concept label; detail unchanged; candidate eligibility checks, pagination and cap unchanged. No schema, stored flags, data, publication or learner changes.

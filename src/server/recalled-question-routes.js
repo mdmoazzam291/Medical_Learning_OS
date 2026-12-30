@@ -4,7 +4,7 @@ import { validateRecalledQuestion, RecalledQuestionError } from '../domain/recal
 import { readRecalledDraftPractice, promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck, releaseRecalledQuestions, undoRecalledRelease, recalledReleaseQueue, setExplanationClearance, readReviewerQuestion } from '../adapters/d1-recalled-release.js';
 import { setImageFlag, imageFlagged, flaggedImagePaths, RecalledImageFlagError } from '../adapters/d1-recalled-image-flags.js';
 import { listReviewers, reviewOverview, setReviewer, assignForReview, changeAssignment, changeAssignments, openAssignments, recalledCategories, keepKey, RecalledReviewError, DEFAULT_DUE_DAYS, listInvites, inviteReviewer, cancelInvite, closeInviteAsLinked, resolveInvites } from '../adapters/d1-recalled-review.js';
-import { checkImageUpload, objectKey, MAX_IMAGE_BYTES, newImagePath, sniffImageType } from '../domain/recalled-images.js';
+import { checkImageUpload, documentImages, objectKey, MAX_IMAGE_BYTES, newImagePath, sniffImageType } from '../domain/recalled-images.js';
 
 const sha256Hex = async (bytes) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
 
@@ -55,8 +55,7 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
     if (request.method === 'GET') {
       if (url.search) fail(400, 'query_not_supported');
       try {
-        const referenced = (await db.prepare(`SELECT DISTINCT j.value AS p FROM content_recalled_question_drafts d, json_each(d.document, '$.questionImages') j
-          UNION SELECT DISTINCT j.value FROM content_recalled_question_drafts d, json_each(d.document, '$.explanationImages') j`).all()).results.map((r) => r.p);
+        const referenced = (await db.prepare('SELECT DISTINCT asset_path AS p FROM content_recalled_question_draft_images').all()).results.map((r) => r.p);
         const have = new Set((await db.prepare('SELECT asset_path FROM content_recalled_question_images').all()).results.map((r) => r.asset_path));
         const missing = referenced.filter((p) => !have.has(p)).sort();
         return respond(200, { contractId: 'recalled-images-status-v1', referenced: referenced.length, uploaded: referenced.length - missing.length, missing: missing.slice(0, 5000), needsReplacing: await flaggedImagePaths(db) });
@@ -74,8 +73,7 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
     const exact = checkImageUpload(assetPath, bytes);
     let referenced;
     try {
-      referenced = await db.prepare(`SELECT 1 FROM content_recalled_question_drafts d WHERE EXISTS (SELECT 1 FROM json_each(d.document, '$.questionImages') WHERE value = ?1)
-        OR EXISTS (SELECT 1 FROM json_each(d.document, '$.explanationImages') WHERE value = ?1)
+      referenced = await db.prepare(`SELECT 1 FROM content_recalled_question_draft_images WHERE asset_path = ?1
         UNION ALL SELECT 1 FROM catalog_question_recalled_images WHERE asset_path = ?1 LIMIT 1`).bind(assetPath).first();
     } catch { fail(503, 'recalled_images_unavailable'); }
     if (!referenced) fail(404, 'recalled_image_not_referenced');
@@ -301,7 +299,7 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
         : JSON.stringify(v);
     const entries = docs.map(({ practiceEligible, ...stored }) => ({
       id: stored.id, subject: stored.subject, eligible: practiceEligible ? 1 : 0,
-      document: JSON.stringify(stored), concepts: stored.concepts,
+      document: JSON.stringify(stored), concepts: stored.concepts, images: documentImages(stored),
     }));
     // SQLite length(TEXT) counts Unicode code points, not UTF-16 units. Reject
     // oversize normalized documents before any question in this request is written.
@@ -352,12 +350,14 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
         AND NOT EXISTS(SELECT 1 FROM catalog_questions WHERE question_id = ?1)`);
     const put = db.prepare('INSERT INTO content_recalled_question_drafts (question_id, subject, practice_eligible, document, source, staged_by) VALUES (?, ?, ?, ?, ?, ?)');
     const link = db.prepare('INSERT INTO content_recalled_question_concepts (question_id, concept_id, role, fit) VALUES (?, ?, ?, ?)');
+    const image = db.prepare('INSERT INTO content_recalled_question_draft_images (question_id, role, position, asset_path) VALUES (?, ?, ?, ?)');
     for (let i = 0; i < entries.length; i++) {
       const d = entries[i];
       if (preflight[i].status === 'unchanged') continue;
       try {
         await db.batch([guard.bind(d.id), put.bind(d.id, d.subject, d.eligible, d.document, source, actor),
-          ...d.concepts.map((c) => link.bind(d.id, c.conceptId, c.role, c.fit))]);
+          ...d.concepts.map((c) => link.bind(d.id, c.conceptId, c.role, c.fit)),
+          ...d.images.map((im) => image.bind(d.id, im.role, im.position, im.assetPath))]);
         receipts[i] = { id: d.id, status: 'inserted' };
       } catch {
         // A rejected batch or lost network response is ambiguous. Inspect rather
