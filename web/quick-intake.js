@@ -20,8 +20,8 @@ export async function prepareBatch(file, files) {
   const ids = new Set(), paths = new Map();
   for (const q of questions) {
     const {practiceEligible,...doc} = validateRecalledQuestion(q);
-    requireValid(!practiceEligible && doc.completeness === 'recovered_held' && !doc.concepts.length &&
-      Array.from(JSON.stringify(doc)).length <= 60000, 'Only held, unbound recalls are accepted.');
+    requireValid(!practiceEligible && doc.label === 'Recalled' && doc.completeness === 'recovered_held' && !doc.concepts.length && !doc.explanationImages.length &&
+      Array.from(JSON.stringify(doc)).length <= 60000, 'Only private, unbound Recalled drafts with question images only are accepted.');
     requireValid(!ids.has(doc.id), 'Duplicate question ID.');
     ids.add(doc.id);
     for (const path of [...doc.questionImages,...doc.explanationImages]) {
@@ -29,6 +29,7 @@ export async function prepareBatch(file, files) {
       paths.set(path,doc.id);
     }
   }
+  requireValid(paths.size <= 300, 'Choose at most 300 original images per batch.');
   requireValid(sha256 && typeof sha256 === 'object' && !Array.isArray(sha256) &&
     Object.keys(sha256).length === paths.size && files.length === paths.size, 'Match every original image and checksum exactly.');
   const images = [];
@@ -56,7 +57,7 @@ export async function stageBatch(plan, send, record) {
   const base = 'owner-api/nmc-preview/';
   const verify = async (phase, allowed) => {
     const inspect = phase !== 'stage';
-    const r = await send(base+'recalled-questions'+(inspect?'/inspect':''),plan.body);
+    const r = await send(base+'recalled-questions'+(inspect?'/inspect':'/intake'),plan.body);
     record(r);
     requireValid(r.status === (inspect?'inspected':'recalled_questions_staged') &&
       (inspect || (r.eligible === 0 && r.questions === plan.body.questions.length && r.source === plan.body.source)) &&
@@ -76,6 +77,7 @@ export async function stageBatch(plan, send, record) {
   await verify('after',['unchanged']);
   for (const item of missing) await image(item,'create',['inserted','unchanged']);
   for (const item of plan.images) await image(item,'inspect',['unchanged']);
+  if (plan.images.length) await verify('after',['unchanged']);
 }
 
 async function mount() {
@@ -94,10 +96,11 @@ async function mount() {
       headers:{apikey:cloudConfig.publishableKey,Authorization:'Bearer '+session.accessToken,
         'Content-Type':binary?'application/octet-stream':'application/json'},
       body:binary?body:JSON.stringify(body)});
-    const data=await response.json();
+    let data;
+    try { data=await response.json(); } catch { throw new Error('HTTP '+response.status+' · response unreadable; reconcile before retry.'); }
     if (!response.ok) {
-      if (Array.isArray(data.receipts)) record(data);
-      throw new Error(data.error||'Request failed.');
+      if (Array.isArray(data?.receipts)) record(data);
+      throw new Error('HTTP '+response.status+' · '+(data?.error||'Request failed.'));
     }
     return data;
   };
