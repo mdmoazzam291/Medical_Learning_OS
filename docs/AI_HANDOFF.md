@@ -2,7 +2,13 @@
 
 Checked: 2026-12-27T08:00Z. Full history up to 2026-12-16: the sections below. Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
-## Active task — bound recalled image reference scan (2026-12-30)
+## Active task — private quick intake (2026-12-30)
+- Reconciled with main after PR #676 (`8fe3b76`), which deployed migration 0024 and the indexed draft image reference lookup. Production parity at that checkpoint was 1,291/1,291 reference rows, zero missing or extra; no content intake performed by the engineering change.
+- Quick intake adds exact-ID inspection and a separate strict held-only staging route: Recalled/recovered_held, no practice eligibility, concepts, or explanation images. Image path checks use migration 0024 indexes; shared, flagged, catalogue-bound, mismatched or orphaned assets stop the operation. Original bytes are SHA-256 checked and R2 creation is conditional; D1 registration is insert-only. Exact matching objects and drafts are no-ops.
+- No automatic write retries or cleanup; D1 and R2 are separate systems and ambiguous outcomes require read-only reconciliation. An exclusive intake window, authenticated Admin, quota headroom, original source/role evidence, R2 contract validation and inventory/release audits remain independent operational gates. No learner activation, publication, schema/config change, or protected hold clearance in this PR.
+- Focused local tests with synthetic fixtures: 12 passed (including migration 0024 integration). Full exact-head CI and deployed contract verification remain pending.
+
+## Previous task — bound recalled image reference scan (2026-12-30)
 - Owner authorized preparing this PR locally with no merge. Branch `fix/recalled-image-reference-scan`, base main `86c9f8f` (PR #674).
 - Migration `cloudflare/d1-content/0024_recalled_draft_images.sql` (not applied): derived `content_recalled_question_draft_images` table + asset-path index, backfill from draft documents (array and scalar-text legacy shapes; non-text values skipped), catalogue asset-path index. Database triggers maintain image rows in the same transaction as draft insertion or document correction, including writes from the old Worker during the migration window; upload referenced check and status listing use indexed lookups, no `json_each` over drafts.
 - Rollout gate: verify a recoverable backup/bookmark and exclusive intake window, install migration `0024` before merging/deploying the code, verify exact two-way source/index parity, then verify deployment and indexed query shape before resuming intake. The migration installs triggers before backfill to cover old-Worker writes; do not rely on a count or retry to repair drift. Production changes remain conditional on owner authorization and all gates.

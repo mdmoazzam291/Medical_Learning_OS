@@ -4,13 +4,16 @@ import { validateRecalledQuestion, RecalledQuestionError } from '../domain/recal
 import { readRecalledDraftPractice, promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck, releaseRecalledQuestions, undoRecalledRelease, recalledReleaseQueue, setExplanationClearance, readReviewerQuestion } from '../adapters/d1-recalled-release.js';
 import { setImageFlag, imageFlagged, flaggedImagePaths, RecalledImageFlagError } from '../adapters/d1-recalled-image-flags.js';
 import { listReviewers, reviewOverview, setReviewer, assignForReview, changeAssignment, changeAssignments, openAssignments, recalledCategories, keepKey, RecalledReviewError, DEFAULT_DUE_DAYS, listInvites, inviteReviewer, cancelInvite, closeInviteAsLinked, resolveInvites } from '../adapters/d1-recalled-review.js';
-import { checkImageUpload, objectKey, MAX_IMAGE_BYTES, newImagePath, sniffImageType } from '../domain/recalled-images.js';
+import { ASSET_PATH, checkImageUpload, objectKey, MAX_IMAGE_BYTES, newImagePath, sniffImageType } from '../domain/recalled-images.js';
 
 const sha256Hex = async (bytes) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
 
 const LABEL = (col) => `(SELECT json_extract(accepted_document,'$.label') FROM content_concept_current_identities i WHERE i.concept_id = ${col})`;
 
 export async function recalledQuestionRoutes(request, sub, url, db, actor, respond, fail, jsonBody, now = new Date(), media = null, signin = null) {
+  if (sub === '/recalled-images/intake' && request.method === 'POST') {
+    return intakeImage({ request, url, db, actor, respond, fail, now, media });
+  }
   // ADR-201: image upload (raw bytes, one file per request) and upload status. Bytes go to the private R2 bucket.
   // ADR-206: the owner's "image needs replacing" flag; blocks release of any version showing the image.
   if (sub === '/recalled-images/flag' && request.method === 'POST') {
@@ -268,7 +271,10 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
     if (!body || Object.keys(body).sort().join() !== 'note,questionVersionId') fail(400, 'recalled_resolution_invalid');
     try { return respond(200, await keepKey(db, { ...body, actor, now })); } catch (e) { reviewFail(e, 'recalled_resolution_unavailable'); }
   }
-  if (sub !== '/recalled-questions') return null;
+  const inspectOnly = sub === '/recalled-questions/inspect';
+  const heldIntake = sub === '/recalled-questions/intake' || inspectOnly;
+  if (heldIntake && request.method !== 'POST') return null;
+  if (!heldIntake && sub !== '/recalled-questions') return null;
   if (request.method === 'POST') {
     const body = await jsonBody(request, 3 * 1024 * 1024);
     const { questions, source } = body ?? {};
@@ -277,6 +283,11 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
     try { docs = questions.map(validateRecalledQuestion); }
     catch (e) { if (e instanceof RecalledQuestionError) return respond(400, { error: 'recalled_questions_invalid', field: e.field }); throw e; }
     if (new Set(docs.map((d) => d.id)).size !== docs.length) fail(400, 'recalled_questions_invalid');
+    if (heldIntake && docs.some(d => d.label !== 'Recalled' || d.completeness !== 'recovered_held' || d.practiceEligible || d.concepts.length || d.explanationImages.length)) fail(400, 'held_intake_required');
+    if (heldIntake) {
+      const paths = docs.flatMap(d => d.questionImages);
+      if (paths.length > 300 || new Set(paths).size !== paths.length) fail(400, 'shared_or_excess_intake_assets');
+    }
     const ids = [...new Set(docs.flatMap((d) => d.concepts.map((c) => c.conceptId)))];
     const known = new Set();
     try {
@@ -342,6 +353,18 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
       if (preflight[i].status !== 'absent') receipts[i] = { id: entries[i].id, ...preflight[i] };
     }
     if (preflight.some((s) => s.status === 'conflict')) return reply(409, 'recalled_questions_conflict');
+    if (inspectOnly) return respond(200, { status: 'inspected', receipts: preflight.map((r,i) => ({ id: entries[i].id, ...r })) });
+    if (heldIntake) {
+      // Refuse collisions before staging any record. Migration 0024 maintains these
+      // indexes for both old and new Workers; no scan of draft JSON is needed.
+      try {
+        for (const d of docs) for (const path of d.questionImages) {
+          if (await db.prepare(`SELECT 1 FROM content_recalled_question_draft_images WHERE asset_path=?1 AND question_id<>?2
+            UNION ALL SELECT 1 FROM catalog_question_recalled_images WHERE asset_path=?1 LIMIT 1`).bind(path,d.id).first()
+            || await imageFlagged(db,path)) return reply(409, 'shared_or_protected_intake_asset');
+        }
+      } catch { return reply(503, 'recalled_questions_unavailable'); }
+    }
     // ADR-162: inside each atomic write batch assert neither namespace contains
     // the ID, then strictly INSERT the new draft and links. No REPLACE/DELETE;
     // a race cannot change an earlier document or attach links to another writer.
@@ -408,3 +431,66 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
   } catch (e) { if (e?.status) throw e; fail(503, 'recalled_questions_unavailable'); }
 }
 
+
+// Dedicated create-only upload. A lost response or partial register is never repaired here.
+export async function intakeImage({ request, url, db, actor, respond, fail, now, media }) {
+  const path = url.searchParams.get('path'), id = url.searchParams.get('id');
+  const sha = url.searchParams.get('sha256'), mode = url.searchParams.get('mode');
+  if (!media || !media.get || !media.put) fail(503, 'storage_unavailable');
+  if ([...url.searchParams.keys()].sort().join(',') !== 'id,mode,path,sha256' ||
+      !/^UPYQ-[0-9a-f]{6,34}$/.test(id) || !/^[0-9a-f]{64}$/.test(sha) ||
+      !['inspect','create'].includes(mode) || !ASSET_PATH.test(path)) fail(400,'invalid_asset');
+  const key = objectKey(path);
+  const inspect = async () => {
+    const row = await db.prepare(`SELECT object_key, content_sha256, byte_size, mime_type
+      FROM content_recalled_question_images WHERE asset_path=?`).bind(path).first();
+    const obj = await media.get(key);
+    if (!obj && !row) return 'absent';
+    if (!obj || !row || row.object_key !== key || row.content_sha256 !== sha ||
+        obj.size !== row.byte_size || obj.size > MAX_IMAGE_BYTES) fail(409,'asset_conflict_or_orphan');
+    const bytes = new Uint8Array(await obj.arrayBuffer());
+    if (bytes.byteLength !== row.byte_size || await sha256Hex(bytes) !== sha || checkImageUpload(path,bytes).mimeType !== row.mime_type)
+      fail(409,'asset_mismatch');
+    return 'unchanged';
+  };
+  const receipt = status => respond(200,{status,id,path,sha256:sha});
+  // Bounded indexed namespace/association checks. Shared paths are a separate
+  // review even if no object has been uploaded yet.
+  const heldReference = async () => {
+    if (await db.prepare('SELECT 1 FROM catalog_questions WHERE question_id=? LIMIT 1').bind(id).first()
+        || await db.prepare('SELECT 1 FROM catalog_question_recalled_images WHERE asset_path=? LIMIT 1').bind(path).first()
+        || await imageFlagged(db,path)) fail(409,'protected_asset');
+    if (await db.prepare('SELECT 1 FROM content_recalled_question_draft_images WHERE asset_path=? AND question_id<>? LIMIT 1').bind(path,id).first()) fail(409,'shared_asset');
+    const draft = await db.prepare('SELECT document, practice_eligible FROM content_recalled_question_drafts WHERE question_id=?').bind(id).first();
+    if (!draft) return false;
+    let doc;
+    try { doc = validateRecalledQuestion(JSON.parse(draft.document)); } catch { fail(409,'held_reference_required'); }
+    if (!doc || doc.id !== id || doc.label !== 'Recalled' || doc.completeness !== 'recovered_held' ||
+        draft.practice_eligible !== 0 || doc.practiceEligible || doc.concepts.length || doc.explanationImages.length ||
+        doc.questionImages.filter(p=>p===path).length !== 1 ||
+        await db.prepare('SELECT 1 FROM content_recalled_question_concepts WHERE question_id=? LIMIT 1').bind(id).first() ||
+        !await db.prepare("SELECT 1 FROM content_recalled_question_draft_images WHERE question_id=? AND role='prompt' AND asset_path=? LIMIT 1").bind(id,path).first()) fail(409,'held_reference_required');
+    return true;
+  };
+  const held = await heldReference();
+  const state = await inspect();
+  if (!held && (mode !== 'inspect' || state !== 'absent')) fail(409,'held_reference_required');
+  if (mode === 'inspect') return receipt(state);
+  if (Number(request.headers.get('content-length')) > MAX_IMAGE_BYTES) fail(413,'asset_size');
+  const bytes = new Uint8Array(await request.arrayBuffer());
+  const checked = checkImageUpload(path,bytes);
+  if (checked.error || await sha256Hex(bytes) !== sha) fail(400,'asset_mismatch');
+  // Recheck authority/association after reading the request, immediately before
+  // the conditional create. R2/D1 are separate systems; an exclusive intake
+  // window is an external gate and an uncertain result must be reconciled.
+  if (!await heldReference()) fail(409,'held_reference_required');
+  if (await inspect() === 'unchanged') return receipt('unchanged');
+  const stored = await media.put(key,bytes,{onlyIf:{etagDoesNotMatch:'*'},
+    httpMetadata:{contentType:checked.mimeType},customMetadata:{sha256:sha}});
+  if (!stored) fail(409,'asset_race');
+  await db.prepare(`INSERT INTO content_recalled_question_images
+    (asset_path,object_key,mime_type,byte_size,content_sha256,uploaded_by,uploaded_at)
+    VALUES (?,?,?,?,?,?,?)`).bind(path,key,checked.mimeType,bytes.length,sha,actor,now.toISOString()).run();
+  if (await inspect() !== 'unchanged') fail(503,'asset_unverified');
+  return receipt('inserted');
+}

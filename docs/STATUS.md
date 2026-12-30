@@ -9,6 +9,13 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+
+### 2026-12-30 — Private quick intake (PR #675, pending CI/rollout)
+- Reconciled with main after PR #676 (`8fe3b76`), which deployed migration 0024 and the indexed draft image reference lookup. Production parity at that checkpoint was 1,291/1,291 reference rows, zero missing or extra; no content intake performed by the engineering change.
+- Quick intake adds exact-ID inspection and a separate strict held-only staging route: Recalled/recovered_held, no practice eligibility, concepts, or explanation images. Image path checks use migration 0024 indexes; shared, flagged, catalogue-bound, mismatched or orphaned assets stop the operation. Original bytes are SHA-256 checked and R2 creation is conditional; D1 registration is insert-only. Exact matching objects and drafts are no-ops.
+- No automatic write retries or cleanup; D1 and R2 are separate systems and ambiguous outcomes require read-only reconciliation. An exclusive intake window, authenticated Admin, quota headroom, original source/role evidence, R2 contract validation and inventory/release audits remain independent operational gates. No learner activation, publication, schema/config change, or protected hold clearance in this PR.
+- Focused local tests with synthetic fixtures: 12 passed (including migration 0024 integration). Full exact-head CI and deployed contract verification remain pending.
+
 ## 2026-12-30 — Bound recalled image reference scan (feature branch, not merged)
 - Admin image upload/status no longer scans every recalled draft document: migration `0024_recalled_draft_images.sql` adds an indexed derived draft-image table with backfill, an asset-path index on catalogue images, and database triggers maintain image references atomically with each draft insert or document correction, including inserts by the old Worker during rollout. Referenced semantics stay draft-document OR catalogue; first uploads, replacement guards and status counts are preserved in fictional SQLite tests.
 - Migration is not applied and the branch is not merged or deployed. Before rollout, verify a recoverable backup/bookmark, stop concurrent intake, apply `0024` before deploying the code, and check the derived index by exact two-way comparison against source documents. Triggers are installed before backfill and maintain old-Worker inserts during the migration window. Keep intake paused until deployment and read-only parity verification finish. Never use a count alone as parity evidence.
