@@ -48,7 +48,7 @@ function seedDraft(d1, n, document) {
 test('migration backfills thousands of drafts and legacy shapes exactly for matchable paths', () => {
   const d1 = createD1();
   // Rewind to the pre-migration state, seed, then apply 0024 as production would.
-  d1.raw.exec('DROP TABLE content_recalled_question_draft_images; DROP INDEX catalog_question_recalled_images_asset;');
+  d1.raw.exec('DROP TRIGGER recalled_draft_images_after_insert; DROP TRIGGER recalled_draft_images_after_document_update; DROP TABLE content_recalled_question_draft_images; DROP INDEX catalog_question_recalled_images_asset;');
   d1.raw.exec('BEGIN');
   for (let n = 1; n <= 3000; n++) {
     seedDraft(d1, n, doc(n, { questionImages: [asset(n)], explanationImages: n % 3 ? [] : [asset(9000 + n)] }));
@@ -99,7 +99,6 @@ test('upload and status use indexed lookups with no json_each over drafts; seman
   d1.raw.exec('BEGIN');
   for (let n = 100; n < 3100; n++) {
     seedDraft(d1, n, doc(n, { questionImages: [asset(n)] }));
-    d1.raw.prepare('INSERT INTO content_recalled_question_draft_images VALUES (?, ?, ?, ?)').run(id(n), 'prompt', 0, asset(n));
   }
   d1.raw.exec('COMMIT');
 
@@ -133,5 +132,27 @@ test('upload and status use indexed lookups with no json_each over drafts; seman
     assert.match(plan, /USING (COVERING )?INDEX/, `${table}: ${plan}`);
     assert.doesNotMatch(plan, /^SCAN/, `${table}: ${plan}`);
   }
+  d1.raw.close();
+});
+
+
+test('migration-window old writer, document correction and transaction rollback maintain exact derived references', () => {
+  const d1 = createD1();
+  // Simulates the deployed pre-0024 Worker: only inserts its original draft,
+  // with no application-side write to the new table. New Worker uses same path.
+  seedDraft(d1, 42, doc(42, { questionImages: [asset(1), asset(1)], explanationImages: [asset(2)] }));
+  const refs = () => d1.raw.prepare('SELECT role, position, asset_path FROM content_recalled_question_draft_images WHERE question_id=? ORDER BY role,position').all(id(42)).map(r=>[r.role,r.position,r.asset_path]);
+  assert.deepEqual(refs(), [['explanation',0,asset(2)],['prompt',0,asset(1)],['prompt',1,asset(1)]]);
+  d1.raw.exec('BEGIN');
+  d1.raw.prepare('UPDATE content_recalled_question_drafts SET document=? WHERE question_id=?').run(JSON.stringify(doc(42,{questionImages:[asset(3)]})),id(42));
+  assert.deepEqual(refs(), [['prompt',0,asset(3)]]);
+  d1.raw.exec('ROLLBACK');
+  assert.deepEqual(refs(), [['explanation',0,asset(2)],['prompt',0,asset(1)],['prompt',1,asset(1)]]);
+  d1.raw.prepare('UPDATE content_recalled_question_drafts SET document=? WHERE question_id=?').run(JSON.stringify(doc(42,{questionImages:[asset(3)]})),id(42));
+  assert.deepEqual(refs(), [['prompt',0,asset(3)]]);
+  d1.raw.exec(readFileSync('cloudflare/d1-content/0024_recalled_draft_images.sql','utf8'));
+  assert.deepEqual(refs(), [['prompt',0,asset(3)]]);
+  d1.raw.prepare('DELETE FROM content_recalled_question_drafts WHERE question_id=?').run(id(42));
+  assert.deepEqual(refs(), []);
   d1.raw.close();
 });

@@ -4,7 +4,7 @@ import { validateRecalledQuestion, RecalledQuestionError } from '../domain/recal
 import { readRecalledDraftPractice, promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck, releaseRecalledQuestions, undoRecalledRelease, recalledReleaseQueue, setExplanationClearance, readReviewerQuestion } from '../adapters/d1-recalled-release.js';
 import { setImageFlag, imageFlagged, flaggedImagePaths, RecalledImageFlagError } from '../adapters/d1-recalled-image-flags.js';
 import { listReviewers, reviewOverview, setReviewer, assignForReview, changeAssignment, changeAssignments, openAssignments, recalledCategories, keepKey, RecalledReviewError, DEFAULT_DUE_DAYS, listInvites, inviteReviewer, cancelInvite, closeInviteAsLinked, resolveInvites } from '../adapters/d1-recalled-review.js';
-import { checkImageUpload, documentImages, objectKey, MAX_IMAGE_BYTES, newImagePath, sniffImageType } from '../domain/recalled-images.js';
+import { checkImageUpload, objectKey, MAX_IMAGE_BYTES, newImagePath, sniffImageType } from '../domain/recalled-images.js';
 
 const sha256Hex = async (bytes) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
 
@@ -299,7 +299,7 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
         : JSON.stringify(v);
     const entries = docs.map(({ practiceEligible, ...stored }) => ({
       id: stored.id, subject: stored.subject, eligible: practiceEligible ? 1 : 0,
-      document: JSON.stringify(stored), concepts: stored.concepts, images: documentImages(stored),
+      document: JSON.stringify(stored), concepts: stored.concepts,
     }));
     // SQLite length(TEXT) counts Unicode code points, not UTF-16 units. Reject
     // oversize normalized documents before any question in this request is written.
@@ -350,14 +350,13 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
         AND NOT EXISTS(SELECT 1 FROM catalog_questions WHERE question_id = ?1)`);
     const put = db.prepare('INSERT INTO content_recalled_question_drafts (question_id, subject, practice_eligible, document, source, staged_by) VALUES (?, ?, ?, ?, ?, ?)');
     const link = db.prepare('INSERT INTO content_recalled_question_concepts (question_id, concept_id, role, fit) VALUES (?, ?, ?, ?)');
-    const image = db.prepare('INSERT INTO content_recalled_question_draft_images (question_id, role, position, asset_path) VALUES (?, ?, ?, ?)');
+    // Migration 0024 maintains derived image rows in the draft insert transaction.
     for (let i = 0; i < entries.length; i++) {
       const d = entries[i];
       if (preflight[i].status === 'unchanged') continue;
       try {
         await db.batch([guard.bind(d.id), put.bind(d.id, d.subject, d.eligible, d.document, source, actor),
-          ...d.concepts.map((c) => link.bind(d.id, c.conceptId, c.role, c.fit)),
-          ...d.images.map((im) => image.bind(d.id, im.role, im.position, im.assetPath))]);
+          ...d.concepts.map((c) => link.bind(d.id, c.conceptId, c.role, c.fit))]);
         receipts[i] = { id: d.id, status: 'inserted' };
       } catch {
         // A rejected batch or lost network response is ambiguous. Inspect rather
@@ -408,3 +407,4 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
     return respond(200, { contractId: 'recalled-question-drafts-v1', subjects });
   } catch (e) { if (e?.status) throw e; fail(503, 'recalled_questions_unavailable'); }
 }
+
