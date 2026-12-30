@@ -55,8 +55,7 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
     if (request.method === 'GET') {
       if (url.search) fail(400, 'query_not_supported');
       try {
-        const referenced = (await db.prepare(`SELECT DISTINCT j.value AS p FROM content_recalled_question_drafts d, json_each(d.document, '$.questionImages') j
-          UNION SELECT DISTINCT j.value FROM content_recalled_question_drafts d, json_each(d.document, '$.explanationImages') j`).all()).results.map((r) => r.p);
+        const referenced = (await db.prepare('SELECT DISTINCT asset_path AS p FROM content_recalled_question_draft_images').all()).results.map((r) => r.p);
         const have = new Set((await db.prepare('SELECT asset_path FROM content_recalled_question_images').all()).results.map((r) => r.asset_path));
         const missing = referenced.filter((p) => !have.has(p)).sort();
         return respond(200, { contractId: 'recalled-images-status-v1', referenced: referenced.length, uploaded: referenced.length - missing.length, missing: missing.slice(0, 5000), needsReplacing: await flaggedImagePaths(db) });
@@ -74,8 +73,7 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
     const exact = checkImageUpload(assetPath, bytes);
     let referenced;
     try {
-      referenced = await db.prepare(`SELECT 1 FROM content_recalled_question_drafts d WHERE EXISTS (SELECT 1 FROM json_each(d.document, '$.questionImages') WHERE value = ?1)
-        OR EXISTS (SELECT 1 FROM json_each(d.document, '$.explanationImages') WHERE value = ?1)
+      referenced = await db.prepare(`SELECT 1 FROM content_recalled_question_draft_images WHERE asset_path = ?1
         UNION ALL SELECT 1 FROM catalog_question_recalled_images WHERE asset_path = ?1 LIMIT 1`).bind(assetPath).first();
     } catch { fail(503, 'recalled_images_unavailable'); }
     if (!referenced) fail(404, 'recalled_image_not_referenced');
@@ -352,6 +350,7 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
         AND NOT EXISTS(SELECT 1 FROM catalog_questions WHERE question_id = ?1)`);
     const put = db.prepare('INSERT INTO content_recalled_question_drafts (question_id, subject, practice_eligible, document, source, staged_by) VALUES (?, ?, ?, ?, ?, ?)');
     const link = db.prepare('INSERT INTO content_recalled_question_concepts (question_id, concept_id, role, fit) VALUES (?, ?, ?, ?)');
+    // Migration 0024 maintains derived image rows in the draft insert transaction.
     for (let i = 0; i < entries.length; i++) {
       const d = entries[i];
       if (preflight[i].status === 'unchanged') continue;
@@ -408,3 +407,4 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
     return respond(200, { contractId: 'recalled-question-drafts-v1', subjects });
   } catch (e) { if (e?.status) throw e; fail(503, 'recalled_questions_unavailable'); }
 }
+

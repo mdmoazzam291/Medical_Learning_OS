@@ -9,6 +9,10 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 - Syllabus checklist functions read current identities (migration `20261117150000`).
 
 ## Recent
+## 2026-12-30 — Bound recalled image reference scan (feature branch, not merged)
+- Admin image upload/status no longer scans every recalled draft document: migration `0024_recalled_draft_images.sql` adds an indexed derived draft-image table with backfill, an asset-path index on catalogue images, and database triggers maintain image references atomically with each draft insert or document correction, including inserts by the old Worker during rollout. Referenced semantics stay draft-document OR catalogue; first uploads, replacement guards and status counts are preserved in fictional SQLite tests.
+- Migration is not applied and the branch is not merged or deployed. Before rollout, verify a recoverable backup/bookmark, stop concurrent intake, apply `0024` before deploying the code, and check the derived index by exact two-way comparison against source documents. Triggers are installed before backfill and maintain old-Worker inserts during the migration window. Keep intake paused until deployment and read-only parity verification finish. Never use a count alone as parity evidence.
+
 ## 2026-12-29 — Bound recalled draft practice read cost (isolated branch)
 - The private Admin summary projection avoids the unused current-identity label view and skips correlated validation lookups for held rows; list inspection preserves labels and reasons, detail is unchanged. Stored holds, eligibility rules, publication and all learner state remain unchanged.
 - Four fictional SQLite tests pass; synthetic original/candidate output parity passed. Full CI and independent review pending. No migration or production deployment from this branch.

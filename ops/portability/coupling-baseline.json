@@ -1118,6 +1118,9 @@
   "cloudflare/d1-content/0023_stage1_foundation.sql": [
     "cloudflare"
   ],
+  "cloudflare/d1-content/0024_recalled_draft_images.sql": [
+    "cloudflare"
+  ],
   "scripts/layout-browser-check.js": [
     "supabase"
   ],
