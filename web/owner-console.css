@@ -30,3 +30,15 @@
 .reviewer-reveal{display:grid;gap:8px}
 .reviewer-panel-error{color:var(--muted)}
 @media (max-width:599.98px){.reviewer-panel{padding:12px}.rq-inspect,.reviewer-reveal-button{width:100%}}
+
+/* Unified private question workspace; responsive without horizontal table scroll. */
+.oq-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+.oq-tabs button{flex:1 1 170px;min-height:44px;border-radius:12px;padding:10px 12px;color:var(--text);background:var(--surface);border:1px solid var(--line)}
+.oq-tabs button[aria-pressed=true]{background:color-mix(in srgb,var(--surface) 83%,var(--accent) 17%);border-color:var(--accent);font-weight:700}
+.oq-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.oq-metrics article,.oq-question{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface);min-width:0;overflow-wrap:anywhere}
+.oq-metrics article{display:grid;gap:7px}.oq-metrics small,.oq-question small{color:var(--muted)}.oq-metrics strong{font-size:1.15rem}
+.oq-field{display:grid;gap:6px;min-width:0;margin:10px 0}.oq-field input,.oq-field select{width:100%;min-width:0;min-height:44px}
+.oq-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end;margin:12px 0}.oq-filters button,.oq-pages button{min-height:44px}
+.oq-list{display:grid;gap:10px}.oq-question>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}.oq-status{font-size:.78rem;font-weight:600;color:var(--muted);background:color-mix(in srgb,var(--surface) 90%,var(--accent) 10%);border-radius:8px;padding:6px}.oq-question p{line-height:1.5;margin:8px 0 12px}.oq-question a{min-height:44px}.oq-pages{display:flex;justify-content:space-between;gap:12px;margin-top:12px}
+@media(max-width:600px){.oq-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.oq-metrics article:last-child:nth-child(3){grid-column:1/-1}.oq-filters{grid-template-columns:minmax(0,1fr)}.oq-tabs button{flex-basis:100%}}

@@ -164,8 +164,19 @@ function dashboardMarkup(data) {
     </section>
 
     <section id="admin-questions" class="panel" data-admin-panel="questions" hidden aria-label="Questions">
-      <section id="owner-recalled-categories" class="concept-editor" aria-label="Questions by category"></section>
-      <section id="owner-recalled-pilot" class="concept-editor" aria-label="Recalled questions pilot"></section>
+      <div class="section-heading"><div><h2>Question Bank</h2><p>Browse, inspect and dispatch private questions by origin. Publication remains a separate decision.</p></div><a class="secondary action-link" href="/web/content-import.html">Import drafts →</a></div>
+      <nav class="oq-tabs" aria-label="Question bank categories">
+        <button type="button" data-question-category="recalled" aria-controls="question-recalled-panel" aria-pressed="true">Recalled PYQs</button>
+        <button type="button" data-question-category="original" aria-controls="question-original-panel" aria-pressed="false">Medretica Original QBank</button>
+      </nav>
+      <div id="question-recalled-panel">
+        <section id="owner-recalled-categories" class="concept-editor" aria-label="Recalled questions by subject"></section>
+        <section id="owner-recalled-pilot" class="concept-editor" aria-label="Recalled questions pilot"></section>
+      </div>
+      <div id="question-original-panel" hidden>
+        <section id="owner-original-questions" class="concept-editor" aria-label="Original question inventory"></section>
+      </div>
+      <p class="muted">Authorized third-party material will remain in its own source and rights workflow; no category implies reuse permission.</p>
     </section>
 
     <section id="admin-reviewers" class="panel" data-admin-panel="reviewers" hidden aria-label="Reviewers">
@@ -221,12 +232,28 @@ function dashboardMarkup(data) {
   </section>`;
 }
 
+function mountQuestionCategories(root) {
+  if (!root) return;
+  const select = chosen => {
+    if (!['recalled', 'original'].includes(chosen)) return;
+    for (const button of root.querySelectorAll('[data-question-category]')) button.setAttribute('aria-pressed', String(button.dataset.questionCategory === chosen));
+    root.querySelector('#question-recalled-panel').hidden = chosen !== 'recalled';
+    root.querySelector('#question-original-panel').hidden = chosen !== 'original';
+  };
+  root.addEventListener('click', event => {
+    const button = event.target.closest('[data-question-category]');
+    if (button && root.contains(button)) select(button.dataset.questionCategory);
+  });
+  if (new URLSearchParams(location.search).get('questionCategory') === 'original') select('original');
+}
+
 function mountDashboard(data) {
   const main = app?.querySelector('.workspace main#main');
   if (!main || main.querySelector('#owner-console')) return;
   const heading = main.querySelector(':scope > .page-heading');
   if (!heading) return;
   const wrapper = document.createElement('div'); wrapper.innerHTML = dashboardMarkup(data); heading.insertAdjacentElement('afterend', wrapper.firstElementChild);
+  mountQuestionCategories(main.querySelector('#admin-questions'));
   // ADR-237: the page header shows "Updated <time>"; hidden views read these signals.
   if (typeof data?.generatedAt === 'string') app.dataset.ownerGeneratedAt = data.generatedAt;
   window.dispatchEvent(new CustomEvent('mlos:admin-signals', { detail: { aiLedgers: data?.ai?.telemetryAvailable === true } }));

@@ -4,6 +4,7 @@ import {mountBatchReview} from '/web/nmc-concept-batch-review.js';
 import {mountPrerequisiteDrafts} from '/web/nmc-prerequisite-drafts.js';
 import {mountRecalledPilot} from '/web/recalled-question-pilot.js';
 import {mountReviewersAdmin} from '/web/reviewers-admin.js';
+import {mountOriginalQuestionWorkspace} from '/web/original-question-workspace.js';
 import {mountRecalledCategories} from '/web/recalled-categories-view.js';
 import {mountConceptDraftEditor} from '/web/concept-draft-editor.js';
 import {mountSyllabusBaselineEditor} from '/web/syllabus-baseline-editor.js';
@@ -23,6 +24,7 @@ function reconcile(selector,mount){
  if(target)mounts.set(selector,{root:target,dispose:mount(target)});
 }
 function enhance(){
+ reconcile('#owner-original-questions',root=>mountOriginalQuestionWorkspace({root,loadBatches:after=>owner.originalReviewBatches(after),loadList:id=>owner.originalReviewList(id)}));
  reconcile('#owner-coverage-body',root=>mountCoverage({root,loadPage:filters=>owner.contentCoverage(filters)}));
  reconcile('#owner-concept-editor',root=>mountConceptDraftEditor({root,inspect:input=>owner.conceptDrafts(input),save:input=>owner.saveConceptDraft(input),accept:input=>owner.acceptConceptDraft(input)}));
  reconcile('#owner-syllabus-baselines',root=>mountSyllabusBaselineEditor({root,inspect:input=>owner.syllabusBaselineDrafts(input),save:input=>owner.saveSyllabusBaselineDraft(input),preflight:input=>owner.syllabusReviewPreflight(input)}));

@@ -61,13 +61,17 @@ export async function originalOwnerBatches(db,url){
 export const originalOwnerReviewers=heldOwnerReviewers;
 export async function originalOwnerList(db,url){
  section(url,['importId']);const b=await batch(db,url.searchParams.get('importId'));
- const counts=await all(db,`SELECT a.question_id,count(*) n FROM original_draft_review_assignments a
+ const counts=await all(db,`SELECT a.question_id,count(*) assigned,
+ SUM(EXISTS(SELECT 1 FROM original_draft_review_events e WHERE e.assignment_id=a.id AND e.kind='answer')) answered,
+ SUM(EXISTS(SELECT 1 FROM original_draft_review_events e WHERE e.assignment_id=a.id AND e.kind='verdict')) reviewed,
+ SUM(EXISTS(SELECT 1 FROM original_draft_review_events e WHERE e.assignment_id=a.id AND e.kind='verdict' AND json_extract(e.payload,'$.decision')='concern')) concerns
+ FROM original_draft_review_assignments a
  WHERE a.import_id=? AND a.import_digest=? AND NOT EXISTS(SELECT 1 FROM original_draft_review_events e WHERE e.assignment_id=a.id AND e.kind='withdraw') GROUP BY a.question_id`,b.row.import_id,b.row.digest);
- const map=new Map(counts.map(r=>[r.question_id,r.n]));
+ const map=new Map(counts.map(({question_id,...r})=>[question_id,r]));
  const items=[];
  for(const q of b.manifest.questions.filter(original)){
   let assignable=true;try{await target(db,b,q.questionId);}catch(e){if(!(e instanceof HeldReviewError))throw e;assignable=false;}
-  items.push({id:q.questionId,subject:q.classification.subjects.join(', '),stem:q.stem.slice(0,240),assigned:map.get(q.questionId)||0,assignable});
+  items.push({id:q.questionId,subject:q.classification.subjects.join(', '),stem:q.stem.slice(0,240),...(map.get(q.questionId)||{assigned:0,answered:0,reviewed:0,concerns:0}),assignable});
  }
  return ownerReceipt('original-owner-list-v1',{importId:b.row.import_id,digest:b.row.digest,items});
 }

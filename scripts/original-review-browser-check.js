@@ -39,8 +39,13 @@ try{
    const f=resolve(root,'.'+u.pathname);if(!f.startsWith(root+sep)||!existsSync(f))return route.fulfill({status:404,body:''});
    const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml'}[extname(f)]||'application/octet-stream';return route.fulfill({contentType:mime,body:readFileSync(f)});
   });
-  await page.goto(origin+'/web/held-review.html?original=1');
-  await page.getByLabel('Original draft batch').selectOption(importId);await page.getByLabel(/^Reviewer/).selectOption('fictional-reviewer');
+  await page.goto(origin+'/web/held-review.html?original=1&importId='+importId+'&questionId='+id);
+  await page.getByLabel('Exact question ID (optional)').waitFor();
+  assert.equal(await page.getByLabel('Exact question ID (optional)').inputValue(),id);
+  await page.getByLabel(id+' · physiology').waitFor();
+  assert.equal(assignCount,0);
+  assert.equal(await page.getByLabel('I authorize private review of these selected original drafts only').isChecked(),false);
+  assert.equal(await page.getByLabel('Original draft batch').inputValue(),importId);await page.getByLabel(/^Reviewer/).selectOption('fictional-reviewer');
   await page.getByLabel(id+' · physiology').check();
   await page.getByLabel('I authorize private review of these selected original drafts only').check();
   await page.getByRole('button',{name:'Assign selected original drafts'}).click();
