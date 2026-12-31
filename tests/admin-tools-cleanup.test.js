@@ -60,6 +60,8 @@ test('Jump to finds views from the registry, hides hidden views, and lists learn
   assert.equal(matchViews('system health')[0].id, 'health');
   assert.equal(matchViews('system health')[0].href, '/web/admin.html#owner-infrastructure');
   assert.equal(matchViews('')[0].href, '/web/admin.html', 'Overview has no hash');
+  assert.equal(matchViews('reviewer')[0].id, 'questions');
+  assert.equal(matchViews('import')[0].id, 'questions');
   assert.ok(matchViews('audit').some(item => item.id === 'audit'));
   assert.ok(!matchViews('payments').some(item => item.id === 'payments'), 'hidden until there is billing data');
   assert.ok(matchViews('payments', { showHidden: true }).some(item => item.id === 'payments'));

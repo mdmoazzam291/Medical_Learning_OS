@@ -1,3 +1,10 @@
+# Active task — single Question Bank Admin entry (2027-01-01)
+
+- Checked 2026-12-31 22:27 UTC. Base main `fec5e1d919a924a6687c77beb4a2b22a40f23d23` (#685 deployed and verified). Branch `feat/question-bank-single-entry`. Owner's physical iPhone confirmed the three internal tabs work, but the outer Tools navigation still listed Questions, Reviewers and Import separately. Owner requested this exact consolidation, conditional safe merge.
+- Use the existing Admin view registry for one visible **Question Bank** link, marking it active on Browse, Review and Imports (including the established other-content import page). Keep old paths, separate panel/module IDs and permission gates intact, preserve reviewer team, advanced preview/release, notes/NMC/relationship import links and separate Reviews and reports. No new backend, schema, data or rights change.
+- Frozen regression tests initially exposed the former duplicate menu; final local suite 2,375 pass / 0 fail / 49 skipped, build 225 files, static/credential/private-data/portability pass. Local Chromium executable missing after cloud reconnect; attempted legitimate browser download failed, so the new actual browser assertions require hosted CI. Do not claim local browser pass.
+- All four Workers build triggers only main; no workflow/schema/data changes. Draft public PR with non-sensitive engineering files only. Next: exact-head CI and safe merge decision for this narrow navigation-only change, then verify all four deployments, main CI, live Admin routes and unchanged stored inventory. No production content or reviewer actions.
+
 # Active task — Explore v2.1 Final production replacement (2027-01-01, local only)
 
 - Branch `feat/explore-v21-final`, base main `b79ee63` (PR #683). Owner authorised replace + merge if safe; this candidate is implemented and committed locally only — no push/PR/merge/deploy in this step. Next: owner-ready approval cards to push, open PR, CI (`check`, `browser`, Workers Builds), then merge decision (HTML/JS/`src/server` change, not low-risk).

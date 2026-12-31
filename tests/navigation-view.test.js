@@ -65,7 +65,7 @@ test('admin tools appear only with verified access', () => {
   assert.match(granted, /Concept foundation/);
   assert.ok(!markup({ master: 'account', prefs: { expanded: true }, isAdmin: true }).includes('Content inventory'));
   assert.match(granted, /data-group="admin:content" open/);
-  assert.match(granted, /Questions/);
+  assert.match(granted, /Question Bank/);
   assert.ok(granted.includes('href="/web/review.html"'));
 });
 

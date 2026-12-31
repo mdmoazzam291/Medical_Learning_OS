@@ -526,7 +526,7 @@ try {
     await page.waitForFunction(mode => document.body.dataset.adminMenu === mode, menuMode);
     const sideMenu = page.locator('#admin-side-menu');
     if (menuMode === 'column') {
-      assert.equal(await sideMenu.locator('.admin-menu-link').count(), 15, 'the menu shows fifteen views');
+      assert.equal(await sideMenu.locator('.admin-menu-link').count(), 13, 'the menu shows thirteen top-level views');
       assert.deepEqual(await sideMenu.locator('.admin-menu-link[aria-current="page"]').evaluateAll(links => links.map(link => link.getAttribute('href'))), ['/web/admin.html']);
       assert.equal(Math.round(await sideMenu.evaluate(node => node.getBoundingClientRect().width)), 248);
       assert.equal(await page.evaluate(() => document.querySelector('#admin-app main').getBoundingClientRect().left >= 248), true, 'content starts beside the menu');
@@ -544,7 +544,7 @@ try {
       assert.equal(await sideMenu.locator('.admin-menu-body').isVisible(), false);
       await activate(sideMenu.locator('[data-admin-menu-toggle]'));
       await sideMenu.locator('.admin-menu-body').waitFor();
-      assert.equal(await sideMenu.locator('.admin-menu-link').count(), 15);
+      assert.equal(await sideMenu.locator('.admin-menu-link').count(), 13);
       await page.keyboard.press('Escape');
       await page.waitForFunction(() => document.getElementById('admin-side-menu')?.dataset.expanded !== 'true');
     } else {
@@ -618,9 +618,9 @@ try {
     }
     await activate(page.locator('#mlos-local-nav details[data-group="admin:content"] > summary'));
     assert.equal(await page.locator('#mlos-local-nav details[data-group="admin:overview"]').getAttribute('open'), '', 'Admin groups expand independently');
-    // Admin Content shares its landing URL with Content Intake. Keep one link,
-    // without exposing an Admin shortcut pin in learner workspaces.
-    assert.equal(await page.locator('#mlos-local-nav a[href="/web/content-import.html"]').count(), 1);
+    // Question Bank is the only top-level entry; legacy Review/Import routes remain reachable inside it.
+    assert.equal(await page.locator('#mlos-local-nav a[href="/web/admin.html#admin-questions"]').count(), 1);
+    assert.equal(await page.locator('#mlos-local-nav a[href="/web/admin.html#admin-reviewers"], #mlos-local-nav a[href="/web/content-import.html"]').count(), 0);
     assert.equal(await page.locator('#mlos-local-nav [data-pin="admin:content"]').count(), 0);
     // Legacy Admin pins remain stored, but can never surface in learner menus.
     await page.evaluate(() => { const p = JSON.parse(localStorage.getItem('mlos-navigation-v1')); window.dispatchEvent(new CustomEvent('mlos:preferences', { detail: { prefs: { ...p, pins: [...p.pins, 'admin:content', 'admin:operations'] } } })); });
@@ -809,7 +809,7 @@ try {
     if (await page.evaluate(() => document.body.dataset.rail === 'collapsed')) await openTools();
     assert.deepEqual(writes, [], 'Admin sidebar actions never change user access or content');
     // ADR-237: one menu entry per view; the reference and rights review queues open from Reviews and reports.
-    for (const [href, title] of [['/web/admin.html', 'Overview'], ['/web/content-import.html', 'Import'], ['/web/review.html', 'Reviews and reports']]) {
+    for (const [href, title] of [['/web/admin.html', 'Overview'], ['/web/admin.html#admin-questions', 'Question Bank'], ['/web/review.html', 'Reviews and reports']]) {
       assert.equal(await page.locator('#mlos-local-nav a[href="' + href + '"]').count(), 1, title);
     }
     await go(origin + '/web/admin.html#owner-content');
@@ -819,7 +819,10 @@ try {
     if (await page.evaluate(() => document.body.dataset.rail === 'collapsed')) await openTools();
     const overviewContentGroup = page.locator('#mlos-local-nav details[data-group="admin:content"]');
     if (!(await overviewContentGroup.evaluate(node => node.open))) await activate(overviewContentGroup.locator(':scope > summary'));
-    await activate(page.locator('#mlos-local-nav a[href="/web/content-import.html"]'));
+    await activate(page.locator('#mlos-local-nav a[href="/web/admin.html#admin-questions"]'));
+    await page.getByRole('heading', { name: 'Question Bank', exact: true, level: 1 }).waitFor();
+    await activate(page.locator('#admin-questions .qb-tabs').getByRole('link', { name: 'Imports', exact: true }));
+    await activate(page.getByRole('link', { name: 'Other content, NMC & relationship imports', exact: true }));
     await page.getByRole('heading', { name: 'Import & review', exact: true }).waitFor();
     await page.getByLabel('Import manifest JSON', { exact: true }).fill('Unsent synthetic intake draft');
     // ADR-237: Medical relationships is a hidden view (no create route), so it has no menu link; its old
@@ -837,7 +840,7 @@ try {
     }
     const contentGroup = page.locator('#mlos-local-nav details[data-group="admin:content"]');
     if (!(await contentGroup.evaluate(node => node.open))) await activate(contentGroup.locator(':scope > summary'));
-    assert.equal(await page.locator('#mlos-local-nav a[href="/web/content-import.html"]').getAttribute('aria-current'), 'page');
+    assert.equal(await page.locator('#mlos-local-nav a[href="/web/admin.html#admin-questions"]').getAttribute('aria-current'), 'page');
     await activate(page.locator('#mlos-local-nav a[href="/web/review.html"]'));
     await page.waitForURL(url => /\/web\/review(\.html)?$/.test(url.pathname));
     await adminEntry.waitFor({ state: 'attached' });
