@@ -10,6 +10,10 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-12-31 — PR #677 UI compatibility follow-up
+- Corrected the dedicated review page to use the existing early appearance boot, adjacent API preconnect and dual theme-color metadata, including mobile viewport convention. The preceding full hosted suite had 2,332 passes, 2 failures (the exact two UI conventions), 49 skips; signed-token Admin/MFA/reviewer tests and all three ledger tests passed. All three targeted UI regression checks now pass locally. Full exact-head rerun required.
+- Scheduled pre-migration D1 backup run 52877340385 succeeded (SQL export, disposable restore count 126 tables / 26,584 rows, upload at 06:47 IST). This is not a post-0025 recovery test or independent confirmation of current media inventory. Production schema check confirmed four new tables absent. No production mutation, deployment or merge.
+
 ### 2026-12-31 — PR #677 safety follow-up (not merged)
 - Initial hosted check failed on two unregistered, reviewed integration markers. Registered only the new D1 migration and existing Auth adapter use, with explicit backup/restore/retention gaps; no checker weakening. Whole-D1 backup exports all tables, but real migration/restore and R2 byte parity remain unverified.
 - Added signed-token endpoint tests (hosted run pending) and stale reviewer-view suppression; 3/3 local fictional ledger tests passed, including SQL replay, exact evidence, FK integrity and withdrawal preservation. No production migration, merge, deployment or writes. Keep private review separate from catalogue and learner access.
