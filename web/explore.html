@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><script src="/web/appearance-boot.js"></script><script src="/web/api-preconnect.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark">
   <meta name="description" content="Explore Medretica — an integrated medical learning platform bringing study, practice, personal notes, revision and progress into one connected workspace. Free beta.">
   <link rel="canonical" href="https://medretica.com/web/explore">
   <meta property="og:url" content="https://medretica.com/web/explore">
@@ -22,394 +22,475 @@
   <meta name="theme-color" content="#213128" media="(prefers-color-scheme: dark)">
   <script src="/web/pwa-register.js"></script>
   <link rel="icon" href="/web/favicon.svg?v=medretica-2" type="image/svg+xml">
-  <link rel="stylesheet" href="/web/ui-foundation.css">
   <link rel="stylesheet" href="/web/explore.css">
-  <script type="module" src="/web/explore.js"></script>
+  <noscript><link rel="stylesheet" href="/web/explore-noscript.css"></noscript>
+  <script defer src="/web/explore.js"></script>
 </head>
 <body>
-  <div class="exp-root" id="exp-root">
-    <canvas id="exp-particles" class="exp-particles" aria-hidden="true"></canvas>
-    <div class="exp-vignette" aria-hidden="true"></div>
-    <a href="#main-title" class="exp-skip">Skip to content</a>
+<div id="progressBar" aria-hidden="true"></div>
+<a class="skip" href="#study">Skip to content</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+<div id="lightleak" aria-hidden="true"></div>
+<div class="letterbox top" aria-hidden="true"></div>
+<div class="letterbox bottom" aria-hidden="true"></div>
 
-    <nav class="exp-rail" aria-label="Explore sections">
-      <a href="#top" data-rail="Start"><span>Start</span><i aria-hidden="true"></i></a>
-      <a href="#study" data-rail="Study"><span>Study</span><i aria-hidden="true"></i></a>
-      <a href="#notes" data-rail="Notes"><span>Notes</span><i aria-hidden="true"></i></a>
-      <a href="#progress" data-rail="Progress"><span>Progress</span><i aria-hidden="true"></i></a>
-      <a href="#subjects" data-rail="Atlas"><span>Atlas</span><i aria-hidden="true"></i></a>
-      <a href="#modules" data-rail="Modules"><span>Modules</span><i aria-hidden="true"></i></a>
-      <a href="#beta" data-rail="Free beta"><span>Free beta</span><i aria-hidden="true"></i></a>
-    </nav>
-    <button type="button" id="exp-motion-btn" class="exp-pill-btn exp-motion-float" aria-pressed="false">Pause motion</button>
+<header>
+  <a class="brand" href="#top" aria-label="Medretica — back to top">
+    <img src="/web/icon-192.png" alt="" width="30" height="30" />
+    <span>Medretica<small>Explore · Beta</small></span>
+  </a>
+  <button id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+  <nav class="links" id="siteNav" aria-label="Explore sections">
+    <a href="#study">Study</a>
+    <a href="#notes">Notes</a>
+    <a href="#progress">Progress</a>
+    <a href="#workspace">Atlas</a>
+    <a href="#modules">Modules</a>
+    <a href="#beta">Honest beta</a>
+    <a class="btn btn-primary btn-nav" href="/web/account.html">Open Medretica ↗</a>
+  </nav>
+</header>
 
-    <header class="exp-header" id="exp-header">
-      <a href="/" class="exp-brand" aria-label="Medretica Home">
-        <img src="/web/icon-192.png" alt="" width="38" height="38" class="exp-brand-icon">
-        <span class="exp-brand-text"><strong>Medretica</strong><small>Explore · Beta</small></span>
-      </a>
-      <nav aria-label="Page sections" class="exp-nav">
-        <a href="#study">Study</a>
-        <a href="#notes">Notes</a>
-        <a href="#progress">Progress</a>
-        <a href="#subjects">Atlas</a>
-        <a href="#modules">Modules</a>
-        <a href="#beta">Honest beta</a>
-      </nav>
-      <div class="exp-header-actions">
-        <a href="/web/account.html" class="exp-cta exp-cta-sm exp-open-pill">Open Medretica <span aria-hidden="true">↗</span></a>
-      </div>
-    </header>
+<nav class="rail" aria-label="Chapters">
+  <a href="#top" data-rail="top"><span>Start</span><i></i></a>
+  <a href="#study" data-rail="study"><span>Study</span><i></i></a>
+  <a href="#notes" data-rail="notes"><span>Notes</span><i></i></a>
+  <a href="#progress" data-rail="progress"><span>Progress</span><i></i></a>
+  <a href="#workspace" data-rail="workspace"><span>Atlas</span><i></i></a>
+  <a href="#modules" data-rail="modules"><span>Modules</span><i></i></a>
+  <a href="#beta" data-rail="beta"><span>Free beta</span><i></i></a>
+</nav>
 
-    <main id="top" class="exp-main">
-      <section class="exp-hero" data-chapter="Start" aria-labelledby="main-title">
-        <p class="exp-eyebrow exp-hero-eyebrow"><span aria-hidden="true">—</span> Explore Medretica · Free beta <span aria-hidden="true">—</span></p>
-        <p id="exp-reduce-badge" class="exp-sr-only" hidden>Animations are paused to respect your motion setting. A still frame is shown.</p>
-        <h1 id="main-title" tabindex="-1" class="exp-h1">Medical learning,<br><span class="exp-grad">connected.</span></h1>
-        <p class="exp-lede">An <strong>integrated medical learning platform</strong> for medical students and graduates preparing for <strong>NEET-PG and INI-CET</strong> — bringing <strong>study, practice, personal notes, revision and progress</strong> into one connected workspace.</p>
-        <div class="exp-cta-row">
-          <a href="/web/account.html" class="exp-cta exp-magnetic">Start free beta — ₹0</a>
-          <a href="#subjects" class="exp-secondary exp-magnetic">See how it connects ↓</a>
-        </div>
-        <p class="exp-hero-note">No AutoPay mandate · Reviewed pool only · No rank guarantee</p>
-        <div class="exp-chips" aria-label="What Medretica connects">
-          <span class="exp-chip"><span aria-hidden="true">○</span> Study</span>
-          <span class="exp-chip"><span aria-hidden="true">✓</span> Practice</span>
-          <span class="exp-chip exp-chip-amber"><span aria-hidden="true">▢</span> Notes</span>
-          <span class="exp-chip"><span aria-hidden="true">↻</span> Revision</span>
-          <span class="exp-chip"><span aria-hidden="true">↗</span> Progress</span>
-        </div>
-        <p class="exp-doom-pill">Revision &gt; doomscrolling</p>
-        <p class="exp-hero-kicker">One concept · Every area connected</p>
-        <a href="#subjects" class="exp-scroll-cue">Scroll<span aria-hidden="true"></span></a>
-      </section>
+<main id="top">
 
-      <div class="exp-marquee" aria-hidden="true">
-        <div class="exp-marquee-track" id="exp-marquee-track">
-          <span>Study</span><span>✦</span><span>Practice</span><span>✦</span><span>Notes</span><span>✦</span><span>Revision</span><span>✦</span><span>Progress</span><span>✦</span><span>One workspace</span><span>✦</span>
-          <span>Study</span><span>✦</span><span>Practice</span><span>✦</span><span>Notes</span><span>✦</span><span>Revision</span><span>✦</span><span>Progress</span><span>✦</span><span>One workspace</span><span>✦</span>
-        </div>
-      </div>
+  <!-- HERO · particle orb / ring -->
+  <section class="hero" id="hero">
+    <p class="eyebrow">Explore Medretica · Free beta</p>
+    <h1>Medical learning, <em>connected.</em></h1>
+    <p class="lede">An <strong>integrated medical learning platform</strong> for medical students and graduates
+      preparing for <strong>NEET-PG and INI-CET</strong> — bringing <strong>study, practice, personal notes, revision and progress</strong>
+      into one connected workspace.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/web/account.html">Start free beta — ₹0</a>
+      <a class="btn btn-ghost" href="#study">See how it connects ↓</a>
+    </div>
+    <p class="hero-note">No AutoPay mandate · Reviewed pool only · No rank guarantee</p>
+    <div class="chips" aria-label="What connects inside Medretica">
+      <span class="chip"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="none" stroke="#3fe0a4" stroke-width="2"/></svg>Study</span>
+      <span class="chip"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 5 9.5 10 2.5" fill="none" stroke="#3fe0a4" stroke-width="2" stroke-linecap="round"/></svg>Practice</span>
+      <span class="chip amber"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="2" fill="none" stroke="#ffb454" stroke-width="2"/></svg>Notes</span>
+      <span class="chip"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M10 6a4 4 0 1 1-1.2-2.8M10 1.5v2.6H7.4" fill="none" stroke="#3fe0a4" stroke-width="1.8" stroke-linecap="round"/></svg>Revision</span>
+      <span class="chip"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 5 6l2.5 2L10 3" fill="none" stroke="#3fe0a4" stroke-width="2" stroke-linecap="round"/></svg>Progress</span>
+      <span class="chip lime">Revision &gt; doomscrolling</span>
+    </div>
+    <p class="caption">One concept · <b>Every area connected</b></p>
+    <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><span class="stem"></span></div>
+  </section>
 
-      <section id="subjects" class="exp-section exp-wash-violet" data-chapter="Subjects" aria-labelledby="subjects-title">
-        <p class="exp-eyebrow">Subject atlas · 19 MBBS subjects</p>
-        <h2 id="subjects-title" class="exp-h2">Every subject. <span class="exp-grad">One connected path.</span></h2>
-        <p class="exp-copy">Tap a subject to light up the same path every time: <strong>Concept → Question → Explanation → Your note → Due review</strong>. The atlas shows how Medretica connects a subject — it is not a count of questions available in it.</p>
-        <div class="exp-atlas-tools">
-          <div class="exp-filter-row" role="group" aria-label="Filter subjects by phase">
-            <button type="button" class="exp-filter-btn" data-phase-filter="all" aria-pressed="true">All <span class="exp-count">19</span></button>
-            <button type="button" class="exp-filter-btn" data-phase-filter="pre-clinical" aria-pressed="false">Pre-clinical <span class="exp-count">3</span></button>
-            <button type="button" class="exp-filter-btn" data-phase-filter="para-clinical" aria-pressed="false">Para-clinical <span class="exp-count">5</span></button>
-            <button type="button" class="exp-filter-btn" data-phase-filter="clinical" aria-pressed="false">Clinical <span class="exp-count">11</span></button>
-          </div>
-          <label class="exp-search-label" for="exp-subject-search">Search subjects</label>
-          <input id="exp-subject-search" class="exp-search" type="search" placeholder="Search 19 subjects…" autocomplete="off">
-          <div class="exp-lens-row" role="group" aria-label="Exam lens">
-            <span class="exp-lens-label">Exam lens</span>
-            <button type="button" class="exp-lens-btn" data-lens="neet-pg" aria-pressed="true">NEET-PG</button>
-            <button type="button" class="exp-lens-btn" data-lens="ini-cet" aria-pressed="false">INI-CET</button>
-          </div>
-          <p id="exp-explored" class="exp-explored" aria-live="polite">Explored 1 of 19 subjects</p>
-        </div>
-        <div class="exp-subject-layout">
-          <div id="exp-subject-grid" class="exp-subject-grid" role="group" aria-label="19 MBBS subjects. Use the arrow keys to move between subjects.">
-            <button type="button" class="exp-subject-btn exp-phase-pre" data-subject="Anatomy" data-phase="pre-clinical" aria-pressed="true">Anatomy<span>Pre-clinical</span></button>
-            <button type="button" class="exp-subject-btn exp-phase-pre" data-subject="Physiology" data-phase="pre-clinical" aria-pressed="false">Physiology<span>Pre-clinical</span></button>
-            <button type="button" class="exp-subject-btn exp-phase-pre" data-subject="Biochemistry" data-phase="pre-clinical" aria-pressed="false">Biochemistry<span>Pre-clinical</span></button>
-            <button type="button" class="exp-subject-btn exp-phase-para" data-subject="Pathology" data-phase="para-clinical" aria-pressed="false">Pathology<span>Para-clinical</span></button>
-            <button type="button" class="exp-subject-btn exp-phase-para" data-subject="Pharmacology" data-phase="para-clinical" aria-pressed="false">Pharmacology<span>Para-clinical</span></button>
-            <button type="button" class="exp-subject-btn exp-phase-para" data-subject="Microbiology" data-phase="para-clinical" aria-pressed="false">Microbiology<span>Para-clinical</span></button>
-            <button type="button" class="exp-subject-btn exp-phase-para" data-subject="Forensic Medicine" data-phase="para-clinical" aria-pressed="false">Forensic Medicine<span>Para-clinical</span></button>
-            <button type="button" class="exp-subject-btn exp-phase-para" data-subject="Community Medicine" data-phase="para-clinical" aria-pressed="false">Community Medicine<span>Para-clinical</span></button>
-            <button type="button" class="exp-subject-btn exp-phase-clinical" data-subject="Medicine" data-phase="clinical" aria-pressed="false">Medicine<span>Clinical</span></button>
-            <button type="button" class="exp-subject-btn exp-phase-clinical" data-subject="Surgery" data-phase="clinical" aria-pressed="false">Surgery<span>Clinical</span></button>
-            <button type="button" class="exp-subject-btn exp-phase-clinical" data-subject="Obstetrics and Gynaecology" data-phase="clinical" aria-pressed="false">Obstetrics and Gynaecology<span>Clinical</span></button>
-            <button type="button" class="exp-subject-btn exp-phase-clinical" data-subject="Paediatrics" data-phase="clinical" aria-pressed="false">Paediatrics<span>Clinical</span></button>
-            <button type="button" class="exp-subject-btn exp-phase-clinical" data-subject="Orthopaedics" data-phase="clinical" aria-pressed="false">Orthopaedics<span>Clinical</span></button>
-            <button type="button" class="exp-subject-btn exp-phase-clinical" data-subject="Ophthalmology" data-phase="clinical" aria-pressed="false">Ophthalmology<span>Clinical</span></button>
-            <button type="button" class="exp-subject-btn exp-phase-clinical" data-subject="ENT" data-phase="clinical" aria-pressed="false">ENT<span>Clinical</span></button>
-            <button type="button" class="exp-subject-btn exp-phase-clinical" data-subject="Anaesthesia" data-phase="clinical" aria-pressed="false">Anaesthesia<span>Clinical</span></button>
-            <button type="button" class="exp-subject-btn exp-phase-clinical" data-subject="Dermatology" data-phase="clinical" aria-pressed="false">Dermatology<span>Clinical</span></button>
-            <button type="button" class="exp-subject-btn exp-phase-clinical" data-subject="Psychiatry" data-phase="clinical" aria-pressed="false">Psychiatry<span>Clinical</span></button>
-            <button type="button" class="exp-subject-btn exp-phase-clinical" data-subject="Radiology" data-phase="clinical" aria-pressed="false">Radiology<span>Clinical</span></button>
-            <p id="exp-subject-empty" class="exp-subject-empty" hidden>No subject matches that search. Clear the search to see all 19.</p>
-          </div>
-          <div class="exp-card exp-subject-detail" id="exp-subject-detail" aria-live="polite">
-            <p class="exp-eyebrow" id="exp-subject-phase">Pre-clinical · 1 of 19</p>
-            <h3 id="exp-subject-name">Anatomy</h3>
-            <p id="exp-subject-focus">Structures and relations, learned as concepts you can revisit — not as isolated facts.</p>
-            <ol class="exp-path" aria-label="How a subject connects in Medretica">
-              <li><strong>Concept</strong><span class="exp-module-tag">Study Now</span></li>
-              <li><strong>Question</strong><span class="exp-module-tag">QBank</span></li>
-              <li><strong>Explanation</strong><span class="exp-module-tag">QBank</span></li>
-              <li><strong>Your note</strong><span class="exp-module-tag">NeuralVault</span></li>
-              <li><strong>Due review</strong><span class="exp-module-tag">Progress</span></li>
-            </ol>
-            <p id="exp-lens-text" class="exp-lens-text">NEET-PG lens: approach Anatomy through single-best-answer practice, then read the explanation back into the concept.</p>
-            <div class="exp-detail-controls">
-              <button type="button" id="exp-subject-prev" class="exp-pill-btn">← Previous subject</button>
-              <button type="button" id="exp-subject-next" class="exp-pill-btn">Next subject →</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="practice" class="exp-section exp-wash-coral" data-chapter="Practice 5" aria-labelledby="practice-title">
-        <p class="exp-eyebrow">Visitor practice · No sign-in needed</p>
-        <h2 id="practice-title" class="exp-h2">Try <span class="exp-grad">Practice 5</span></h2>
-        <p class="exp-copy">Five questions drawn only from the <strong>reviewed, published pool</strong> — the same pool learners practise from. Nothing here is a sample invented for this page: if the pool is still building, the empty slots stay empty.</p>
-        <div class="exp-card exp-practice-card">
-          <div class="exp-card-head">
-            <span id="exp-practice-progress">Loading the reviewed pool…</span>
-            <button type="button" id="exp-practice-shuffle" class="exp-pill-btn exp-pill-btn-sm">Shuffle</button>
-          </div>
-          <div class="exp-progress-track" aria-hidden="true"><div class="exp-progress-fill" id="exp-practice-bar"></div></div>
-          <div id="exp-practice-body" aria-live="polite">
-            <p class="exp-copy">Checking what has been reviewed and published…</p>
-          </div>
-          <div class="exp-practice-controls">
-            <button type="button" id="exp-practice-back" class="exp-pill-btn" disabled>← Back</button>
-            <button type="button" id="exp-practice-next" class="exp-pill-btn" disabled>Next →</button>
-          </div>
-          <p class="exp-practice-note">Practice feedback only — not a rank, not a mastery score, and not saved to any learner record.</p>
-        </div>
-      </section>
-
-      <section id="modules" class="exp-section exp-wash-blue" data-chapter="Modules" aria-labelledby="modules-title">
-        <p class="exp-eyebrow">Inside the workspace</p>
-        <h2 id="modules-title" class="exp-h2">Five modules. <span class="exp-grad">One path.</span></h2>
-        <p class="exp-copy">Each module owns one step of Concept → Question → Explanation → Your note → Due review, so nothing you learn sits in a separate silo.</p>
-        <div class="exp-module-grid">
-          <article class="exp-card exp-module-card"><span class="exp-tag">Concept</span><h3>Study Now</h3><p>Learn the concept first, linked to the questions and notes that belong to it.</p></article>
-          <article class="exp-card exp-module-card"><span class="exp-tag">Question · Explanation</span><h3>QBank</h3><p>Practise reviewed questions and read the explanation back into the concept.</p></article>
-          <article class="exp-card exp-module-card"><span class="exp-tag">Question, timed</span><h3>Exams</h3><p>Sit exam-style sets from the same reviewed pool, under exam conditions.</p></article>
-          <article class="exp-card exp-module-card"><span class="exp-tag exp-tag-good">Your note</span><h3>NeuralVault</h3><p>Your private notes, tied to the concept — yours alone, separate from generated material.</p></article>
-          <article class="exp-card exp-module-card"><span class="exp-tag exp-tag-amber">Due review</span><h3>Progress</h3><p>Recorded activity and reviews that are due point to your next useful step.</p></article>
-        </div>
-      </section>
-
-      <section id="review-gate" class="exp-section exp-wash-green" data-chapter="Review gate" aria-labelledby="review-gate-title">
-        <p class="exp-eyebrow">How material earns its place</p>
-        <h2 id="review-gate-title" class="exp-h2">Reviewed first. <span class="exp-grad">Shown second.</span></h2>
-        <div class="exp-gate-strip">
-          <article class="exp-gate-step"><span class="exp-step-num">1</span><h3>Reviewed</h3><p>Material is checked before it can be published — unreviewed material stays out of learner view.</p></article>
-          <article class="exp-gate-step"><span class="exp-step-num">2</span><h3>Published</h3><p>Only what passes review enters the published pool that Study, QBank, Exams and Practice 5 draw from.</p></article>
-          <article class="exp-gate-step"><span class="exp-step-num">3</span><h3>Shown honestly</h3><p>The reviewed pool is still building during beta. An empty collection is shown empty — never filled with filler.</p></article>
-        </div>
-        <p class="exp-copy">Medretica is for <strong>educational use only</strong>. It is not a clinical service, and nothing here is diagnosis or treatment advice.</p>
-      </section>
-
-      <section id="study" class="exp-section" data-chapter="Study" aria-labelledby="study-title">
-        <p class="exp-eyebrow">01 · Study &amp; practice</p>
-        <h2 id="study-title" class="exp-h2">Practise clearly, <span class="exp-grad">without noise</span></h2>
-        <p class="exp-copy">Study and exam practice drawn from reviewed content. What you can open depends on what has been reviewed and published — the cards below are previews, not a count of available questions.</p>
-        <div class="exp-grid">
-          <article class="exp-card exp-tilt-card">
-            <div class="exp-card-head"><span class="exp-tag">Reviewed pool</span><span class="exp-dim">Preview</span></div>
-            <div class="exp-skel exp-w-90" aria-hidden="true"></div>
-            <div class="exp-skel exp-skel-sm exp-w-66" aria-hidden="true"></div>
-            <div class="exp-opt-row" aria-hidden="true"><span class="exp-opt">Review the explanation</span><span class="exp-opt exp-opt-on">Next question</span></div>
-            <p>Open your workspace to see the reviewed questions available now. Some collections may be empty during beta.</p>
-          </article>
-          <article class="exp-card exp-tilt-card">
-            <h3>Everything stays connected</h3>
-            <ul class="exp-list">
-              <li>Practise with the reviewed study and exam content that is available.</li>
-              <li>If a collection is empty, it is shown as empty — never dressed up as a paid question bank.</li>
-              <li>Questions and topic pages stay linked, so you can move between them without losing your place.</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section id="notes" class="exp-section" data-chapter="Notes" aria-labelledby="notes-title">
-        <p class="exp-eyebrow">02 · Notes &amp; revision</p>
-        <h2 id="notes-title" class="exp-h2">Your notes, <span class="exp-grad">wired to the concept</span></h2>
-        <p class="exp-copy">Keep your private notes and the reviews that are due linked to the same topic. Your own notes stay yours — separate from anything generated for you.</p>
-        <div class="exp-grid">
-          <article class="exp-card exp-tilt-card">
-            <div class="exp-card-head"><span class="exp-tag">Concept reference</span><span class="exp-dim">Linked</span></div>
-            <div class="exp-skel exp-w-full" aria-hidden="true"></div>
-            <div class="exp-skel exp-skel-sm exp-w-80" aria-hidden="true"></div>
-            <p>The same topic, recognised across study, questions and reference pages.</p>
-          </article>
-          <article class="exp-card exp-card-good exp-tilt-card">
-            <div class="exp-card-head"><span class="exp-tag exp-tag-good">My private note</span><span class="exp-dim">Private to you</span></div>
-            <p>Your own takeaway stays private and tied to this topic across visits and devices, so you can come back to your mistakes and the reviews that are due.</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="progress" class="exp-section" data-chapter="Progress" aria-labelledby="progress-title">
-        <p class="exp-eyebrow">03 · Progress</p>
-        <h2 id="progress-title" class="exp-h2">Recorded activity, <span class="exp-grad">not a verdict</span></h2>
-        <p class="exp-copy">View recorded practice activity to help choose a next useful study action. Practice accuracy is <strong>not a validated mastery score</strong> or a predicted rank.</p>
-        <div class="exp-grid">
-          <article class="exp-card exp-tilt-card">
-            <div class="exp-card-head"><span>Study activity rhythm</span><span class="exp-dim">Preview</span></div>
-            <div class="exp-rhythm" aria-hidden="true">
-              <span></span><span class="exp-r2"></span><span class="exp-r4"></span><span></span><span class="exp-r3"></span><span class="exp-r2"></span><span class="exp-r4"></span>
-            </div>
-            <p><strong>Shows:</strong> recorded practice history and due reviews to guide your next study step.</p>
-          </article>
-          <article class="exp-card exp-tilt-card">
-            <h3>What this does not claim</h3>
-            <p>Validated mastery, predicted rank, or guaranteed admission. Recorded practice activity guides your next step — never a mastery score or predicted rank.</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="atlas" class="exp-section" data-chapter="Connected" aria-labelledby="atlas-title">
-        <p class="exp-eyebrow">How it connects</p>
-        <h2 id="atlas-title" class="exp-h2">One concept. <span class="exp-grad">Everything orbiting it.</span></h2>
-        <p class="exp-copy">Drag to turn it, use the arrow keys, or tap a part of the workspace to see how it helps your preparation.</p>
-        <div class="exp-atlas-grid">
-          <div class="exp-card exp-atlas-card">
-            <div class="exp-card-head"><span>One topic, connected</span><button type="button" id="exp-atlas-reset" class="exp-pill-btn exp-pill-btn-sm">Reset view</button></div>
-            <canvas id="exp-atlas-canvas" class="exp-atlas-canvas" tabindex="0" role="img" aria-label="An open book connected to study, practice, notes, revision and progress. Use the left and right arrow keys to turn it."></canvas>
-            <div class="exp-node-row" role="group" aria-label="Parts of the workspace">
-              <button type="button" class="exp-node-btn" data-node="study" aria-pressed="true">Study</button>
-              <button type="button" class="exp-node-btn" data-node="practice" aria-pressed="false">Practice</button>
-              <button type="button" class="exp-node-btn" data-node="notes" aria-pressed="false">Notes</button>
-              <button type="button" class="exp-node-btn" data-node="revision" aria-pressed="false">Revision</button>
-              <button type="button" class="exp-node-btn" data-node="progress" aria-pressed="false">Progress</button>
-            </div>
-          </div>
-          <div class="exp-card">
-            <p class="exp-eyebrow">Inside the workspace</p>
-            <h3>Explore what lives inside</h3>
-            <div id="exp-tree" class="exp-tree" role="group" aria-label="Parts of the Medretica workspace"></div>
-            <div id="exp-tree-detail" class="exp-tree-detail" aria-live="polite"></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="flow" class="exp-section" data-chapter="How it works" aria-labelledby="flow-title">
-        <p class="exp-eyebrow">How it works</p>
-        <h2 id="flow-title" class="exp-h2">Sign in. Study. <span class="exp-grad">Repeat.</span></h2>
-        <p class="exp-copy">Three steps from sign-in to steady revision.</p>
-        <div class="exp-steps" id="exp-steps">
-          <article class="exp-card exp-step"><span class="exp-step-num">1</span><h3>Sign in</h3><p>Open the learning workspace on the website — currently available through the website, with a mobile app <strong>planned</strong>.</p></article>
-          <article class="exp-card exp-step"><span class="exp-step-num">2</span><h3>Study &amp; practise</h3><p>Practise with the reviewed study and exam content that is available.</p></article>
-          <article class="exp-card exp-step"><span class="exp-step-num">3</span><h3>Revise steadily</h3><p>Your private notes, reviews that are due and recorded activity point to your next useful step.</p></article>
-        </div>
-
-        <div class="exp-card exp-workflow">
-          <div class="exp-card-head">
-            <span>See the workspace</span>
-            <span class="exp-dim" id="exp-flow-count">1 / 3</span>
-          </div>
-          <div class="exp-workflow-stage" id="exp-workflow-stage">
-            <div class="exp-window" id="exp-window">
-              <div class="exp-window-bar"><span class="exp-win-dot"></span><span class="exp-win-dot"></span><span class="exp-win-dot"></span><span class="exp-dim">Workspace preview</span></div>
-              <div class="exp-flow-panel" data-flow-panel="0">
-                <span class="exp-tag">Study and practice</span>
-                <div class="exp-skel exp-w-80" aria-hidden="true"></div>
-                <div class="exp-opt-row" aria-hidden="true"><span class="exp-opt exp-opt-on">Review the explanation</span><span class="exp-opt">Next question</span></div>
-                <p>Reviewed questions, without the noise.</p>
-              </div>
-              <div class="exp-flow-panel" data-flow-panel="1" hidden>
-                <span class="exp-tag exp-tag-good">Notes and revision</span>
-                <p>Your personal note stays private and tied to the same topic.</p>
-                <div class="exp-skel exp-w-full" aria-hidden="true"></div>
-              </div>
-              <div class="exp-flow-panel" data-flow-panel="2" hidden>
-                <span class="exp-tag exp-tag-amber">Progress</span>
-                <div class="exp-rhythm" aria-hidden="true"><span></span><span class="exp-r3"></span><span class="exp-r2"></span><span class="exp-r4"></span><span></span><span class="exp-r3"></span><span class="exp-r2"></span></div>
-                <p>Your activity, described plainly — no made-up score.</p>
-              </div>
-            </div>
-            <div class="exp-phone" aria-hidden="true">
-              <div class="exp-phone-notch"></div>
-              <div class="exp-phone-body"><span class="exp-dot"></span><div class="exp-skel exp-w-full"></div><div class="exp-skel exp-skel-sm exp-w-66"></div></div>
-            </div>
-          </div>
-          <div class="exp-flow-controls">
-            <button type="button" id="exp-flow-prev" class="exp-pill-btn">← Prev</button>
-            <div class="exp-flow-dots" role="group" aria-label="Workspace preview slides">
-              <button type="button" class="exp-flow-dot" data-flow-dot="0" aria-label="Preview 1: study and practice" aria-pressed="true"></button>
-              <button type="button" class="exp-flow-dot" data-flow-dot="1" aria-label="Preview 2: notes and revision" aria-pressed="false"></button>
-              <button type="button" class="exp-flow-dot" data-flow-dot="2" aria-label="Preview 3: progress" aria-pressed="false"></button>
-            </div>
-            <button type="button" id="exp-flow-next" class="exp-pill-btn">Next →</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="exp-section" data-chapter="Principles" aria-labelledby="pillars-title">
-        <p class="exp-eyebrow">Our principles</p>
-        <h2 id="pillars-title" class="exp-h2">Four rules. <span class="exp-grad">No fine-print games.</span></h2>
-        <div class="exp-grid exp-grid-4">
-          <article class="exp-card exp-tilt-card"><h3>Reviewed only</h3><p>Content depends on what is <strong>reviewed and published</strong>.</p></article>
-          <article class="exp-card exp-tilt-card"><h3>Empty means empty</h3><p>An empty collection does not imply a paid question bank is available.</p></article>
-          <article class="exp-card exp-tilt-card"><h3>Linked by topic</h3><p>Questions, notes and topic pages stay connected, so nothing you learn sits in isolation.</p></article>
-          <article class="exp-card exp-tilt-card"><h3>No made-up scores</h3><p>Practice accuracy is not a validated mastery score or a predicted rank.</p></article>
-        </div>
-        <ul class="exp-check-pills" role="list">
-          <li>✓ Free beta · INR 0</li>
-          <li>✓ No AutoPay mandate</li>
-          <li>✓ Reviewed pool only</li>
-          <li>✓ Educational use only</li>
-          <li>✓ No rank guarantee</li>
-        </ul>
-      </section>
-
-      <section id="beta" class="exp-section" data-chapter="Free beta" aria-labelledby="beta-title">
-        <p class="exp-eyebrow"><span class="exp-dot" aria-hidden="true"></span>Access and pricing</p>
-        <div class="exp-price">INR 0</div>
-        <h2 id="beta-title" class="exp-h2">Current free access. <span class="exp-grad">Paid plans are unavailable.</span></h2>
-        <p class="exp-copy">Paid plans, checkout and recurring subscriptions are unavailable. There is no payment or AutoPay mandate to activate. Any future paid or advanced features are <strong>not available to buy</strong>. Future prices, limits and inclusions will be published before any paid launch.</p>
-        <p class="exp-copy">Currently available through the website. A mobile app is <strong>planned</strong>; no app-store availability or launch date is promised here.</p>
-        <div class="exp-cta-row">
-          <a href="/web/account.html" class="exp-cta exp-magnetic">Start free <span aria-hidden="true">→</span></a>
-        </div>
-      </section>
-
-      <section id="faq" class="exp-section" data-chapter="Questions" aria-labelledby="faq-heading">
-        <p class="exp-eyebrow">Questions</p>
-        <h2 id="faq-heading" class="exp-h2">Clear answers <span class="exp-grad">before you sign in</span></h2>
-        <p class="exp-copy">Plain answers about access, pricing and what Medretica does not promise.</p>
-        <div class="exp-faq">
-          <details open>
-            <summary>Where can I use Medretica?</summary>
-            <p>Currently available through the website. A mobile app is planned; no app-store availability or launch date is promised here.</p>
-          </details>
-          <details>
-            <summary>What does “Medical Learning Operating System” mean?</summary>
-            <p>“Medical Learning Operating System” describes our connected learning platform. It is not a device operating system, clinical diagnosis service or treatment service.</p>
-          </details>
-          <details>
-            <summary>Are exam results, ranks or admissions guaranteed?</summary>
-            <p>No exam result, rank or admission is guaranteed. Practice accuracy is not a validated mastery score or a predicted rank.</p>
-          </details>
-          <details>
-            <summary>Why might a collection be empty?</summary>
-            <p>Content availability depends on what has actually been reviewed and published. Some collections may be empty during beta. An empty collection does not imply a paid question bank is available.</p>
-          </details>
-        </div>
-      </section>
-
-      <section class="exp-finale" data-chapter="Start" aria-labelledby="finale-title">
-        <h2 id="finale-title" class="exp-h2 exp-h2-big">Your revision era <span class="exp-grad">starts here.</span></h2>
-        <p class="exp-copy">Free beta · INR 0 · No AutoPay · No rank guarantee — just study, practice, notes, revision and progress in one workspace.</p>
-        <a href="/web/account.html" class="exp-cta exp-cta-big exp-magnetic">Open learning workspace <span aria-hidden="true">→</span></a>
-      </section>
-
-      <footer class="exp-footer" data-public-policies>
-        <p class="exp-foot-title"><strong>Medretica</strong> · Medical Learning Operating System</p>
-        <p>Medretica is owned and operated by Md Moazzam as a sole proprietor.</p>
-        <nav class="exp-foot-nav" aria-label="Service and policy information">
-          <a href="/web/services.html">About Medretica &amp; Services</a>
-          <a href="/web/contact.html">Contact Us</a>
-          <a href="/web/refunds.html">Refunds &amp; Cancellations</a>
-          <a href="/web/delivery.html">Digital Service Delivery</a>
-          <a href="/web/terms.html">Terms &amp; Conditions</a>
-          <a href="/web/privacy.html">Privacy Notice</a>
-        </nav>
-        <p><a href="mailto:support@medretica.com">support@medretica.com</a> · Email support only</p>
-        <a href="/" class="exp-foot-pill">medretica.com</a>
-      </footer>
-    </main>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Study <i>✦</i> <b class="dim">Practice</b> <i>✦</i> Notes <i>✦</i> <b class="dim">Revision</b> <i>✦</i> Progress <i>✦</i> <b class="dim">Connected</b> <i>✦</i> Free beta <i>✦</i> <b class="dim">One concept</b> <i>✦</i></span>
+      <span>Study <i>✦</i> <b class="dim">Practice</b> <i>✦</i> Notes <i>✦</i> <b class="dim">Revision</b> <i>✦</i> Progress <i>✦</i> <b class="dim">Connected</b> <i>✦</i> Free beta <i>✦</i> <b class="dim">One concept</b> <i>✦</i></span>
+    </div>
   </div>
+
+
+  <section class="act" aria-hidden="true"><div class="act-inner"><p class="act-kicker">Act I</p><p class="act-title">Study</p><p class="act-sub">The orb opens. Questions tied to the same concept.</p><div class="act-rule"></div></div></section>
+  <!-- Act I -->
+  <section class="chapter" id="study">
+    <span class="ghost" aria-hidden="true">Study</span>
+    <div class="wrap">
+      <article class="card reveal">
+        <p class="num">Act I · Study &amp; practice</p>
+        <h2>Study and practise the same concept.</h2>
+        <p>Open Study to see what is available, then practise it — the question, its explanation and
+          your note all stay tied to one concept.</p>
+        <ul class="mini-list">
+          <li>Study and exam workflows in one place</li>
+          <li>The same concept links questions and topic references</li>
+          <li>Explanations beside the question, not buried elsewhere</li>
+        </ul>
+        
+        <div class="vp" id="visitorPractice" aria-label="Visitor practice — five question slots">
+          <span class="vp-label">Visitor practice</span>
+          <div class="vp-head"><span>Practice · 5 for visitors</span><b id="vpProgressText">Question 1 of 5</b></div>
+          <div class="vp-progress" aria-hidden="true"><i id="vpProgressFill"></i></div>
+          <div class="vp-slots" id="vpSlots" aria-label="Five visitor question slots"></div>
+          <div id="vpBody" aria-live="polite"></div>
+          <div class="vp-controls">
+            <button type="button" id="vpBack">← Back</button>
+            <button type="button" id="vpShuffle">Shuffle another set</button>
+            <button type="button" id="vpNext" class="primary" disabled>Next question →</button>
+          </div>
+          <p class="vp-note" id="vpNote">The reviewed visitor pool is still building: slots stay honestly empty until questions are published to learners — then a random set of the best published questions fills all five.</p>
+          <noscript><p class="vp-note">Visitor Practice needs JavaScript to load reviewed, published questions. No questions are shown without it.</p></noscript>
+        </div>
+        <span class="tag">Concept-linked</span>
+      </article>
+    </div>
+  </section>
+
+
+  <section class="act" aria-hidden="true"><div class="act-inner"><p class="act-kicker">Act II</p><p class="act-title"><span class="hollow">Notes</span></p><p class="act-sub">Your words, bound to the idea — the helix turns.</p><div class="act-rule"></div></div></section>
+  <!-- Act II -->
+  <section class="chapter right" id="notes">
+    <span class="ghost amber" aria-hidden="true">Notes</span>
+    <div class="wrap">
+      <article class="card reveal">
+        <p class="num">Act II · Notes &amp; revision</p>
+        <h2>Your notes, bound to the same concept.</h2>
+        <p>Keep private notes and due reviews linked to the same concept you studied and
+          practised — so revision returns you to the idea itself, not to a scattered pile of screenshots
+          and saved posts.</p>
+        <ul class="mini-list">
+          <li>Private personal notes, attached to concepts</li>
+          <li>Due reviews surface from your own study activity</li>
+          <li>One connected workspace instead of disconnected tools</li>
+        </ul>
+        
+        <div class="mock" aria-label="Preview of a personal note">
+          <span class="mock-label">Preview</span>
+          <div class="mock-head"><span>Personal note · Private</span><b>Same concept</b></div>
+          <div class="note-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="due"><span>Due review</span><span>Linked concept</span><span>Your words</span></div>
+          <p class="foot">Preview only — your real notes stay private to your account.</p>
+        </div>
+        <span class="tag">Private by design</span>
+      </article>
+    </div>
+  </section>
+
+
+  <section class="act" aria-hidden="true"><div class="act-inner"><p class="act-kicker">Act III</p><p class="act-title">Progress</p><p class="act-sub">Recorded activity. Never a verdict.</p><div class="act-rule"></div></div></section>
+  <!-- Act III -->
+  <section class="chapter" id="progress">
+    <span class="ghost" aria-hidden="true">Progress</span>
+    <div class="wrap">
+      <article class="card reveal">
+        <p class="num">Act III · Progress</p>
+        <h2>Recorded activity, not a verdict.</h2>
+        <p>View your recorded practice history and due reviews to choose a next useful study action.
+          Practice accuracy is <strong class="xp-inline-1">not a validated mastery score</strong>
+         .</p>
+        <ul class="mini-list">
+          <li>Shows: recorded practice history and due reviews</li>
+          <li class="amber">Never claims: validated mastery or guaranteed admission</li>
+        </ul>
+        
+        <div class="mock" aria-label="Preview of recorded activity">
+          <span class="mock-label">Preview</span>
+          <div class="mock-head"><span>Recorded activity</span><b>Not a mastery score</b></div>
+          <div class="bars">
+            <div class="bar-row"><span>Practice history</span><div class="bar-track"><div class="bar-fill xp-inline-2"></div></div></div>
+            <div class="bar-row"><span>Reviews due</span><div class="bar-track"><div class="bar-fill amber xp-inline-3"></div></div></div>
+            <div class="bar-row"><span>Notes linked</span><div class="bar-track"><div class="bar-fill xp-inline-4"></div></div></div>
+          </div>
+          <p class="foot">Preview only — bars show shape, not your data or a score.</p>
+        </div>
+        <span class="tag">Activity, honestly labelled</span>
+      </article>
+    </div>
+  </section>
+
+
+  <!-- WORKSPACE MAP · helix settling toward wave -->
+  <section class="map-sec" id="workspace">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="sec-eyebrow">Open Knowledge Atlas</p>
+        <h2>19 MBBS subjects. One concept path through each.</h2>
+        <p>Tap any subject to see how a concept in it connects — question, explanation,
+          your note, and the review that brings it back. Grouped the way MBBS is taught:
+          pre-clinical, para-clinical, then clinical.</p>
+      </div>
+
+      <div class="journey reveal" role="group" aria-label="MBBS journey by phase — tap to filter">
+        <button type="button" data-journey="pre" aria-pressed="false" class="xp-inline-5"><b>3</b><span>Pre-clinical</span><small>Foundations</small></button>
+        <button type="button" data-journey="para" aria-pressed="false" class="xp-inline-6"><b>5</b><span>Para-clinical</span><small>Mechanisms</small></button>
+        <button type="button" data-journey="clinical" aria-pressed="false" class="xp-inline-7"><b>11</b><span>Clinical</span><small>Patient care</small></button>
+      </div>
+
+      <div class="atlas-tools reveal">
+        <div class="atlas-search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#aecdb6" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="atlasSearch" type="search" aria-label="Search a subject" placeholder="Search a subject — try “pharm” or “OBG”" autocomplete="off" />
+          <button type="button" class="clear" id="atlasClear" aria-label="Clear search">×</button>
+        </div>
+        <div class="atlas-chips" role="group" aria-label="Filter subjects by phase">
+          <button type="button" class="atlas-chip" data-filter="all" aria-pressed="true"><i aria-hidden="true"></i>All 19</button>
+          <button type="button" class="atlas-chip xp-inline-8" data-filter="pre" aria-pressed="false"><i aria-hidden="true"></i>Pre-clinical</button>
+          <button type="button" class="atlas-chip xp-inline-9" data-filter="para" aria-pressed="false"><i aria-hidden="true"></i>Para-clinical</button>
+          <button type="button" class="atlas-chip xp-inline-10" data-filter="clinical" aria-pressed="false"><i aria-hidden="true"></i>Clinical</button>
+        </div>
+      </div>
+      <div class="atlas-meta">
+        <p class="atlas-count xp-inline-11" id="atlasCount" aria-live="polite">Showing all 19 subjects</p>
+        <div class="explored" aria-label="Subjects explored this visit">
+          <p id="exploredLabel">Explored 1 of 19</p>
+          <div class="track" aria-hidden="true"><div class="fill" id="exploredFill"></div></div>
+        </div>
+        <button type="button" class="reset-btn" id="atlasReset">Reset view</button>
+      </div>
+
+      <div class="atlas2">
+        <div class="atlas-map reveal" aria-label="MBBS subject map">
+          <div class="phase" data-phase="pre">
+            <div class="phase-head"><h3>Pre-clinical</h3><span>Phase I · foundations · 3 subjects</span></div>
+            <div class="phase-nodes" role="group" aria-label="Pre-clinical subjects">
+              <button type="button" class="subject" data-subject="Anatomy" data-phase="pre" data-search="anatomy gross histology embryology neuroanatomy" aria-pressed="true"><i aria-hidden="true"></i>Anatomy</button>
+              <button type="button" class="subject" data-subject="Physiology" data-phase="pre" data-search="physiology physio" aria-pressed="false"><i aria-hidden="true"></i>Physiology</button>
+              <button type="button" class="subject" data-subject="Biochemistry" data-phase="pre" data-search="biochemistry biochem" aria-pressed="false"><i aria-hidden="true"></i>Biochemistry</button>
+            </div>
+          </div>
+          <div class="phase" data-phase="para">
+            <div class="phase-head"><h3>Para-clinical</h3><span>Phase II · mechanisms · 5 subjects</span></div>
+            <div class="phase-nodes" role="group" aria-label="Para-clinical subjects">
+              <button type="button" class="subject" data-subject="Pathology" data-phase="para" data-search="pathology patho" aria-pressed="false"><i aria-hidden="true"></i>Pathology</button>
+              <button type="button" class="subject" data-subject="Pharmacology" data-phase="para" data-search="pharmacology pharma drugs" aria-pressed="false"><i aria-hidden="true"></i>Pharmacology</button>
+              <button type="button" class="subject" data-subject="Microbiology" data-phase="para" data-search="microbiology micro" aria-pressed="false"><i aria-hidden="true"></i>Microbiology</button>
+              <button type="button" class="subject" data-subject="Forensic Medicine" data-phase="para" data-search="forensic medicine fmt toxicology" aria-pressed="false"><i aria-hidden="true"></i>Forensic Medicine</button>
+              <button type="button" class="subject" data-subject="Community Medicine" data-phase="para" data-search="community medicine psm preventive social" aria-pressed="false"><i aria-hidden="true"></i>Community Medicine</button>
+            </div>
+          </div>
+          <div class="phase" data-phase="clinical">
+            <div class="phase-head"><h3>Clinical</h3><span>Phases III–IV · patient care · 11 subjects</span></div>
+            <div class="phase-nodes" role="group" aria-label="Clinical subjects">
+              <button type="button" class="subject" data-subject="General Medicine" data-phase="clinical" data-search="general medicine internal" aria-pressed="false"><i aria-hidden="true"></i>General Medicine</button>
+              <button type="button" class="subject" data-subject="General Surgery" data-phase="clinical" data-search="general surgery" aria-pressed="false"><i aria-hidden="true"></i>General Surgery</button>
+              <button type="button" class="subject" data-subject="Obstetrics & Gynaecology" data-phase="clinical" data-search="obstetrics gynaecology gynecology obg gynae" aria-pressed="false"><i aria-hidden="true"></i>Obstetrics & Gynaecology</button>
+              <button type="button" class="subject" data-subject="Paediatrics" data-phase="clinical" data-search="paediatrics pediatrics peds" aria-pressed="false"><i aria-hidden="true"></i>Paediatrics</button>
+              <button type="button" class="subject" data-subject="Orthopaedics" data-phase="clinical" data-search="orthopaedics orthopedics ortho" aria-pressed="false"><i aria-hidden="true"></i>Orthopaedics</button>
+              <button type="button" class="subject" data-subject="Ophthalmology" data-phase="clinical" data-search="ophthalmology ophthal eye" aria-pressed="false"><i aria-hidden="true"></i>Ophthalmology</button>
+              <button type="button" class="subject" data-subject="ENT" data-phase="clinical" data-search="ent ear nose throat otorhinolaryngology" aria-pressed="false"><i aria-hidden="true"></i>ENT</button>
+              <button type="button" class="subject" data-subject="Anaesthesia" data-phase="clinical" data-search="anaesthesia anesthesia anaesthesiology" aria-pressed="false"><i aria-hidden="true"></i>Anaesthesia</button>
+              <button type="button" class="subject" data-subject="Psychiatry" data-phase="clinical" data-search="psychiatry psych mental health" aria-pressed="false"><i aria-hidden="true"></i>Psychiatry</button>
+              <button type="button" class="subject" data-subject="Dermatology" data-phase="clinical" data-search="dermatology derma skin venereology" aria-pressed="false"><i aria-hidden="true"></i>Dermatology</button>
+              <button type="button" class="subject" data-subject="Radiology" data-phase="clinical" data-search="radiology radio imaging" aria-pressed="false"><i aria-hidden="true"></i>Radiology</button>
+            </div>
+          </div>
+          <p class="atlas-empty" id="atlasEmpty" hidden>No subject matches that search in this phase.
+            Try a shorter word — or clear the search to see all 19 again.</p>
+          <p class="atlas-hint">Tap a subject, or Tab to one and use the arrow keys + Enter.
+            The page scrolls normally — nothing here traps your swipe.</p>
+        </div>
+
+        <aside class="atlas-detail reveal" id="atlasDetail" aria-live="polite" aria-label="Selected subject">
+          <span class="d-phase" id="dPhase"><i aria-hidden="true"></i>Pre-clinical</span>
+          <h3 id="dTitle">Anatomy</h3>
+          <p class="d-blurb" id="dBlurb">The structure of the body — gross anatomy, histology and
+            embryology — the map every clinical subject later refers back to.</p>
+          <p class="d-pos" id="dPos">Subject 1 of 19</p>
+          <p class="path-title">How one concept connects</p>
+          <ol class="path" id="dPath">
+            <li class="xp-inline-12"><span class="p-dot" aria-hidden="true"></span><div><b>Concept</b><span>One shared idea, with the same identity everywhere in Medretica.</span><span class="mod">Study Now</span></div></li>
+            <li class="xp-inline-13"><span class="p-dot" aria-hidden="true"></span><div><b>Question</b><span>Practice drawn from the reviewed, published pool only.</span><span class="mod">QBank · Exams</span></div></li>
+            <li class="xp-inline-14"><span class="p-dot" aria-hidden="true"></span><div><b>Explanation</b><span>Why the answer holds, tied back to that same concept.</span><span class="mod">QBank</span></div></li>
+            <li class="xp-inline-15"><span class="p-dot" aria-hidden="true"></span><div><b>Your note</b><span>Your private words, attached to the concept — not a loose screenshot.</span><span class="mod">NeuralVault</span></div></li>
+            <li class="xp-inline-16"><span class="p-dot" aria-hidden="true"></span><div><b>Due review</b><span>Resurfaces from your own study activity, when it is due.</span><span class="mod">Progress · Study Now</span></div></li>
+          </ol>
+          <div class="d-nav">
+            <button type="button" id="dPrev">← Physiology</button>
+            <button type="button" id="dNext">Physiology →</button>
+          </div>
+          <div class="lens" role="group" aria-label="Exam lens">
+            <button type="button" data-lens="NEET-PG" aria-pressed="true">NEET-PG</button>
+            <button type="button" data-lens="INI-CET" aria-pressed="false">INI-CET</button>
+            <p id="lensNote">Preparing for <strong class="xp-inline-1">NEET-PG</strong>: the same 19-subject
+              atlas and the same concept path. No subject weighting or rank outcome is claimed here.</p>
+          </div>
+          <div class="pool-note">
+            <b>Reviewed pool · still building</b>
+            <p id="dPool">Material for Anatomy appears only once it has been reviewed and
+              published. If nothing is published yet, it is shown empty — no counts are claimed here.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- MODULES · the five connected areas -->
+  <section class="modules-sec" id="modules">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="sec-eyebrow">Inside Medretica</p>
+        <h2>Five modules. One shared concept.</h2>
+        <p>Study Now, QBank, Exams, NeuralVault and Progress are not five separate tools —
+          each one reads and writes the same concept you tapped in the atlas above.</p>
+      </div>
+      <div class="module-route">
+        <article class="module reveal xp-inline-17"><div class="m-dot" aria-hidden="true"></div>
+          <h3>Study Now</h3><p>Start from what is available to study, and return to what is due —
+            the front door of the workspace.</p><span class="m-atlas">Atlas path · Concept + Due review</span></article>
+        <article class="module reveal xp-inline-18"><div class="m-dot" aria-hidden="true"></div>
+          <h3>QBank</h3><p>Practise questions from the reviewed, published pool, with the explanation
+            tied back to the same concept.</p><span class="m-atlas">Atlas path · Question + Explanation</span></article>
+        <article class="module reveal xp-inline-19"><div class="m-dot" aria-hidden="true"></div>
+          <h3>Exams</h3><p>Exam workflows for NEET-PG and INI-CET preparation, drawing on the same
+            reviewed material — no separate, unreviewed pool.</p><span class="m-atlas">Atlas path · Question, under exam conditions</span></article>
+        <article class="module reveal xp-inline-20"><div class="m-dot" aria-hidden="true"></div>
+          <h3>NeuralVault</h3><p>Your personal notes, kept private and attached to the concept they
+            belong to — not lost in screenshots.</p><span class="m-atlas">Atlas path · Your note</span></article>
+        <article class="module reveal xp-inline-21"><div class="m-dot" aria-hidden="true"></div>
+          <h3>Progress</h3><p>Your recorded practice history and due reviews, honestly labelled —
+            activity you can act on, never a mastery verdict.</p><span class="m-atlas">Atlas path · Due review</span></article>
+      </div>
+
+      <div class="gate reveal">
+        <h3>How material earns its place</h3>
+        <p>The reviewed pool is still building. Nothing reaches your practice just because it exists —
+          it has to pass review first, and until it does, the collection stays honestly empty.</p>
+        <div class="gate-steps">
+          <div class="gate-step"><b>1 · Reviewed</b><p>Material is checked before it can be published
+            to learners. Unreviewed material is held back, not shown.</p></div>
+          <div class="gate-step"><b>2 · Published</b><p>Only reviewed, published material enters Study,
+            QBank and Exams. No counts are claimed on this page.</p></div>
+          <div class="gate-step"><b>3 · Empty means empty</b><p>If a subject has nothing published yet,
+            it is shown empty during beta — never padded with filler.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAVE · honest beta -->
+  <section class="beta" id="beta">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="sec-eyebrow">Before you start</p>
+        <h2>Honest, connected, and built for the web.</h2>
+        <p>What beta access includes, and what it does not promise.</p>
+      </div>
+
+      <div class="beta-grid">
+        <div class="fact reveal">
+          <p class="k">INR 0</p>
+          <p>Current free beta access. Paid plans, checkout and recurring subscriptions are unavailable —
+            there is no payment or AutoPay mandate to activate.</p>
+        </div>
+        <div class="fact reveal">
+          <p class="k">Reviewed only</p>
+          <p>Study and practice draw from the reviewed, published pool. If a collection is empty during
+            beta, it is shown empty.</p>
+        </div>
+        <div class="fact reveal">
+          <p class="k amber">No rank guarantee</p>
+          <p>No exam result, rank or admission is guaranteed. Practice accuracy is recorded activity,
+            not a validated mastery score.</p>
+        </div>
+      </div>
+
+      <div class="checklist reveal">
+        <div>
+          <h3>Website across devices</h3>
+          <p>Currently available through the website. A mobile app is <strong class="xp-inline-1">planned</strong>;
+            no app-store availability or launch date is promised here.</p>
+        </div>
+        <div>
+          <h3>Not on sale</h3>
+          <p>Pro, AI Pro and advanced AI or adaptive features shown as proposals or previews are not active
+            purchase offers, and future paid features are not available to buy. Future prices, limits
+            and inclusions will be published before any paid launch.</p>
+        </div>
+      </div>
+      <div class="edu-note reveal" role="note">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2.5 8 12 13l9.5-5L12 3Z" stroke="#36d8c6" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5" stroke="#36d8c6" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <p><strong>Educational use only.</strong> Medretica is for medical learning and exam
+          preparation. It is not a clinical diagnosis service or treatment service, and it does
+          not replace clinical judgement or patient care.</p>
+      </div>
+      <div class="beta-cta reveal">
+        <p>Ready when you are.</p>
+        <a class="btn btn-primary" href="/web/account.html">Start free beta</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clear answers -->
+  <section class="answers" id="answers">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="sec-eyebrow">Service notes</p>
+        <h2>Clear answers before you sign in.</h2>
+        <p>The plain answers, before you sign in — no fine print games.</p>
+      </div>
+      <div class="qa">
+        <details class="reveal">
+          <summary>Where can I use Medretica?</summary>
+          <p>Currently available through the website. A mobile app is planned; no app-store availability
+            or launch date is promised here.</p>
+        </details>
+        <details class="reveal">
+          <summary>What does the free beta cost?</summary>
+          <p>INR 0. Paid plans, checkout and recurring subscriptions are unavailable, and there is no
+            payment or AutoPay mandate to activate. Future paid features are not available to buy;
+            future prices, limits and inclusions will be published before any paid launch.</p>
+        </details>
+        <details class="reveal">
+          <summary>Why might a subject look empty?</summary>
+          <p>The reviewed pool is still building. Material appears only once it has been reviewed and
+            published; if nothing is published yet for a subject, it is shown empty.</p>
+        </details>
+        <details class="reveal">
+          <summary>Does Medretica guarantee a rank?</summary>
+          <p>No. No exam result, rank or admission is guaranteed, and practice accuracy is recorded
+            activity — not a validated mastery score.</p>
+        </details>
+        <details class="reveal">
+          <summary>What does “Medical Learning Operating System” mean?</summary>
+          <p>“Medical Learning Operating System” describes our connected learning platform. It is not a device operating system, clinical
+            diagnosis service or treatment service.</p>
+        </details>
+        <details class="reveal">
+          <summary>Is Medretica for educational use only?</summary>
+          <p>Yes — educational use only. Medretica supports medical learning and exam preparation;
+            it is not for diagnosing or treating patients.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Finale -->
+  <section class="finale" id="finale">
+    <img src="/web/icon-192.png" alt="Medretica icon" width="64" height="64" />
+    <h2>One workspace. <em>Every concept, connected.</em></h2>
+    <p>Study, practice, personal notes, revision and progress — in one place, free during beta,
+      with nothing promised that the evidence can't support.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary btn-lg" href="/web/account.html">Start free beta ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <p class="foot-title"><strong>Medretica</strong> · Medical Learning Operating System</p>
+      <p class="foot-owner">Medretica is owned and operated by Md Moazzam as a sole proprietor.</p>
+      <p class="foot-support"><a href="mailto:support@medretica.com">support@medretica.com</a> · Email support only</p>
+    </div>
+    <nav class="foot-links" aria-label="About, policies and support">
+      <a href="/web/services.html">About Medretica &amp; Services</a>
+      <a href="/web/contact.html">Contact Us</a>
+      <a href="/web/refunds.html">Refunds &amp; Cancellations</a>
+      <a href="/web/delivery.html">Digital Service Delivery</a>
+      <a href="/web/terms.html">Terms &amp; Conditions</a>
+      <a href="/web/privacy.html">Privacy Notice</a>
+    </nav>
+  </div>
+  <div class="foot-base">
+    <span class="foot-meta">
+      <span class="version-line"></span>
+      <span class="version-line" id="motionNotice"></span>
+    </span>
+    <a class="foot-pill" href="/web/account.html">medretica.com</a>
+    <a class="foot-top" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<div class="proto">
+  
+  <button id="motionToggle" type="button" aria-pressed="false">Pause motion</button>
+</div>
 </body>
 </html>

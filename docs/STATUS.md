@@ -1,6 +1,6 @@
-## 2027-01-01 — Single Question Bank Admin menu (candidate)
+## 2027-01-01 — Explore exact v2.1 Final replacement
 
-One Admin Content entry replaces the three duplicate navigation labels. Browse, Review and Imports remain internal tabs; old review/import URLs remain usable, and the established other-content uploader is linked from Imports. Existing private assignment, publication and learner gates remain unchanged. Local 2,375 tests passed, 49 skipped; check/build passed. Actual new browser checks pending hosted CI (local Chromium unavailable).
+- Owner explicitly consented to exact replacement in cloned repo and running tests. Live Explore implementation removed; exported v2.1 Final source installed as web/explore.html/css/js with only production adaptations: prototype label/seed removed, real /web/account.html routes, canonical/OG/sitemap kept, exact footer, Visitor Practice from published-only API with honest empty slots, CSP classes/self-hosted OFL Sora/Manrope/JetBrains Mono, grain SVG and noscript CSS in public surface. No redesign/recolour/particle overshoot.
 
 ## 2027-01-01 — Explore v2.1 Final production replacement (local candidate, not pushed)
 

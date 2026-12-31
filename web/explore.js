@@ -1,761 +1,1296 @@
-// Explore Medretica — particle morph (orb -> DNA helix -> wave), atlas, tree,
-// workflow stepper, scroll rail. No external libraries; CSP-safe (no inline
-// styles are created — transforms/opacity only via CSSOM properties).
-const root = document.getElementById('exp-root');
-const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-let motionPaused = reduceQuery.matches;
-const reduceBadge = document.getElementById('exp-reduce-badge');
-if (reduceBadge && reduceQuery.matches) reduceBadge.hidden = false;
+(function(){
+  "use strict";
+  var canvas = document.getElementById('stage');
+  var ctx = canvas.getContext('2d');
+  var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduced = reduceMQ.matches;
+  var userPaused = false;
+  var toggle = document.getElementById('motionToggle');
 
-const motionBtn = document.getElementById('exp-motion-btn');
-function syncMotionBtn() {
-  if (!motionBtn) return;
-  motionBtn.textContent = motionPaused ? 'Resume motion' : 'Pause motion';
-  motionBtn.setAttribute('aria-pressed', String(motionPaused));
-  root.classList.toggle('exp-paused', motionPaused);
-}
-if (motionBtn) {
-  motionBtn.addEventListener('click', () => {
-    motionPaused = !motionPaused;
-    syncMotionBtn();
-    if (!motionPaused) startParticles();
-    else drawParticles(performance.now(), true);
-  });
-}
-syncMotionBtn();
+  var W = 0, H = 0, DPR = 1;
+  var particles = [];
+  var anchors = [];           /* [{y, m, rgb}] scrollY -> morph 0 orb, 1 helix, 2 wave + section tint */
+  var morph = 0, morphTarget = 0, morphVel = 0;
+  var pointerX = 0, pointerY = 0, parX = 0, parY = 0;
+  var pointerPx = -9999, pointerPy = -9999;
+  var pointerSmX = -9999, pointerSmY = -9999, pointerActive = false, pointerStrength = 0;
+  var screenPts = [];
+  var stars = [], bokeh = [];   /* starfield dust (far) + soft bokeh (near) */
+  var rafId = null, running = false, startT = performance.now(), frozenT = 0;
+  /* best-combo background state */
+  var lowPower = (navigator.hardwareConcurrency||8) <= 4 || (navigator.deviceMemory||8) <= 4 ||
+                 !!(navigator.connection && navigator.connection.saveData);
+  var tintCur = [75,234,178], tintTarget = [75,234,178];
+  var scrollYSmooth = window.scrollY || 0, scrollVel = 0;
+  var lastScrollY = window.scrollY || 0, lastScrollAt = performance.now() - 2000, lastScrollEventAt = 0;
+  var idle = 0, breath = 0, camera = 1, dimCur = 1;
+  var quality = 1, frameEMA = 16.7, frameCount = 0, lastFrameAt = 0;
 
-/* ---------- Header + scroll rail + chapters ---------- */
-const header = document.getElementById('exp-header');
-const railLinks = [...document.querySelectorAll('[data-rail]')];
-const chapters = [...document.querySelectorAll('[data-chapter]')];
-let scrollProgress = 0;
+  function hash(n){ var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+  function clamp(v,a,b){ return v < a ? a : (v > b ? b : v); }
+  function smooth(t){ t = clamp(t,0,1); return t*t*(3-2*t); }
+  function lerp(a,b,t){ return a + (b-a)*t; }
 
-function onScroll() {
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  scrollProgress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-  if (header) header.classList.toggle('exp-scrolled', window.scrollY > 24);
-  const mid = window.innerHeight * 0.45;
-  let current = chapters[0];
-  for (const section of chapters) {
-    if (section.getBoundingClientRect().top <= mid) current = section;
-  }
-  const railMap = { Start:'Start', Study:'Study', Notes:'Notes', Progress:'Progress', Subjects:'Atlas', Modules:'Modules', 'Free beta':'Free beta' };
-  const activeRail = current ? railMap[current.dataset.chapter] : 'Start';
-  for (const link of railLinks) link.classList.toggle('exp-rail-active', link.dataset.rail === activeRail);
-  const stage = document.getElementById('exp-workflow-stage');
-  if (stage) {
-    const rect = stage.getBoundingClientRect();
-    stage.classList.toggle('exp-flat', rect.top < window.innerHeight * 0.72);
-  }
-}
-window.addEventListener('scroll', onScroll, { passive: true });
-window.addEventListener('resize', onScroll);
-onScroll();
-
-/* ---------- Reveal on scroll ---------- */
-const revealTargets = document.querySelectorAll('.exp-section, .exp-finale, .exp-card, .exp-step');
-revealTargets.forEach((el) => el.classList.add('exp-reveal'));
-if ('IntersectionObserver' in window && !reduceQuery.matches) {
-  const io = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('exp-in');
-        io.unobserve(entry.target);
+  /* colour stops: deep green -> teal -> lime -> amber */
+  var STOPS = [
+    [0.00,  54, 216, 198],
+    [0.30,  75, 234, 178],
+    [0.52, 186, 159, 255],
+    [0.74, 221, 243, 186],
+    [1.00, 255, 192, 110]
+  ];
+  function colourAt(t){
+    t = clamp(t,0,1);
+    for (var i = 1; i < STOPS.length; i++){
+      if (t <= STOPS[i][0]){
+        var a = STOPS[i-1], b = STOPS[i], f = (t - a[0]) / (b[0] - a[0]);
+        return [lerp(a[1],b[1],f)|0, lerp(a[2],b[2],f)|0, lerp(a[3],b[3],f)|0];
       }
     }
-  }, { threshold: 0.12 });
-  revealTargets.forEach((el) => io.observe(el));
-} else {
-  revealTargets.forEach((el) => el.classList.add('exp-in'));
-}
-
-/* ---------- Magnetic CTAs + card tilt (fine pointers only) ---------- */
-const finePointer = window.matchMedia('(pointer: fine)').matches;
-if (finePointer && !reduceQuery.matches) {
-  document.querySelectorAll('.exp-magnetic').forEach((el) => {
-    el.addEventListener('pointermove', (event) => {
-      if (motionPaused) return;
-      const rect = el.getBoundingClientRect();
-      const dx = (event.clientX - rect.left - rect.width / 2) / rect.width;
-      const dy = (event.clientY - rect.top - rect.height / 2) / rect.height;
-      el.style.transform = `translate(${dx * 8}px, ${dy * 6}px) scale(1.03)`;
-    });
-    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
-  });
-  document.querySelectorAll('.exp-tilt-card').forEach((el) => {
-    el.addEventListener('pointermove', (event) => {
-      if (motionPaused) return;
-      const rect = el.getBoundingClientRect();
-      const dx = (event.clientX - rect.left) / rect.width - 0.5;
-      const dy = (event.clientY - rect.top) / rect.height - 0.5;
-      el.style.transform = `perspective(900px) rotateY(${dx * 5}deg) rotateX(${-dy * 5}deg) translateY(-3px)`;
-    });
-    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
-  });
-}
-
-/* ---------- Particle field: orb -> DNA helix -> wave ---------- */
-const canvas = document.getElementById('exp-particles');
-const ctx = canvas ? canvas.getContext('2d') : null;
-const COLORS = ['#2ee6a8', '#2dd4bf', '#7df0c8', '#ffb454'];
-let particles = [];
-let pointer = { x: -9999, y: -9999 };
-let rafId = 0;
-let running = false;
-
-function particleCount() {
-  const area = window.innerWidth * window.innerHeight;
-  return Math.max(520, Math.min(window.innerWidth < 640 ? 760 : 1750, Math.round(area / 780)));
-}
-
-function buildParticles() {
-  const count = particleCount();
-  particles = Array.from({ length: count }, (_, i) => ({
-    seed: i / count,
-    angle: (i / count) * Math.PI * 2 * 7.3,
-    radius: 0.42 + ((i * 37) % 100) / 100 * 0.62,
-    depth: 0.35 + ((i * 53) % 100) / 100 * 0.65,
-    color: COLORS[i % 11 === 0 ? 3 : i % 3],
-    x: 0, y: 0
-  }));
-}
-
-function resizeCanvas() {
-  if (!canvas) return;
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  canvas.width = Math.round(window.innerWidth * dpr);
-  canvas.height = Math.round(window.innerHeight * dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  buildParticles();
-}
-
-function smootherstep(t) {
-  const x = Math.min(1, Math.max(0, t));
-  return x * x * x * (x * (x * 6 - 15) + 10);
-}
-
-function shapePoint(p, shape, time, w, h) {
-  const cx = w / 2;
-  if (shape === 0) { // knowledge orb / ring
-    const r = Math.min(w * 0.62, h * 0.52) * p.radius;
-    const a = p.angle + time * 0.00012 * p.depth;
-    return [cx + Math.cos(a) * r * 1.18, h * 0.52 + Math.sin(a) * r * 0.86 + Math.sin(time * 0.001 + p.seed * 9) * 6];
+    return [255,192,110];
   }
-  if (shape === 1) { // DNA helix
-    const t = p.seed * Math.PI * 6 + time * 0.0006;
-    const strand = p.seed * 2 % 1 < 0.5 ? 0 : Math.PI;
-    const y = h * 0.12 + p.seed * h * 0.76;
-    return [cx + Math.sin(t + strand) * Math.min(w * 0.2, 190) * p.depth, y];
-  }
-  // wave / horizon
-  const x = p.seed * w * 1.1 - w * 0.05;
-  const y = h * 0.78 + Math.sin(p.seed * 14 + time * 0.0009) * 34 * p.depth
-    + Math.cos(p.seed * 5 - time * 0.0005) * 18 + (p.radius - 0.6) * 90;
-  return [x, y];
-}
 
-function drawParticles(now, singleFrame = false) {
-  if (!ctx || !canvas) return;
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  ctx.clearRect(0, 0, w, h);
-  const phase = scrollProgress * 2; // 0 orb, 1 DNA, 2 wave
-  const from = Math.min(1, Math.floor(phase));
-  const to = Math.min(2, from + 1);
-  const mix = smootherstep(phase - from);
-  const time = motionPaused ? 4000 : now;
-  // Dense static-friendly backdrop: orbiting rings + starfield (drawn every
-  // frame, including the single paused/reduced-motion frame).
-  if (phase < 0.85) {
-    const ringAlpha = 0.34 * (1 - phase / 0.85);
-    for (const [scale, tilt, hue] of [[0.62,0.86,'140,240,200'],[0.8,0.78,'125,240,200'],[1.0,0.9,'217,249,157'],[1.18,0.7,'255,180,84']]) {
-      ctx.strokeStyle = `rgba(${hue}, ${ringAlpha})`;
-      ctx.lineWidth = 1.4;
+  function buildParticles(){
+    var area = W * H;
+    var N = Math.round(clamp(area / 1120, 780, 1980));
+    if (W < 640) N = Math.min(N, 520);            /* phone particle cap */
+    if (lowPower) N = Math.min(N, W < 640 ? 390 : 740);  /* low-power cap */
+    particles = [];
+    for (var i = 0; i < N; i++){
+      var h1 = hash(i+1), h2 = hash(i+101), h3 = hash(i+201), h4 = hash(i+301), h5 = hash(i+401);
+      var h6 = hash(i+501);
+      var layer = h6 < 0.35 ? 0 : (h6 < 0.8 ? 1 : 2);   /* 0 far · 1 mid · 2 near */
+      /* orb: ring (55%) or sphere shell (45%) */
+      var ring = h5 < 0.62;
+      var theta = h1 * Math.PI * 2;
+      var phi = Math.acos(2*h2 - 1);
+      particles.push({
+        h1:h1, h2:h2, h3:h3, h4:h4, ring:ring,
+        theta:theta, phi:phi,
+        jitter:(h3 - 0.5) * 0.09,
+        band:Math.floor(hash(i+601) * 3) % 3,   /* which orbiting ring */
+        spark:hash(i+701) < 0.10,               /* signal-sparkle carrier */
+        px:null, py:null,                       /* previous screen pos (trails) */
+        size:0.85 + h4 * 2.0,
+        tw:0.6 + h2 * 1.6,          /* twinkle speed */
+        twP:h1 * Math.PI * 2,
+        stagger:h3 * 0.28,          /* morph ripple offset */
+        layer:layer,
+        layerSize:[0.6, 1, 1.55][layer],
+        layerAlpha:[0.78, 1, 1][layer],
+        layerPar:[5, 14, 27][layer],       /* parallax travel per layer */
+        layerRepel:[0.45, 0.85, 1.3][layer],
+        colT:clamp(0.06 + h1 * 0.86 + (ring ? 0.04 : 0), 0, 1)  /* gradient sweeps the shape */
+      });
+    }
+  }
+
+  function buildAmbient(){
+    var nStars = lowPower ? 95 : (W < 640 ? 140 : 240);
+    var nBokeh = lowPower ? 8 : (W < 640 ? 12 : 22);
+    stars = []; bokeh = [];
+    for (var i = 0; i < nStars; i++){
+      stars.push({ x:hash(i+2001), y:hash(i+2101), r:0.5 + hash(i+2201) * 1.3,
+        tw:0.5 + hash(i+2301) * 1.8, ph:hash(i+2401) * 6.283,
+        par:3 + hash(i+2501) * 9, c:Math.floor(hash(i+2601) * 4) % 4 });
+    }
+    for (var j = 0; j < nBokeh; j++){
+      bokeh.push({ x:hash(j+3001), y:hash(j+3101), r:26 + hash(j+3201) * 68,
+        a:0.06 + hash(j+3301) * 0.07, ph:hash(j+3401) * 6.283,
+        sp:0.05 + hash(j+3501) * 0.09, par:26 + hash(j+3601) * 34,
+        c:Math.floor(hash(j+3701) * 4) % 4 });
+    }
+  }
+
+  function measureAnchors(){
+    var vh = window.innerHeight;
+    function top(id){ var el = document.getElementById(id); return el ? el.offsetTop : 0; }
+    /* section-aware colour: Study teal · Notes violet · Progress amber · Finale green */
+    anchors = [
+      { y: 0,                          m: 0,    rgb:[75,234,178]  },
+      { y: top('study')    - vh*0.55,  m: 0.62, rgb:[54,216,198]  },
+      { y: top('notes')    - vh*0.45,  m: 1.0,  rgb:[186,159,255] },
+      { y: top('progress') - vh*0.45,  m: 1.45, rgb:[255,192,110] },
+      { y: top('workspace')- vh*0.55,  m: 1.72, rgb:[54,216,198]  },
+      { y: top('modules')  - vh*0.55,  m: 1.88, rgb:[186,159,255] },
+      { y: top('beta')     - vh*0.55,  m: 2.0,  rgb:[75,234,178]  },
+      { y: top('finale')   - vh*0.4,   m: 2.0,  rgb:[114,243,194] }
+    ];
+  }
+  function morphForScroll(y){
+    if (y <= anchors[0].y) return anchors[0].m;
+    for (var i = 1; i < anchors.length; i++){
+      if (y <= anchors[i].y){
+        var a = anchors[i-1], b = anchors[i];
+        var f = (y - a.y) / Math.max(1, b.y - a.y);
+        return lerp(a.m, b.m, f*f*f*(f*(f*6-15)+10));
+      }
+    }
+    return 2;
+  }
+  function tintForScroll(y){
+    if (!anchors.length || y <= anchors[0].y) return anchors.length ? anchors[0].rgb.slice() : [75,234,178];
+    for (var i = 1; i < anchors.length; i++){
+      if (y <= anchors[i].y){
+        var a = anchors[i-1], b = anchors[i];
+        var f = smooth((y - a.y) / Math.max(1, b.y - a.y));
+        return [lerp(a.rgb[0],b.rgb[0],f), lerp(a.rgb[1],b.rgb[1],f), lerp(a.rgb[2],b.rgb[2],f)];
+      }
+    }
+    return anchors[anchors.length-1].rgb.slice();
+  }
+  function dimTarget(){
+    var v = (window.__particleDimTarget != null) ? window.__particleDimTarget : window.__particleDim;
+    return (v == null) ? 1 : v;
+  }
+  function snapStatic(){
+    morph = morphTarget; morphVel = 0;
+    tintCur = tintTarget.slice();
+    idle = 0; breath = 0; camera = 1; pointerStrength = 0; scrollVel = 0;
+    dimCur = dimTarget();
+    draw(frozenT);
+  }
+
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, lowPower ? 1.25 : 1.5);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    buildParticles();
+    buildAmbient();
+    measureAnchors();
+    morphTarget = morphForScroll(window.scrollY || 0);
+    tintTarget = tintForScroll(window.scrollY || 0);
+    scrollYSmooth = window.scrollY || 0;
+    if (reduced || userPaused) snapStatic();
+  }
+
+  /* ---- formations: return [x,y,z] in unit space ---- */
+  function posOrb(p, t){
+    var x, y, z;
+    if (p.ring){
+      var speeds = [0.16, -0.11, 0.085], radii = [0.98, 1.14, 1.30];
+      var tiltX = [0.62, -0.38, 1.02], tiltZ = [-0.25, 0.35, -0.55];
+      var a = p.theta + t * speeds[p.band];
+      var R = radii[p.band] + p.jitter * 0.7;
+      x = Math.cos(a) * R; y = p.jitter * 1.5; z = Math.sin(a) * R;
+      var cx1 = Math.cos(tiltX[p.band]), sx1 = Math.sin(tiltX[p.band]);
+      var y1 = y * cx1 - z * sx1, z1 = y * sx1 + z * cx1;
+      var cz1 = Math.cos(tiltZ[p.band]), sz1 = Math.sin(tiltZ[p.band]);
+      x = x * cz1 - y1 * sz1; y = x * 0 + (Math.cos(a) * R) * sz1 + y1 * cz1; z = z1;
+    } else {
+      var th = p.theta + t * 0.1;
+      var r = 0.64 + p.jitter;
+      x = r * Math.sin(p.phi) * Math.cos(th);
+      y = r * Math.cos(p.phi) * 0.94;
+      z = r * Math.sin(p.phi) * Math.sin(th);
+    }
+    var b = 1 + Math.sin(t * 0.7 + p.twP) * 0.014;
+    return [x*b, y*b, z*b];
+  }
+
+  function posHelix(p, t){
+    var strand = p.h5strand;                   /* 0,1 strands · 2 rungs */
+    var u = (strand === 2) ? Math.round(p.h1 * 26) / 26 : p.h1;  /* rungs sit on discrete levels */
+    var y = (u - 0.5) * 2.15;
+    var ang = u * Math.PI * 5.2 + t * 0.35 + (window.__helixSpin || 0);
+    var R = 0.58 + p.jitter * 0.5;
+    var x, z;
+    if (strand === 2){
+      var f = p.h2;                            /* across the rung */
+      x = lerp(Math.cos(ang), Math.cos(ang + Math.PI), f) * R;
+      z = lerp(Math.sin(ang), Math.sin(ang + Math.PI), f) * R;
+    } else {
+      var a = ang + strand * Math.PI;
+      x = Math.cos(a) * R;
+      z = Math.sin(a) * R;
+    }
+    return [x, y, z];
+  }
+
+  function ecg(x, t){
+    var ph = ((x * 0.42 - t * 0.14) % 1 + 1) % 1;
+    var spike = Math.exp(-Math.pow(ph - 0.52, 2) / 0.0009);
+    var dip   = Math.exp(-Math.pow(ph - 0.455, 2) / 0.0018);
+    var twave = Math.exp(-Math.pow(ph - 0.72, 2) / 0.006);
+    return -spike * 0.62 + dip * 0.20 - twave * 0.16;
+  }
+  function waveY(x, depth, t){
+    return 0.34 - (window.__waveRise || 0) * 0.5 + depth * 1.05
+      + Math.sin(x * 1.5 + t * 0.9 + depth * 5.0) * 0.06
+      + ecg(x, t) * (1 - depth * 0.45);
+  }
+  function posWave(p, t){
+    var x = (p.h1 - 0.5) * 4.6;
+    var depth = Math.round(p.h2 * 8) / 8;      /* discrete ribbon rows */
+    var z = depth * 2.2 - 0.4;
+    return [x, waveY(x, depth, t) + p.jitter * 0.55, z];
+  }
+
+  function drawOrbits(t, alpha){
+    if (alpha <= 0.01) return;
+    var cx = W/2 + parX * 14, cy = H * (morph > 1.4 ? 0.42 : 0.5) + parY * 10;
+    var base = Math.min(W, H) * 0.365;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (var i = 0; i < 3; i++){
+      var rx = base * (1.04 + i * 0.17);
+      var ry = rx * [0.36, 0.52, 0.24][i];
+      var rot = [-0.25, 0.35, -0.55][i] + Math.sin(t*0.05 + i)*0.02;
       ctx.beginPath();
-      ctx.ellipse(w/2, h*0.52, Math.min(w*0.62,h*0.52)*scale*1.18, Math.min(w*0.62,h*0.52)*scale*tilt, -0.12, 0, Math.PI*2);
+      ctx.setLineDash([3, 9]);
+      ctx.lineDashOffset = -t * 16 * (i % 2 ? -1 : 1);
+      ctx.ellipse(cx, cy, rx, ry, rot, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(' + (tintCur[0]|0) + ',' + (tintCur[1]|0) + ',' + (tintCur[2]|0) + ',' + (alpha * (0.55 - i*0.11)).toFixed(3) + ')';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      /* travelling node with halo on the arc */
+      var na = t * (0.16 + i*0.06) * (i % 2 ? -1 : 1) + i * 2.1;
+      var nx = Math.cos(na) * rx, ny = Math.sin(na) * ry;
+      var px = cx + nx * Math.cos(rot) - ny * Math.sin(rot);
+      var py = cy + nx * Math.sin(rot) + ny * Math.cos(rot);
+      ctx.beginPath(); ctx.arc(px, py, 10, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(255,192,110,' + (alpha*0.34).toFixed(3) + ')'; ctx.fill();
+      ctx.beginPath(); ctx.arc(px, py, 3.1, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(255,226,170,' + (alpha*1).toFixed(3) + ')'; ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  var PALETTE = [[75,234,178],[54,216,198],[186,159,255],[255,192,110]];
+  function drawStars(t){
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    var vis = 0.5 + 0.5 * dimCur;
+    for (var i = 0; i < stars.length; i++){
+      var st = stars[i];
+      var sx = ((st.x * W + parX * st.par) % (W + 24) + W + 24) % (W + 24) - 12;
+      var sy = st.y * H + parY * st.par * 0.6 + Math.sin(t * st.tw + st.ph) * 3;
+      var tw = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * st.tw * 1.7 + st.ph));
+      var c = PALETTE[st.c];
+      ctx.beginPath(); ctx.arc(sx, sy, st.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (0.95 * tw * vis).toFixed(3) + ')';
+      ctx.fill();
+      if (st.r > 1.45){
+        ctx.beginPath(); ctx.arc(sx, sy, st.r * 3.4, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (0.20 * tw * vis).toFixed(3) + ')';
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+  function drawBackdrop(t){
+    var cx = W/2 + parX * 16;
+    var cy = H * lerp(W < 640 ? 0.48 : 0.52, 0.44, clamp(morph - 1, 0, 1)) + parY * 12;
+    var base = Math.min(W, H) * (W < 640 ? 0.405 : 0.365);
+    var tr = tintCur[0]|0, tg = tintCur[1]|0, tb = tintCur[2]|0;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    /* faint grid */
+    var step = 76, ox = ((parX * 10) % step + step) % step, oy = ((parY * 8) % step + step) % step;
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(' + tr + ',' + tg + ',' + tb + ',' + (0.07 * dimCur).toFixed(3) + ')';
+    ctx.beginPath();
+    for (var gx = ox - step; gx < W + step; gx += step){ ctx.moveTo(gx, 0); ctx.lineTo(gx, H); }
+    for (var gy = oy - step; gy < H + step; gy += step){ ctx.moveTo(0, gy); ctx.lineTo(W, gy); }
+    ctx.stroke();
+    /* concentric rings */
+    var rings = [0.78, 1.08, 1.38, 1.72], ra = [0.17, 0.14, 0.10, 0.07];
+    for (var i = 0; i < rings.length; i++){
+      ctx.beginPath();
+      if (i === 2){ ctx.setLineDash([2, 10]); ctx.lineDashOffset = t * 9; }
+      ctx.arc(cx, cy, base * rings[i], 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(' + tr + ',' + tg + ',' + tb + ',' + (ra[i] * (0.4 + 0.6 * dimCur)).toFixed(3) + ')';
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    /* rotating halo ticks */
+    var hr = base * 1.56, rot = t * 0.045;
+    for (var k = 0; k < 60; k++){
+      var a = rot + k / 60 * Math.PI * 2, major = k % 6 === 0, len = major ? 14 : 6;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * hr, cy + Math.sin(a) * hr);
+      ctx.lineTo(cx + Math.cos(a) * (hr + len), cy + Math.sin(a) * (hr + len));
+      ctx.strokeStyle = 'rgba(' + tr + ',' + tg + ',' + tb + ',' + ((major ? 0.5 : 0.26) * (0.35 + 0.65 * dimCur)).toFixed(3) + ')';
+      ctx.lineWidth = major ? 1.8 : 1.1;
       ctx.stroke();
     }
-    for (let i = 0; i < 220; i++) {
-      const sx = ((i * 173) % 1000) / 1000 * w;
-      const sy = ((i * 311) % 1000) / 1000 * h;
-      ctx.globalAlpha = 0.25 + ((i * 29) % 70) / 100;
-      ctx.fillStyle = i % 9 === 0 ? '#ffb454' : '#bff5dc';
-      ctx.beginPath(); ctx.arc(sx, sy, i % 13 === 0 ? 2.2 : 1.2, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+  function drawBokeh(t){
+    if (quality < 0.5) return;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (var i = 0; i < bokeh.length; i++){
+      var b = bokeh[i], c = PALETTE[b.c];
+      var sx = b.x * W + Math.sin(t * b.sp + b.ph) * 26 + parX * b.par;
+      var sy = b.y * H + Math.cos(t * b.sp * 0.8 + b.ph) * 20 + parY * b.par * 0.6;
+      var g = ctx.createRadialGradient(sx, sy, 0, sx, sy, b.r);
+      var a = b.a * (0.45 + 0.55 * dimCur);
+      g.addColorStop(0, 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a.toFixed(3) + ')');
+      g.addColorStop(0.65, 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a * 0.4).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(sx, sy, b.r, 0, Math.PI * 2); ctx.fill();
     }
-    ctx.globalAlpha = 1;
+    ctx.restore();
+  }
+  function project(x, y, z, cx, cy, scale, rotY){
+    var xr = x * Math.cos(rotY) + z * Math.sin(rotY);
+    var zr = -x * Math.sin(rotY) + z * Math.cos(rotY);
+    var persp = 2.6 / (2.6 + zr);
+    return [cx + xr * scale * persp, cy + y * scale * persp];
+  }
+  function drawHelixLines(t, cx, cy, scale, rotY){
+    var alpha = clamp(1 - Math.abs(morph - 1) * 1.55, 0, 1) * (0.35 + 0.65 * dimCur);
+    if (alpha <= 0.02) return;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+    var spin = window.__helixSpin || 0;
+    /* rungs */
+    ctx.lineWidth = 1.3;
+    for (var rIdx = 0; rIdx <= 26; rIdx++){
+      var u = rIdx / 26, ang = u * Math.PI * 5.2 + t * 0.35 + spin, y = (u - 0.5) * 2.15;
+      var p1 = project(Math.cos(ang) * 0.58, y, Math.sin(ang) * 0.58, cx, cy, scale, rotY);
+      var p2 = project(Math.cos(ang + Math.PI) * 0.58, y, Math.sin(ang + Math.PI) * 0.58, cx, cy, scale, rotY);
+      ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]);
+      ctx.strokeStyle = 'rgba(255,192,110,' + (alpha * 0.6).toFixed(3) + ')'; ctx.stroke();
+    }
+    /* two glowing strands */
+    for (var strand = 0; strand < 2; strand++){
+      var cols = strand ? [186,159,255] : [75,234,178];
+      for (var pass = 0; pass < 2; pass++){
+        ctx.beginPath();
+        for (var i = 0; i <= 150; i++){
+          var uu = i / 150, aa = uu * Math.PI * 5.2 + t * 0.35 + spin + strand * Math.PI;
+          var pt = project(Math.cos(aa) * 0.58, (uu - 0.5) * 2.15, Math.sin(aa) * 0.58, cx, cy, scale, rotY);
+          if (i === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]);
+        }
+        ctx.lineWidth = pass ? 1.9 : 6;
+        ctx.strokeStyle = 'rgba(' + cols[0] + ',' + cols[1] + ',' + cols[2] + ',' + (alpha * (pass ? 0.95 : 0.2)).toFixed(3) + ')';
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+  function drawWaveLines(t, cx, cy, scale, rotY){
+    var alpha = clamp((morph - 1.32) / 0.68, 0, 1) * (0.35 + 0.65 * dimCur);
+    if (alpha <= 0.02) return;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+    var rows = [0.12, 0.5, 0.88];
+    for (var rIdx = 0; rIdx < rows.length; rIdx++){
+      var depth = rows[rIdx], main = rIdx === 1;
+      for (var pass = 0; pass < 2; pass++){
+        var grad = ctx.createLinearGradient(0, 0, W, 0);
+        grad.addColorStop(0, 'rgba(54,216,198,' + (alpha * (pass ? (main ? 0.9 : 0.4) : 0.12)).toFixed(3) + ')');
+        grad.addColorStop(0.5, 'rgba(186,159,255,' + (alpha * (pass ? (main ? 0.9 : 0.4) : 0.12)).toFixed(3) + ')');
+        grad.addColorStop(1, 'rgba(255,192,110,' + (alpha * (pass ? (main ? 0.9 : 0.4) : 0.12)).toFixed(3) + ')');
+        ctx.beginPath();
+        for (var i = 0; i <= 120; i++){
+          var x = -2.3 + i / 120 * 4.6;
+          var pt = project(x, waveY(x, depth, t), depth * 2.2 - 0.4, cx, cy, scale, rotY);
+          if (i === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]);
+        }
+        ctx.lineWidth = pass ? (main ? 3 : 1.6) : (main ? 9 : 5);
+        ctx.strokeStyle = grad; ctx.stroke();
+      }
+    }
+    ctx.restore();
   }
 
-  const points = particles.map((p) => {
-    const [x1, y1] = shapePoint(p, from, time, w, h);
-    const [x2, y2] = shapePoint(p, to, time, w, h);
-    let x = x1 + (x2 - x1) * mix;
-    let y = y1 + (y2 - y1) * mix;
-    const dx = x - pointer.x;
-    const dy = y - pointer.y;
-    const dist = Math.hypot(dx, dy);
-    if (dist > 0 && dist < 130 && !motionPaused) {
-      const push = (1 - dist / 130) * 34;
-      x += (dx / dist) * push;
-      y += (dy / dist) * push;
-    }
-    p.x = x; p.y = y;
-    return p;
-  });
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    screenPts.length = 0;
 
-  // Knowledge-graph lines in orb state.
-  if (phase < 0.6) {
-    ctx.strokeStyle = `rgba(125, 240, 200, ${0.3 * (1 - phase / 0.6)})`;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (let i = 0; i < points.length; i += 3) {
-      for (let j = i + 3; j < Math.min(points.length, i + 24); j += 3) {
-        const dx = points[i].x - points[j].x;
-        const dy = points[i].y - points[j].y;
-        if (dx * dx + dy * dy < 9000) {
-          ctx.moveTo(points[i].x, points[i].y);
-          ctx.lineTo(points[j].x, points[j].y);
+    /* ambient glow behind formation */
+    var glowY = H * lerp(0.5, 0.66, clamp(morph - 1, 0, 1));
+    var glowR = Math.min(W,H) * lerp(0.68, 0.95, clamp(morph/2,0,1));
+    var g = ctx.createRadialGradient(W/2, glowY, 0, W/2, glowY, glowR * camera);
+    var warm = clamp(morph - 1, 0, 1);
+    g.addColorStop(0, 'rgba(' + (tintCur[0]|0) + ',' + (tintCur[1]|0) + ',' + (tintCur[2]|0) + ',0.30)');
+    g.addColorStop(0.55, 'rgba(' + (tintCur[0]*0.45|0) + ',' + (tintCur[1]*0.45|0) + ',' + (tintCur[2]*0.45|0) + ',0.19)');
+    g.addColorStop(1, 'rgba(5,18,13,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0,0,W,H);
+
+    drawStars(t);
+    drawBackdrop(t);
+    drawOrbits(t, (clamp(1 - Math.abs(morph), 0, 1) * 0.95 + clamp(morph - 1.3, 0, 1) * 0.85) * (0.35 + 0.65 * dimCur));
+
+    var scaleBase = Math.min(W, H) * (W < 640 ? 0.405 : 0.365);
+    /* camera push-in per act + breathing idle pulse (both 1 / 0 when paused) */
+    var scale = scaleBase * lerp(1, 1.28, clamp(morph - 1, 0, 1)) * (1 + (window.__explode || 0) * 0.8)
+              * camera * (1 + breath * 0.02);
+    var cx = W/2 + parX * 16;
+    var cy = H * lerp(W < 640 ? 0.48 : 0.52, 0.44, clamp(morph - 1, 0, 1)) + parY * 12 + breath * 4;
+    var rotY = parX * 0.22 + idle * Math.sin(t * 0.25) * 0.06;
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    var activeN = Math.max(60, Math.floor(particles.length * quality));
+    var linkStride = Math.max(3, Math.ceil(activeN / 170));
+    var trailF = (reduced || userPaused) ? 0 : clamp(Math.abs(morphVel) * 110 + Math.abs(scrollVel) / 135, 0, 1);
+    for (var i = 0; i < activeN; i++){
+      var p = particles[i];
+      if (p.h5strand === undefined) p.h5strand = (p.h3 < 0.30) ? 2 : (i % 2);
+
+      /* per-particle staggered morph */
+      var m = clamp(morph * 1.12 - p.stagger, 0, 2);
+      var pos;
+      if (m <= 1){
+        var a = posOrb(p, t), b = posHelix(p, t), f = smooth(m);
+        pos = [lerp(a[0],b[0],f), lerp(a[1],b[1],f), lerp(a[2],b[2],f)];
+      } else {
+        var c = posHelix(p, t), d = posWave(p, t), f2 = smooth(m - 1);
+        pos = [lerp(c[0],d[0],f2), lerp(c[1],d[1],f2), lerp(c[2],d[2],f2)];
+      }
+      /* parallax rotation */
+      var x = pos[0], y = pos[1], z = pos[2];
+      var xr = x * Math.cos(rotY) + z * Math.sin(rotY);
+      var zr = -x * Math.sin(rotY) + z * Math.cos(rotY);
+
+      var persp = 2.6 / (2.6 + zr);
+      /* depth-layer parallax: near layers travel further with the pointer */
+      var sx = cx + xr * scale * persp + parX * (p.layerPar - 14);
+      var sy = cy + y * scale * persp + parY * (p.layerPar - 14) * 0.6;
+      /* cinematic explode: orb bursts outward into concept points on scroll */
+      var ex = window.__explode || 0;
+      if (ex > 0.01){
+        var edx = sx - cx, edy = sy - cy, ed = Math.sqrt(edx*edx + edy*edy) || 1;
+        var epush = ex * (26 + p.stagger * 190);
+        sx += edx / ed * epush; sy += edy / ed * epush;
+      }
+      /* gentle pointer repel (smoothed, depth-scaled; passive listeners never trap scroll) */
+      if (!reduced && pointerStrength > 0.01 && pointerSmX > -9000){
+        var dxp = sx - pointerSmX, dyp = sy - pointerSmY;
+        var dist2 = dxp*dxp + dyp*dyp, R = 125;
+        if (dist2 < R*R && dist2 > 0.01){
+          var dist = Math.sqrt(dist2), fall = 1 - dist/R;
+          var push = fall * fall * 34 * p.layerRepel * pointerStrength;
+          sx += dxp/dist * push; sy += dyp/dist * push;
+        }
+      }
+      if (sx < -30 || sx > W + 30 || sy < -30 || sy > H + 30){ p.px = null; continue; }
+      if (i % linkStride === 0) screenPts.push(sx, sy);
+
+      var twinkle = reduced ? 1 : (0.78 + 0.22 * Math.sin(t * p.tw + p.twP));
+      /* keep the hero headline clear: fade particles near the orb centre */
+      var centreFade = 1;
+      if (morph < 1){
+        var ndx = sx - cx, ndy = sy - cy;
+        var nd = Math.sqrt(ndx*ndx + ndy*ndy) / Math.max(1, scale * 1.05);
+        centreFade = lerp(0.56 + 0.44 * clamp(nd, 0, 1), 1, morph);
+      }
+      var depthFade = clamp(0.45 + persp * 0.7, 0.25, 1);
+      var alpha = Math.min(1, depthFade * twinkle * 1.12 * centreFade * dimCur * p.layerAlpha);
+      var dof = clamp((persp - 0.72) / 0.55, 0, 1); /* 0 far/soft -> 1 near/sharp */
+      var r = p.size * p.layerSize * persp * (W < 640 ? 1.1 : 1.24) * (1.3 - dof * 0.35);
+
+      var colT = clamp(p.colT + warm * 0.1, 0, 1);
+      var base = colourAt(colT);
+      /* cross-fade toward the section tint, keeping some per-particle gradient */
+      var blend = 0.16 + p.colT * 0.26;
+      var c3 = [lerp(base[0], tintCur[0], blend)|0,
+                lerp(base[1], tintCur[1], blend)|0,
+                lerp(base[2], tintCur[2], blend)|0];
+      /* signal sparkle travelling along the shape parameter */
+      var pulse = 0;
+      if (p.spark && !reduced){
+        pulse = Math.pow(0.5 + 0.5 * Math.sin(t * 1.7 - p.h1 * 12.566), 8);
+        r *= 1 + pulse * 0.9;
+        alpha = Math.min(1, alpha + pulse * 0.7 * dimCur);
+      }
+      /* motion trail while morphing / scrolling fast */
+      if (trailF > 0.04 && p.px !== null){
+        var tdx = sx - p.px, tdy = sy - p.py, td = Math.sqrt(tdx*tdx + tdy*tdy);
+        if (td > 2 && td < 110){
+          ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(sx, sy);
+          ctx.lineWidth = Math.max(0.8, r * 1.05); ctx.lineCap = 'round';
+          ctx.strokeStyle = 'rgba(' + c3[0] + ',' + c3[1] + ',' + c3[2] + ',' + (alpha * 0.68 * trailF).toFixed(3) + ')';
+          ctx.stroke();
+        }
+      }
+      p.px = sx; p.py = sy;
+      ctx.beginPath();
+      ctx.arc(sx, sy, r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(' + c3[0] + ',' + c3[1] + ',' + c3[2] + ',' + alpha.toFixed(3) + ')';
+      ctx.fill();
+      /* white-hot core on near particles */
+      if (r > 1.15){
+        ctx.beginPath(); ctx.arc(sx, sy, r * 0.36, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,238,' + (alpha * 0.65).toFixed(3) + ')'; ctx.fill();
+      }
+      /* four-point sparkle flare at pulse peak */
+      if (pulse > 0.45){
+        var fl = r * (3 + pulse * 4.5);
+        ctx.beginPath();
+        ctx.moveTo(sx - fl, sy); ctx.lineTo(sx + fl, sy);
+        ctx.moveTo(sx, sy - fl); ctx.lineTo(sx, sy + fl);
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = 'rgba(255,255,240,' + (pulse * 0.8 * dimCur).toFixed(3) + ')';
+        ctx.stroke();
+      }
+      /* soft halo on larger particles */
+      if (r > 1.25 && dimCur > 0.45 && quality > 0.5){
+        ctx.beginPath();
+        ctx.arc(sx, sy, r * 2.9, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + c3[0] + ',' + c3[1] + ',' + c3[2] + ',' + (alpha * (0.22 - dof * 0.10)).toFixed(3) + ')';
+        ctx.fill();
+      }
+    }
+    /* knowledge-graph links between near particles, strongest in orb state */
+    var linkA = (morph <= 1 ? lerp(0.72, 0.42, morph) : lerp(0.42, 0.32, morph - 1)) * (0.45 + 0.55 * dimCur);
+    if (linkA > 0.015){
+      var maxD = W < 640 ? 86 : 112, maxD2 = maxD * maxD;
+      ctx.lineWidth = 1.3;
+      for (var a2 = 0; a2 < screenPts.length; a2 += 2){
+        for (var b2 = a2 + 2; b2 < screenPts.length; b2 += 2){
+          var lx = screenPts[a2] - screenPts[b2], ly = screenPts[a2+1] - screenPts[b2+1];
+          var ld2 = lx*lx + ly*ly;
+          if (ld2 < maxD2){
+            var lf = 1 - Math.sqrt(ld2) / maxD;
+            ctx.beginPath();
+            ctx.moveTo(screenPts[a2], screenPts[a2+1]);
+            ctx.lineTo(screenPts[b2], screenPts[b2+1]);
+            ctx.strokeStyle = 'rgba(' + (tintCur[0]|0) + ',' + (tintCur[1]|0) + ',' + (tintCur[2]|0) + ',' + (linkA * lf * lf).toFixed(3) + ')';
+            ctx.stroke();
+          }
         }
       }
     }
-    ctx.stroke();
-  }
-  // Orbital arcs in wave state.
-  if (phase > 1.4) {
-    ctx.strokeStyle = `rgba(255, 180, 84, ${0.22 * (phase - 1.4) / 0.6})`;
-    ctx.lineWidth = 1;
-    for (const scale of [0.42, 0.55, 0.68]) {
-      ctx.beginPath();
-      ctx.ellipse(w / 2, h * 0.86, w * scale, h * 0.16 * scale * 2, 0, Math.PI, Math.PI * 2);
-      ctx.stroke();
-    }
+    ctx.restore();
+    drawHelixLines(t, cx, cy, scale, rotY);
+    drawWaveLines(t, cx, cy, scale, rotY);
+    drawBokeh(t);
   }
 
-  for (const p of points) {
-    const size = 1.1 + p.depth * 3.1;
-    ctx.globalAlpha = 0.55 + p.depth * 0.45;
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, size, 0, Math.PI * 2);
-    ctx.fill();
-    if (p.depth > 0.62) { // glow layer
-      ctx.globalAlpha = 0.2;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, size * 3.4, 0, Math.PI * 2);
-      ctx.fill();
+  function frame(now){
+    if (!running) return;
+    var dt = lastFrameAt ? clamp(now - lastFrameAt, 1, 50) : 16.7;
+    lastFrameAt = now;
+    var dtN = clamp(dt / 16.7, 0.5, 2.5);
+    var t = (now - startT) / 1000;
+    frozenT = t;
+    frameCount++;
+
+    /* adaptive perf guard: shed particles if frames stay slow, restore when headroom returns */
+    frameEMA += (dt - frameEMA) * 0.05;
+    if (frameCount > 60 && frameCount % 60 === 0){
+      if (frameEMA > 25) quality = Math.max(0.4, quality - 0.2);
+      else if (frameEMA < 17.5) quality = Math.min(1, quality + 0.12);
     }
+
+    /* scroll velocity decays between events; drives morph easing + idle */
+    scrollVel *= Math.pow(0.92, dtN);
+    var speedF = clamp(Math.abs(scrollVel) / 60, 0, 1);
+
+    /* spring-damped morph: fast scrolls ease softer and settle, never snap */
+    var k = lerp(0.010, 0.005, speedF), damp = lerp(0.15, 0.20, speedF);
+    morphVel += ((morphTarget - morph) * k - morphVel * damp) * dtN;
+    morphVel = clamp(morphVel, -0.06, 0.06);
+    morph = clamp(morph + morphVel * dtN, -0.05, 2.05);
+    if (Math.abs(morphTarget - morph) < 0.0004 && Math.abs(morphVel) < 0.0004){ morph = morphTarget; morphVel = 0; }
+
+    /* smoothed scroll + camera push-in as each act arrives */
+    scrollYSmooth += ((window.scrollY || 0) - scrollYSmooth) * (1 - Math.exp(-dt / 180));
+    var prox = 0;
+    [1,2,3,6].forEach(function(ai){
+      if (!anchors[ai]) return;
+      var d = (scrollYSmooth - anchors[ai].y) / Math.max(1, H * 0.55);
+      prox = Math.max(prox, Math.exp(-d * d));
+    });
+    camera += ((1 + prox * 0.075) - camera) * (1 - Math.exp(-dt / 600));
+
+    /* breathing idle: ramps in only when scrolling has stopped */
+    var idleTarget = (now - lastScrollAt > 900 && Math.abs(scrollVel) < 2) ? 1 : 0;
+    idle += (idleTarget - idle) * (1 - Math.exp(-dt / 900));
+    breath = idle * (Math.sin(t * 1.1) * 0.75 + Math.sin(t * 2.2) * 0.25);
+
+    /* section colour + text-section dim, both cross-faded */
+    var tf = 1 - Math.exp(-dt / 650);
+    tintCur[0] += (tintTarget[0] - tintCur[0]) * tf;
+    tintCur[1] += (tintTarget[1] - tintCur[1]) * tf;
+    tintCur[2] += (tintTarget[2] - tintCur[2]) * tf;
+    dimCur += (dimTarget() - dimCur) * (1 - Math.exp(-dt / 500));
+
+    /* pointer parallax + smoothed repel position/strength */
+    var pf = 1 - Math.exp(-dt / 140);
+    parX += (pointerX - parX) * pf;
+    parY += (pointerY - parY) * pf;
+    if (pointerSmX > -9000){
+      var sf = 1 - Math.exp(-dt / 90);
+      pointerSmX += (pointerPx - pointerSmX) * sf;
+      pointerSmY += (pointerPy - pointerSmY) * sf;
+    }
+    pointerStrength += ((pointerActive ? 1 : 0) - pointerStrength) * (1 - Math.exp(-dt / 220));
+
+    /* text-heavy sections: render alternate frames to save battery */
+    if (!(quality < 0.62 && frameCount % 2 === 0)) draw(t);
+    rafId = requestAnimationFrame(frame);
   }
-  ctx.globalAlpha = 1;
-  if (!singleFrame && running && !motionPaused && !document.hidden) {
-    rafId = requestAnimationFrame((t) => drawParticles(t));
-  } else {
+  function start(){
+    if (running || reduced || userPaused || document.hidden) return;
+    running = true;
+    lastFrameAt = 0;
+    startT = performance.now() - frozenT * 1000;
+    rafId = requestAnimationFrame(frame);
+  }
+  function stop(){
     running = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = null;
   }
-}
-
-function startParticles() {
-  if (!ctx || running || motionPaused) {
-    if (ctx && motionPaused) drawParticles(performance.now(), true);
-    return;
+  function syncToggle(){
+    var off = reduced || userPaused;
+    toggle.textContent = reduced ? 'Motion reduced' : (userPaused ? 'Resume motion' : 'Pause motion');
+    toggle.setAttribute('aria-pressed', off ? 'true' : 'false');
+    document.body.classList.toggle('motion-off', off);
   }
-  running = true;
-  rafId = requestAnimationFrame((t) => drawParticles(t));
-}
 
-if (canvas && ctx) {
-  resizeCanvas();
-  window.addEventListener('resize', () => { resizeCanvas(); drawParticles(performance.now(), true); });
-  window.addEventListener('pointermove', (event) => { pointer = { x: event.clientX, y: event.clientY }; }, { passive: true });
-  window.addEventListener('pointerleave', () => { pointer = { x: -9999, y: -9999 }; });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      cancelAnimationFrame(rafId);
-      running = false;
+  var progressBar = document.getElementById('progressBar');
+  function updateProgress(){
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var f = max > 0 ? clamp((window.scrollY || 0) / max, 0, 1) : 0;
+    if (progressBar) progressBar.style.width = (f * 100).toFixed(2) + '%';
+  }
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY || 0, now = performance.now();
+    var dt = Math.max(1, now - (lastScrollEventAt || now - 16.7));
+    var instVel = (y - lastScrollY) / dt * 16.7;   /* px per frame */
+    scrollVel = scrollVel * 0.6 + instVel * 0.4;
+    lastScrollY = y; lastScrollEventAt = now; lastScrollAt = now;
+    morphTarget = morphForScroll(y);
+    tintTarget = tintForScroll(y);
+    updateProgress();
+    if (reduced || userPaused) snapStatic();
+  }, { passive:true });
+
+  function onPointer(e){
+    pointerX = (e.clientX / W - 0.5) * 2;
+    pointerY = (e.clientY / H - 0.5) * 2;
+    pointerPx = e.clientX; pointerPy = e.clientY;
+    if (pointerSmX < -9000){ pointerSmX = pointerPx; pointerSmY = pointerPy; }
+    pointerActive = true;
+  }
+  function offPointer(e){
+    if (e && e.pointerType === 'mouse' && e.type === 'pointerup') return;
+    pointerActive = false;
+  }
+  window.addEventListener('pointermove', onPointer, { passive:true });
+  window.addEventListener('pointerdown', onPointer, { passive:true });
+  window.addEventListener('pointerup', offPointer, { passive:true });
+  window.addEventListener('pointercancel', offPointer, { passive:true });
+  document.documentElement.addEventListener('pointerleave', function(){ pointerActive = false; }, { passive:true });
+  window.addEventListener('blur', function(){ pointerActive = false; });
+
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) stop(); else start();
+  });
+
+  var resizeTimer = null;
+  window.addEventListener('resize', function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 120);
+  });
+
+  if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', function(e){
+    reduced = e.matches; syncToggle();
+    if (reduced){ stop(); snapStatic(); } else start();
+  });
+
+  toggle.addEventListener('click', function(){
+    if (reduced) return;
+    userPaused = !userPaused;
+    syncToggle();
+    if (userPaused){ stop(); snapStatic(); } else { lastScrollAt = performance.now(); start(); }
+  });
+
+  /* reveal on scroll */
+  var revealEls = document.querySelectorAll('.reveal');
+  revealEls.forEach(function(el){
+    var sibs = el.parentElement ? Array.prototype.filter.call(el.parentElement.children, function(c){ return c.classList && c.classList.contains('reveal'); }) : [];
+    el.style.setProperty('--rd', (Math.max(0, sibs.indexOf(el)) % 4) * 80 + 'ms');
+  });
+  if ('IntersectionObserver' in window && !reduced){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* side rail active state */
+  var railLinks = document.querySelectorAll('[data-rail]');
+  var railIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){
+        railLinks.forEach(function(a){
+          a.classList.toggle('active', a.getAttribute('data-rail') === en.target.id ||
+            (en.target.id === 'hero' && a.getAttribute('data-rail') === 'top'));
+        });
+      }
+    });
+  }, { threshold: 0.45 });
+  ['hero','study','notes','progress','workspace','beta'].forEach(function(id){
+    var el = document.getElementById(id); if (el) railIO.observe(el);
+  });
+
+  setTimeout(function(){ revealEls.forEach(function(el){ el.classList.add('in'); }); }, 1600);
+  var menuBtn = document.getElementById('menuBtn'), siteNav = document.getElementById('siteNav');
+  if (menuBtn && siteNav){
+    menuBtn.addEventListener('click', function(){
+      var open = siteNav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    siteNav.addEventListener('click', function(e){
+      if (e.target.closest('a')){ siteNav.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape'){ siteNav.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
+    });
+  }
+  resize();
+  morph = morphTarget;
+  tintCur = tintTarget.slice();
+  updateProgress();
+  syncToggle();
+  if (reduced){ frozenT = 2.4; snapStatic(); } else start();
+})();
+(function(){
+  "use strict";
+  var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function motionOff(){
+    var t = document.getElementById('motionToggle');
+    return reduceMQ.matches || (t && t.getAttribute('aria-pressed') === 'true');
+  }
+  var notice = document.getElementById('motionNotice');
+  function syncNotice(){
+    if (notice) notice.textContent = reduceMQ.matches ? ' · Motion is reduced on this device' : '';
+  }
+  syncNotice();
+  if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', syncNotice);  var hdr = document.querySelector('header');
+  function syncHeader(){ if (hdr) hdr.classList.toggle('scrolled', (window.scrollY||0) > 24); }
+  window.addEventListener('scroll', syncHeader, {passive:true});
+  syncHeader();
+
+  /* ---- glass-depth tilt ---- */
+  if (window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.chapter .card,.fact,.step').forEach(function(el){
+      el.classList.add('tilt');
+      el.addEventListener('pointermove', function(e){
+        if (motionOff()) return;
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+        el.style.transform = 'perspective(1000px) rotateY('+(x*3).toFixed(2)+'deg) rotateX('+(-y*3).toFixed(2)+'deg)';
+      });
+      el.addEventListener('pointerleave', function(){ el.style.transform = ''; });
+    });
+  }
+
+  /* ---- Open Knowledge Atlas: MBBS subject map ---- */
+  var PHASES = {
+    pre:      ['Pre-clinical',  '#36d8c6', '54,216,198'],
+    para:     ['Para-clinical', '#ba9fff', '186,159,255'],
+    clinical: ['Clinical',      '#ffc06e', '255,192,110']
+  };
+  var BLURB = {
+    'Anatomy':'The structure of the body — gross anatomy, histology and embryology — the map every clinical subject later refers back to.',
+    'Physiology':'How the body works: organ systems, regulation and the normal values that clinical reasoning is measured against.',
+    'Biochemistry':'The chemistry of life — metabolism, enzymes and molecular pathways behind health and disease.',
+    'Pathology':'How disease changes cells, tissues and organs, and how those changes explain signs, symptoms and reports.',
+    'Pharmacology':'How drugs act, how they are chosen and dosed, and how their benefits and harms are weighed.',
+    'Microbiology':'Bacteria, viruses, fungi and parasites — how they cause infection, and how infection is identified and controlled.',
+    'Forensic Medicine':'Medicine in the service of law: injury, death, toxicology and the documentation courts rely on.',
+    'Community Medicine':'Health of populations — prevention, epidemiology and the programmes that protect whole communities.',
+    'General Medicine':'Diagnosis and medical management of adult illness across every organ system.',
+    'General Surgery':'Surgical conditions, operative principles and the care of patients before and after surgery.',
+    'Obstetrics & Gynaecology':'Pregnancy, childbirth and women\u2019s reproductive health, in health and in complications.',
+    'Paediatrics':'Health, growth and illness in newborns, infants, children and adolescents.',
+    'Orthopaedics':'Bones, joints, muscles and injuries — and restoring movement after them.',
+    'Ophthalmology':'The eye and vision: examination, common diseases and when sight is at risk.',
+    'ENT':'Ear, nose and throat — hearing, balance, airway and the structures of the head and neck.',
+    'Anaesthesia':'Keeping patients safe and pain-free through surgery, critical care and emergencies.',
+    'Psychiatry':'Mental health and illness: assessment, treatment and care without stigma.',
+    'Dermatology':'Skin, hair and nails — recognising patterns and knowing what they signal.',
+    'Radiology':'Seeing inside the body: X-ray, ultrasound, CT and MRI, read alongside the clinical picture.'
+  };
+  var subjectBtns = Array.prototype.slice.call(document.querySelectorAll('.subject'));
+  var chipBtns = Array.prototype.slice.call(document.querySelectorAll('.atlas-chip'));
+  var searchInput = document.getElementById('atlasSearch');
+  var countEl = document.getElementById('atlasCount');
+  var emptyEl = document.getElementById('atlasEmpty');
+  var detailEl = document.getElementById('atlasDetail');
+  var pathEl = document.getElementById('dPath');
+  var activeFilter = 'all';
+  var selectedBtn = subjectBtns[0] || null;
+  var visited = {};
+  var exploredLabel = document.getElementById('exploredLabel');
+  var exploredFill = document.getElementById('exploredFill');
+  function markVisited(btn){
+    if (!btn) return;
+    visited[btn.getAttribute('data-subject')] = true;
+    btn.classList.add('visited');
+    var n = Object.keys(visited).length;
+    if (exploredLabel) exploredLabel.textContent =
+      n >= subjectBtns.length ? 'All 19 explored' : 'Explored ' + n + ' of 19';
+    if (exploredFill) exploredFill.style.width =
+      Math.max(5, Math.round(n / subjectBtns.length * 100)) + '%';
+  }
+  function syncDetailNav(btn){
+    var i = subjectBtns.indexOf(btn), total = subjectBtns.length;
+    var pos = document.getElementById('dPos');
+    if (pos) pos.textContent = 'Subject ' + (i + 1) + ' of ' + total;
+    var prev = document.getElementById('dPrev'), next = document.getElementById('dNext');
+    var p = subjectBtns[(i - 1 + total) % total], q = subjectBtns[(i + 1) % total];
+    if (prev) prev.textContent = '\u2190 ' + p.getAttribute('data-subject');
+    if (next) next.textContent = q.getAttribute('data-subject') + ' \u2192';
+  }
+
+  function selectSubject(btn, focus, quiet){
+    if (!btn) return;
+    selectedBtn = btn;
+    subjectBtns.forEach(function(b){
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
+    var name = btn.getAttribute('data-subject');
+    var phase = PHASES[btn.getAttribute('data-phase')] || PHASES.pre;
+    document.getElementById('dTitle').textContent = name;
+    document.getElementById('dBlurb').textContent = BLURB[name] || '';
+    var dPhase = document.getElementById('dPhase');
+    dPhase.innerHTML = '<i aria-hidden="true"></i>' + phase[0];
+    document.getElementById('dPool').textContent =
+      'Material for ' + name + ' appears only once it has been reviewed and published. ' +
+      'If nothing is published yet, it is shown empty \u2014 no counts are claimed here.';
+    if (detailEl){
+      detailEl.style.setProperty('--dpc', phase[1]);
+      detailEl.style.setProperty('--dpcr', phase[2]);
+    }
+    if (pathEl){
+      pathEl.classList.remove('play');
+      if (!motionOff() && !quiet){ void pathEl.offsetWidth; pathEl.classList.add('play'); }
+    }
+    markVisited(btn);
+    syncDetailNav(btn);
+    if (focus) btn.focus();
+  }
+
+  function visibleBtns(){
+    return subjectBtns.filter(function(b){ return !b.hidden; });
+  }
+  function applyFilter(){
+    var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var shown = 0;
+    subjectBtns.forEach(function(b){
+      var inPhase = activeFilter === 'all' || b.getAttribute('data-phase') === activeFilter;
+      var inSearch = !q || (b.getAttribute('data-search') || '').indexOf(q) !== -1 ||
+                     b.getAttribute('data-subject').toLowerCase().indexOf(q) !== -1;
+      b.hidden = !(inPhase && inSearch);
+      if (!b.hidden) shown++;
+    });
+    document.querySelectorAll('.phase').forEach(function(ph){
+      var any = Array.prototype.some.call(
+        ph.querySelectorAll('.subject'), function(b){ return !b.hidden; });
+      ph.hidden = !any;
+    });
+    if (emptyEl) emptyEl.hidden = shown !== 0;
+    if (countEl){
+      countEl.textContent = shown === subjectBtns.length
+        ? 'Showing all ' + shown + ' subjects'
+        : 'Showing ' + shown + ' of ' + subjectBtns.length + ' subjects';
+    }
+  }
+
+  subjectBtns.forEach(function(b){
+    b.addEventListener('click', function(){ selectSubject(b, false); });
+    b.addEventListener('keydown', function(e){
+      var vis = visibleBtns(), i = vis.indexOf(b), n = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = vis[(i + 1) % vis.length];
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = vis[(i - 1 + vis.length) % vis.length];
+      else if (e.key === 'Home') n = vis[0];
+      else if (e.key === 'End') n = vis[vis.length - 1];
+      else return; /* Enter / Space keep their native button behaviour */
+      if (n){ e.preventDefault(); selectSubject(n, true); }
+    });
+  });
+  function syncSelection(){
+    var vis = visibleBtns();
+    if (detailEl) detailEl.classList.toggle('stale', vis.length === 0);
+    if (vis.length && selectedBtn && selectedBtn.hidden) selectSubject(vis[0], false, true);
+  }
+  chipBtns.forEach(function(c){
+    c.addEventListener('click', function(){
+      activeFilter = c.getAttribute('data-filter');
+      chipBtns.forEach(function(x){
+        x.setAttribute('aria-pressed', x === c ? 'true' : 'false');
+      });
+      applyFilter();
+      syncSelection();
+    });
+  });
+  var searchWrap = searchInput ? searchInput.parentElement : null;
+  function syncClear(){
+    if (searchWrap) searchWrap.classList.toggle('has-text', !!(searchInput && searchInput.value));
+  }
+  if (searchInput) searchInput.addEventListener('input', function(){
+    applyFilter(); syncSelection(); syncClear();
+  });
+  var clearBtn = document.getElementById('atlasClear');
+  if (clearBtn) clearBtn.addEventListener('click', function(){
+    if (searchInput){ searchInput.value = ''; searchInput.focus(); }
+    applyFilter(); syncSelection(); syncClear();
+  });
+  var journeyBtns = Array.prototype.slice.call(document.querySelectorAll('[data-journey]'));
+  function syncJourney(){
+    journeyBtns.forEach(function(j){
+      j.setAttribute('aria-pressed', j.getAttribute('data-journey') === activeFilter ? 'true' : 'false');
+    });
+  }
+  journeyBtns.forEach(function(j){
+    j.addEventListener('click', function(){
+      var f = j.getAttribute('data-journey');
+      var chip = chipBtns.filter(function(c){
+        return c.getAttribute('data-filter') === (activeFilter === f ? 'all' : f);
+      })[0];
+      if (chip) chip.click();
+      syncJourney();
+    });
+  });
+  chipBtns.forEach(function(c){ c.addEventListener('click', syncJourney); });
+  var resetBtn = document.getElementById('atlasReset');
+  if (resetBtn) resetBtn.addEventListener('click', function(){
+    if (searchInput) searchInput.value = '';
+    var all = chipBtns.filter(function(c){ return c.getAttribute('data-filter') === 'all'; })[0];
+    if (all) all.click(); else { applyFilter(); syncSelection(); }
+    syncClear(); syncJourney();
+    if (subjectBtns[0]) selectSubject(subjectBtns[0], false);
+  });
+  var prevBtn = document.getElementById('dPrev'), nextBtn = document.getElementById('dNext');
+  function stepSubject(dir){
+    var i = subjectBtns.indexOf(selectedBtn), total = subjectBtns.length;
+    selectSubject(subjectBtns[(i + dir + total) % total], false);
+  }
+  if (prevBtn) prevBtn.addEventListener('click', function(){ stepSubject(-1); });
+  if (nextBtn) nextBtn.addEventListener('click', function(){ stepSubject(1); });
+  var lensBtns = Array.prototype.slice.call(document.querySelectorAll('[data-lens]'));
+  var lensNote = document.getElementById('lensNote');
+  lensBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      lensBtns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      if (lensNote) lensNote.innerHTML =
+        'Preparing for <strong class="xp-inline-1">' + b.getAttribute('data-lens') +
+        '</strong>: the same 19-subject atlas and the same concept path. ' +
+        'No subject weighting or rank outcome is claimed here.';
+    });
+  });
+  applyFilter();
+  if (selectedBtn){ markVisited(selectedBtn); syncDetailNav(selectedBtn); }
+
+  /* ---- magnetic, springy buttons (hover devices only) ---- */
+  if (window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    document.querySelectorAll('.btn').forEach(function(b){
+      b.addEventListener('pointermove', function(e){
+        if (motionOff()) return;
+        var r = b.getBoundingClientRect();
+        var x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+        b.style.transform = 'translate('+(x*7).toFixed(1)+'px,'+(y*5-1).toFixed(1)+'px)';
+      });
+      b.addEventListener('pointerleave', function(){ b.style.transform = ''; });
+    });
+  }
+})();
+(function(){
+  "use strict";
+  var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function motionOff(){
+    var t = document.getElementById('motionToggle');
+    return reduceMQ.matches || (t && t.getAttribute('aria-pressed') === 'true');
+  }
+  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+  function ease(t){ t=clamp(t,0,1); return t*t*(3-2*t); }
+
+  /* letter-by-letter headline reveals */
+  var heads = document.querySelectorAll('.hero h1,.act-title,.chapter h2,.finale h2,.map-sec h2,.modules-sec h2,.steps h2,.pillars h2,.workflow h2,.beta h2,.answers h2');
+  function split(el){
+    var idx = 0;
+    function walk(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(child){
+        if (child.nodeType === 3){
+          var frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(function(part){
+            if (!part) return;
+            if (/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(' ')); return; }
+            var w = document.createElement('span'); w.className = 'w';
+            part.split('').forEach(function(c){
+              var ch = document.createElement('span'); ch.className = 'ch';
+              ch.style.setProperty('--i', idx++); ch.textContent = c; w.appendChild(ch);
+            });
+            frag.appendChild(w);
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === 1){ walk(child); }
+      });
+    }
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g,' ').trim());
+    walk(el); el.classList.add('cine');
+  }
+  if (!reduceMQ.matches){
+    heads.forEach(split);
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    heads.forEach(function(h){ io.observe(h); });
+    setTimeout(function(){ heads.forEach(function(h){ h.classList.add('in'); }); }, 2000);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      var h1 = document.querySelector('.hero h1'); if (h1) h1.classList.add('in');
+    }); });
+  }
+
+  /* eased cinematic scroll: parallax, zoom-through, light leak, letterbox, particle acts */
+  var ghosts = Array.prototype.slice.call(document.querySelectorAll('.ghost'));
+  var acts = Array.prototype.slice.call(document.querySelectorAll('.act-inner'));
+  var wraps = Array.prototype.slice.call(document.querySelectorAll('.chapter .wrap'));
+  var leak = document.getElementById('lightleak');
+  var smoothY = window.scrollY || 0, raf = null;
+  function top(id){ var el = document.getElementById(id); return el ? el.offsetTop : 1e9; }
+  function frame(){
+    raf = null;
+    var y = window.scrollY || 0, vh = window.innerHeight;
+    if (motionOff()){
+      window.__explode = 0; window.__helixSpin = 0; window.__waveRise = 0;
+      window.__particleDim = 0.9; window.__particleDimTarget = 0.9;
+      ghosts.concat(acts).concat(wraps).forEach(function(el){ el.style.transform=''; el.style.opacity=''; });
+      if (leak) leak.style.opacity = '0';
+      document.documentElement.style.setProperty('--bar','2.2vh');
+      return;
+    }
+    smoothY += (y - smoothY) * 0.085;               /* inertia feel, native scroll untouched */
+    if (Math.abs(y - smoothY) < 0.4) smoothY = y;
+    var sy = smoothY;
+
+    /* Act 0: orb zooms + explodes into points, then settles into the helix */
+    window.__explode = Math.sin(Math.PI * clamp(sy / (vh * 1.7), 0, 1));
+    /* Act II: helix rotates + scales through Notes */
+    window.__helixSpin = ease((sy - (top('notes') - vh)) / (vh * 2)) * 1.5;
+    /* Finale: wave rises */
+    window.__waveRise = ease((sy - (top('finale') - vh * 1.2)) / vh);
+
+    /* letterbox: wide in hero/finale, slim while reading */
+    var heroF = 1 - clamp(sy / (vh * 0.9), 0, 1);
+    var finF = ease((sy - (top('finale') - vh)) / vh);
+    var bar = 1.5 + Math.max(heroF, finF) * (window.innerWidth < 640 ? 1.9 : 3.5);
+    document.documentElement.style.setProperty('--bar', bar.toFixed(2) + 'vh');
+
+    /* parallax ghost words (depth layer behind cards) */
+    ghosts.forEach(function(g){
+      var r = g.parentElement.getBoundingClientRect();
+      var f = (r.top + r.height/2 - vh/2) / vh;
+      g.style.transform = 'translate3d(0,' + (Math.max(-1,Math.min(1,f)) * 34).toFixed(1) + 'px,0)';
+    });
+    /* zoom-through act cards + chapter cards */
+    acts.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      var d = clamp(Math.abs(r.top + r.height/2 - vh/2) / vh, 0, 1.4);
+      el.style.transform = 'scale(' + (1.06 - d * 0.10).toFixed(3) + ') translateY(' + (d * 26).toFixed(1) + 'px)';
+      el.style.opacity = (1 - clamp(d - 0.55, 0, 0.85) * 0.5).toFixed(3);
+    });
+    wraps.forEach(function(el){ el.style.transform=''; el.style.opacity='1'; });
+    var mid = document.elementFromPoint(window.innerWidth/2, vh/2);
+    var inChapterCard = mid && mid.closest && mid.closest('.chapter .card');
+    var inText = mid && mid.closest && mid.closest('#workspace,#modules,#beta,#answers,footer');
+    /* text sections dimmer for readability (smoothed in the particle loop) */
+    window.__particleDimTarget = inText ? 0.84 : (inChapterCard ? 0.94 : 1);
+    window.__particleDim = window.__particleDimTarget;
+    /* light leak in hero/finale only — reading sections stay clean */
+    if (leak) leak.style.opacity = (Math.max(heroF, finF) * 1).toFixed(3);
+    if (Math.abs(y - smoothY) > 0.4) raf = requestAnimationFrame(frame);
+  }
+  function kick(){ if (!raf) raf = requestAnimationFrame(frame); }
+  window.addEventListener('scroll', kick, { passive:true });
+  window.addEventListener('resize', kick);
+  var toggle = document.getElementById('motionToggle');
+  if (toggle) toggle.addEventListener('click', function(){ setTimeout(kick, 30); });
+  if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', kick);
+  kick();
+})();
+/* Visitor Practice — 5 questions for visitors.
+   Production pool: public published-only API (random best five server-side).
+   No unpublished question ships; empty slots stay honest. */
+(function(){
+  "use strict";
+  var VP_POOL = [];
+  var TOTAL = 5;
+  var body = document.getElementById('vpBody');
+  if (!body) return;
+  var progressText = document.getElementById('vpProgressText');
+  var progressFill = document.getElementById('vpProgressFill');
+  var slotsEl = document.getElementById('vpSlots');
+  var noteEl = document.getElementById('vpNote');
+  var backBtn = document.getElementById('vpBack');
+  var nextBtn = document.getElementById('vpNext');
+  var shuffleBtn = document.getElementById('vpShuffle');
+  var KEYS = ['A','B','C','D','E','F'];
+
+  function shuffled(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function pickSet(){
+    var published = VP_POOL.filter(function(q){ return q.published; });
+    var chosen;
+    if (published.length){
+      /* best first: top-quality tier (up to 15), then random five from it */
+      var ranked = published.slice().sort(function(a,b){ return (b.quality||0) - (a.quality||0); });
+      chosen = shuffled(ranked.slice(0, Math.max(TOTAL, Math.min(15, ranked.length)))).slice(0, TOTAL);
     } else {
-      startParticles();
+      chosen = [];
     }
-  });
-  if (motionPaused) drawParticles(performance.now(), true);
-  else startParticles();
-}
+    while (chosen.length < TOTAL) chosen.push(null);   /* empty slots, never mock filler */
+    return chosen;
+  }
 
-/* ---------- Atlas + workspace sections (synced) ---------- */
-const NODES = [
-  { id: 'study', label: 'Study', detail: 'Study: learn from reviewed content, with every topic linked to your questions and notes.' },
-  { id: 'practice', label: 'Practice', detail: 'Practice: exam practice with reviewed questions. Some collections may be empty during beta — shown honestly.' },
-  { id: 'notes', label: 'Notes', detail: 'Notes: your private notes stay yours, tied to the topic you are learning.' },
-  { id: 'revision', label: 'Revision', detail: 'Revision: come back to the reviews that are due and the mistakes you recorded, topic by topic.' },
-  { id: 'progress', label: 'Progress', detail: 'Progress: recorded practice activity to guide your next step — not a validated mastery score or predicted rank.' }
-];
-let selectedNode = 'study';
-let atlasAngle = -0.5;
-let atlasPulse = 0;
+  var set = pickSet();
+  var idx = 0;                 /* 0..4 question slots, 5 = summary */
+  var answers = [null,null,null,null,null];
 
-const treeEl = document.getElementById('exp-tree');
-const treeDetail = document.getElementById('exp-tree-detail');
-const nodeButtons = [...document.querySelectorAll('[data-node]')];
-
-function selectNode(id, focusTree = false) {
-  selectedNode = id;
-  atlasPulse = performance.now();
-  const node = NODES.find((n) => n.id === id);
-  if (treeDetail && node) treeDetail.textContent = node.detail;
-  nodeButtons.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.node === id)));
-  if (treeEl) {
-    [...treeEl.children].forEach((item) => {
-      const active = item.dataset.node === id;
-      item.setAttribute('aria-pressed', String(active));
-      item.tabIndex = active ? 0 : -1;
-      if (active && focusTree) item.focus();
+  function esc(t){
+    return String(t).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
     });
   }
-  drawAtlas();
-}
+  function filledCount(){ return set.filter(Boolean).length; }
+  function anyPublished(){ return set.some(function(q){ return q && q.published; }); }
 
-if (treeEl) {
-  for (const node of NODES) {
-    const item = document.createElement('button');
-    item.type = 'button';
-    item.className = 'exp-tree-item';
-    item.dataset.node = node.id;
-    item.setAttribute('aria-pressed', String(node.id === selectedNode));
-    item.tabIndex = node.id === selectedNode ? 0 : -1;
-    const name = document.createElement('span');
-    name.textContent = node.label;
-    const arrow = document.createElement('span');
-    arrow.textContent = '→';
-    arrow.setAttribute('aria-hidden', 'true');
-    item.append(name, arrow);
-    item.addEventListener('click', () => selectNode(node.id));
-    treeEl.append(item);
+  function renderSlots(){
+    slotsEl.innerHTML = set.map(function(q, i){
+      var cls = 'vp-slot' + (q ? '' : ' empty') + (i === idx ? ' current' : '');
+      var label = q ? ('Q' + (i+1) + (answers[i] !== null ? ' · answered' : ''))
+                    : ('Q' + (i+1) + ' · empty');
+      return '<span class="' + cls + '"><i aria-hidden="true"></i>' + label + '</span>';
+    }).join('');
   }
-  treeEl.addEventListener('keydown', (event) => {
-    const index = NODES.findIndex((n) => n.id === selectedNode);
-    let next = null;
-    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = NODES[(index + 1) % NODES.length];
-    else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = NODES[(index - 1 + NODES.length) % NODES.length];
-    else if (event.key === 'Home') next = NODES[0];
-    else if (event.key === 'End') next = NODES[NODES.length - 1];
-    if (next) {
-      event.preventDefault();
-      selectNode(next.id, true);
-    }
-  });
-}
-nodeButtons.forEach((btn) => btn.addEventListener('click', () => selectNode(btn.dataset.node)));
-
-const atlasCanvas = document.getElementById('exp-atlas-canvas');
-const atlasCtx = atlasCanvas ? atlasCanvas.getContext('2d') : null;
-
-function drawAtlas() {
-  if (!atlasCanvas || !atlasCtx) return;
-  const rect = atlasCanvas.getBoundingClientRect();
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  const w = Math.max(280, rect.width);
-  const h = 360;
-  if (atlasCanvas.width !== Math.round(w * dpr)) {
-    atlasCanvas.width = Math.round(w * dpr);
-    atlasCanvas.height = Math.round(h * dpr);
-  }
-  atlasCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  atlasCtx.clearRect(0, 0, w, h);
-  const cx = w / 2;
-  const cy = h / 2;
-  const bookW = Math.min(w * 0.52, 300);
-  const bookH = 150;
-  const tilt = Math.cos(atlasAngle) * 0.35;
-
-  // Orbit ring
-  atlasCtx.strokeStyle = 'rgba(46, 230, 168, 0.35)';
-  atlasCtx.lineWidth = 1;
-  atlasCtx.beginPath();
-  atlasCtx.ellipse(cx, cy, bookW * 0.95, bookH * 0.95, 0, 0, Math.PI * 2);
-  atlasCtx.stroke();
-
-  // Open book (two pages)
-  for (const side of [-1, 1]) {
-    atlasCtx.fillStyle = side < 0 ? 'rgba(238, 247, 241, 0.92)' : 'rgba(214, 240, 226, 0.92)';
-    atlasCtx.beginPath();
-    atlasCtx.moveTo(cx, cy - bookH / 2 + 14);
-    atlasCtx.quadraticCurveTo(cx + side * bookW * 0.28, cy - bookH / 2 - 8 + tilt * 20, cx + side * bookW / 2, cy - bookH / 2 + 22);
-    atlasCtx.lineTo(cx + side * bookW / 2, cy + bookH / 2 - 6);
-    atlasCtx.quadraticCurveTo(cx + side * bookW * 0.28, cy + bookH / 2 - 26 + tilt * 20, cx, cy + bookH / 2 - 14);
-    atlasCtx.closePath();
-    atlasCtx.fill();
-    atlasCtx.strokeStyle = 'rgba(7, 60, 42, 0.35)';
-    for (let line = 0; line < 4; line += 1) {
-      const y = cy - bookH / 2 + 44 + line * 24;
-      atlasCtx.beginPath();
-      atlasCtx.moveTo(cx + side * 18, y);
-      atlasCtx.lineTo(cx + side * (bookW / 2 - 20), y + tilt * 8);
-      atlasCtx.stroke();
+  function renderNote(){
+    if (anyPublished() && filledCount() === TOTAL){
+      noteEl.textContent = 'A random set of five from the best questions published to learners. ' +
+        'Shuffle for another set. Answers here are for practice only — no rank or mastery is claimed.';
+    } else if (anyPublished()){
+      noteEl.textContent = filledCount() + ' of 5 slots filled from questions published to learners. ' +
+        'The rest stay honestly empty until more are published — then a random set of the best fills all five.';
+    } else {
+      noteEl.textContent = 'The reviewed visitor pool is still building: ' + filledCount() + ' of 5 slots filled, and the rest stay ' +
+        'honestly empty until questions are published to learners — then a random set of the ' +
+        'best published questions fills all five.';
     }
   }
-  atlasCtx.fillStyle = '#0b3d2c';
-  atlasCtx.font = '800 15px system-ui, sans-serif';
-  atlasCtx.textAlign = 'center';
-  atlasCtx.fillText('One topic', cx, cy + bookH / 2 + 34);
 
-  // Orbiting nodes
-  NODES.forEach((node, i) => {
-    const a = atlasAngle + (i / NODES.length) * Math.PI * 2;
-    const x = cx + Math.cos(a) * bookW * 0.95;
-    const y = cy + Math.sin(a) * bookH * 0.95;
-    const active = node.id === selectedNode;
-    atlasCtx.strokeStyle = active ? 'rgba(255, 180, 84, 0.8)' : 'rgba(46, 230, 168, 0.4)';
-    atlasCtx.beginPath();
-    atlasCtx.moveTo(cx, cy);
-    atlasCtx.lineTo(x, y);
-    atlasCtx.stroke();
-    const pulseAge = performance.now() - atlasPulse;
-    if (active && pulseAge < 700 && !motionPaused) {
-      atlasCtx.strokeStyle = `rgba(255, 180, 84, ${0.7 * (1 - pulseAge / 700)})`;
-      atlasCtx.beginPath();
-      atlasCtx.arc(x, y, 16 + pulseAge / 28, 0, Math.PI * 2);
-      atlasCtx.stroke();
-      requestAnimationFrame(drawAtlas);
+  function render(){
+    renderSlots(); renderNote();
+    backBtn.disabled = idx === 0;
+    if (idx >= TOTAL){ renderSummary(); return; }
+    var q = set[idx];
+    progressText.textContent = 'Question ' + (idx+1) + ' of ' + TOTAL;
+    progressFill.style.width = ((idx+1) / TOTAL * 100) + '%';
+    nextBtn.textContent = idx === TOTAL - 1 ? 'Finish →' : 'Next question →';
+    if (!q){
+      body.innerHTML =
+        '<div class="vp-empty"><h3>Slot ' + (idx+1) + ' of ' + TOTAL + ' — waiting for a published question</h3>' +
+        '<p>This slot fills automatically once a question is reviewed and published to learners. ' +
+        'Until then it stays empty — no filler question.</p></div>';
+      nextBtn.disabled = false;
+      return;
     }
-    atlasCtx.fillStyle = active ? '#ffb454' : '#2ee6a8';
-    atlasCtx.beginPath();
-    atlasCtx.arc(x, y, active ? 13 : 9, 0, Math.PI * 2);
-    atlasCtx.fill();
-    atlasCtx.fillStyle = '#eef7f1';
-    atlasCtx.font = '700 13px system-ui, sans-serif';
-    atlasCtx.fillText(node.label, x, y - 20);
-  });
-}
-
-if (atlasCanvas) {
-  let dragging = false;
-  let lastX = 0;
-  atlasCanvas.addEventListener('pointerdown', (event) => {
-    dragging = true;
-    lastX = event.clientX;
-    atlasCanvas.setPointerCapture(event.pointerId);
-  });
-  atlasCanvas.addEventListener('pointermove', (event) => {
-    if (!dragging) return;
-    atlasAngle += (event.clientX - lastX) * 0.008;
-    lastX = event.clientX;
-    drawAtlas();
-  });
-  atlasCanvas.addEventListener('pointerup', () => { dragging = false; });
-  atlasCanvas.addEventListener('pointercancel', () => { dragging = false; });
-  atlasCanvas.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowLeft') { atlasAngle -= 0.18; event.preventDefault(); drawAtlas(); }
-    if (event.key === 'ArrowRight') { atlasAngle += 0.18; event.preventDefault(); drawAtlas(); }
-  });
-  window.addEventListener('resize', drawAtlas);
-}
-const atlasReset = document.getElementById('exp-atlas-reset');
-if (atlasReset) atlasReset.addEventListener('click', () => { atlasAngle = -0.5; drawAtlas(); });
-selectNode('study');
-
-/* ---------- Workflow stepper ---------- */
-const flowPanels = [...document.querySelectorAll('[data-flow-panel]')];
-const flowDots = [...document.querySelectorAll('[data-flow-dot]')];
-const flowCount = document.getElementById('exp-flow-count');
-let flowIndex = 0;
-function setFlow(index) {
-  flowIndex = (index + flowPanels.length) % flowPanels.length;
-  flowPanels.forEach((panel, i) => { panel.hidden = i !== flowIndex; });
-  flowDots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === flowIndex)));
-  if (flowCount) flowCount.textContent = `${flowIndex + 1} / ${flowPanels.length}`;
-}
-const flowPrev = document.getElementById('exp-flow-prev');
-const flowNext = document.getElementById('exp-flow-next');
-if (flowPrev) flowPrev.addEventListener('click', () => setFlow(flowIndex - 1));
-if (flowNext) flowNext.addEventListener('click', () => setFlow(flowIndex + 1));
-flowDots.forEach((dot) => dot.addEventListener('click', () => setFlow(Number(dot.dataset.flowDot))));
-setFlow(0);
-
-/* ---------- Subject atlas: 19 MBBS subjects, one connected path ---------- */
-const SUBJECT_FOCUS = {
-  Anatomy: 'Structures and relations, learned as concepts you can revisit — not as isolated facts.',
-  Physiology: 'How the body works, mechanism by mechanism, tied to the questions that test it.',
-  Biochemistry: 'Pathways and molecules connected to the clinical picture they explain.',
-  Pathology: 'Disease mechanisms and morphology, linked from concept to question to note.',
-  Pharmacology: 'Drugs by mechanism and use, revised before the details fade.',
-  Microbiology: 'Organisms, immunity and infection — organised by concept, not by list.',
-  'Forensic Medicine': 'Medico-legal concepts kept precise, with your own notes beside them.',
-  'Community Medicine': 'Population health and prevention, from concept to applied question.',
-  Medicine: 'Clinical reasoning built concept by concept across systems.',
-  Surgery: 'Surgical conditions and decisions, practised with explanations that teach.',
-  'Obstetrics and Gynaecology': 'Pregnancy, delivery and gynaecology as one connected subject.',
-  Paediatrics: 'Child health from growth and development to acute care concepts.',
-  Orthopaedics: 'Bones, joints and trauma — concepts first, then questions.',
-  Ophthalmology: 'Eye conditions organised by concept, ready for due review.',
-  ENT: 'Ear, nose and throat concepts linked to practice and revision.',
-  Anaesthesia: 'Airway, agents and perioperative care, step by step.',
-  Dermatology: 'Skin lesions and patterns, learned as recognisable concepts.',
-  Psychiatry: 'Disorders, criteria and management kept structured and revisable.',
-  Radiology: 'Imaging signs tied back to the concept behind the picture.'
-};
-const PHASE_LABEL = { 'pre-clinical': 'Pre-clinical', 'para-clinical': 'Para-clinical', clinical: 'Clinical' };
-const subjectButtons = [...document.querySelectorAll('[data-subject]')];
-const subjectGrid = document.getElementById('exp-subject-grid');
-const subjectSearch = document.getElementById('exp-subject-search');
-const subjectEmpty = document.getElementById('exp-subject-empty');
-const exploredEl = document.getElementById('exp-explored');
-const exploredSubjects = new Set();
-let selectedSubject = 'Anatomy';
-let phaseFilter = 'all';
-let examLens = 'neet-pg';
-
-function visibleSubjects() {
-  return subjectButtons.filter((btn) => !btn.hidden);
-}
-function lensText(subject) {
-  return examLens === 'neet-pg'
-    ? `NEET-PG lens: approach ${subject} through single-best-answer practice, then read the explanation back into the concept.`
-    : `INI-CET lens: approach ${subject} through concept-linked practice, then capture what you missed in your own note for due review.`;
-}
-function selectSubject(name, focusButton = false) {
-  const btn = subjectButtons.find((b) => b.dataset.subject === name);
-  if (!btn) return;
-  selectedSubject = name;
-  exploredSubjects.add(name);
-  subjectButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.subject === name)));
-  const index = subjectButtons.indexOf(btn);
-  const phaseEl = document.getElementById('exp-subject-phase');
-  const nameEl = document.getElementById('exp-subject-name');
-  const focusEl = document.getElementById('exp-subject-focus');
-  const lensEl = document.getElementById('exp-lens-text');
-  if (phaseEl) phaseEl.textContent = `${PHASE_LABEL[btn.dataset.phase]} · ${index + 1} of 19`;
-  if (nameEl) nameEl.textContent = name;
-  if (focusEl) focusEl.textContent = SUBJECT_FOCUS[name] || '';
-  if (lensEl) lensEl.textContent = lensText(name);
-  if (exploredEl) exploredEl.textContent = `Explored ${exploredSubjects.size} of 19 subjects`;
-  if (focusButton) btn.focus();
-}
-function applySubjectFilter() {
-  const query = (subjectSearch?.value || '').trim().toLowerCase();
-  for (const btn of subjectButtons) {
-    const phaseOk = phaseFilter === 'all' || btn.dataset.phase === phaseFilter;
-    const queryOk = !query || btn.dataset.subject.toLowerCase().includes(query);
-    btn.hidden = !(phaseOk && queryOk);
-  }
-  if (subjectEmpty) subjectEmpty.hidden = visibleSubjects().length > 0;
-}
-subjectButtons.forEach((btn) => btn.addEventListener('click', () => selectSubject(btn.dataset.subject)));
-document.querySelectorAll('[data-phase-filter]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    phaseFilter = btn.dataset.phaseFilter;
-    document.querySelectorAll('[data-phase-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    applySubjectFilter();
-  });
-});
-if (subjectSearch) subjectSearch.addEventListener('input', applySubjectFilter);
-document.querySelectorAll('[data-lens]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    examLens = btn.dataset.lens;
-    document.querySelectorAll('[data-lens]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    const lensEl = document.getElementById('exp-lens-text');
-    if (lensEl) lensEl.textContent = lensText(selectedSubject);
-  });
-});
-function stepSubject(delta) {
-  const visible = visibleSubjects();
-  const pool = visible.length ? visible : subjectButtons;
-  const current = pool.findIndex((b) => b.dataset.subject === selectedSubject);
-  const next = pool[(current + delta + pool.length) % pool.length];
-  selectSubject(next.dataset.subject, true);
-}
-const subjectPrev = document.getElementById('exp-subject-prev');
-const subjectNext = document.getElementById('exp-subject-next');
-if (subjectPrev) subjectPrev.addEventListener('click', () => stepSubject(-1));
-if (subjectNext) subjectNext.addEventListener('click', () => stepSubject(1));
-if (subjectGrid) {
-  subjectGrid.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') { event.preventDefault(); stepSubject(1); }
-    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { event.preventDefault(); stepSubject(-1); }
-    else if (event.key === 'Home') { event.preventDefault(); const v = visibleSubjects(); if (v[0]) selectSubject(v[0].dataset.subject, true); }
-    else if (event.key === 'End') { event.preventDefault(); const v = visibleSubjects(); if (v.length) selectSubject(v[v.length - 1].dataset.subject, true); }
-  });
-}
-if (subjectButtons.length) selectSubject('Anatomy');
-
-/* ---------- Visitor Practice 5: reviewed, published pool only ----------
-   No fallback questions exist on this page. If the published pool has
-   fewer than five questions (or cannot be reached), the missing slots are
-   shown empty and honest. */
-const PRACTICE_URL = 'https://api.medretica.com/functions/v1/content-api/public/visitor-practice';
-const PRACTICE_SLOTS = 5;
-const practiceBody = document.getElementById('exp-practice-body');
-const practiceProgress = document.getElementById('exp-practice-progress');
-const practiceBar = document.getElementById('exp-practice-bar');
-const practiceBack = document.getElementById('exp-practice-back');
-const practiceNext = document.getElementById('exp-practice-next');
-const practiceShuffle = document.getElementById('exp-practice-shuffle');
-let practiceQuestions = [];
-let practiceIndex = 0;
-let practiceAnswers = new Map();
-let practiceSummary = false;
-let practiceFailed = false;
-
-function validPracticeQuestion(q) {
-  return q && typeof q.stem === 'string' && q.stem.trim()
-    && Array.isArray(q.options) && q.options.length >= 2
-    && q.options.every((o) => o && typeof o.optionId === 'string' && typeof o.text === 'string' && o.text.trim())
-    && q.options.some((o) => o.optionId === q.answerOptionId)
-    && typeof q.explanation === 'string' && q.explanation.trim();
-}
-function provenanceLabel(q) {
-  const kind = q.provenance?.kind;
-  const label = { recalled_pyq: 'Recalled PYQ', licensed_pyq: 'Licensed PYQ', original: 'Original', ai_generated: 'AI-generated original' }[kind];
-  if (!label) return 'Reviewed pool';
-  const parts = [label];
-  if (q.provenance.exam) parts.push(q.provenance.exam);
-  if (q.provenance.year) parts.push(String(q.provenance.year));
-  return parts.join(' · ');
-}
-function emptySlots(count, message) {
-  const wrap = document.createElement('div');
-  const note = document.createElement('p');
-  note.className = 'exp-copy';
-  note.textContent = message;
-  wrap.append(note);
-  const slots = document.createElement('div');
-  slots.className = 'exp-empty-slots';
-  for (let i = 0; i < count; i += 1) {
-    const slot = document.createElement('div');
-    slot.className = 'exp-empty-slot';
-    slot.textContent = 'Empty slot — awaiting reviewed, published questions';
-    slots.append(slot);
-  }
-  wrap.append(slots);
-  return wrap;
-}
-function renderPractice() {
-  if (!practiceBody) return;
-  practiceBody.replaceChildren();
-  const total = practiceQuestions.length;
-  if (practiceBar) practiceBar.style.width = `${total ? Math.round((practiceAnswers.size / PRACTICE_SLOTS) * 100) : 0}%`;
-  if (practiceBack) practiceBack.disabled = practiceIndex === 0 && !practiceSummary;
-  if (practiceNext) practiceNext.disabled = total === 0 || practiceSummary;
-
-  if (total === 0) {
-    if (practiceProgress) practiceProgress.textContent = 'Practice 5 · 0 of 5 slots filled';
-    practiceBody.append(emptySlots(PRACTICE_SLOTS, practiceFailed
-      ? 'The reviewed pool could not be reached just now, so these slots stay empty rather than showing anything unreviewed. Try Shuffle to check again.'
-      : 'The reviewed visitor pool is still building: no published questions are available yet, so all five slots are honestly empty.'));
-    return;
-  }
-
-  if (practiceSummary) {
-    const correct = practiceQuestions.filter((q, i) => practiceAnswers.get(i) === q.answerOptionId).length;
-    if (practiceProgress) practiceProgress.textContent = `Practice 5 · Set complete (${total} of 5 slots filled)`;
-    const heading = document.createElement('h3');
-    heading.textContent = `You answered ${correct} of ${total} correctly in this set.`;
-    const note = document.createElement('p');
-    note.className = 'exp-copy';
-    note.textContent = 'That is practice feedback only — not a rank, not a mastery score, and nothing was saved. Shuffle for another set from the reviewed pool, or open the workspace to keep going.';
-    const cta = document.createElement('a');
-    cta.href = '/web/account.html';
-    cta.className = 'exp-cta';
-    cta.textContent = 'Open learning workspace →';
-    practiceBody.append(heading, note, cta);
-    if (total < PRACTICE_SLOTS) {
-      practiceBody.append(emptySlots(PRACTICE_SLOTS - total, `The reviewed pool is still building: ${total} of 5 slots filled in this set.`));
+    var picked = answers[idx];
+    var meta = '<div class="vp-meta"><span>' + esc(q.subject) + '</span><span>' + esc(q.source) + '</span>' +
+      '<span>Published to learners</span>' + '</div>';
+    var opts = q.options.map(function(opt, i){
+      var cls = 'vp-opt', mark = '';
+      if (picked !== null){
+        if (i === q.answer){ cls += ' correct'; mark = '<span class="mark">Correct</span>'; }
+        else if (i === picked){ cls += ' wrong'; mark = '<span class="mark">Your answer</span>'; }
+        else cls += ' dim';
+        if (i === picked && i === q.answer) mark = '<span class="mark">Your answer · Correct</span>';
+      }
+      return '<button type="button" class="' + cls + '" data-opt="' + i + '"' +
+        (picked !== null ? ' disabled' : '') +
+        ' aria-label="Option ' + KEYS[i] + ': ' + esc(opt) + '">' +
+        '<span class="key" aria-hidden="true">' + KEYS[i] + '</span><span>' + esc(opt) + '</span>' + mark + '</button>';
+    }).join('');
+    var feedback = '';
+    if (picked !== null){
+      var right = picked === q.answer;
+      feedback = '<div class="vp-feedback' + (right ? '' : ' bad') + '">' +
+        '<h3>' + (right ? 'Correct — recorded.' : 'Not quite — recorded.') + '</h3>' +
+        '<p>Your recorded answer: <strong>' + KEYS[picked] + ' · ' + esc(q.options[picked]) + '</strong>' +
+        (right ? '.' : ' &nbsp;·&nbsp; Correct answer: <strong>' + KEYS[q.answer] + ' · ' + esc(q.options[q.answer]) + '</strong>.') + '</p>' +
+        '<p>' + esc(q.explanation) + '</p>' +
+        '<p><span class="concept">Concept: ' + esc(q.concept) + '.</span> In Medretica this same concept ' +
+        'links the question, its explanation, your private note and the due review that brings it back.</p></div>';
     }
-    return;
-  }
-
-  const q = practiceQuestions[practiceIndex];
-  const chosen = practiceAnswers.get(practiceIndex);
-  if (practiceProgress) {
-    practiceProgress.textContent = total < PRACTICE_SLOTS
-      ? `Question ${practiceIndex + 1} of ${total} available · ${total} of 5 slots filled`
-      : `Question ${practiceIndex + 1} of 5`;
-  }
-  const tags = document.createElement('div');
-  tags.className = 'exp-practice-tags';
-  for (const text of [q.subject, q.concept, provenanceLabel(q)].filter(Boolean)) {
-    const tag = document.createElement('span');
-    tag.className = 'exp-tag';
-    tag.textContent = text;
-    tags.append(tag);
-  }
-  const stem = document.createElement('p');
-  stem.className = 'exp-practice-stem';
-  stem.textContent = q.stem;
-  const options = document.createElement('div');
-  options.className = 'exp-practice-options';
-  options.setAttribute('role', 'group');
-  options.setAttribute('aria-label', 'Answer options');
-  for (const option of q.options) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'exp-practice-option';
-    btn.textContent = option.text;
-    if (chosen) {
-      btn.disabled = true;
-      if (option.optionId === q.answerOptionId) btn.classList.add('exp-option-correct');
-      else if (option.optionId === chosen) btn.classList.add('exp-option-incorrect');
-    }
-    btn.addEventListener('click', () => {
-      if (practiceAnswers.has(practiceIndex)) return;
-      practiceAnswers.set(practiceIndex, option.optionId);
-      renderPractice();
+    body.innerHTML = meta +
+      '<p class="vp-q" tabindex="-1">' + esc(q.stem) + '</p>' +
+      '<div class="vp-opts" role="group" aria-label="Answer options">' + opts + '</div>' + feedback;
+    nextBtn.disabled = picked === null;
+    Array.prototype.forEach.call(body.querySelectorAll('.vp-opt'), function(btn){
+      btn.addEventListener('click', function(){
+        if (answers[idx] !== null) return;
+        answers[idx] = parseInt(btn.getAttribute('data-opt'), 10);
+        render();
+        nextBtn.focus({ preventScroll: true });
+      });
     });
-    options.append(btn);
   }
-  practiceBody.append(tags, stem, options);
 
-  if (chosen) {
-    const correct = chosen === q.answerOptionId;
-    const feedback = document.createElement('div');
-    feedback.className = correct ? 'exp-feedback exp-feedback-correct' : 'exp-feedback exp-feedback-incorrect';
-    const verdict = document.createElement('p');
-    verdict.className = 'exp-feedback-verdict';
-    verdict.textContent = correct ? 'Correct.' : 'Not quite — the highlighted option is the reviewed key.';
-    const explanation = document.createElement('p');
-    explanation.textContent = q.explanation;
-    feedback.append(verdict, explanation);
-    if (q.concept) {
-      const concept = document.createElement('p');
-      concept.className = 'exp-feedback-concept';
-      concept.textContent = `Concept: ${q.concept}`;
-      feedback.append(concept);
-    }
-    practiceBody.append(feedback);
+  function renderSummary(){
+    progressText.textContent = 'Set complete · ' + TOTAL + ' of ' + TOTAL;
+    progressFill.style.width = '100%';
+    var answered = 0, correct = 0, empty = 0;
+    set.forEach(function(q, i){
+      if (!q){ empty++; return; }
+      if (answers[i] !== null){ answered++; if (answers[i] === q.answer) correct++; }
+    });
+    body.innerHTML =
+      '<div class="vp-summary">' +
+      '<p class="big">' + correct + ' of ' + answered + ' answered correctly</p>' +
+      '<div class="vp-feedback"><h3>That is the set — honestly counted.</h3>' +
+      '<p>' + answered + ' real question' + (answered === 1 ? '' : 's') + ' answered' +
+      (empty ? ', and ' + empty + ' of the ' + TOTAL + ' slots still empty until more questions are published to learners' : '') +
+      '. This is practice activity only — not a rank, not a mastery score, and nothing here is saved to an account.</p>' +
+      '<p>Inside Medretica, each answer stays tied to its concept, your note and a due review.</p></div></div>';
+    nextBtn.textContent = 'Practice again ↺';
+    nextBtn.disabled = false;
   }
-  if (total < PRACTICE_SLOTS && practiceIndex === total - 1) {
-    practiceBody.append(emptySlots(PRACTICE_SLOTS - total, `The reviewed pool is still building: ${total} of 5 slots filled. The remaining slots stay empty until more questions are reviewed and published.`));
+
+  nextBtn.addEventListener('click', function(){
+    if (idx >= TOTAL){ answers = [null,null,null,null,null]; idx = 0; render(); return; }
+    if (set[idx] && answers[idx] === null) return;
+    idx++; render();
+  });
+  backBtn.addEventListener('click', function(){ if (idx > 0){ idx--; render(); } });
+  function loadPool(shuffle){
+    var url = 'https://api.medretica.com/functions/v1/content-api/public/visitor-practice' + (shuffle ? '?shuffle=' + Date.now() : '');
+    return fetch(url, { headers: { accept: 'application/json' } })
+      .then(function(r){ if (!r.ok) throw new Error('visitor practice ' + r.status); return r.json(); })
+      .then(function(data){
+        VP_POOL = (Array.isArray(data && data.questions) ? data.questions : []).map(function(q){
+          var opts = Array.isArray(q.options) ? q.options : [];
+          var answer = opts.findIndex(function(o){ return o && o.optionId === q.answerOptionId; });
+          var prov = q.provenance || {};
+          var source = [prov.exam, prov.year].filter(Boolean).join(' ') || 'Reviewed pool';
+          return { id:q.questionId, subject:q.subject || 'Medretica', source:source,
+            concept:q.concept || 'Reviewed concept', stem:q.stem,
+            options:opts.map(function(o){ return o.text; }), answer:answer,
+            explanation:q.explanation, quality:5, published:true };
+        }).filter(function(q){ return q.stem && q.options.length >= 2 && q.answer >= 0 && q.explanation; });
+      })
+      .catch(function(){ VP_POOL = []; })
+      .then(function(){ set = pickSet(); answers = [null,null,null,null,null]; idx = 0; render(); });
   }
-  if (practiceNext) practiceNext.textContent = practiceIndex === total - 1 ? 'See summary →' : 'Next →';
-}
-async function loadPractice(shuffle = false) {
-  if (!practiceBody) return;
-  if (practiceShuffle) practiceShuffle.disabled = true;
-  if (practiceProgress) practiceProgress.textContent = 'Loading the reviewed pool…';
-  try {
-    const url = shuffle ? `${PRACTICE_URL}?shuffle=${Date.now()}` : PRACTICE_URL;
-    const response = await fetch(url, { headers: { accept: 'application/json' } });
-    if (!response.ok) throw new Error(`visitor practice ${response.status}`);
-    const data = await response.json();
-    practiceQuestions = (Array.isArray(data?.questions) ? data.questions : [])
-      .filter(validPracticeQuestion).slice(0, PRACTICE_SLOTS);
-    practiceFailed = false;
-  } catch {
-    practiceQuestions = [];
-    practiceFailed = true;
-  } finally {
-    practiceIndex = 0;
-    practiceAnswers = new Map();
-    practiceSummary = false;
-    if (practiceShuffle) practiceShuffle.disabled = false;
-    renderPractice();
-  }
-}
-if (practiceBack) practiceBack.addEventListener('click', () => {
-  if (practiceSummary) { practiceSummary = false; practiceIndex = Math.max(0, practiceQuestions.length - 1); }
-  else practiceIndex = Math.max(0, practiceIndex - 1);
-  renderPractice();
-});
-if (practiceNext) practiceNext.addEventListener('click', () => {
-  if (practiceIndex < practiceQuestions.length - 1) practiceIndex += 1;
-  else practiceSummary = true;
-  renderPractice();
-});
-if (practiceShuffle) practiceShuffle.addEventListener('click', () => loadPractice(true));
-loadPractice();
+  shuffleBtn.addEventListener('click', function(){ loadPool(true); });
+  render();
+  loadPool(false);
+})();
