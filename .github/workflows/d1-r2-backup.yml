@@ -2,8 +2,8 @@ name: D1 content database backup to R2
 
 # Daily backup of the Cloudflare D1 content database (ADR-184): export the whole database as SQL,
 # check it restores into a fresh SQLite file with every table, then upload it to the private R2
-# backup bucket. Encrypted with age when the MLOS_RECOVERY_AGE_RECIPIENT variable is set.
-# Prints table and row counts only; never row contents.
+# backup bucket. Encryption is mandatory; verify stored bytes before publishing the receipt.
+# Prints aggregate counts and static schema names only; never row contents.
 on:
   schedule:
     - cron: '41 20 * * *' # 02:11 IST daily
@@ -18,6 +18,8 @@ concurrency:
 
 jobs:
   backup:
+    # Manual dispatch from a feature branch must never touch the production backup.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -41,35 +43,44 @@ jobs:
       - name: Check configuration
         run: |
           set -euo pipefail
-          for v in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY R2_BUCKET R2_ENDPOINT; do
+          for v in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY R2_BUCKET R2_ENDPOINT MLOS_RECOVERY_AGE_RECIPIENT; do
             [ -n "${!v}" ] || { echo "Missing $v"; exit 1; }
           done
       - name: Export, restore-check and upload
         run: |
           set -euo pipefail
           ts="$(date -u +%Y%m%dT%H%M%SZ)"; day="$(date -u +%Y/%m/%d)"
-          dir="$RUNNER_TEMP/d1-backup"; mkdir -p "$dir"; chmod 700 "$dir"
+          umask 077
+          dir="$(mktemp -d "$RUNNER_TEMP/d1-backup.XXXXXX")"
+          trap 'rm -rf "$dir"' EXIT
           npx -y wrangler@4 d1 export "$D1_NAME" --remote --output "$dir/d1.sql" > /dev/null
-          # Restore check: load into an empty SQLite file and count tables and rows.
-          node --input-type=module -e "
-            import { DatabaseSync } from 'node:sqlite'; import { readFileSync } from 'node:fs';
-            const db = new DatabaseSync(':memory:'); db.exec(readFileSync(process.argv[1], 'utf8'));
-            const t = db.prepare(\"SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%'\").all().map(r => r.name);
-            const rows = t.reduce((a, n) => a + Number(db.prepare('SELECT count(*) AS n FROM \"' + n + '\"').get().n), 0);
-            console.log(JSON.stringify({ tables: t.length, rows }));
-            if (t.length < 86) { console.error('restore check failed: too few tables'); process.exit(1); }
-          " "$dir/d1.sql" | tee "$dir/restore-check.json"
-          gzip -9 "$dir/d1.sql"; file="d1.sql.gz"
-          if [ -n "$MLOS_RECOVERY_AGE_RECIPIENT" ]; then
-            bash ops/r2-backups/install_age.sh
-            "$RUNNER_TEMP/mlos-age/age" -r "$MLOS_RECOVERY_AGE_RECIPIENT" -o "$dir/d1.sql.gz.age" "$dir/d1.sql.gz"
-            rm "$dir/d1.sql.gz"; file="d1.sql.gz.age"
-          fi
+          node ops/r2-backups/verify-d1-restore.mjs "$dir/d1.sql" cloudflare/d1-content/0025_held_draft_reviews.sql "$GITHUB_SHA" | tee "$dir/restore-check.json"
+          gzip -9 "$dir/d1.sql"
+          bash ops/r2-backups/install_age.sh
+          "$RUNNER_TEMP/mlos-age/age" -r "$MLOS_RECOVERY_AGE_RECIPIENT" -o "$dir/d1.sql.gz.age" "$dir/d1.sql.gz"
+          rm "$dir/d1.sql.gz"; file="d1.sql.gz.age"
           (cd "$dir" && sha256sum "$file" > "$file.sha256")
           prefix="d1-content/$day/$ts"
-          for f in "$file" "$file.sha256" restore-check.json; do
+          # Upload only encrypted data and its checksum; the receipt is the completion marker.
+          for f in "$file" "$file.sha256"; do
             aws s3 cp "$dir/$f" "s3://$R2_BUCKET/$prefix/$f" --endpoint-url "$R2_ENDPOINT" --only-show-errors
           done
-          aws s3api head-object --bucket "$R2_BUCKET" --key "$prefix/$file" --endpoint-url "$R2_ENDPOINT" > /dev/null
-          echo "Uploaded $prefix/$file ($(stat -c%s "$dir/$file") bytes)" | tee -a "$GITHUB_STEP_SUMMARY"
-          rm -rf "$dir"
+          mkdir "$dir/verified"
+          for f in "$file" "$file.sha256"; do
+            aws s3 cp "s3://$R2_BUCKET/$prefix/$f" "$dir/verified/$f" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          done
+          cmp -s "$dir/$file.sha256" "$dir/verified/$file.sha256"
+          (cd "$dir/verified" && sha256sum -c "$file.sha256")
+          # Record verification without embedding any private database content.
+          node --input-type=module -e '
+            import {readFileSync,writeFileSync} from "node:fs";
+            const [path, checksum] = process.argv.slice(1);
+            const receipt = JSON.parse(readFileSync(path, "utf8"));
+            const cipherSha256 = readFileSync(checksum, "utf8").split(" ")[0];
+            if (!/^[0-9a-f]{64}$/.test(cipherSha256)) process.exit(1);
+            writeFileSync(path, JSON.stringify({...receipt, encrypted: true, uploadedCipherSha256: cipherSha256, uploadedCipherVerified: true}) + "\n");
+          ' "$dir/restore-check.json" "$dir/$file.sha256"
+          aws s3 cp "$dir/restore-check.json" "s3://$R2_BUCKET/$prefix/restore-check.json" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/$prefix/restore-check.json" "$dir/verified/restore-check.json" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          cmp -s "$dir/restore-check.json" "$dir/verified/restore-check.json"
+          echo "Verified encrypted backup $prefix/$file ($(stat -c%s "$dir/$file") bytes)" | tee -a "$GITHUB_STEP_SUMMARY"
