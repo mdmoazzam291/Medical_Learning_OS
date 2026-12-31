@@ -10,6 +10,11 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-12-31 — Assign all held drafts button in Admin Reviewers (local, not pushed)
+- Owner found no assign-all action in Admin: Reviewers only had Assign questions (preview pool) plus a link to held-review. Added a prominent **Assign all held drafts** button next to Assign questions in Admin › Reviewers, opening a dialog in Admin itself: reviewer selector (defaults to Dr Md Moazzam when present), subject filter (blank = all subjects), due days, Preview count (total/already/remaining by subject), explicit private-review authorisation, then chunked resumable idempotent assign-all reusing the held-review owner routes and snapshot/lock guard. Private only; learners see nothing; existing Assign questions unchanged; no migration.
+- Post-import: question upload previously ended at a summary/receipts with the promote button buried in the release tray. Added an "Imported — next step" panel with counts and two clear actions: **Release to Admin for review — move into Study screens** (existing promote, Admin preview only) and **Make assignable to reviewer — assign all held drafts** (opens Admin › Reviewers assign-all dialog via one-time flag). Manifest import receipt now also links to Admin reviewer assignment / held assign-all. No learner publication.
+- Prepared locally only; no push/merge/deploy/production assignment in this step.
+
 ### 2026-12-31 — Select-all mid-run guard (PR #678 review fix)
 - CodeRabbit flagged that changing subject/reviewer/due controls during a select-all run could redirect later chunks to a reviewer never previewed, because each chunk re-read live controls. Fixed: previewed subject/reviewer/due days are snapshotted and frozen at run start (`web/held-assign-all-run.js`, registered in public surface), every chunk body and receipt is checked against that snapshot, and subject/reviewer/due/authorisation/select-all/preview/assign/filter controls are locked during the run. Regression tests simulate changing every control mid-run and a mismatched-reviewer receipt. Private only; no learner publication, no migration change.
 

@@ -6,6 +6,7 @@
 // overdue work.
 import { statusToken } from './admin-today-view.js';
 import { WORDS } from './recalled-categories-view.js';
+import { snapshotAssignAllRun, assignAllChunkBody, assertAssignAllReceipt } from './held-assign-all-run.js';
 // ADR-254: assign by category (subject, image, guideline-dependent, task type); withdraw, extend or reassign open
 // questions in bulk from a reviewer's card.
 
@@ -190,6 +191,37 @@ function assignDialog(state) {
         : 'Nothing new to assign.' + (pre.skippedSeenKey ? ' ' + pre.skippedSeenKey + ' skipped: the chosen reviewers already saw their key.' : '')) + '</p></div>' : '') + '</dialog>';
 }
 
+// Assign ALL held drafts from Admin › Reviewers (private review only; learners see nothing).
+// Reuses the held-review owner routes and the snapshot/lock guard from held-assign-all-run.js.
+export function heldAssignDialog(state) {
+  const h = state.held || {};
+  const subjects = (state.categories?.subjects || []).map((x) => x.subject);
+  const reviewers = h.reviewers || [];
+  const busy = Boolean(h.busy);
+  const dis = busy ? ' disabled' : '';
+  const pre = h.preview;
+  const totals = h.totals;
+  return '<dialog class="rv-assign rv-desk-drawer" aria-labelledby="rv-held-title" data-rv-held-dialog><div class="rv-desk-drawer-head"><h3 id="rv-held-title">Assign all held drafts</h3><button type="button" class="secondary" data-rv-held-close' + dis + '>Close</button></div>' +
+    '<p class="muted">Assigns every held draft in the filter to one reviewer for private review only. Learners see nothing and nothing is published. Already-assigned drafts stay unchanged; unavailable or withdrawn drafts are skipped and reported.</p>' +
+    (h.message ? '<p role="status" class="rv-message">' + e(h.message) + '</p>' : '') +
+    '<div class="rv-filters" role="group" aria-label="Assign all held drafts">' +
+    '<label>Reviewer <select data-rv-held-reviewer' + dis + '>' + opt('', 'Choose reviewer', h.reviewerId ?? '') +
+      reviewers.map((r) => opt(r.id, r.name, h.reviewerId)).join('') + '</select></label>' +
+    '<label>Subject <select data-rv-held-subject' + dis + '>' + opt('', 'All subjects', h.subject ?? '') +
+      subjects.map((x) => opt(x, x, h.subject)).join('') + '</select></label>' +
+    '<label>Due in <input type="number" min="1" max="30" value="' + e(h.dueDays ?? 7) + '" data-rv-held-due' + dis + '> days</label></div>' +
+    '<p><label class="rv-check"><input type="checkbox" data-rv-held-authorise' + (h.authorise ? ' checked' : '') + dis + '> I authorise this reviewer to see only these held drafts for private review. This does not publish them to learners.</label></p>' +
+    '<p class="rv-assign-row"><button type="button" class="secondary" data-rv-held-preview' + dis + '>' + (busy ? 'Working…' : 'Preview count') + '</button>' +
+    (pre ? ' <button type="button" data-rv-held-assign' + (busy || !h.authorise ? ' disabled' : '') + '>Assign all ' + e(pre.remaining) + ' held drafts</button>' : '') + '</p>' +
+    (pre ? '<div class="rv-desk-plan"><strong>Select-all preview (private review only; learners see nothing)</strong>' +
+      '<p class="rv-preview" role="status">Total held drafts: ' + e(pre.total) + ' · Already assigned to this reviewer: ' + e(pre.alreadyAssigned) +
+      ' · Remaining to assign: ' + e(pre.remaining) + '</p>' +
+      (pre.subjects?.length ? '<ul class="rv-list">' + pre.subjects.map((x) => '<li>' + e(x.subject) + ': ' + e(x.total) + ' held, ' + e(x.alreadyAssigned) + ' already assigned</li>').join('') + '</ul>' : '') + '</div>' : '') +
+    (totals ? '<p class="rv-preview" role="status">Processed ' + e(totals.processed) + ' · Assigned ' + e(totals.assigned) + ' · Unchanged ' + e(totals.unchanged) + ' · Skipped ' + e(totals.skipped) + '.</p>' +
+      (h.skipped?.length ? '<p class="muted">Skipped (first ' + e(h.skipped.length) + '): ' + e(h.skipped.map((x) => x.id + (x.reason ? ' (' + x.reason + ')' : '')).join(', ')) + '</p>' : '') : '') +
+    '</dialog>';
+}
+
 export function reviewersAdminMarkup(state) {
   const list = state.reviewers, o = state.overview;
   if (!list) return '<div class="section-heading"><div><h2>Reviewers</h2></div></div><p class="muted" role="status">Loading reviewers…</p>';
@@ -209,7 +241,7 @@ export function reviewersAdminMarkup(state) {
     : '<h3>Needs you</h3><p class="muted">' + (!p ? 'Could not load the decision count.' : p.needsYou ? e(p.needsYou) + (p.needsYou === 1 ? ' question needs' : ' questions need') + ' an owner decision. Handle flags, guesses and disagreements in Questions.' : 'No questions currently need an owner decision.') + '</p>' +
       '<a class="action-link" href="/web/admin.html#admin-questions">Open Questions →</a>';
   return '<section class="rv-desk"><div class="section-heading"><div><p class="rv-desk-kicker">Content operations</p><h2>Reviewers</h2><p>Founding Reviewers check recalled questions blind. Owner decisions and release stay in Questions.</p></div>' +
-    '<div class="rv-actions"><a class="secondary" href="/web/held-review.html">All uploaded drafts · private review</a> <button type="button" class="secondary" data-rv-add-open>Add reviewer</button> <button type="button" data-rv-assign-open>Assign questions</button></div></div>' +
+    '<div class="rv-actions"><a class="secondary" href="/web/held-review.html">All uploaded drafts · private review</a> <button type="button" class="secondary" data-rv-add-open>Add reviewer</button> <button type="button" class="secondary" data-rv-assign-open>Assign questions</button> <button type="button" data-rv-held-open>Assign all held drafts</button></div></div>' +
     (state.message && !state.assignOpen ? '<p role="status" class="rv-message">' + e(state.message) + '</p>' : '') +
     (state.copyFallback ? '<label class="rv-copy-fallback">Copy this text <textarea readonly rows="4" data-rv-copy-text>' + e(state.copyFallback) + '</textarea></label>' : '') +
     '<div class="rv-desk-views" role="group" aria-label="Review Desk views">' + tab('queue', 'Work queue') + tab('reviewers', 'Reviewers') + '</div>' +
@@ -222,7 +254,7 @@ export function reviewersAdminMarkup(state) {
     '<section id="rv-roster" aria-label="Reviewer roster"' + (view === 'reviewers' ? '' : ' hidden') + '><h3>Reviewer roster <small>· ' + e(list.filter((r) => r.active).length) + ' active</small></h3>' +
     manageMarkup(state.manage, list) + (list.length ? '<ul class="card-grid rv-cards">' + list.map((r) => cardMarkup(r, nextDue)).join('') + '</ul>'
       : '<div class="state-block state-block-empty"><h3>Add your first reviewer</h3><p>Ask them to create a Medretica account, then add them here by email.</p></div>') + '</section>' +
-    assignDialog(state) + addDialog(state) + '</section>';
+    assignDialog(state) + heldAssignDialog(state) + addDialog(state) + '</section>';
 }
 
 function auditMarkup(o, spotOpen = null) {
@@ -239,8 +271,9 @@ async function copy(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
 }
 
-export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview, changeAssignment = null, categories = null, openAssignments = null, changeAssignments = null, cancelInvite = null }) {
-  let state = { reviewers: null, overview: null, invites: [], message: '', busy: false, preview: null, dueDays: 7, addOpen: false, addError: '', addNotFound: false, draft: {}, copyFallback: '', filter: {}, categories: null, manage: null, view: 'queue', queue: 'needs', overdueItem: null, assignOpen: false, spotOpen: null };
+export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview, changeAssignment = null, categories = null, openAssignments = null, changeAssignments = null, cancelInvite = null, heldReviewers = null, heldAssignPreview = null, heldAssignAllChunk = null }) {
+  let state = { reviewers: null, overview: null, invites: [], message: '', busy: false, preview: null, dueDays: 7, addOpen: false, addError: '', addNotFound: false, draft: {}, copyFallback: '', filter: {}, categories: null, manage: null, view: 'queue', queue: 'needs', overdueItem: null, assignOpen: false, spotOpen: null,
+    held: { open: false, reviewers: [], reviewerId: '', subject: '', dueDays: 7, authorise: false, preview: null, previewKey: '', busy: false, message: '', totals: null, skipped: [], resumeAfter: '' } };
   let assignmentRevision = 0, assignmentOpener = null, disposed = false, rosterEpoch = 0, manageEpoch = 0;
   const invalidate = () => { assignmentRevision += 1; state.preview = null; };
   const clearPreviewControls = () => {
@@ -270,7 +303,8 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
   }
   const focusAttrs = ['data-rv-view', 'data-rv-queue', 'data-rv-overdue-item', 'data-rv-filter', 'data-rv-due', 'data-rv-limit',
     'data-rv-to-pick', 'data-rv-preview', 'data-rv-assign', 'data-rv-manage', 'data-rv-mfilter', 'data-rv-mpick', 'data-rv-mall',
-    'data-rv-assign-to', 'data-rv-assign-open', 'data-rv-assign-close'];
+    'data-rv-assign-to', 'data-rv-assign-open', 'data-rv-assign-close',
+    'data-rv-held-open', 'data-rv-held-close', 'data-rv-held-reviewer', 'data-rv-held-subject', 'data-rv-held-due', 'data-rv-held-authorise', 'data-rv-held-preview', 'data-rv-held-assign'];
   const findControl = (attr, value) => Array.from(root.querySelectorAll?.((attr === 'data-rv-due' ? 'input[data-rv-due]' : '[' + attr + ']')) ?? []).find((node) => node.getAttribute(attr) === value);
   const render = (target = null) => {
     if (disposed) return;
@@ -289,6 +323,11 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
       if (typeof dialog.showModal === 'function') dialog.showModal();
       else dialog.open = true;
       dialog.scrollTop = scroll;
+    }
+    const heldDialogEl = root.querySelector('[data-rv-held-dialog]');
+    if (state.held.open && heldDialogEl) {
+      if (typeof heldDialogEl.showModal === 'function') heldDialogEl.showModal();
+      else heldDialogEl.open = true;
     }
     if (state.addOpen) root.querySelector('[' + focused + ']')?.focus();
     else if (target) target()?.focus({ preventScroll: true });
@@ -383,6 +422,78 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
       render();
     }
   }
+  const heldInvalidate = () => { state.held.preview = null; state.held.previewKey = ''; state.held.resumeAfter = ''; state.held.totals = null; state.held.skipped = []; };
+  async function openHeld() {
+    if (state.held.busy) return;
+    state.held.open = true; state.held.message = '';
+    render(() => root.querySelector('[data-rv-held-close]'));
+    if (!heldReviewers) { state.held.message = 'Held assignment is not available here.'; return render(); }
+    try {
+      const r = await heldReviewers();
+      if (disposed || !state.held.open) return;
+      state.held.reviewers = Array.isArray(r?.items) ? r.items : [];
+      if (!state.held.reviewerId) {
+        const self = state.held.reviewers.find((x) => /moazzam/i.test(x.name || ''));
+        if (self) state.held.reviewerId = self.id;
+      }
+      if (!state.held.reviewers.length) state.held.message = 'No active, agreed reviewers available for held drafts.';
+    } catch (err) {
+      if (!disposed) state.held.message = 'Could not load held reviewers: ' + (err?.code || err?.message || 'error');
+    }
+    render();
+  }
+  async function previewHeld() {
+    const h = state.held;
+    if (h.busy || !heldAssignPreview) return;
+    if (!h.reviewerId) { h.message = 'Choose a reviewer first.'; return render(); }
+    h.busy = true; h.message = ''; render();
+    try {
+      const subject = h.subject || null;
+      const r = await heldAssignPreview({ subject, reviewerId: h.reviewerId });
+      if (r.contractId !== 'held-owner-assign-preview-v1' || r.privateOnly !== true || r.publishesToLearners !== false) throw Error('Preview receipt mismatch');
+      h.preview = r;
+      h.previewKey = JSON.stringify([r.subject, r.reviewerId, Number(h.dueDays)]);
+      h.resumeAfter = ''; h.totals = null; h.skipped = [];
+      h.message = 'Preview ready. Tick authorisation, then assign all.';
+    } catch (err) { h.message = 'Could not preview: ' + (err?.code || err?.message || 'error'); }
+    h.busy = false;
+    render(() => root.querySelector(h.preview ? '[data-rv-held-authorise]' : '[data-rv-held-preview]'));
+  }
+  async function assignAllHeld() {
+    const h = state.held;
+    if (h.busy || !heldAssignAllChunk || !h.preview || !h.authorise) return;
+    let run;
+    try { run = snapshotAssignAllRun({ subject: h.subject || null, reviewerId: h.reviewerId, dueDays: h.dueDays, previewKey: h.previewKey }); }
+    catch (err) { h.message = err.message; return render(); }
+    h.busy = true; h.message = 'Assigning private held drafts…';
+    const totals = { processed: 0, assigned: 0, unchanged: 0, skipped: 0 };
+    const skipped = [];
+    h.totals = totals; h.skipped = skipped;
+    render();
+    try {
+      let after = h.resumeAfter || '';
+      for (;;) {
+        const r = await heldAssignAllChunk(assignAllChunkBody(run, after));
+        assertAssignAllReceipt(run, r);
+        totals.processed += r.processed; totals.assigned += r.assigned; totals.unchanged += r.unchanged; totals.skipped += r.skipped;
+        skipped.push(...(r.skippedItems || []));
+        h.skipped = skipped.slice(0, 25);
+        h.resumeAfter = r.next || '';
+        h.message = 'Assigning private held drafts… processed ' + totals.processed + ', assigned ' + totals.assigned + ', unchanged ' + totals.unchanged + ', skipped ' + totals.skipped + '.';
+        render();
+        if (r.done) break;
+        if (!r.next || r.next === after) throw Error('Assign-all cursor did not advance; reconcile before repeating');
+        after = r.next;
+        if (disposed) return;
+      }
+      h.resumeAfter = ''; h.authorise = false; h.preview = null; h.previewKey = '';
+      h.message = 'Assign-all finished. Assigned ' + totals.assigned + ', unchanged ' + totals.unchanged + ', skipped ' + totals.skipped + '. Learners see nothing.';
+    } catch (err) {
+      h.message = 'Assign-all stopped after processed ' + totals.processed + '. Press assign all again to resume safely; already assigned drafts stay unchanged. ' + (err?.code || err?.message || '');
+    }
+    h.busy = false;
+    render(() => root.querySelector('[data-rv-held-preview]'));
+  }
   const click = async (ev) => {
     const v = ev.target.closest('[data-rv-view]');
     if (v) { state.view = v.getAttribute('data-rv-view'); return render(); }
@@ -403,6 +514,10 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     const ao = ev.target.closest('[data-rv-assign-open]');
     if (ao) return openAssign(ao);
     if (ev.target.closest('[data-rv-assign-close]')) return closeAssign();
+    if (ev.target.closest('[data-rv-held-open]')) return openHeld();
+    if (ev.target.closest('[data-rv-held-close]')) { if (!state.held.busy) { state.held.open = false; return render(() => root.querySelector('[data-rv-held-open]')); } return; }
+    if (ev.target.closest('[data-rv-held-preview]')) return previewHeld();
+    if (ev.target.closest('[data-rv-held-assign]')) return assignAllHeld();
     if (ev.target.closest('[data-rv-add-open]')) { state = { ...state, ...closeAdd(), addOpen: true }; return render(); }
     if (ev.target.closest('[data-rv-add-cancel]')) { state = { ...state, ...closeAdd() }; return render(); }
     if (ev.target.closest('[data-rv-add]')) { ev.preventDefault(); return addReviewer(); }
@@ -508,6 +623,10 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     }
   };
   const change = (ev) => {
+    if (ev.target.closest('[data-rv-held-reviewer]')) { if (!state.held.busy) { state.held.reviewerId = ev.target.value; heldInvalidate(); return render(); } return; }
+    if (ev.target.closest('[data-rv-held-subject]')) { if (!state.held.busy) { state.held.subject = ev.target.value; heldInvalidate(); return render(); } return; }
+    if (ev.target.closest('[data-rv-held-due]')) { if (!state.held.busy) { const d = Math.round(Number(ev.target.value)); state.held.dueDays = Math.min(30, Math.max(1, d || 7)); heldInvalidate(); return render(); } return; }
+    if (ev.target.closest('[data-rv-held-authorise]')) { if (!state.held.busy) { state.held.authorise = Boolean(ev.target.checked); return render(); } return; }
     if (ev.target.closest('[data-rv-due]')) { state.dueDays = dueDays(); return clearPreviewControls(); }
     const fl = ev.target.closest('[data-rv-filter]');
     if (fl) { const k = fl.getAttribute('data-rv-filter'); state.filter = { ...state.filter, [k]: fl.type === 'checkbox' ? fl.checked : fl.value }; invalidate(); return render(); }
@@ -536,6 +655,7 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
   // Typing keeps the draft; editing the email clears an old error so it never sits under a corrected address.
   const cancel = (ev) => {
     if (ev.target.hasAttribute?.('data-rv-assign-dialog')) { ev.preventDefault(); closeAssign(); }
+    if (ev.target.hasAttribute?.('data-rv-held-dialog')) { ev.preventDefault(); if (!state.held.busy) { state.held.open = false; render(() => root.querySelector('[data-rv-held-open]')); } }
   };
   const input = (ev) => {
     if (ev.target.closest('[data-rv-assign-dialog]') && ev.target.matches?.('[data-rv-due],[data-rv-limit]')) {
@@ -554,5 +674,12 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
   root.addEventListener('click', click); root.addEventListener('submit', submit); root.addEventListener('keydown', keydown); root.addEventListener('change', change); root.addEventListener('input', input); root.addEventListener('toggle', toggle, true);
   root.addEventListener('cancel', cancel, true);
   render(); load('');
+  // Post-import handoff: "Make assignable to reviewer" sets this flag before navigating here.
+  try {
+    if (sessionStorage.getItem('mlos-open-held-assign') === '1') {
+      sessionStorage.removeItem('mlos-open-held-assign');
+      openHeld();
+    }
+  } catch {}
   return () => { disposed = true; rosterEpoch += 1; manageEpoch += 1; root.removeEventListener('cancel', cancel, true); root.removeEventListener('click', click); root.removeEventListener('submit', submit); root.removeEventListener('keydown', keydown); root.removeEventListener('change', change); root.removeEventListener('input', input); root.removeEventListener('toggle', toggle, true); };
 }

@@ -82,6 +82,12 @@ export function pilotMarkup(state) {
     (state.images ? '<label>Upload images (select whole unzipped folders; only needed IMG-… files are sent) <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-rq-images multiple></label>' +
       '<p>Images: ' + e(state.images.uploaded) + ' of ' + e(state.images.referenced) + ' uploaded' + (state.images.missing?.length ? ' · missing: ' + e(state.images.missing.slice(0, 5).map((p) => p.replace('assets/', '')).join(', ')) + (state.images.missing.length > 5 ? '…' : '') : '') + '</p>' : '') +
     '<p role="status">' + e(state.message || '') + '</p>' +
+    (state.lastImport ? '<section class="rq-import-next" aria-label="Next steps after import"><h4>Imported — next step</h4>' +
+      '<p>' + e(state.lastImport.inserted) + ' inserted · ' + e(state.lastImport.unchanged) + ' unchanged · ' + e(state.lastImport.reconciled) + ' reconciled. ' +
+      'Questions are in Admin staging only; learners see nothing. Release them to Admin for further action:</p>' +
+      '<p><button type="button" data-rq-promote>Release to Admin for review — move into Study screens</button> ' +
+      '<button type="button" class="secondary" data-rq-held-assign-open>Make assignable to reviewer — assign all held drafts</button></p>' +
+      '<p class="muted">Study screens = Admin preview only. Assign all held drafts opens Admin › Reviewers with the assign-all dialog; private review only, nothing published to learners.</p></section>' : '') +
     (state.importReceipts?.length ? '<details><summary>Import receipts (' + e(state.importReceipts.length) + ')</summary><ul>' + state.importReceipts.map(r => '<li>' + e(r.file) + ' · ' + e(r.id) + ' · ' + e(r.status) + (r.reason ? ' · ' + e(r.reason) : '') + '</li>').join('') + '</ul></details>' : '') +
     (subjects.length ? '<p>' + subjects.map((s) => '<button type="button" class="link-button" data-rq-subject="' + e(s.subject) + '">' + e(s.subject) + '</button> (' + e(s.eligible) + ' of ' + e(s.total) + ' in practice)').join(' · ') + '</p>' : '<p>No questions uploaded yet.</p>') +
     (state.subject ? '<label><input type="checkbox" data-rq-all' + (state.showAll ? ' checked' : '') + '> Include questions held out of practice</label>' : '') +
@@ -180,10 +186,16 @@ export function mountRecalledPilot({ root, load, stage, uploadImage = null, imag
       countReceipts(err?.body);
       state.message = summary() + ' Stopped: ' + (err?.code || err?.message || 'error') + '. Reconcile the exact original file before retrying; do not overwrite existing records.';
     }
+    state.lastImport = { inserted, unchanged, reconciled };
     state.busy = false;
     await refresh();
   }
   const click = (ev) => {
+    if (ev.target.closest('[data-rq-held-assign-open]')) {
+      try { sessionStorage.setItem('mlos-open-held-assign', '1'); } catch {}
+      location.href = '/web/admin.html#admin-reviewers';
+      return;
+    }
     const s = ev.target.closest('[data-rq-subject]'); if (s) return pickSubject(s.getAttribute('data-rq-subject'));
     const c = ev.target.closest('[data-rq-choose]'); if (c && canPracticeInPilot(state.question) && state.confidence && !state.choice) { state.choice = c.getAttribute('data-rq-choose'); return render(); }
     if (ev.target.closest('[data-rq-next]')) return next();
