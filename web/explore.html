@@ -32,50 +32,56 @@
     <div class="exp-vignette" aria-hidden="true"></div>
     <a href="#main-title" class="exp-skip">Skip to content</a>
 
-    <div class="exp-rail" aria-hidden="true">
-      <div class="exp-rail-track"><div class="exp-rail-fill" id="exp-rail-fill"></div></div>
-      <span class="exp-rail-label" id="exp-rail-label">Start</span>
-      <span class="exp-rail-pct" id="exp-rail-pct">0%</span>
-    </div>
+    <nav class="exp-rail" aria-label="Explore sections">
+      <a href="#top" data-rail="Start"><span>Start</span><i aria-hidden="true"></i></a>
+      <a href="#study" data-rail="Study"><span>Study</span><i aria-hidden="true"></i></a>
+      <a href="#notes" data-rail="Notes"><span>Notes</span><i aria-hidden="true"></i></a>
+      <a href="#progress" data-rail="Progress"><span>Progress</span><i aria-hidden="true"></i></a>
+      <a href="#subjects" data-rail="Atlas"><span>Atlas</span><i aria-hidden="true"></i></a>
+      <a href="#modules" data-rail="Modules"><span>Modules</span><i aria-hidden="true"></i></a>
+      <a href="#beta" data-rail="Free beta"><span>Free beta</span><i aria-hidden="true"></i></a>
+    </nav>
+    <button type="button" id="exp-motion-btn" class="exp-pill-btn exp-motion-float" aria-pressed="false">Pause motion</button>
 
     <header class="exp-header" id="exp-header">
       <a href="/" class="exp-brand" aria-label="Medretica Home">
-        <img src="/web/icon-192.png" alt="" width="32" height="32" class="exp-brand-icon">
-        <span>Medretica</span>
+        <img src="/web/icon-192.png" alt="" width="38" height="38" class="exp-brand-icon">
+        <span class="exp-brand-text"><strong>Medretica</strong><small>Explore · Beta</small></span>
       </a>
       <nav aria-label="Page sections" class="exp-nav">
-        <a href="#subjects">Subjects</a>
-        <a href="#practice">Practice 5</a>
+        <a href="#study">Study</a>
+        <a href="#notes">Notes</a>
+        <a href="#progress">Progress</a>
+        <a href="#subjects">Atlas</a>
         <a href="#modules">Modules</a>
-        <a href="#atlas">How it connects</a>
-        <a href="#beta">Free beta</a>
-        <a href="#faq">Questions</a>
+        <a href="#beta">Honest beta</a>
       </nav>
       <div class="exp-header-actions">
-        <button type="button" id="exp-motion-btn" class="exp-pill-btn" aria-pressed="false">Pause motion</button>
-        <a href="/web/account.html" class="exp-cta exp-cta-sm">Open workspace</a>
+        <a href="/web/account.html" class="exp-cta exp-cta-sm exp-open-pill">Open Medretica <span aria-hidden="true">↗</span></a>
       </div>
     </header>
 
     <main id="top" class="exp-main">
       <section class="exp-hero" data-chapter="Start" aria-labelledby="main-title">
-        <p class="exp-eyebrow"><span class="exp-dot" aria-hidden="true"></span>Medretica · Free beta</p>
-        <p id="exp-reduce-badge" class="exp-eyebrow exp-eyebrow-warn" hidden>Animations are paused to respect your motion setting</p>
-        <h1 id="main-title" tabindex="-1" class="exp-h1">Explore<br><span class="exp-grad">Medretica</span></h1>
-        <p class="exp-lede">An <strong>integrated medical learning platform</strong> for medical education and exam preparation — bringing <strong>study, practice, personal notes, revision and progress</strong> into one connected workspace.</p>
-        <div class="exp-chips" aria-label="What Medretica connects">
-          <span class="exp-chip exp-tilt-l">Study</span>
-          <span class="exp-chip exp-tilt-r">Practice</span>
-          <span class="exp-chip exp-tilt-l">Notes</span>
-          <span class="exp-chip exp-tilt-r">Revision</span>
-          <span class="exp-chip exp-tilt-l">Progress</span>
-          <span class="exp-chip exp-chip-amber exp-tilt-r">Revision &gt; doomscrolling</span>
-        </div>
+        <p class="exp-eyebrow exp-hero-eyebrow"><span aria-hidden="true">—</span> Explore Medretica · Free beta <span aria-hidden="true">—</span></p>
+        <p id="exp-reduce-badge" class="exp-sr-only" hidden>Animations are paused to respect your motion setting. A still frame is shown.</p>
+        <h1 id="main-title" tabindex="-1" class="exp-h1">Medical learning,<br><span class="exp-grad">connected.</span></h1>
+        <p class="exp-lede">An <strong>integrated medical learning platform</strong> for medical students and graduates preparing for <strong>NEET-PG and INI-CET</strong> — bringing <strong>study, practice, personal notes, revision and progress</strong> into one connected workspace.</p>
         <div class="exp-cta-row">
-          <a href="/web/account.html" class="exp-cta exp-magnetic">Open learning workspace <span aria-hidden="true">→</span></a>
-          <a href="#study" class="exp-secondary exp-magnetic">See how it connects ↓</a>
+          <a href="/web/account.html" class="exp-cta exp-magnetic">Start free beta — ₹0</a>
+          <a href="#subjects" class="exp-secondary exp-magnetic">See how it connects ↓</a>
         </div>
-        <p class="exp-hero-note">Free beta · INR 0 · No AutoPay mandate · Reviewed pool only</p>
+        <p class="exp-hero-note">No AutoPay mandate · Reviewed pool only · No rank guarantee</p>
+        <div class="exp-chips" aria-label="What Medretica connects">
+          <span class="exp-chip"><span aria-hidden="true">○</span> Study</span>
+          <span class="exp-chip"><span aria-hidden="true">✓</span> Practice</span>
+          <span class="exp-chip exp-chip-amber"><span aria-hidden="true">▢</span> Notes</span>
+          <span class="exp-chip"><span aria-hidden="true">↻</span> Revision</span>
+          <span class="exp-chip"><span aria-hidden="true">↗</span> Progress</span>
+        </div>
+        <p class="exp-doom-pill">Revision &gt; doomscrolling</p>
+        <p class="exp-hero-kicker">One concept · Every area connected</p>
+        <a href="#subjects" class="exp-scroll-cue">Scroll<span aria-hidden="true"></span></a>
       </section>
 
       <div class="exp-marquee" aria-hidden="true">
