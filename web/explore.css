@@ -472,7 +472,7 @@ input:focus-visible { outline: 3px solid var(--exp-amber); outline-offset: 3px; 
 }
 
 /* ---------- Match v2.1 Final hero: centred, dense orb, rail ---------- */
-:root { --exp-lime: #d9f99d; --exp-lime-2: #ecfccb; }
+:root { --exp-lime: rgb(217,249,157); --exp-lime-2: rgb(236,252,203); }
 body { background: radial-gradient(90% 60% at 85% 0%, rgba(255,180,84,.28), transparent 55%), radial-gradient(80% 70% at 50% 45%, rgba(45,212,191,.22), transparent 65%), linear-gradient(180deg,var(--exp-bg-2),#07110d 55%,var(--exp-bg)); }
 .exp-root::before { content:""; position:fixed; inset:0; pointer-events:none; background-image: linear-gradient(rgba(140,230,190,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(140,230,190,.055) 1px, transparent 1px); background-size:72px 72px; mask-image: radial-gradient(90% 80% at 50% 40%, #000 30%, transparent 100%); }
 .exp-vignette { background: radial-gradient(120% 75% at 50% 38%, transparent 52%, rgba(3,8,6,.5) 100%); }
