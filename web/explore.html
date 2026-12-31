@@ -44,9 +44,10 @@
         <span>Medretica</span>
       </a>
       <nav aria-label="Page sections" class="exp-nav">
-        <a href="#study">Study</a>
+        <a href="#subjects">Subjects</a>
+        <a href="#practice">Practice 5</a>
+        <a href="#modules">Modules</a>
         <a href="#atlas">How it connects</a>
-        <a href="#flow">How it works</a>
         <a href="#beta">Free beta</a>
         <a href="#faq">Questions</a>
       </nav>
@@ -83,6 +84,114 @@
           <span>Study</span><span>✦</span><span>Practice</span><span>✦</span><span>Notes</span><span>✦</span><span>Revision</span><span>✦</span><span>Progress</span><span>✦</span><span>One workspace</span><span>✦</span>
         </div>
       </div>
+
+      <section id="subjects" class="exp-section exp-wash-violet" data-chapter="Subjects" aria-labelledby="subjects-title">
+        <p class="exp-eyebrow">Subject atlas · 19 MBBS subjects</p>
+        <h2 id="subjects-title" class="exp-h2">Every subject. <span class="exp-grad">One connected path.</span></h2>
+        <p class="exp-copy">Tap a subject to light up the same path every time: <strong>Concept → Question → Explanation → Your note → Due review</strong>. The atlas shows how Medretica connects a subject — it is not a count of questions available in it.</p>
+        <div class="exp-atlas-tools">
+          <div class="exp-filter-row" role="group" aria-label="Filter subjects by phase">
+            <button type="button" class="exp-filter-btn" data-phase-filter="all" aria-pressed="true">All <span class="exp-count">19</span></button>
+            <button type="button" class="exp-filter-btn" data-phase-filter="pre-clinical" aria-pressed="false">Pre-clinical <span class="exp-count">3</span></button>
+            <button type="button" class="exp-filter-btn" data-phase-filter="para-clinical" aria-pressed="false">Para-clinical <span class="exp-count">5</span></button>
+            <button type="button" class="exp-filter-btn" data-phase-filter="clinical" aria-pressed="false">Clinical <span class="exp-count">11</span></button>
+          </div>
+          <label class="exp-search-label" for="exp-subject-search">Search subjects</label>
+          <input id="exp-subject-search" class="exp-search" type="search" placeholder="Search 19 subjects…" autocomplete="off">
+          <div class="exp-lens-row" role="group" aria-label="Exam lens">
+            <span class="exp-lens-label">Exam lens</span>
+            <button type="button" class="exp-lens-btn" data-lens="neet-pg" aria-pressed="true">NEET-PG</button>
+            <button type="button" class="exp-lens-btn" data-lens="ini-cet" aria-pressed="false">INI-CET</button>
+          </div>
+          <p id="exp-explored" class="exp-explored" aria-live="polite">Explored 1 of 19 subjects</p>
+        </div>
+        <div class="exp-subject-layout">
+          <div id="exp-subject-grid" class="exp-subject-grid" role="group" aria-label="19 MBBS subjects. Use the arrow keys to move between subjects.">
+            <button type="button" class="exp-subject-btn exp-phase-pre" data-subject="Anatomy" data-phase="pre-clinical" aria-pressed="true">Anatomy<span>Pre-clinical</span></button>
+            <button type="button" class="exp-subject-btn exp-phase-pre" data-subject="Physiology" data-phase="pre-clinical" aria-pressed="false">Physiology<span>Pre-clinical</span></button>
+            <button type="button" class="exp-subject-btn exp-phase-pre" data-subject="Biochemistry" data-phase="pre-clinical" aria-pressed="false">Biochemistry<span>Pre-clinical</span></button>
+            <button type="button" class="exp-subject-btn exp-phase-para" data-subject="Pathology" data-phase="para-clinical" aria-pressed="false">Pathology<span>Para-clinical</span></button>
+            <button type="button" class="exp-subject-btn exp-phase-para" data-subject="Pharmacology" data-phase="para-clinical" aria-pressed="false">Pharmacology<span>Para-clinical</span></button>
+            <button type="button" class="exp-subject-btn exp-phase-para" data-subject="Microbiology" data-phase="para-clinical" aria-pressed="false">Microbiology<span>Para-clinical</span></button>
+            <button type="button" class="exp-subject-btn exp-phase-para" data-subject="Forensic Medicine" data-phase="para-clinical" aria-pressed="false">Forensic Medicine<span>Para-clinical</span></button>
+            <button type="button" class="exp-subject-btn exp-phase-para" data-subject="Community Medicine" data-phase="para-clinical" aria-pressed="false">Community Medicine<span>Para-clinical</span></button>
+            <button type="button" class="exp-subject-btn exp-phase-clinical" data-subject="Medicine" data-phase="clinical" aria-pressed="false">Medicine<span>Clinical</span></button>
+            <button type="button" class="exp-subject-btn exp-phase-clinical" data-subject="Surgery" data-phase="clinical" aria-pressed="false">Surgery<span>Clinical</span></button>
+            <button type="button" class="exp-subject-btn exp-phase-clinical" data-subject="Obstetrics and Gynaecology" data-phase="clinical" aria-pressed="false">Obstetrics and Gynaecology<span>Clinical</span></button>
+            <button type="button" class="exp-subject-btn exp-phase-clinical" data-subject="Paediatrics" data-phase="clinical" aria-pressed="false">Paediatrics<span>Clinical</span></button>
+            <button type="button" class="exp-subject-btn exp-phase-clinical" data-subject="Orthopaedics" data-phase="clinical" aria-pressed="false">Orthopaedics<span>Clinical</span></button>
+            <button type="button" class="exp-subject-btn exp-phase-clinical" data-subject="Ophthalmology" data-phase="clinical" aria-pressed="false">Ophthalmology<span>Clinical</span></button>
+            <button type="button" class="exp-subject-btn exp-phase-clinical" data-subject="ENT" data-phase="clinical" aria-pressed="false">ENT<span>Clinical</span></button>
+            <button type="button" class="exp-subject-btn exp-phase-clinical" data-subject="Anaesthesia" data-phase="clinical" aria-pressed="false">Anaesthesia<span>Clinical</span></button>
+            <button type="button" class="exp-subject-btn exp-phase-clinical" data-subject="Dermatology" data-phase="clinical" aria-pressed="false">Dermatology<span>Clinical</span></button>
+            <button type="button" class="exp-subject-btn exp-phase-clinical" data-subject="Psychiatry" data-phase="clinical" aria-pressed="false">Psychiatry<span>Clinical</span></button>
+            <button type="button" class="exp-subject-btn exp-phase-clinical" data-subject="Radiology" data-phase="clinical" aria-pressed="false">Radiology<span>Clinical</span></button>
+            <p id="exp-subject-empty" class="exp-subject-empty" hidden>No subject matches that search. Clear the search to see all 19.</p>
+          </div>
+          <div class="exp-card exp-subject-detail" id="exp-subject-detail" aria-live="polite">
+            <p class="exp-eyebrow" id="exp-subject-phase">Pre-clinical · 1 of 19</p>
+            <h3 id="exp-subject-name">Anatomy</h3>
+            <p id="exp-subject-focus">Structures and relations, learned as concepts you can revisit — not as isolated facts.</p>
+            <ol class="exp-path" aria-label="How a subject connects in Medretica">
+              <li><strong>Concept</strong><span class="exp-module-tag">Study Now</span></li>
+              <li><strong>Question</strong><span class="exp-module-tag">QBank</span></li>
+              <li><strong>Explanation</strong><span class="exp-module-tag">QBank</span></li>
+              <li><strong>Your note</strong><span class="exp-module-tag">NeuralVault</span></li>
+              <li><strong>Due review</strong><span class="exp-module-tag">Progress</span></li>
+            </ol>
+            <p id="exp-lens-text" class="exp-lens-text">NEET-PG lens: approach Anatomy through single-best-answer practice, then read the explanation back into the concept.</p>
+            <div class="exp-detail-controls">
+              <button type="button" id="exp-subject-prev" class="exp-pill-btn">← Previous subject</button>
+              <button type="button" id="exp-subject-next" class="exp-pill-btn">Next subject →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="practice" class="exp-section exp-wash-coral" data-chapter="Practice 5" aria-labelledby="practice-title">
+        <p class="exp-eyebrow">Visitor practice · No sign-in needed</p>
+        <h2 id="practice-title" class="exp-h2">Try <span class="exp-grad">Practice 5</span></h2>
+        <p class="exp-copy">Five questions drawn only from the <strong>reviewed, published pool</strong> — the same pool learners practise from. Nothing here is a sample invented for this page: if the pool is still building, the empty slots stay empty.</p>
+        <div class="exp-card exp-practice-card">
+          <div class="exp-card-head">
+            <span id="exp-practice-progress">Loading the reviewed pool…</span>
+            <button type="button" id="exp-practice-shuffle" class="exp-pill-btn exp-pill-btn-sm">Shuffle</button>
+          </div>
+          <div class="exp-progress-track" aria-hidden="true"><div class="exp-progress-fill" id="exp-practice-bar"></div></div>
+          <div id="exp-practice-body" aria-live="polite">
+            <p class="exp-copy">Checking what has been reviewed and published…</p>
+          </div>
+          <div class="exp-practice-controls">
+            <button type="button" id="exp-practice-back" class="exp-pill-btn" disabled>← Back</button>
+            <button type="button" id="exp-practice-next" class="exp-pill-btn" disabled>Next →</button>
+          </div>
+          <p class="exp-practice-note">Practice feedback only — not a rank, not a mastery score, and not saved to any learner record.</p>
+        </div>
+      </section>
+
+      <section id="modules" class="exp-section exp-wash-blue" data-chapter="Modules" aria-labelledby="modules-title">
+        <p class="exp-eyebrow">Inside the workspace</p>
+        <h2 id="modules-title" class="exp-h2">Five modules. <span class="exp-grad">One path.</span></h2>
+        <p class="exp-copy">Each module owns one step of Concept → Question → Explanation → Your note → Due review, so nothing you learn sits in a separate silo.</p>
+        <div class="exp-module-grid">
+          <article class="exp-card exp-module-card"><span class="exp-tag">Concept</span><h3>Study Now</h3><p>Learn the concept first, linked to the questions and notes that belong to it.</p></article>
+          <article class="exp-card exp-module-card"><span class="exp-tag">Question · Explanation</span><h3>QBank</h3><p>Practise reviewed questions and read the explanation back into the concept.</p></article>
+          <article class="exp-card exp-module-card"><span class="exp-tag">Question, timed</span><h3>Exams</h3><p>Sit exam-style sets from the same reviewed pool, under exam conditions.</p></article>
+          <article class="exp-card exp-module-card"><span class="exp-tag exp-tag-good">Your note</span><h3>NeuralVault</h3><p>Your private notes, tied to the concept — yours alone, separate from generated material.</p></article>
+          <article class="exp-card exp-module-card"><span class="exp-tag exp-tag-amber">Due review</span><h3>Progress</h3><p>Recorded activity and reviews that are due point to your next useful step.</p></article>
+        </div>
+      </section>
+
+      <section id="review-gate" class="exp-section exp-wash-green" data-chapter="Review gate" aria-labelledby="review-gate-title">
+        <p class="exp-eyebrow">How material earns its place</p>
+        <h2 id="review-gate-title" class="exp-h2">Reviewed first. <span class="exp-grad">Shown second.</span></h2>
+        <div class="exp-gate-strip">
+          <article class="exp-gate-step"><span class="exp-step-num">1</span><h3>Reviewed</h3><p>Material is checked before it can be published — unreviewed material stays out of learner view.</p></article>
+          <article class="exp-gate-step"><span class="exp-step-num">2</span><h3>Published</h3><p>Only what passes review enters the published pool that Study, QBank, Exams and Practice 5 draw from.</p></article>
+          <article class="exp-gate-step"><span class="exp-step-num">3</span><h3>Shown honestly</h3><p>The reviewed pool is still building during beta. An empty collection is shown empty — never filled with filler.</p></article>
+        </div>
+        <p class="exp-copy">Medretica is for <strong>educational use only</strong>. It is not a clinical service, and nothing here is diagnosis or treatment advice.</p>
+      </section>
 
       <section id="study" class="exp-section" data-chapter="Study" aria-labelledby="study-title">
         <p class="exp-eyebrow">01 · Study &amp; practice</p>

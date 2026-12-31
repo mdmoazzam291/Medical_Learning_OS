@@ -451,3 +451,295 @@ if (flowPrev) flowPrev.addEventListener('click', () => setFlow(flowIndex - 1));
 if (flowNext) flowNext.addEventListener('click', () => setFlow(flowIndex + 1));
 flowDots.forEach((dot) => dot.addEventListener('click', () => setFlow(Number(dot.dataset.flowDot))));
 setFlow(0);
+
+/* ---------- Subject atlas: 19 MBBS subjects, one connected path ---------- */
+const SUBJECT_FOCUS = {
+  Anatomy: 'Structures and relations, learned as concepts you can revisit — not as isolated facts.',
+  Physiology: 'How the body works, mechanism by mechanism, tied to the questions that test it.',
+  Biochemistry: 'Pathways and molecules connected to the clinical picture they explain.',
+  Pathology: 'Disease mechanisms and morphology, linked from concept to question to note.',
+  Pharmacology: 'Drugs by mechanism and use, revised before the details fade.',
+  Microbiology: 'Organisms, immunity and infection — organised by concept, not by list.',
+  'Forensic Medicine': 'Medico-legal concepts kept precise, with your own notes beside them.',
+  'Community Medicine': 'Population health and prevention, from concept to applied question.',
+  Medicine: 'Clinical reasoning built concept by concept across systems.',
+  Surgery: 'Surgical conditions and decisions, practised with explanations that teach.',
+  'Obstetrics and Gynaecology': 'Pregnancy, delivery and gynaecology as one connected subject.',
+  Paediatrics: 'Child health from growth and development to acute care concepts.',
+  Orthopaedics: 'Bones, joints and trauma — concepts first, then questions.',
+  Ophthalmology: 'Eye conditions organised by concept, ready for due review.',
+  ENT: 'Ear, nose and throat concepts linked to practice and revision.',
+  Anaesthesia: 'Airway, agents and perioperative care, step by step.',
+  Dermatology: 'Skin lesions and patterns, learned as recognisable concepts.',
+  Psychiatry: 'Disorders, criteria and management kept structured and revisable.',
+  Radiology: 'Imaging signs tied back to the concept behind the picture.'
+};
+const PHASE_LABEL = { 'pre-clinical': 'Pre-clinical', 'para-clinical': 'Para-clinical', clinical: 'Clinical' };
+const subjectButtons = [...document.querySelectorAll('[data-subject]')];
+const subjectGrid = document.getElementById('exp-subject-grid');
+const subjectSearch = document.getElementById('exp-subject-search');
+const subjectEmpty = document.getElementById('exp-subject-empty');
+const exploredEl = document.getElementById('exp-explored');
+const exploredSubjects = new Set();
+let selectedSubject = 'Anatomy';
+let phaseFilter = 'all';
+let examLens = 'neet-pg';
+
+function visibleSubjects() {
+  return subjectButtons.filter((btn) => !btn.hidden);
+}
+function lensText(subject) {
+  return examLens === 'neet-pg'
+    ? `NEET-PG lens: approach ${subject} through single-best-answer practice, then read the explanation back into the concept.`
+    : `INI-CET lens: approach ${subject} through concept-linked practice, then capture what you missed in your own note for due review.`;
+}
+function selectSubject(name, focusButton = false) {
+  const btn = subjectButtons.find((b) => b.dataset.subject === name);
+  if (!btn) return;
+  selectedSubject = name;
+  exploredSubjects.add(name);
+  subjectButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.subject === name)));
+  const index = subjectButtons.indexOf(btn);
+  const phaseEl = document.getElementById('exp-subject-phase');
+  const nameEl = document.getElementById('exp-subject-name');
+  const focusEl = document.getElementById('exp-subject-focus');
+  const lensEl = document.getElementById('exp-lens-text');
+  if (phaseEl) phaseEl.textContent = `${PHASE_LABEL[btn.dataset.phase]} · ${index + 1} of 19`;
+  if (nameEl) nameEl.textContent = name;
+  if (focusEl) focusEl.textContent = SUBJECT_FOCUS[name] || '';
+  if (lensEl) lensEl.textContent = lensText(name);
+  if (exploredEl) exploredEl.textContent = `Explored ${exploredSubjects.size} of 19 subjects`;
+  if (focusButton) btn.focus();
+}
+function applySubjectFilter() {
+  const query = (subjectSearch?.value || '').trim().toLowerCase();
+  for (const btn of subjectButtons) {
+    const phaseOk = phaseFilter === 'all' || btn.dataset.phase === phaseFilter;
+    const queryOk = !query || btn.dataset.subject.toLowerCase().includes(query);
+    btn.hidden = !(phaseOk && queryOk);
+  }
+  if (subjectEmpty) subjectEmpty.hidden = visibleSubjects().length > 0;
+}
+subjectButtons.forEach((btn) => btn.addEventListener('click', () => selectSubject(btn.dataset.subject)));
+document.querySelectorAll('[data-phase-filter]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    phaseFilter = btn.dataset.phaseFilter;
+    document.querySelectorAll('[data-phase-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    applySubjectFilter();
+  });
+});
+if (subjectSearch) subjectSearch.addEventListener('input', applySubjectFilter);
+document.querySelectorAll('[data-lens]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    examLens = btn.dataset.lens;
+    document.querySelectorAll('[data-lens]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    const lensEl = document.getElementById('exp-lens-text');
+    if (lensEl) lensEl.textContent = lensText(selectedSubject);
+  });
+});
+function stepSubject(delta) {
+  const visible = visibleSubjects();
+  const pool = visible.length ? visible : subjectButtons;
+  const current = pool.findIndex((b) => b.dataset.subject === selectedSubject);
+  const next = pool[(current + delta + pool.length) % pool.length];
+  selectSubject(next.dataset.subject, true);
+}
+const subjectPrev = document.getElementById('exp-subject-prev');
+const subjectNext = document.getElementById('exp-subject-next');
+if (subjectPrev) subjectPrev.addEventListener('click', () => stepSubject(-1));
+if (subjectNext) subjectNext.addEventListener('click', () => stepSubject(1));
+if (subjectGrid) {
+  subjectGrid.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') { event.preventDefault(); stepSubject(1); }
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { event.preventDefault(); stepSubject(-1); }
+    else if (event.key === 'Home') { event.preventDefault(); const v = visibleSubjects(); if (v[0]) selectSubject(v[0].dataset.subject, true); }
+    else if (event.key === 'End') { event.preventDefault(); const v = visibleSubjects(); if (v.length) selectSubject(v[v.length - 1].dataset.subject, true); }
+  });
+}
+if (subjectButtons.length) selectSubject('Anatomy');
+
+/* ---------- Visitor Practice 5: reviewed, published pool only ----------
+   No fallback questions exist on this page. If the published pool has
+   fewer than five questions (or cannot be reached), the missing slots are
+   shown empty and honest. */
+const PRACTICE_URL = 'https://api.medretica.com/functions/v1/content-api/public/visitor-practice';
+const PRACTICE_SLOTS = 5;
+const practiceBody = document.getElementById('exp-practice-body');
+const practiceProgress = document.getElementById('exp-practice-progress');
+const practiceBar = document.getElementById('exp-practice-bar');
+const practiceBack = document.getElementById('exp-practice-back');
+const practiceNext = document.getElementById('exp-practice-next');
+const practiceShuffle = document.getElementById('exp-practice-shuffle');
+let practiceQuestions = [];
+let practiceIndex = 0;
+let practiceAnswers = new Map();
+let practiceSummary = false;
+let practiceFailed = false;
+
+function validPracticeQuestion(q) {
+  return q && typeof q.stem === 'string' && q.stem.trim()
+    && Array.isArray(q.options) && q.options.length >= 2
+    && q.options.every((o) => o && typeof o.optionId === 'string' && typeof o.text === 'string' && o.text.trim())
+    && q.options.some((o) => o.optionId === q.answerOptionId)
+    && typeof q.explanation === 'string' && q.explanation.trim();
+}
+function provenanceLabel(q) {
+  const kind = q.provenance?.kind;
+  const label = { recalled_pyq: 'Recalled PYQ', licensed_pyq: 'Licensed PYQ', original: 'Original', ai_generated: 'AI-generated original' }[kind];
+  if (!label) return 'Reviewed pool';
+  const parts = [label];
+  if (q.provenance.exam) parts.push(q.provenance.exam);
+  if (q.provenance.year) parts.push(String(q.provenance.year));
+  return parts.join(' · ');
+}
+function emptySlots(count, message) {
+  const wrap = document.createElement('div');
+  const note = document.createElement('p');
+  note.className = 'exp-copy';
+  note.textContent = message;
+  wrap.append(note);
+  const slots = document.createElement('div');
+  slots.className = 'exp-empty-slots';
+  for (let i = 0; i < count; i += 1) {
+    const slot = document.createElement('div');
+    slot.className = 'exp-empty-slot';
+    slot.textContent = 'Empty slot — awaiting reviewed, published questions';
+    slots.append(slot);
+  }
+  wrap.append(slots);
+  return wrap;
+}
+function renderPractice() {
+  if (!practiceBody) return;
+  practiceBody.replaceChildren();
+  const total = practiceQuestions.length;
+  if (practiceBar) practiceBar.style.width = `${total ? Math.round((practiceAnswers.size / PRACTICE_SLOTS) * 100) : 0}%`;
+  if (practiceBack) practiceBack.disabled = practiceIndex === 0 && !practiceSummary;
+  if (practiceNext) practiceNext.disabled = total === 0 || practiceSummary;
+
+  if (total === 0) {
+    if (practiceProgress) practiceProgress.textContent = 'Practice 5 · 0 of 5 slots filled';
+    practiceBody.append(emptySlots(PRACTICE_SLOTS, practiceFailed
+      ? 'The reviewed pool could not be reached just now, so these slots stay empty rather than showing anything unreviewed. Try Shuffle to check again.'
+      : 'The reviewed visitor pool is still building: no published questions are available yet, so all five slots are honestly empty.'));
+    return;
+  }
+
+  if (practiceSummary) {
+    const correct = practiceQuestions.filter((q, i) => practiceAnswers.get(i) === q.answerOptionId).length;
+    if (practiceProgress) practiceProgress.textContent = `Practice 5 · Set complete (${total} of 5 slots filled)`;
+    const heading = document.createElement('h3');
+    heading.textContent = `You answered ${correct} of ${total} correctly in this set.`;
+    const note = document.createElement('p');
+    note.className = 'exp-copy';
+    note.textContent = 'That is practice feedback only — not a rank, not a mastery score, and nothing was saved. Shuffle for another set from the reviewed pool, or open the workspace to keep going.';
+    const cta = document.createElement('a');
+    cta.href = '/web/account.html';
+    cta.className = 'exp-cta';
+    cta.textContent = 'Open learning workspace →';
+    practiceBody.append(heading, note, cta);
+    if (total < PRACTICE_SLOTS) {
+      practiceBody.append(emptySlots(PRACTICE_SLOTS - total, `The reviewed pool is still building: ${total} of 5 slots filled in this set.`));
+    }
+    return;
+  }
+
+  const q = practiceQuestions[practiceIndex];
+  const chosen = practiceAnswers.get(practiceIndex);
+  if (practiceProgress) {
+    practiceProgress.textContent = total < PRACTICE_SLOTS
+      ? `Question ${practiceIndex + 1} of ${total} available · ${total} of 5 slots filled`
+      : `Question ${practiceIndex + 1} of 5`;
+  }
+  const tags = document.createElement('div');
+  tags.className = 'exp-practice-tags';
+  for (const text of [q.subject, q.concept, provenanceLabel(q)].filter(Boolean)) {
+    const tag = document.createElement('span');
+    tag.className = 'exp-tag';
+    tag.textContent = text;
+    tags.append(tag);
+  }
+  const stem = document.createElement('p');
+  stem.className = 'exp-practice-stem';
+  stem.textContent = q.stem;
+  const options = document.createElement('div');
+  options.className = 'exp-practice-options';
+  options.setAttribute('role', 'group');
+  options.setAttribute('aria-label', 'Answer options');
+  for (const option of q.options) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'exp-practice-option';
+    btn.textContent = option.text;
+    if (chosen) {
+      btn.disabled = true;
+      if (option.optionId === q.answerOptionId) btn.classList.add('exp-option-correct');
+      else if (option.optionId === chosen) btn.classList.add('exp-option-incorrect');
+    }
+    btn.addEventListener('click', () => {
+      if (practiceAnswers.has(practiceIndex)) return;
+      practiceAnswers.set(practiceIndex, option.optionId);
+      renderPractice();
+    });
+    options.append(btn);
+  }
+  practiceBody.append(tags, stem, options);
+
+  if (chosen) {
+    const correct = chosen === q.answerOptionId;
+    const feedback = document.createElement('div');
+    feedback.className = correct ? 'exp-feedback exp-feedback-correct' : 'exp-feedback exp-feedback-incorrect';
+    const verdict = document.createElement('p');
+    verdict.className = 'exp-feedback-verdict';
+    verdict.textContent = correct ? 'Correct.' : 'Not quite — the highlighted option is the reviewed key.';
+    const explanation = document.createElement('p');
+    explanation.textContent = q.explanation;
+    feedback.append(verdict, explanation);
+    if (q.concept) {
+      const concept = document.createElement('p');
+      concept.className = 'exp-feedback-concept';
+      concept.textContent = `Concept: ${q.concept}`;
+      feedback.append(concept);
+    }
+    practiceBody.append(feedback);
+  }
+  if (total < PRACTICE_SLOTS && practiceIndex === total - 1) {
+    practiceBody.append(emptySlots(PRACTICE_SLOTS - total, `The reviewed pool is still building: ${total} of 5 slots filled. The remaining slots stay empty until more questions are reviewed and published.`));
+  }
+  if (practiceNext) practiceNext.textContent = practiceIndex === total - 1 ? 'See summary →' : 'Next →';
+}
+async function loadPractice(shuffle = false) {
+  if (!practiceBody) return;
+  if (practiceShuffle) practiceShuffle.disabled = true;
+  if (practiceProgress) practiceProgress.textContent = 'Loading the reviewed pool…';
+  try {
+    const url = shuffle ? `${PRACTICE_URL}?shuffle=${Date.now()}` : PRACTICE_URL;
+    const response = await fetch(url, { headers: { accept: 'application/json' } });
+    if (!response.ok) throw new Error(`visitor practice ${response.status}`);
+    const data = await response.json();
+    practiceQuestions = (Array.isArray(data?.questions) ? data.questions : [])
+      .filter(validPracticeQuestion).slice(0, PRACTICE_SLOTS);
+    practiceFailed = false;
+  } catch {
+    practiceQuestions = [];
+    practiceFailed = true;
+  } finally {
+    practiceIndex = 0;
+    practiceAnswers = new Map();
+    practiceSummary = false;
+    if (practiceShuffle) practiceShuffle.disabled = false;
+    renderPractice();
+  }
+}
+if (practiceBack) practiceBack.addEventListener('click', () => {
+  if (practiceSummary) { practiceSummary = false; practiceIndex = Math.max(0, practiceQuestions.length - 1); }
+  else practiceIndex = Math.max(0, practiceIndex - 1);
+  renderPractice();
+});
+if (practiceNext) practiceNext.addEventListener('click', () => {
+  if (practiceIndex < practiceQuestions.length - 1) practiceIndex += 1;
+  else practiceSummary = true;
+  renderPractice();
+});
+if (practiceShuffle) practiceShuffle.addEventListener('click', () => loadPractice(true));
+loadPractice();

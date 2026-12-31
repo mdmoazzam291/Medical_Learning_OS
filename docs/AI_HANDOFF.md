@@ -1,3 +1,9 @@
+# Active task — Explore v2.1 Final production replacement (2027-01-01, local only)
+
+- Branch `feat/explore-v21-final`, base main `b79ee63` (PR #683). Owner authorised replace + merge if safe; this candidate is implemented and committed locally only — no push/PR/merge/deploy in this step. Next: owner-ready approval cards to push, open PR, CI (`check`, `browser`, Workers Builds), then merge decision (HTML/JS/`src/server` change, not low-risk).
+- Explore page gains the 19-subject atlas, modules mapping, review-gate strip and Visitor Practice 5 backed by the new anonymous published-only `GET /public/visitor-practice` (bounded 50 candidates → shuffle → 5, sanitised, public cache, 60/min IP rate limit). Until questions are actually published the practice slots render honestly empty; no seed questions exist.
+- Verification: focused tests pass; full `npm test` 2,367 pass / 0 fail / 49 skipped; `npm run check` passed. Browser screenshots unverified locally (no Playwright/Chromium in this environment); CI browser job and a four-viewport check (mobile, tablet portrait, tablet landscape, desktop) remain before merge.
+
 # Active task — unified Admin Questions workspace (2027-01-01)
 
 - Branch `feat/unified-question-workspace`; base main `eab9781cbfa20d282e8902a2707f261dbca4e95d` (PR #682). Existing original review ledgers and imported private batches remain untouched.

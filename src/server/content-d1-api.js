@@ -1,6 +1,7 @@
 // HTTP routes of the content Worker (step 20, ADR-159). Provider bindings are
 // passed in (`deps`), so this runs unchanged in a Worker or in tests.
-// Every route goes through the Admin gate first, except the learner library routes (ADR-181); there is no anonymous route.
+// Every route goes through the Admin gate first, except the learner library routes (ADR-181)
+// and the single anonymous visitor-practice route, which reads published questions only.
 import { authenticateContentAdmin, AuthFailure } from '../adapters/content-worker-auth.js';
 import { REVIEW_KINDS } from '../adapters/d1-content-access.js';
 import { recordContentReview, recordNeuralNoteReview, recordFullQuestionReviewBundle, recordStructuredReviewBatch, recordReferencesBatchWithMeasurement, recordReviewMeasurement, ReviewError, REVIEW_HTTP, STRUCTURED_REASONS } from '../adapters/d1-reviews.js';
@@ -86,6 +87,107 @@ export function routePath(url) {
   return `/${(i >= 0 ? parts.slice(i + 1) : parts).join('/')}`;
 }
 
+/* ---------- Visitor practice: the one anonymous route ----------
+   Published questions only (status = 'published', served by the
+   catalog_questions_status index). Held drafts, Admin-preview, draft,
+   in-review, verified and retired rows can never reach this response, and
+   the candidate read is bounded at 50 published rows. Only the fields a
+   visitor needs to answer are returned: no author, evidence, review notes,
+   source rights or internal identifiers beyond the question id. */
+const VISITOR_CANDIDATES = 50;
+const VISITOR_QUESTIONS = 5;
+const VISITOR_RATE_LIMIT = 60;
+const VISITOR_RATE_WINDOW_MS = 60_000;
+const visitorHits = new Map(); // ip -> { windowStart, count } (per isolate)
+
+function visitorRateLimited(request, nowMs) {
+  const ip = request.headers.get('cf-connecting-ip')
+    || String(request.headers.get('x-forwarded-for') || '').split(',')[0].trim()
+    || 'unknown';
+  if (visitorHits.size > 10_000) {
+    for (const [key, hit] of visitorHits) if (nowMs - hit.windowStart >= VISITOR_RATE_WINDOW_MS) visitorHits.delete(key);
+  }
+  const hit = visitorHits.get(ip);
+  if (!hit || nowMs - hit.windowStart >= VISITOR_RATE_WINDOW_MS) {
+    visitorHits.set(ip, { windowStart: nowMs, count: 1 });
+    return false;
+  }
+  hit.count += 1;
+  return hit.count > VISITOR_RATE_LIMIT;
+}
+
+function visitorQuestion(row) {
+  let options; let provenance; let subjectTags;
+  try {
+    options = JSON.parse(row.options);
+    provenance = JSON.parse(row.provenance);
+    subjectTags = JSON.parse(row.subject_tags || '[]');
+  } catch { return null; }
+  if (typeof row.stem !== 'string' || !row.stem.trim()) return null;
+  if (typeof row.explanation !== 'string' || !row.explanation.trim()) return null;
+  if (!Array.isArray(options) || options.length < 2 || options.length > 8) return null;
+  const seen = new Set();
+  const cleanOptions = [];
+  for (const option of options) {
+    if (!option || typeof option.optionId !== 'string' || !option.optionId.trim()
+      || typeof option.text !== 'string' || !option.text.trim() || seen.has(option.optionId)) return null;
+    seen.add(option.optionId);
+    cleanOptions.push({ optionId: option.optionId, text: option.text });
+  }
+  if (!seen.has(row.answer_option_id)) return null;
+  const kind = ['original', 'ai_generated', 'recalled_pyq', 'licensed_pyq'].includes(provenance?.kind) ? provenance.kind : null;
+  if (!kind) return null;
+  const exam = typeof provenance.exam === 'string' && provenance.exam.trim() ? provenance.exam.trim().slice(0, 80) : null;
+  const year = Number.isSafeInteger(provenance.year) && provenance.year >= 1900 && provenance.year <= 2100 ? provenance.year : null;
+  const tags = Array.isArray(subjectTags) ? subjectTags.filter((t) => typeof t === 'string' && t.trim()).slice(0, 6) : [];
+  return {
+    questionId: row.question_id,
+    stem: row.stem,
+    options: cleanOptions,
+    answerOptionId: row.answer_option_id,
+    explanation: row.explanation,
+    concept: typeof row.concept_label === 'string' && row.concept_label.trim() ? row.concept_label : null,
+    subject: tags[0] ?? null,
+    subjectTags: tags,
+    provenance: { kind, exam, year },
+  };
+}
+
+async function visitorPractice(request, deps, origin) {
+  const publicHeaders = {
+    ...headers(origin, deps.allowedOrigins),
+    'Cache-Control': 'public, max-age=60, stale-while-revalidate=300',
+  };
+  const respondPublic = (status, payload, extra = {}) => new Response(JSON.stringify(payload), {
+    status, headers: { ...publicHeaders, ...extra },
+  });
+  if (request.method !== 'GET') return respondPublic(405, { error: 'method_not_allowed' }, { Allow: 'GET', 'Cache-Control': 'no-store' });
+  const now = deps.now ? deps.now() : new Date();
+  if (visitorRateLimited(request, now.getTime())) {
+    return respondPublic(429, { error: 'rate_limited' }, { 'Retry-After': '60', 'Cache-Control': 'no-store' });
+  }
+  const { results } = await deps.db.prepare(`
+    SELECT q.question_id, q.stem, q.options, q.answer_option_id, q.explanation, q.provenance,
+      c.label AS concept_label, c.subject_tags,
+      (SELECT count(*) FROM content_review_events e
+        WHERE e.question_version_id = q.question_version_id AND e.decision = 'approved') AS approved_reviews
+    FROM catalog_questions q
+    LEFT JOIN catalog_question_concepts qc
+      ON qc.question_version_id = q.question_version_id AND qc.role = 'primary'
+    LEFT JOIN catalog_concepts c ON c.concept_id = qc.concept_id
+    WHERE q.status = 'published'
+    ORDER BY approved_reviews DESC, q.published_at DESC, q.question_id ASC
+    LIMIT ${VISITOR_CANDIDATES}`).bind().all();
+  const candidates = results.map(visitorQuestion).filter(Boolean);
+  const random = deps.random ?? Math.random;
+  for (let i = candidates.length - 1; i > 0; i -= 1) {
+    const j = Math.min(i, Math.floor(random() * (i + 1)));
+    [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+  }
+  const questions = candidates.slice(0, VISITOR_QUESTIONS);
+  return respondPublic(200, { questions, count: questions.length });
+}
+
 // deps: { db, identity, keyFor, supabaseUrl, strict, allowedOrigins:Set, now?: () => Date }
 export async function handleContentRequest(request, deps) {
   const origin = request.headers.get('origin');
@@ -93,6 +195,8 @@ export async function handleContentRequest(request, deps) {
   try {
     if (origin && !deps.allowedOrigins.has(origin)) return respond(403, { error: 'origin_not_allowed' });
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: headers(origin, deps.allowedOrigins) });
+    // Anonymous visitor practice (Explore page): before the Admin gate, published only.
+    if (routePath(new URL(request.url)) === '/public/visitor-practice') return await visitorPractice(request, deps, origin);
     // Learner library routes (ADR-181) use the learner gate, not the Admin gate.
     const lib = libraryPath(new URL(request.url));
     if (lib === '/library' || lib === '/study') return await handleLibraryLearnerRequest(request, lib, deps, respond);
