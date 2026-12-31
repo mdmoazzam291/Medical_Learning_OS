@@ -209,7 +209,7 @@ export function reviewersAdminMarkup(state) {
     : '<h3>Needs you</h3><p class="muted">' + (!p ? 'Could not load the decision count.' : p.needsYou ? e(p.needsYou) + (p.needsYou === 1 ? ' question needs' : ' questions need') + ' an owner decision. Handle flags, guesses and disagreements in Questions.' : 'No questions currently need an owner decision.') + '</p>' +
       '<a class="action-link" href="/web/admin.html#admin-questions">Open Questions →</a>';
   return '<section class="rv-desk"><div class="section-heading"><div><p class="rv-desk-kicker">Content operations</p><h2>Reviewers</h2><p>Founding Reviewers check recalled questions blind. Owner decisions and release stay in Questions.</p></div>' +
-    '<div class="rv-actions"><button type="button" class="secondary" data-rv-add-open>Add reviewer</button> <button type="button" data-rv-assign-open>Assign questions</button></div></div>' +
+    '<div class="rv-actions"><a class="secondary" href="/web/held-review.html">All uploaded drafts · private review</a> <button type="button" class="secondary" data-rv-add-open>Add reviewer</button> <button type="button" data-rv-assign-open>Assign questions</button></div></div>' +
     (state.message && !state.assignOpen ? '<p role="status" class="rv-message">' + e(state.message) + '</p>' : '') +
     (state.copyFallback ? '<label class="rv-copy-fallback">Copy this text <textarea readonly rows="4" data-rv-copy-text>' + e(state.copyFallback) + '</textarea></label>' : '') +
     '<div class="rv-desk-views" role="group" aria-label="Review Desk views">' + tab('queue', 'Work queue') + tab('reviewers', 'Reviewers') + '</div>' +

@@ -10,6 +10,11 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-12-31 — Private held-draft review (proposed, not deployed)
+- Latest read-only production baseline reported 4,851 uploaded drafts, 4,761 held and 90 existing Admin-preview questions, zero published. New owner-only pagination and separate private reviewer assignments do not promote drafts or change eligibility. Existing catalogue review remains separate.
+- Additive migration 0025 creates immutable assignment snapshots, blind answers, review evidence and withdrawal events. Exact reviewer authorization and media SHA-256 checks fail closed. Assignments require explicit selection (maximum 25) and active, agreed reviewer. No automatic assignments.
+- Two focused fictional SQLite tests passed, including no catalogue or draft mutations, reviewer isolation, duplicate receipts, revocation, stale snapshots, media roles and byte mismatch. Full hosted CI, endpoint authorization tests, physical mobile UI, backup/restore/retention coverage and rollout preflight remain pending. No production writes, migration or deployment.
+
 ### 2026-12-30 — Private quick intake (PR #675, pending CI/rollout)
 - Reconciled with main after PR #676 (`8fe3b76`), which deployed migration 0024 and the indexed draft image reference lookup. Production parity at that checkpoint was 1,291/1,291 reference rows, zero missing or extra; no content intake performed by the engineering change.
 - Quick intake adds exact-ID inspection and a separate strict held-only staging route: Recalled/recovered_held, no practice eligibility, concepts, or explanation images. Image path checks use migration 0024 indexes; shared, flagged, catalogue-bound, mismatched or orphaned assets stop the operation. Original bytes are SHA-256 checked and R2 creation is conditional; D1 registration is insert-only. Exact matching objects and drafts are no-ops.

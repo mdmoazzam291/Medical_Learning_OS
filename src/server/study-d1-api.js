@@ -19,6 +19,7 @@ import { pgJsonbText, parsePgJson } from '../domain/pg-jsonb.js';
 import { quotaBucketForRoute } from '../domain/access-protection.js';
 import { reviewerMe, agree as reviewerAgree, reviewerQueue, reviewerHistory, reviewerReportTarget, cantJudge as reviewerCantJudge, rateExplanation as reviewerRate, setAway as reviewerAway, submitAnswer as reviewerAnswer, submitVerdict as reviewerVerdict, reviewerMayViewImage, claimInvite as reviewerClaimInvite, RecalledReviewError } from '../adapters/d1-recalled-review.js';
 import { embedWatermark, watermarkCode } from '../domain/content-watermark.js';
+import { HeldReviewError, heldReviewerList, heldReviewerDetail, heldAnswer, heldVerdict, heldMedia } from '../adapters/d1-held-review.js';
 import { buildSessionSummary } from '../../supabase/functions/study-api/_shared/session-summary.js';
 import { buildCanonicalPostAnswerTeaching } from '../../supabase/functions/study-api/_shared/post-answer-teaching.js';
 import { startSession, recordAttempt, advanceSession, cancelSession, requestQuota, featureEntitlements, featureAllowed, rebuildRevisionState,
@@ -1088,6 +1089,34 @@ export async function handleStudyRequest(request, deps) {
 
     // ADR-249: Founding Reviewer routes. Any signed-in account may ask whether it is a reviewer; the rest need an
     // active reviewer who has accepted the agreement. The key is sent only after the reviewer's answer is saved.
+    // Held drafts are accessible only through an active, agreed reviewer's own immutable assignment.
+    // No catalogue lookup or learner-study evidence is created by these routes.
+    if (path.startsWith('/reviewer/held/')) {
+      const exact = names => [...url.searchParams.keys()].sort().join(',') === names;
+      const id = () => {
+        const value = url.searchParams.get('assignmentId'), n = Number(value);
+        if (!Number.isSafeInteger(n) || n < 1 || String(n) !== value) fail(400, 'held_review_invalid');
+        return n;
+      };
+      const marked = async data => ({ ...data, stem: embedWatermark(data.stem, await watermarkCode(learner, deps.watermarkSalt || 'medretica-watermark-v1')) });
+      try {
+        if (request.method === 'GET' && path === '/reviewer/held/list') return respond(200, await heldReviewerList(db, learner, url));
+        if (request.method === 'GET' && path === '/reviewer/held/detail' && exact('assignmentId')) return respond(200, await marked(await heldReviewerDetail(db, learner, id())));
+        if (request.method === 'POST' && !url.search && path === '/reviewer/held/answer') return respond(200, await marked(await heldAnswer(db, learner, await jsonBody(request, 8192), now())));
+        if (request.method === 'POST' && !url.search && path === '/reviewer/held/verdict') return respond(200, await marked(await heldVerdict(db, learner, await jsonBody(request, 8192), now())));
+        if (request.method === 'GET' && path === '/reviewer/held/media' && exact('assignmentId,position,role')) {
+          const pos = url.searchParams.get('position');
+          if (!/^(0|[1-9][0-9]?)$/.test(pos)) fail(400, 'held_review_invalid');
+          const data = await heldMedia(db, learner, id(), url.searchParams.get('role'), Number(pos), deps.recalledMedia);
+          return new Response(data.bytes, {status:200, headers:{...corsHeaders(origin,allowed),'Cache-Control':'private, no-store','Content-Type':data.mime,'X-Content-Type-Options':'nosniff'}});
+        }
+        fail(404, 'route_not_found');
+      } catch(e) {
+        if(e instanceof HeldReviewError) fail(e.status,e.code);
+        if(e?.status) throw e;
+        fail(503,'held_review_unavailable');
+      }
+    }
     if (path === '/reviewer/me' || path.startsWith('/reviewer/')) {
       const reviewerCall = async (fn) => {
         try { return respond(200, await fn()); } catch (e) {

@@ -149,6 +149,7 @@ export const publicFiles = Object.freeze([
   'web/exam.js',
   'web/vault.html',
   'web/vault.js',
+  'web/held-review.html', 'web/held-review.js',
   'web/reviewer.html',
   'web/reviewer.js',
   'web/reviewer-view.js',

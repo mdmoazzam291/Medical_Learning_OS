@@ -2,6 +2,12 @@
 
 Checked: 2026-12-27T08:00Z. Full history up to 2026-12-16: the sections below. Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
+## Active task — private held-draft review (2026-12-31)
+- Base main 69e12629ccac7c5cbe5c327777d71d55f2e8c730 (PR #675 merged). Owner requested visibility and assignment of uploaded questions, not learner release. Last read-only production counts: 4,851 drafts (4,761 held, 90 Admin preview), zero published. No live writes in this task.
+- Proposed branch `feat/private-held-draft-review`: separate private review ledger and owner/reviewer UI, migration 0025 additive only. Existing catalogue review stays distinct. Reviewer must be active and agreed; specific assignments only; blind answer before recalled key/explanation; immutable review evidence and revocation. Prompt/explanation images checked against exact media snapshot and original bytes.
+- Two focused fictional SQLite tests passed; syntax checks passed on changed JS. Full repository CI, endpoint auth, storage/restore/retention, mobile UI and hosted quota validation still required before rollout. Reviewers' data-retention and restore support must be assessed explicitly. No migration, merge, deployment, automatic assignment, content change, learner access or clinical approval authorized. H50 sealed, C6.7 disabled, V39A held, V47 paused.
+- Next: exact-head CI and review of draft PR, verify backup/restore and runtime gates; separate named owner authorization for migration/merge/deployment, then verify unchanged live inventory and release counts.
+
 ## Active task — private quick intake (2026-12-30)
 - Reconciled with main after PR #676 (`8fe3b76`), which deployed migration 0024 and the indexed draft image reference lookup. Production parity at that checkpoint was 1,291/1,291 reference rows, zero missing or extra; no content intake performed by the engineering change.
 - Quick intake adds exact-ID inspection and a separate strict held-only staging route: Recalled/recovered_held, no practice eligibility, concepts, or explanation images. Image path checks use migration 0024 indexes; shared, flagged, catalogue-bound, mismatched or orphaned assets stop the operation. Original bytes are SHA-256 checked and R2 creation is conditional; D1 registration is insert-only. Exact matching objects and drafts are no-ops.

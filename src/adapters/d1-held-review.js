@@ -1,0 +1,156 @@
+// Private draft-review ledger. Does not write to catalogue, drafts, learner records or existing review tables.
+import { validateRecalledQuestion } from '../domain/recalled-question.js';
+import { objectKey, checkImageUpload, MAX_IMAGE_BYTES } from '../domain/recalled-images.js';
+import { imageFlagged } from './d1-recalled-image-flags.js';
+import { reviewerRow } from './d1-recalled-review.js';
+const ID = /^UPYQ-[0-9a-f]{6,34}$/;
+const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+const SHA = /^[0-9a-f]{64}$/;
+const hash = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)), x=>x.toString(16).padStart(2,'0')).join('');
+const digest = (doc,media) => hash(new TextEncoder().encode(JSON.stringify([doc,media])));
+const all = async (db,sql,...p) => (await db.prepare(sql).bind(...p).all()).results ?? [];
+const one = (db,sql,...p) => db.prepare(sql).bind(...p).first();
+const keys = (x,k) => x && typeof x==='object' && !Array.isArray(x) && Object.keys(x).sort().join(',')===k;
+const validId = x=>typeof x==='string'&&ID.test(x);
+const safeId = n=>Number.isSafeInteger(n)&&n>0;
+const txt = (x,max)=>typeof x==='string'&&x.trim().length>0&&x.trim().length<=max ? x.trim():null;
+export class HeldReviewError extends Error { constructor(status,code){super(code);this.status=status;this.code=code;} }
+const fail=(s,c)=>{throw new HeldReviewError(s,c);};
+const bad=()=>fail(400,'held_review_invalid');
+const stale=()=>fail(409,'held_review_stale_or_unavailable');
+const absent=()=>fail(404,'held_review_not_found');
+const parse=(row)=>{try{return validateRecalledQuestion(JSON.parse(row));}catch{stale();}};
+const heldPredicate = "d.practice_eligible=0 AND NOT EXISTS (SELECT 1 FROM catalog_questions q WHERE q.question_id=d.question_id)";
+const pageSize=40;
+function cursor(x){if(x===null||x==='')return '';if(!validId(x))bad();return x;}
+function numCursor(x){if(x===null||x==='')return 0;const v=Number(x);if(!safeId(v)||String(v)!==x)bad();return v;}
+const section=(url,allowed)=>{if([...url.searchParams.keys()].some(k=>!allowed.includes(k))||new Set(url.searchParams.keys()).size!==[...url.searchParams.keys()].length)bad();};
+
+export async function heldOwnerList(db,url) {
+  section(url,['after','subject']);
+  const after=cursor(url.searchParams.get('after')), subj=url.searchParams.get('subject');
+  if(subj!==null&&txt(subj,60)!==subj)bad();
+  const rows=await all(db,`SELECT d.question_id id,d.subject,substr(json_extract(d.document,'$.stem'),1,240) stem,
+    d.practice_eligible,EXISTS(SELECT 1 FROM catalog_questions q WHERE q.question_id=d.question_id) catalogued,
+    (SELECT count(*) FROM recalled_held_review_assignments a WHERE a.question_id=d.question_id AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id)) assigned
+    FROM content_recalled_question_drafts d WHERE d.question_id>? ${subj!==null?'AND d.subject=?':''} ORDER BY d.question_id LIMIT ${pageSize+1}`,after,...(subj!==null?[subj]:[]));
+  return {contractId:'held-owner-list-v1',items:rows.slice(0,pageSize),next:rows.length>pageSize?rows[pageSize-1].id:null};
+}
+export async function heldOwnerReviewers(db,now) {
+  return {contractId:'held-owner-reviewers-v1',items:await all(db,`SELECT user_id id,display_name name FROM recalled_reviewers WHERE active=1 AND agreed_at IS NOT NULL AND (away_until IS NULL OR away_until<?) ORDER BY display_name,user_id LIMIT 200`,now.toISOString().slice(0,10))};
+}
+async function snapshotMedia(db,doc) {
+  const expected=[...doc.questionImages.map((path,position)=>({path,role:'prompt',position})),...doc.explanationImages.map((path,position)=>({path,role:'explanation',position}))];
+  const rows=await all(db,`SELECT x.asset_path path,x.role,x.position,r.object_key key,r.content_sha256 sha256,r.byte_size size,r.mime_type mime FROM content_recalled_question_draft_images x LEFT JOIN content_recalled_question_images r ON r.asset_path=x.asset_path WHERE x.question_id=? ORDER BY x.role,x.position`,doc.id);
+  if(rows.length!==expected.length)stale();
+  const out=[];
+  for(const e of expected){
+    const r=rows.find(x=>x.path===e.path&&x.role===e.role&&x.position===e.position);
+    if(!r||r.key!==objectKey(e.path)||!SHA.test(r.sha256)||!Number.isSafeInteger(r.size)||r.size<1||r.size>MAX_IMAGE_BYTES||!/^image\/(png|jpeg|webp|gif)$/.test(r.mime)||await imageFlagged(db,r.path))stale();
+    out.push(r);
+  }
+  return out;
+}
+async function currentDraft(db,id){
+  const d=await one(db,`SELECT d.document,d.subject FROM content_recalled_question_drafts d WHERE d.question_id=? AND ${heldPredicate}`,id);
+  if(!d)stale(); const doc=parse(d.document);if(doc.id!==id||doc.subject!==d.subject)stale();return {d,doc};
+}
+export async function heldAssign(db,body,actor,now){
+  if(!keys(body,'confirm,dueDays,ids,reviewerId')||body.confirm!==true||!Array.isArray(body.ids)||body.ids.length<1||body.ids.length>25||!body.ids.every(validId)||new Set(body.ids).size!==body.ids.length||typeof body.reviewerId!=='string'||!UUID.test(body.reviewerId)||!Number.isInteger(body.dueDays)||body.dueDays<1||body.dueDays>30)bad();
+  const r=await reviewerRow(db,body.reviewerId);
+  const at=now.toISOString(),day=at.slice(0,10),due=new Date(now.getTime()+body.dueDays*86400000).toISOString();
+  if(!r?.agreed_at||(r.away_until&&r.away_until>=day))fail(409,'held_reviewer_unavailable');
+  const plans=[];
+  for(const id of body.ids){
+    const {d,doc}=await currentDraft(db,id), media=JSON.stringify(await snapshotMedia(db,doc)), h=await digest(d.document,media);
+    const existing=await one(db,'SELECT a.id,EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id) withdrawn FROM recalled_held_review_assignments a WHERE a.question_id=? AND a.reviewer_id=? AND a.digest=?',id,r.user_id,h);
+    if(existing?.withdrawn)fail(409,'held_review_withdrawn_assignment');
+    plans.push({id,document:d.document,media,h,existing});
+  }
+  // Each insert is guarded within a single atomic batch. No mutable question/catalogue write.
+  const st=[];
+  for(const p of plans)if(!p.existing) {
+    st.push(db.prepare(`INSERT INTO mlos_batch_assertions(code,ok) SELECT 'held_review_snapshot_current',
+      EXISTS(SELECT 1 FROM content_recalled_question_drafts d WHERE d.question_id=? AND d.document=? AND ${heldPredicate})
+      AND EXISTS(SELECT 1 FROM recalled_reviewers r WHERE r.user_id=? AND r.active=1 AND r.agreed_at IS NOT NULL AND (r.away_until IS NULL OR r.away_until<?))`).bind(p.id,p.document,r.user_id,day));
+    st.push(db.prepare('INSERT INTO recalled_held_review_assignments(question_id,reviewer_id,snapshot,media,digest,assigned_by,assigned_at,due_at) VALUES (?,?,?,?,?,?,?,?)').bind(p.id,r.user_id,p.document,p.media,p.h,actor,at,due));
+  }
+  if(st.length)try{await db.batch(st);}catch{fail(409,'held_review_assign_conflict_reconcile');}
+  const receipts=[];
+  for(const p of plans){const row=await one(db,'SELECT id FROM recalled_held_review_assignments WHERE question_id=? AND reviewer_id=? AND digest=?',p.id,r.user_id,p.h);if(!row)fail(503,'held_review_receipt_unavailable');receipts.push({id:p.id,assignmentId:row.id,digest:p.h,status:p.existing?'unchanged':'assigned'});}
+  return {contractId:'held-owner-assign-v1',receipts};
+}
+export async function heldOwnerDetail(db,url){
+  section(url,['id','after']);const id=url.searchParams.get('id');if(!validId(id))bad();const after=numCursor(url.searchParams.get('after'));
+  const d=await one(db,'SELECT question_id id,subject,document,practice_eligible FROM content_recalled_question_drafts WHERE question_id=?',id);if(!d)absent();
+  const rows=await all(db,`SELECT a.id,a.reviewer_id,r.display_name reviewer,a.digest,a.assigned_at,a.due_at,n.option_id,n.confidence,n.note answer_note,n.answered_at,v.verdict,v.note verdict_note,v.evidence,v.recorded_at,w.reason withdrawn
+  FROM recalled_held_review_assignments a JOIN recalled_reviewers r ON r.user_id=a.reviewer_id LEFT JOIN recalled_held_review_answers n ON n.assignment_id=a.id LEFT JOIN recalled_held_review_verdicts v ON v.assignment_id=a.id LEFT JOIN recalled_held_review_withdrawals w ON w.assignment_id=a.id WHERE a.question_id=? AND a.id>? ORDER BY a.id LIMIT ${pageSize+1}`,id,after);
+  return {contractId:'held-owner-detail-v1',id,subject:d.subject,document:JSON.parse(d.document),practiceEligible:d.practice_eligible===1,assignments:rows.slice(0,pageSize),next:rows.length>pageSize?String(rows[pageSize-1].id):null};
+}
+export async function heldWithdraw(db,body,actor,now){
+  if(!keys(body,'assignmentId,reason')||!safeId(body.assignmentId)||!txt(body.reason,400))bad();
+  if(!await one(db,'SELECT 1 ok FROM recalled_held_review_assignments WHERE id=?',body.assignmentId))absent();
+  await db.prepare('INSERT INTO recalled_held_review_withdrawals(assignment_id,actor,reason,recorded_at) VALUES(?,?,?,?) ON CONFLICT(assignment_id) DO NOTHING').bind(body.assignmentId,actor,body.reason.trim(),now.toISOString()).run();
+  return {contractId:'held-owner-withdraw-v1',assignmentId:body.assignmentId,status:'withdrawn'};
+}
+async function agreed(db,userId){
+  const r=await reviewerRow(db,userId);if(!r?.agreed_at)fail(403,'held_reviewer_agreement_required');return r;
+}
+async function owned(db,userId,id){
+  if(!safeId(id))bad();const r=await agreed(db,userId);
+  const a=await one(db,`SELECT a.*,n.option_id,n.confidence,n.note answer_note,n.answered_at,v.verdict,v.note verdict_note,v.evidence
+    FROM recalled_held_review_assignments a LEFT JOIN recalled_held_review_answers n ON n.assignment_id=a.id LEFT JOIN recalled_held_review_verdicts v ON v.assignment_id=a.id
+    WHERE a.id=? AND a.reviewer_id=? AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id)`,id,r.user_id);
+  if(!a)absent();
+  const {d,doc}=await currentDraft(db,a.question_id);
+  if(d.document!==a.snapshot||JSON.stringify(await snapshotMedia(db,doc))!==a.media||await digest(a.snapshot,a.media)!==a.digest)stale();
+  return {a,doc,media:JSON.parse(a.media)};
+}
+export async function heldReviewerList(db,userId,url){
+  section(url,['after']);const after=numCursor(url.searchParams.get('after')),r=await agreed(db,userId);
+  // Only assigned IDs and minimal metadata. Stale question text is never returned.
+  const rows=await all(db,`SELECT a.id assignmentId,a.question_id questionId,d.subject,a.due_at dueAt,n.answered_at answeredAt,v.verdict
+    FROM recalled_held_review_assignments a JOIN content_recalled_question_drafts d ON d.question_id=a.question_id
+    LEFT JOIN recalled_held_review_answers n ON n.assignment_id=a.id LEFT JOIN recalled_held_review_verdicts v ON v.assignment_id=a.id
+    WHERE a.reviewer_id=? AND a.id>? AND ${heldPredicate} AND d.document=a.snapshot AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id)
+    ORDER BY a.id LIMIT ${pageSize+1}`,r.user_id,after);
+  return {contractId:'held-reviewer-list-v1',items:rows.slice(0,pageSize),next:rows.length>pageSize?String(rows[pageSize-1].assignmentId):null};
+}
+export async function heldReviewerDetail(db,userId,id){
+  const {a,doc,media}=await owned(db,userId,id);
+  return {contractId:'held-reviewer-detail-v1',assignmentId:id,digest:a.digest,questionId:doc.id,subject:doc.subject,stem:doc.stem,options:doc.options,recalledIn:doc.recalledIn,
+    images:media.filter(x=>x.role==='prompt'||a.answered_at).map(x=>({role:x.role,position:x.position})),
+    ...(a.answered_at?{answer:{optionId:a.option_id,confidence:a.confidence,note:a.answer_note},recalledKey:doc.answerKey,explanation:doc.explanation,verdict:a.verdict?{decision:a.verdict,note:a.verdict_note,evidence:a.evidence}:null}:{})};
+}
+// Final ownership and snapshot guards are repeated inside the write's SELECT.
+const writeGuard=`EXISTS(SELECT 1 FROM recalled_held_review_assignments a JOIN recalled_reviewers r ON r.user_id=a.reviewer_id JOIN content_recalled_question_drafts d ON d.question_id=a.question_id
+ WHERE a.id=? AND r.user_id=? AND r.active=1 AND r.agreed_at IS NOT NULL AND d.document=a.snapshot AND ${heldPredicate}
+ AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id))`;
+export async function heldAnswer(db,userId,body,now){
+  if(!keys(body,'assignmentId,confidence,note,optionId')||!safeId(body.assignmentId))bad();
+  const {a,doc}=await owned(db,userId,body.assignmentId);const note=body.note===null?null:txt(body.note,2000);
+  if((body.note!==null&&!note)||(body.optionId===null?body.confidence!==null||!note:!doc.options.some(o=>o.id===body.optionId)||!Number.isInteger(body.confidence)||body.confidence<1||body.confidence>3))bad();
+  if(a.answered_at){if(a.option_id!==body.optionId||a.confidence!==body.confidence||a.answer_note!==note)fail(409,'held_review_answer_immutable');}
+  else {const w=await db.prepare(`INSERT INTO recalled_held_review_answers(assignment_id,option_id,confidence,note,answered_at) SELECT ?,?,?,?,? WHERE ${writeGuard} ON CONFLICT(assignment_id) DO NOTHING`).bind(a.id,body.optionId,body.confidence,note,now.toISOString(),a.id,a.reviewer_id).run();if(w.meta?.changes!==1)fail(409,'held_review_answer_reconcile');}
+  return heldReviewerDetail(db,userId,a.id);
+}
+export async function heldVerdict(db,userId,body,now){
+  if(!keys(body,'assignmentId,evidence,note,verdict')||!safeId(body.assignmentId)||!['no_concern','concern','cannot_verify'].includes(body.verdict)||!txt(body.note,2000)||(body.evidence!==null&&!txt(body.evidence,500))||(body.verdict==='concern'&&!body.evidence))bad();
+  const {a}=await owned(db,userId,body.assignmentId);if(!a.answered_at)fail(409,'held_review_answer_first');
+  const note=body.note.trim(),evidence=body.evidence===null?null:body.evidence.trim();
+  if(a.verdict){if(a.verdict!==body.verdict||a.verdict_note!==note||a.evidence!==evidence)fail(409,'held_review_verdict_immutable');}
+  else {const w=await db.prepare(`INSERT INTO recalled_held_review_verdicts(assignment_id,verdict,note,evidence,recorded_at) SELECT ?,?,?,?,? WHERE ${writeGuard} ON CONFLICT(assignment_id) DO NOTHING`).bind(a.id,body.verdict,note,evidence,now.toISOString(),a.id,a.reviewer_id).run();if(w.meta?.changes!==1)fail(409,'held_review_verdict_reconcile');}
+  return heldReviewerDetail(db,userId,a.id);
+}
+export async function heldMedia(db,userId,id,role,pos,bucket){
+  if(!['prompt','explanation'].includes(role)||!Number.isInteger(pos)||pos<0||pos>19)bad();
+  const {a,media}=await owned(db,userId,id);
+  if(role==='explanation'&&!a.answered_at)absent();
+  const m=media.find(x=>x.role===role&&x.position===pos);if(!m)absent();if(!bucket)fail(503,'held_review_media_unavailable');
+  const o=await bucket.get(m.key);if(!o||o.size!==m.size)stale();
+  const b=new Uint8Array(await o.arrayBuffer());
+  const checked=checkImageUpload(m.path,b,{anyType:true});
+  if(b.byteLength!==m.size||checked.mimeType!==m.mime||await hash(b)!==m.sha256)stale();
+  // Recheck the caller and snapshot after object fetch; never cache private review media.
+  await owned(db,userId,id);return {bytes:b,mime:m.mime};
+}
