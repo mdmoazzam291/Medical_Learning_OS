@@ -10,6 +10,10 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-12-31 — Select-all held drafts for private reviewer assignment (local, not pushed)
+- Owner asked to make every held question available to assign to a reviewer. PR #677 held-review had only per-question selection capped at 25; this adds select-all in the current subject filter (blank = all subjects) with preview total/already-assigned/remaining by subject, reviewer + due days + explicit private-review authorisation, and chunked server assignment (100/request, cursor, resumable, idempotent). Catalogue and practice-eligible drafts are excluded; unavailable/withdrawn drafts are skipped and reported; nothing is published to learners and per-question assignment is unchanged.
+- No schema/migration change (uses migration 0025 ledger; rollout still gated on 0025 application/merge decisions for #677 surface). Focused held/auth tests pass; full `npm test` 2,335 pass / 0 fail / 49 skipped; `npm run check` pass. Browser surface not verified locally (Playwright unavailable); hosted CI pending after push approval.
+
 ### 2026-12-31 — PR #677 UI compatibility follow-up
 - Corrected the dedicated review page to use the existing early appearance boot, adjacent API preconnect and dual theme-color metadata, including mobile viewport convention. The preceding full hosted suite had 2,332 passes, 2 failures (the exact two UI conventions), 49 skips; signed-token Admin/MFA/reviewer tests and all three ledger tests passed. All three targeted UI regression checks now pass locally. Full exact-head rerun required.
 - Scheduled pre-migration D1 backup run 52877340385 succeeded (SQL export, disposable restore count 126 tables / 26,584 rows, upload at 06:47 IST). This is not a post-0025 recovery test or independent confirmation of current media inventory. Production schema check confirmed four new tables absent. No production mutation, deployment or merge.

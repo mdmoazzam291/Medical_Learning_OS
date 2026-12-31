@@ -55,20 +55,20 @@ async function currentDraft(db,id){
   const d=await one(db,`SELECT d.document,d.subject FROM content_recalled_question_drafts d WHERE d.question_id=? AND ${heldPredicate}`,id);
   if(!d)stale(); const doc=parse(d.document);if(doc.id!==id||doc.subject!==d.subject)stale();return {d,doc};
 }
-export async function heldAssign(db,body,actor,now){
-  if(!keys(body,'confirm,dueDays,ids,reviewerId')||body.confirm!==true||!Array.isArray(body.ids)||body.ids.length<1||body.ids.length>25||!body.ids.every(validId)||new Set(body.ids).size!==body.ids.length||typeof body.reviewerId!=='string'||!UUID.test(body.reviewerId)||!Number.isInteger(body.dueDays)||body.dueDays<1||body.dueDays>30)bad();
-  const r=await reviewerRow(db,body.reviewerId);
-  const at=now.toISOString(),day=at.slice(0,10),due=new Date(now.getTime()+body.dueDays*86400000).toISOString();
+async function availableReviewer(db,reviewerId,now){
+  if(typeof reviewerId!=='string'||!UUID.test(reviewerId))bad();
+  const r=await reviewerRow(db,reviewerId), day=now.toISOString().slice(0,10);
   if(!r?.agreed_at||(r.away_until&&r.away_until>=day))fail(409,'held_reviewer_unavailable');
-  const plans=[];
-  for(const id of body.ids){
-    const {d,doc}=await currentDraft(db,id), media=JSON.stringify(await snapshotMedia(db,doc)), h=await digest(d.document,media);
-    const existing=await one(db,'SELECT a.id,EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id) withdrawn FROM recalled_held_review_assignments a WHERE a.question_id=? AND a.reviewer_id=? AND a.digest=?',id,r.user_id,h);
-    if(existing?.withdrawn)fail(409,'held_review_withdrawn_assignment');
-    plans.push({id,document:d.document,media,h,existing});
-  }
-  // Each insert is guarded within a single atomic batch. No mutable question/catalogue write.
-  const st=[];
+  return {r,day};
+}
+async function planAssignment(db,id,r){
+  const {d,doc}=await currentDraft(db,id), media=JSON.stringify(await snapshotMedia(db,doc)), h=await digest(d.document,media);
+  const existing=await one(db,'SELECT a.id,EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id) withdrawn FROM recalled_held_review_assignments a WHERE a.question_id=? AND a.reviewer_id=? AND a.digest=?',id,r.user_id,h);
+  if(existing?.withdrawn)fail(409,'held_review_withdrawn_assignment');
+  return {id,document:d.document,media,h,existing};
+}
+async function insertPlans(db,plans,r,actor,now,dueDays){
+  const at=now.toISOString(),day=at.slice(0,10),due=new Date(now.getTime()+dueDays*86400000).toISOString(),st=[];
   for(const p of plans)if(!p.existing) {
     st.push(db.prepare(`INSERT INTO mlos_batch_assertions(code,ok) SELECT 'held_review_snapshot_current',
       EXISTS(SELECT 1 FROM content_recalled_question_drafts d WHERE d.question_id=? AND d.document=? AND ${heldPredicate})
@@ -76,6 +76,38 @@ export async function heldAssign(db,body,actor,now){
     st.push(db.prepare('INSERT INTO recalled_held_review_assignments(question_id,reviewer_id,snapshot,media,digest,assigned_by,assigned_at,due_at) VALUES (?,?,?,?,?,?,?,?)').bind(p.id,r.user_id,p.document,p.media,p.h,actor,at,due));
   }
   if(st.length)try{await db.batch(st);}catch{fail(409,'held_review_assign_conflict_reconcile');}
+}
+const validSubject=x=>x===null||txt(x,60)===x;
+export async function heldAssignPreview(db,body,now){
+  if(!keys(body,'reviewerId,subject')||!validSubject(body.subject))bad();
+  const {r}=await availableReviewer(db,body.reviewerId,now);
+  const rows=await all(db,`SELECT d.subject,count(*) total,
+    sum(CASE WHEN EXISTS(SELECT 1 FROM recalled_held_review_assignments a WHERE a.question_id=d.question_id AND a.reviewer_id=? AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id)) THEN 1 ELSE 0 END) already_assigned
+    FROM content_recalled_question_drafts d WHERE ${heldPredicate} ${body.subject!==null?'AND d.subject=?':''}
+    GROUP BY d.subject ORDER BY d.subject`,r.user_id,...(body.subject!==null?[body.subject]:[]));
+  const subjects=rows.map(x=>({subject:x.subject,total:x.total,alreadyAssigned:x.already_assigned??0}));
+  const total=subjects.reduce((n,x)=>n+x.total,0), alreadyAssigned=subjects.reduce((n,x)=>n+x.alreadyAssigned,0);
+  return {contractId:'held-owner-assign-preview-v1',subject:body.subject,reviewerId:r.user_id,total,alreadyAssigned,remaining:total-alreadyAssigned,subjects,privateOnly:true,publishesToLearners:false};
+}
+export async function heldAssignAllChunk(db,body,actor,now,chunkSize=100){
+  if(!keys(body,'after,confirm,dueDays,reviewerId,subject')||body.confirm!==true||!validSubject(body.subject)||!(body.after===''||validId(body.after))||!Number.isInteger(body.dueDays)||body.dueDays<1||body.dueDays>30||!Number.isInteger(chunkSize)||chunkSize<1||chunkSize>100)bad();
+  const {r}=await availableReviewer(db,body.reviewerId,now);
+  const rows=await all(db,`SELECT d.question_id id FROM content_recalled_question_drafts d WHERE d.question_id>? AND ${heldPredicate} ${body.subject!==null?'AND d.subject=?':''} ORDER BY d.question_id LIMIT ${chunkSize+1}`,body.after,...(body.subject!==null?[body.subject]:[]));
+  const page=rows.slice(0,chunkSize), plans=[], skipped=[];
+  for(const {id} of page){
+    try{plans.push(await planAssignment(db,id,r));}
+    catch(e){if(e instanceof HeldReviewError&&e.status===409)skipped.push({id,code:e.code});else throw e;}
+  }
+  await insertPlans(db,plans,r,actor,now,body.dueDays);
+  const assigned=plans.filter(p=>!p.existing).length, unchanged=plans.length-assigned;
+  return {contractId:'held-owner-assign-all-v1',subject:body.subject,reviewerId:r.user_id,processed:page.length,assigned,unchanged,skipped:skipped.length,skippedItems:skipped.slice(0,25),next:rows.length>chunkSize?page[page.length-1].id:null,done:rows.length<=chunkSize,privateOnly:true,publishesToLearners:false};
+}
+export async function heldAssign(db,body,actor,now){
+  if(!keys(body,'confirm,dueDays,ids,reviewerId')||body.confirm!==true||!Array.isArray(body.ids)||body.ids.length<1||body.ids.length>25||!body.ids.every(validId)||new Set(body.ids).size!==body.ids.length||!Number.isInteger(body.dueDays)||body.dueDays<1||body.dueDays>30)bad();
+  const {r}=await availableReviewer(db,body.reviewerId,now);
+  const plans=[];
+  for(const id of body.ids)plans.push(await planAssignment(db,id,r));
+  await insertPlans(db,plans,r,actor,now,body.dueDays);
   const receipts=[];
   for(const p of plans){const row=await one(db,'SELECT id FROM recalled_held_review_assignments WHERE question_id=? AND reviewer_id=? AND digest=?',p.id,r.user_id,p.h);if(!row)fail(503,'held_review_receipt_unavailable');receipts.push({id:p.id,assignmentId:row.id,digest:p.h,status:p.existing?'unchanged':'assigned'});}
   return {contractId:'held-owner-assign-v1',receipts};
