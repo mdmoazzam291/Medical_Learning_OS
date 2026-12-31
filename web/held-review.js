@@ -39,7 +39,7 @@ async function owner(){
   const selected=new Set();let after='',next=null;let busy=false;
   const reviewers=await request('reviewers');const who=select([['','Choose reviewer'],...reviewers.items.map(x=>[x.id,x.name])]);
   who.addEventListener('change',()=>{previewKey='';resumeAfter='';});
-  const due=field('number','7');due.min='1';due.max='30';
+  const due=field('number','7');due.min='1';due.max='30';due.addEventListener('change',()=>{previewKey='';resumeAfter='';});
   const confirm=field('checkbox');
   const selectAll=field('checkbox'), summary=el('pre');summary.style.whiteSpace='pre-wrap';
   let previewKey='', resumeAfter='';
@@ -50,7 +50,7 @@ async function owner(){
     if(!who.value)throw Error('Choose a reviewer first');
     const r=await request('assign-preview',{body:{subject:filterSubject(),reviewerId:who.value}});
     if(r.contractId!=='held-owner-assign-preview-v1'||r.privateOnly!==true||r.publishesToLearners!==false)throw Error('Preview receipt mismatch');
-    previewKey=JSON.stringify([r.subject,r.reviewerId]);resumeAfter='';
+    previewKey=JSON.stringify([r.subject,r.reviewerId,Number(due.value)]);resumeAfter='';
     summary.textContent='Select-all preview (private review only; learners see nothing)\nTotal held drafts: '+r.total+'\nAlready assigned to this reviewer: '+r.alreadyAssigned+'\nRemaining to assign: '+r.remaining+'\n'+r.subjects.map(x=>x.subject+': '+x.total+' held, '+x.alreadyAssigned+' already assigned').join('\n')+'\nUnavailable or withdrawn drafts will be skipped and reported, not published.';
     status.textContent='Preview ready. Tick select-all and authorisation, then assign all.';
   });
@@ -72,7 +72,7 @@ async function owner(){
       resumeAfter='';confirm.checked=false;selectAll.checked=false;
       receipt.textContent=JSON.stringify({totals,skippedItems:skipped.slice(0,25)},null,2);
       status.textContent='Select-all private assignment finished. Assigned '+totals.assigned+', unchanged '+totals.unchanged+', skipped '+totals.skipped+'. Learners see nothing.';
-      await page();
+      try{await page();}catch{status.textContent+=' List refresh failed; assignments above are complete, reload to refresh the list.';}
     }catch(e){status.textContent='Select-all stopped after processed '+totals.processed+'. Press assign all again to resume safely; already assigned drafts stay unchanged. '+(e?.message||'');throw e;}
     finally{busy=false;lockControls(false);}
   });

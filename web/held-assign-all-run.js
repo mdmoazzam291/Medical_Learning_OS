@@ -3,10 +3,10 @@
 // chunks to a reviewer (or subject/due date) that was never previewed.
 export function snapshotAssignAllRun({subject, reviewerId, dueDays, previewKey}) {
   if (!reviewerId) throw Error('Choose a reviewer first');
-  if (previewKey !== JSON.stringify([subject, reviewerId])) {
-    throw Error('Preview the select-all count for this subject and reviewer first');
-  }
   const days = Number(dueDays);
+  if (previewKey !== JSON.stringify([subject, reviewerId, days])) {
+    throw Error('Preview the select-all count for this subject, reviewer and due days first');
+  }
   if (!Number.isInteger(days) || days < 1 || days > 30) throw Error('Due days must be 1 to 30');
   return Object.freeze({subject, reviewerId, dueDays: days});
 }
