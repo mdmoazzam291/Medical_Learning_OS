@@ -73,6 +73,10 @@ export function createCloudOwner({ projectUrl, apiUrl = projectUrl, publishableK
     setRecalledReviewer(input) { return request('/nmc-preview/recalled-reviewers', { method: 'POST', body: input }); },
     cancelRecalledInvite(id) { return request('/nmc-preview/recalled-reviewers/invites/cancel', { method: 'POST', body: { id } }); },
     assignRecalledReview(dueDays, preview = false, filter = null, pick = {}) { return request('/nmc-preview/recalled-questions/assign-review', { method: 'POST', body: { dueDays, ...(preview ? { preview: true } : {}), ...(filter ? { filter } : {}), ...(pick.reviewerIds ? { reviewerIds: pick.reviewerIds } : {}), ...(pick.limit ? { limit: pick.limit } : {}) } }); },
+    // Held drafts (private review only; learners see nothing): same owner routes as /web/held-review.
+    heldReviewers() { return request('/nmc-preview/held-review/reviewers'); },
+    heldAssignPreview(body) { return request('/nmc-preview/held-review/assign-preview', { method: 'POST', body }); },
+    heldAssignAllChunk(body) { return request('/nmc-preview/held-review/assign-all', { method: 'POST', body }); },
     // ADR-254.
     recalledCategories() { return request('/nmc-preview/recalled-questions/categories'); },
     openRecalledAssignments(reviewerId) { return request('/nmc-preview/recalled-reviewers/open?reviewer=' + encodeURIComponent(reviewerId)); },

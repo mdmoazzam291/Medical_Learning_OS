@@ -71,3 +71,74 @@ test('changing due days invalidates preview and cannot apply the previous plan',
   await handlers.click(event('[data-rv-preview]'));
   assert.equal(calls[1][0], 11);
 });
+
+test('Admin Reviewers has Assign all held drafts button and dialog', () => {
+  const html = reviewersAdminMarkup({ ...data, categories: { subjects: [{ subject: 'Medicine' }] },
+    held: { open: true, reviewers: [{ id: 'u1', name: 'Dr Md Moazzam' }], reviewerId: 'u1', subject: '', dueDays: 7, authorise: false,
+      preview: { total: 4761, alreadyAssigned: 0, remaining: 4761, subjects: [{ subject: 'Medicine', total: 457, alreadyAssigned: 0 }] } } });
+  assert.match(html, /data-rv-held-open>Assign all held drafts</);
+  assert.match(html, /data-rv-assign-open>Assign questions</);
+  assert.match(html, /id="rv-held-title">Assign all held drafts</);
+  assert.match(html, /All subjects/);
+  assert.match(html, /Dr Md Moazzam/);
+  assert.match(html, /Total held drafts: 4761/);
+  assert.match(html, /Remaining to assign: 4761/);
+  assert.match(html, /Medicine: 457 held, 0 already assigned/);
+  assert.match(html, /does not publish them to learners/);
+  assert.match(html, /data-rv-held-assign disabled>Assign all 4761 held drafts</);
+});
+
+test('Admin held assign-all previews, defaults to Md, chunks and locks controls', async () => {
+  const handlers = {};
+  const calls = [];
+  const root = { innerHTML: '', ownerDocument: {},
+    addEventListener: (k, fn) => { handlers[k] = fn; }, removeEventListener() {},
+    querySelector: () => undefined, querySelectorAll: () => [] };
+  mountReviewersAdmin({ root, reviewers: async () => data, assignReview: async () => preview,
+    heldReviewers: async () => ({ items: [{ id: 'other', name: 'Dr Other' }, { id: 'md', name: 'Dr Md Moazzam' }] }),
+    heldAssignPreview: async (body) => { calls.push(['preview', body]); return { contractId: 'held-owner-assign-preview-v1', subject: null, reviewerId: 'md', total: 3, alreadyAssigned: 1, remaining: 2, subjects: [{ subject: 'Medicine', total: 3, alreadyAssigned: 1 }], privateOnly: true, publishesToLearners: false }; },
+    heldAssignAllChunk: async (body) => { calls.push(['chunk', body]);
+      return body.after === '' ? { contractId: 'held-owner-assign-all-v1', subject: null, reviewerId: 'md', processed: 2, assigned: 1, unchanged: 1, skipped: 0, skippedItems: [], next: 'q2', done: false, privateOnly: true, publishesToLearners: false }
+        : { contractId: 'held-owner-assign-all-v1', subject: null, reviewerId: 'md', processed: 1, assigned: 1, unchanged: 0, skipped: 0, skippedItems: [], next: null, done: true, privateOnly: true, publishesToLearners: false }; } });
+  await new Promise((resolve) => setImmediate(resolve));
+  const event = (sel, more = {}) => ({ target: { value: '', checked: true, ...more, closest: (q) => q === sel ? { value: '', checked: true, ...more } : null } });
+  await handlers.click(event('[data-rv-held-open]'));
+  assert.match(root.innerHTML, /value="md" selected/);
+  await handlers.click(event('[data-rv-held-preview]'));
+  assert.deepEqual(calls[0], ['preview', { subject: null, reviewerId: 'md' }]);
+  assert.match(root.innerHTML, /Remaining to assign: 2/);
+  handlers.change(event('[data-rv-held-authorise]', { checked: true }));
+  await handlers.click(event('[data-rv-held-assign]'));
+  assert.equal(calls.filter((c) => c[0] === 'chunk').length, 2);
+  assert.deepEqual(calls[1][1], { subject: null, reviewerId: 'md', dueDays: 7, confirm: true, after: '' });
+  assert.deepEqual(calls[2][1], { subject: null, reviewerId: 'md', dueDays: 7, confirm: true, after: 'q2' });
+  assert.match(root.innerHTML, /Assign-all finished\. Assigned 2, unchanged 1, skipped 0\. Learners see nothing\./);
+});
+
+test('Admin held assign-all production wiring reuses owner routes and guard', async () => {
+  const { readFileSync } = await import('node:fs');
+  const boot = readFileSync(new URL('../web/content-coverage-boot.js', import.meta.url), 'utf8');
+  const owner = readFileSync(new URL('../src/adapters/cloud-owner.js', import.meta.url), 'utf8');
+  const page = readFileSync(new URL('../web/reviewers-admin.js', import.meta.url), 'utf8');
+  assert.match(boot, /heldAssignPreview:body=>owner\.heldAssignPreview\(body\)/);
+  assert.match(owner, /\/nmc-preview\/held-review\/assign-all/);
+  assert.match(page, /from '\.\/held-assign-all-run\.js'/);
+  assert.match(page, /snapshotAssignAllRun/);
+});
+
+test('post-import next steps release to Admin and make assignable', async () => {
+  const { pilotMarkup } = await import('../web/recalled-question-pilot.js');
+  const html = pilotMarkup({ subjects: [], lastImport: { inserted: 10, unchanged: 2, reconciled: 1 }, importReceipts: [{ file: 'a.json', id: 'q1', status: 'inserted' }] });
+  assert.match(html, /Imported — next step/);
+  assert.match(html, /10 inserted · 2 unchanged · 1 reconciled/);
+  assert.match(html, /data-rq-promote>Release to Admin for review — move into Study screens</);
+  assert.match(html, /data-rq-held-assign-open>Make assignable to reviewer — assign all held drafts</);
+  assert.match(html, /learners see nothing/);
+  const { readFileSync } = await import('node:fs');
+  const pilot = readFileSync(new URL('../web/recalled-question-pilot.js', import.meta.url), 'utf8');
+  const admin = readFileSync(new URL('../web/reviewers-admin.js', import.meta.url), 'utf8');
+  const imp = readFileSync(new URL('../web/content-import.js', import.meta.url), 'utf8');
+  assert.match(pilot, /mlos-open-held-assign/);
+  assert.match(admin, /mlos-open-held-assign/);
+  assert.match(imp, /Release to Admin for review — assign reviewers/);
+});

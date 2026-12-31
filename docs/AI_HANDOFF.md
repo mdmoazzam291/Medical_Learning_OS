@@ -1,5 +1,11 @@
 # AI handoff — current state
 
+## Active task — Assign all held drafts in Admin Reviewers (2026-12-31, local only)
+- Branch `feat/admin-assign-all-held` from main `cc2591f` (#678 merged). Owner: no assign-all button in Admin section; fix it. Adds button + dialog in Admin › Reviewers (`web/reviewers-admin.js`), wired in `web/content-coverage-boot.js` via new `heldReviewers/heldAssignPreview/heldAssignAllChunk` in `src/adapters/cloud-owner.js` to existing owner routes (Admin+MFA gate). Default reviewer Dr Md Moazzam, subject blank=all, preview counts by subject, authorisation checkbox, snapshot/lock chunk loop, skipped reported. Private only, no learner publication, no migration.
+- Post-import panel in `web/recalled-question-pilot.js`: counts + Release to Admin (promote) + Make assignable (flag `mlos-open-held-assign` -> reviewers-admin auto-opens dialog). Manifest import receipt links added in `web/content-import.js`.
+- Next: owner says ready -> push branch/open PR (approval cards), wait CI, owner merge decision. Do not assign in production from this preparation step.
+
+
 Checked: 2026-12-27T08:00Z. Full history up to 2026-12-16: the sections below. Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
 ## Active task — select-all held drafts (2026-12-31, PR #678)
