@@ -108,3 +108,16 @@ test('original dashboard projects review event counts without exposing verdict t
  assert.equal(db.raw.prepare('SELECT count(*) n FROM original_draft_review_events').get().n,3);
  assert.ok(b);
 });
+
+test('reviewer team shows original private work separately from recalled totals',async()=>{
+ const {listReviewers}=await import('../src/adapters/d1-recalled-review.js');
+ const {db,receipt}=await fixture();const a=(await assign(db,receipt.digest)).receipts[0].assignmentId;
+ let stats=(await listReviewers(db,now)).reviewers.find(x=>x.userId===r).stats;
+ assert.equal(stats.original.assigned,1);assert.equal(stats.original.pending,1);assert.equal(stats.totals.assigned,0);
+ await review.originalAnswer(db,r,{assignmentId:a,optionId:'B',confidence:2,note:null},now);
+ await review.originalVerdict(db,r,{assignmentId:a,verdict:'concern',note:'Fictional concern',evidence:'Fixture'},now);
+ stats=(await listReviewers(db,now)).reviewers.find(x=>x.userId===r).stats;
+ assert.equal(stats.original.assessed,1);assert.equal(stats.original.concerns,1);assert.equal(stats.original.pending,0);assert.equal(stats.totals.assigned,0);
+ await review.originalWithdraw(db,{assignmentId:a,reason:'Fictional'},'test',now);
+ stats=(await listReviewers(db,now)).reviewers.find(x=>x.userId===r).stats;assert.equal(stats.original.assigned,0);
+});

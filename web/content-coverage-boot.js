@@ -4,7 +4,8 @@ import {mountBatchReview} from '/web/nmc-concept-batch-review.js';
 import {mountPrerequisiteDrafts} from '/web/nmc-prerequisite-drafts.js';
 import {mountRecalledPilot} from '/web/recalled-question-pilot.js';
 import {mountReviewersAdmin} from '/web/reviewers-admin.js';
-import {mountOriginalQuestionWorkspace} from '/web/original-question-workspace.js';
+import {mountQuestionBank,mountQuestionImportHistory} from '/web/question-bank-admin.js';
+import {mountQuickIntake} from '/web/quick-intake.js';
 import {mountRecalledCategories} from '/web/recalled-categories-view.js';
 import {mountConceptDraftEditor} from '/web/concept-draft-editor.js';
 import {mountSyllabusBaselineEditor} from '/web/syllabus-baseline-editor.js';
@@ -24,7 +25,14 @@ function reconcile(selector,mount){
  if(target)mounts.set(selector,{root:target,dispose:mount(target)});
 }
 function enhance(){
- reconcile('#owner-original-questions',root=>mountOriginalQuestionWorkspace({root,loadBatches:after=>owner.originalReviewBatches(after),loadList:id=>owner.originalReviewList(id)}));
+ reconcile('#owner-question-bank',root=>mountQuestionBank({root,owner,mode:'browse'}));
+ reconcile('#owner-question-work-queue',root=>mountQuestionBank({root,owner,mode:'review'}));
+ reconcile('#owner-question-import-history',root=>mountQuestionImportHistory({root,owner}));
+ // Intake keeps its in-flight receipt and file selection if the owner switches subviews.
+ const intake=app?.dataset.ownerState==='loaded'&&globalThis.mlosNavigationAdmin===true?app.querySelector('#owner-question-intake'):null;
+ if(intake&&!intake.closest('[hidden]')&&!intake.dataset.intakeMounted){
+  intake.dataset.intakeMounted='1';mountQuickIntake(intake,{questionOnly:true}).catch(()=>{const status=intake.querySelector('#status');if(status)status.textContent='Admin intake verification failed. Reopen after checking access.';});
+ }
  reconcile('#owner-coverage-body',root=>mountCoverage({root,loadPage:filters=>owner.contentCoverage(filters)}));
  reconcile('#owner-concept-editor',root=>mountConceptDraftEditor({root,inspect:input=>owner.conceptDrafts(input),save:input=>owner.saveConceptDraft(input),accept:input=>owner.acceptConceptDraft(input)}));
  reconcile('#owner-syllabus-baselines',root=>mountSyllabusBaselineEditor({root,inspect:input=>owner.syllabusBaselineDrafts(input),save:input=>owner.saveSyllabusBaselineDraft(input),preflight:input=>owner.syllabusReviewPreflight(input)}));
@@ -32,7 +40,7 @@ function enhance(){
  reconcile('#owner-prerequisite-drafts',root=>mountPrerequisiteDrafts({root,load:q=>owner.prerequisiteDrafts(q)}));
  reconcile('#owner-recalled-pilot',root=>mountRecalledPilot({root,load:query=>owner.recalledQuestions(query),stage:(questions,source)=>owner.stageRecalledQuestions(questions,source),uploadImage:(path,file)=>owner.uploadRecalledImage(path,file),imageStatus:()=>owner.recalledImageStatus(),queue:()=>owner.recalledReleaseQueue(),promote:()=>owner.promoteRecalled(),release:(ids,confirm)=>owner.releaseRecalled(ids,confirm),undo:id=>owner.undoRecalledRelease(id),keepKey:(id,note)=>owner.keepRecalledKey(id,note),inspect:id=>owner.recalledReviewer(id)}));
  reconcile('#owner-recalled-categories',root=>mountRecalledCategories({root,load:()=>owner.recalledCategories()}));
- reconcile('#owner-reviewers',root=>mountReviewersAdmin({root,reviewers:()=>owner.recalledReviewers(),setReviewer:input=>owner.setRecalledReviewer(input),assignReview:(days,preview,filter,pick)=>owner.assignRecalledReview(days,preview,filter,pick),changeAssignment:input=>owner.changeRecalledAssignment(input),categories:()=>owner.recalledCategories(),openAssignments:id=>owner.openRecalledAssignments(id),changeAssignments:input=>owner.changeRecalledAssignments(input),cancelInvite:id=>owner.cancelRecalledInvite(id),heldReviewers:()=>owner.heldReviewers(),heldAssignPreview:body=>owner.heldAssignPreview(body),heldAssignAllChunk:body=>owner.heldAssignAllChunk(body)}));
+ reconcile('#owner-reviewers',root=>mountReviewersAdmin({root,compact:true,reviewers:()=>owner.recalledReviewers(),setReviewer:input=>owner.setRecalledReviewer(input),assignReview:(days,preview,filter,pick)=>owner.assignRecalledReview(days,preview,filter,pick),changeAssignment:input=>owner.changeRecalledAssignment(input),categories:()=>owner.recalledCategories(),openAssignments:id=>owner.openRecalledAssignments(id),changeAssignments:input=>owner.changeRecalledAssignments(input),cancelInvite:id=>owner.cancelRecalledInvite(id),heldReviewers:()=>owner.heldReviewers(),heldAssignPreview:body=>owner.heldAssignPreview(body),heldAssignAllChunk:body=>owner.heldAssignAllChunk(body)}));
  reconcile('#owner-learner-preview',root=>mountLearnerPreview({root,load:filters=>owner.adminLearnerPreview(filters),identity:async()=>globalThis.mlosNavigationAdmin===true?(await auth.getSession())?.user?.id||null:null}));
  reconcile('#owner-foundation-objectives',root=>mountFoundationReview({root,load:filters=>owner.foundationObjectiveDrafts(filters),editObjective:input=>owner.editObjectiveWording(input),editIdentity:input=>owner.editConceptIdentity(input),identity:async()=>globalThis.mlosNavigationAdmin===true?(await auth.getSession())?.user?.id||null:null}));
 }

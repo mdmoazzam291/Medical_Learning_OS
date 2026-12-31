@@ -171,3 +171,18 @@ test('integrated held-only batch uses migration 0024, exact receipts and indexed
   assert.deepEqual(counts(),[1,1,1,0,0]);assert.equal(objects.size,0);
   d1.raw.close();
 });
+
+test('Question Bank import must match explicitly selected origin; no notes or missing authority', async()=>{
+ const {assertQuestionIntakeScope}=await import('../web/quick-intake.js');
+ const recalled={body:{questions:[{}],source:'fixture'}};
+ assert.doesNotThrow(()=>assertQuestionIntakeScope(recalled,'recalled',true));
+ assert.throws(()=>assertQuestionIntakeScope(recalled,'original',true));
+ assert.throws(()=>assertQuestionIntakeScope(recalled,'recalled',false));
+ const original={manifest:{questions:[{origins:[]}],notes:[],noteQuestionLinks:[]}};
+ assert.doesNotThrow(()=>assertQuestionIntakeScope(original,'original',true));
+ assert.throws(()=>assertQuestionIntakeScope(original,'external',true));
+ assert.throws(()=>assertQuestionIntakeScope({manifest:{...original.manifest,notes:[{}]}},'original',true));
+ const external={manifest:{questions:[{origins:[{kind:'platform'}]}],notes:[],noteQuestionLinks:[]}};
+ assert.doesNotThrow(()=>assertQuestionIntakeScope(external,'external',true));
+ assert.throws(()=>assertQuestionIntakeScope(external,'original',true));
+});

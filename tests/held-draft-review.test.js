@@ -136,3 +136,18 @@ test('Admin reviewer stats include held assignments with verdicts, pending, over
  assert.equal(mine.stats.totals.lastActivityAt,now.toISOString());
  assert.deepEqual([otherReviewer.stats.held.assigned,otherReviewer.stats.totals.assigned],[0,0]);
 });
+
+test('unified bank read projection preserves legacy and supports exact ID, summary and held-evidence filters',async()=>{
+ const db=fixture(true);const a=(await assign(db)).receipts[0].assignmentId;
+ let summary=await heldOwnerList(db,url('?view=summary'));
+ assert.equal(summary.contractId,'held-owner-bank-summary-v1');
+ assert.equal(summary.subjects.reduce((n,s)=>n+s.total,0),2);
+ const filtered=await heldOwnerList(db,url('?view=bank&search='+id+'&state=assigned'));
+ assert.equal(filtered.contractId,'held-owner-bank-list-v1');assert.deepEqual(filtered.items.map(q=>q.id),[id]);assert.equal(filtered.items[0].assigned,1);assert.equal(filtered.items[0].reviewed,0);
+ await answer(db,a);await heldVerdict(db,r,{assignmentId:a,verdict:'concern',note:'Fictional',evidence:'Fixture'},now);
+ const concerns=await heldOwnerList(db,url('?view=bank&state=concern'));
+ assert.equal(concerns.items[0].concerns,1);assert.equal(concerns.items[0].reviewed,1);
+ await heldWithdraw(db,{assignmentId:a,reason:'Fictional'},'test',now);
+ assert.equal((await heldOwnerList(db,url('?view=bank&state=concern'))).items.length,0);
+ assert.equal((await heldOwnerList(db,url())).contractId,'held-owner-list-v1');
+});

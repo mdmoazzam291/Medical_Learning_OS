@@ -76,6 +76,10 @@ export function createCloudOwner({ projectUrl, apiUrl = projectUrl, publishableK
     // Held drafts (private review only; learners see nothing): same owner routes as /web/held-review.
     originalReviewBatches(after = '') { return request('/nmc-preview/original-review/batches' + (after ? '?after=' + encodeURIComponent(after) : '')); },
     originalReviewList(importId) { return request('/nmc-preview/original-review/list?importId=' + encodeURIComponent(importId)); },
+    questionBankSummary() { return request('/nmc-preview/held-review/list?view=summary'); },
+    questionBankRecalled(filters = {}) { return request('/nmc-preview/held-review/list?' + new URLSearchParams({view:'bank',...Object.fromEntries(Object.entries(filters).filter(([,v])=>v!==undefined&&v!==null&&v!==''))})); },
+    questionBankAssignHeld(body) { return request('/nmc-preview/held-review/assign', {method:'POST',body,retry:false}); },
+    questionBankAssignOriginal(body) { return request('/nmc-preview/original-review/assign', {method:'POST',body,retry:false}); },
     heldReviewers() { return request('/nmc-preview/held-review/reviewers'); },
     heldAssignPreview(body) { return request('/nmc-preview/held-review/assign-preview', { method: 'POST', body }); },
     heldAssignAllChunk(body) { return request('/nmc-preview/held-review/assign-all', { method: 'POST', body }); },

@@ -80,8 +80,18 @@ export async function stageBatch(plan, send, record) {
   if (plan.images.length) await verify('after',['unchanged']);
 }
 
-async function mount() {
-  const el = id => document.getElementById(id);
+// Question Bank uses the identical importer with an extra origin-selection guard. This
+// confirmation neither approves rights nor modifies the server's source authority.
+export function assertQuestionIntakeScope(plan,kind,confirm) {
+  requireValid(confirm===true,'Confirm that private processing/storage of this exact material is authorized.');
+  if(kind==='recalled'){requireValid(plan?.body&&!plan.manifest,'Choose the recalled held-batch format.');return;}
+  requireValid(['original','external'].includes(kind)&&plan?.manifest&&!plan.body,'Choose a matching library question manifest.');
+  const m=plan.manifest;
+  requireValid(m.questions?.length&&!m.notes?.length&&!m.noteQuestionLinks?.length,'Use the content-library import screen for notes or mixed content.');
+  requireValid(m.questions.every(q=>Array.isArray(q.origins)&&(kind==='original'?q.origins.length===0:q.origins.length>0&&q.origins.every(o=>o.kind==='platform'))),'Collection selection conflicts with question source metadata.');
+}
+export async function mountQuickIntake(root, {questionOnly=false}={}) {
+  const el = id => root.querySelector('#'+id);
   const controls=el('controls'), status=el('status'), send=el('send'), save=el('save');
   const [{auth},{cloudConfig},{createCloudReview}] = await Promise.all([
     import('./content-library-client.js'),import('./cloud-config.js'),import('../src/adapters/cloud-review.js')]);
@@ -122,13 +132,15 @@ async function mount() {
     plan=null;
     try {
       plan=await prepareBatch(el('batch').files[0],[...el('assets').files]);
+      if(questionOnly)assertQuestionIntakeScope(plan,el('qbank-import-kind').value,el('qbank-import-authority').checked);
       status.textContent=plan.summary+' · Local validation passed.';
       send.disabled=false;
-    } catch(e) { status.textContent=e.message; }
+    } catch(e) { plan=null;status.textContent=e.message; }
     finally { controls.disabled=false; }
   };
   send.onclick=async()=>{
     if(!plan || controls.disabled)return;
+    if(questionOnly){try{assertQuestionIntakeScope(plan,el('qbank-import-kind').value,el('qbank-import-authority').checked);}catch(e){plan=null;send.disabled=true;status.textContent=e.message;return;}}
     controls.disabled=true;
     receipts=[];save.hidden=true;el('receipts').textContent='';
     status.textContent='Checking and staging…';
@@ -137,4 +149,6 @@ async function mount() {
     finally { plan=null;send.disabled=true;controls.disabled=false; }
   };
 }
-if(typeof document!=='undefined') mount().catch(()=>{document.getElementById('status').textContent='Admin verification failed. Sign in with Admin access and reload.';});
+if(typeof document!=='undefined'&&typeof location!=='undefined'&&/^\/web\/quick-intake(?:\.html)?$/.test(location.pathname)&&document.querySelector('#main #controls')) {
+  mountQuickIntake(document.querySelector('#main')).catch(()=>{document.getElementById('status').textContent='Admin verification failed. Sign in with Admin access and reload.';});
+}

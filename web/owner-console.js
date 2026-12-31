@@ -163,24 +163,39 @@ function dashboardMarkup(data) {
       <section id="owner-prerequisite-drafts" class="concept-editor" aria-label="Prerequisite drafts"></section>
     </section>
 
-    <section id="admin-questions" class="panel" data-admin-panel="questions" hidden aria-label="Questions">
-      <div class="section-heading"><div><h2>Question Bank</h2><p>Browse, inspect and dispatch private questions by origin. Publication remains a separate decision.</p></div><a class="secondary action-link" href="/web/content-import.html">Import drafts →</a></div>
-      <nav class="oq-tabs" aria-label="Question bank categories">
-        <button type="button" data-question-category="recalled" aria-controls="question-recalled-panel" aria-pressed="true">Recalled PYQs</button>
-        <button type="button" data-question-category="original" aria-controls="question-original-panel" aria-pressed="false">Medretica Original QBank</button>
-      </nav>
-      <div id="question-recalled-panel">
-        <section id="owner-recalled-categories" class="concept-editor" aria-label="Recalled questions by subject"></section>
-        <section id="owner-recalled-pilot" class="concept-editor" aria-label="Recalled questions pilot"></section>
+    <section id="admin-questions" class="panel qb-shell" data-admin-panel="questions" hidden aria-label="Question Bank">
+      <nav class="qb-tabs" aria-label="Question Bank views"><a href="#admin-questions" data-qb-nav="browse">Browse</a><a href="#admin-reviewers" data-qb-nav="review">Review</a><a href="#admin-question-imports" data-qb-nav="imports">Imports</a></nav>
+      <div id="qb-browse-panel">
+        <div id="owner-question-bank" aria-label="Question inventory"></div>
+        <button type="button" class="secondary qb-advanced" data-qb-advanced aria-expanded="false">Admin preview, release &amp; advanced recalled tools</button>
+        <div id="qb-advanced-panel" hidden>
+          <section id="owner-recalled-categories" class="concept-editor" aria-label="Recalled questions by subject"></section>
+          <section id="owner-recalled-pilot" class="concept-editor" aria-label="Recalled questions pilot"></section>
+        </div>
       </div>
-      <div id="question-original-panel" hidden>
-        <section id="owner-original-questions" class="concept-editor" aria-label="Original question inventory"></section>
+      <div id="admin-question-imports" hidden>
+        <section id="owner-question-intake" class="qb-intake" aria-label="Private question intake">
+          <h2>Add questions</h2><p class="muted">Choose the collection, validate its files, then deliberately stage private drafts. Save the receipt before retrying.</p>
+          <fieldset disabled id="controls"><legend>Source and files</legend>
+            <label>Question collection<select id="qbank-import-kind" aria-label="Question collection"><option value="original">Medretica Original QBank</option><option value="recalled">Recalled PYQs (held-only intake)</option><option value="external">Authorized external QBank</option></select></label>
+            <label>Structured JSON file<input type="file" id="batch" accept=".json,application/json"></label>
+            <label>Original prompt images (if required)<input type="file" multiple id="assets" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+            <label class="qb-consent"><input id="qbank-import-authority" type="checkbox"> I confirm authorized private processing and storage for these exact records.</label>
+            <p class="muted qb-small">This is not copyright clearance, clinical approval or learner release. Use the source-specific format and exact image checksums.</p>
+            <div class="qb-import-actions"><button class="secondary" id="check" type="button">Validate files</button><button id="send" class="primary" type="button" disabled>Stage private drafts</button></div>
+          </fieldset>
+          <p id="status" role="status">Checking Admin access…</p><details><summary>Import receipts</summary><pre id="receipts"></pre></details><a hidden id="save" download="intake-receipts.json">Save receipts</a>
+          <div class="qb-import-actions"><a class="secondary action-link" href="#admin-questions">Browse questions →</a><a class="secondary action-link" href="/web/content-import.html">Other content, NMC &amp; relationship imports</a></div>
+        </section>
+        <section id="owner-question-import-history" class="qb-import-history" aria-label="Stored private question imports"></section>
       </div>
-      <p class="muted">Authorized third-party material will remain in its own source and rights workflow; no category implies reuse permission.</p>
     </section>
 
-    <section id="admin-reviewers" class="panel" data-admin-panel="reviewers" hidden aria-label="Reviewers">
-      <section id="owner-reviewers" class="concept-editor" aria-label="Founding Reviewers"></section>
+    <section id="admin-reviewers" class="panel qb-shell" data-admin-panel="reviewers" hidden aria-label="Question Bank review">
+      <nav class="qb-tabs" aria-label="Question Bank views"><a href="#admin-questions" data-qb-nav="browse">Browse</a><a href="#admin-reviewers" data-qb-nav="review" aria-current="page">Review</a><a href="#admin-question-imports" data-qb-nav="imports">Imports</a></nav>
+      <div class="qb-review-tabs" role="group" aria-label="Review views"><button type="button" data-qb-review="queue" aria-pressed="true">Work queue</button><button type="button" data-qb-review="team" aria-pressed="false">Reviewer team &amp; tools</button></div>
+      <div id="qb-review-queue"><div id="owner-question-work-queue" aria-label="Private review queue"></div></div>
+      <div id="qb-review-team" hidden><section id="owner-reviewers" class="concept-editor" aria-label="Founding Reviewers"></section></div>
     </section>
 
     <section id="admin-content-pipeline" class="panel" data-admin-panel="pipeline" hidden aria-label="Content pipeline">
@@ -232,19 +247,26 @@ function dashboardMarkup(data) {
   </section>`;
 }
 
-function mountQuestionCategories(root) {
-  if (!root) return;
-  const select = chosen => {
-    if (!['recalled', 'original'].includes(chosen)) return;
-    for (const button of root.querySelectorAll('[data-question-category]')) button.setAttribute('aria-pressed', String(button.dataset.questionCategory === chosen));
-    root.querySelector('#question-recalled-panel').hidden = chosen !== 'recalled';
-    root.querySelector('#question-original-panel').hidden = chosen !== 'original';
+function mountQuestionNavigation(main) {
+  const questions=main.querySelector('#admin-questions'),reviewers=main.querySelector('#admin-reviewers');
+  if(!questions||!reviewers)return;
+  const route=()=>{
+    const imports=location.hash==='#admin-question-imports';
+    questions.querySelector('#qb-browse-panel').hidden=imports;questions.querySelector('#admin-question-imports').hidden=!imports;
+    for(const link of questions.querySelectorAll('[data-qb-nav]')){
+      if(link.dataset.qbNav===(imports?'imports':'browse'))link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+    }
+    if(location.hash==='#admin-reviewers'){try{if(sessionStorage.getItem('mlos-open-held-assign')==='1')reviewView('team');}catch{}}
   };
-  root.addEventListener('click', event => {
-    const button = event.target.closest('[data-question-category]');
-    if (button && root.contains(button)) select(button.dataset.questionCategory);
-  });
-  if (new URLSearchParams(location.search).get('questionCategory') === 'original') select('original');
+  const reviewView=which=>{
+    for(const button of reviewers.querySelectorAll('[data-qb-review]'))button.setAttribute('aria-pressed',String(button.dataset.qbReview===which));
+    reviewers.querySelector('#qb-review-queue').hidden=which!=='queue';reviewers.querySelector('#qb-review-team').hidden=which!=='team';
+  };
+  questions.addEventListener('click',event=>{const b=event.target.closest('[data-qb-advanced]');if(!b)return;const p=questions.querySelector('#qb-advanced-panel');p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));});
+  reviewers.addEventListener('click',event=>{const b=event.target.closest('[data-qb-review]');if(b)reviewView(b.dataset.qbReview);});
+  const events=['mlos:route','popstate','hashchange'];
+  const sync=()=>{if(questions.isConnected)route();else for(const event of events)window.removeEventListener(event,sync);};
+  for(const event of events)window.addEventListener(event,sync);route();
 }
 
 function mountDashboard(data) {
@@ -253,7 +275,7 @@ function mountDashboard(data) {
   const heading = main.querySelector(':scope > .page-heading');
   if (!heading) return;
   const wrapper = document.createElement('div'); wrapper.innerHTML = dashboardMarkup(data); heading.insertAdjacentElement('afterend', wrapper.firstElementChild);
-  mountQuestionCategories(main.querySelector('#admin-questions'));
+  mountQuestionNavigation(main);
   // ADR-237: the page header shows "Updated <time>"; hidden views read these signals.
   if (typeof data?.generatedAt === 'string') app.dataset.ownerGeneratedAt = data.generatedAt;
   window.dispatchEvent(new CustomEvent('mlos:admin-signals', { detail: { aiLedgers: data?.ai?.telemetryAvailable === true } }));
