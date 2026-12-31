@@ -1,5 +1,10 @@
 # AI handoff — current state
 
+## Active task — Per-reviewer stats in Admin (2026-12-31)
+- Branch `feat/reviewer-stats-held` from main `84ffcf4` (#679 merged). Owner: fix per-reviewer assigned/reviewed/assessed/pending visibility; held assignments (Md 4,761, Saif 457 Medicine) were invisible in Admin Reviewers.
+- `listReviewers` (`src/adapters/d1-recalled-review.js`) returns `stats.study`, `stats.held`, `stats.totals` per reviewer: assigned/answered/matched/assessed/verdicts by type/pending/awaiting/overdue/last activity/subjects. Held queries grouped, fail-soft if 0025 tables absent. UI cards in `web/reviewers-admin.js` show combined line plus Study/Held lines, verdicts, definitions and subject tables. Reminder/waiting counts use combined pending.
+- Next: full test/check, push PR (approval cards), CI, merge only if safe/green per owner instruction. No production assignment/publication.
+
 ## Active task — Assign all held drafts in Admin Reviewers (2026-12-31, local only)
 - Branch `feat/admin-assign-all-held` from main `cc2591f` (#678 merged). Owner: no assign-all button in Admin section; fix it. Adds button + dialog in Admin › Reviewers (`web/reviewers-admin.js`), wired in `web/content-coverage-boot.js` via new `heldReviewers/heldAssignPreview/heldAssignAllChunk` in `src/adapters/cloud-owner.js` to existing owner routes (Admin+MFA gate). Default reviewer Dr Md Moazzam, subject blank=all, preview counts by subject, authorisation checkbox, snapshot/lock chunk loop, skipped reported. Private only, no learner publication, no migration.
 - Post-import panel in `web/recalled-question-pilot.js`: counts + Release to Admin (promote) + Make assignable (flag `mlos-open-held-assign` -> reviewers-admin auto-opens dialog). Manifest import receipt links added in `web/content-import.js`.
