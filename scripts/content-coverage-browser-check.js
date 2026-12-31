@@ -72,6 +72,7 @@ try{
   console.log('Coverage browser passed:',name,process.env.BROWSER_ENGINE||'chromium');
   await page.goto(origin+'/web/admin.html#admin-questions');
   const bank=page.locator('#owner-question-bank');
+  await page.getByRole('heading',{name:'Question Bank',exact:true,level:1}).waitFor();
   await bank.getByText('Synthetic recalled draft',{exact:true}).waitFor();
   assert.equal(await bank.locator('.qb-row').count(),5);
   assert.equal(originalReads,2);
@@ -99,12 +100,15 @@ try{
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
   await page.locator('#admin-questions .qb-tabs').getByRole('link',{name:'Review',exact:true}).click();
   const queue=page.locator('#owner-question-work-queue');
+  await page.getByRole('heading',{name:'Question Bank · Review',exact:true,level:1}).waitFor();
   await queue.getByLabel('Review status').waitFor();assert.equal(await queue.getByLabel('Review status').inputValue(),'unassigned');
   await page.getByRole('button',{name:'Reviewer team & tools',exact:true}).click();
   await page.locator('#owner-reviewers').getByRole('heading',{name:'Synthetic reviewer'}).waitFor();
   await page.locator('#owner-reviewers').getByText(/Medretica originals: assigned 1/).waitFor();
   await page.locator('#admin-reviewers .qb-tabs').getByRole('link',{name:'Imports',exact:true}).click();
   const intake=page.locator('#owner-question-intake');
+  await page.getByRole('heading',{name:'Question Bank',exact:true,level:1}).waitFor();
+  assert.equal(await intake.getByRole('link',{name:'Other content, NMC & relationship imports',exact:true}).getAttribute('href'),'/web/content-import.html');
   await intake.getByRole('button',{name:'Validate files'}).waitFor();await intake.getByLabel('Question collection').selectOption('recalled');
   const fixture={questions:[{format:'mlos-recalled-question-v1',id:'UPYQ-000003',subject:'Fictional',label:'Recalled',recalledIn:[{exam:'Synthetic',years:[2020]}],stem:'Synthetic fixture',options:[{id:'a',text:'A'},{id:'b',text:'B'}],answerKey:null,explanation:null,questionImages:[],explanationImages:[],completeness:'recovered_held',concepts:[]}],source:'fictional',sha256:{}};
   await intake.getByLabel('Structured JSON file').setInputFiles({name:'fictional.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture))});

@@ -7,7 +7,7 @@ import { adminView, adminViewFor } from '../src/domain/admin-view-registry.js';
 
 test('ADR-250: Reviewers view in the Admin content area', () => {
   const v = adminView('reviewers');
-  assert.deepEqual([v.area, v.title, v.hash, v.panels], ['content', 'Reviewers', '#admin-reviewers', ['reviewers']]);
+  assert.deepEqual([v.area, v.title, v.hash, v.panels], ['content', 'Question Bank · Review', '#admin-reviewers', ['reviewers']]);
   assert.equal(adminViewFor('/web/admin.html', '#admin-reviewers').id, 'reviewers');
   assert.match(readFileSync('web/owner-console.js', 'utf8'), /data-admin-panel="reviewers"[\s\S]*id="owner-reviewers"/);
   assert.match(readFileSync('web/content-coverage-boot.js', 'utf8'), /#owner-reviewers/);
