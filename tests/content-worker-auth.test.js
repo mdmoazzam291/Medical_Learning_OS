@@ -120,3 +120,56 @@ test('the learner gate (ADR-170): same checks as study-api, no Admin requirement
   await refused(run(fakeIdentity({ user: learner, access: null })), 401, 'runtime_access_denied');
   await refused(run(fakeIdentity({ user: learner }), claims({ sub: OTHER, exp: NOW - 1 })), 401, 'token_expired');
 });
+
+test('held owner routes require real Admin authentication, including enrolled MFA; reviewer routes are scoped', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { handleStudyRequest, studyOriginSet } = await import('../src/server/study-d1-api.js');
+  const db = adminDb();
+  db.raw.exec(readFileSync('cloudflare/d1-content/0025_held_draft_reviews.sql', 'utf8'));
+  const id = 'UPYQ-000001';
+  const doc = { format: 'mlos-recalled-question-v1', id, subject: 'Fictional', label: 'Recalled', recalledIn: [{exam:'Synthetic',years:[2020]}], stem:'Fictional stem', options:[{id:'a',text:'A'},{id:'b',text:'B'}], answerKey:'a', explanation:'Fictional explanation', questionImages:[], explanationImages:[], completeness:'recovered_held', holdReason:'Synthetic', concepts:[] };
+  db.raw.prepare('INSERT INTO content_recalled_question_drafts(question_id,subject,practice_eligible,document,source,staged_by) VALUES(?,?,0,?,?,?)').run(id,doc.subject,JSON.stringify(doc),'fictional',ADMIN);
+  db.raw.prepare('INSERT INTO recalled_reviewers(user_id,display_name,agreed_at,added_by) VALUES(?,?,?,?)').run(OTHER,'Fictional reviewer',new Date(NOW*1000).toISOString(),ADMIN);
+  const keyFor = jwksCache({ supabaseUrl: SUPABASE, fetchImpl: fakeJwksFetch().fetchImpl });
+  const origin = 'https://medretica.com';
+  const deps = {db, keyFor, supabaseUrl:SUPABASE, strict:'true', allowedOrigins:allowedOriginSet(origin), now:()=>new Date(NOW*1000)};
+  const owner = async (path, body, actor, aal = 'aal2') => {
+    const identity = fakeIdentity({user:{id:actor,factors:[{id:'f1',status:'verified',factor_type:'totp'}]}});
+    const headers = {'content-type':'application/json',origin};
+    if (actor) headers.authorization = 'Bearer '+await sign(claims({sub:actor,aal}));
+    return handleContentRequest(new Request('https://content.example/functions/v1/owner-api/nmc-preview/held-review/'+path,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined}),{...deps,identity});
+  };
+  assert.equal((await owner('list',null,null)).status,401);
+  assert.equal((await owner('list',null,OTHER)).status,403);
+  assert.equal((await owner('list',null,ADMIN,'aal1')).status,403);
+  const list = await owner('list',null,ADMIN);
+  assert.equal(list.status,200);
+  assert.equal(list.headers.get('cache-control'),'no-store');
+  assert.equal((await list.json()).items[0].id,id);
+  const payload = {ids:[id],reviewerId:OTHER,confirm:true,dueDays:7};
+  assert.equal((await owner('assign',payload,OTHER)).status,403);
+  assert.equal((await owner('assign',payload,ADMIN,'aal1')).status,403);
+  const assigned = await owner('assign',payload,ADMIN);
+  assert.equal(assigned.status,200);
+  const a = (await assigned.json()).receipts[0].assignmentId;
+  const review = async (path, actor, body) => {
+    const headers={'content-type':'application/json',origin};
+    if(actor) headers.authorization='Bearer '+await sign(claims({sub:actor}));
+    return handleStudyRequest(new Request('https://content.example/functions/v1/study-api/reviewer/held/'+path,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined}),{...deps,allowedOrigins:studyOriginSet(origin),identity:fakeIdentity({user:{id:actor,factors:[]}})});
+  };
+  assert.equal((await review('detail?assignmentId='+a,null)).status,401);
+  assert.equal((await review('detail?assignmentId='+a,ADMIN)).status,403);
+  const blind=await review('detail?assignmentId='+a,OTHER);
+  assert.equal(blind.status,200);
+  assert.equal(blind.headers.get('cache-control'),'no-store');
+  const b=await blind.json();
+  assert.equal('recalledKey' in b,false);
+  assert.equal('explanation' in b,false);
+  const answered=await review('answer',OTHER,{assignmentId:a,optionId:'a',confidence:3,note:null});
+  assert.equal(answered.status,200);
+  assert.equal((await answered.json()).recalledKey,'a');
+  assert.equal((await owner('withdraw',{assignmentId:a,reason:'Synthetic'},ADMIN)).status,200);
+  assert.equal((await review('detail?assignmentId='+a,OTHER)).status,404);
+  assert.equal(db.raw.prepare('SELECT count(*) n FROM catalog_questions').get().n,0);
+  assert.equal(db.raw.prepare('SELECT practice_eligible FROM content_recalled_question_drafts WHERE question_id=?').get(id).practice_eligible,0);
+});

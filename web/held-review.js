@@ -1,0 +1,109 @@
+import { createSupabaseAuth } from '/src/adapters/supabase-auth.js';
+import { createCloudReview } from '/src/adapters/cloud-review.js';
+import { cloudConfig } from '/web/cloud-config.js';
+const auth=createSupabaseAuth({...cloudConfig});
+const base=(cloudConfig.apiUrl||cloudConfig.projectUrl).replace(/\/$/,'')+'/functions/v1/';
+const root=document.querySelector('#review-root'), status=document.querySelector('#status');
+const reviewer=new URLSearchParams(location.search).get('reviewer')==='1';
+const prefix=reviewer?'study-api/reviewer/held/':'owner-api/nmc-preview/held-review/';
+const el=(tag,text=null)=>{const e=document.createElement(tag);if(text!==null)e.textContent=text;return e;};
+const report=(e)=>{status.textContent='Stopped. '+String(e?.message||'Request failed')+'. Reconcile before repeating a write.';};
+const params=(values)=>{const p=new URLSearchParams(Object.entries(values).filter(([,v])=>v!==null&&v!==''&&v!==undefined));return p.size?'?'+p:'';};
+async function request(path,{body=null,binary=false}={}){
+  const session=await auth.getSession();if(!session?.accessToken)throw Error('Sign in required');
+  const response=await fetch(base+prefix+path,{method:body===null?'GET':'POST',cache:'no-store',redirect:'error',headers:{apikey:cloudConfig.publishableKey,Authorization:'Bearer '+session.accessToken,...(body===null?{}:{'Content-Type':'application/json'})},body:body===null?undefined:JSON.stringify(body)});
+  if(!response.ok){let error;try{error=(await response.json()).error;}catch{}throw Error('HTTP '+response.status+' '+(error||'Request failed'));}
+  return binary?response.blob():response.json();
+}
+function button(label,fn){const b=el('button',label);b.type='button';b.addEventListener('click',async()=>{if(b.disabled)return;b.disabled=true;try{await fn();}catch(e){report(e);}finally{b.disabled=false;}});return b;}
+function label(name,input){const l=el('label',name+' ');l.append(input);return l;}
+function field(type,value=''){const i=el('input');i.type=type;i.value=value;return i;}
+function select(items){const s=el('select');for(const [val,name] of items){const o=el('option',name);o.value=val;s.append(o);}return s;}
+function details(text){const p=el('p',text);p.style.whiteSpace='pre-wrap';return p;}
+function optionsView(d,section){for(const o of d.options||[])section.append(details(o.id.toUpperCase()+'. '+o.text));}
+let imageUrls=[];
+function clearImages(){for(const u of imageUrls)URL.revokeObjectURL(u);imageUrls=[];}
+async function showMedia(d,section,isCurrent){
+  for(const i of d.images||[]){const img=el('img');img.alt=(i.role==='prompt'?'Question':'Explanation')+' image '+(i.position+1);img.style.maxWidth='100%';section.append(img);
+    const url=URL.createObjectURL(await request('media'+params({assignmentId:d.assignmentId,role:i.role,position:i.position}),{binary:true}));
+    if(!isCurrent()){URL.revokeObjectURL(url);return false;}
+    imageUrls.push(url);img.src=url;}
+  return isCurrent();
+}
+async function owner(){
+  const me=await createCloudReview({...cloudConfig,auth}).me();
+  if(!me.isAdmin)throw Error('Admin access required');
+  const subject=field('text'), id=field('text');subject.placeholder='Exact subject (optional)';id.placeholder='UPYQ ID';
+  const list=el('section'), detail=el('section'), nav=el('div'), receipt=el('pre');receipt.style.whiteSpace='pre-wrap';
+  const selected=new Set();let after='',next=null;let busy=false;
+  const reviewers=await request('reviewers');const who=select([['','Choose reviewer'],...reviewers.items.map(x=>[x.id,x.name])]);
+  const due=field('number','7');due.min='1';due.max='30';
+  const confirm=field('checkbox');
+  const assign=button('Assign selected held drafts',async()=>{
+    if(busy||!selected.size||!who.value||!confirm.checked)throw Error('Select held questions, a reviewer, and confirm private review');
+    if(selected.size>25)throw Error('At most 25 in one batch');
+    busy=true;try{const ids=[...selected];const r=await request('assign',{body:{ids,reviewerId:who.value,dueDays:Number(due.value),confirm:true}});
+      if(r.contractId!=='held-owner-assign-v1'||r.receipts.length!==ids.length||!ids.every((x,i)=>r.receipts[i].id===x&&['assigned','unchanged'].includes(r.receipts[i].status)))throw Error('Receipt mismatch');
+      receipt.textContent=JSON.stringify(r.receipts,null,2);status.textContent='Private review assignments recorded.';selected.clear();confirm.checked=false;await page();
+    }finally{busy=false;}
+  });
+  const show=async(idValue,afterAssignment='')=>{
+    detail.replaceChildren();
+    const d=await request('detail'+params({id:idValue,after:afterAssignment}));const doc=d.document;
+    detail.append(el('h2',d.id+' · '+d.subject),details(doc.stem||'Stored draft requires repair.'));
+    optionsView(doc,detail);detail.append(details('Recalled answer: '+(doc.answerKey||'unknown')),details(doc.explanation||'No recalled explanation.'),details('Prompt images: '+(doc.questionImages?.length||0)+' · Explanation images: '+(doc.explanationImages?.length||0)),el('h3','Assignment evidence'));
+    for(const a of d.assignments){const row=el('div');row.append(details(a.reviewer+' · assignment '+a.id+' · '+(a.withdrawn?'Withdrawn':a.verdict|| (a.answered_at?'Answered':'Pending'))),details([a.option_id,a.answer_note,a.verdict_note,a.evidence].filter(Boolean).join('\n')));
+      if(!a.withdrawn){const reason=field('text');row.append(label('Withdrawal reason',reason),button('Withdraw access',async()=>{if(!reason.value.trim())throw Error('Enter a reason');const r=await request('withdraw',{body:{assignmentId:a.id,reason:reason.value}});if(r.assignmentId!==a.id||r.status!=='withdrawn')throw Error('Receipt mismatch');await show(idValue,afterAssignment);}));}detail.append(row);}
+    if(d.next)detail.append(button('More assignment evidence',()=>show(idValue,d.next)));
+  };
+  async function page(){
+    const r=await request('list'+params({subject:subject.value.trim(),after}));if(r.contractId!=='held-owner-list-v1')throw Error('Wrong list contract');
+    selected.clear();list.replaceChildren();next=r.next;
+    for(const q of r.items){const row=el('div');const pick=field('checkbox');pick.disabled=Boolean(q.catalogued||q.practice_eligible);
+      pick.addEventListener('change',()=>{if(pick.checked){if(selected.size>=25){pick.checked=false;status.textContent='Select at most 25.';return;}selected.add(q.id);}else selected.delete(q.id);});
+      row.append(label(q.id+' · '+q.subject,pick),details(q.stem||'Stored draft requires repair.'),el('p',q.catalogued?'Existing catalogue reviewer desk':q.practice_eligible?'Existing practice path':q.assigned+' private assignments'),button('Inspect',()=>show(q.id)));list.append(row,el('hr'));
+    }
+    nav.replaceChildren(button('First page',async()=>{after='';await page();}),...(next?[button('Next page',async()=>{after=next;await page();})]:[]));
+    if(!r.items.length)list.append(el('p','No questions on this page.'));
+    status.textContent='Showing '+r.items.length+' questions. Held drafts only may be selected here.';
+  }
+  root.append(label('Subject',subject),button('Filter',async()=>{after='';await page();}),label('Question ID',id),button('Inspect exact ID',()=>show(id.value.trim())),el('hr'),label('Reviewer',who),label('Due days',due),label('I authorize these selected drafts for private review only',confirm),assign,receipt,list,nav,detail);
+  await page();
+}
+async function review(){
+  document.querySelector('#back').href='/web/reviewer.html';
+  const queue=el('section'), detail=el('section');root.append(queue,detail);let generation=0;
+  async function page(after=''){
+    const r=await request('list'+params({after}));if(r.contractId!=='held-reviewer-list-v1')throw Error('Wrong review list contract');
+    queue.replaceChildren(el('h2','Assigned private drafts'));
+    for(const x of r.items)queue.append(button(x.questionId+' · '+x.subject+' · '+(x.verdict|| (x.answeredAt?'Answered':'Pending')),()=>show(x.assignmentId)));
+    if(!r.items.length)queue.append(el('p','No assigned held drafts.'));
+    if(r.next)queue.append(button('Next page',()=>page(r.next)));
+    if(after)queue.append(button('First page',()=>page()));
+    status.textContent='Private assignments only.';
+  }
+  async function show(assignmentId){const token=++generation;clearImages();detail.replaceChildren();const d=await request('detail'+params({assignmentId}));if(token!==generation)return;if(d.assignmentId!==assignmentId)throw Error('Receipt mismatch');await render(d,token);}
+  async function render(d,token){
+    if(token!==generation)return;
+    clearImages();detail.replaceChildren(el('h2',d.subject+' · '+d.questionId),details(d.stem));optionsView(d,detail);
+    if(!await showMedia(d,detail,()=>token===generation))return;
+    if(!d.answer){
+      const choice=select([['','Cannot judge'],...d.options.map(o=>[o.id,o.id.toUpperCase()+'. '+o.text])]),confidence=select([['1','Low'],['2','Medium'],['3','High']]),note=el('textarea');note.maxLength=2000;
+      detail.append(label('Your answer',choice),label('Confidence',confidence),label('Note (required if cannot judge)',note),button('Save blind answer',async()=>{
+        const r=await request('answer',{body:{assignmentId:d.assignmentId,optionId:choice.value||null,confidence:choice.value?Number(confidence.value):null,note:note.value.trim()||null}});
+        if(r.assignmentId!==d.assignmentId||!r.answer)throw Error('Receipt mismatch');await render(r,token);
+      }));
+    }else{
+      detail.append(details('Your answer: '+(d.answer.optionId||'Cannot judge')),details('Unverified recalled key: '+(d.recalledKey||'Unknown')),details(d.explanation||'No recalled explanation.'));
+      if(d.verdict){detail.append(details('Review evidence saved: '+d.verdict.decision+' · '+d.verdict.note));return;}
+      const decision=select([['no_concern','No concern identified'],['concern','Concern / correction suggested'],['cannot_verify','Cannot verify']]);
+      const note=el('textarea'),evidence=el('textarea');note.maxLength=2000;evidence.maxLength=500;
+      detail.append(label('Review decision',decision),label('Reason or correction proposal',note),label('Evidence (required for a concern)',evidence),button('Save review evidence',async()=>{
+        const r=await request('verdict',{body:{assignmentId:d.assignmentId,verdict:decision.value,note:note.value,evidence:evidence.value.trim()||null}});
+        if(r.assignmentId!==d.assignmentId||!r.verdict)throw Error('Receipt mismatch');await render(r,token);await page();
+      }));
+    }
+  }
+  await page();
+}
+(reviewer?review():owner()).catch(report);

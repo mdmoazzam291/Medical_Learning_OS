@@ -11,6 +11,7 @@ import { parsePreviewFilters, previewPage } from '../domain/nmc-admin-learner-pr
 import { reportRoutes, ReportError } from './owner-d1-reports.js';
 import { learnerRoutes, LearnerRouteError } from './owner-d1-learners.js';
 import { recalledQuestionRoutes } from './recalled-question-routes.js';
+import { HeldReviewError, heldOwnerList, heldOwnerReviewers, heldOwnerDetail, heldAssign, heldWithdraw } from '../adapters/d1-held-review.js';
 import { ConceptError, editConceptIdentity, reviseObjectiveWording, acceptConceptDraft, saveConceptDraft, inspectConceptDrafts, acceptConceptBatch, reviseConceptSubjects } from '../adapters/d1-concepts.js';
 
 export class OwnerError extends Error { constructor(status, code) { super(code); this.status = status; this.code = code; } }
@@ -121,6 +122,21 @@ export async function ownerRoutes(request, path, deps, auth, now, respond) {
 async function nmcPreviewRoutes(request, path, url, deps, actor, now, respond) {
   const db = deps.db;
   const sub = path.slice('/nmc-preview'.length) || '/';
+  // Held-draft review is owner-gated; independent from catalogue promotion and release.
+  if (sub.startsWith('/held-review/')) {
+    try {
+      if (request.method === 'GET' && sub === '/held-review/list') return respond(200, await heldOwnerList(db, url));
+      if (request.method === 'GET' && sub === '/held-review/reviewers' && !url.search) return respond(200, await heldOwnerReviewers(db, now));
+      if (request.method === 'GET' && sub === '/held-review/detail') return respond(200, await heldOwnerDetail(db, url));
+      if (request.method === 'POST' && !url.search && sub === '/held-review/assign') return respond(200, await heldAssign(db, await jsonBody(request, 8192), actor, now));
+      if (request.method === 'POST' && !url.search && sub === '/held-review/withdraw') return respond(200, await heldWithdraw(db, await jsonBody(request, 2048), actor, now));
+      fail(404, 'route_not_found');
+    } catch (e) {
+      if (e instanceof HeldReviewError) fail(e.status, e.code);
+      if (e instanceof OwnerError) throw e;
+      fail(503, 'held_review_unavailable');
+    }
+  }
   const recalled = await recalledQuestionRoutes(request, sub, url, db, actor, respond, fail, jsonBody, now, deps.recalledMedia ?? null, deps.signin ?? null);
   if (recalled) return recalled;
   // ADR-193: a batchId other than the pinned batch is read from content_concept_staged_batches and

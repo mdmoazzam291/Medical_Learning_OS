@@ -10,6 +10,19 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-12-31 — PR #677 UI compatibility follow-up
+- Corrected the dedicated review page to use the existing early appearance boot, adjacent API preconnect and dual theme-color metadata, including mobile viewport convention. The preceding full hosted suite had 2,332 passes, 2 failures (the exact two UI conventions), 49 skips; signed-token Admin/MFA/reviewer tests and all three ledger tests passed. All three targeted UI regression checks now pass locally. Full exact-head rerun required.
+- Scheduled pre-migration D1 backup run 52877340385 succeeded (SQL export, disposable restore count 126 tables / 26,584 rows, upload at 06:47 IST). This is not a post-0025 recovery test or independent confirmation of current media inventory. Production schema check confirmed four new tables absent. No production mutation, deployment or merge.
+
+### 2026-12-31 — PR #677 safety follow-up (not merged)
+- Initial hosted check failed on two unregistered, reviewed integration markers. Registered only the new D1 migration and existing Auth adapter use, with explicit backup/restore/retention gaps; no checker weakening. Whole-D1 backup exports all tables, but real migration/restore and R2 byte parity remain unverified.
+- Added signed-token endpoint tests (hosted run pending) and stale reviewer-view suppression; 3/3 local fictional ledger tests passed, including SQL replay, exact evidence, FK integrity and withdrawal preservation. No production migration, merge, deployment or writes. Keep private review separate from catalogue and learner access.
+
+### 2026-12-31 — Private held-draft review (proposed, not deployed)
+- Latest read-only production baseline reported 4,851 uploaded drafts, 4,761 held and 90 existing Admin-preview questions, zero published. New owner-only pagination and separate private reviewer assignments do not promote drafts or change eligibility. Existing catalogue review remains separate.
+- Additive migration 0025 creates immutable assignment snapshots, blind answers, review evidence and withdrawal events. Exact reviewer authorization and media SHA-256 checks fail closed. Assignments require explicit selection (maximum 25) and active, agreed reviewer. No automatic assignments.
+- Two focused fictional SQLite tests passed, including no catalogue or draft mutations, reviewer isolation, duplicate receipts, revocation, stale snapshots, media roles and byte mismatch. Full hosted CI, endpoint authorization tests, physical mobile UI, backup/restore/retention coverage and rollout preflight remain pending. No production writes, migration or deployment.
+
 ### 2026-12-30 — Private quick intake (PR #675, pending CI/rollout)
 - Reconciled with main after PR #676 (`8fe3b76`), which deployed migration 0024 and the indexed draft image reference lookup. Production parity at that checkpoint was 1,291/1,291 reference rows, zero missing or extra; no content intake performed by the engineering change.
 - Quick intake adds exact-ID inspection and a separate strict held-only staging route: Recalled/recovered_held, no practice eligibility, concepts, or explanation images. Image path checks use migration 0024 indexes; shared, flagged, catalogue-bound, mismatched or orphaned assets stop the operation. Original bytes are SHA-256 checked and R2 creation is conditional; D1 registration is insert-only. Exact matching objects and drafts are no-ops.
