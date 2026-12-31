@@ -70,3 +70,58 @@ test('explore page is in the public bundle, indexable, CSP-clean, and preserves 
     await rm(output, { recursive: true, force: true });
   }
 });
+
+test('explore v2.1 final: 19-subject atlas, modules, review gate and visitor Practice 5', async () => {
+  const html = await read('web/explore.html');
+  const css = await read('web/explore.css');
+  const js = await read('web/explore.js');
+
+  const subjects = {
+    'pre-clinical': ['Anatomy', 'Physiology', 'Biochemistry'],
+    'para-clinical': ['Pathology', 'Pharmacology', 'Microbiology', 'Forensic Medicine', 'Community Medicine'],
+    clinical: ['Medicine', 'Surgery', 'Obstetrics and Gynaecology', 'Paediatrics', 'Orthopaedics', 'Ophthalmology', 'ENT', 'Anaesthesia', 'Dermatology', 'Psychiatry', 'Radiology']
+  };
+  const buttons = [...html.matchAll(/data-subject="([^"]+)" data-phase="([^"]+)"/g)];
+  assert.equal(buttons.length, 19, 'exactly 19 subject buttons');
+  for (const [phase, names] of Object.entries(subjects)) {
+    assert.deepEqual(buttons.filter((b) => b[2] === phase).map((b) => b[1]), names, `${phase} subjects`);
+  }
+  for (const required of [
+    'data-phase-filter="all"', 'data-phase-filter="pre-clinical"', 'data-phase-filter="para-clinical"', 'data-phase-filter="clinical"',
+    'id="exp-subject-search"', 'id="exp-subject-detail"', 'aria-live="polite"',
+    'id="exp-subject-prev"', 'id="exp-subject-next"', 'id="exp-explored"',
+    'data-lens="neet-pg"', 'data-lens="ini-cet"', 'NEET-PG lens', 'INI-CET',
+    'Concept', 'Question', 'Explanation', 'Your note', 'Due review',
+    'Study Now', 'QBank', 'Exams', 'NeuralVault', 'Progress',
+    'id="practice"', 'Practice 5', 'id="exp-practice-shuffle"', 'id="exp-practice-back"', 'id="exp-practice-next"',
+    'How material earns its place', 'reviewed pool is still building', 'shown empty',
+    'educational use only', 'not a clinical service',
+    'href="/web/account.html"', 'id="exp-motion-btn"', 'Pause motion'
+  ]) {
+    assert.ok(html.includes(required), `missing required content: ${required}`);
+  }
+  assert.match(html, /All <span class="exp-count">19<\/span>/);
+  assert.match(html, /Pre-clinical <span class="exp-count">3<\/span>/);
+  assert.match(html, /Para-clinical <span class="exp-count">5<\/span>/);
+  assert.match(html, /Clinical <span class="exp-count">11<\/span>/);
+
+  // Visitor practice reads the public published-only endpoint; there is no
+  // seed, sample or fallback question anywhere on the page.
+  assert.ok(js.includes('https://api.medretica.com/functions/v1/content-api/public/visitor-practice'));
+  assert.match(js, /empty slot/i);
+  assert.doesNotMatch(html + js, /prototype|not live|seed question|sample question|mock question|demo question/i);
+  assert.doesNotMatch(js, /authorization/i, 'visitor practice sends no auth header');
+  assert.match(js, /ArrowRight/);
+  assert.match(js, /exp-option-correct/);
+  assert.match(js, /exp-option-incorrect/);
+  assert.match(js, /not a rank, not a mastery score/);
+
+  // 44px targets and responsive breakpoints for the new sections.
+  for (const selector of ['.exp-filter-btn', '.exp-lens-btn', '.exp-subject-btn', '.exp-practice-option']) {
+    assert.match(css, new RegExp(selector.replace('.', '\\.') + '[^\\{]*\\{[^}]*min-height: (?:44|56|64)px'), `${selector} touch target`);
+  }
+  assert.match(css, /@media \(max-width: 1024px\)/);
+  assert.match(css, /@media \(max-width: 820px\)/);
+  assert.match(css, /@media \(max-width: 640px\)/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
+});
