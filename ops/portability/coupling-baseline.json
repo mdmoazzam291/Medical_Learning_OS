@@ -156,6 +156,9 @@
   "cloudflare/d1-content/0025_held_draft_reviews.sql": [
     "cloudflare"
   ],
+  "cloudflare/d1-content/0026_original_draft_reviews.sql": [
+    "cloudflare"
+  ],
   "cloudflare/d1-content/worker-checks.json": [
     "cloudflare",
     "supabase"
@@ -345,6 +348,9 @@
     "supabase"
   ],
   "scripts/nmc-empty-preview-db-check.js": [
+    "supabase"
+  ],
+  "scripts/original-review-browser-check.js": [
     "supabase"
   ],
   "scripts/preparation-browser-check.js": [

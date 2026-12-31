@@ -1,0 +1,185 @@
+// Private first-party draft review over existing library imports. Never changes imports,
+// canonical catalogue, source rights, review approvals or learner data.
+import { validateImport } from '../domain/content-library.js';
+import { sha256Hex } from '../domain/pg-jsonb.js';
+import { reviewerRow } from './d1-recalled-review.js';
+import { heldOwnerReviewers, HeldReviewError } from './d1-held-review.js';
+const fail=(status,code)=>{throw new HeldReviewError(status,'original_review_'+code);};
+const bad=()=>fail(400,'invalid'), stale=()=>fail(409,'stale_or_unavailable'), missing=()=>fail(404,'not_found');
+const validId=v=>typeof v==='string'&&/^[a-zA-Z0-9:_@.\-]{1,160}$/.test(v);
+const validQuestion=v=>validId(v)&&!/^UPYQ-/i.test(v);
+const sha=v=>typeof v==='string'&&/^[0-9a-f]{64}$/.test(v);
+const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(v);
+const safeId=v=>Number.isSafeInteger(v)&&v>0;
+const text=(v,max)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=max?v.trim():null;
+const keys=(v,k)=>!!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).sort().join(',')===k;
+const all=async(db,sql,...p)=>(await db.prepare(sql).bind(...p).all()).results??[];
+const one=async(db,sql,...p)=>db.prepare(sql).bind(...p).first();
+const section=(url,allowed)=>{const got=[...url.searchParams.keys()];if(got.some(x=>!allowed.includes(x))||new Set(got).size!==got.length)bad();};
+const cursor=v=>{if(v===null||v==='')return 0;const n=Number(v);if(!safeId(n)||String(n)!==v)bad();return n;};
+const ownerReceipt=(contractId,more)=>({contractId,...more,privateOnly:true,publishesToLearners:false});
+const original=q=>validQuestion(q?.questionId)&&Array.isArray(q.origins)&&q.origins.length===0;
+async function batch(db,id,expected=null){
+ if(!validId(id)||(expected!==null&&!sha(expected)))bad();
+ const row=await one(db,"SELECT import_id,manifest,digest,status FROM content_library_imports WHERE import_id=?",id);
+ if(!row)missing();
+ if(row.status!=='draft'||(expected!==null&&row.digest!==expected)||await sha256Hex(row.manifest)!==row.digest)stale();
+ let manifest;try{manifest=JSON.parse(row.manifest);validateImport(manifest);}catch{stale();}
+ if(manifest.importId!==id)stale();
+ return {row,manifest};
+}
+// Candidate identity must not already exist in another live import, the recalled desk or catalogue.
+const collisionFree=`NOT EXISTS(SELECT 1 FROM catalog_questions q WHERE q.question_id=?)
+ AND NOT EXISTS(SELECT 1 FROM content_recalled_question_drafts r WHERE r.question_id=?)
+ AND NOT EXISTS(SELECT 1 FROM content_library_imports i,json_each(i.manifest,'$.questions') j
+ WHERE i.import_id<>? AND i.status='draft' AND json_extract(j.value,'$.questionId')=?)`;
+const collisionParams=(id,qid)=>[qid,qid,id,qid];
+async function target(db,b,qid){
+ if(!validQuestion(qid))bad();
+ const qs=b.manifest.questions.filter(q=>q.questionId===qid);
+ if(qs.length!==1||!original(qs[0]))stale();
+ if(!(await one(db,'SELECT '+collisionFree+' ok',...collisionParams(b.row.import_id,qid)))?.ok)stale();
+ const q=qs[0], sources=q.sourceIds.map(id=>b.manifest.sources.find(s=>s.sourceId===id));
+ if(sources.some(s=>!s)||!q.classification.subjects.length)stale();
+ const snapshot=JSON.stringify({question:q,sources});
+ if(snapshot.length>200000)stale();
+ return {q,sources,snapshot,digest:await sha256Hex(snapshot)};
+}
+async function reviewer(db,id,now=null){
+ const r=await reviewerRow(db,id);
+ if(!r?.agreed_at)fail(403,'reviewer_required');
+ if(now&&r.away_until&&r.away_until>=now.toISOString().slice(0,10))fail(409,'reviewer_unavailable');
+ return r;
+}
+export async function originalOwnerBatches(db,url){
+ section(url,['after']);const after=url.searchParams.get('after')||'';if(after&&!validId(after))bad();
+ const rows=await all(db,`SELECT i.import_id importId,i.digest,
+ (SELECT count(*) FROM json_each(i.manifest,'$.questions') j WHERE json_type(j.value,'$.origins')='array' AND json_array_length(j.value,'$.origins')=0 AND lower(json_extract(j.value,'$.questionId')) NOT LIKE 'upyq-%') total
+ FROM content_library_imports i WHERE i.status='draft' AND i.import_id>? ORDER BY i.import_id LIMIT 101`,after);
+ return ownerReceipt('original-owner-batches-v1',{items:rows.slice(0,100).filter(r=>r.total>0),next:rows.length>100?rows[99].importId:null});
+}
+export const originalOwnerReviewers=heldOwnerReviewers;
+export async function originalOwnerList(db,url){
+ section(url,['importId']);const b=await batch(db,url.searchParams.get('importId'));
+ const counts=await all(db,`SELECT a.question_id,count(*) n FROM original_draft_review_assignments a
+ WHERE a.import_id=? AND a.import_digest=? AND NOT EXISTS(SELECT 1 FROM original_draft_review_events e WHERE e.assignment_id=a.id AND e.kind='withdraw') GROUP BY a.question_id`,b.row.import_id,b.row.digest);
+ const map=new Map(counts.map(r=>[r.question_id,r.n]));
+ const items=[];
+ for(const q of b.manifest.questions.filter(original)){
+  let assignable=true;try{await target(db,b,q.questionId);}catch(e){if(!(e instanceof HeldReviewError))throw e;assignable=false;}
+  items.push({id:q.questionId,subject:q.classification.subjects.join(', '),stem:q.stem.slice(0,240),assigned:map.get(q.questionId)||0,assignable});
+ }
+ return ownerReceipt('original-owner-list-v1',{importId:b.row.import_id,digest:b.row.digest,items});
+}
+function reviewEvents(rows){const m=Object.fromEntries(rows.map(r=>[r.kind,JSON.parse(r.payload)]));return m;}
+async function events(db,id){return reviewEvents(await all(db,'SELECT kind,payload FROM original_draft_review_events WHERE assignment_id=?',id));}
+export async function originalOwnerDetail(db,url){
+ section(url,['importId','id','after']);const b=await batch(db,url.searchParams.get('importId')),qid=url.searchParams.get('id'),after=cursor(url.searchParams.get('after'));
+ const t=await target(db,b,qid), rows=await all(db,`SELECT a.id,a.reviewer_id,r.display_name reviewer,a.digest,a.assigned_at,a.due_at,
+ (SELECT payload FROM original_draft_review_events WHERE assignment_id=a.id AND kind='answer') ans,
+ (SELECT payload FROM original_draft_review_events WHERE assignment_id=a.id AND kind='verdict') verdict,
+ (SELECT payload FROM original_draft_review_events WHERE assignment_id=a.id AND kind='withdraw') withdrawn
+ FROM original_draft_review_assignments a JOIN recalled_reviewers r ON r.user_id=a.reviewer_id WHERE a.import_id=? AND a.question_id=? AND a.id>? ORDER BY a.id LIMIT 41`,b.row.import_id,qid,after);
+ const assignments=rows.slice(0,40).map(x=>({...x,answer:x.ans?JSON.parse(x.ans):null,verdict:x.verdict?JSON.parse(x.verdict).decision:null,reviewEvidence:x.verdict?JSON.parse(x.verdict):null,withdrawn:Boolean(x.withdrawn)}));
+ return ownerReceipt('original-owner-detail-v1',{id:qid,subject:t.q.classification.subjects.join(', '),document:t.q,sources:t.sources,assignments,next:rows.length>40?String(rows[39].id):null});
+}
+const currentGuard=`EXISTS(SELECT 1 FROM content_library_imports i WHERE i.import_id=? AND i.digest=? AND i.status='draft' AND i.manifest=?)
+ AND ${collisionFree}`;
+const currentParams=(b,qid)=>[b.row.import_id,b.row.digest,b.row.manifest,...collisionParams(b.row.import_id,qid)];
+export async function originalAssign(db,body,actor,now){
+ if(!keys(body,'confirm,digest,dueDays,ids,importId,reviewerId')||body.confirm!==true||!sha(body.digest)||!validId(body.importId)||!uuid(body.reviewerId)||!Array.isArray(body.ids)||body.ids.length<1||body.ids.length>25||!body.ids.every(validQuestion)||new Set(body.ids).size!==body.ids.length||!Number.isInteger(body.dueDays)||body.dueDays<1||body.dueDays>30)bad();
+ const r=await reviewer(db,body.reviewerId,now), b=await batch(db,body.importId,body.digest);
+ const at=now.toISOString(),day=at.slice(0,10),due=new Date(now.getTime()+body.dueDays*86400000).toISOString();
+ const plans=[];
+ for(const id of body.ids){
+  const t=await target(db,b,id);
+  const x=await one(db,`SELECT a.id,EXISTS(SELECT 1 FROM original_draft_review_events e WHERE e.assignment_id=a.id AND e.kind='withdraw') withdrawn
+   FROM original_draft_review_assignments a WHERE import_id=? AND question_id=? AND reviewer_id=? AND import_digest=? AND digest=?`,b.row.import_id,id,r.user_id,b.row.digest,t.digest);
+  if(x?.withdrawn)fail(409,'withdrawn_assignment');
+  plans.push({id,t,x});
+ }
+ const st=[];
+ // One bounded exact import assertion for the transaction, not a large manifest per item.
+ if(plans.some(p=>!p.x))st.push(db.prepare(`INSERT INTO mlos_batch_assertions(code,ok) SELECT 'original_review_import_current',
+  EXISTS(SELECT 1 FROM content_library_imports i WHERE i.import_id=? AND i.digest=? AND i.status='draft' AND i.manifest=?)
+  AND EXISTS(SELECT 1 FROM recalled_reviewers r WHERE r.user_id=? AND r.active=1 AND r.agreed_at IS NOT NULL AND (r.away_until IS NULL OR r.away_until<?))`).bind(b.row.import_id,b.row.digest,b.row.manifest,r.user_id,day));
+ for(const {id,t,x} of plans)if(!x){
+  st.push(db.prepare(`INSERT INTO mlos_batch_assertions(code,ok) SELECT 'original_review_identity_current', ${collisionFree}`).bind(...collisionParams(b.row.import_id,id)));
+  st.push(db.prepare('INSERT INTO original_draft_review_assignments(import_id,import_digest,question_id,reviewer_id,snapshot,digest,assigned_by,assigned_at,due_at) VALUES(?,?,?,?,?,?,?,?,?)').bind(b.row.import_id,b.row.digest,id,r.user_id,t.snapshot,t.digest,actor,at,due));
+ }
+ if(st.length)try{await db.batch(st);}catch{fail(409,'assignment_conflict_reconcile');}
+ const receipts=[];
+ for(const {id,t,x} of plans){
+  const a=await one(db,'SELECT id FROM original_draft_review_assignments WHERE import_id=? AND question_id=? AND reviewer_id=? AND import_digest=? AND digest=?',b.row.import_id,id,r.user_id,b.row.digest,t.digest);
+  if(!a)fail(503,'receipt_unavailable');
+  receipts.push({id,assignmentId:a.id,digest:t.digest,status:x?'unchanged':'assigned'});
+ }
+ return ownerReceipt('original-owner-assign-v1',{receipts});
+}
+export async function originalWithdraw(db,body,actor,now){
+ if(!keys(body,'assignmentId,reason')||!safeId(body.assignmentId)||!text(body.reason,400))bad();
+ if(!await one(db,'SELECT id FROM original_draft_review_assignments WHERE id=?',body.assignmentId))missing();
+ const payload=JSON.stringify({reason:body.reason.trim()});
+ await db.prepare("INSERT INTO original_draft_review_events(assignment_id,kind,payload,actor,recorded_at) VALUES(?,'withdraw',?,?,?) ON CONFLICT(assignment_id,kind) DO NOTHING").bind(body.assignmentId,payload,actor,now.toISOString()).run();
+ const row=await one(db,"SELECT payload,actor FROM original_draft_review_events WHERE assignment_id=? AND kind='withdraw'",body.assignmentId);
+ if(!row||row.payload!==payload||row.actor!==actor)fail(409,'withdrawal_immutable');
+ return ownerReceipt('original-owner-withdraw-v1',{assignmentId:body.assignmentId,status:'withdrawn'});
+}
+async function owned(db,user,id){
+ if(!safeId(id))bad();const r=await reviewer(db,user);
+ const a=await one(db,`SELECT a.* FROM original_draft_review_assignments a WHERE a.id=? AND a.reviewer_id=?
+ AND NOT EXISTS(SELECT 1 FROM original_draft_review_events e WHERE e.assignment_id=a.id AND e.kind='withdraw')`,id,r.user_id);
+ if(!a)missing();
+ const b=await batch(db,a.import_id,a.import_digest),t=await target(db,b,a.question_id);
+ if(t.snapshot!==a.snapshot||t.digest!==a.digest)stale();
+ return {a,b,t,r,e:await events(db,id)};
+}
+export async function originalReviewerList(db,user,url){
+ section(url,['after']);const after=cursor(url.searchParams.get('after')),r=await reviewer(db,user);
+ const rows=await all(db,`SELECT a.id assignmentId,a.question_id questionId,a.due_at dueAt,
+ (SELECT recorded_at FROM original_draft_review_events WHERE assignment_id=a.id AND kind='answer') answeredAt,
+ (SELECT json_extract(payload,'$.decision') FROM original_draft_review_events WHERE assignment_id=a.id AND kind='verdict') verdict,
+ a.snapshot FROM original_draft_review_assignments a JOIN content_library_imports i ON i.import_id=a.import_id
+ WHERE a.reviewer_id=? AND a.id>? AND i.status='draft' AND i.digest=a.import_digest
+ AND NOT EXISTS(SELECT 1 FROM original_draft_review_events e WHERE e.assignment_id=a.id AND e.kind='withdraw')
+ ORDER BY a.id LIMIT 41`,r.user_id,after);
+ // Only metadata; no stem, answer, explanation, sources or other reviewers' content in list.
+ return {contractId:'original-reviewer-list-v1',items:rows.slice(0,40).map(({snapshot,...x})=>({...x,subject:JSON.parse(snapshot).question.classification.subjects.join(', ')})),next:rows.length>40?String(rows[39].assignmentId):null};
+}
+export async function originalReviewerDetail(db,user,id){
+ const {a,t,e}=await owned(db,user,id);
+ return {contractId:'original-reviewer-detail-v1',assignmentId:id,digest:a.digest,questionId:t.q.questionId,subject:t.q.classification.subjects.join(', '),
+ stem:t.q.stem,options:t.q.options.map(o=>({id:o.optionId,text:o.text})),images:[],
+ ...(e.answer?{answer:e.answer,proposedKey:t.q.answerOptionId,explanation:t.q.explanation,sources:t.sources,verdict:e.verdict??null}:{})};
+}
+async function saveEvent(db,o,kind,data,now){
+ const {a,b,r,e}=o,payload=JSON.stringify(data);
+ if(e.withdraw)stale();
+ if(e[kind]){
+  if(JSON.stringify(e[kind])!==payload)fail(409,kind+'_immutable');
+  return;
+ }
+ const w=await db.prepare(`INSERT INTO original_draft_review_events(assignment_id,kind,payload,actor,recorded_at)
+ SELECT ?,?,?,?,? WHERE ${currentGuard}
+ AND EXISTS(SELECT 1 FROM original_draft_review_assignments a JOIN recalled_reviewers r ON r.user_id=a.reviewer_id WHERE a.id=? AND r.user_id=? AND r.active=1 AND r.agreed_at IS NOT NULL
+ AND NOT EXISTS(SELECT 1 FROM original_draft_review_events e WHERE e.assignment_id=a.id AND e.kind='withdraw'))
+ ${kind==='verdict'?"AND EXISTS(SELECT 1 FROM original_draft_review_events WHERE assignment_id=? AND kind='answer')":""}
+ ON CONFLICT(assignment_id,kind) DO NOTHING`).bind(a.id,kind,payload,r.user_id,now.toISOString(),...currentParams(b,a.question_id),a.id,r.user_id,...(kind==='verdict'?[a.id]:[])).run();
+ if(w.meta?.changes!==1){
+  const latest=await events(db,a.id);
+  if(latest.withdraw||JSON.stringify(latest[kind])!==payload)fail(409,kind+'_reconcile');
+ }
+}
+export async function originalAnswer(db,user,body,now){
+ if(!keys(body,'assignmentId,confidence,note,optionId')||!safeId(body.assignmentId))bad();
+ const o=await owned(db,user,body.assignmentId),note=body.note===null?null:text(body.note,2000);
+ if((body.note!==null&&!note)||(body.optionId===null?body.confidence!==null||!note:!o.t.q.options.some(x=>x.optionId===body.optionId)||!Number.isInteger(body.confidence)||body.confidence<1||body.confidence>3))bad();
+ await saveEvent(db,o,'answer',{optionId:body.optionId,confidence:body.confidence,note},now);
+ return originalReviewerDetail(db,user,body.assignmentId);
+}
+export async function originalVerdict(db,user,body,now){
+ if(!keys(body,'assignmentId,evidence,note,verdict')||!safeId(body.assignmentId)||!['no_concern','concern','cannot_verify'].includes(body.verdict)||!text(body.note,2000)||(body.evidence!==null&&!text(body.evidence,500))||(body.verdict==='concern'&&!body.evidence))bad();
+ const o=await owned(db,user,body.assignmentId);if(!o.e.answer)fail(409,'answer_first');
+ await saveEvent(db,o,'verdict',{decision:body.verdict,note:body.note.trim(),evidence:body.evidence===null?null:body.evidence.trim()},now);
+ return originalReviewerDetail(db,user,body.assignmentId);
+}
