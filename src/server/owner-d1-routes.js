@@ -11,6 +11,7 @@ import { parsePreviewFilters, previewPage } from '../domain/nmc-admin-learner-pr
 import { reportRoutes, ReportError } from './owner-d1-reports.js';
 import { learnerRoutes, LearnerRouteError } from './owner-d1-learners.js';
 import { recalledQuestionRoutes } from './recalled-question-routes.js';
+import { originalOwnerBatches, originalOwnerList, originalOwnerDetail, originalAssign, originalWithdraw } from '../adapters/d1-original-review.js';
 import { HeldReviewError, heldOwnerList, heldOwnerReviewers, heldOwnerDetail, heldAssign, heldAssignPreview, heldAssignAllChunk, heldWithdraw } from '../adapters/d1-held-review.js';
 import { ConceptError, editConceptIdentity, reviseObjectiveWording, acceptConceptDraft, saveConceptDraft, inspectConceptDrafts, acceptConceptBatch, reviseConceptSubjects } from '../adapters/d1-concepts.js';
 
@@ -122,6 +123,22 @@ export async function ownerRoutes(request, path, deps, auth, now, respond) {
 async function nmcPreviewRoutes(request, path, url, deps, actor, now, respond) {
   const db = deps.db;
   const sub = path.slice('/nmc-preview'.length) || '/';
+  // Original draft review is the same Admin/MFA-gated desk, but never promotes an import.
+  if (sub.startsWith('/original-review/')) {
+    try {
+      if (request.method === 'GET' && sub === '/original-review/batches') return respond(200, await originalOwnerBatches(db,url));
+      if (request.method === 'GET' && sub === '/original-review/list') return respond(200, await originalOwnerList(db,url));
+      if (request.method === 'GET' && sub === '/original-review/detail') return respond(200, await originalOwnerDetail(db,url));
+      if (request.method === 'GET' && sub === '/original-review/reviewers' && !url.search) return respond(200, await heldOwnerReviewers(db,now));
+      if (request.method === 'POST' && !url.search && sub === '/original-review/assign') return respond(200, await originalAssign(db,await jsonBody(request,8192),actor,now));
+      if (request.method === 'POST' && !url.search && sub === '/original-review/withdraw') return respond(200, await originalWithdraw(db,await jsonBody(request,2048),actor,now));
+      fail(404,'route_not_found');
+    } catch(e) {
+      if(e instanceof HeldReviewError) fail(e.status,e.code);
+      if(e instanceof OwnerError) throw e;
+      fail(503,'original_review_unavailable');
+    }
+  }
   // Held-draft review is owner-gated; independent from catalogue promotion and release.
   if (sub.startsWith('/held-review/')) {
     try {

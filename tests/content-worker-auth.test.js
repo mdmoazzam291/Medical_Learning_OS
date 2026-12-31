@@ -196,3 +196,38 @@ test('held owner routes require real Admin authentication, including enrolled MF
   assert.equal(db.raw.prepare('SELECT count(*) n FROM catalog_questions').get().n,0);
   assert.equal(db.raw.prepare('SELECT practice_eligible FROM content_recalled_question_drafts WHERE question_id=?').get(id).practice_eligible,0);
 });
+
+test('original draft review routes require Admin MFA and allow only assigned reviewer to reveal proposed key after answer',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const {stageImport}=await import('../src/adapters/d1-library.js');
+ const {parsePgJson}=await import('../src/domain/pg-jsonb.js');
+ const {handleStudyRequest,studyOriginSet}=await import('../src/server/study-d1-api.js');
+ const db=adminDb(); db.raw.exec(readFileSync('cloudflare/d1-content/0026_original_draft_reviews.sql','utf8'));
+ const id='original-fictional-http',importId='original-fictional-batch',classification={subjects:['anatomy'],systems:[],organs:[],domains:[],tasks:[]};
+ const receipt=await stageImport(db,parsePgJson(JSON.stringify({schemaVersion:1,importId,concepts:[],sources:[{sourceId:'fixture-source',title:'Fixture',url:null,version:'v1',evidence:'Fictional'}],questions:[{questionId:id,stem:'Fictional stem',options:[{optionId:'A',text:'One'},{optionId:'B',text:'Two'}],answerOptionId:'A',explanation:'Proposed fictional explanation',conceptLinks:[{conceptId:'fixture-concept',role:'primary'}],sourceIds:['fixture-source'],origins:[],classification}],notes:[],noteQuestionLinks:[]})),null);
+ db.raw.prepare('INSERT INTO recalled_reviewers(user_id,display_name,agreed_at,added_by) VALUES(?,?,?,?)').run(OTHER,'Fictional reviewer',new Date(NOW*1000).toISOString(),ADMIN);
+ const origin='https://medretica.com',keyFor=jwksCache({supabaseUrl:SUPABASE,fetchImpl:fakeJwksFetch().fetchImpl});
+ const deps={db,keyFor,supabaseUrl:SUPABASE,strict:'true',allowedOrigins:allowedOriginSet(origin),now:()=>new Date(NOW*1000)};
+ const request=async(path,actor,body,aal='aal2',owner=true)=>{
+   const headers={'content-type':'application/json',origin};if(actor)headers.authorization='Bearer '+await sign(claims({sub:actor,aal}));
+   const req=new Request('https://content.example/functions/v1/'+(owner?'owner-api/nmc-preview/original-review/':'study-api/reviewer/original/')+path,{headers,method:body?'POST':'GET',body:body?JSON.stringify(body):undefined});
+   const d={...deps,identity:fakeIdentity({user:{id:actor,factors:owner?[{id:'f1',status:'verified',factor_type:'totp'}]:[]}})};
+   return owner?handleContentRequest(req,d):handleStudyRequest(req,{...d,allowedOrigins:studyOriginSet(origin)});
+ };
+ const assign={importId,digest:receipt.digest,ids:[id],reviewerId:OTHER,confirm:true,dueDays:7};
+ assert.equal((await request('batches',null)).status,401);
+ assert.equal((await request('assign',OTHER,assign)).status,403);
+ assert.equal((await request('assign',ADMIN,assign,'aal1')).status,403);
+ const assigned=await request('assign',ADMIN,assign);assert.equal(assigned.status,200);const a=(await assigned.json()).receipts[0].assignmentId;
+ const read=async(actor)=>request('detail?assignmentId='+a,actor,null,'aal1',false);
+ assert.equal((await read(null)).status,401);assert.equal((await read(ADMIN)).status,403);
+ const res=await read(OTHER);assert.equal(res.status,200);assert.equal(res.headers.get('cache-control'),'no-store');
+ const blind=await res.json();assert.ok(!('proposedKey' in blind)&&!('sources' in blind)&&!('explanation' in blind));
+ assert.equal((await request('verdict',OTHER,{assignmentId:a,verdict:'no_concern',note:'Fictional',evidence:null},'aal1',false)).status,409);
+ const after=await request('answer',OTHER,{assignmentId:a,optionId:'A',confidence:2,note:null},'aal1',false);
+ assert.equal(after.status,200);assert.equal((await after.json()).proposedKey,'A');
+ assert.equal((await request('withdraw',ADMIN,{assignmentId:a,reason:'Fixture'})).status,200);
+ assert.equal((await read(OTHER)).status,404);
+ assert.equal(db.raw.prepare('SELECT status FROM content_library_imports').get().status,'draft');
+ assert.equal(db.raw.prepare('SELECT count(*) n FROM catalog_questions').get().n,0);
+});
