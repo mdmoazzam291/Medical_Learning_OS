@@ -142,3 +142,21 @@ test('post-import next steps release to Admin and make assignable', async () => 
   assert.match(admin, /mlos-open-held-assign/);
   assert.match(imp, /Release to Admin for review — assign reviewers/);
 });
+
+test('reviewer roster shows combined Study and held assigned/reviewed/pending stats', () => {
+  const stats = {
+    study: { assigned: 90, answered: 1, matched: 1, assessed: 0, pending: 24, awaitingAnswer: 24, awaitingVerdict: 0, overdue: 24, closed: 65,
+      verdicts: { reviewer_wrong: 0, key_wrong: 0, unsure: 0 }, subjects: [{ subject: 'Anaesthesia', assigned: 90, answered: 1, assessed: 0, pending: 24, overdue: 24 }] },
+    held: { available: true, assigned: 4761, answered: 0, matched: 0, assessed: 0, pending: 4761, awaitingAnswer: 4761, awaitingVerdict: 0, overdue: 0, withdrawn: 0,
+      verdicts: { no_concern: 0, concern: 0, cannot_verify: 0 }, subjects: [{ subject: 'Medicine', assigned: 457, answered: 0, assessed: 0, pending: 457, overdue: 0 }] },
+    totals: { assigned: 4851, answered: 1, matched: 1, assessed: 0, pending: 4785, overdue: 24, lastActivityAt: '2026-12-16T00:00:00Z' }
+  };
+  const html = reviewersAdminMarkup({ view: 'reviewers', reviewers: [{ ...r1, stats }], overview: data.overview, invites: [] });
+  assert.match(html, /Assigned 4851 · Answered 1 · Assessed 0 · Pending 4785 · Overdue 24/);
+  assert.match(html, /Study preview: assigned 90 · answered 1 · assessed 0 · pending 24 · overdue 24/);
+  assert.match(html, /Held drafts: assigned 4761 · answered 0 · assessed 0 · pending 4761 · overdue 0/);
+  assert.match(html, /Held verdicts: no concern 0 · concern 0 · cannot verify 0/);
+  assert.match(html, /<caption>Held drafts by subject<\/caption>/);
+  assert.match(html, /<th scope="row">Medicine<\/th><td>457<\/td>/);
+  assert.doesNotMatch(html, /\[object Object\]|undefined|NaN/);
+});

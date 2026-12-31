@@ -38,23 +38,54 @@ export function signUpText(inv) {
     'I will send you the review steps once you are in. If anything doesn\'t work, reply to me here on WhatsApp.';
 }
 export function reminderText(r, nextDueAt = null) {
-  return 'Hi ' + r.displayName + ', you have ' + n(r.open) + ' Medretica question' + (n(r.open) === 1 ? '' : 's') + ' to review' +
-    (n(r.overdue) ? ' (' + r.overdue + ' overdue)' : nextDueAt ? ' (next due ' + day(nextDueAt) + ')' : '') + '. ' + REVIEWER_LINK;
+  const pending = n(r.stats?.totals?.pending ?? r.open), overdue = n(r.stats?.totals?.overdue ?? r.overdue);
+  return 'Hi ' + r.displayName + ', you have ' + pending + ' Medretica question' + (pending === 1 ? '' : 's') + ' to review' +
+    (overdue ? ' (' + overdue + ' overdue)' : nextDueAt ? ' (next due ' + day(nextDueAt) + ')' : '') + '. ' + REVIEWER_LINK;
+}
+
+// Per-reviewer statistics across Study-preview and held-draft assignments. Falls back to
+// the legacy Study-only fields when an older payload has no stats block.
+export function reviewerStats(r) {
+  const s = r.stats?.study ?? { assigned: n(r.assigned), answered: n(r.answered), matched: n(r.matched), assessed: 0,
+    pending: n(r.open), awaitingAnswer: n(r.open), awaitingVerdict: 0, overdue: n(r.overdue), closed: 0,
+    verdicts: { reviewer_wrong: 0, key_wrong: 0, unsure: 0 }, subjects: [] };
+  const h = r.stats?.held ?? { available: false, assigned: 0, answered: 0, matched: 0, assessed: 0, pending: 0,
+    awaitingAnswer: 0, awaitingVerdict: 0, overdue: 0, withdrawn: 0, noteOnly: 0,
+    verdicts: { no_concern: 0, concern: 0, cannot_verify: 0 }, subjects: [] };
+  const t = r.stats?.totals ?? { assigned: n(s.assigned) + n(h.assigned), answered: n(s.answered) + n(h.answered),
+    matched: n(s.matched) + n(h.matched), assessed: n(s.assessed) + n(h.assessed),
+    pending: n(s.pending) + n(h.pending), overdue: n(s.overdue) + n(h.overdue), lastActivityAt: r.lastActiveAt ?? null };
+  return { study: s, held: h, totals: t };
+}
+const statLine = (label, x) => label + ': assigned ' + n(x.assigned) + ' · answered ' + n(x.answered) +
+  ' · assessed ' + n(x.assessed) + ' · pending ' + n(x.pending) + ' · overdue ' + n(x.overdue);
+function subjectTable(title, subjects) {
+  if (!subjects?.length) return '';
+  return '<div class="owner-table-wrap"><table class="owner-table rv-stats"><caption>' + e(title) + ' by subject</caption>' +
+    '<thead><tr><th scope="col">Subject</th><th scope="col">Assigned</th><th scope="col">Answered</th><th scope="col">Assessed</th><th scope="col">Pending</th><th scope="col">Overdue</th></tr></thead><tbody>' +
+    subjects.map((x) => '<tr><th scope="row">' + e(x.subject) + '</th><td>' + e(n(x.assigned)) + '</td><td>' + e(n(x.answered)) + '</td><td>' +
+      e(n(x.assessed)) + '</td><td>' + e(n(x.pending)) + '</td><td>' + e(n(x.overdue)) + '</td></tr>').join('') + '</tbody></table></div>';
 }
 
 function cardMarkup(r, overdueByName) {
-  const lastSeen = r.lastActiveAt ? 'last answered ' + day(r.lastActiveAt) : 'no answers yet';
-  const counts = [n(r.answered) + ' of ' + n(r.assigned) + ' answered',
-    r.answered ? 'matched the key ' + n(r.matched) + ' of ' + n(r.answered) : '',
+  const { study: s, held: h, totals: t } = reviewerStats(r);
+  const lastAt = t.lastActivityAt ?? r.lastActiveAt;
+  const lastSeen = lastAt ? 'last activity ' + day(lastAt) : 'no answers yet';
+  const counts = [n(t.answered) + ' of ' + n(t.assigned) + ' answered',
+    t.answered ? 'matched the key ' + n(t.matched) + ' of ' + n(t.answered) : '',
     n(r.guessed) ? 'guessed ' + r.guessed : '',
     n(r.flagged) ? 'flagged ' + r.flagged + (n(r.keptOverObjection) ? ' (you kept the key ' + r.keptOverObjection + ')' : '') : '',
-    n(r.overdue) ? 'overdue ' + r.overdue : '',
+    n(t.overdue) ? 'overdue ' + t.overdue : '',
     n(r.cantJudge) ? 'couldn’t judge ' + r.cantJudge : '',
     r.medianSecondsToAnswer != null ? 'usually ' + (r.medianSecondsToAnswer < 90 ? r.medianSecondsToAnswer + ' s' : Math.round(r.medianSecondsToAnswer / 60) + ' min') + ' per question' : '',
     n(r.fastAnswers) ? r.fastAnswers + ' answered in under 15 s' : '',
     n(r.unclearExplanations) ? 'found ' + r.unclearExplanations + ' explanation' + (r.unclearExplanations === 1 ? '' : 's') + ' unclear' : ''].filter(Boolean).join(' · ');
+  const verdicts = 'Study verdicts: I was wrong ' + n(s.verdicts?.reviewer_wrong) + ' · key is wrong ' + n(s.verdicts?.key_wrong) +
+    ' · unsure ' + n(s.verdicts?.unsure) + ' · awaiting verdict ' + n(s.awaitingVerdict) +
+    '. Held verdicts: no concern ' + n(h.verdicts?.no_concern) + ' · concern ' + n(h.verdicts?.concern) +
+    ' · cannot verify ' + n(h.verdicts?.cannot_verify) + ' · awaiting verdict ' + n(h.awaitingVerdict) + '.';
   const nextDue = overdueByName.get(r.displayName) ?? null;
-  const face = [r.answered ? 'matched the key ' + n(r.matched) + ' of ' + n(r.answered) : '',
+  const face = [t.answered ? 'matched the key ' + n(t.matched) + ' of ' + n(t.answered) : '',
     n(r.guessed) ? 'guessed ' + n(r.guessed) : '',
     r.medianSecondsToAnswer != null ? (r.medianSecondsToAnswer < 90 ? r.medianSecondsToAnswer + ' s' : Math.round(r.medianSecondsToAnswer / 60) + ' min') : '',
     n(r.fastAnswers) ? r.fastAnswers + ' under 15 s' : '',
@@ -63,18 +94,24 @@ function cardMarkup(r, overdueByName) {
     '<div class="rv-card-head"><span class="rv-avatar" aria-hidden="true">' + e(initials(r.displayName)) + '</span>' +
     '<div><h3>' + e(r.displayName) + '</h3><p class="muted">' + e(r.level) + ' · ' + e(lastSeen) + (r.awayUntil ? ' · away until ' + e(day(r.awayUntil + 'T00:00:00Z')) : '') + '</p></div></div>' +
     '<p class="rv-card-status">' + statusToken(r.active && !r.awayUntil ? 'ok' : 'unknown', !r.active ? 'Off' : r.awayUntil ? 'Away' : 'Active') + '</p>' +
-    '<p class="rv-desk-answered">' + e(n(r.answered) + ' of ' + n(r.assigned) + ' answered') + '</p>' +
-    '<progress class="rv-progress" max="' + Math.max(1, n(r.assigned)) + '" value="' + n(r.answered) + '" aria-label="' + e(n(r.answered) + ' of ' + n(r.assigned) + ' answered') + '"></progress>' +
+    '<p class="rv-desk-answered">' + e('Assigned ' + n(t.assigned) + ' · Answered ' + n(t.answered) + ' · Assessed ' + n(t.assessed) +
+      ' · Pending ' + n(t.pending) + ' · Overdue ' + n(t.overdue)) + '</p>' +
+    '<progress class="rv-progress" max="' + Math.max(1, n(t.assigned)) + '" value="' + n(t.answered) + '" aria-label="' + e(n(t.answered) + ' of ' + n(t.assigned) + ' answered') + '"></progress>' +
+    '<p class="rv-stats-lines">' + e(statLine('Study preview', s)) + '<br>' + e(statLine('Held drafts', h)) + '</p>' +
     (face ? '<p class="rv-face">' + e(face) + '</p>' : '') +
-    ((n(r.overdue) || n(r.flagged)) ? '<p class="rv-desk-exceptions">' + e([n(r.overdue) ? r.overdue + ' overdue' : '', n(r.flagged) ? r.flagged + ' flagged' : ''].filter(Boolean).join(' · ')) + '</p>' : '') +
+    ((n(t.overdue) || n(r.flagged)) ? '<p class="rv-desk-exceptions">' + e([n(t.overdue) ? t.overdue + ' overdue' : '', n(r.flagged) ? r.flagged + ' flagged' : ''].filter(Boolean).join(' · ')) + '</p>' : '') +
     '<p class="rv-actions">' +
       (r.active && !r.awayUntil ? '<button type="button" class="secondary" data-rv-assign-to="' + e(r.userId) + '">Assign questions</button> ' : '') +
-      (n(r.open) ? '<button type="button" class="secondary" data-rv-manage="' + e(r.userId) + '">Manage open questions (' + e(r.open) + ')</button> ' : '') + '</p>' +
+      (n(r.open) ? '<button type="button" class="secondary" data-rv-manage="' + e(r.userId) + '">Manage Study open questions (' + e(r.open) + ')</button> ' : '') + '</p>' +
     '<details class="rv-card-details"><summary>Reviewer details</summary>' +
     '<p class="rv-card-status">' + statusToken(r.agreed ? 'ok' : 'warning', r.agreed ? 'Agreement accepted' : 'Agreement not yet') + ' ' +
       statusToken(r.verified ? 'ok' : 'warning', r.verified ? 'Registration verified' : 'Not verified') + '</p>' +
     (r.registrationNo ? '<p class="muted">Registration ' + e(r.registrationNo) + (r.consentName ? ' · name may be shown' : '') + '</p>' : '') +
     '<p class="rv-counts">' + e(counts) + '</p>' +
+    '<p class="rv-verdicts">' + e(verdicts) + '</p>' +
+    '<p class="muted">Assigned counts every assignment not withdrawn (Study also includes ' + e(n(s.closed)) + ' closed). ' +
+      'Answered is a saved answer. Assessed is a saved verdict. Pending is assigned work not yet assessed (Study: open questions plus mismatches awaiting a verdict; held: no verdict yet). Overdue is pending past its due date.</p>' +
+    subjectTable('Held drafts', h.subjects) + subjectTable('Study preview', s.subjects) +
     '<p class="rv-actions"><button type="button" class="secondary" data-rv-copy="reminder" data-rv-user="' + e(r.userId) + '"' + (nextDue ? ' data-rv-due="' + e(nextDue) + '"' : '') + '>Copy reminder</button> ' +
       '<button type="button" class="secondary" data-rv-copy="invite" data-rv-user="' + e(r.userId) + '">Copy invite</button> ' +
       '<button type="button" class="text-button" data-rv-toggle="' + e(r.userId) + '" data-active="' + (r.active ? '1' : '0') + '">' + (r.active ? 'Turn off' : 'Turn on') + '</button>' +
@@ -107,7 +144,7 @@ export function assignToMarkup(state) {
   const picked = state.assignTo ?? avail.map((r) => r.userId);
   return '<fieldset class="rv-assign-to"><legend>Assign to</legend>' +
     avail.map((r) => '<label class="rv-check"><input type="checkbox" data-rv-to-pick="' + e(r.userId) + '"' + (picked.includes(r.userId) ? ' checked' : '') + '> ' + e(r.displayName) +
-      ' <span class="muted">' + e(n(r.open)) + ' waiting</span></label>').join('') +
+      ' <span class="muted">' + e(n(reviewerStats(r).totals.pending)) + ' waiting</span></label>').join('') +
     '<label class="rv-limit">At most <input type="number" min="1" max="500" inputmode="numeric" placeholder="no limit" value="' + e(state.limit ?? '') + '" data-rv-limit> questions (optional)</label></fieldset>';
 }
 export function manageMarkup(m, reviewers) {

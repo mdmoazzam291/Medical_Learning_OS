@@ -175,6 +175,24 @@ test('held owner routes require real Admin authentication, including enrolled MF
   assert.equal((await answered.json()).recalledKey,'a');
   assert.equal((await owner('withdraw',{assignmentId:a,reason:'Synthetic'},ADMIN)).status,200);
   assert.equal((await review('detail?assignmentId='+a,OTHER)).status,404);
+  // Per-reviewer stats ride the same Admin+MFA owner gate; denials leak no stats.
+  const statsReq = async (actor, aal = 'aal2') => {
+    const headers = {origin};
+    if (actor) headers.authorization = 'Bearer ' + await sign(claims({sub:actor,aal}));
+    return handleContentRequest(new Request('https://content.example/functions/v1/owner-api/nmc-preview/recalled-reviewers',{headers}),
+      {...deps, identity: fakeIdentity({user:{id:actor,factors:[{id:'f1',status:'verified',factor_type:'totp'}]}})});
+  };
+  for (const [actor,aal,status] of [[null,'aal2',401],[OTHER,'aal2',403],[ADMIN,'aal1',403]]) {
+    const denied = await statsReq(actor,aal);
+    assert.equal(denied.status,status);
+    assert.doesNotMatch(await denied.text(), /stats|Fictional reviewer/);
+  }
+  const stats = await statsReq(ADMIN);
+  assert.equal(stats.status,200);
+  assert.equal(stats.headers.get('cache-control'),'no-store');
+  const reviewer = (await stats.json()).reviewers.find(x=>x.userId===OTHER);
+  assert.equal(reviewer.stats.held.withdrawn,1);
+  assert.equal(reviewer.stats.totals.assigned,0);
   assert.equal(db.raw.prepare('SELECT count(*) n FROM catalog_questions').get().n,0);
   assert.equal(db.raw.prepare('SELECT practice_eligible FROM content_recalled_question_drafts WHERE question_id=?').get(id).practice_eligible,0);
 });

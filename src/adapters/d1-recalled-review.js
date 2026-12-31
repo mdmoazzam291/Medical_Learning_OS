@@ -28,6 +28,89 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 // ---- owner side ----
 
+// Per-reviewer work statistics across BOTH assignment ledgers: Study-preview questions
+// (recalled_review_*) and private held drafts (recalled_held_review_*, migration 0025).
+// Definitions (also shown in Admin): Assigned = assignments not withdrawn (Study also
+// counts closed/stale in its assigned total, broken out as closed); Answered = a saved
+// answer; Assessed = a saved verdict (Study: verdict only needed on a mismatch, so
+// assessed there counts verdicts; held: no_concern/concern/cannot_verify); Pending =
+// not withdrawn and not yet assessed-or-matched-complete (Study: open current questions
+// plus mismatches awaiting a verdict; held: no verdict yet); Overdue = pending past due.
+// Grouped queries only; no draft-document scans (held matched-key reads the snapshot
+// key only for rows that already have an answer).
+const emptyHeld = () => ({ available: false, assigned: 0, withdrawn: 0, answered: 0, noteOnly: 0, matched: 0, assessed: 0,
+  pending: 0, awaitingAnswer: 0, awaitingVerdict: 0, overdue: 0, lastAssignedAt: null, lastAnsweredAt: null, lastAssessedAt: null,
+  verdicts: { no_concern: 0, concern: 0, cannot_verify: 0 }, subjects: [] });
+async function heldStats(db, at) {
+  const tables = await all(db, "SELECT name FROM sqlite_master WHERE type = 'table' AND name IN ('recalled_held_review_assignments','recalled_held_review_answers','recalled_held_review_verdicts','recalled_held_review_withdrawals')");
+  const out = new Map();
+  if (tables.length < 4) return out;
+  for (const x of await all(db, `SELECT a.reviewer_id rid,
+      sum(CASE WHEN w.assignment_id IS NULL THEN 1 ELSE 0 END) assigned,
+      sum(CASE WHEN w.assignment_id IS NOT NULL THEN 1 ELSE 0 END) withdrawn,
+      sum(CASE WHEN w.assignment_id IS NULL AND n.option_id IS NOT NULL THEN 1 ELSE 0 END) answered,
+      sum(CASE WHEN w.assignment_id IS NULL AND n.assignment_id IS NOT NULL AND n.option_id IS NULL THEN 1 ELSE 0 END) note_only,
+      sum(CASE WHEN w.assignment_id IS NULL AND v.assignment_id IS NOT NULL THEN 1 ELSE 0 END) assessed,
+      sum(CASE WHEN w.assignment_id IS NULL AND v.assignment_id IS NULL THEN 1 ELSE 0 END) pending,
+      sum(CASE WHEN w.assignment_id IS NULL AND n.assignment_id IS NULL THEN 1 ELSE 0 END) awaiting_answer,
+      sum(CASE WHEN w.assignment_id IS NULL AND n.assignment_id IS NOT NULL AND v.assignment_id IS NULL THEN 1 ELSE 0 END) awaiting_verdict,
+      sum(CASE WHEN w.assignment_id IS NULL AND v.assignment_id IS NULL AND a.due_at < ? THEN 1 ELSE 0 END) overdue,
+      sum(CASE WHEN w.assignment_id IS NULL AND v.verdict = 'no_concern' THEN 1 ELSE 0 END) v_no_concern,
+      sum(CASE WHEN w.assignment_id IS NULL AND v.verdict = 'concern' THEN 1 ELSE 0 END) v_concern,
+      sum(CASE WHEN w.assignment_id IS NULL AND v.verdict = 'cannot_verify' THEN 1 ELSE 0 END) v_cannot_verify,
+      max(a.assigned_at) last_assigned, max(n.answered_at) last_answered, max(v.recorded_at) last_assessed
+    FROM recalled_held_review_assignments a
+    LEFT JOIN recalled_held_review_answers n ON n.assignment_id = a.id
+    LEFT JOIN recalled_held_review_verdicts v ON v.assignment_id = a.id
+    LEFT JOIN recalled_held_review_withdrawals w ON w.assignment_id = a.id
+    GROUP BY a.reviewer_id`, at)) {
+    out.set(x.rid, { ...emptyHeld(), available: true, assigned: x.assigned ?? 0, withdrawn: x.withdrawn ?? 0,
+      answered: x.answered ?? 0, noteOnly: x.note_only ?? 0, assessed: x.assessed ?? 0, pending: x.pending ?? 0,
+      awaitingAnswer: x.awaiting_answer ?? 0, awaitingVerdict: x.awaiting_verdict ?? 0, overdue: x.overdue ?? 0,
+      lastAssignedAt: x.last_assigned ?? null, lastAnsweredAt: x.last_answered ?? null, lastAssessedAt: x.last_assessed ?? null,
+      verdicts: { no_concern: x.v_no_concern ?? 0, concern: x.v_concern ?? 0, cannot_verify: x.v_cannot_verify ?? 0 } });
+  }
+  for (const x of await all(db, `SELECT a.reviewer_id rid, count(*) matched
+    FROM recalled_held_review_assignments a JOIN recalled_held_review_answers n ON n.assignment_id = a.id
+    WHERE n.option_id IS NOT NULL AND n.option_id = json_extract(a.snapshot, '$.answerKey')
+      AND NOT EXISTS (SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id = a.id)
+    GROUP BY a.reviewer_id`)) { const h = out.get(x.rid); if (h) h.matched = x.matched ?? 0; }
+  for (const x of await all(db, `SELECT a.reviewer_id rid, d.subject,
+      sum(CASE WHEN w.assignment_id IS NULL THEN 1 ELSE 0 END) assigned,
+      sum(CASE WHEN w.assignment_id IS NULL AND n.option_id IS NOT NULL THEN 1 ELSE 0 END) answered,
+      sum(CASE WHEN w.assignment_id IS NULL AND v.assignment_id IS NOT NULL THEN 1 ELSE 0 END) assessed,
+      sum(CASE WHEN w.assignment_id IS NULL AND v.assignment_id IS NULL THEN 1 ELSE 0 END) pending,
+      sum(CASE WHEN w.assignment_id IS NULL AND v.assignment_id IS NULL AND a.due_at < ? THEN 1 ELSE 0 END) overdue
+    FROM recalled_held_review_assignments a JOIN content_recalled_question_drafts d ON d.question_id = a.question_id
+    LEFT JOIN recalled_held_review_answers n ON n.assignment_id = a.id
+    LEFT JOIN recalled_held_review_verdicts v ON v.assignment_id = a.id
+    LEFT JOIN recalled_held_review_withdrawals w ON w.assignment_id = a.id
+    GROUP BY a.reviewer_id, d.subject ORDER BY d.subject`, at)) {
+    const h = out.get(x.rid); if (h && x.assigned) h.subjects.push({ subject: x.subject, assigned: x.assigned ?? 0,
+      answered: x.answered ?? 0, assessed: x.assessed ?? 0, pending: x.pending ?? 0, overdue: x.overdue ?? 0 });
+  }
+  return out;
+}
+async function studySubjects(db, at) {
+  const out = new Map();
+  for (const x of await all(db, `SELECT a.reviewer_id rid, d.subject, count(*) assigned,
+      sum(CASE WHEN s.assignment_id IS NOT NULL THEN 1 ELSE 0 END) answered,
+      sum(CASE WHEN v.assignment_id IS NOT NULL THEN 1 ELSE 0 END) assessed,
+      sum(CASE WHEN (${CURRENT} AND NOT ${CLOSED('a')} AND s.assignment_id IS NULL)
+        OR (s.matched = 0 AND v.assignment_id IS NULL) THEN 1 ELSE 0 END) pending,
+      sum(CASE WHEN ${CURRENT} AND NOT ${CLOSED('a')} AND s.assignment_id IS NULL AND ${DUE('a')} < ? THEN 1 ELSE 0 END) overdue
+    FROM recalled_review_assignments a JOIN catalog_questions q ON q.question_version_id = a.question_version_id
+    JOIN content_recalled_question_drafts d ON d.question_id = q.question_id
+    LEFT JOIN recalled_review_answers s ON s.assignment_id = a.id
+    LEFT JOIN recalled_review_verdicts v ON v.assignment_id = a.id
+    GROUP BY a.reviewer_id, d.subject ORDER BY d.subject`, at)) {
+    if (!out.has(x.rid)) out.set(x.rid, []);
+    out.get(x.rid).push({ subject: x.subject, assigned: x.assigned ?? 0, answered: x.answered ?? 0,
+      assessed: x.assessed ?? 0, pending: x.pending ?? 0, overdue: x.overdue ?? 0 });
+  }
+  return out;
+}
+
 export async function listReviewers(db, now = new Date()) {
   const at = now.toISOString(), weekAgo = new Date(now.getTime() - 7 * DAY_MS).toISOString();
   const rows = await all(db, `SELECT r.user_id, r.display_name, r.level, r.active, r.registration_no, r.verified_at, r.agreed_at, r.consent_name, r.consent_certificate,
@@ -42,6 +125,14 @@ export async function listReviewers(db, now = new Date()) {
         WHERE a.reviewer_id = r.user_id AND ${CURRENT} AND NOT ${CLOSED('a')} AND NOT EXISTS (SELECT 1 FROM recalled_review_answers s WHERE s.assignment_id = a.id)) open,
       (SELECT count(*) FROM recalled_review_assignments a JOIN catalog_questions q ON q.question_version_id = a.question_version_id
         WHERE a.reviewer_id = r.user_id AND ${CURRENT} AND NOT ${CLOSED('a')} AND ${DUE('a')} < ? AND NOT EXISTS (SELECT 1 FROM recalled_review_answers s WHERE s.assignment_id = a.id)) overdue,
+      (SELECT count(*) FROM recalled_review_assignments a JOIN recalled_review_verdicts v ON v.assignment_id = a.id WHERE a.reviewer_id = r.user_id AND v.verdict = 'reviewer_wrong') v_reviewer_wrong,
+      (SELECT count(*) FROM recalled_review_assignments a JOIN recalled_review_verdicts v ON v.assignment_id = a.id WHERE a.reviewer_id = r.user_id AND v.verdict = 'key_wrong') v_key_wrong,
+      (SELECT count(*) FROM recalled_review_assignments a JOIN recalled_review_verdicts v ON v.assignment_id = a.id WHERE a.reviewer_id = r.user_id AND v.verdict = 'unsure') v_unsure,
+      (SELECT count(*) FROM recalled_review_assignments a JOIN recalled_review_answers s ON s.assignment_id = a.id WHERE a.reviewer_id = r.user_id AND s.matched = 0
+        AND NOT EXISTS (SELECT 1 FROM recalled_review_verdicts v WHERE v.assignment_id = a.id)) awaiting_verdict,
+      (SELECT count(*) FROM recalled_review_assignments a WHERE a.reviewer_id = r.user_id AND ${CLOSED('a')}) closed,
+      (SELECT max(v.recorded_at) FROM recalled_review_assignments a JOIN recalled_review_verdicts v ON v.assignment_id = a.id WHERE a.reviewer_id = r.user_id) last_verdict,
+      (SELECT max(a.assigned_at) FROM recalled_review_assignments a WHERE a.reviewer_id = r.user_id) last_assigned,
       (SELECT count(*) FROM recalled_review_assignments a JOIN recalled_review_assignment_events x ON x.assignment_id = a.id WHERE a.reviewer_id = r.user_id AND x.action = 'cant_judge') cant_judge,
       (SELECT count(*) FROM recalled_review_assignments a JOIN recalled_review_explanation_ratings x ON x.assignment_id = a.id WHERE a.reviewer_id = r.user_id AND x.rating = 'unclear') unclear,
       (SELECT count(*) FROM recalled_review_assignments a JOIN recalled_review_answers s ON s.assignment_id = a.id WHERE a.reviewer_id = r.user_id AND s.answered_at >= ?) week,
@@ -55,12 +146,30 @@ export async function listReviewers(db, now = new Date()) {
     if (Number.isFinite(x.secs) && x.secs >= 0) timing.get(x.rid).push(x.secs);
   }
   const median = (v) => { if (!v?.length) return null; const t = [...v].sort((p, q) => p - q), m = t.length >> 1; return Math.round(t.length % 2 ? t[m] : (t[m - 1] + t[m]) / 2); };
-  return { contractId: 'recalled-reviewers-v2', reviewers: rows.map((r) => ({ userId: r.user_id, displayName: r.display_name, level: r.level, active: r.active === 1,
+  const held = await heldStats(db, at);
+  const subjects = await studySubjects(db, at);
+  const latest = (...xs) => xs.filter(Boolean).sort().at(-1) ?? null;
+  return { contractId: 'recalled-reviewers-v3', reviewers: rows.map((r) => {
+    const h = held.get(r.user_id) ?? emptyHeld();
+    const studyVerdicts = { reviewer_wrong: r.v_reviewer_wrong ?? 0, key_wrong: r.v_key_wrong ?? 0, unsure: r.v_unsure ?? 0 };
+    const study = { assigned: r.assigned, answered: r.answered, matched: r.matched, guessed: r.guessed,
+      assessed: studyVerdicts.reviewer_wrong + studyVerdicts.key_wrong + studyVerdicts.unsure,
+      pending: r.open + (r.awaiting_verdict ?? 0), awaitingAnswer: r.open, awaitingVerdict: r.awaiting_verdict ?? 0,
+      overdue: r.overdue, closed: r.closed ?? 0, cantJudge: r.cant_judge, verdicts: studyVerdicts,
+      lastAssignedAt: r.last_assigned ?? null, lastAnsweredAt: r.last_active ?? null, lastAssessedAt: r.last_verdict ?? null,
+      subjects: subjects.get(r.user_id) ?? [] };
+    const totals = { assigned: study.assigned + h.assigned, answered: study.answered + h.answered,
+      matched: study.matched + h.matched, assessed: study.assessed + h.assessed,
+      pending: study.pending + h.pending, overdue: study.overdue + h.overdue,
+      lastActivityAt: latest(study.lastAnsweredAt, study.lastAssessedAt, h.lastAnsweredAt, h.lastAssessedAt) };
+    return { userId: r.user_id, displayName: r.display_name, level: r.level, active: r.active === 1,
     registrationNo: r.registration_no, verified: Boolean(r.verified_at), agreed: Boolean(r.agreed_at), consentName: r.consent_name === 1, consentCertificate: r.consent_certificate === 1,
     assigned: r.assigned, answered: r.answered, matched: r.matched, guessed: r.guessed, flagged: r.flagged, keptOverObjection: r.kept_over, open: r.open, overdue: r.overdue,
-    answeredThisWeek: r.week, lastActiveAt: r.last_active ?? null, cantJudge: r.cant_judge, unclearExplanations: r.unclear,
+    answeredThisWeek: r.week, lastActiveAt: totals.lastActivityAt, cantJudge: r.cant_judge, unclearExplanations: r.unclear,
+    stats: { study, held: h, totals },
     awayUntil: r.away_until && r.away_until > at.slice(0, 10) ? r.away_until : null,
-    medianSecondsToAnswer: median(timing.get(r.user_id)), fastAnswers: (timing.get(r.user_id) ?? []).filter((x) => x < 15).length })) };
+    medianSecondsToAnswer: median(timing.get(r.user_id)), fastAnswers: (timing.get(r.user_id) ?? []).filter((x) => x < 15).length };
+  }) };
 }
 
 // Admin › Reviewers overview: the review pipeline over current Admin-preview versions, overdue questions, a

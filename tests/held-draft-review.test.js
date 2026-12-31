@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createD1 } from './helpers/d1-sqlite.js';
 import { heldOwnerList, heldOwnerDetail, heldAssign, heldAssignPreview, heldAssignAllChunk, heldReviewerList, heldReviewerDetail, heldAnswer, heldVerdict, heldWithdraw, heldMedia } from '../src/adapters/d1-held-review.js';
+import { listReviewers } from '../src/adapters/d1-recalled-review.js';
 const now=new Date('2026-12-31T00:00:00Z'), r='11111111-1111-4111-8111-111111111111', r2='22222222-2222-4222-8222-222222222222', id='UPYQ-000001', other='UPYQ-000002';
 const path='assets/IMG-000000000001.png', exp='assets/IMG-000000000002.png';
 const bytes=Uint8Array.from([137,80,78,71,13,10,26,10,1]);
@@ -117,4 +118,21 @@ test('select-all preview and chunked assign cover every held draft, skip unavail
  const third=await heldAssignAllChunk(db,{subject:'Fictional',reviewerId:r,dueDays:7,confirm:true,after:''},'test',now,100);
  assert.equal(third.assigned,0);assert.equal(third.skipped,1);
  assert.equal(db.raw.prepare('SELECT count(*) n FROM catalog_questions').get().n,1);
+});
+
+test('Admin reviewer stats include held assignments with verdicts, pending, overdue and subjects',async()=>{
+ const db=fixture();
+ const receipts=(await assign(db,[id,other])).receipts;
+ await answer(db,receipts[0].assignmentId,'a');
+ await heldVerdict(db,r,{assignmentId:receipts[0].assignmentId,verdict:'concern',note:'Fictional',evidence:'Fictional reference'},now);
+ const later=new Date('2027-01-20T00:00:00Z');
+ const list=(await listReviewers(db,later)).reviewers;
+ const mine=list.find(x=>x.userId===r), otherReviewer=list.find(x=>x.userId===r2);
+ assert.equal(mine.stats.held.available,true);
+ assert.deepEqual([mine.stats.held.assigned,mine.stats.held.answered,mine.stats.held.matched,mine.stats.held.assessed,mine.stats.held.pending,mine.stats.held.awaitingAnswer,mine.stats.held.overdue],[2,1,1,1,1,1,1]);
+ assert.deepEqual(mine.stats.held.verdicts,{no_concern:0,concern:1,cannot_verify:0});
+ assert.deepEqual(mine.stats.held.subjects,[{subject:'Fictional',assigned:2,answered:1,assessed:1,pending:1,overdue:1}]);
+ assert.deepEqual([mine.stats.totals.assigned,mine.stats.totals.answered,mine.stats.totals.assessed,mine.stats.totals.pending,mine.stats.totals.overdue],[2,1,1,1,1]);
+ assert.equal(mine.stats.totals.lastActivityAt,now.toISOString());
+ assert.deepEqual([otherReviewer.stats.held.assigned,otherReviewer.stats.totals.assigned],[0,0]);
 });
