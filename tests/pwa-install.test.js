@@ -93,13 +93,33 @@ test('every app page that links the manifest sets the iOS status bar style, exce
   assert.ok(tagged >= 19);
 });
 
-test('install sheet close button draws Lucide x, and the service worker keeps ADR-212 (no offline shell)', async () => {
+test('install sheet close button draws Lucide x, and the service worker keeps ADR-212 (offline page + CSS only)', async () => {
   const js = await text('web/pwa-register.js');
   assert.ok(!js.includes("'✕'"));
   assert.ok(ICONS.close.includes('M18 6 6 18') && ICONS.close.includes('m6 6 12 12'));
   assert.match(js, /\['M18 6 6 18', 'm6 6 12 12'\]/);
   assert.match(js, /setAttribute\('aria-label', 'Close'\)/);
   const sw = await text('sw.js');
-  assert.match(sw, /const PRECACHE = \[OFFLINE_URL, '\/web\/icon-192\.png'\];/);
+  assert.match(sw, /const CACHE = 'medretica-shell-v3';/);
+  assert.match(sw, /const PRECACHE = \[OFFLINE_URL, OFFLINE_CSS, '\/web\/icon-192\.png'\];/);
+  assert.match(sw, /response\.redirected/);
+  assert.match(sw, /status: 503/);
   assert.match(sw, /never cache learner pages/);
+});
+
+test('Pages build emits hardening headers and edge worker handles HEAD /__edge-health', async () => {
+  const buildPagesSrc = await text('scripts/build-pages.js');
+  for (const header of [
+    'Strict-Transport-Security:',
+    'Referrer-Policy:',
+    'Permissions-Policy:',
+    'X-Frame-Options: DENY',
+  ]) {
+    assert.ok(buildPagesSrc.includes(header), 'missing header: ' + header);
+  }
+  const edgeWorker = (await import('../cloudflare/edge-worker.js')).default;
+  const headRes = await edgeWorker.fetch(new Request('https://edge.example/__edge-health', { method: 'HEAD' }), {});
+  assert.equal(headRes.status, 200);
+  assert.equal(await headRes.text(), '');
+  assert.equal(headRes.headers.get('x-mlos-edge'), 'cloudflare');
 });

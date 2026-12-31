@@ -9,12 +9,28 @@
   });
 
   const KEY = 'mlos-install-dismissed-at';
+  const ANDROID_APP_KEY = 'mlos-android-twa';
   const WAIT_DAYS = 14;
+  const APK_VERSION = 'v1.0.0';
+  const APK_SIZE = '~950 KB';
+  const APK_URL = 'https://github.com/mdmoazzam291/Medical_Learning_OS/releases/latest/download/medretica.apk';
+  const APK_SHA256_URL = 'https://github.com/mdmoazzam291/Medical_Learning_OS/releases/latest/download/medretica.apk.sha256';
+  const APK_RELEASE_URL = 'https://github.com/mdmoazzam291/Medical_Learning_OS/releases/tag/android-v1.0.0';
   const ua = navigator.userAgent;
   const isIos = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const isAndroid = /Android/.test(ua);
   const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  if (standalone || !(isIos || isAndroid)) return;
+  let fromAndroidApp = false;
+  try {
+    const params = new URLSearchParams(window.location?.search || '');
+    if (params.get('source') === 'android') {
+      sessionStorage.setItem(ANDROID_APP_KEY, '1');
+      fromAndroidApp = true;
+    } else {
+      fromAndroidApp = sessionStorage.getItem(ANDROID_APP_KEY) === '1';
+    }
+  } catch {}
+  if (standalone || fromAndroidApp || !(isIos || isAndroid)) return;
   const recentlyDismissed = () => {
     try { return Date.now() - Number(localStorage.getItem(KEY) || 0) < WAIT_DAYS * 864e5; } catch { return false; }
   };
@@ -31,7 +47,8 @@
 
   function show() {
     if (recentlyDismissed() || document.getElementById('mlos-install')) return;
-    const overlay = el('div', '', { position: 'fixed', inset: '0', zIndex: '60', background: '#0007', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' });
+    const previousFocus = document.activeElement;
+    const overlay = el('div', '', { position: 'fixed', inset: '0', zIndex: 'var(--z-modal, 70)', background: '#0007', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' });
     overlay.id = 'mlos-install';
     const sheet = el('div', '', {
       background: '#183e34', color: '#fff', width: '100%', maxWidth: '520px', borderRadius: '20px 20px 0 0',
@@ -40,9 +57,34 @@
     sheet.setAttribute('role', 'dialog');
     sheet.setAttribute('aria-modal', 'true');
     sheet.setAttribute('aria-labelledby', 'mlos-install-title');
+    let closed = false;
+    function onKey(event) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        close();
+        return;
+      }
+      if (event.key === 'Tab') {
+        const focusable = [...sheet.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')];
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    }
     const close = () => {
+      if (closed) return;
+      closed = true;
+      document.removeEventListener('keydown', onKey);
       overlay.remove();
       try { localStorage.setItem(KEY, String(Date.now())); } catch {}
+      try { previousFocus?.focus?.(); } catch {}
     };
     // ADR-233: the close control draws Lucide's x (the same paths as ICONS.close in web/icons.js) at 24px,
     // not a text glyph, so it matches the app's other close buttons. This classic script cannot import icons.js.
@@ -57,7 +99,7 @@
     icon.src = '/web/icon-192.png'; icon.alt = '';
     const title = el('h2', 'Get the Medretica app', { textAlign: 'center', margin: '0 0 6px', fontSize: '1.35rem', color: '#fff' });
     title.id = 'mlos-install-title';
-    const sub = el('p', 'Free. No app store needed.', { textAlign: 'center', margin: '0 0 14px', color: '#d6ebaa' });
+    const sub = el('p', 'Free. Install from your browser or GitHub Releases.', { textAlign: 'center', margin: '0 0 14px', color: '#d6ebaa' });
     const list = el('ul', '', { listStyle: 'none', padding: '0', margin: '0 0 16px', display: 'grid', gap: '8px' });
     for (const line of ['One tap from your home screen, straight back to studying', 'Full screen: no browser tabs, just you and the question', 'Stay signed in, with the same progress on every device']) {
       list.append(el('li', '✓  ' + line, { color: '#fff', lineHeight: '1.45' }));
@@ -69,37 +111,46 @@
       return ol;
     };
     sheet.append(x, icon, title, sub, list);
+    let installBtn = null;
     if (isAndroid && deferred) {
-      const install = el('button', 'Install app', primary);
-      install.type = 'button';
-      install.addEventListener('click', async () => {
-        overlay.remove();
+      installBtn = el('button', 'Install app', primary);
+      installBtn.type = 'button';
+      installBtn.addEventListener('click', async () => {
+        close();
         const prompt = deferred; deferred = null;
         prompt.prompt();
         try { await prompt.userChoice; } catch {}
       });
-      sheet.append(install);
+      sheet.append(installBtn);
     } else if (isIos) {
       sheet.append(steps(['Open this page in Safari', 'Tap the Share button (square with an arrow)', 'Tap “Add to Home Screen”, then “Add”']));
     } else {
       sheet.append(steps(['Open this page in Chrome', 'Tap the ⋮ menu at the top right', 'Tap “Install app” or “Add to Home screen”']));
     }
     if (isAndroid) {
-      const apk = el('a', 'Or download the Android app (APK)', { display: 'block', textAlign: 'center', color: '#d6ebaa', marginTop: '12px', fontWeight: '600' });
-      apk.href = 'https://github.com/mdmoazzam291/Medical_Learning_OS/releases/latest/download/medretica.apk';
+      const apk = el('a', 'Or download Android APK (' + APK_VERSION + ', ' + APK_SIZE + ')', { display: 'block', textAlign: 'center', color: '#d6ebaa', marginTop: '12px', fontWeight: '600', minHeight: '44px', lineHeight: '44px' });
+      apk.href = APK_URL;
       apk.rel = 'noopener';
       sheet.append(apk);
+      const meta = el('p', '', { textAlign: 'center', margin: '0 0 6px', fontSize: '0.82rem', color: '#d6ebaa', lineHeight: '1.45' });
+      meta.append('Install from GitHub Releases; Play Store release planned. ');
+      const sha = el('a', 'SHA-256 checksum', { color: '#fff', textDecoration: 'underline' });
+      sha.href = APK_SHA256_URL;
+      sha.rel = 'noopener';
+      const notes = el('a', 'Release notes', { color: '#fff', textDecoration: 'underline' });
+      notes.href = APK_RELEASE_URL;
+      notes.rel = 'noopener';
+      meta.append(sha, ' · ', notes);
+      sheet.append(meta);
     }
     const later = el('button', 'Not now', { width: '100%', background: 'transparent', color: '#d6ebaa', border: '0', minHeight: '44px', marginTop: '6px', fontWeight: '600' });
     later.type = 'button'; later.addEventListener('click', close);
     sheet.append(later);
     overlay.addEventListener('click', (event) => { if (event.target === overlay) close(); });
-    document.addEventListener('keydown', function onKey(event) {
-      if (event.key === 'Escape') { close(); document.removeEventListener('keydown', onKey); }
-    });
+    document.addEventListener('keydown', onKey);
     overlay.append(sheet);
     document.body.append(overlay);
-    (isAndroid && deferred ? sheet.querySelector('button:nth-of-type(2)') : later)?.focus();
+    (installBtn || later)?.focus();
   }
 
   window.addEventListener('load', () => setTimeout(show, 4000));

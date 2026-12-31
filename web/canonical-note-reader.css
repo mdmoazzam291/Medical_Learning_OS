@@ -4,7 +4,7 @@
 .canonical-note-outline strong{display:block;font-size:.875rem}
 .canonical-note-outline ol{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:6px 12px}
 .canonical-note-outline li{min-width:0}
-.canonical-note-outline a{display:block;padding:9px 11px;min-height:42px;border-radius:8px;text-decoration:none;font-size:.875rem;line-height:1.45;overflow-wrap:anywhere;color:var(--ink)}
+.canonical-note-outline a{display:block;padding:9px 11px;min-height:44px;border-radius:8px;text-decoration:none;font-size:.875rem;line-height:1.45;overflow-wrap:anywhere;color:var(--ink)}
 .canonical-note-outline a:hover,.canonical-note-outline a:focus-visible{background:var(--surface);outline-offset:1px}
 .canonical-note-outline .canonical-outline-child{padding-inline-start:14px}
 .canonical-note-content{font-size:1rem;line-height:1.8;overflow-wrap:anywhere;white-space:normal}
