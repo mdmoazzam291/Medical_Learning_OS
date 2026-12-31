@@ -26,9 +26,7 @@ syncMotionBtn();
 
 /* ---------- Header + scroll rail + chapters ---------- */
 const header = document.getElementById('exp-header');
-const railFill = document.getElementById('exp-rail-fill');
-const railPct = document.getElementById('exp-rail-pct');
-const railLabel = document.getElementById('exp-rail-label');
+const railLinks = [...document.querySelectorAll('[data-rail]')];
 const chapters = [...document.querySelectorAll('[data-chapter]')];
 let scrollProgress = 0;
 
@@ -36,16 +34,14 @@ function onScroll() {
   const max = document.documentElement.scrollHeight - window.innerHeight;
   scrollProgress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
   if (header) header.classList.toggle('exp-scrolled', window.scrollY > 24);
-  if (railFill) railFill.style.height = `${Math.round(scrollProgress * 100)}%`;
-  if (railPct) railPct.textContent = `${Math.round(scrollProgress * 100)}%`;
-  if (railLabel) {
-    const mid = window.innerHeight * 0.45;
-    let current = chapters[0];
-    for (const section of chapters) {
-      if (section.getBoundingClientRect().top <= mid) current = section;
-    }
-    if (current) railLabel.textContent = current.dataset.chapter;
+  const mid = window.innerHeight * 0.45;
+  let current = chapters[0];
+  for (const section of chapters) {
+    if (section.getBoundingClientRect().top <= mid) current = section;
   }
+  const railMap = { Start:'Start', Study:'Study', Notes:'Notes', Progress:'Progress', Subjects:'Atlas', Modules:'Modules', 'Free beta':'Free beta' };
+  const activeRail = current ? railMap[current.dataset.chapter] : 'Start';
+  for (const link of railLinks) link.classList.toggle('exp-rail-active', link.dataset.rail === activeRail);
   const stage = document.getElementById('exp-workflow-stage');
   if (stage) {
     const rect = stage.getBoundingClientRect();
@@ -109,7 +105,7 @@ let running = false;
 
 function particleCount() {
   const area = window.innerWidth * window.innerHeight;
-  return Math.max(140, Math.min(520, Math.round(area / 4200)));
+  return Math.max(520, Math.min(window.innerWidth < 640 ? 760 : 1750, Math.round(area / 780)));
 }
 
 function buildParticles() {
@@ -117,7 +113,7 @@ function buildParticles() {
   particles = Array.from({ length: count }, (_, i) => ({
     seed: i / count,
     angle: (i / count) * Math.PI * 2 * 7.3,
-    radius: 0.25 + ((i * 37) % 100) / 100 * 0.75,
+    radius: 0.42 + ((i * 37) % 100) / 100 * 0.62,
     depth: 0.35 + ((i * 53) % 100) / 100 * 0.65,
     color: COLORS[i % 11 === 0 ? 3 : i % 3],
     x: 0, y: 0
@@ -141,9 +137,9 @@ function smootherstep(t) {
 function shapePoint(p, shape, time, w, h) {
   const cx = w / 2;
   if (shape === 0) { // knowledge orb / ring
-    const r = Math.min(w, h) * 0.34 * p.radius;
+    const r = Math.min(w * 0.62, h * 0.52) * p.radius;
     const a = p.angle + time * 0.00012 * p.depth;
-    return [cx + Math.cos(a) * r * 1.25, h * 0.58 + Math.sin(a) * r * 0.72 + Math.sin(time * 0.001 + p.seed * 9) * 6];
+    return [cx + Math.cos(a) * r * 1.18, h * 0.52 + Math.sin(a) * r * 0.86 + Math.sin(time * 0.001 + p.seed * 9) * 6];
   }
   if (shape === 1) { // DNA helix
     const t = p.seed * Math.PI * 6 + time * 0.0006;
@@ -168,6 +164,26 @@ function drawParticles(now, singleFrame = false) {
   const to = Math.min(2, from + 1);
   const mix = smootherstep(phase - from);
   const time = motionPaused ? 4000 : now;
+  // Dense static-friendly backdrop: orbiting rings + starfield (drawn every
+  // frame, including the single paused/reduced-motion frame).
+  if (phase < 0.85) {
+    const ringAlpha = 0.34 * (1 - phase / 0.85);
+    for (const [scale, tilt, hue] of [[0.62,0.86,'140,240,200'],[0.8,0.78,'125,240,200'],[1.0,0.9,'217,249,157'],[1.18,0.7,'255,180,84']]) {
+      ctx.strokeStyle = `rgba(${hue}, ${ringAlpha})`;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.ellipse(w/2, h*0.52, Math.min(w*0.62,h*0.52)*scale*1.18, Math.min(w*0.62,h*0.52)*scale*tilt, -0.12, 0, Math.PI*2);
+      ctx.stroke();
+    }
+    for (let i = 0; i < 220; i++) {
+      const sx = ((i * 173) % 1000) / 1000 * w;
+      const sy = ((i * 311) % 1000) / 1000 * h;
+      ctx.globalAlpha = 0.25 + ((i * 29) % 70) / 100;
+      ctx.fillStyle = i % 9 === 0 ? '#ffb454' : '#bff5dc';
+      ctx.beginPath(); ctx.arc(sx, sy, i % 13 === 0 ? 2.2 : 1.2, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
 
   const points = particles.map((p) => {
     const [x1, y1] = shapePoint(p, from, time, w, h);
@@ -188,14 +204,14 @@ function drawParticles(now, singleFrame = false) {
 
   // Knowledge-graph lines in orb state.
   if (phase < 0.6) {
-    ctx.strokeStyle = `rgba(46, 230, 168, ${0.14 * (1 - phase / 0.6)})`;
+    ctx.strokeStyle = `rgba(125, 240, 200, ${0.3 * (1 - phase / 0.6)})`;
     ctx.lineWidth = 1;
     ctx.beginPath();
     for (let i = 0; i < points.length; i += 3) {
       for (let j = i + 3; j < Math.min(points.length, i + 24); j += 3) {
         const dx = points[i].x - points[j].x;
         const dy = points[i].y - points[j].y;
-        if (dx * dx + dy * dy < 5200) {
+        if (dx * dx + dy * dy < 9000) {
           ctx.moveTo(points[i].x, points[i].y);
           ctx.lineTo(points[j].x, points[j].y);
         }
@@ -215,14 +231,14 @@ function drawParticles(now, singleFrame = false) {
   }
 
   for (const p of points) {
-    const size = 0.8 + p.depth * 2.1;
-    ctx.globalAlpha = 0.35 + p.depth * 0.6;
+    const size = 1.1 + p.depth * 3.1;
+    ctx.globalAlpha = 0.55 + p.depth * 0.45;
     ctx.fillStyle = p.color;
     ctx.beginPath();
     ctx.arc(p.x, p.y, size, 0, Math.PI * 2);
     ctx.fill();
-    if (p.depth > 0.85) { // glow layer
-      ctx.globalAlpha = 0.12;
+    if (p.depth > 0.62) { // glow layer
+      ctx.globalAlpha = 0.2;
       ctx.beginPath();
       ctx.arc(p.x, p.y, size * 3.4, 0, Math.PI * 2);
       ctx.fill();

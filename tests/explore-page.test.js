@@ -125,3 +125,30 @@ test('explore v2.1 final: 19-subject atlas, modules, review gate and visitor Pra
   assert.match(css, /@media \(max-width: 640px\)/);
   assert.match(css, /prefers-reduced-motion: reduce/);
 });
+
+test('explore hero matches v2.1 Final: centred dense orb, nav, rail, paused frame', async () => {
+  const html = await read('web/explore.html');
+  const css = await read('web/explore.css');
+  const js = await read('web/explore.js');
+  for (const required of [
+    'Medical learning,<br><span class="exp-grad">connected.</span>',
+    'Explore Medretica · Free beta',
+    'NEET-PG and INI-CET',
+    'Start free beta — ₹0',
+    'See how it connects ↓',
+    'No AutoPay mandate · Reviewed pool only · No rank guarantee',
+    'Open Medretica',
+    'Explore · Beta',
+    'data-rail="Start"', 'data-rail="Study"', 'data-rail="Notes"', 'data-rail="Progress"',
+    'data-rail="Atlas"', 'data-rail="Modules"', 'data-rail="Free beta"',
+    'One concept · Every area connected',
+    'exp-scroll-cue', 'exp-motion-float'
+  ]) assert.ok(html.includes(required), `hero missing: ${required}`);
+  assert.doesNotMatch(html, /Explore<br><span class="exp-grad">Medretica<\/span>/, 'old left hero H1 must not ship');
+  assert.match(css, /\.exp-hero \{[^}]*align-items:center; text-align:center/);
+  assert.match(css, /exp-rail a\.exp-rail-active/);
+  // Paused/reduced-motion still draws the dense orb frame, banner is sr-only.
+  assert.match(html, /id="exp-reduce-badge" class="exp-sr-only"/);
+  assert.match(js, /drawParticles\(performance\.now\(\), true\)/);
+  assert.match(js, /orbiting rings \+ starfield/);
+});

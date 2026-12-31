@@ -80,7 +80,7 @@ try {
     await page.getByRole('navigation',{name:'Public menu',exact:true}).getByRole('link',{name:'Explore Medretica',exact:true}).click();
     await page.waitForURL(origin+'/web/explore');
     assert.equal(new URL(page.url()).hash,'');
-    assert.ok(await page.getByRole('heading',{name:'Explore Medretica',exact:true}).isVisible());
+    assert.ok(await page.getByRole('heading',{name:'Medical learning, connected.',exact:true}).isVisible());
     assert.equal(await page.locator('.mlos-public-menu[open]').count(),0);
     checks++;
     for (const anchor of ['explore','how-it-works','about']) {
