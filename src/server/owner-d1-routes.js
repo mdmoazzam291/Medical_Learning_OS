@@ -11,7 +11,7 @@ import { parsePreviewFilters, previewPage } from '../domain/nmc-admin-learner-pr
 import { reportRoutes, ReportError } from './owner-d1-reports.js';
 import { learnerRoutes, LearnerRouteError } from './owner-d1-learners.js';
 import { recalledQuestionRoutes } from './recalled-question-routes.js';
-import { HeldReviewError, heldOwnerList, heldOwnerReviewers, heldOwnerDetail, heldAssign, heldWithdraw } from '../adapters/d1-held-review.js';
+import { HeldReviewError, heldOwnerList, heldOwnerReviewers, heldOwnerDetail, heldAssign, heldAssignPreview, heldAssignAllChunk, heldWithdraw } from '../adapters/d1-held-review.js';
 import { ConceptError, editConceptIdentity, reviseObjectiveWording, acceptConceptDraft, saveConceptDraft, inspectConceptDrafts, acceptConceptBatch, reviseConceptSubjects } from '../adapters/d1-concepts.js';
 
 export class OwnerError extends Error { constructor(status, code) { super(code); this.status = status; this.code = code; } }
@@ -129,6 +129,8 @@ async function nmcPreviewRoutes(request, path, url, deps, actor, now, respond) {
       if (request.method === 'GET' && sub === '/held-review/reviewers' && !url.search) return respond(200, await heldOwnerReviewers(db, now));
       if (request.method === 'GET' && sub === '/held-review/detail') return respond(200, await heldOwnerDetail(db, url));
       if (request.method === 'POST' && !url.search && sub === '/held-review/assign') return respond(200, await heldAssign(db, await jsonBody(request, 8192), actor, now));
+      if (request.method === 'POST' && !url.search && sub === '/held-review/assign-preview') return respond(200, await heldAssignPreview(db, await jsonBody(request, 2048), now));
+      if (request.method === 'POST' && !url.search && sub === '/held-review/assign-all') return respond(200, await heldAssignAllChunk(db, await jsonBody(request, 2048), actor, now));
       if (request.method === 'POST' && !url.search && sub === '/held-review/withdraw') return respond(200, await heldWithdraw(db, await jsonBody(request, 2048), actor, now));
       fail(404, 'route_not_found');
     } catch (e) {

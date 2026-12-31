@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createD1 } from './helpers/d1-sqlite.js';
-import { heldOwnerList, heldOwnerDetail, heldAssign, heldReviewerList, heldReviewerDetail, heldAnswer, heldVerdict, heldWithdraw, heldMedia } from '../src/adapters/d1-held-review.js';
+import { heldOwnerList, heldOwnerDetail, heldAssign, heldAssignPreview, heldAssignAllChunk, heldReviewerList, heldReviewerDetail, heldAnswer, heldVerdict, heldWithdraw, heldMedia } from '../src/adapters/d1-held-review.js';
 const now=new Date('2026-12-31T00:00:00Z'), r='11111111-1111-4111-8111-111111111111', r2='22222222-2222-4222-8222-222222222222', id='UPYQ-000001', other='UPYQ-000002';
 const path='assets/IMG-000000000001.png', exp='assets/IMG-000000000002.png';
 const bytes=Uint8Array.from([137,80,78,71,13,10,26,10,1]);
@@ -79,4 +79,42 @@ test('synthetic ledger rows replay in dependency order and preserve withdrawal, 
  await assert.rejects(heldReviewerDetail(restored,r,a));
  assert.equal((await heldOwnerDetail(restored,url('?id='+id))).assignments[0].verdict,'concern');
  assert.equal(restored.raw.prepare('SELECT count(*) n FROM catalog_questions').get().n,0);
+});
+
+test('select-all preview and chunked assign cover every held draft, skip unavailable, exclude catalogue/practice, and are idempotent',async()=>{
+ const db=fixture();
+ const extra=(n,subject,eligible=0,document=null)=>{const d={...doc('UPYQ-00000'+n),subject};db.raw.prepare('INSERT INTO content_recalled_question_drafts(question_id,subject,practice_eligible,document,source,staged_by) VALUES(?,?,?,?,?,?)').run(d.id,subject,eligible,document??JSON.stringify(d),'fictional','test');return d.id;};
+ extra(3,'Other');extra(4,'Other');extra(5,'Fictional',1);
+ const badId=extra(6,'Other',0,JSON.stringify({id:'UPYQ-000006',subject:'Other'}));
+ // Catalogue exclusion: same question_id in catalogue must not be held-assignable.
+ db.raw.prepare("INSERT INTO catalog_questions(question_version_id,position,question_id,version,author_id,change_reason,stem,options,answer_option_id,explanation,provenance,status) VALUES('UPYQ-000004@1',1,'UPYQ-000004',1,'test','fictional','Stem',?, 'a','Expl',?,'in_review')").run(JSON.stringify([{id:'a',text:'A'},{id:'b',text:'B'}]),JSON.stringify({kind:'recalled_pyq'}));
+ const preview=await heldAssignPreview(db,{subject:null,reviewerId:r},now);
+ assert.equal(preview.contractId,'held-owner-assign-preview-v1');
+ assert.equal(preview.total,4); // id, other, 000003, bad 000006; practice + catalogue excluded
+ assert.deepEqual(preview.subjects,[{subject:'Fictional',total:2,alreadyAssigned:0},{subject:'Other',total:2,alreadyAssigned:0}]);
+ assert.equal(preview.publishesToLearners,false);
+ const subj=await heldAssignPreview(db,{subject:'Other',reviewerId:r},now);
+ assert.equal(subj.total,2);
+ await assert.rejects(heldAssignPreview(db,{subject:'Other',reviewerId:'not-a-uuid'},now));
+ await assert.rejects(heldAssignAllChunk(db,{subject:null,reviewerId:r,dueDays:7,confirm:false,after:''},'test',now));
+ // Chunk size 2 to prove cursoring across pages.
+ let after='',totals={processed:0,assigned:0,unchanged:0,skipped:0},guard=0;
+ for(;;){const c=await heldAssignAllChunk(db,{subject:null,reviewerId:r,dueDays:7,confirm:true,after},'test',now,2);
+   totals.processed+=c.processed;totals.assigned+=c.assigned;totals.unchanged+=c.unchanged;totals.skipped+=c.skipped;
+   if(c.skipped)assert.equal(c.skippedItems[0].id,badId);
+   if(c.done)break;after=c.next;assert.ok(++guard<10);}
+ assert.deepEqual(totals,{processed:4,assigned:3,unchanged:0,skipped:1});
+ assert.equal(db.raw.prepare('SELECT count(*) n FROM recalled_held_review_assignments').get().n,3);
+ assert.equal((await heldReviewerList(db,r,url())).items.length,3);
+ assert.equal((await heldReviewerList(db,r2,url())).items.length,0);
+ const again=await heldAssignAllChunk(db,{subject:null,reviewerId:r,dueDays:7,confirm:true,after:''},'test',now,100);
+ assert.equal(again.assigned,0);assert.equal(again.unchanged,3);assert.equal(again.skipped,1);assert.equal(again.done,true);
+ const afterPreview=await heldAssignPreview(db,{subject:null,reviewerId:r},now);
+ assert.equal(afterPreview.alreadyAssigned,3);assert.equal(afterPreview.remaining,1);
+ // Withdrawn assignment is skipped, never resurrected by select-all.
+ const a=db.raw.prepare('SELECT id FROM recalled_held_review_assignments WHERE question_id=?').get(id).id;
+ await heldWithdraw(db,{assignmentId:a,reason:'Fictional'},'test',now);
+ const third=await heldAssignAllChunk(db,{subject:'Fictional',reviewerId:r,dueDays:7,confirm:true,after:''},'test',now,100);
+ assert.equal(third.assigned,0);assert.equal(third.skipped,1);
+ assert.equal(db.raw.prepare('SELECT count(*) n FROM catalog_questions').get().n,1);
 });

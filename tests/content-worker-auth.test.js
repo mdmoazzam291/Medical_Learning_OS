@@ -149,6 +149,11 @@ test('held owner routes require real Admin authentication, including enrolled MF
   const payload = {ids:[id],reviewerId:OTHER,confirm:true,dueDays:7};
   assert.equal((await owner('assign',payload,OTHER)).status,403);
   assert.equal((await owner('assign',payload,ADMIN,'aal1')).status,403);
+  assert.equal((await owner('assign-preview',{subject:null,reviewerId:OTHER},OTHER)).status,403);
+  assert.equal((await owner('assign-preview',{subject:null,reviewerId:OTHER},ADMIN,'aal1')).status,403);
+  const preview = await owner('assign-preview',{subject:null,reviewerId:OTHER},ADMIN);
+  assert.equal(preview.status,200);assert.equal((await preview.json()).total,1);
+  assert.equal((await owner('assign-all',{subject:null,reviewerId:OTHER,dueDays:7,confirm:true,after:''},OTHER)).status,403);
   const assigned = await owner('assign',payload,ADMIN);
   assert.equal(assigned.status,200);
   const a = (await assigned.json()).receipts[0].assignmentId;
