@@ -10,6 +10,10 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-12-31 — PR #677 safety follow-up (not merged)
+- Initial hosted check failed on two unregistered, reviewed integration markers. Registered only the new D1 migration and existing Auth adapter use, with explicit backup/restore/retention gaps; no checker weakening. Whole-D1 backup exports all tables, but real migration/restore and R2 byte parity remain unverified.
+- Added signed-token endpoint tests (hosted run pending) and stale reviewer-view suppression; 3/3 local fictional ledger tests passed, including SQL replay, exact evidence, FK integrity and withdrawal preservation. No production migration, merge, deployment or writes. Keep private review separate from catalogue and learner access.
+
 ### 2026-12-31 — Private held-draft review (proposed, not deployed)
 - Latest read-only production baseline reported 4,851 uploaded drafts, 4,761 held and 90 existing Admin-preview questions, zero published. New owner-only pagination and separate private reviewer assignments do not promote drafts or change eligibility. Existing catalogue review remains separate.
 - Additive migration 0025 creates immutable assignment snapshots, blind answers, review evidence and withdrawal events. Exact reviewer authorization and media SHA-256 checks fail closed. Assignments require explicit selection (maximum 25) and active, agreed reviewer. No automatic assignments.

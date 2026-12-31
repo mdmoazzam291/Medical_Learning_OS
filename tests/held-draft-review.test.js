@@ -59,3 +59,24 @@ test('inactive reviewer, changed snapshot, eligibility and unverified images fai
  db.raw.prepare('UPDATE content_recalled_question_drafts SET practice_eligible=1 WHERE question_id=?').run(other);
  await assert.rejects(assign(db,[other]));
 });
+
+test('synthetic ledger rows replay in dependency order and preserve withdrawal, feedback, digests and FK integrity',async()=>{
+ const source=fixture(true), a=(await assign(source)).receipts[0].assignmentId;
+ await answer(source,a);
+ await heldVerdict(source,r,{assignmentId:a,verdict:'concern',note:'Fictional',evidence:'Fictional reference'},now);
+ await heldWithdraw(source,{assignmentId:a,reason:'Fictional'},'test',now);
+ const restored=fixture(true);
+ // SQL data replay as in a fresh-schema restore, never a production dump.
+ for(const table of ['recalled_held_review_assignments','recalled_held_review_answers','recalled_held_review_verdicts','recalled_held_review_withdrawals']){
+   const rows=source.raw.prepare('SELECT * FROM '+table).all();
+   for(const row of rows){
+     const cols=Object.keys(row);
+     restored.raw.prepare('INSERT INTO '+table+'('+cols.join(',')+') VALUES('+cols.map(()=>'?').join(',')+')').run(...cols.map(k=>row[k]));
+   }
+   assert.deepEqual(restored.raw.prepare('SELECT * FROM '+table).all(),rows);
+ }
+ assert.deepEqual(restored.raw.prepare('PRAGMA foreign_key_check').all(),[]);
+ await assert.rejects(heldReviewerDetail(restored,r,a));
+ assert.equal((await heldOwnerDetail(restored,url('?id='+id))).assignments[0].verdict,'concern');
+ assert.equal(restored.raw.prepare('SELECT count(*) n FROM catalog_questions').get().n,0);
+});

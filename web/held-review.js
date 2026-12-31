@@ -23,10 +23,12 @@ function details(text){const p=el('p',text);p.style.whiteSpace='pre-wrap';return
 function optionsView(d,section){for(const o of d.options||[])section.append(details(o.id.toUpperCase()+'. '+o.text));}
 let imageUrls=[];
 function clearImages(){for(const u of imageUrls)URL.revokeObjectURL(u);imageUrls=[];}
-async function showMedia(d,section){
+async function showMedia(d,section,isCurrent){
   for(const i of d.images||[]){const img=el('img');img.alt=(i.role==='prompt'?'Question':'Explanation')+' image '+(i.position+1);img.style.maxWidth='100%';section.append(img);
     const url=URL.createObjectURL(await request('media'+params({assignmentId:d.assignmentId,role:i.role,position:i.position}),{binary:true}));
+    if(!isCurrent()){URL.revokeObjectURL(url);return false;}
     imageUrls.push(url);img.src=url;}
+  return isCurrent();
 }
 async function owner(){
   const me=await createCloudReview({...cloudConfig,auth}).me();
@@ -70,7 +72,7 @@ async function owner(){
 }
 async function review(){
   document.querySelector('#back').href='/web/reviewer.html';
-  const queue=el('section'), detail=el('section');root.append(queue,detail);
+  const queue=el('section'), detail=el('section');root.append(queue,detail);let generation=0;
   async function page(after=''){
     const r=await request('list'+params({after}));if(r.contractId!=='held-reviewer-list-v1')throw Error('Wrong review list contract');
     queue.replaceChildren(el('h2','Assigned private drafts'));
@@ -80,15 +82,16 @@ async function review(){
     if(after)queue.append(button('First page',()=>page()));
     status.textContent='Private assignments only.';
   }
-  async function show(assignmentId){clearImages();const d=await request('detail'+params({assignmentId}));if(d.assignmentId!==assignmentId)throw Error('Receipt mismatch');await render(d);}
-  async function render(d){
+  async function show(assignmentId){const token=++generation;clearImages();detail.replaceChildren();const d=await request('detail'+params({assignmentId}));if(token!==generation)return;if(d.assignmentId!==assignmentId)throw Error('Receipt mismatch');await render(d,token);}
+  async function render(d,token){
+    if(token!==generation)return;
     clearImages();detail.replaceChildren(el('h2',d.subject+' · '+d.questionId),details(d.stem));optionsView(d,detail);
-    await showMedia(d,detail);
+    if(!await showMedia(d,detail,()=>token===generation))return;
     if(!d.answer){
       const choice=select([['','Cannot judge'],...d.options.map(o=>[o.id,o.id.toUpperCase()+'. '+o.text])]),confidence=select([['1','Low'],['2','Medium'],['3','High']]),note=el('textarea');note.maxLength=2000;
       detail.append(label('Your answer',choice),label('Confidence',confidence),label('Note (required if cannot judge)',note),button('Save blind answer',async()=>{
         const r=await request('answer',{body:{assignmentId:d.assignmentId,optionId:choice.value||null,confidence:choice.value?Number(confidence.value):null,note:note.value.trim()||null}});
-        if(r.assignmentId!==d.assignmentId||!r.answer)throw Error('Receipt mismatch');await render(r);
+        if(r.assignmentId!==d.assignmentId||!r.answer)throw Error('Receipt mismatch');await render(r,token);
       }));
     }else{
       detail.append(details('Your answer: '+(d.answer.optionId||'Cannot judge')),details('Unverified recalled key: '+(d.recalledKey||'Unknown')),details(d.explanation||'No recalled explanation.'));
@@ -97,7 +100,7 @@ async function review(){
       const note=el('textarea'),evidence=el('textarea');note.maxLength=2000;evidence.maxLength=500;
       detail.append(label('Review decision',decision),label('Reason or correction proposal',note),label('Evidence (required for a concern)',evidence),button('Save review evidence',async()=>{
         const r=await request('verdict',{body:{assignmentId:d.assignmentId,verdict:decision.value,note:note.value,evidence:evidence.value.trim()||null}});
-        if(r.assignmentId!==d.assignmentId||!r.verdict)throw Error('Receipt mismatch');await render(r);await page();
+        if(r.assignmentId!==d.assignmentId||!r.verdict)throw Error('Receipt mismatch');await render(r,token);await page();
       }));
     }
   }
