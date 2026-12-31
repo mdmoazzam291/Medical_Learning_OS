@@ -819,9 +819,30 @@ try {
     if (await page.evaluate(() => document.body.dataset.rail === 'collapsed')) await openTools();
     const overviewContentGroup = page.locator('#mlos-local-nav details[data-group="admin:content"]');
     if (!(await overviewContentGroup.evaluate(node => node.open))) await activate(overviewContentGroup.locator(':scope > summary'));
+    // Open the real Tools drawer/sheet before checking it; its markup is not
+    // present in every closed responsive navigation state.
+    const checkQuestionBankMenu = async () => {
+      await openTools();
+      const entry = page.locator('#mlos-local-nav a[href="/web/admin.html#admin-questions"]');
+      await page.locator('#mlos-local-nav a[href="/web/admin.html#admin-questions"][aria-current="page"]').waitFor({ state: 'attached' });
+      assert.equal(await entry.count(), 1);
+      assert.equal(await page.locator('#mlos-local-nav a[href="/web/admin.html#admin-reviewers"], #mlos-local-nav a[href="/web/content-import.html"]').count(), 0);
+      if (width >= 1280) {
+        const side = page.locator('#admin-side-menu .admin-menu-link[data-admin-menu-view="questions"]');
+        assert.equal(await side.count(), 1);
+        assert.equal(await side.getAttribute('aria-current'), 'page');
+      }
+      await closeTools();
+    };
     await activate(page.locator('#mlos-local-nav a[href="/web/admin.html#admin-questions"]'));
     await page.getByRole('heading', { name: 'Question Bank', exact: true, level: 1 }).waitFor();
-    await activate(page.locator('#admin-questions .qb-tabs').getByRole('link', { name: 'Imports', exact: true }));
+    await checkQuestionBankMenu();
+    await activate(page.locator('#admin-questions .qb-tabs').getByRole('link', { name: 'Review', exact: true }));
+    await page.getByRole('heading', { name: 'Question Bank · Review', exact: true, level: 1 }).waitFor();
+    await checkQuestionBankMenu();
+    await activate(page.locator('#admin-reviewers .qb-tabs').getByRole('link', { name: 'Imports', exact: true }));
+    await page.getByRole('heading', { name: 'Question Bank', exact: true, level: 1 }).waitFor();
+    await checkQuestionBankMenu();
     await activate(page.getByRole('link', { name: 'Other content, NMC & relationship imports', exact: true }));
     await page.getByRole('heading', { name: 'Import & review', exact: true }).waitFor();
     await page.getByLabel('Import manifest JSON', { exact: true }).fill('Unsent synthetic intake draft');

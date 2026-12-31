@@ -73,8 +73,6 @@ try{
   await page.goto(origin+'/web/admin.html#admin-questions');
   const bank=page.locator('#owner-question-bank');
   await page.getByRole('heading',{name:'Question Bank',exact:true,level:1}).waitFor();
-  assert.equal(await page.locator('#mlos-local-nav a[href="/web/admin.html#admin-questions"]').count(),1);
-  assert.equal(await page.locator('#mlos-local-nav a[href="/web/admin.html#admin-reviewers"],#mlos-local-nav a[href="/web/content-import.html"]').count(),0);
   await bank.getByText('Synthetic recalled draft',{exact:true}).waitFor();
   assert.equal(await bank.locator('.qb-row').count(),5);
   assert.equal(originalReads,2);
@@ -103,7 +101,6 @@ try{
   await page.locator('#admin-questions .qb-tabs').getByRole('link',{name:'Review',exact:true}).click();
   const queue=page.locator('#owner-question-work-queue');
   await page.getByRole('heading',{name:'Question Bank · Review',exact:true,level:1}).waitFor();
-  assert.equal(await page.locator('#mlos-local-nav a[href="/web/admin.html#admin-questions"]').getAttribute('aria-current'),'page');
   await queue.getByLabel('Review status').waitFor();assert.equal(await queue.getByLabel('Review status').inputValue(),'unassigned');
   await page.getByRole('button',{name:'Reviewer team & tools',exact:true}).click();
   await page.locator('#owner-reviewers').getByRole('heading',{name:'Synthetic reviewer'}).waitFor();
@@ -111,7 +108,6 @@ try{
   await page.locator('#admin-reviewers .qb-tabs').getByRole('link',{name:'Imports',exact:true}).click();
   const intake=page.locator('#owner-question-intake');
   await page.getByRole('heading',{name:'Question Bank',exact:true,level:1}).waitFor();
-  assert.equal(await page.locator('#mlos-local-nav a[href="/web/admin.html#admin-questions"]').getAttribute('aria-current'),'page');
   assert.equal(await intake.getByRole('link',{name:'Other content, NMC & relationship imports',exact:true}).getAttribute('href'),'/web/content-import.html');
   await intake.getByRole('button',{name:'Validate files'}).waitFor();await intake.getByLabel('Question collection').selectOption('recalled');
   const fixture={questions:[{format:'mlos-recalled-question-v1',id:'UPYQ-000003',subject:'Fictional',label:'Recalled',recalledIn:[{exam:'Synthetic',years:[2020]}],stem:'Synthetic fixture',options:[{id:'a',text:'A'},{id:'b',text:'B'}],answerKey:null,explanation:null,questionImages:[],explanationImages:[],completeness:'recovered_held',concepts:[]}],source:'fictional',sha256:{}};
