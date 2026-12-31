@@ -48,6 +48,7 @@ try{
    }
    if(path.endsWith('/original-review/batches')){originalReads++;return reply(envelope('original-owner-batches-v1',{items:[originalBatch],next:null}));}
    if(path.endsWith('/original-review/list')){originalReads++;assert.equal(url.searchParams.get('importId'),originalBatch.importId);return reply(envelope('original-owner-list-v1',{importId:originalBatch.importId,digest,items:originalRows}));}
+   if(path.endsWith('/recalled-reviewers/history')){assert.equal(req.method(),'GET');assert.equal(url.searchParams.get('reviewer'),reviewerId);const lane=url.searchParams.get('lane');return reply({contractId:'owner-reviewer-submissions-v1',reviewerId,lane,items:lane==='original'?[{assignmentId:19,questionId:'fixture-q1',versionRef:digest,importId:originalBatch.importId,subject:'Physiology',stem:'Synthetic reviewed draft',decision:'concern',recordedAt:'2027-01-01T00:00:00Z',note:'Synthetic reviewer concern',evidence:'Synthetic reference',withdrawn:false}]:[],next:null});}
    if(path.endsWith('/recalled-reviewers'))return reply({contractId:'recalled-reviewers-v3',reviewers:[{userId:reviewerId,displayName:'Synthetic reviewer',active:true,agreed:true,level:'L1',stats:{original:{assigned:1,answered:0,assessed:0,pending:1,overdue:0,concerns:0}}}],overview:{pipeline:{unassigned:0,waiting:0,reviewed:0,needsYou:0},overdue:[]},invites:[]});
    if(path.endsWith('/recalled-questions/categories'))return reply({subjects:[]});
    if(path.endsWith('/recalled-questions'))return reply({items:[],subjects:[]});
@@ -105,6 +106,14 @@ try{
   await page.getByRole('button',{name:'Reviewer team & tools',exact:true}).click();
   await page.locator('#owner-reviewers').getByRole('heading',{name:'Synthetic reviewer'}).waitFor();
   await page.locator('#owner-reviewers').getByText(/Medretica originals: assigned 1/).waitFor();
+  await page.locator('#owner-reviewers').getByRole('button',{name:/Reviewed questions/}).click();
+  const history=page.locator('#owner-reviewers .rv-manage');
+  await history.getByRole('heading',{name:'Reviewed questions: Synthetic reviewer'}).waitFor();
+  await history.getByText('Synthetic reviewed draft',{exact:false}).waitFor();
+  await history.locator('summary').click();await history.getByText('Synthetic reviewer concern',{exact:true}).waitFor();
+  assert.match(await history.getByRole('link',{name:'Open current question review desk →'}).getAttribute('href'),/original=1.*questionId=fixture-q1/);
+  await history.getByRole('button',{name:'Recalled private drafts'}).click();await history.getByText('No completed review receipts in this collection.').waitFor();
+  await history.getByRole('button',{name:'Close',exact:true}).click();
   await page.locator('#admin-reviewers .qb-tabs').getByRole('link',{name:'Imports',exact:true}).click();
   const intake=page.locator('#owner-question-intake');
   await page.getByRole('heading',{name:'Question Bank',exact:true,level:1}).waitFor();
