@@ -2,7 +2,10 @@
 
 Checked: 2026-12-27T08:00Z. Full history up to 2026-12-16: the sections below. Always verify live `main`, open PRs and production before acting; this file is a snapshot.
 
-## Active task — select-all held drafts (2026-12-31, local only)
+## Active task — select-all held drafts (2026-12-31, PR #678)
+- PR #678 open, CI green; CodeRabbit mid-run control-change finding fixed locally: snapshot/freeze previewed subject+reviewer+due days, chunk bodies/receipts verified against snapshot, controls locked during run, regression tests added. Owner: merge if safe. Next: push update, wait CI, squash-merge only if green/safe. Migration 0025 production application remains separate owner gate; no production assignment.
+
+## Previous state — select-all held drafts (2026-12-31, local only)
 - Branch `feat/held-select-all-assign` from main `f4db86c` (#677). Owner consent: prepare locally, no push yet. Adds `heldAssignPreview`/`heldAssignAllChunk` (100/chunk, cursor, idempotent, skip unavailable/withdrawn, exclude catalogue/practice), owner routes `assign-preview`/`assign-all` behind existing Admin+MFA gate, and held-review UI select-all + preview + progress/resume. Private only, no learner publication, no migration.
 - Verification: focused held/auth 10/10, full npm test 2,335 pass/0 fail/49 skip, npm run check pass. Browser unverified locally (no Playwright); CI browser job pending. Next: owner says ready -> push branch/open PR (approval cards), wait CI, owner merge decision. Migration 0025 production application remains separate owner gate.
 

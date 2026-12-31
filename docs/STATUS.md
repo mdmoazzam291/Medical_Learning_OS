@@ -10,6 +10,9 @@ Current state and recent entries. Entries up to 2026-11-17 are archived in [arch
 
 ## Recent
 
+### 2026-12-31 — Select-all mid-run guard (PR #678 review fix)
+- CodeRabbit flagged that changing subject/reviewer/due controls during a select-all run could redirect later chunks to a reviewer never previewed, because each chunk re-read live controls. Fixed: previewed subject/reviewer/due days are snapshotted and frozen at run start (`web/held-assign-all-run.js`, registered in public surface), every chunk body and receipt is checked against that snapshot, and subject/reviewer/due/authorisation/select-all/preview/assign/filter controls are locked during the run. Regression tests simulate changing every control mid-run and a mismatched-reviewer receipt. Private only; no learner publication, no migration change.
+
 ### 2026-12-31 — Select-all held drafts for private reviewer assignment (local, not pushed)
 - Owner asked to make every held question available to assign to a reviewer. PR #677 held-review had only per-question selection capped at 25; this adds select-all in the current subject filter (blank = all subjects) with preview total/already-assigned/remaining by subject, reviewer + due days + explicit private-review authorisation, and chunked server assignment (100/request, cursor, resumable, idempotent). Catalogue and practice-eligible drafts are excluded; unavailable/withdrawn drafts are skipped and reported; nothing is published to learners and per-question assignment is unchanged.
 - No schema/migration change (uses migration 0025 ledger; rollout still gated on 0025 application/merge decisions for #677 surface). Focused held/auth tests pass; full `npm test` 2,335 pass / 0 fail / 49 skipped; `npm run check` pass. Browser surface not verified locally (Playwright unavailable); hosted CI pending after push approval.

@@ -1,6 +1,7 @@
 import { createSupabaseAuth } from '/src/adapters/supabase-auth.js';
 import { createCloudReview } from '/src/adapters/cloud-review.js';
 import { cloudConfig } from '/web/cloud-config.js';
+import { snapshotAssignAllRun, assignAllChunkBody, assertAssignAllReceipt } from '/web/held-assign-all-run.js';
 const auth=createSupabaseAuth({...cloudConfig});
 const base=(cloudConfig.apiUrl||cloudConfig.projectUrl).replace(/\/$/,'')+'/functions/v1/';
 const root=document.querySelector('#review-root'), status=document.querySelector('#status');
@@ -42,8 +43,10 @@ async function owner(){
   const confirm=field('checkbox');
   const selectAll=field('checkbox'), summary=el('pre');summary.style.whiteSpace='pre-wrap';
   let previewKey='', resumeAfter='';
+  const lockControls=(locked)=>{for(const c of [subject,id,who,due,confirm,selectAll,preview,assign,filterButton,inspectButton])c.disabled=locked;};
   const filterSubject=()=>subject.value.trim()||null;
   const preview=button('Preview select-all count',async()=>{
+    if(busy)throw Error('Assignment in progress');
     if(!who.value)throw Error('Choose a reviewer first');
     const r=await request('assign-preview',{body:{subject:filterSubject(),reviewerId:who.value}});
     if(r.contractId!=='held-owner-assign-preview-v1'||r.privateOnly!==true||r.publishesToLearners!==false)throw Error('Preview receipt mismatch');
@@ -53,13 +56,13 @@ async function owner(){
   });
   const assignAll=button('Assign all held drafts in filter',async()=>{
     if(busy||!selectAll.checked||!who.value||!confirm.checked)throw Error('Tick select-all, choose a reviewer, and confirm private review');
-    if(previewKey!==JSON.stringify([filterSubject(),who.value]))throw Error('Preview the select-all count for this subject and reviewer first');
-    busy=true;const totals={processed:0,assigned:0,unchanged:0,skipped:0};const skipped=[];
+    const run=snapshotAssignAllRun({subject:filterSubject(),reviewerId:who.value,dueDays:due.value,previewKey});
+    busy=true;lockControls(true);const totals={processed:0,assigned:0,unchanged:0,skipped:0};const skipped=[];
     try{
       let after=resumeAfter;
       for(;;){
-        const r=await request('assign-all',{body:{subject:filterSubject(),reviewerId:who.value,dueDays:Number(due.value),confirm:true,after}});
-        if(r.contractId!=='held-owner-assign-all-v1'||r.privateOnly!==true||r.publishesToLearners!==false)throw Error('Assign-all receipt mismatch');
+        const r=await request('assign-all',{body:assignAllChunkBody(run,after)});
+        assertAssignAllReceipt(run,r);
         totals.processed+=r.processed;totals.assigned+=r.assigned;totals.unchanged+=r.unchanged;totals.skipped+=r.skipped;skipped.push(...r.skippedItems);
         resumeAfter=r.next||'';status.textContent='Assigning private held drafts… processed '+totals.processed+', assigned '+totals.assigned+', unchanged '+totals.unchanged+', skipped '+totals.skipped+'.';
         if(r.done)break;
@@ -71,7 +74,7 @@ async function owner(){
       status.textContent='Select-all private assignment finished. Assigned '+totals.assigned+', unchanged '+totals.unchanged+', skipped '+totals.skipped+'. Learners see nothing.';
       await page();
     }catch(e){status.textContent='Select-all stopped after processed '+totals.processed+'. Press assign all again to resume safely; already assigned drafts stay unchanged. '+(e?.message||'');throw e;}
-    finally{busy=false;}
+    finally{busy=false;lockControls(false);}
   });
   const assign=button('Assign selected held drafts',async()=>{
     if(busy||!selected.size||!who.value||!confirm.checked)throw Error('Select held questions, a reviewer, and confirm private review');
@@ -101,7 +104,9 @@ async function owner(){
     if(!r.items.length)list.append(el('p','No questions on this page.'));
     status.textContent='Showing '+r.items.length+' questions. Held drafts only may be selected here.';
   }
-  root.append(label('Subject',subject),button('Filter',async()=>{after='';previewKey='';resumeAfter='';await page();}),label('Question ID',id),button('Inspect exact ID',()=>show(id.value.trim())),el('hr'),label('Reviewer',who),label('Due days',due),label('I authorize these selected drafts for private review only',confirm),assign,el('hr'),label('Select all held drafts in current subject filter (or all subjects if blank)',selectAll),preview,assignAll,summary,receipt,list,nav,detail);
+  const filterButton=button('Filter',async()=>{if(busy)throw Error('Assignment in progress');after='';previewKey='';resumeAfter='';await page();});
+  const inspectButton=button('Inspect exact ID',()=>show(id.value.trim()));
+  root.append(label('Subject',subject),filterButton,label('Question ID',id),inspectButton,el('hr'),label('Reviewer',who),label('Due days',due),label('I authorize these selected drafts for private review only',confirm),assign,el('hr'),label('Select all held drafts in current subject filter (or all subjects if blank)',selectAll),preview,assignAll,summary,receipt,list,nav,detail);
   await page();
 }
 async function review(){
