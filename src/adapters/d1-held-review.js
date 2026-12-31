@@ -27,6 +27,13 @@ function numCursor(x){if(x===null||x==='')return 0;const v=Number(x);if(!safeId(
 const section=(url,allowed)=>{if([...url.searchParams.keys()].some(k=>!allowed.includes(k))||new Set(url.searchParams.keys()).size!==[...url.searchParams.keys()].length)bad();};
 
 export async function heldOwnerList(db,url) {
+  const view=url.searchParams.get('view');
+  if(view==='summary'){
+    section(url,['view']);
+    const subjects=await all(db,'SELECT subject,count(*) total FROM content_recalled_question_drafts GROUP BY subject ORDER BY subject');
+    return {contractId:'held-owner-bank-summary-v1',subjects};
+  }
+  if(view==='bank')return heldBankList(db,url);
   section(url,['after','subject']);
   const after=cursor(url.searchParams.get('after')), subj=url.searchParams.get('subject');
   if(subj!==null&&txt(subj,60)!==subj)bad();
@@ -36,6 +43,30 @@ export async function heldOwnerList(db,url) {
     FROM content_recalled_question_drafts d WHERE d.question_id>? ${subj!==null?'AND d.subject=?':''} ORDER BY d.question_id LIMIT ${pageSize+1}`,after,...(subj!==null?[subj]:[]));
   return {contractId:'held-owner-list-v1',items:rows.slice(0,pageSize),next:rows.length>pageSize?rows[pageSize-1].id:null};
 }
+// Owner-only projection over the same IDs. The legacy list/assignment endpoints stay unchanged.
+// Non-withdrawn review evidence is an inventory signal, not current media authority or approval.
+async function heldBankList(db,url){
+  section(url,['view','after','subject','search','state']);
+  const after=cursor(url.searchParams.get('after')),subj=url.searchParams.get('subject'),search=url.searchParams.get('search')||'',state=url.searchParams.get('state')||'all';
+  if((subj!==null&&txt(subj,60)!==subj)||search.length>120||!['all','unassigned','assigned','reviewed','concern','preview','held'].includes(state))bad();
+  const counts=(predicate='')=>`(SELECT count(*) FROM recalled_held_review_assignments a WHERE a.question_id=d.question_id
+    AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id) ${predicate})`;
+  const filters=['d.question_id>?'],params=[after];
+  if(subj!==null){filters.push('d.subject=?');params.push(subj);}
+  if(search){
+    if(validId(search)){filters.push('d.question_id=?');params.push(search);}
+    else{filters.push("(instr(lower(d.question_id),lower(?))>0 OR instr(lower(coalesce(substr(json_extract(d.document,'$.stem'),1,240),'')),lower(?))>0)");params.push(search,search);}
+  }
+  const held='catalogued=0 AND practice_eligible=0';
+  const predicates={all:'1',preview:'(catalogued=1 OR practice_eligible=1)',held,unassigned:held+' AND assigned=0',assigned:held+' AND assigned>reviewed AND concerns=0',reviewed:held+' AND assigned>0 AND assigned=reviewed AND concerns=0',concern:held+' AND concerns>0'};
+  const rows=await all(db,`SELECT * FROM (SELECT d.question_id id,d.subject,coalesce(substr(json_extract(d.document,'$.stem'),1,240),'') stem,
+    d.practice_eligible,EXISTS(SELECT 1 FROM catalog_questions q WHERE q.question_id=d.question_id) catalogued,
+    ${counts()} assigned,${counts("AND EXISTS(SELECT 1 FROM recalled_held_review_verdicts v WHERE v.assignment_id=a.id)")} reviewed,
+    ${counts("AND EXISTS(SELECT 1 FROM recalled_held_review_verdicts v WHERE v.assignment_id=a.id AND v.verdict IN ('concern','cannot_verify'))")} concerns
+    FROM content_recalled_question_drafts d WHERE ${filters.join(' AND ')}) WHERE ${predicates[state]} ORDER BY id LIMIT ${pageSize+1}`,...params);
+  return {contractId:'held-owner-bank-list-v1',items:rows.slice(0,pageSize),next:rows.length>pageSize?rows[pageSize-1].id:null};
+}
+
 export async function heldOwnerReviewers(db,now) {
   return {contractId:'held-owner-reviewers-v1',items:await all(db,`SELECT user_id id,display_name name FROM recalled_reviewers WHERE active=1 AND agreed_at IS NOT NULL AND (away_until IS NULL OR away_until<?) ORDER BY display_name,user_id LIMIT 200`,now.toISOString().slice(0,10))};
 }

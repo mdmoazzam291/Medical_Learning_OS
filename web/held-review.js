@@ -8,6 +8,7 @@ const root=document.querySelector('#review-root'), status=document.querySelector
 const query=new URLSearchParams(location.search);
 const reviewer=query.get('reviewer')==='1', original=query.get('original')==='1';
 const prefix=reviewer?(original?'study-api/reviewer/original/':'study-api/reviewer/held/'):(original?'owner-api/nmc-preview/original-review/':'owner-api/nmc-preview/held-review/');
+if(!reviewer&&!original){document.querySelector('#back').href='/web/admin.html#admin-questions';document.querySelector('#back').textContent='← Question Bank';}
 if(original){if(!reviewer)document.querySelector('#back').href='/web/admin.html?questionCategory=original#admin-questions';document.querySelector('h1').textContent='Original Question Bank · private review';document.querySelector('#back').textContent=reviewer?'Review Desk':'← Question Bank';const intro=document.querySelector('main > p');if(intro)intro.textContent='First-party draft questions. Proposed keys and explanations remain unverified. Review evidence never publishes or enables practice.';}
 const el=(tag,text=null)=>{const e=document.createElement(tag);if(text!==null)e.textContent=text;return e;};
 const report=(e)=>{status.textContent='Stopped. '+String(e?.message||'Request failed')+'. Reconcile before repeating a write.';};
@@ -36,7 +37,7 @@ async function showMedia(d,section,isCurrent){
 async function owner(){
   const me=await createCloudReview({...cloudConfig,auth}).me();
   if(!me.isAdmin)throw Error('Admin access required');
-  const subject=field('text'), id=field('text');subject.placeholder='Exact subject (optional)';id.placeholder='UPYQ ID';
+  const subject=field('text'), id=field('text',query.get('questionId')||'');subject.placeholder='Exact subject (optional)';id.placeholder='UPYQ ID';
   const list=el('section'), detail=el('section'), nav=el('div'), receipt=el('pre');receipt.style.whiteSpace='pre-wrap';
   const selected=new Set();let after='',next=null;let busy=false;
   const reviewers=await request('reviewers');const who=select([['','Choose reviewer'],...reviewers.items.map(x=>[x.id,x.name])]);
@@ -109,7 +110,7 @@ async function owner(){
   const filterButton=button('Filter',async()=>{if(busy)throw Error('Assignment in progress');after='';previewKey='';resumeAfter='';await page();});
   const inspectButton=button('Inspect exact ID',()=>show(id.value.trim()));
   root.append(label('Subject',subject),filterButton,label('Question ID',id),inspectButton,el('hr'),label('Reviewer',who),label('Due days',due),label('I authorize these selected drafts for private review only',confirm),assign,el('hr'),label('Select all held drafts in current subject filter (or all subjects if blank)',selectAll),preview,assignAll,summary,receipt,list,nav,detail);
-  await page();
+  await page();if(id.value)await show(id.value);
 }
 // Same private review workspace; only original imports are listed. The exact batch digest
 // and independent question IDs are pinned at selection. No automatic publication.

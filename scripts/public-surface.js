@@ -154,7 +154,7 @@ export const publicFiles = Object.freeze([
   'web/reviewer.js',
   'web/reviewer-view.js',
   'web/reviewers-admin.js',
-  'web/recalled-categories-view.js', 'web/original-question-workspace.js',
+  'web/recalled-categories-view.js', 'web/original-question-workspace.js', 'web/question-bank-admin.js',
   'web/vault-drafts.js',
   'web/retention.html',
   'web/retention.js',

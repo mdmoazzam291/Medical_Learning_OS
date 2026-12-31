@@ -1,0 +1,149 @@
+// Shared owner-only display over the existing recalled and original review contracts.
+// Neither inventory nor assignment evidence is release/clinical approval.
+import {originalBatchPage,originalList,originalReviewHref} from './original-question-workspace.js';
+const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const validId=v=>typeof v==='string'&&/^[a-zA-Z0-9:_@.\-]{1,160}$/.test(v),recallId=v=>typeof v==='string'&&/^UPYQ-[0-9a-f]{6,34}$/.test(v),sha=v=>typeof v==='string'&&/^[0-9a-f]{64}$/.test(v),uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(v);
+const count=v=>Number.isSafeInteger(v)&&v>=0,bit=v=>v===0||v===1;
+const qualityHold=q=>q.lane==='original'&&/-QUALITY-HOLD-\d+$/i.test(q.batchId||'');
+const flags=q=>count(q.assigned)&&count(q.reviewed)&&count(q.concerns)&&q.concerns<=q.reviewed&&q.reviewed<=q.assigned;
+export function bankState(q){
+ if(q.lane==='preview')return 'preview';
+ if(q.lane==='original'&&!q.assignable)return 'unavailable';
+ if(!flags(q))return 'unknown';
+ if(qualityHold(q)&&!q.assigned)return 'held';
+ if(q.concerns)return 'concern';if(q.assigned>q.reviewed)return 'assigned';
+ return q.reviewed?'reviewed':'unassigned';
+}
+export function selectionScope(q){
+ if(q.lane==='held'&&recallId(q.id))return 'held';
+ if(q.lane==='original'&&q.assignable===true&&validId(q.id)&&validId(q.batchId)&&sha(q.batchDigest))return 'original:'+q.batchId+':'+q.batchDigest;
+ return null;
+}
+export function assignmentPlan(rows,reviewerId,dueDays,confirm){
+ if(!Array.isArray(rows)||!rows.length||rows.length>25||!uuid(reviewerId)||!Number.isInteger(dueDays)||dueDays<1||dueDays>30||confirm!==true)throw Error('Select 1–25 compatible questions, reviewer and confirmation.');
+ const scope=selectionScope(rows[0]),ids=rows.map(q=>q.id);
+ if(!scope||rows.some(q=>selectionScope(q)!==scope)||new Set(ids).size!==ids.length)throw Error('Select questions from one review lane and exact batch.');
+ const body={ids,reviewerId,dueDays,confirm:true};
+ if(rows[0].lane==='original')Object.assign(body,{importId:rows[0].batchId,digest:rows[0].batchDigest});
+ return {lane:rows[0].lane,body};
+}
+export function verifyAssignmentReceipt(plan,r){
+ if(r?.contractId!==(plan.lane==='held'?'held-owner-assign-v1':'original-owner-assign-v1')||(plan.lane==='original'&&(r.privateOnly!==true||r.publishesToLearners!==false))||
+ !Array.isArray(r.receipts)||r.receipts.length!==plan.body.ids.length||!r.receipts.every((x,i)=>x.id===plan.body.ids[i]&&Number.isSafeInteger(x.assignmentId)&&x.assignmentId>0&&sha(x.digest)&&['assigned','unchanged'].includes(x.status)))throw Error('Receipt mismatch. Reconcile in the review desk before retrying.');
+ return r.receipts.length;
+}
+export function recallBankPage(r){
+ if(r?.contractId!=='held-owner-bank-list-v1'||!Array.isArray(r.items)||r.items.length>40||!(r.next===null||recallId(r.next))||new Set(r.items.map(q=>q.id)).size!==r.items.length||r.items.some(q=>!recallId(q.id)||typeof q.subject!=='string'||typeof q.stem!=='string'||!bit(q.practice_eligible)||!bit(q.catalogued)||!flags(q)))throw Error('Recalled inventory could not be verified.');
+ if(r.next!==null&&r.next!==r.items.at(-1)?.id)throw Error('Invalid recalled cursor.');
+ return {items:r.items.map(q=>({...q,lane:q.catalogued||q.practice_eligible?'preview':'held',origin:'recalled'})),next:r.next};
+}
+export function originalBankRows(r,b,{subject='',search='',state='all'}={}){
+ const rows=originalList(r,b).map(q=>({...q,batchId:b.importId,batchDigest:b.digest,lane:'original',origin:'original'}));
+ return rows.filter(q=>(!subject||q.subject.split(',').map(x=>x.trim()).includes(subject))&&(!search||[q.id,q.stem].some(x=>x.toLowerCase().includes(search.toLowerCase())))&&(state==='all'||(state==='held'?(!q.assignable||qualityHold(q)):bankState(q)===state)));
+}
+const words={all:'All states',unassigned:'Unassigned',assigned:'With reviewers',concern:'Needs decision',reviewed:'Review recorded',held:'Held drafts',preview:'Preview / catalogue',unavailable:'Unavailable',unknown:'Not reported'};
+const opt=(value,label,selected)=>'<option value="'+e(value)+'"'+(value===selected?' selected':'')+'>'+e(label)+'</option>';
+const batchLabel=b=>/QUALIFIED.REVIEW/i.test(b.importId)?'Original review candidates · '+b.total:/QUALITY.HOLD/i.test(b.importId)?'Original quality hold · '+b.total:b.importId+' · '+b.total;
+const rowKey=q=>q.lane+':'+(q.batchId||'')+':'+q.id;
+const detailHref=q=>q.lane==='original'?originalReviewHref(q.batchId,q.id):'/web/held-review.html?'+new URLSearchParams({questionId:q.id});
+const tag=(q)=>words[bankState(q)]||'Unknown';
+function card(q,s){
+ const key=rowKey(q),scope=selectionScope(q),name=q.origin==='original'?'Medretica original':'Recalled PYQ';
+ const status=bankState(q),can=!!scope&&!s.locked;
+ const batch=qualityHold(q)?'<span class="qb-tag qb-hold">Quality hold batch</span>':'';
+ return '<article class="qb-row"><label class="qb-pick"><input type="checkbox" aria-label="Select '+e(q.id)+'" data-qb-pick="'+e(key)+'"'+(!can?' disabled':'')+(s.selected.has(key)?' checked':'')+'></label><div class="qb-rowmain"><a class="qb-prompt" href="'+e(detailHref(q))+'">'+e(q.stem||'Stored draft requires repair')+'</a><small>'+e(q.id)+' · '+e(q.subject)+' · '+name+'</small><div class="qb-tags"><span class="qb-tag qb-'+e(status)+'">'+e(tag(q))+'</span>'+batch+'<span class="qb-tag"> '+(q.lane==='preview'?'Separate release gate':'Private review')+'</span></div></div><a class="qb-inspect" aria-label="Inspect '+e(q.id)+'" href="'+e(detailHref(q))+'">›</a></article>';
+}
+function alternate(a,b){const rows=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i])rows.push(a[i]);if(b[i])rows.push(b[i]);}return rows}
+function markup(s){
+ const mode=s.mode, f=s.filters, rows=alternate(s.recalled,s.original),visible=rows.slice(s.page*25,(s.page+1)*25),total=s.summary?.reduce((n,x)=>n+x.total,0),orig=s.batches?.reduce((n,b)=>n+b.total,0);
+ const readyCount=s.batches?.filter(b=>/-QUALIFIED-REVIEW-\d+$/i.test(b.importId)).reduce((n,b)=>n+b.total,0),heldCount=s.batches?.filter(b=>/-QUALITY-HOLD-\d+$/i.test(b.importId)).reduce((n,b)=>n+b.total,0);
+ let html='';
+ if(mode==='browse')html+='<div class="qb-snapshot"><div><small>Recalled PYQs</small><strong>'+e(total??'—')+'</strong><small>Stored draft identities</small></div><div><small>Medretica originals</small><strong>'+e(orig??'—')+(s.batchNext?'+':'')+'</strong><small>Private draft entries'+(s.batchNext?' · partial batches':'')+'</small>'+((readyCount||heldCount)?'<small>'+e(readyCount??0)+' candidate-batch entries · '+e(heldCount??0)+' quality-held</small>':'')+'</div></div>';
+ else html+='<div class="qb-queue"><p class="muted">Review states are non-withdrawn recorded evidence, not medical approval. Preview assignments have their own reviewed-version rules.</p></div>';
+ const subjects=[...new Set([...(s.summary||[]).map(x=>x.subject),...s.original.flatMap(q=>q.subject.split(',').map(v=>v.trim())),...(f.subject?[f.subject]:[])])].sort((a,b)=>a.localeCompare(b));
+ html+='<form class="qb-controls" data-qb-filter><label class="qb-search"><span class="sr-only">Search ID or preview</span><input type="search" name="search" placeholder="Search ID or preview text" maxlength="120" value="'+e(f.search)+'"></label><div class="qb-filterrow"><select name="origin" aria-label="Collection">'+opt('all','All collections',f.origin)+opt('recalled','Recalled PYQs',f.origin)+opt('original','Medretica originals',f.origin)+'</select><select name="subject" aria-label="Subject">'+opt('','All subjects',f.subject)+subjects.map(v=>opt(v,v,f.subject)).join('')+'</select><select name="state" aria-label="Review status">'+Object.entries(words).filter(([k])=>!['unavailable','unknown'].includes(k)).map(([k,v])=>opt(k,v,f.state)).join('')+'</select><button type="submit" class="secondary">Apply</button></div>';
+ if(f.origin!=='recalled'&&s.batches?.length)html+='<label class="qb-batch">Original batch<select name="batch" aria-label="Original batch">'+opt('','All loaded original batches',f.batch)+s.batches.map(b=>opt(b.importId,batchLabel(b),f.batch)).join('')+'</select></label>';
+ html+='</form>';
+ if(s.batchNext&&f.origin!=='recalled')html+='<p><button type="button" class="secondary" data-qb-more-batches>Load more original batches</button></p>';
+ if(s.notice)html+='<p class="qb-notice" role="status">'+e(s.notice)+'</p>';
+ if(s.errors.length)html+='<p class="qb-notice" role="alert">'+s.errors.map(e).join('<br>')+'</p>';
+ if(s.loading)return html+'<p role="status">Loading the selected question scope…</p>';
+ html+='<div class="qb-list-head"><div><strong>Questions</strong><small>'+e(rows.length)+' matching loaded entries · '+e(s.recalled.length)+' recalled on this keyset page</small></div><div class="qb-list-actions"><button class="secondary" type="button" data-qb-select-visible>Select visible</button><button class="secondary" type="button" data-qb-refresh>Refresh</button></div></div>';
+ html+='<div class="qb-list">'+(visible.length?visible.map(q=>card(q,s)).join(''):'<p class="muted qb-empty">No matching entries in this loaded scope.</p>')+'</div>';
+ html+='<div class="qb-pages"><span>'+e(visible.length?'Showing '+(s.page*25+1)+'–'+(s.page*25+visible.length):'No rows')+'</span><div>'+(s.page?'<button class="secondary" data-qb-prev>Previous</button>':'')+(rows.length>(s.page+1)*25?'<button class="secondary" data-qb-next>Next</button>':'')+'</div></div>';
+ if(s.recallAfter||s.recallNext)html+='<div class="qb-pages"><span>Recalled inventory cursor</span><div>'+(s.recallAfter?'<button class="secondary" data-qb-recall-first>First recalled page</button>':'')+(s.recallNext?'<button class="secondary" data-qb-recall-next>More recalled →</button>':'')+'</div></div>';
+ html+='<p class="muted qb-small">Search covers recalled IDs / preview text and loaded original batches only. Select exact IDs from one private review lane/batch. Admin-preview or catalogue records use the existing preview workflow; no automatic promotion.</p>';
+ if(s.selected.size)html+='<div class="qb-selectbar"><strong>'+s.selected.size+' selected</strong><button type="button" class="secondary" data-qb-clear>Clear</button><button type="button" data-qb-assign class="primary">Assign reviewer</button></div>';
+ return html;
+}
+export function mountQuestionBank({root,owner,mode='browse'}){
+ const s={mode,filters:{origin: new URLSearchParams(location.search).get('questionCategory')==='original'?'original':'all',subject:'',search:'',state:mode==='review'?'unassigned':'all',batch:''},summary:null,batches:null,batchNext:null,recalled:[],original:[],selected:new Map(),page:0,recallAfter:'',recallNext:null,loading:true,locked:false,errors:[],notice:''};
+ let live=true,generation=0;const render=()=>{if(live){root.innerHTML=markup(s);if(s.loading||s.locked)for(const control of root.querySelectorAll('[data-qb-filter] input,[data-qb-filter] select,[data-qb-filter] button'))control.disabled=true;}};
+ async function metadata(force=false,token=generation){
+  if(force||s.summary===null)try{const r=await owner.questionBankSummary();if(r.contractId!=='held-owner-bank-summary-v1'||!Array.isArray(r.subjects)||r.subjects.some(q=>typeof q.subject!=='string'||!count(q.total)))throw Error();if(!live||generation!==token)return;s.summary=r.subjects;}catch{if(live&&generation===token)s.errors.push('Recalled summary not available.');}
+  if(force||s.batches===null)try{const r=originalBatchPage(await owner.originalReviewBatches());if(!live||generation!==token)return;s.batches=r.items;s.batchNext=r.next;}catch{if(live&&generation===token)s.errors.push('Original batch inventory not available.');}
+ }
+ async function load({force=false,after=''}={}){
+  if(s.locked)return;
+  const token=++generation;if(force){s.summary=null;s.batches=null;s.batchNext=null;}s.selected.clear();s.page=0;s.loading=true;s.errors=[];s.notice='';s.recallAfter=after;s.recallNext=null;s.original=[];s.recalled=[];render();
+  await metadata(force,token);if(!live||generation!==token)return;
+  const f={...s.filters};
+  if(f.origin!=='original')try{const r=recallBankPage(await owner.questionBankRecalled({after,subject:f.subject,search:f.search,state:f.state}));if(!live||generation!==token)return;s.recalled=r.items;s.recallNext=r.next;}catch{s.errors.push('Recalled questions could not be verified. Refresh before selecting.');}
+  if(f.origin!=='recalled'&&s.batches){const choices=f.batch?s.batches.filter(b=>b.importId===f.batch):s.batches;
+   if(!f.batch&&(s.batchNext||choices.length>4||choices.reduce((n,b)=>n+b.total,0)>200))s.errors.push('Choose one original batch to browse a larger inventory.');
+   else for(const b of choices){try{const r=await owner.originalReviewList(b.importId);if(!live||generation!==token)return;s.original.push(...originalBankRows(r,b,f));}catch{s.errors.push('Original batch could not be verified: '+b.importId);}}
+  }
+  if(!live||generation!==token)return;s.loading=false;render();
+ }
+ function picked(input){
+  if(s.loading||s.locked)return;
+  const q=[...s.recalled,...s.original].find(x=>rowKey(x)===input.dataset.qbPick);if(!q)return;
+  if(input.checked){const first=s.selected.values().next().value; if(!selectionScope(q)||s.selected.size>=25||(first&&selectionScope(first)!==selectionScope(q))){s.notice='Select up to 25 questions from one compatible review lane and exact batch.';render();return;}s.selected.set(rowKey(q),q);}
+  else s.selected.delete(rowKey(q));render();
+ }
+ async function dialog(){
+  if(s.locked||s.loading||!s.selected.size)return;
+  const selected=[...s.selected.values()], token=generation; s.locked=true;render();
+  let reviewers;
+  try{const r=await owner.heldReviewers();if(r.contractId!=='held-owner-reviewers-v1'||!Array.isArray(r.items))throw Error();reviewers=r.items.filter(x=>uuid(x.id)&&typeof x.name==='string');}
+  catch{if(live){s.locked=false;s.notice='Reviewer roster could not be verified. No assignment sent.';render();}return;}
+  if(!live||generation!==token)return;
+  const d=document.createElement('dialog');d.className='qb-drawer';d.innerHTML='<form data-qb-assignment><div class="qb-drawerhead"><h2>Assign reviewer</h2><button type="button" class="secondary" data-qb-close>Close</button></div><p>'+selected.length+' exact selected question(s) · '+e(selected[0].lane==='held'?'Recalled private drafts':selected[0].batchId)+'</p><label>Reviewer<select name="who" aria-label="Reviewer" required>'+opt('','Choose reviewer','')+reviewers.map(x=>opt(x.id,x.name,'')).join('')+'</select></label><label>Deadline (days)<input name="days" aria-label="Deadline (days)" type="number" min="1" max="30" value="7" required></label><details><summary>Selected question IDs</summary><p>'+selected.map(x=>e(x.id)).join('<br>')+'</p></details><label class="qb-consent"><input name="confirm" type="checkbox" required> I authorize private review of these selected drafts only.</label><button class="primary" type="submit">Assign selected drafts</button><p role="status" data-qb-result></p></form>';
+  root.append(d);let busy=false,ambiguous=false,done=false;
+  d.addEventListener('cancel',ev=>{if(busy)ev.preventDefault()});
+  d.querySelector('[data-qb-close]').onclick=()=>{if(!busy)d.close()};
+  d.addEventListener('close',()=>{d.remove();if(!live)return;s.locked=false;if(ambiguous){s.selected.clear();s.notice='Assignment outcome requires reconciliation. Open the exact private review record before any retry.';}render();if(done)void load({after:s.recallAfter});});
+  d.querySelector('form').onsubmit=async ev=>{ev.preventDefault();if(busy||done||ambiguous||!live||generation!==token)return;const fields=ev.target.elements, result=d.querySelector('[data-qb-result]');let plan;
+   try{plan=assignmentPlan(selected,fields.who.value,Number(fields.days.value),fields.confirm.checked);}catch(err){result.textContent=err.message;return;}
+   busy=true;for(const c of ev.target.querySelectorAll('button,input,select'))c.disabled=true;
+   try{const r=await (plan.lane==='held'?owner.questionBankAssignHeld(plan.body):owner.questionBankAssignOriginal(plan.body));const n=verifyAssignmentReceipt(plan,r);done=true;s.selected.clear();result.textContent=n+' private review receipt(s) verified. Nothing published.';}
+   catch(err){ambiguous=true;result.textContent='Stopped. Reconcile the exact selected IDs before retrying. '+String(err?.code||err?.message||'Request failed');}
+   finally{busy=false;d.querySelector('[data-qb-close]').disabled=false;}
+  };d.showModal();
+ }
+ const click=ev=>{const b=ev.target.closest('button');if(!b||s.locked)return; if(b.hasAttribute('data-qb-refresh'))void load({force:true});else if(b.hasAttribute('data-qb-select-visible')){
+  if(s.loading)return;const visible=alternate(s.recalled,s.original).slice(s.page*25,(s.page+1)*25).filter(q=>selectionScope(q));
+  const scope=s.selected.size?selectionScope(s.selected.values().next().value):null,scopes=new Set(visible.map(selectionScope));
+  if(!scope&&scopes.size!==1){s.notice='Filter to one review lane and exact original batch before selecting visible questions.';render();return;}
+  const chosen=scope||scopes.values().next().value;
+  for(const q of visible)if(selectionScope(q)===chosen&&s.selected.size<25)s.selected.set(rowKey(q),q);
+  s.notice='Selected compatible entries on this visible page only.';render();
+ }else if(b.hasAttribute('data-qb-clear')){s.selected.clear();render()}else if(b.hasAttribute('data-qb-assign'))void dialog();else if(b.hasAttribute('data-qb-prev')){s.page=Math.max(0,s.page-1);s.selected.clear();render()}else if(b.hasAttribute('data-qb-next')){s.page++;s.selected.clear();render()}else if(b.hasAttribute('data-qb-recall-next')&&s.recallNext)void load({after:s.recallNext});else if(b.hasAttribute('data-qb-recall-first'))void load();else if(b.hasAttribute('data-qb-more-batches')&&s.batchNext&&!s.loading){const after=s.batchNext,token=++generation; s.loading=true;s.selected.clear();render();owner.originalReviewBatches(after).then(r=>{if(!live||generation!==token)return;const p=originalBatchPage(r);if(p.next===after||p.items.some(b=>s.batches.some(x=>x.importId===b.importId)))throw Error();s.batches.push(...p.items);s.batchNext=p.next;s.loading=false;void load();}).catch(()=>{if(live&&generation===token){s.loading=false;s.errors.push('Batch pagination not verified. Refresh.');render();}})}};
+ const change=ev=>{if(ev.target.matches('[data-qb-pick]'))picked(ev.target)};
+ const submit=ev=>{if(!ev.target.matches('[data-qb-filter]'))return;ev.preventDefault();if(s.locked)return;const f=new FormData(ev.target);s.filters={origin:String(f.get('origin')||'all'),subject:String(f.get('subject')||''),search:String(f.get('search')||'').trim(),state:String(f.get('state')||'all'),batch:String(f.get('batch')||'')};void load()};
+ root.addEventListener('click',click);root.addEventListener('change',change);root.addEventListener('submit',submit);void load();
+ return()=>{live=false;generation++;root.removeEventListener('click',click);root.removeEventListener('change',change);root.removeEventListener('submit',submit);root.replaceChildren()};
+}
+
+export function mountQuestionImportHistory({root,owner}) {
+ let live=true;root.innerHTML='<p class="muted">Loading stored private batches…</p>';
+ Promise.allSettled([owner.originalReviewBatches(),owner.questionBankSummary()]).then(([b,r])=>{
+  if(!live)return;
+  let html='<h3>Stored private imports</h3>';
+  try{if(r.status!=='fulfilled'||r.value.contractId!=='held-owner-bank-summary-v1'||!Array.isArray(r.value.subjects)||r.value.subjects.some(x=>!count(x.total)))throw Error();html+='<p><strong>'+e(r.value.subjects.reduce((n,x)=>n+x.total,0))+'</strong> recalled draft identities. This is inventory, not a historical batch receipt.</p>';}catch{html+='<p class="muted">Recalled inventory count unavailable.</p>';}
+  try{if(b.status!=='fulfilled')throw Error();const {items,next}=originalBatchPage(b.value);html+='<div class="qb-list">'+items.map(x=>'<article class="qb-import-row"><div><strong>'+e(batchLabel(x))+'</strong><small>Private draft entries</small><details><summary>Batch reference</summary>'+e(x.importId)+'</details></div><a class="secondary action-link" href="'+e(originalReviewHref(x.importId))+'">Review batch</a></article>').join('')+'</div>'+(next?'<p class="muted">Additional batches available in Browse.</p>':'');}catch{html+='<p class="muted">Original draft batch history unavailable.</p>';}
+  html+='<p class="qb-small">Download exact receipts from the intake form. A stored draft is not necessarily eligible for publication or practice.</p>';
+  root.innerHTML=html;
+ });
+ return()=>{live=false;root.replaceChildren()};
+}

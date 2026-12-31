@@ -14,6 +14,14 @@
 
 # AI handoff — current state
 
+## 2027-01-01 — Question Bank unified workspace v2 (candidate)
+
+- Branch `feat/question-bank-workspace-v2`, base main `1484d9c14587575c15f6d81ae3f1a9be38ef9e95` (#684), owner approved the mobile mockup. Browse / Review / Imports use one navigation and one shared private assignment control, with compatible exact IDs and one source/batch per request. Existing recalled Study-preview and release workflow, quality holds, old addresses and reviewer permissions remain independent.
+- Bounded recalled inventory keyset reads and original exact-batch lists use existing owner routes; counts and filters label loaded scope. Original reviewer workload is reported separately from recalled totals; review evidence does not approve content.
+- Question intake embeds existing quick-intake engine with explicit source format and private processing/storage confirmation, no automatic staging or release. Generic notes, NMC and medical relationship intake remain separate. No schema, production data, permission or learner change.
+- Test with fictional data and mobile/tablet/desktop browser, verify exact receipt, source selection and no unintended writes. Draft PR only after complete verification; explicit named merge authorization required.
+
+
 ## 2027-01-01 — Private original Question Bank review (proposed implementation)
 
 - User requested private review of first-party original drafts without catalogue promotion. Isolated base `5922d06fc7fae0be0c23a6dd6d6d46b6258acb6f`; branch `feat/original-draft-review`. No actual content or reviewer identities in repository, no production mutation.

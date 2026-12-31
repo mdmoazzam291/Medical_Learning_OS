@@ -69,6 +69,7 @@ function subjectTable(title, subjects) {
 
 function cardMarkup(r, overdueByName) {
   const { study: s, held: h, totals: t } = reviewerStats(r);
+  const original=r.stats?.original;
   const lastAt = t.lastActivityAt ?? r.lastActiveAt;
   const lastSeen = lastAt ? 'last activity ' + day(lastAt) : 'no answers yet';
   const counts = [n(t.answered) + ' of ' + n(t.assigned) + ' answered',
@@ -95,9 +96,9 @@ function cardMarkup(r, overdueByName) {
     '<div><h3>' + e(r.displayName) + '</h3><p class="muted">' + e(r.level) + ' · ' + e(lastSeen) + (r.awayUntil ? ' · away until ' + e(day(r.awayUntil + 'T00:00:00Z')) : '') + '</p></div></div>' +
     '<p class="rv-card-status">' + statusToken(r.active && !r.awayUntil ? 'ok' : 'unknown', !r.active ? 'Off' : r.awayUntil ? 'Away' : 'Active') + '</p>' +
     '<p class="rv-desk-answered">' + e('Assigned ' + n(t.assigned) + ' · Answered ' + n(t.answered) + ' · Assessed ' + n(t.assessed) +
-      ' · Pending ' + n(t.pending) + ' · Overdue ' + n(t.overdue)) + '</p>' +
+      ' · Pending ' + n(t.pending) + ' · Overdue ' + n(t.overdue)) + ' <small>(recalled lanes)</small></p>' +
     '<progress class="rv-progress" max="' + Math.max(1, n(t.assigned)) + '" value="' + n(t.answered) + '" aria-label="' + e(n(t.answered) + ' of ' + n(t.assigned) + ' answered') + '"></progress>' +
-    '<p class="rv-stats-lines">' + e(statLine('Study preview', s)) + '<br>' + e(statLine('Held drafts', h)) + '</p>' +
+    '<p class="rv-stats-lines">' + e(statLine('Study preview', s)) + '<br>' + e(statLine('Held drafts', h)) + '<br>' + (original?e(statLine('Medretica originals',original))+' · concerns '+e(n(original.concerns)):'Original review totals not reported') + '</p>' +
     (face ? '<p class="rv-face">' + e(face) + '</p>' : '') +
     ((n(t.overdue) || n(r.flagged)) ? '<p class="rv-desk-exceptions">' + e([n(t.overdue) ? t.overdue + ' overdue' : '', n(r.flagged) ? r.flagged + ' flagged' : ''].filter(Boolean).join(' · ')) + '</p>' : '') +
     '<p class="rv-actions">' +
@@ -277,11 +278,14 @@ export function reviewersAdminMarkup(state) {
       overdueDetail(overdueItem, list) + '</div>' : '<p class="muted">Nothing overdue.</p>')
     : '<h3>Needs you</h3><p class="muted">' + (!p ? 'Could not load the decision count.' : p.needsYou ? e(p.needsYou) + (p.needsYou === 1 ? ' question needs' : ' questions need') + ' an owner decision. Handle flags, guesses and disagreements in Questions.' : 'No questions currently need an owner decision.') + '</p>' +
       '<a class="action-link" href="/web/admin.html#admin-questions">Open Questions →</a>';
-  return '<section class="rv-desk"><div class="section-heading"><div><p class="rv-desk-kicker">Content operations</p><h2>Reviewers</h2><p>Founding Reviewers check recalled questions blind. Owner decisions and release stay in Questions.</p></div>' +
-    '<div class="rv-actions"><a class="secondary" href="/web/held-review.html">All uploaded drafts · private review</a> <a class="secondary" href="/web/held-review.html?original=1">Original Question Bank · private review</a> <button type="button" class="secondary" data-rv-add-open>Add reviewer</button> <button type="button" class="secondary" data-rv-assign-open>Assign questions</button> <button type="button" data-rv-held-open>Assign all held drafts</button></div></div>' +
+
+  const advanced='<a class="secondary" href="/web/held-review.html">Recalled private review details</a> <a class="secondary" href="/web/held-review.html?original=1">Original private review details</a> <button type="button" class="secondary" data-rv-assign-open>Assign Admin-preview questions</button> <button type="button" data-rv-held-open>Assign all held drafts</button>';
+  const header = state.compact ? '<section class="rv-desk"><div class="section-heading"><div><h2>Reviewer team</h2><p>Manage reviewer permissions and workload. Preview release remains separate.</p></div><div class="rv-actions"><button type="button" class="secondary" data-rv-add-open>Add reviewer</button><details><summary>Advanced assignment tools</summary>'+advanced+'</details></div></div>' : '<section class="rv-desk"><div class="section-heading"><div><p class="rv-desk-kicker">Content operations</p><h2>Reviewers</h2><p>Manage reviewers across private question collections. Preview release remains separate.</p></div>' +
+    '<div class="rv-actions"><a class="secondary" href="/web/held-review.html">All uploaded drafts · private review</a> <a class="secondary" href="/web/held-review.html?original=1">Original Question Bank · private review</a> <button type="button" class="secondary" data-rv-add-open>Add reviewer</button> <button type="button" class="secondary" data-rv-assign-open>Assign questions</button> <button type="button" data-rv-held-open>Assign all held drafts</button></div></div>';
+  return header +
     (state.message && !state.assignOpen ? '<p role="status" class="rv-message">' + e(state.message) + '</p>' : '') +
     (state.copyFallback ? '<label class="rv-copy-fallback">Copy this text <textarea readonly rows="4" data-rv-copy-text>' + e(state.copyFallback) + '</textarea></label>' : '') +
-    '<div class="rv-desk-views" role="group" aria-label="Review Desk views">' + tab('queue', 'Work queue') + tab('reviewers', 'Reviewers') + '</div>' +
+    '<div class="rv-desk-views" role="group" aria-label="Review Desk views">' + tab('queue', state.compact?'Admin-preview workflow':'Work queue') + tab('reviewers', state.compact?'Reviewer roster':'Reviewers') + '</div>' +
     '<section id="rv-work-queue" aria-label="Work queue"' + (view === 'queue' ? '' : ' hidden') + '>' +
       '<div class="rv-desk-queue"><div class="rv-desk-queue-filters" role="group" aria-label="Work queue filter">' +
       status('needs', 'Needs you', p?.needsYou) + status('overdue', 'Overdue', o ? overdue.length : null) + status('invites', 'Waiting for sign-up', state.invites?.length ?? 0) +
@@ -308,8 +312,8 @@ async function copy(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
 }
 
-export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview, changeAssignment = null, categories = null, openAssignments = null, changeAssignments = null, cancelInvite = null, heldReviewers = null, heldAssignPreview = null, heldAssignAllChunk = null }) {
-  let state = { reviewers: null, overview: null, invites: [], message: '', busy: false, preview: null, dueDays: 7, addOpen: false, addError: '', addNotFound: false, draft: {}, copyFallback: '', filter: {}, categories: null, manage: null, view: 'queue', queue: 'needs', overdueItem: null, assignOpen: false, spotOpen: null,
+export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview, changeAssignment = null, categories = null, openAssignments = null, changeAssignments = null, cancelInvite = null, heldReviewers = null, heldAssignPreview = null, heldAssignAllChunk = null, compact=false }) {
+  let state = { reviewers: null, overview: null, invites: [], message: '', busy: false, preview: null, dueDays: 7, addOpen: false, addError: '', addNotFound: false, draft: {}, copyFallback: '', filter: {}, categories: null, manage: null, compact, view: compact?'reviewers':'queue', queue: 'needs', overdueItem: null, assignOpen: false, spotOpen: null,
     held: { open: false, reviewers: [], reviewerId: '', subject: '', dueDays: 7, authorise: false, preview: null, previewKey: '', busy: false, message: '', totals: null, skipped: [], resumeAfter: '' } };
   let assignmentRevision = 0, assignmentOpener = null, disposed = false, rosterEpoch = 0, manageEpoch = 0;
   const invalidate = () => { assignmentRevision += 1; state.preview = null; };

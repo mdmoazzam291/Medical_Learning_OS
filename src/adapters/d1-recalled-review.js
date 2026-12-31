@@ -91,6 +91,24 @@ async function heldStats(db, at) {
   }
   return out;
 }
+// Original draft assignment ledger is separate from recalled Study and held counts.
+// Only exact imported versions still in draft and non-withdrawn assignments are counted.
+async function originalStats(db,at){
+  const tables=await all(db,"SELECT name FROM sqlite_master WHERE type='table' AND name IN ('original_draft_review_assignments','original_draft_review_events')");
+  if(tables.length!==2)return null;
+  const rows=await all(db,`SELECT a.reviewer_id rid,count(*) assigned,
+    sum(CASE WHEN n.assignment_id IS NOT NULL THEN 1 ELSE 0 END) answered,
+    sum(CASE WHEN v.assignment_id IS NOT NULL THEN 1 ELSE 0 END) assessed,
+    sum(CASE WHEN v.assignment_id IS NULL THEN 1 ELSE 0 END) pending,
+    sum(CASE WHEN v.assignment_id IS NULL AND a.due_at<? THEN 1 ELSE 0 END) overdue,
+    sum(CASE WHEN json_extract(v.payload,'$.decision') IN ('concern','cannot_verify') THEN 1 ELSE 0 END) concerns
+    FROM original_draft_review_assignments a JOIN content_library_imports i ON i.import_id=a.import_id AND i.digest=a.import_digest AND i.status='draft'
+    LEFT JOIN original_draft_review_events n ON n.assignment_id=a.id AND n.kind='answer'
+    LEFT JOIN original_draft_review_events v ON v.assignment_id=a.id AND v.kind='verdict'
+    WHERE NOT EXISTS(SELECT 1 FROM original_draft_review_events w WHERE w.assignment_id=a.id AND w.kind='withdraw')
+    GROUP BY a.reviewer_id`,at);
+  return new Map(rows.map(({rid,...stats})=>[rid,stats]));
+}
 async function studySubjects(db, at) {
   const out = new Map();
   for (const x of await all(db, `SELECT a.reviewer_id rid, d.subject, count(*) assigned,
@@ -147,6 +165,7 @@ export async function listReviewers(db, now = new Date()) {
   }
   const median = (v) => { if (!v?.length) return null; const t = [...v].sort((p, q) => p - q), m = t.length >> 1; return Math.round(t.length % 2 ? t[m] : (t[m - 1] + t[m]) / 2); };
   const held = await heldStats(db, at);
+  const originals = await originalStats(db, at);
   const subjects = await studySubjects(db, at);
   const latest = (...xs) => xs.filter(Boolean).sort().at(-1) ?? null;
   return { contractId: 'recalled-reviewers-v3', reviewers: rows.map((r) => {
@@ -166,7 +185,7 @@ export async function listReviewers(db, now = new Date()) {
     registrationNo: r.registration_no, verified: Boolean(r.verified_at), agreed: Boolean(r.agreed_at), consentName: r.consent_name === 1, consentCertificate: r.consent_certificate === 1,
     assigned: r.assigned, answered: r.answered, matched: r.matched, guessed: r.guessed, flagged: r.flagged, keptOverObjection: r.kept_over, open: r.open, overdue: r.overdue,
     answeredThisWeek: r.week, lastActiveAt: totals.lastActivityAt, cantJudge: r.cant_judge, unclearExplanations: r.unclear,
-    stats: { study, held: h, totals },
+    stats: { study, held: h, totals, original: originals===null?null:(originals.get(r.user_id)??{assigned:0,answered:0,assessed:0,pending:0,overdue:0,concerns:0}) },
     awayUntil: r.away_until && r.away_until > at.slice(0, 10) ? r.away_until : null,
     medianSecondsToAnswer: median(timing.get(r.user_id)), fastAnswers: (timing.get(r.user_id) ?? []).filter((x) => x < 15).length };
   }) };

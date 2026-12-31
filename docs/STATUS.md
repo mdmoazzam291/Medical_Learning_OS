@@ -11,6 +11,11 @@ Admin Questions gains separate recalled and first-party original tabs, read-only
 
 # Status
 
+## 2027-01-01 — Unified Question Bank workspace v2 (candidate)
+
+Shared Browse, Review and Imports navigation; bounded recalled and exact original batch views, scope-safe private assignment drawer, separately reported original reviewer workload and existing validated import engine. Existing release and source authority gates are unchanged. No schema or data changes.
+
+
 ## 2027-01-01 — Private original Question Bank review (proposed implementation)
 
 - User requested private review of first-party original drafts without catalogue promotion. Isolated base `5922d06fc7fae0be0c23a6dd6d6d46b6258acb6f`; branch `feat/original-draft-review`. No actual content or reviewer identities in repository, no production mutation.
