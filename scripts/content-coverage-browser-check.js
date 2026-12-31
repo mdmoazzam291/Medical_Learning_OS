@@ -15,10 +15,13 @@ const snapshot={snapshotId:'11111111-1111-4111-8111-111111111111',asOf:'2026-10-
 const user={id:snapshot.snapshotId,email:'fixture@example.invalid'};
 let browser;const errors=[];
 try{
- browser=await engines[process.env.BROWSER_ENGINE||'chromium'].launch({headless:true});
+ browser=await engines[process.env.BROWSER_ENGINE||'chromium'].launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage']}: {})});
  for(const [name,width,height] of [['phone',390,844],['tablet',820,1180],['desktop',1440,1000]]){
   const context=await browser.newContext({viewport:{width,height}});await context.addInitScript(user=>localStorage.setItem('mlos-supabase-auth-v1',JSON.stringify({accessToken:'synthetic',refreshToken:'synthetic',expiresAt:2100000000,user})),user);
-  let failure=0,slow=false,reads=0;const writes=[];
+  let failure=0,slow=false,reads=0,originalReads=0;const writes=[];
+  const digest='a'.repeat(64),originalBatch={importId:'fictional-original-batch',digest,total:3};
+  const originalRows=[{id:'fixture-q1',subject:'Anatomy, Physiology',stem:'Synthetic first draft',assigned:0,answered:0,reviewed:0,concerns:0,assignable:true},{id:'fixture-q2',subject:'Pathology',stem:'Synthetic assigned draft',assigned:2,answered:1,reviewed:1,concerns:1,assignable:true},{id:'fixture-q3',subject:'Physiology',stem:'Synthetic held draft',assigned:0,answered:0,reviewed:0,concerns:0,assignable:false}];
+  const envelope=(contractId,extra)=>({contractId,privateOnly:true,publishesToLearners:false,...extra});
   await context.route(/^https:\/\/(iyapppmeieqhflnzslao\.supabase\.co|api\.medretica\.com)\//,async route=>{
    const req=route.request(),url=new URL(req.url()),path=url.pathname;const reply=(data,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(data)});
    if(req.method()!=='GET')writes.push(path);
@@ -27,6 +30,10 @@ try{
    if(path.endsWith('/review-api/transfer-pairs'))return reply({pairs:[]});
    if(path.endsWith('/owner-api/dashboard'))return reply({contractId:'owner-admin-dashboard-v1',owner:{singleton:true,email:user.email},generatedAt:snapshot.asOf,users:{total:0,recent:[]},learning:{},content:{concepts:2,questions:1,sources:0},learnerAdministration:{auditEvents:0},reviewAuthority:{temporary:true,grants:[]},ai:{telemetryAvailable:false},infrastructure:{database:'healthy',cloudflare:{status:'healthy'}}});
    if(path.endsWith('/owner-api/content-coverage')){reads++;if(failure)return reply({error:'synthetic_failure'},failure);if(slow&&url.searchParams.get('search')==='Alpha')await new Promise(resolve=>setTimeout(resolve,400));return reply(coveragePage(snapshot,parseCoverageFilters(url.searchParams)));}
+   if(path.endsWith('/original-review/batches')){originalReads++;return reply(envelope('original-owner-batches-v1',{items:[originalBatch],next:null}));}
+   if(path.endsWith('/original-review/list')){originalReads++;assert.equal(url.searchParams.get('importId'),originalBatch.importId);return reply(envelope('original-owner-list-v1',{importId:originalBatch.importId,digest,items:originalRows}));}
+   if(path.endsWith('/recalled-questions/categories'))return reply({subjects:[]});
+   if(path.endsWith('/recalled-questions'))return reply({items:[],subjects:[]});
    if(path.includes('/owner-api/'))return reply({flags:[],alerts:[]});
    return reply({});
   });
@@ -45,7 +52,30 @@ try{
   failure=0;await root.getByRole('button',{name:'Refresh inventory',exact:true}).click();await root.getByRole('heading',{name:/Empty synthetic/}).waitFor();
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);assert.equal(writes.length,0);assert.ok(reads>=8);
   if(process.env.SCREENSHOT_DIR){await mkdir(process.env.SCREENSHOT_DIR,{recursive:true});await page.screenshot({path:join(process.env.SCREENSHOT_DIR,'coverage-'+name+'-'+(process.env.BROWSER_ENGINE||'chromium')+'.png'),fullPage:true});}
-  console.log('Coverage browser passed:',name,process.env.BROWSER_ENGINE||'chromium');await context.close();
+  console.log('Coverage browser passed:',name,process.env.BROWSER_ENGINE||'chromium');
+  await page.goto(origin+'/web/admin.html#admin-questions');
+  await page.getByRole('button',{name:'Medretica Original QBank',exact:true}).waitFor();
+  assert.equal(originalReads,0);
+  await page.getByRole('button',{name:'Medretica Original QBank',exact:true}).click();
+  const original=page.locator('#owner-original-questions');
+  await original.getByLabel('Original draft batch').selectOption(originalBatch.importId);
+  await original.getByText('Synthetic first draft',{exact:true}).waitFor();
+  assert.equal(originalReads,2);assert.equal(await original.locator('.oq-question').count(),3);
+  assert.equal(await original.locator('.oq-question .oq-status').filter({hasText:/^Unavailable$/}).count(),1);
+  assert.equal(await original.locator('.oq-metrics article').filter({hasText:'Unavailable'}).locator('strong').textContent(),'1');
+  await original.getByLabel('Subject',{exact:true}).selectOption('Physiology');
+  await original.getByRole('button',{name:'Apply filters'}).click();
+  assert.equal(await original.locator('.oq-question').count(),2);
+  await original.getByLabel('Assignment state').selectOption('unassigned');
+  await original.getByRole('button',{name:'Apply filters'}).click();
+  assert.equal(await original.locator('.oq-question').count(),1);
+  assert.match(await original.getByRole('link',{name:'Inspect or assign →'}).getAttribute('href'),/importId=fictional-original-batch&questionId=fixture-q1/);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+  await page.getByRole('button',{name:'Recalled PYQs',exact:true}).click();
+  assert.equal(await original.isVisible(),false);
+  assert.equal(writes.length,0);
+  console.log('Unified private questions browser passed:',name);
+  await context.close();
  }
  assert.deepEqual(errors,[]);
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));await rm(output,{recursive:true,force:true});}

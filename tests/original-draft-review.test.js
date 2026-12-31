@@ -89,3 +89,22 @@ test('original-review evidence restores without creating a catalogue record or r
  assert.equal((await review.originalOwnerDetail(restored,url('?importId=fixture-import&id=ORIGINAL-fixture-1'))).assignments[0].verdict,'cannot_verify');
  assert.equal(restored.raw.prepare('SELECT count(*) n FROM catalog_questions').get().n,0);
 });
+
+test('original dashboard projects review event counts without exposing verdict text, answers or keys',async()=>{
+ const {db,receipt}=await fixture();
+ const read=async()=>{const q=(await review.originalOwnerList(db,url('?importId=fixture-import'))).items[0];return {assigned:q.assigned,answered:q.answered,reviewed:q.reviewed,concerns:q.concerns};};
+ assert.deepEqual(await read(),{assigned:0,answered:0,reviewed:0,concerns:0});
+ const a=(await assign(db,receipt.digest)).receipts[0].assignmentId;
+ const b=(await assign(db,receipt.digest,['ORIGINAL-fixture-1'],r2)).receipts[0].assignmentId;
+ assert.deepEqual(await read(),{assigned:2,answered:0,reviewed:0,concerns:0});
+ await review.originalAnswer(db,r,{assignmentId:a,optionId:'B',confidence:2,note:null},now);
+ assert.deepEqual(await read(),{assigned:2,answered:1,reviewed:0,concerns:0});
+ await review.originalVerdict(db,r,{assignmentId:a,verdict:'concern',note:'Fictional',evidence:'Fixture'},now);
+ assert.deepEqual(await read(),{assigned:2,answered:1,reviewed:1,concerns:1});
+ const visible=(await review.originalOwnerList(db,url('?importId=fixture-import'))).items[0];
+ assert.ok(!('answer' in visible)&&!('verdict' in visible)&&!('answerOptionId' in visible));
+ await review.originalWithdraw(db,{assignmentId:a,reason:'Fictional'},'test-owner',now);
+ assert.deepEqual(await read(),{assigned:1,answered:0,reviewed:0,concerns:0});
+ assert.equal(db.raw.prepare('SELECT count(*) n FROM original_draft_review_events').get().n,3);
+ assert.ok(b);
+});

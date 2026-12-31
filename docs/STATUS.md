@@ -1,3 +1,7 @@
+## 2027-01-01 — Unified Questions workspace (candidate)
+
+Admin Questions gains separate recalled and first-party original tabs, read-only private batch inventory and review progress, search/subject/state filters, and exact-record review desk links. It does not change approval authority, stored content or learner visibility. No migration needed. Candidate remains subject to exact-head CI and explicit owner merge authorization.
+
 # Status
 
 ## 2027-01-01 — Private original Question Bank review (proposed implementation)

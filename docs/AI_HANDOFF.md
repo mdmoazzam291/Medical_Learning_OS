@@ -1,3 +1,11 @@
+# Active task — unified Admin Questions workspace (2027-01-01)
+
+- Branch `feat/unified-question-workspace`; base main `eab9781cbfa20d282e8902a2707f261dbca4e95d` (PR #682). Existing original review ledgers and imported private batches remain untouched.
+- Adds recalled/original category navigation to Admin Questions, lazy original batch reads, exact-digest list reconciliation, subject/assignment/ID-preview filters and 25-entry paging. Review counts summarize non-withdrawn events, not medical approval. Exact question links reuse the existing owner review desk, with an explicit assignment confirmation and no automatic action.
+- No new persistent storage, data writes, migration, task binding, clinical approval or learner/publication capability. Original records remain first-party private drafts; other sources are not recategorized.
+- Validation: focused unit/SQLite and browser controls, full local regression and static/build checks; hosted CI required before merge. Preserve browser first-pass locator and mount timing failures in local test evidence.
+- Next: draft PR with non-sensitive code only, check CI and exact-head diff. Merge requires owner approval naming the PR; main triggers production Worker deployment.
+
 # AI handoff — current state
 
 ## 2027-01-01 — Private original Question Bank review (proposed implementation)

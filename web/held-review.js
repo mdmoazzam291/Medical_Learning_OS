@@ -8,7 +8,7 @@ const root=document.querySelector('#review-root'), status=document.querySelector
 const query=new URLSearchParams(location.search);
 const reviewer=query.get('reviewer')==='1', original=query.get('original')==='1';
 const prefix=reviewer?(original?'study-api/reviewer/original/':'study-api/reviewer/held/'):(original?'owner-api/nmc-preview/original-review/':'owner-api/nmc-preview/held-review/');
-if(original){document.querySelector('h1').textContent='Original Question Bank · private review';document.querySelector('#back').textContent='Review Desk';const intro=document.querySelector('main > p');if(intro)intro.textContent='First-party draft questions. Proposed keys and explanations remain unverified. Review evidence never publishes or enables practice.';}
+if(original){if(!reviewer)document.querySelector('#back').href='/web/admin.html?questionCategory=original#admin-questions';document.querySelector('h1').textContent='Original Question Bank · private review';document.querySelector('#back').textContent=reviewer?'Review Desk':'← Question Bank';const intro=document.querySelector('main > p');if(intro)intro.textContent='First-party draft questions. Proposed keys and explanations remain unverified. Review evidence never publishes or enables practice.';}
 const el=(tag,text=null)=>{const e=document.createElement(tag);if(text!==null)e.textContent=text;return e;};
 const report=(e)=>{status.textContent='Stopped. '+String(e?.message||'Request failed')+'. Reconcile before repeating a write.';};
 const params=(values)=>{const p=new URLSearchParams(Object.entries(values).filter(([,v])=>v!==null&&v!==''&&v!==undefined));return p.size?'?'+p:'';};
@@ -116,7 +116,7 @@ async function owner(){
 async function originalOwner(){
   const me=await createCloudReview({...cloudConfig,auth}).me();
   if(!me.isAdmin)throw Error('Admin access required');
-  const batches=select([['','Choose original draft batch']]), who=select([['','Choose reviewer']]), subject=field('text'), due=field('number','7'), confirm=field('checkbox');
+  const batches=select([['','Choose original draft batch']]), who=select([['','Choose reviewer']]), subject=field('text'), exactId=field('text',query.get('questionId')||''), due=field('number','7'), confirm=field('checkbox');
   due.min='1';due.max='30';
   const reviewerRows=await request('reviewers');
   for(const r of reviewerRows.items){const o=el('option',r.name);o.value=r.id;who.append(o);}
@@ -163,7 +163,7 @@ async function originalOwner(){
     if(token!==generation)return;
     if(r.contractId!=='original-owner-list-v1'||r.importId!==batches.value||r.publishesToLearners!==false)throw Error('Batch receipt mismatch');
     pin={importId:r.importId,digest:r.digest};
-    const rows=r.items.filter(x=>!subject.value.trim()||x.subject.toLowerCase().includes(subject.value.trim().toLowerCase()));
+    const rows=r.items.filter(x=>(!subject.value.trim()||x.subject.toLowerCase().includes(subject.value.trim().toLowerCase()))&&(!exactId.value.trim()||x.id===exactId.value.trim()));
     for(const q of rows){const row=el('div'),pick=field('checkbox');pick.disabled=!q.assignable;
       pick.addEventListener('change',()=>{if(busy||token!==generation){pick.checked=selected.has(q.id);return;}if(pick.checked){if(selected.size>=25){pick.checked=false;status.textContent='Select at most 25.';return;}selected.add(q.id);}else selected.delete(q.id);});
       row.append(label(q.id+' · '+q.subject,pick),details(q.stem),details(q.assignable?q.assigned+' private assignments':'Unavailable · reconcile identity or source'),button('Inspect',()=>show(q.id)));list.append(row,el('hr'));
@@ -171,19 +171,19 @@ async function originalOwner(){
     status.textContent='Showing '+rows.length+' original drafts. All remain unapproved.';
   }
   const filter=button('Filter',page);
-  batches.addEventListener('change',()=>page().catch(report));
+  batches.addEventListener('change',()=>{exactId.value='';page().catch(report);});
   const assign=button('Assign selected original drafts',async()=>{
     if(busy||!pin||!selected.size||!who.value||!confirm.checked)throw Error('Choose an exact batch, drafts, reviewer and private review authorisation');
     const snapshot={...pin,ids:[...selected],reviewerId:who.value,dueDays:Number(due.value),confirm:true};
-    busy=true;for(const c of [batches,who,subject,due,confirm,filter])c.disabled=true;
+    busy=true;for(const c of [batches,who,subject,exactId,due,confirm,filter])c.disabled=true;
     try{
       const r=await request('assign',{body:snapshot});
       if(r.contractId!=='original-owner-assign-v1'||r.publishesToLearners!==false||r.receipts.length!==snapshot.ids.length||!snapshot.ids.every((id,i)=>r.receipts[i].id===id&&['assigned','unchanged'].includes(r.receipts[i].status)))throw Error('Assignment receipt mismatch; reconcile');
       receipt.textContent=JSON.stringify(r.receipts,null,2);status.textContent='Private original review assignments recorded.';selected.clear();confirm.checked=false;
-    }finally{busy=false;for(const c of [batches,who,subject,due,confirm,filter])c.disabled=false;}
+    }finally{busy=false;for(const c of [batches,who,subject,exactId,due,confirm,filter])c.disabled=false;}
     await page();
   });
-  root.append(label('Original draft batch',batches),label('Subject',subject),filter,label('Reviewer',who),label('Due days',due),label('I authorize private review of these selected original drafts only',confirm),assign,receipt,list,detail);
+  root.append(label('Original draft batch',batches),label('Subject',subject),label('Exact question ID (optional)',exactId),filter,label('Reviewer',who),label('Due days',due),label('I authorize private review of these selected original drafts only',confirm),assign,receipt,list,detail);
   await loadBatches();if(query.get('importId')&&[...batches.options].some(x=>x.value===query.get('importId')))batches.value=query.get('importId');await page();
 }
 async function review(){
