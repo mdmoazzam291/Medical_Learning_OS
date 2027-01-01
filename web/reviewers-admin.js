@@ -263,6 +263,13 @@ export function heldAssignDialog(state) {
 
 const historyLanes={study:'Admin preview',held:'Recalled private drafts',original:'Medretica originals'};
 const reviewWords={agrees:'Matched proposed key',guessed:'Matched while guessing',reviewer_wrong:'Reviewer corrected own answer',key_wrong:'Key concern',unsure:'Uncertain',cannot_verify:'Cannot verify',no_concern:'No concern recorded',concern:'Concern recorded'};
+// The stored catalogue permits up to 20 slots per role. The existing protected
+// preview-media route only serves 0..5. Preserve the text and explicit holds for
+// larger records without widening the media endpoint or reconstructing references.
+export function historyMediaSlots(slots){
+ if(!Array.isArray(slots)||slots.length>40||slots.some(i=>!i||!['prompt','explanation'].includes(i.role)||!Number.isInteger(i.position)||i.position<0||i.position>19)||new Set(slots.map(i=>i.role+':'+i.position)).size!==slots.length)return null;
+ return slots.map(i=>({role:i.role,position:i.position,fetchable:i.position<=5}));
+}
 function inspectedHistoryMarkup(q){
  const images=role=>(q.media??[]).filter(x=>x.role===role).map(x=>{
    const label=(role==='prompt'?'Question':'Explanation')+' image '+(x.position+1);
@@ -270,7 +277,7 @@ function inspectedHistoryMarkup(q){
      (typeof x.url==='string'&&x.url.startsWith('blob:')?'<img src="'+e(x.url)+'" alt="'+e(label)+'"><p class="muted" hidden data-rv-image-error>Image unavailable or undecodable. Keep on hold.</p>':'<p class="muted">Image unavailable or version cannot be verified. Keep on hold.</p>')+'</figure>';
  }).join('');
  return '<div class="state-block" tabindex="-1" data-rv-inspected><h4>Exact reviewed version</h4><p class="muted">'+e(q.questionVersionId)+'</p><p>'+e(q.stem)+'</p>'+images('prompt')+
-   '<ol>'+q.options.map(x=>'<li>'+e(x.text)+'</li>').join('')+'</ol><h4>Proposed answer: '+e(q.answerOptionId??'Unknown')+'</h4><h4>Explanation</h4><p>'+e(q.explanation||'No explanation recorded.')+'</p>'+images('explanation')+
+   '<ol>'+q.options.map(x=>'<li>'+e(x.text)+'</li>').join('')+'</ol><h4>Proposed answer: '+e(q.answerOptionId??'Unknown')+'</h4><h4>Explanation</h4><p>'+e(q.explanation||'No explanation recorded.')+'</p>'+images('explanation')+(q.mediaWarning?'<p class="muted">Media metadata cannot be verified. Keep on hold.</p>':'')+
    '<p class="muted">Private inspection only. Current registered bytes are not proof of historical image authority or medical approval.</p></div>';
 }
 export function reviewHistoryMarkup(h,reviewers){
@@ -651,15 +658,14 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
       clearHistoryMedia();const gen=++historyEpoch;state.history={...state.history,inspectVersion:qv,inspectLoading:true,inspected:null,inspectError:false};render();
       try{const v=await inspectReviewVersion(qv);if(disposed||gen!==historyEpoch)return;
         if(v?.contractId!=='admin-reviewer-question-v1'||v.questionVersionId!==qv||typeof v.stem!=='string'||!Array.isArray(v.options))throw Error('Version mismatch');
-        const slots=Array.isArray(v.images)?v.images:[];
-        if(slots.length>12||slots.some(i=>!['prompt','explanation'].includes(i.role)||!Number.isInteger(i.position)||i.position<0||i.position>5)||new Set(slots.map(i=>i.role+':'+i.position)).size!==slots.length)throw Error('Invalid image slots');
-        const media=await Promise.all(slots.map(async i=>{
+        const slots=historyMediaSlots(v.images);
+        const media=await Promise.all((slots??[]).map(async i=>{
           let url=null;
-          try{if(inspectReviewImage){const blob=await inspectReviewImage(qv,i.role,i.position);if(!disposed&&gen===historyEpoch){url=URL.createObjectURL(blob);historyMediaUrls.add(url);}}}catch{}
+          try{if(i.fetchable&&inspectReviewImage){const blob=await inspectReviewImage(qv,i.role,i.position);if(!disposed&&gen===historyEpoch){url=URL.createObjectURL(blob);historyMediaUrls.add(url);}}}catch{}
           return {role:i.role,position:i.position,url};
         }));
         if(disposed||gen!==historyEpoch)return;
-        state.history={...state.history,inspected:{questionVersionId:v.questionVersionId,stem:v.stem,options:v.options.map(x=>({text:x.text})),answerOptionId:v.answerOptionId,explanation:v.explanation,media:media.sort((a,b)=>a.position-b.position)},inspectLoading:false};
+        state.history={...state.history,inspected:{questionVersionId:v.questionVersionId,stem:v.stem,options:v.options.map(x=>({text:x.text})),answerOptionId:v.answerOptionId,explanation:v.explanation,mediaWarning:slots===null,media:media.sort((a,b)=>a.position-b.position)},inspectLoading:false};
       }catch{if(disposed||gen!==historyEpoch)return;state.history={...state.history,inspectLoading:false,inspectError:true};}
       render(()=>root.querySelector('[data-rv-inspected]'));root.querySelector('[data-rv-inspected]')?.scrollIntoView?.({block:'nearest'});return;
     }

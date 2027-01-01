@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {setup,R1,R2,L} from './helpers/recalled-review-setup.js';
 import {readFileSync} from 'node:fs';
-import {reviewersAdminMarkup,reviewHistoryMarkup} from '../web/reviewers-admin.js';
+import {reviewersAdminMarkup,reviewHistoryMarkup,historyMediaSlots} from '../web/reviewers-admin.js';
 import {heldAssign,heldAnswer,heldVerdict,heldWithdraw} from '../src/adapters/d1-held-review.js';
 import {stageImport} from '../src/adapters/d1-library.js';
 import {parsePgJson} from '../src/domain/pg-jsonb.js';
@@ -95,4 +95,15 @@ test('history image uses secured exact version and slot, with no-store and no re
  assert.equal(init.method,'GET');assert.equal(init.cache,'no-store');assert.equal(init.redirect,'error');assert.equal(init.headers.Authorization,'Bearer synthetic');
  status=409;await assert.rejects(owner.recalledReviewerImage('UPYQ-000001@1','prompt',0),{status:409});
  status=200;type='text/html';await assert.rejects(owner.recalledReviewerImage('UPYQ-000001@1','prompt',0),{status:409});
+});
+
+test('valid larger historical slot sets keep text and explicitly hold unsupported media',()=>{
+ const slots=Array.from({length:20},(_,position)=>({role:'prompt',position,assetPath:'synthetic'}));
+ assert.equal(historyMediaSlots(slots).length,20);
+ assert.equal(historyMediaSlots(slots).filter(i=>i.fetchable).length,6);
+ assert.equal(historyMediaSlots([{role:'prompt',position:0},{role:'prompt',position:0}]),null);
+ assert.equal(historyMediaSlots([{role:'prompt',position:20}]),null);
+ const qv='UPYQ-000001@1',who='u1';
+ const markup=reviewHistoryMarkup({userId:who,lane:'study',items:[{assignmentId:1,versionRef:qv,questionId:'UPYQ-000001',stem:'Fictional stem'}],inspected:{questionVersionId:qv,stem:'Preserved text',options:[],media:[{role:'prompt',position:6,url:null}],mediaWarning:true}},[]);
+ assert.match(markup,/Preserved text/);assert.match(markup,/Question image 7/);assert.match(markup,/Image unavailable/);assert.match(markup,/Media metadata cannot be verified/);
 });
