@@ -14,7 +14,7 @@
   /* Compact sticky search on phone: field labels stay as accessible names, shown visually by placeholder/selected text. */
   .nmc-filters{top:calc(56px + var(--safe-top,env(safe-area-inset-top,0px)));display:grid;grid-template-columns:1fr auto auto;gap:.5rem;align-items:center;padding:.5rem 0}
   /* Labels wrap inputs directly without a <span>, so clip-path sr-only cannot isolate the text node in CSS alone. Keep text accessible to AT and lock control font metrics so nothing collapses. */
-  .nmc-page .nmc-filters label{font-size:0;line-height:0;gap:0;flex-basis:auto;margin:0;color:transparent}
+  .nmc-page .nmc-filters label{font-size:0;line-height:0;gap:0;flex-basis:auto;margin:0}
   .nmc-filters :is(input,select){font-size:1rem;line-height:1.4;color:var(--ink);margin:0!important}
   .nmc-filters label:first-of-type{grid-column:1/-1}
   .nmc-filters button{padding-inline:14px}
