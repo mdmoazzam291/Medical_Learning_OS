@@ -19,9 +19,9 @@
   "monochromeIconUrl": "https://medretica.com/web/icon-monochrome-512.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": { "path": "./medretica-release.jks", "alias": "medretica" },
-  "appVersion": "1.0.0",
-  "appVersionName": "1.0.0",
-  "appVersionCode": 1,
+  "appVersion": "1.0.1",
+  "appVersionName": "1.0.1",
+  "appVersionCode": 2,
   "shortcuts": [
     {
       "name": "Study Now",

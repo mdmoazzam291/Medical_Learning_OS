@@ -6,24 +6,20 @@ Medretica ships a signed Trusted Web Activity (TWA) wrapper for Android that lau
 
 | Field | Value |
 | --- | --- |
-| Release tag | [`android-v1.0.0`](https://github.com/mdmoazzam291/Medical_Learning_OS/releases/tag/android-v1.0.0) |
+| Release tag | [`android-v1.0.1`](https://github.com/mdmoazzam291/Medical_Learning_OS/releases/tag/android-v1.0.1) |
 | Direct APK URL | `https://github.com/mdmoazzam291/Medical_Learning_OS/releases/latest/download/medretica.apk` |
 | SHA-256 checksum file | `https://github.com/mdmoazzam291/Medical_Learning_OS/releases/latest/download/medretica.apk.sha256` |
 | Package ID | `com.medretica.app` |
-| Version code | `1` |
-| Size | `972,566` bytes (~950 KB) |
-| APK SHA-256 | `8b15d4862a3150761ff6eb3e2125cc6bbae7ccb342d5cf03291797947e258698` |
+| Version code | `2` (`versionName`: `1.0.1`) |
+| Size | `760,414` bytes (~743 KB) |
+| APK SHA-256 | `6652099e2799395f3f3d681e712a2d8d89b8ba38e9acf59b188b2c1f1d3f4abf` |
 | Signing cert SHA-256 | `11:9A:25:96:E3:18:2D:D5:6A:D9:B5:42:BF:21:B2:3D:77:A9:13:3A:32:FE:C2:6B:5A:C1:1D:67:89:43:64:C8` |
 | SDK range | `minSdkVersion 24` (Android 7.0) – `targetSdkVersion 36` (Android 16) |
 | Digital Asset Links | `https://medretica.com/.well-known/assetlinks.json` |
 
-### Known Issues in `android-v1.0.0` (addressed on branch for `android-v1.0.1` / `versionCode 2`)
+### Previous Release (`android-v1.0.0`, superseded)
 
-- `AndroidManifest.xml` omitted `android:versionName` (Settings → Apps shows a blank version string).
-- Generated before ADR-233 (`#183E34`/`#F7F8F4` colors, empty `shortcuts.xml`); `android-twa/twa-manifest.json` now matches `web/manifest.webmanifest` (`#FFFFFF`/`#213128`/`#FAFAF7` and 3 shortcuts: Study Now, Library, NeuralVault).
-- Splash images have an opaque `#183E34` background inside a `#F7F8F4` splash screen.
-- `allowBackup` defaulted to `true`; notifications (`DelegationService`) remain disabled (`enableNotifications: false`).
-- `resources.arsc` includes unused AppCompat locales (pruned via `resourceConfigurations` on rebuild).
+- `android-v1.0.0` (`versionCode 1`, `972,566` bytes, SHA-256 `8b15d4862a3150761ff6eb3e2125cc6bbae7ccb342d5cf03291797947e258698`) shipped with a blank `android:versionName`, pre-ADR-233 colors/empty shortcuts, white adaptive-icon bleed, unpruned locales, `allowBackup=true`, and broken offline fallback in `sw.js`. All of those are resolved in `android-v1.0.1` (`#695`, `#697`).
 
 ## User Install & Verification
 
@@ -34,7 +30,7 @@ Because this APK is sideloaded from GitHub Releases rather than installed via Go
    - Linux / macOS:
      ```sh
      sha256sum medretica.apk
-     # Compare with: 8b15d4862a3150761ff6eb3e2125cc6bbae7ccb342d5cf03291797947e258698
+     # Compare with: 6652099e2799395f3f3d681e712a2d8d89b8ba38e9acf59b188b2c1f1d3f4abf
      ```
    - Windows (PowerShell):
      ```powershell
