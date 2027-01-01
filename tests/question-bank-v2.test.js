@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {bankState,selectionScope,assignmentPlan,verifyAssignmentReceipt,recallBankPage,originalBankRows} from '../web/question-bank-admin.js';
+import {bankState,selectionScope,assignmentPlan,verifyAssignmentReceipt,recallBankPage,originalBankRows,detailHref,isDecisionRow} from '../web/question-bank-admin.js';
 const sha='a'.repeat(64),who='11111111-1111-4111-8111-111111111111';
 const held={id:'UPYQ-000001',lane:'held',subject:'Physiology',stem:'Fiction one',assigned:0,reviewed:0,concerns:0}, original={id:'mock-original',lane:'original',batchId:'batch-1',batchDigest:sha,subject:'Anatomy',stem:'Fiction two',assigned:1,reviewed:1,concerns:0,assignable:true};
 test('private evidence state is separate from preview route and unavailable identity',()=>{
@@ -22,4 +22,17 @@ test('recalled projection fails on inconsistent route/metadata and original filt
  assert.equal(recallBankPage(r).items[0].lane,'held');assert.throws(()=>recallBankPage({...r,items:[{...r.items[0],assigned:0,reviewed:1}]}));
  const b={importId:'batch-1',digest:sha,total:1},data={contractId:'original-owner-list-v1',privateOnly:true,publishesToLearners:false,importId:b.importId,digest:sha,items:[{id:original.id,subject:'Anatomy',stem:'Fiction two',assignable:true,assigned:1,answered:1,reviewed:1,concerns:0}]};
  assert.equal(originalBankRows(data,b,{subject:'Anatomy',state:'reviewed',search:'Fiction'}).length,1);assert.equal(originalBankRows(data,b,{subject:'Physiology'}).length,0);
+});
+
+test('current preview routing fails closed, avoids held fallback and never borrows historical authority',()=>{
+ const q={...held,lane:'preview',catalogued:1,practice_eligible:1,preview_version:held.id+'@2'};
+ assert.match(detailHref(q),/preview=1&questionVersionId=UPYQ-000001%402/);
+ assert.equal(detailHref({...q,preview_version:null}),null);
+ assert.equal(detailHref({...q,preview_version:'UPYQ-000002@1'}),null);
+ assert.match(detailHref(held,'review'),/detail=1&from=review/);
+ assert.equal(selectionScope({...held,media_missing:1}),null);
+ assert.equal(isDecisionRow({...held,assigned:2,reviewed:1}),false);
+ assert.equal(isDecisionRow({...held,assigned:2,reviewed:1,concerns:1}),true);
+ assert.equal(isDecisionRow({...held,assigned:1,reviewed:1}),true);
+ assert.equal(isDecisionRow({...q,assigned:1,reviewed:1}),false);
 });

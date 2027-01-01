@@ -95,6 +95,7 @@ export function createCloudOwner({ projectUrl, apiUrl = projectUrl, publishableK
     // ADR-254.
     recalledCategories() { return request('/nmc-preview/recalled-questions/categories'); },
     reviewerSubmissions(reviewerId,lane,after='') { return request('/nmc-preview/recalled-reviewers/history?' + new URLSearchParams({reviewer:reviewerId,lane,...(after?{after}:{})})); },
+    reviewerSubmissionReceipt(reviewerId,lane,assignmentId) { return request('/nmc-preview/recalled-reviewers/history?' + new URLSearchParams({reviewer:reviewerId,lane,assignment:String(assignmentId)})); },
     openRecalledAssignments(reviewerId) { return request('/nmc-preview/recalled-reviewers/open?reviewer=' + encodeURIComponent(reviewerId)); },
     changeRecalledAssignments(input) { return request('/nmc-preview/recalled-questions/assignments', { method: 'POST', body: input }); },
     // ADR-252: withdraw, extend or reassign one open assignment.

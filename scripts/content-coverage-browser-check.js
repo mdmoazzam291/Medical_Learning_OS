@@ -20,7 +20,7 @@ try{
  for(const [name,width,height] of [['phone',390,844],['tablet',820,1180],['desktop',1440,1000]]){
   const context=await browser.newContext({viewport:{width,height}});await context.addInitScript(user=>localStorage.setItem('mlos-supabase-auth-v1',JSON.stringify({accessToken:'synthetic',refreshToken:'synthetic',expiresAt:2100000000,user})),user);
   let failure=0,slow=false,reads=0,originalReads=0;const writes=[],assignments=[];
-  const recalledRows=[{id:'UPYQ-000001',subject:'Physiology',stem:'Synthetic recalled draft',assigned:0,reviewed:0,concerns:0,practice_eligible:0,catalogued:0},{id:'UPYQ-000002',subject:'Pathology',stem:'Synthetic preview draft',assigned:0,reviewed:0,concerns:0,practice_eligible:1,catalogued:1}];
+  const recalledRows=[{id:'UPYQ-000001',subject:'Physiology',stem:'Synthetic recalled draft',assigned:0,reviewed:0,concerns:0,practice_eligible:0,catalogued:0},{id:'UPYQ-000002',subject:'Pathology',stem:'Synthetic preview draft',assigned:0,reviewed:0,concerns:0,practice_eligible:1,catalogued:1,preview_version:'UPYQ-000002@1'},{id:'UPYQ-000004',subject:'Anatomy',stem:'Synthetic missing registration',assigned:0,reviewed:0,concerns:0,practice_eligible:0,catalogued:0,media_missing:1}];
   const reviewerId='11111111-1111-4111-8111-111111111111';
   const digest='a'.repeat(64),originalBatch={importId:'fictional-original-batch',digest,total:3};
   const originalRows=[{id:'fixture-q1',subject:'Anatomy, Physiology',stem:'Synthetic first draft',assigned:0,answered:0,reviewed:0,concerns:0,assignable:true},{id:'fixture-q2',subject:'Pathology',stem:'Synthetic assigned draft',assigned:2,answered:1,reviewed:1,concerns:1,assignable:true},{id:'fixture-q3',subject:'Physiology',stem:'Synthetic held draft',assigned:0,answered:0,reviewed:0,concerns:0,assignable:false}];
@@ -41,10 +41,10 @@ try{
    if(path.endsWith('/owner-api/dashboard'))return reply({contractId:'owner-admin-dashboard-v1',owner:{singleton:true,email:user.email},generatedAt:snapshot.asOf,users:{total:0,recent:[]},learning:{},content:{concepts:2,questions:1,sources:0},learnerAdministration:{auditEvents:0},reviewAuthority:{temporary:true,grants:[]},ai:{telemetryAvailable:false},infrastructure:{database:'healthy',cloudflare:{status:'healthy'}}});
    if(path.endsWith('/owner-api/content-coverage')){reads++;if(failure)return reply({error:'synthetic_failure'},failure);if(slow&&url.searchParams.get('search')==='Alpha')await new Promise(resolve=>setTimeout(resolve,400));return reply(coveragePage(snapshot,parseCoverageFilters(url.searchParams)));}
    if(path.endsWith('/held-review/list')){
-    if(url.searchParams.get('view')==='summary')return reply({contractId:'held-owner-bank-summary-v1',subjects:[{subject:'Physiology',total:1},{subject:'Pathology',total:1}]});
+    if(url.searchParams.get('view')==='summary')return reply({contractId:'held-owner-bank-summary-v1',subjects:[{subject:'Physiology',total:1},{subject:'Pathology',total:1},{subject:'Anatomy',total:1}]});
     assert.equal(url.searchParams.get('view'),'bank');
     const subj=url.searchParams.get('subject'),state=url.searchParams.get('state'),search=url.searchParams.get('search');
-    return reply({contractId:'held-owner-bank-list-v1',items:recalledRows.filter(x=>(!subj||x.subject===subj)&&(!search||x.id.includes(search)||x.stem.includes(search))&&(!state||state==='all'||state==='unassigned'&&!x.catalogued&&!x.assigned||state==='preview'&&x.catalogued)),next:null});
+    return reply({contractId:'held-owner-bank-list-v1',items:recalledRows.filter(x=>(!subj||x.subject===subj)&&(!search||x.id.includes(search)||x.stem.includes(search))&&(!state||state==='all'||state==='unassigned'&&!x.catalogued&&!x.assigned||state==='preview'&&x.catalogued||state==='missing-media'&&!x.catalogued&&x.media_missing===1||state==='decisions'&&!x.catalogued&&x.reviewed>0&&(x.concerns>0||x.assigned===x.reviewed))),next:null});
    }
    if(path.endsWith('/held-review/reviewers')||path.endsWith('/original-review/reviewers'))return reply({contractId:'held-owner-reviewers-v1',items:[{id:reviewerId,name:'Synthetic reviewer'}]});
    if(path.endsWith('/held-review/assign')||path.endsWith('/original-review/assign')){
@@ -85,7 +85,7 @@ try{
    if(path.endsWith('/question-editor')&&req.method()==='POST'){const b=req.postDataJSON();assert.equal(b.baseDigest,String(editorVersion).repeat(64));assert.equal(b.confirmPrivateUse,true);assert.equal(b.showReviewerName,false);assert.deepEqual(b.changes,{stem:'Corrected synthetic stem'});editorQuestion={...editorQuestion,...b.changes};editorVersion++;editorName=false;return reply(editorRecord());}
    if(path.endsWith('/original-review/detail')){assert.equal(req.method(),'GET');assert.equal(url.searchParams.get('importId'),originalBatch.importId);assert.equal(url.searchParams.get('id'),'fixture-q1');return reply(envelope('original-owner-detail-v1',{id:'fixture-q1',subject:'Physiology',document:editorQuestion,sources:[],assignments:[{id:19,reviewer:'Synthetic reviewer',verdict:'concern',reviewEvidence:{note:'Fictional concern'},historical:editorVersion>1}],next:null}));}
    if(path.endsWith('/original-review/list')){originalReads++;assert.equal(url.searchParams.get('importId'),originalBatch.importId);return reply(envelope('original-owner-list-v1',{importId:originalBatch.importId,digest,items:originalRows}));}
-   if(path.endsWith('/recalled-reviewers/history')){assert.equal(req.method(),'GET');assert.equal(url.searchParams.get('reviewer'),reviewerId);const lane=url.searchParams.get('lane');return reply({contractId:'owner-reviewer-submissions-v1',reviewerId,lane,items:lane==='original'?[{assignmentId:19,questionId:'fixture-q1',versionRef:digest,importId:originalBatch.importId,subject:'Physiology',stem:'Synthetic reviewed draft',decision:'concern',recordedAt:'2027-01-01T00:00:00Z',note:'Synthetic reviewer concern',evidence:'Synthetic reference',withdrawn:false}]:lane==='study'?[{assignmentId:20,questionId:previewId,versionRef:previewVersion,subject:'Pathology',stem:'Fictional comparison diagram',decision:'agrees',recordedAt:'2027-01-01T00:00:00Z',withdrawn:false}]:[],next:null});}
+   if(path.endsWith('/recalled-reviewers/history')){assert.equal(req.method(),'GET');assert.equal(url.searchParams.get('reviewer'),reviewerId);const lane=url.searchParams.get('lane');if(url.searchParams.has('assignment')){assert.equal(lane,'original');assert.equal(url.searchParams.get('assignment'),'19');return reply(envelope('owner-reviewer-receipt-v1',{reviewerId,lane,assignmentId:19,questionId:'fixture-q1',versionRef:digest,stem:'Synthetic historic exact text',options:[{id:'A',text:'Original A'},{id:'B',text:'Original B'}],answerOptionId:'A',explanation:'Frozen synthetic historic rationale',media:[]}));}return reply({contractId:'owner-reviewer-submissions-v1',reviewerId,lane,items:lane==='original'?[{assignmentId:19,questionId:'fixture-q1',versionRef:digest,importId:originalBatch.importId,subject:'Physiology',stem:'Synthetic reviewed draft',decision:'concern',recordedAt:'2027-01-01T00:00:00Z',note:'Synthetic reviewer concern',evidence:'Synthetic reference',withdrawn:false}]:lane==='study'?[{assignmentId:20,questionId:previewId,versionRef:previewVersion,subject:'Pathology',stem:'Fictional comparison diagram',decision:'agrees',recordedAt:'2027-01-01T00:00:00Z',withdrawn:false}]:[],next:null});}
    if(path.endsWith('/recalled-reviewers'))return reply({contractId:'recalled-reviewers-v3',reviewers:[{userId:reviewerId,displayName:'Synthetic reviewer',active:true,agreed:true,level:'L1',stats:{original:{assigned:1,answered:0,assessed:0,pending:1,overdue:0,concerns:0}}}],overview:{pipeline:{unassigned:0,waiting:0,reviewed:0,needsYou:0},overdue:[]},invites:[]});
    if(path.endsWith('/recalled-questions/release-history'))return reply({contractId:'recalled-release-history-v1',items:[],next:null});
    if(path.endsWith('/recalled-questions/release-queue'))return reply({ready:[],notChecked:[],undoable:[],releasedTotal:0,imageVersionHeld:[{questionVersionId:'UPYQ-000002@1',label:'Synthetic',stem:'Synthetic image hold'}]});
@@ -114,34 +114,46 @@ try{
   const bank=page.locator('#owner-question-bank');
   await page.getByRole('heading',{name:'Question Bank',exact:true,level:1}).waitFor();
   await bank.getByText('Synthetic recalled draft',{exact:true}).waitFor();
-  assert.equal(await bank.locator('.qb-row').count(),5);
+  assert.equal(await bank.locator('.qb-row').count(),6);
   assert.equal(originalReads,2);
-  assert.equal(await bank.getByLabel('Select UPYQ-000002',{exact:true}).isEnabled(),false);
-  await bank.getByLabel('Select UPYQ-000001',{exact:true}).check();
-  await bank.getByLabel('Select fixture-q1',{exact:true}).click();
-  await bank.getByText(/one compatible review lane/).waitFor();
-  assert.equal(await bank.getByLabel('Select fixture-q1',{exact:true}).isChecked(),false);
+  assert.equal(await bank.locator('[data-qb-pick]').count(),0);
+  assert.match(await bank.getByRole('link',{name:'Open question UPYQ-000002',exact:true}).getAttribute('href'),/preview=1&questionVersionId=UPYQ-000002%401/);
+  await bank.getByRole('button',{name:'Missing media registration',exact:true}).click();
+  await bank.getByText('Synthetic missing registration',{exact:true}).waitFor();assert.equal(await bank.locator('.qb-row').count(),1);
+  await bank.getByLabel('Review status').selectOption('all');
+  await bank.getByLabel('Collection').selectOption('original');await bank.getByRole('button',{name:'Apply',exact:true}).click();
+  await bank.getByText('Synthetic first draft',{exact:true}).waitFor();assert.equal(await bank.locator('.qb-row').count(),3);
+  await bank.getByLabel('Subject',{exact:true}).selectOption('Physiology');await bank.getByRole('button',{name:'Apply',exact:true}).click();
+  await bank.getByText('Synthetic first draft',{exact:true}).waitFor();assert.equal(await bank.locator('.qb-row').count(),2);
+  await page.locator('#admin-questions .qb-tabs').getByRole('link',{name:'Review',exact:true}).click();
+  const queue=page.locator('#owner-question-work-queue');
+  await page.getByRole('heading',{name:'Question Bank · Review',exact:true,level:1}).waitFor();
+  await queue.getByText('Synthetic recalled draft',{exact:true}).waitFor();
+  assert.equal(await queue.getByLabel('Review status').inputValue(),'unassigned');
+  await queue.getByLabel('Select UPYQ-000001',{exact:true}).check();
+  await queue.getByLabel('Select fixture-q1',{exact:true}).click();
+  await queue.getByText(/one compatible review lane/).waitFor();
+  assert.equal(await queue.getByLabel('Select fixture-q1',{exact:true}).isChecked(),false);
   assert.equal(writes.length,0);
-  await bank.getByRole('button',{name:'Assign reviewer',exact:true}).click();
+  await queue.getByRole('button',{name:'Assign reviewer',exact:true}).click();
   let drawer=page.locator('.qb-drawer');
   await drawer.getByLabel('Reviewer',{exact:true}).selectOption(reviewerId);await drawer.getByLabel(/I authorize private review/).check();
   await drawer.getByRole('button',{name:'Assign selected drafts'}).click();
   await drawer.getByText(/1 private review receipt/).waitFor();
-  await drawer.getByRole('button',{name:'Close'}).click();await bank.getByText('Synthetic recalled draft',{exact:true}).waitFor();
-  await bank.getByLabel('Collection',{exact:true}).selectOption('original');
-  await bank.getByRole('button',{name:'Apply',exact:true}).click();
-  await bank.getByText('Synthetic first draft',{exact:true}).waitFor();assert.equal(await bank.getByLabel('Collection',{exact:true}).inputValue(),'original');assert.equal(await bank.locator('.qb-row').count(),3);
-  assert.equal(await bank.getByLabel('Select fixture-q3',{exact:true}).isEnabled(),false);
-  await bank.getByLabel('Subject',{exact:true}).selectOption('Physiology');await bank.getByRole('button',{name:'Apply',exact:true}).click();await bank.getByText('Synthetic first draft',{exact:true}).waitFor();assert.equal(await bank.locator('.qb-row').count(),2);
-  await bank.getByLabel('Select fixture-q1',{exact:true}).check();
-  await bank.getByRole('button',{name:'Assign reviewer',exact:true}).click();
+  await drawer.getByRole('button',{name:'Close'}).click();
+  await queue.getByText('Synthetic first draft',{exact:true}).waitFor();
+  await queue.getByLabel('Collection',{exact:true}).selectOption('original');
+  await queue.getByLabel('Review status',{exact:true}).selectOption('all');
+  await queue.getByRole('button',{name:'Apply',exact:true}).click();
+  await queue.getByText('Synthetic first draft',{exact:true}).waitFor();assert.equal(await queue.locator('.qb-row').count(),3);
+  assert.equal(await queue.getByLabel('Select fixture-q3',{exact:true}).isEnabled(),false);
+  await queue.getByLabel('Subject',{exact:true}).selectOption('Physiology');await queue.getByRole('button',{name:'Apply',exact:true}).click();
+  await queue.getByText('Synthetic first draft',{exact:true}).waitFor();assert.equal(await queue.locator('.qb-row').count(),2);
+  await queue.getByLabel('Select fixture-q1',{exact:true}).check();
+  await queue.getByRole('button',{name:'Assign reviewer',exact:true}).click();
   drawer=page.locator('.qb-drawer');await drawer.getByLabel('Reviewer',{exact:true}).selectOption(reviewerId);await drawer.getByLabel(/I authorize private review/).check();await drawer.getByRole('button',{name:'Assign selected drafts'}).click();await drawer.getByText(/1 private review receipt/).waitFor();
   await drawer.getByRole('button',{name:'Close'}).click();assert.deepEqual(assignments,['UPYQ-000001','fixture-q1']);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
-  await page.locator('#admin-questions .qb-tabs').getByRole('link',{name:'Review',exact:true}).click();
-  const queue=page.locator('#owner-question-work-queue');
-  await page.getByRole('heading',{name:'Question Bank · Review',exact:true,level:1}).waitFor();
-  await queue.getByLabel('Review status').waitFor();assert.equal(await queue.getByLabel('Review status').inputValue(),'unassigned');
   await page.getByRole('button',{name:'Reviewer team & tools',exact:true}).click();
   await page.locator('#owner-reviewers').getByRole('heading',{name:'Synthetic reviewer'}).waitFor();
   await page.locator('#owner-reviewers').getByText(/Medretica originals: assigned 1/).waitFor();
@@ -150,7 +162,11 @@ try{
   await history.getByRole('heading',{name:'Reviewed questions: Synthetic reviewer'}).waitFor();
   await history.getByText('Synthetic reviewed draft',{exact:false}).waitFor();
   await history.locator('summary').click();await history.getByText('Synthetic reviewer concern',{exact:true}).waitFor();
-  assert.match(await history.getByRole('link',{name:'Open current question review desk →'}).getAttribute('href'),/original=1.*questionId=fixture-q1/);
+  assert.match(await history.getByRole('link',{name:'Open current question review desk →'}).getAttribute('href'),/original=1.*questionId=fixture-q1.*detail=1/);
+  await history.getByRole('button',{name:'Inspect exact historical receipt →'}).click();
+  await history.getByText('Frozen synthetic historic rationale',{exact:true}).waitFor();
+  assert.equal(writes.length,2);
+
   await history.getByRole('button',{name:'Recalled private drafts'}).click();await history.getByText('No completed review receipts in this collection.').waitFor();
   await history.getByRole('button',{name:'Admin preview',exact:true}).click();
   const reviewedPreview=history.locator('summary').filter({hasText:'Fictional comparison diagram'});
@@ -182,9 +198,9 @@ try{
   await page.locator('#admin-questions .qb-tabs').getByRole('link',{name:'Release',exact:true}).click();
   const release=page.locator('#admin-question-release');
   await release.getByRole('heading',{name:'Release Desk',exact:true}).waitFor();
-  await release.getByText('Held: image-version authority (1)',{exact:true}).waitFor();
+  await release.getByText(/Release blockers and owner decisions/).click();await release.getByText('Held: image-version authority (1)',{exact:true}).waitFor();
   await release.getByText('No recalled release events on this page.',{exact:true}).waitFor();
-  assert.equal(await release.locator('[data-rq-promote]').count(),0);
+  assert.equal(await release.locator('[data-rq-promote]').count(),0);assert.equal(await release.locator('[data-rq-inspect]').count(),0);assert.deepEqual(await release.getByLabel('Review status').locator('option').allTextContents(),['Completed reviews and concerns','Needs decision','Review recorded']);
   assert.equal(await release.locator('[data-rq-release]').count(),0);
   await release.getByLabel('Review status').selectOption('concern');
   await release.getByRole('button',{name:'Apply',exact:true}).click();
@@ -195,7 +211,7 @@ try{
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
   console.log('Unified private questions browser passed:',name);
   // Synthetic endpoint only; exercise the actual unified version editor at each viewport.
-  await page.goto(origin+'/web/held-review.html?original=1&importId='+encodeURIComponent(originalBatch.importId)+'&questionId=fixture-q1');
+  await page.goto(origin+'/web/held-review.html?original=1&importId='+encodeURIComponent(originalBatch.importId)+'&questionId=fixture-q1&detail=1');
   await page.getByRole('button',{name:'Edit new version',exact:true}).waitFor();
   await page.getByRole('button',{name:'Edit new version',exact:true}).click();
   const editor=page.locator('#review-root').getByRole('heading',{name:/Edit new version · fixture-q1 · V1/});await editor.waitFor();

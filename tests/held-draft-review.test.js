@@ -170,3 +170,21 @@ test('owner inspection pins current draft revision and role/position, verifies b
  }})};
  await assert.rejects(ownerHeldMedia(db,url('?id='+id+'&digest='+d.currentDigest+'&role=prompt&position=0'),racing));
 });
+
+test('missing-registration filter checks exact declared slot and registry, only when requested; current preview version does not fall back',async()=>{
+ const db=fixture(true);
+ const query=state=>heldOwnerList(db,url('?view=bank&state='+state));
+ assert.equal((await query('all')).items.find(x=>x.id===id).media_missing,null);
+ // Fixture triggers register exact draft association from the document. Remove or mismatch only in isolated metadata.
+ assert.equal((await query('missing-media')).items.length,0);
+ db.raw.prepare('DELETE FROM content_recalled_question_images WHERE asset_path=?').run(exp);
+ assert.deepEqual((await query('missing-media')).items.map(x=>x.id),[id]);
+ db.raw.prepare('INSERT INTO content_recalled_question_images(asset_path,object_key,mime_type,byte_size,content_sha256,uploaded_by) VALUES(?,?,?,?,?,?)').run(exp,'recalled/'+exp.slice(7),'image/png',bytes.length,createHash('sha256').update(bytes).digest('hex'),'test');
+ assert.equal((await query('missing-media')).items.length,0);
+ const insert=db.raw.prepare('INSERT INTO catalog_questions(question_version_id,position,question_id,version,supersedes,author_id,change_reason,stem,options,answer_option_id,explanation,provenance,status,published_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+ const provenance=JSON.stringify({kind:'recalled_pyq'});
+ insert.run(other+'@1',1,other,1,null,'fixture','fixture','Fictional preview','[{"optionId":"a","text":"A"},{"optionId":"b","text":"B"}]','a','Fictional',provenance,'admin_preview',now.toISOString());
+ assert.equal((await query('preview')).items.find(x=>x.id===other).preview_version,other+'@1');
+ insert.run(other+'@2',2,other,2,other+'@1','fixture','fixture','Fictional revision','[{"optionId":"a","text":"A"},{"optionId":"b","text":"B"}]','a','Fictional',provenance,'draft',null);
+ assert.equal((await query('preview')).items.find(x=>x.id===other).preview_version,null);
+});

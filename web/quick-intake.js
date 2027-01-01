@@ -90,6 +90,9 @@ export function assertQuestionIntakeScope(plan,kind,confirm) {
   requireValid(m.questions?.length&&!m.notes?.length&&!m.noteQuestionLinks?.length,'Use the content-library import screen for notes or mixed content.');
   requireValid(m.questions.every(q=>Array.isArray(q.origins)&&(kind==='original'?q.origins.length===0:q.origins.length>0&&q.origins.every(o=>o.kind==='platform'))),'Collection selection conflicts with question source metadata.');
 }
+export function assertQuestionIntakeRelease(kind){
+  requireValid(kind!=='external','External QBank private review workflow is not available. Keep this collection on hold; do not relabel it as original.');
+}
 export async function mountQuickIntake(root, {questionOnly=false}={}) {
   const el = id => root.querySelector('#'+id);
   const controls=el('controls'), status=el('status'), send=el('send'), save=el('save');
@@ -134,13 +137,14 @@ export async function mountQuickIntake(root, {questionOnly=false}={}) {
       plan=await prepareBatch(el('batch').files[0],[...el('assets').files]);
       if(questionOnly)assertQuestionIntakeScope(plan,el('qbank-import-kind').value,el('qbank-import-authority').checked);
       status.textContent=plan.summary+' · Local validation passed.';
+      if(questionOnly&&el('qbank-import-kind').value==='external'){status.textContent+=' · External review integration unavailable: staging held.';return;}
       send.disabled=false;
     } catch(e) { plan=null;status.textContent=e.message; }
     finally { controls.disabled=false; }
   };
   send.onclick=async()=>{
     if(!plan || controls.disabled)return;
-    if(questionOnly){try{assertQuestionIntakeScope(plan,el('qbank-import-kind').value,el('qbank-import-authority').checked);}catch(e){plan=null;send.disabled=true;status.textContent=e.message;return;}}
+    if(questionOnly){try{assertQuestionIntakeScope(plan,el('qbank-import-kind').value,el('qbank-import-authority').checked);assertQuestionIntakeRelease(el('qbank-import-kind').value);}catch(e){plan=null;send.disabled=true;status.textContent=e.message;return;}}
     controls.disabled=true;
     receipts=[];save.hidden=true;el('receipts').textContent='';
     status.textContent='Checking and staging…';

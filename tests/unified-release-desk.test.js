@@ -16,6 +16,7 @@ test('release-only tray never exposes import, bulk promotion, keep-key bypass or
  const h=pilotMarkup({releaseOnly:true,queue:q});
  assert.match(h,/Fictional/);assert.match(h,/Image hold/);assert.match(h,/Blurry image/);assert.match(h,/questionVersionId=UPYQ-000001%401/);
  assert.doesNotMatch(h,/data-rq-file|data-rq-images|data-rq-promote|data-rq-keep=|data-rq-subject/);
+ assert.doesNotMatch(h,/Awaiting|data-rq-inspect/);
  assert.match(h,/data-rq-release="mock@1"/);
  assert.doesNotMatch(h,/data-rq-release="mock@3"/);
 });
@@ -37,4 +38,23 @@ test('owner check can only be requested for current text-only preview after reco
  const d={status:'admin_preview',questionVersionId:'UPYQ-000001@1',answerOptionId:'a',images:[],review:{reviewed:true,blocked:false,needsYou:false,reviews:[{state:'agrees'}]}};
  assert.equal(canOwnerCheckPreview(d),true);
  for(const changed of [{images:[{role:'prompt',position:0}]},{images:undefined},{review:{reviewed:true,blocked:true}},{review:{reviewed:false,blocked:false}},{review:null},{review:{reviewed:true,blocked:false,needsYou:false,reviews:[],kept:{note:'override'}}},{status:'retired'},{answerOptionId:null}])assert.equal(canOwnerCheckPreview({...d,...changed}),false);
+});
+
+test('legacy repair disclosure exposes only missing media and explicit preview preparation, not duplicate intake or practice',()=>{
+ const h=pilotMarkup({repairOnly:true,images:{uploaded:1,referenced:2,missing:['fictional.png']}});
+ assert.match(h,/data-rq-images/);assert.match(h,/data-rq-preview-confirm/);
+ assert.doesNotMatch(h,/data-rq-file|data-rq-subject|data-rq-release|data-rq-held-assign-open/);
+});
+
+test('existing non-persistent text practice remains reachable without duplicate intake or publication',()=>{
+ const h=pilotMarkup({practiceOnly:true,subjects:[{subject:'Fictional',eligible:1,total:1}]});
+ assert.match(h,/data-rq-subject/);assert.doesNotMatch(h,/data-rq-file|data-rq-images|data-rq-release|data-rq-promote/);
+});
+
+test('Release Desk renders overlapping blockers once and refuses contradicted ready candidates',()=>{
+ const x={questionVersionId:'UPYQ-000006@1',stem:'Fictional overlap',review:{reviewed:true,blocked:false}};
+ const html=releaseTrayMarkup({releaseOnly:true,queue:{releasedTotal:0,ready:[x],notReviewed:[],notChecked:[x],sourceOrDraftHeld:[x],imageVersionHeld:[x],imageNeedsReplacing:[],needsYou:[x],undoable:[]}});
+ assert.equal((html.match(/Fictional overlap/g)||[]).length,1);
+ assert.match(html,/Owner check pending/);assert.match(html,/explanation source or draft relationship/);
+ assert.doesNotMatch(html,/data-rq-release=|data-rq-release-all/);
 });

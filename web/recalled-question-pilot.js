@@ -53,8 +53,40 @@ export function reviewMarkup(review) {
 const keepKeyMarkup = (x) => '<label>Keep the key: why? <input data-rq-keep-note="' + e(x.questionVersionId) + '" autocomplete="off"></label> <button type="button" data-rq-keep="' + e(x.questionVersionId) + '">Keep key</button>';
 // ADR-204: move eligible questions into the Admin's Study screens, then release checked versions to all learners.
 const RELEASE_ALL = 'RELEASE TO ALL LEARNERS';
+// A current catalogue version appears once in the release desk even when the server
+// reports several independent blockers. The original release/undo and override
+// handlers remain unchanged; the projection never upgrades readiness.
+function unifiedReleaseTrayMarkup(state){
+ const q=state.queue, groups=new Map();
+ const add=(rows,label,eligible=()=>true)=>{
+   for(const x of Array.isArray(rows)?rows:[])if(eligible(x)){
+    const existing=groups.get(x.questionVersionId)||{x,labels:[]};existing.labels.push(label);groups.set(x.questionVersionId,existing);
+   }
+ };
+ const verifiedReview=x=>x.review?.reviewed===true||x.review?.needsYou===true;
+ add(q.sourceOrDraftHeld,'Held: explanation source or draft relationship');
+ add(q.imageNeedsReplacing,'Image issues');
+ add(q.imageVersionHeld,'Held: image-version authority');
+ add(q.needsYou,'Reviewer flag or disagreement');
+ add(q.notChecked,'Owner check pending',verifiedReview);
+ if(state.showLegacyOverride)add(q.notReviewed,'Not reviewed yet · exceptional key decision');
+ const ready=q.ready.filter(x=>!groups.has(x.questionVersionId)), versionLink=x=>/^UPYQ-[0-9a-f]{6,34}@[1-9][0-9]{0,5}$/.test(x.questionVersionId)?' <a href="/web/held-review.html?preview=1&amp;questionVersionId='+encodeURIComponent(x.questionVersionId)+'&amp;from=release">Open version &amp; images</a>':' <span class="muted">Exact version unavailable</span>';
+ const item=(x,extra='',link=true)=>'<li><span class="muted">'+e(x.label||'')+'</span> '+e(x.stem)+(link?versionLink(x):'')+extra+'</li>';
+ const blocked=[...groups.values()].map(({x,labels})=>item(x,'<p class="muted">'+labels.map(e).join(' · ')+'</p>'+reviewMarkup(x.review)+(state.showLegacyOverride&&(x.review?.blocked||!x.review?.reviewed)?keepKeyMarkup(x):''))).join('');
+ let html='<section class="rq-tray"><h4>Learner release</h4><p>'+e(q.releasedTotal)+' released to learners · '+e(ready.length)+' checked and ready · '+e(groups.size)+' distinct versions with decision or release blockers.</p>';
+ if(blocked)html+='<details><summary>Release blockers and owner decisions ('+e(groups.size)+')</summary><p>Each exact version is listed once; separate source and media holds remain visible even when review is pending.</p>'+
+   (q.imageVersionHeld?.length?'<p>Held: image-version authority ('+e(q.imageVersionHeld.length)+')</p>':'')+
+   '<ul>'+blocked+'</ul></details>';
+ if(q.undoable.length)html+='<h5>Released in the last 10 minutes</h5><ul>'+q.undoable.map(x=>item(x,' <button type="button" data-rq-undo="'+e(x.questionVersionId)+'">Undo</button>',false)).join('')+'</ul>';
+ if(ready.length)html+='<h5>Checked by you — ready to release</h5><ul>'+ready.map(x=>item(x,reviewMarkup(x.review)+' <button type="button" data-rq-release="'+e(x.questionVersionId)+'">Release to all learners</button>')).join('')+'</ul>'+
+   (ready.length>1&&ready.length===q.ready.length?'<label>Release all '+e(ready.length)+': type <b>'+RELEASE_ALL+'</b> <input data-rq-confirm autocomplete="off"></label> <button type="button" data-rq-release-all>Release all</button>':'');
+ else html+='<p>No checked questions ready to release. Complete review and independent release checks.</p>';
+ if(state.pendingRelease)html+='<p role="alert">Release “'+e(state.pendingRelease.stem)+'” to all learners? <button type="button" data-rq-release-yes>Yes, release</button> <button type="button" data-rq-release-no>Cancel</button></p>';
+ return html+'</section>';
+}
 export function releaseTrayMarkup(state) {
-  const q = state.queue, item = (x, btn) => '<li><span class="muted">' + e(x.label || '') + '</span> ' + e(x.stem) + ' <button type="button" class="rq-inspect" data-rq-inspect="' + e(x.questionVersionId) + '">Inspect</button>' + (state.releaseOnly && /^UPYQ-[0-9a-f]{6,34}@[1-9][0-9]{0,5}$/.test(x.questionVersionId) ? ' <a href="/web/held-review.html?preview=1&amp;questionVersionId='+encodeURIComponent(x.questionVersionId)+'&amp;from=release">Open version &amp; images</a>' : '') + (btn || '') + '</li>';
+  if(state.releaseOnly)return unifiedReleaseTrayMarkup(state);
+  const q = state.queue, item = (x, btn) => '<li><span class="muted">' + e(x.label || '') + '</span> ' + e(x.stem) + (state.releaseOnly && /^UPYQ-[0-9a-f]{6,34}@[1-9][0-9]{0,5}$/.test(x.questionVersionId) ? ' <a href="/web/held-review.html?preview=1&amp;questionVersionId='+encodeURIComponent(x.questionVersionId)+'&amp;from=release">Open version &amp; images</a>' : state.releaseOnly?' <span class="muted">Exact version unavailable</span>':' <button type="button" class="rq-inspect" data-rq-inspect="'+e(x.questionVersionId)+'">Inspect</button>') + (btn || '') + '</li>';
   return '<section class="rq-tray"><h4>Learner release</h4>' +
     '<p>' + e(q.releasedTotal) + ' released to learners · ' + e(q.ready.length) + ' checked and ready · ' + e(q.notChecked.length) + ' not checked yet' + (Array.isArray(q.imageNeedsReplacing) && q.imageNeedsReplacing.length ? ' · ' + e(q.imageNeedsReplacing.length) + ' blocked: image needs replacing' : '') +'.</p>' +
       (state.releaseOnly ? '' : '<p><button type="button" data-rq-promote>Move new questions into my Study screens</button> <span class="muted">(Admin preview only; learners see nothing)</span></p>') +
@@ -64,7 +96,7 @@ export function releaseTrayMarkup(state) {
     (Array.isArray(q.needsYou) && q.needsYou.length ? '<h5>Needs you: reviewer flags and disagreements</h5><ul>' + q.needsYou.map((x) => item(x, reviewMarkup(x.review) +
       ((!state.releaseOnly || state.showLegacyOverride) && (x.review?.blocked || !x.review?.reviewed) ? keepKeyMarkup(x) + ' <span class="muted">or edit the question in Study</span>' : ''))).join('') + '</ul>' : '') +
     // ADR-251: release needs a finished review; the owner may keep the key with a note instead (a signed override).
-    (Array.isArray(q.notReviewed) && q.notReviewed.length ? '<details><summary>Not reviewed yet (' + e(q.notReviewed.length) + ')</summary><p class="muted">Assign them in <a href="/web/admin.html#admin-reviewers">Admin › Reviewers</a>. Complete reviewer review before a release decision.</p><ul>' +
+    (Array.isArray(q.notReviewed) && q.notReviewed.length && (!state.releaseOnly || state.showLegacyOverride) ? '<details><summary>Not reviewed yet (' + e(q.notReviewed.length) + ')</summary><p class="muted">Assign them in <a href="/web/admin.html#admin-reviewers">Admin › Reviewers</a>. Complete reviewer review before a release decision.</p><ul>' +
       q.notReviewed.map((x) => item(x, reviewMarkup(x.review) + (state.releaseOnly && !state.showLegacyOverride ? '' : keepKeyMarkup(x)))).join('') + '</ul></details>' : '') +
     (Array.isArray(q.notChecked) && q.notChecked.length ? '<details><summary>Not checked yet (' + e(q.notChecked.length) + ')</summary><p class="muted">Inspect a record here, or answer it in Study and tap “I’ve checked this version”.</p><ul>' +
       q.notChecked.map((x) => item(x, reviewMarkup(x.review))).join('') + '</ul></details>' : '') +
@@ -77,7 +109,13 @@ export function releaseTrayMarkup(state) {
 
 export function pilotMarkup(state) {
   if (state.releaseOnly) return '<h3>Existing Admin-preview release gate</h3><p class="muted">Only the server-confirmed ready versions below have an existing release path. Image-backed versions remain held.</p><p role="status">'+e(state.message||'')+'</p>'+(state.allowLegacyOverride?'<p><button class="secondary" type="button" data-rq-legacy aria-expanded="'+String(state.showLegacyOverride)+'">'+(state.showLegacyOverride?'Hide':'Show')+' existing exceptional key decision tools</button></p>':'')+(state.showLegacyOverride?'<p role="note">Existing owner key decision records are not independent medical review. All other release gates remain required.</p>':'')+(state.queue?releaseTrayMarkup(state):'<p>Release readiness unavailable. No release action is available.</p>')+(state.inspected?reviewerPanelMarkup(state.inspected,state.inspectState||{}):'');
+  if(state.repairOnly)return '<h3>Missing image repair</h3><p class="muted">Register missing recalled images only. Existing registered paths and reviewed versions remain protected by the server. Compare a candidate replacement from an exact Question Detail instead.</p>'+
+    (state.images?'<label><input type="checkbox" data-rq-image-authority> I confirm authorized private storage of these missing image files.</label><label>Upload missing images <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-rq-images multiple></label><p>'+e(state.images.uploaded)+' of '+e(state.images.referenced)+' registered; missing list '+e(state.images.missing.length)+'</p>':'<p>Image registry status unavailable. No upload offered.</p>')+
+    '<h3>Existing Admin-preview preparation</h3><p>Explicitly prepare eligible recalled drafts for Admin Study screens only. This is not review or learner release; all existing server eligibility checks remain required.</p><label><input type="checkbox" data-rq-preview-confirm> I confirm Admin-only preview preparation, not learner release.</label><button type="button" data-rq-promote>Move eligible questions into Admin Study screens</button><p role="status">'+e(state.message||'')+'</p>';
   const subjects = state.subjects || [];
+  if(state.practiceOnly)return '<h3>Existing Admin-only practice</h3><p class="muted">Private, non-persistent practice for eligible text questions only. Use Question Detail to inspect media or edit an exact version. Nothing is published.</p><p role="status">'+e(state.message||'')+'</p>'+
+    (subjects.length?'<p>'+subjects.map(s=>'<button type="button" class="link-button" data-rq-subject="'+e(s.subject)+'">'+e(s.subject)+'</button> ('+e(s.eligible)+' of '+e(s.total)+' in practice)').join(' · ')+'</p>':'<p>No questions uploaded yet.</p>')+
+    (state.subject?'<label><input type="checkbox" data-rq-all'+(state.showAll?' checked':'')+'> Include held questions for inspection, not practice</label>':'')+(state.question?questionMarkup(state.question,state):'');
   return '<h3>Recalled questions (pilot)</h3><p>Admin only; not published. Teaching notes are internal drafts.</p>' +
     '<label>Upload question file (.json) <input type="file" accept=".json,application/json" data-rq-file multiple></label>' +
     (state.queue ? releaseTrayMarkup(state) : '') + (state.inspected ? reviewerPanelMarkup(state.inspected, state.inspectState || {}) : '') + '<p class="muted">Reviewers and assigning questions: <a href="/web/admin.html#admin-reviewers">Admin › Reviewers</a>.</p>' +
@@ -97,12 +135,12 @@ export function pilotMarkup(state) {
 }
 
 // ADR-201: uploadImage(assetPath, file) and imageStatus() are optional; without them the image controls are hidden.
-export function mountRecalledPilot({ root, releaseOnly = false, load, stage, uploadImage = null, imageStatus = null, queue = null, promote = null, release = null, undo = null, keepKey = null, inspect = null, random = Math.random }) {
+export function mountRecalledPilot({ root, releaseOnly = false, repairOnly = false, practiceOnly = false, load, stage, uploadImage = null, imageStatus = null, queue = null, promote = null, release = null, undo = null, keepKey = null, inspect = null, random = Math.random }) {
   let inspectSeq = 0, practiceSeq = 0;
-  let state = { releaseOnly, allowLegacyOverride:releaseOnly&&!!keepKey, showLegacyOverride:false, images: null, queue: null, pendingRelease: null, busy: false, subjects: [], subject: null, list: [], question: null, confidence: null, choice: null, showAll: false, message: '', inspected: null, inspectState: { choice: null, revealed: false, postRevealChoice: null } }, disposed = false;
+  let state = { releaseOnly, repairOnly, practiceOnly, allowLegacyOverride:releaseOnly&&!!keepKey, showLegacyOverride:false, images: null, queue: null, pendingRelease: null, busy: false, subjects: [], subject: null, list: [], question: null, confidence: null, choice: null, showAll: false, message: '', inspected: null, inspectState: { choice: null, revealed: false, postRevealChoice: null } }, disposed = false;
   const render = () => { if (!disposed) root.innerHTML = pilotMarkup(state); };
   async function refresh() {
-    try { if (!releaseOnly) state.subjects = (await load({})).subjects; } catch (err) { state.message = 'Could not load (' + (err?.code || err?.message || 'error') + ').'; }
+    try { if (!releaseOnly && !repairOnly) state.subjects = (await load({})).subjects; } catch (err) { state.message = 'Could not load (' + (err?.code || err?.message || 'error') + ').'; }
     if (imageStatus) { try { const im = await imageStatus(); state.images = im && Number.isInteger(im.referenced) && Array.isArray(im.missing) ? im : null; } catch { state.images = null; } }
     // Show the tray only for a well-formed reply; an outage or an older server leaves it hidden instead of breaking the page.
     if (queue) { try { const q = await queue(); state.queue = q && ['ready', 'notChecked', 'undoable'].every((k) => Array.isArray(q[k])) ? q : null; } catch { state.queue = null; } }
@@ -120,6 +158,8 @@ export function mountRecalledPilot({ root, releaseOnly = false, load, stage, upl
     const im = state.images, need = im && Array.isArray(im.missing) && im.missing.length === im.referenced - im.uploaded ? new Set(im.missing.map((p) => p.replace(/^assets\//, ''))) : null;
     const files = need ? picked.filter((f) => need.has(f.name)) : picked;
     const skipped = picked.length - files.length;
+    if(repairOnly&&!root.querySelector('[data-rq-image-authority]')?.checked){state.message='Confirm private storage authority for these missing images first.';return render();}
+    if(repairOnly&&!need){state.message='Complete missing-image registry is unavailable. Stop and reconcile before uploading.';return render();}
     if (!files.length) { state.message = 'None of the ' + picked.length + ' selected files are needed' + (im && im.uploaded === im.referenced ? ' (all images are uploaded).' : '. Check the file names.'); return render(); }
     let stored = 0; const failed = [];
     for (const f of files) {
@@ -202,7 +242,7 @@ export function mountRecalledPilot({ root, releaseOnly = false, load, stage, upl
     const c = ev.target.closest('[data-rq-choose]'); if (c && canPracticeInPilot(state.question) && state.confidence && !state.choice) { state.choice = c.getAttribute('data-rq-choose'); return render(); }
     if (ev.target.closest('[data-rq-next]')) return next();
     if (ev.target.closest('[data-rq-legacy]') && state.allowLegacyOverride) {state.showLegacyOverride=!state.showLegacyOverride;return render();}
-    if (ev.target.closest('[data-rq-promote]') && promote) return act(promote, (r) => 'Moved ' + r.promoted.length + ' into your Study screens' + (r.skipped.length ? '; ' + r.skipped.length + ' waiting (' + [...new Set(r.skipped.map((x) => x.reason))].join(', ') + ')' : '') + '.');
+    if (ev.target.closest('[data-rq-promote]') && promote) { if(repairOnly&&!root.querySelector('[data-rq-preview-confirm]')?.checked){state.message='Confirm Admin-only preview preparation first.';return render();}return act(promote, (r) => 'Moved ' + r.promoted.length + ' into your Study screens' + (r.skipped.length ? '; ' + r.skipped.length + ' waiting (' + [...new Set(r.skipped.map((x) => x.reason))].join(', ') + ')' : '') + '.');}
     const rel = ev.target.closest('[data-rq-release]');
     if (rel && release) { const id = rel.getAttribute('data-rq-release'); state.pendingRelease = { id, stem: state.queue.ready.find((x) => x.questionVersionId === id)?.stem || id }; return render(); }
     if (ev.target.closest('[data-rq-release-no]')) { state.pendingRelease = null; return render(); }
@@ -228,7 +268,7 @@ export function mountRecalledPilot({ root, releaseOnly = false, load, stage, upl
     if (u && undo) return act(() => undo(u.getAttribute('data-rq-undo')), () => 'Undone: back to Admin preview.');
   };
   const change = (ev) => {
-    if (ev.target.matches('[data-rq-file]') && ev.target.files?.length) return upload([...ev.target.files]);
+    if (!repairOnly && stage && ev.target.matches('[data-rq-file]') && ev.target.files?.length) return upload([...ev.target.files]);
     if (ev.target.matches('[data-rq-images]') && ev.target.files?.length && uploadImage) return uploadImages([...ev.target.files]);
     if (ev.target.name === 'rq-conf' && canPracticeInPilot(state.question)) { state.confidence = ev.target.value; return render(); }
     if (ev.target.matches('[data-rq-all]')) { state.showAll = ev.target.checked; if (!state.question || (!state.showAll && !canPracticeInPilot(state.question))) return next(); return render(); }
