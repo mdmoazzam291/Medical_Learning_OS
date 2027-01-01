@@ -74,19 +74,20 @@ Because this APK is sideloaded from GitHub Releases rather than installed via Go
 - Replaces `@android:color/white` behind `ic_maskable` in `ic_launcher.xml` with `@color/backgroundColor` (`#183E34`) so parallax icon animations on tablets and foldables do not leak white borders.
 - Expands `WebViewFallbackActivity` `configChanges` (`orientation|screenSize|smallestScreenSize|screenLayout|uiMode|density|keyboard|keyboardHidden`) and sets `windowSoftInputMode="adjustResize"` so fallback sessions survive folding, split-screen resizing, theme switches, and keyboard attachment.
 
-### Follow-up visual polish roadmap
+### Shipped visual polish (`icon-1024.png`, monochrome, API 31+ splash)
 
-- Supply a high-resolution (`>= 1024×1024`) source icon to eliminate up to 2.34× bitmap upscaling on `xhdpi`–`xxxhdpi` splash screens (currently generated from `512×512` `web/icon-512.png`).
-- Add a dedicated `<monochrome>` adaptive icon layer (`monochromeIconUrl`) for Android 13–16 themed launcher icons.
-- Add an Android 12+ `res/values-v31/styles.xml` splash theme matching `#183E34` to remove the brief system splash transition flash.
+- `web/icon-1024.png` (`1024×1024`, rendered from `web/medretica-mark.svg`) replaces `512×512` as the TWA `iconUrl` / `maskableIconUrl` source, eliminating up to 2.34× bitmap upscaling on `xhdpi`–`xxxhdpi` splash screens.
+- `web/icon-monochrome-512.png` (`512×512` white-on-transparent mark) enables Android 13–16 themed launcher icons via `monochromeIconUrl` and `web/manifest.webmanifest` (`purpose: "monochrome"`).
+- `.github/workflows/android-apk.yml` generates `res/values/styles.xml` (API 24–30 base) and `res/values-v31/styles.xml` (`Theme.Medretica.Splash` matching `#183E34` `@color/backgroundColor`) so Android 12+ cold starts never flash a white system backdrop.
+- `always_use_https` is enabled on the `medretica.com` Cloudflare zone (`http://` → `301` → `https://`, verified live `2027-01-01`).
 
 ## Google Play Store Readiness Checklist
 
 Before submitting `com.medretica.app` to Google Play:
 
-- [ ] **CRITICAL — Account deletion:** Ship both an **in-app** self-serve account deletion flow and a **dedicated public web URL** (Play policy mandates both for apps supporting account creation). Today `web/privacy.html` only offers email requests via `support@medretica.com`.
+- [ ] **CRITICAL — In-app self-serve account deletion:** Dedicated public web deletion URL is ready at `https://medretica.com/web/delete-account` (`web/delete-account.html`, linked from `web/privacy.html`), explaining deletion steps, scope, and retention. An **in-app** one-tap self-serve deletion control inside Account settings (wired to the existing service-only erasure transaction + Auth deletion) is still required before Google Play submission.
 - [ ] **HIGH — Billing compliance:** If paid plans launch inside the Play-distributed app, comply with Google Play Billing (or eligible India User Choice Billing). Currently free (`INR 0`) with Cashfree disabled.
-- [ ] **HIGH — Target SDK & build hygiene:** Maintain `targetSdkVersion >= 35/36`, non-empty `versionName`, `allowBackup="false"`, and reproducible pinned Bubblewrap/Gradle builds (addressed in Wave 2 hardening).
-- [ ] **MEDIUM — Adaptive icon & splash polish:** Separate adaptive `<foreground>` / `<background>` + `<monochrome>` themed icon (Android 13+) and matching splash background color (`#183E34` or transparent emblem over `#FAFAF7`).
+- [x] **HIGH — Target SDK & build hygiene:** `targetSdkVersion 36`, non-empty `versionName`, `allowBackup="false"`, reproducible pinned `@bubblewrap/cli@1.28.1`, `zipalign -c -P 16 4`, `apksigner`, `aapt2`, and self-signed-safe `jarsigner` + `keytool -printcert` verification.
+- [x] **MEDIUM — Adaptive icon & splash polish:** High-res `1024×1024` icon, `512×512` `<monochrome>` themed icon layer, `#183E34` adaptive background, and Android 12+ `values-v31/styles.xml` splash theme.
 - [ ] **MEDIUM — Notifications & study reminders:** Enable `enableNotifications` / `DelegationService` and Web Push handlers if spaced-repetition reminders are delivered in-app.
-- [ ] **LOW — Store assets & Data Safety:** Complete Play Console Data Safety declaration, privacy policy link (`https://medretica.com/web/privacy`), educational/medical disclaimer (already in `web/terms.html`), content rating questionnaire, and store screenshots.
+- [ ] **LOW — Store assets & Data Safety:** Complete Play Console Data Safety declaration, privacy policy link (`https://medretica.com/web/privacy`), deletion URL (`https://medretica.com/web/delete-account`), educational/medical disclaimer (already in `web/terms.html`), content rating questionnaire, and store screenshots.

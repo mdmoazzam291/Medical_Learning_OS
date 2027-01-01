@@ -103,9 +103,27 @@ test('android-apk.yml enforces security, pinning, versioning, and post-build ver
   assert.match(yml, /uses-feature-not-required: name='android\.hardware\.touchscreen'/);
   assert.match(yml, /resizeableActivity/);
   assert.match(yml, /screenOrientation/);
-  assert.match(yml, /jarsigner\s+-verify\s+-strict\s+app-release-bundle\.aab/);
+  assert.match(yml, /jarsigner\s+-verify\s+app-release-bundle\.aab/);
+  assert.doesNotMatch(yml, /jarsigner\s+-verify\s+-strict/);
+  assert.match(yml, /keytool\s+-printcert\s+-jarfile\s+app-release-bundle\.aab/);
+  assert.match(yml, /values-v31/);
+  assert.match(yml, /Theme\.Medretica\.Splash/);
   assert.match(yml, /test\s+-s\s+medretica-release\.jks|\[\[\s*!\s*-s\s+medretica-release\.jks\s*\]\]/);
   assert.match(yml, /sort\s+-V\s*\|\s*tail\s+-n\s+1/);
+});
+
+test('Play-readiness icons and account deletion page are present and wired', () => {
+  const twa = JSON.parse(readText('android-twa/twa-manifest.json'));
+  assert.equal(twa.iconUrl, 'https://medretica.com/web/icon-1024.png');
+  assert.equal(twa.maskableIconUrl, 'https://medretica.com/web/icon-1024.png');
+  assert.equal(twa.monochromeIconUrl, 'https://medretica.com/web/icon-monochrome-512.png');
+
+  const del = readText('web/delete-account.html');
+  assert.match(del, /Delete Your Account &amp; Data/);
+  assert.match(del, /support@medretica\.com/);
+  assert.match(del, /interactive-widget=resizes-content/);
+  const privacy = readText('web/privacy.html');
+  assert.match(privacy, /\/web\/delete-account\.html/);
 });
 
 test('android-twa/.gitignore ignores signing keys, generated Android project, and build artifacts', () => {

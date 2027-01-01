@@ -235,6 +235,46 @@ jobs:
                 fs.writeFileSync(iconPath, iconXml, 'utf8');
               }
             }
+
+            // Add base style for API 24-30 and Android 12+ (API 31+) system splash theme matching
+            // #183E34 so cold starts do not flash a white system backdrop before the TWA splash.
+            const valuesBaseDir = 'app/src/main/res/values';
+            const baseStylesPath = valuesBaseDir + '/styles.xml';
+            fs.mkdirSync(valuesBaseDir, { recursive: true });
+            const baseStyleBlock = '    <style name=\"Theme.Medretica.Splash\" parent=\"@android:style/Theme.Translucent.NoTitleBar\" />\n';
+            if (fs.existsSync(baseStylesPath)) {
+              let existing = fs.readFileSync(baseStylesPath, 'utf8');
+              if (!existing.includes('Theme.Medretica.Splash')) {
+                existing = existing.replace('</resources>', baseStyleBlock + '</resources>');
+                fs.writeFileSync(baseStylesPath, existing, 'utf8');
+              }
+            } else {
+              fs.writeFileSync(baseStylesPath, '<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<resources>\n' + baseStyleBlock + '</resources>\n', 'utf8');
+            }
+            const valuesV31Dir = 'app/src/main/res/values-v31';
+            fs.mkdirSync(valuesV31Dir, { recursive: true });
+            const v31Styles = [
+              '<?xml version=\"1.0\" encoding=\"utf-8\"?>',
+              '<resources>',
+              '    <style name=\"Theme.Medretica.Splash\" parent=\"@android:style/Theme.Translucent.NoTitleBar\">',
+              '        <item name=\"android:windowSplashScreenBackground\">@color/backgroundColor</item>',
+              '        <item name=\"android:windowSplashScreenIconBackgroundColor\">@color/backgroundColor</item>',
+              '        <item name=\"android:windowSplashScreenAnimatedIcon\">@drawable/splash</item>',
+              '    </style>',
+              '</resources>',
+              ''
+            ].join('\n');
+            fs.writeFileSync(valuesV31Dir + '/styles.xml', v31Styles, 'utf8');
+            let manifestForTheme = fs.readFileSync(manifestPath, 'utf8');
+            if (!manifestForTheme.includes('Theme.Medretica.Splash')) {
+              const updatedTheme = manifestForTheme.replace(
+                /(<application\b[^>]*?android:theme=\")[^\"]*(\")/,
+                '\$1@style/Theme.Medretica.Splash\$2'
+              );
+              if (updatedTheme !== manifestForTheme) {
+                fs.writeFileSync(manifestPath, updatedTheme, 'utf8');
+              }
+            }
           "
 
       - name: Build signed APK and AAB
@@ -323,8 +363,13 @@ jobs:
           echo "Verified targetSdkVersion=$TARGET_SDK, versionCode=$VERSION_CODE, versionName=$VERSION_NAME, multi-device flags"
 
           if [[ -f app-release-bundle.aab ]]; then
-            jarsigner -verify -strict app-release-bundle.aab
-            echo "Verified AAB signature."
+            # Android release keystores are self-signed, so jarsigner -strict exits 4 on the
+            # expected self-signed chain warning. Verify cryptographic integrity and exact cert match.
+            jarsigner -verify app-release-bundle.aab | tee aab-verify.txt
+            grep -qi '^jar verified\.' aab-verify.txt
+            keytool -printcert -jarfile app-release-bundle.aab | tee aab-cert.txt
+            tr -d ':' < aab-cert.txt | grep -qi "$EXPECTED_CERT_SHA256"
+            echo "Verified AAB signature and certificate SHA-256."
           fi
 
       - name: Remove signing key
