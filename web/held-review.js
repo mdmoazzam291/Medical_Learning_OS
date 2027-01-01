@@ -212,6 +212,8 @@ async function originalOwner(){
   });
   root.append(label('Original draft batch',batches),label('Subject',subject),label('Exact question ID (optional)',exactId),filter,label('Reviewer',who),label('Due days',due),label('I authorize private review of these selected original drafts only',confirm),assign,receipt,list,detail);
   await loadBatches();if(query.get('importId')&&[...batches.options].some(x=>x.value===query.get('importId')))batches.value=query.get('importId');await page();
+  // A reviewer-history link pins an exact original batch and question. Match the held-review deep-link behavior.
+  if(pin&&pin.importId===query.get('importId')&&exactId.value.trim())await show(exactId.value.trim());
 }
 async function review(){
   document.querySelector('#back').href='/web/reviewer.html';
