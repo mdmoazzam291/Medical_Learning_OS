@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {setup,R1,R2,L} from './helpers/recalled-review-setup.js';
 import {readFileSync} from 'node:fs';
-import {reviewersAdminMarkup,reviewHistoryMarkup} from '../web/reviewers-admin.js';
+import {reviewersAdminMarkup,reviewHistoryMarkup,historyMediaSlots} from '../web/reviewers-admin.js';
 import {heldAssign,heldAnswer,heldVerdict,heldWithdraw} from '../src/adapters/d1-held-review.js';
 import {stageImport} from '../src/adapters/d1-library.js';
 import {parsePgJson} from '../src/domain/pg-jsonb.js';
@@ -65,4 +65,45 @@ test('Admin history is reviewer-specific, preserves exact lane and withdrawn evi
  assert.equal(second.items.length,2);assert.equal(second.next,null);
  assert.equal(new Set([...first.items,...second.items].map(x=>x.assignmentId)).size,42);
 
+});
+
+test('exact reviewed preview displays separate question and explanation media, and never uses raw asset paths',()=>{
+ const qv='UPYQ-000001@1',who='u1';
+ const markup=reviewHistoryMarkup({userId:who,lane:'study',items:[{assignmentId:1,questionId:'UPYQ-000001',versionRef:qv,subject:'Fictional',stem:'Synthetic stem',decision:'agrees',recordedAt:'2027-01-01'}],inspected:{questionVersionId:qv,stem:'Synthetic stem',options:[{text:'Synthetic response'}],answerOptionId:'a',explanation:'Synthetic explanation <safe>',media:[{role:'prompt',position:0,url:'blob:synthetic-1'},{role:'explanation',position:0,url:'blob:synthetic-2'},{role:'explanation',position:1,url:null}]}},[{userId:who,displayName:'Synthetic reviewer'}]);
+ assert.match(markup,/Question image 1/);
+ assert.match(markup,/Explanation image 1/);
+ assert.match(markup,/Synthetic explanation &lt;safe&gt;/);
+ assert.match(markup,/src="blob:synthetic-1"/);
+ assert.match(markup,/src="blob:synthetic-2"/);
+ assert.ok(markup.indexOf('blob:synthetic-1')<markup.indexOf('Synthetic response'));
+ assert.ok(markup.indexOf('blob:synthetic-2')>markup.indexOf('Synthetic explanation'));
+ assert.match(markup,/Image unavailable/);
+ assert.match(markup,/not proof of historical image authority/);
+ assert.doesNotMatch(markup,/<safe>|src="assets\//);
+});
+
+test('history image uses secured exact version and slot, with no-store and no redirect; missing data fails closed',async()=>{
+ const {createCloudOwner}=await import('../src/adapters/cloud-owner.js');
+ const calls=[];let status=200,type='image/png';
+ const owner=createCloudOwner({projectUrl:'https://fixture.supabase.co',apiUrl:'https://fixture.invalid',publishableKey:'sb_publishable_fixture',auth:{getSession:async()=>({accessToken:'synthetic'})},fetchFn:async(url,init)=>{
+  calls.push({url,init});return new Response(new Uint8Array([1,2,3]),{status,headers:{'content-type':type}});
+ }});
+ const b=await owner.recalledReviewerImage('UPYQ-000001@1','explanation',1);
+ assert.equal(b.size,3);const {url,init}=calls[0],u=new URL(url);
+ assert.match(u.pathname,/\/owner-api\/nmc-preview\/question-editor\/preview-media$/);
+ assert.deepEqual(Object.fromEntries(u.searchParams),{questionVersionId:'UPYQ-000001@1',role:'explanation',position:'1'});
+ assert.equal(init.method,'GET');assert.equal(init.cache,'no-store');assert.equal(init.redirect,'error');assert.equal(init.headers.Authorization,'Bearer synthetic');
+ status=409;await assert.rejects(owner.recalledReviewerImage('UPYQ-000001@1','prompt',0),{status:409});
+ status=200;type='text/html';await assert.rejects(owner.recalledReviewerImage('UPYQ-000001@1','prompt',0),{status:409});
+});
+
+test('valid larger historical slot sets keep text and explicitly hold unsupported media',()=>{
+ const slots=Array.from({length:20},(_,position)=>({role:'prompt',position,assetPath:'synthetic'}));
+ assert.equal(historyMediaSlots(slots).length,20);
+ assert.equal(historyMediaSlots(slots).filter(i=>i.fetchable).length,6);
+ assert.equal(historyMediaSlots([{role:'prompt',position:0},{role:'prompt',position:0}]),null);
+ assert.equal(historyMediaSlots([{role:'prompt',position:20}]),null);
+ const qv='UPYQ-000001@1',who='u1';
+ const markup=reviewHistoryMarkup({userId:who,lane:'study',items:[{assignmentId:1,versionRef:qv,questionId:'UPYQ-000001',stem:'Fictional stem'}],inspected:{questionVersionId:qv,stem:'Preserved text',options:[],media:[{role:'prompt',position:6,url:null}],mediaWarning:true}},[]);
+ assert.match(markup,/Preserved text/);assert.match(markup,/Question image 7/);assert.match(markup,/Image unavailable/);assert.match(markup,/Media metadata cannot be verified/);
 });

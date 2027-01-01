@@ -56,7 +56,15 @@ try{
    }
    if(path.endsWith('/original-review/batches')){originalReads++;return reply(envelope('original-owner-batches-v1',{items:[originalBatch],next:null}));}
    if(path.endsWith('/question-editor/preview')&&req.method()==='GET')return reply(envelope('private-question-editor-v1',{lane:'preview',questionId:previewId,digest:previewVersion,version:1,document:previewDocument,showReviewerName:true,history:[]}));
-   if(path.endsWith('/question-editor/preview-media'))return route.fulfill({status:200,contentType:'image/png',body:oldPNG});
+   if(path.endsWith('/question-editor/preview-media')){
+    assert.equal(req.method(),'GET');assert.equal(url.searchParams.get('questionVersionId'),previewVersion);
+    if(url.searchParams.get('role')==='explanation'&&url.searchParams.get('position')==='1')return reply({error:'synthetic_missing'},409);
+    return route.fulfill({status:200,contentType:'image/png',body:oldPNG});
+   }
+   if(path.endsWith('/recalled-questions/reviewer')){
+     assert.equal(req.method(),'GET');assert.equal(url.searchParams.get('questionVersionId'),previewVersion);
+     return reply({contractId:'admin-reviewer-question-v1',...previewDocument,images:[...previewDocument.images,{role:'explanation',position:0,assetPath:'assets/IMG-000000000003.png'},{role:'explanation',position:1,assetPath:'assets/IMG-000000000004.png'}]});
+   }
    if(path.endsWith('/question-media/list')){
     assert.equal(url.searchParams.get('lane'),'preview');assert.equal(url.searchParams.get('versionRef'),previewVersion);
     return reply(envelope('private-media-list-v1',{current:mediaCandidate,history:mediaCandidate?[mediaCandidate]:[],events:mediaEvents}));
@@ -77,7 +85,7 @@ try{
    if(path.endsWith('/question-editor')&&req.method()==='POST'){const b=req.postDataJSON();assert.equal(b.baseDigest,String(editorVersion).repeat(64));assert.equal(b.confirmPrivateUse,true);assert.equal(b.showReviewerName,false);assert.deepEqual(b.changes,{stem:'Corrected synthetic stem'});editorQuestion={...editorQuestion,...b.changes};editorVersion++;editorName=false;return reply(editorRecord());}
    if(path.endsWith('/original-review/detail')){assert.equal(req.method(),'GET');assert.equal(url.searchParams.get('importId'),originalBatch.importId);assert.equal(url.searchParams.get('id'),'fixture-q1');return reply(envelope('original-owner-detail-v1',{id:'fixture-q1',subject:'Physiology',document:editorQuestion,sources:[],assignments:[{id:19,reviewer:'Synthetic reviewer',verdict:'concern',reviewEvidence:{note:'Fictional concern'},historical:editorVersion>1}],next:null}));}
    if(path.endsWith('/original-review/list')){originalReads++;assert.equal(url.searchParams.get('importId'),originalBatch.importId);return reply(envelope('original-owner-list-v1',{importId:originalBatch.importId,digest,items:originalRows}));}
-   if(path.endsWith('/recalled-reviewers/history')){assert.equal(req.method(),'GET');assert.equal(url.searchParams.get('reviewer'),reviewerId);const lane=url.searchParams.get('lane');return reply({contractId:'owner-reviewer-submissions-v1',reviewerId,lane,items:lane==='original'?[{assignmentId:19,questionId:'fixture-q1',versionRef:digest,importId:originalBatch.importId,subject:'Physiology',stem:'Synthetic reviewed draft',decision:'concern',recordedAt:'2027-01-01T00:00:00Z',note:'Synthetic reviewer concern',evidence:'Synthetic reference',withdrawn:false}]:[],next:null});}
+   if(path.endsWith('/recalled-reviewers/history')){assert.equal(req.method(),'GET');assert.equal(url.searchParams.get('reviewer'),reviewerId);const lane=url.searchParams.get('lane');return reply({contractId:'owner-reviewer-submissions-v1',reviewerId,lane,items:lane==='original'?[{assignmentId:19,questionId:'fixture-q1',versionRef:digest,importId:originalBatch.importId,subject:'Physiology',stem:'Synthetic reviewed draft',decision:'concern',recordedAt:'2027-01-01T00:00:00Z',note:'Synthetic reviewer concern',evidence:'Synthetic reference',withdrawn:false}]:lane==='study'?[{assignmentId:20,questionId:previewId,versionRef:previewVersion,subject:'Pathology',stem:'Fictional comparison diagram',decision:'agrees',recordedAt:'2027-01-01T00:00:00Z',withdrawn:false}]:[],next:null});}
    if(path.endsWith('/recalled-reviewers'))return reply({contractId:'recalled-reviewers-v3',reviewers:[{userId:reviewerId,displayName:'Synthetic reviewer',active:true,agreed:true,level:'L1',stats:{original:{assigned:1,answered:0,assessed:0,pending:1,overdue:0,concerns:0}}}],overview:{pipeline:{unassigned:0,waiting:0,reviewed:0,needsYou:0},overdue:[]},invites:[]});
    if(path.endsWith('/recalled-questions/release-history'))return reply({contractId:'recalled-release-history-v1',items:[],next:null});
    if(path.endsWith('/recalled-questions/release-queue'))return reply({ready:[],notChecked:[],undoable:[],releasedTotal:0,imageVersionHeld:[{questionVersionId:'UPYQ-000002@1',label:'Synthetic',stem:'Synthetic image hold'}]});
@@ -144,6 +152,20 @@ try{
   await history.locator('summary').click();await history.getByText('Synthetic reviewer concern',{exact:true}).waitFor();
   assert.match(await history.getByRole('link',{name:'Open current question review desk →'}).getAttribute('href'),/original=1.*questionId=fixture-q1/);
   await history.getByRole('button',{name:'Recalled private drafts'}).click();await history.getByText('No completed review receipts in this collection.').waitFor();
+  await history.getByRole('button',{name:'Admin preview',exact:true}).click();
+  const reviewedPreview=history.locator('summary').filter({hasText:'Fictional comparison diagram'});
+  await reviewedPreview.waitFor();await reviewedPreview.click();
+  const beforeImageInspection=writes.length;
+  await history.getByRole('button',{name:'Inspect reviewed question version →'}).click();
+  const inspected=history.locator('[data-rv-inspected]');
+  await inspected.getByText('Fictional explanation',{exact:true}).waitFor();
+  for(const name of ['Question image 1','Explanation image 1']){
+    const img=inspected.getByRole('img',{name,exact:true});
+    await img.waitFor();await img.evaluate(n=>n.decode());assert.equal(await img.evaluate(n=>n.naturalWidth),2);
+  }
+  await inspected.getByText('Image unavailable or version cannot be verified. Keep on hold.').waitFor();
+  assert.equal(writes.length,beforeImageInspection);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
   await history.getByRole('button',{name:'Close',exact:true}).click();
   await page.locator('#admin-reviewers .qb-tabs').getByRole('link',{name:'Imports',exact:true}).click();
   const intake=page.locator('#owner-question-intake');
