@@ -103,6 +103,7 @@ function cardMarkup(r, overdueByName) {
     ((n(t.overdue) || n(r.flagged)) ? '<p class="rv-desk-exceptions">' + e([n(t.overdue) ? t.overdue + ' overdue' : '', n(r.flagged) ? r.flagged + ' flagged' : ''].filter(Boolean).join(' · ')) + '</p>' : '') +
     '<p class="rv-actions">' +
       (r.active && !r.awayUntil ? '<button type="button" class="secondary" data-rv-assign-to="' + e(r.userId) + '">Assign questions</button> ' : '') +
+      '<button type="button" class="secondary" data-rv-history="' + e(r.userId) + '">Reviewed questions' + (r.stats ? ' ('+e(n(s.matched)+n(s.assessed)+n(h.assessed)+n(original?.assessed))+ ' recorded)' : '') + '</button> ' +
       (n(r.open) ? '<button type="button" class="secondary" data-rv-manage="' + e(r.userId) + '">Manage Study open questions (' + e(r.open) + ')</button> ' : '') + '</p>' +
     '<details class="rv-card-details"><summary>Reviewer details</summary>' +
     '<p class="rv-card-status">' + statusToken(r.agreed ? 'ok' : 'warning', r.agreed ? 'Agreement accepted' : 'Agreement not yet') + ' ' +
@@ -260,6 +261,22 @@ export function heldAssignDialog(state) {
     '</dialog>';
 }
 
+const historyLanes={study:'Admin preview',held:'Recalled private drafts',original:'Medretica originals'};
+const reviewWords={agrees:'Matched proposed key',guessed:'Matched while guessing',reviewer_wrong:'Reviewer corrected own answer',key_wrong:'Key concern',unsure:'Uncertain',cannot_verify:'Cannot verify',no_concern:'No concern recorded',concern:'Concern recorded'};
+export function reviewHistoryMarkup(h,reviewers){
+ if(!h)return '';
+ const who=reviewers.find(r=>r.userId===h.userId);
+ const laneButtons=Object.entries(historyLanes).map(([id,label])=>'<button type="button" class="secondary" data-rv-history-lane="'+id+'" aria-pressed="'+(h.lane===id)+'">'+e(label)+'</button>').join(' ');
+ const entries=(h.items??[]).map(x=>{
+   const href=h.lane==='original'?'/web/held-review.html?'+new URLSearchParams({original:'1',importId:x.importId,questionId:x.questionId}):h.lane==='held'?'/web/held-review.html?'+new URLSearchParams({questionId:x.questionId}):null;
+   return '<li><details><summary><strong>'+e(reviewWords[x.decision]??'Review recorded')+'</strong> · '+e(x.subject||'Unclassified')+(x.withdrawn?' · Withdrawn (historical)':'')+'<br>'+e(x.stem||x.questionId)+'</summary><p class="muted">'+e(x.questionId)+' · receipt '+e(x.assignmentId)+' · '+e(x.recordedAt)+'</p><p class="muted">Reviewed version: '+e(x.versionRef)+'</p>'+(x.note?'<p>'+e(x.note)+'</p>':'')+(x.evidence?'<p>Reference: '+e(x.evidence)+'</p>':'')+(href?'<a class="secondary" href="'+e(href)+'">Open current question review desk →</a>':'<button type="button" class="secondary" data-rv-history-inspect="'+e(x.versionRef)+'">Inspect reviewed question version →</button>')+'</details></li>';
+ }).join('');
+ return '<section class="rv-manage" aria-labelledby="rv-history-title"><div class="section-heading"><h3 id="rv-history-title" tabindex="-1">Reviewed questions: '+e(who?.displayName??'Reviewer')+'</h3><button type="button" class="secondary" data-rv-history-close>Close</button></div><p class="muted">Saved review receipts, including withdrawn historical evidence; the roster count uses reported completion statistics. Not medical approval or learner release.</p><div class="rv-actions" role="group" aria-label="Question collection">'+laneButtons+'</div>'+
+ (h.loading?'<p role="status">Loading reviewed questions…</p>':h.error?'<p role="alert">Could not verify review history. <button type="button" class="secondary" data-rv-history-retry>Retry</button></p>':entries?'<ul class="rv-list">'+entries+'</ul>':'<p>No completed review receipts in this collection.</p>')+
+ (h.inspectLoading?'<p role="status">Loading exact reviewed version…</p>':h.inspectError?'<p role="alert">Exact version could not be verified.</p>':h.inspected?'<div class="state-block"><h4>Exact reviewed version</h4><p class="muted">'+e(h.inspected.questionVersionId)+'</p><p>'+e(h.inspected.stem)+'</p><ol>'+h.inspected.options.map(x=>'<li>'+e(x.text)+'</li>').join('')+'</ol><p class="muted">Historical question content. Not approval.</p></div>':'')+
+ (h.next&&!h.loading&&!h.error?'<button type="button" class="secondary" data-rv-history-more>More reviewed questions →</button>':'')+'</section>';
+}
+
 export function reviewersAdminMarkup(state) {
   const list = state.reviewers, o = state.overview;
   if (!list) return '<div class="section-heading"><div><h2>Reviewers</h2></div></div><p class="muted" role="status">Loading reviewers…</p>';
@@ -293,7 +310,7 @@ export function reviewersAdminMarkup(state) {
       '<ol class="rv-pipeline rv-desk-pipeline" aria-label="Review pipeline for questions in Admin preview">' + stages.map(([label, value]) => '<li><span>' + e(label) + '</span><strong>' + e(value ?? '—') + '</strong></li>').join('') + '</ol>' +
       auditMarkup(o, state.spotOpen) + '</section>' +
     '<section id="rv-roster" aria-label="Reviewer roster"' + (view === 'reviewers' ? '' : ' hidden') + '><h3>Reviewer roster <small>· ' + e(list.filter((r) => r.active).length) + ' active</small></h3>' +
-    manageMarkup(state.manage, list) + (list.length ? '<ul class="card-grid rv-cards">' + list.map((r) => cardMarkup(r, nextDue)).join('') + '</ul>'
+    reviewHistoryMarkup(state.history,list) + manageMarkup(state.manage, list) + (list.length ? '<ul class="card-grid rv-cards">' + list.map((r) => cardMarkup(r, nextDue)).join('') + '</ul>'
       : '<div class="state-block state-block-empty"><h3>Add your first reviewer</h3><p>Ask them to create a Medretica account, then add them here by email.</p></div>') + '</section>' +
     assignDialog(state) + heldAssignDialog(state) + addDialog(state) + '</section>';
 }
@@ -312,10 +329,10 @@ async function copy(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
 }
 
-export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview, changeAssignment = null, categories = null, openAssignments = null, changeAssignments = null, cancelInvite = null, heldReviewers = null, heldAssignPreview = null, heldAssignAllChunk = null, compact=false }) {
-  let state = { reviewers: null, overview: null, invites: [], message: '', busy: false, preview: null, dueDays: 7, addOpen: false, addError: '', addNotFound: false, draft: {}, copyFallback: '', filter: {}, categories: null, manage: null, compact, view: compact?'reviewers':'queue', queue: 'needs', overdueItem: null, assignOpen: false, spotOpen: null,
+export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview, changeAssignment = null, categories = null, openAssignments = null, reviewHistory = null, inspectReviewVersion = null, changeAssignments = null, cancelInvite = null, heldReviewers = null, heldAssignPreview = null, heldAssignAllChunk = null, compact=false }) {
+  let state = { reviewers: null, overview: null, invites: [], message: '', busy: false, preview: null, dueDays: 7, addOpen: false, addError: '', addNotFound: false, draft: {}, copyFallback: '', filter: {}, categories: null, manage: null, history:null, compact, view: compact?'reviewers':'queue', queue: 'needs', overdueItem: null, assignOpen: false, spotOpen: null,
     held: { open: false, reviewers: [], reviewerId: '', subject: '', dueDays: 7, authorise: false, preview: null, previewKey: '', busy: false, message: '', totals: null, skipped: [], resumeAfter: '' } };
-  let assignmentRevision = 0, assignmentOpener = null, disposed = false, rosterEpoch = 0, manageEpoch = 0;
+  let assignmentRevision = 0, assignmentOpener = null, disposed = false, rosterEpoch = 0, manageEpoch = 0, historyEpoch=0;
   const invalidate = () => { assignmentRevision += 1; state.preview = null; };
   const clearPreviewControls = () => {
     invalidate();
@@ -327,6 +344,7 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
   if (categories) categories().then((c) => { if (!disposed) { state.categories = c; render(); } }, () => {});
   async function openManage(userId) {
     if (state.busy || !openAssignments) return;
+    historyEpoch++;state.history=null;
     const gen = ++manageEpoch;
     state.manage = { userId, items: null, selected: [], subject: '', image: '' };
     render(() => root.querySelector('.rv-manage [role="status"]'));
@@ -341,6 +359,21 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     }
     if (disposed || gen !== manageEpoch) return;
     render(() => root.querySelector('#rv-manage-title'));
+  }
+  async function openHistory(userId,lane='original',after=''){
+    if(!reviewHistory||disposed)return;
+    manageEpoch++;state.manage=null;
+    const gen=++historyEpoch,prior=after?state.history?.items??[]:[];
+    state.history={userId,lane,items:prior,loading:true,next:null,error:false};
+    render(()=>root.querySelector('#rv-history-title'));
+    root.querySelector('#rv-history-title')?.scrollIntoView?.({block:'nearest'});
+    try{
+      const r=await reviewHistory(userId,lane,after);
+      if(disposed||gen!==historyEpoch)return;
+      if(r?.contractId!=='owner-reviewer-submissions-v1'||r.reviewerId!==userId||r.lane!==lane||!Array.isArray(r.items)||r.items.length>40||r.items.some(x=>!Number.isSafeInteger(x.assignmentId)||x.assignmentId<=0)||new Set([...prior,...r.items].map(x=>x.assignmentId)).size!==prior.length+r.items.length||(r.next!==null&&(r.next===after||String(r.items.at(-1)?.assignmentId)!==r.next)))throw Error('Invalid review history');
+      state.history={...state.history,items:[...prior,...r.items],loading:false,next:r.next};
+    }catch{if(disposed||gen!==historyEpoch)return;state.history={...state.history,loading:false,error:true};}
+    render(()=>root.querySelector('#rv-history-title'));
   }
   const focusAttrs = ['data-rv-view', 'data-rv-queue', 'data-rv-overdue-item', 'data-rv-filter', 'data-rv-due', 'data-rv-limit',
     'data-rv-to-pick', 'data-rv-preview', 'data-rv-assign', 'data-rv-manage', 'data-rv-mfilter', 'data-rv-mpick', 'data-rv-mall',
@@ -585,6 +618,26 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     }
     const tog = ev.target.closest('[data-rv-toggle]');
     if (tog) return act(() => setReviewer({ userId: tog.getAttribute('data-rv-toggle'), active: tog.getAttribute('data-active') !== '1' }), (r) => r.displayName + (r.active ? ' turned on.' : ' turned off.'));
+    const history=ev.target.closest('[data-rv-history]');
+    if(history&&reviewHistory){
+      const id=history.getAttribute('data-rv-history'),r=state.reviewers?.find(x=>x.userId===id);
+      const lane=r?.stats?.original?.assessed?'original':r?.stats?.held?.assessed?'held':(r?.stats?.study?.matched||r?.stats?.study?.assessed)?'study':'original';
+      return openHistory(id,lane);
+    }
+    if(ev.target.closest('[data-rv-history-close]')){const id=state.history?.userId;historyEpoch++;state.history=null;return render(()=>findControl('data-rv-history',id));}
+    const hl=ev.target.closest('[data-rv-history-lane]');if(hl&&state.history)return openHistory(state.history.userId,hl.getAttribute('data-rv-history-lane'));
+    if(ev.target.closest('[data-rv-history-more]')&&state.history?.next&&!state.history.loading)return openHistory(state.history.userId,state.history.lane,state.history.next);
+    if(ev.target.closest('[data-rv-history-retry]')&&state.history)return openHistory(state.history.userId,state.history.lane);
+    const hi=ev.target.closest('[data-rv-history-inspect]');
+    if(hi&&inspectReviewVersion&&state.history?.lane==='study'){
+      const qv=hi.getAttribute('data-rv-history-inspect');if(!state.history.items.some(x=>x.versionRef===qv))return;
+      const gen=++historyEpoch;state.history={...state.history,inspectLoading:true,inspected:null,inspectError:false};render();
+      try{const v=await inspectReviewVersion(qv);if(disposed||gen!==historyEpoch)return;
+        if(v?.contractId!=='admin-reviewer-question-v1'||v.questionVersionId!==qv||typeof v.stem!=='string'||!Array.isArray(v.options))throw Error('Version mismatch');
+        state.history={...state.history,inspected:{questionVersionId:v.questionVersionId,stem:v.stem,options:v.options.map(x=>({text:x.text}))},inspectLoading:false};
+      }catch{if(disposed||gen!==historyEpoch)return;state.history={...state.history,inspectLoading:false,inspectError:true};}
+      render();return;
+    }
     const mg = ev.target.closest('[data-rv-manage]');
     if (mg && openAssignments) return openManage(mg.getAttribute('data-rv-manage'));
     if (ev.target.closest('[data-rv-manage-close]')) { manageEpoch += 1; state.manage = null; return render(); }

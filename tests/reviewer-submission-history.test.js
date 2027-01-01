@@ -1,0 +1,68 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {setup,R1,R2,L} from './helpers/recalled-review-setup.js';
+import {readFileSync} from 'node:fs';
+import {reviewersAdminMarkup,reviewHistoryMarkup} from '../web/reviewers-admin.js';
+import {heldAssign,heldAnswer,heldVerdict,heldWithdraw} from '../src/adapters/d1-held-review.js';
+import {stageImport} from '../src/adapters/d1-library.js';
+import {parsePgJson} from '../src/domain/pg-jsonb.js';
+import {originalAssign,originalAnswer,originalVerdict} from '../src/adapters/d1-original-review.js';
+const now=new Date('2026-12-31T00:00:00Z');
+const path=(id,lane,after='')=>'/nmc-preview/recalled-reviewers/history?'+new URLSearchParams({reviewer:id,lane,...(after?{after}:{})});
+test('reviewer cards offer read-only history even before first review',()=>{
+ const html=reviewersAdminMarkup({reviewers:[{userId:R1,displayName:'Fictional Reviewer',active:true,level:'L1'}],overview:{},view:'reviewers'});
+ assert.match(html,/data-rv-history="/);assert.match(html,/Reviewed questions/);
+});
+test('Admin history is reviewer-specific, preserves exact lane and withdrawn evidence, and is read-only',async()=>{
+ const {d1,owner,as,v}=await setup();
+ d1.raw.exec(readFileSync('cloudflare/d1-content/0025_held_draft_reviews.sql','utf8'));
+ d1.raw.exec(readFileSync('cloudflare/d1-content/0026_original_draft_reviews.sql','utf8'));
+ const a=as(R1),b=as(R2);
+ for(const [id,reviewer] of [[R1,a],[R2,b]]){await owner('POST','/nmc-preview/recalled-reviewers',{userId:id,displayName:'Synthetic '+id.slice(-1)});await reviewer('POST','/reviewer/agree',{consentName:false,consentCertificate:false});}
+ await owner('POST','/nmc-preview/recalled-questions/assign-review',{});
+ const a1=(await a('GET','/reviewer/queue')).body.items.find(x=>x.questionVersionId===v[0]);
+ await a('POST','/reviewer/answer',{assignmentId:a1.assignmentId,optionId:'a',confidence:3});
+ const b1=(await b('GET','/reviewer/queue')).body.items[0];await b('POST','/reviewer/answer',{assignmentId:b1.assignmentId,optionId:'a',confidence:2});
+ const id='UPYQ-000001';
+ const doc={format:'mlos-recalled-question-v1',id,subject:'Fictional',label:'Recalled',recalledIn:[{exam:'Synthetic',years:[2020]}],stem:'Held synthetic stem',options:[{id:'a',text:'A'},{id:'b',text:'B'}],answerKey:'a',explanation:'Hidden explanation',questionImages:[],explanationImages:[],completeness:'recovered_held',holdReason:'Synthetic',concepts:[]};
+ d1.raw.prepare('INSERT INTO content_recalled_question_drafts(question_id,subject,practice_eligible,document,source,staged_by) VALUES(?,?,0,?,?,?)').run(id,'Fictional',JSON.stringify(doc),'test','test');
+ const h=(await heldAssign(d1,{ids:[id],reviewerId:R1,confirm:true,dueDays:7},'test',now)).receipts[0].assignmentId;
+ await heldAnswer(d1,R1,{assignmentId:h,optionId:'a',confidence:3,note:null},now);
+ await heldVerdict(d1,R1,{assignmentId:h,verdict:'concern',note:'Synthetic concern',evidence:'Synthetic receipt'},now);
+ await heldWithdraw(d1,{assignmentId:h,reason:'Synthetic withdrawal'},'test',now);
+ const q={questionId:'ORIGINAL-fixture-1',stem:'Original synthetic stem',options:[{optionId:'A',text:'One'},{optionId:'B',text:'Two'}],answerOptionId:'B',explanation:'Hidden rationale',conceptLinks:[{conceptId:'fixture-concept',role:'primary'}],sourceIds:['fixture-source'],origins:[],classification:{subjects:['physiology'],systems:[],organs:[],domains:[],tasks:[]}};
+ const m={schemaVersion:1,importId:'fixture-history-import',concepts:[],sources:[{sourceId:'fixture-source',title:'Fixture authority',url:null,version:'v1',evidence:'Synthetic test'}],questions:[q],notes:[],noteQuestionLinks:[]};
+ const receipt=await stageImport(d1,parsePgJson(JSON.stringify(m)),null);
+ const o=(await originalAssign(d1,{importId:m.importId,digest:receipt.digest,ids:[q.questionId],reviewerId:R1,dueDays:7,confirm:true},'test',now)).receipts[0].assignmentId;
+ await originalAnswer(d1,R1,{assignmentId:o,optionId:'B',confidence:2,note:null},now);
+ await originalVerdict(d1,R1,{assignmentId:o,verdict:'no_concern',note:'Synthetic review',evidence:null},now);
+ const before=d1.raw.prepare('SELECT count(*) n FROM original_draft_review_events').get().n;
+ for(const [lane,want] of [['study',a1.assignmentId],['held',h],['original',o]]){
+  const result=await owner('GET',path(R1,lane));assert.equal(result.status,200,JSON.stringify(result.body));assert.equal(result.body.reviewerId,R1);assert.equal(result.body.lane,lane);
+  assert.equal(result.body.items.length,1);assert.equal(result.body.items[0].assignmentId,want);
+  assert.equal('answerKey' in result.body.items[0],false);assert.equal('explanation' in result.body.items[0],false);
+  if(lane==='held')assert.deepEqual([result.body.items[0].decision,result.body.items[0].withdrawn],['concern',true]);
+  if(lane==='original')assert.equal(result.body.items[0].questionId,q.questionId);
+ }
+ assert.equal((await owner('GET',path(R2,'held'))).body.items.length,0);
+ assert.equal((await owner('GET',path(R1,'held',String(h)))).body.items.length,0);
+ assert.equal((await as(L)('GET',path(R1,'held'))).status!==200,true);
+ const escaped=reviewHistoryMarkup({userId:R1,lane:'held',items:[{assignmentId:1,questionId:id,versionRef:'a'.repeat(64),subject:'Fictional',stem:'<script>not markup</script>',decision:'concern',recordedAt:'2027-01-01',note:'<img onerror=x>',withdrawn:true}]},[{userId:R1,displayName:'Reviewer <x>'}]);
+ assert.match(escaped,/Withdrawn \(historical\)/);assert.doesNotMatch(escaped,/<script>|<img onerror/);
+ assert.equal((await owner('GET',path(R1,'invalid'))).status,400);
+ assert.equal((await owner('GET',path(R1,'held')+'&reviewer='+R2)).status,400);
+ assert.equal(d1.raw.prepare('SELECT count(*) n FROM original_draft_review_events').get().n,before);
+ // Historical snapshots are separate receipts; cursor pages must not repeat them.
+ for(let i=0;i<41;i++){
+   const digest=i.toString(16).padStart(64,'0');
+   const a=d1.raw.prepare('INSERT INTO recalled_held_review_assignments(question_id,reviewer_id,snapshot,media,digest,assigned_by,assigned_at,due_at) VALUES(?,?,?,?,?,?,?,?)').run(id,R1,JSON.stringify({...doc,stem:'Fictional snapshot '+i}),'[]',digest,'test',now.toISOString(),now.toISOString()).lastInsertRowid;
+   d1.raw.prepare('INSERT INTO recalled_held_review_answers(assignment_id,option_id,confidence,answered_at) VALUES(?,?,?,?)').run(a,'a',2,now.toISOString());
+   d1.raw.prepare('INSERT INTO recalled_held_review_verdicts(assignment_id,verdict,note,recorded_at) VALUES(?,?,?,?)').run(a,'no_concern','Synthetic',now.toISOString());
+ }
+ const first=(await owner('GET',path(R1,'held'))).body;
+ assert.equal(first.items.length,40);assert.ok(first.next);
+ const second=(await owner('GET',path(R1,'held',first.next))).body;
+ assert.equal(second.items.length,2);assert.equal(second.next,null);
+ assert.equal(new Set([...first.items,...second.items].map(x=>x.assignmentId)).size,42);
+
+});

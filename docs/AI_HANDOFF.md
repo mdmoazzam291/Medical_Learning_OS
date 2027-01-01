@@ -1,3 +1,10 @@
+# Active task — per-reviewer reviewed question history (2027-01-01)
+
+- Base main `148e376dbb883c431dabb9d7ad0eb914586e64bb` (#687 verified deployed). Branch `feat/reviewer-submission-history`. Owner requested a clickable reviewed-questions action on each reviewer card. Reuses existing review ledgers and owner/MFA gate; owner-only bounded read of exact historical receipts by reviewer and lane. No schema, assignment, draft, review, release or learner writes.
+- Card opens a paginated history panel with independent Admin-preview, recalled-private and first-party original lanes; each receipt shows source version, outcome, notes, reference and withdrawn history, with a link to the current review desk or exact catalogue version inspection. Roster completion count uses existing reported statistics, not medical approval or a unique question count.
+- Synthetic tests initially reproduced missing route/button. A test-only injected authentication seam bypassed auth by design; corrected the test to use locally signed JWT and real Admin/MFA gate, proving 401/403 denials and no-store owner response. Focused tests include exact reviewer isolation, lanes, historical withdrawn receipts, escaping, 42 receipts across 40+2 keyset pages and existing records unchanged. Full local suite 2,378 pass / 0 fail / 49 skip; final focused 15/15; static checks and 225-file build passed. Hosted actual responsive browser coverage required before merge.
+- Draft PR only; main-only Worker triggers, no publishing credentials on draft CI. Named owner merge approval required. Preserve all prior holds.
+
 # Active task — single Question Bank Admin entry (2027-01-01)
 
 - Checked 2026-12-31 22:27 UTC. Base main `fec5e1d919a924a6687c77beb4a2b22a40f23d23` (#685 deployed and verified). Branch `feat/question-bank-single-entry`. Owner's physical iPhone confirmed the three internal tabs work, but the outer Tools navigation still listed Questions, Reviewers and Import separately. Owner requested this exact consolidation, conditional safe merge.

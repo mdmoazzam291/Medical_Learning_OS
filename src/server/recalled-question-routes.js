@@ -4,6 +4,7 @@ import { validateRecalledQuestion, RecalledQuestionError } from '../domain/recal
 import { readRecalledDraftPractice, promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck, releaseRecalledQuestions, undoRecalledRelease, recalledReleaseQueue, setExplanationClearance, readReviewerQuestion } from '../adapters/d1-recalled-release.js';
 import { setImageFlag, imageFlagged, flaggedImagePaths, RecalledImageFlagError } from '../adapters/d1-recalled-image-flags.js';
 import { listReviewers, reviewOverview, setReviewer, assignForReview, changeAssignment, changeAssignments, openAssignments, recalledCategories, keepKey, RecalledReviewError, DEFAULT_DUE_DAYS, listInvites, inviteReviewer, cancelInvite, closeInviteAsLinked, resolveInvites } from '../adapters/d1-recalled-review.js';
+import { reviewerSubmissions } from '../adapters/d1-reviewer-submissions.js';
 import { ASSET_PATH, checkImageUpload, objectKey, MAX_IMAGE_BYTES, newImagePath, sniffImageType } from '../domain/recalled-images.js';
 
 const sha256Hex = async (bytes) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -249,6 +250,9 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
   if (sub === '/recalled-questions/categories' && request.method === 'GET') {
     if (url.search) fail(400, 'query_not_supported');
     try { return respond(200, await recalledCategories(db, now)); } catch (e) { reviewFail(e, 'recalled_categories_unavailable'); }
+  }
+  if (sub === '/recalled-reviewers/history' && request.method === 'GET') {
+    try { return respond(200, await reviewerSubmissions(db,url)); } catch (e) { reviewFail(e, 'recalled_reviewers_unavailable'); }
   }
   if (sub === '/recalled-reviewers/open' && request.method === 'GET') {
     const keys = [...url.searchParams.keys()];

@@ -1,0 +1,5 @@
+# Reviewer submission history
+Goal: owner can open a reviewer card and inspect that person's submitted review records from all three existing lanes. No new data store or changes to review/approval workflow.
+- Add a bounded, owner/MFA-only GET using existing assignment, answer, verdict and withdrawal ledgers. Lane selector, exact reviewer ID, numeric keyset cursor; include snapshot stem, version/digest, decision and recorded note. Retain withdrawn historical evidence with clear label. No key or unrelated reviewer data in list.
+- Add clickable Reviewed questions button on each reviewer card, with lane counts already available separately and a read-only history panel. Render safely, retain exact receipt identity, page on demand, reject stale responses. Details expand on row; private draft links reuse existing desk. Never imply a review is a release approval.
+- Test first with synthetic fixtures across all lanes, absent and withdrawn records, cross-reviewer isolation, owner routes, paging, browser controls; run full checks. Draft PR only; named owner merge decision required, no hosted writes.
