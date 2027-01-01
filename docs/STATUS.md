@@ -1,5 +1,8 @@
 ## 2027-01-01 — Single Question Bank Admin menu (candidate)
 
+## 2027-01-01 — D1 backup verifier compatibility
+- Backup #38 failed appropriately on an outdated expected held-review schema after 0027. Proposed verifier reconstructs all exact 0025–0027 objects and, when checked into main, 0028; no production migration or backup retry until separately reviewed.
+
 One Admin Content entry replaces the three duplicate navigation labels. Browse, Review and Imports remain internal tabs; old review/import URLs remain usable, and the established other-content uploader is linked from Imports. Existing private assignment, publication and learner gates remain unchanged. Local 2,375 tests passed, 49 skipped; check/build passed. Actual new browser checks pending hosted CI (local Chromium unavailable).
 
 ## 2027-01-01 — Explore v2.1 Final production replacement (local candidate, not pushed)

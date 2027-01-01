@@ -47,3 +47,19 @@ INSERT INTO recalled_held_review_withdrawals VALUES (1,'fictional-owner','fictio
   assert.equal(receipt.rows,6);
   assert.doesNotMatch(JSON.stringify(receipt),/fictional-(draft|reviewer|owner|note|reason)/);
 });
+
+// Regression from production backup #38: 0027 legitimately adds revision_digest.
+const extraParents = 'CREATE TABLE content_library_imports(import_id TEXT PRIMARY KEY,status TEXT); CREATE TABLE catalog_questions(question_id TEXT PRIMARY KEY);';
+const later = ['0026_original_draft_reviews.sql','0027_private_question_revisions.sql'].map(name=>({name,sql:readFileSync(new URL('../cloudflare/d1-content/'+name,import.meta.url),'utf8')}));
+const revised = clean+'\n'+extraParents+'\n'+later.map(x=>x.sql).join('\n');
+test('0027 actual schema with exact revised held assignment and all private guards restores',()=>{
+  const receipt=verifyRestore(revised,migration,commit,later);
+  assert.equal(receipt.requiredSchemaObjects.length,39);
+  assert.equal(receipt.schemaMigrations.length,3);
+  assert.equal(receipt.integrity,'ok');
+});
+test('rejects stale pre-0027 and weakened revision guards even with the new schema contract',()=>{
+  assert.throws(()=>verifyRestore(clean+'\n'+extraParents,migration,commit,later),/required_schema_definition_mismatch|required_schema_object_missing_or_wrong_type/);
+  assert.throws(()=>verifyRestore(revised+'\nDROP TRIGGER private_revision_catalog_hold;',migration,commit,later),/required_schema_object_missing_or_wrong_type/);
+  assert.throws(()=>verifyRestore(revised+'\nDROP TRIGGER private_revision_catalog_hold; CREATE TRIGGER private_revision_catalog_hold BEFORE INSERT ON catalog_questions BEGIN SELECT 1; END;',migration,commit,later),/required_schema_definition_mismatch/);
+});

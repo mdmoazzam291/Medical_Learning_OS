@@ -577,3 +577,6 @@ Checked: 2026-12-27T08:00Z. Full history up to 2026-12-16: the sections below. A
 1. Use the prerequisite graph in the app (topic page "Builds on", Study Now ordering) once learner content exists; validate links against learner data.
 2. Owner: delete the two PARSE branches on GitHub.
 Product rules: `docs/PRODUCT_PRINCIPLES.md`.
+
+## 2027-01-01 — D1 backup verifier compatibility repair (offline)
+- Pre-0028 backup run #38 failed closed on required_schema_definition_mismatch:recalled_held_review_assignments. Live read-only exact comparison of all 39 explicit 0025–0027 review objects matched the checked-in migrations, including the 0027 revision_digest addition. Original backup failure preserved; no migration or merge followed. Candidate reconstructs exact definitions through 0027 and requires 0028 when present in main, retaining integrity/FK/row count and encryption/upload gates. Fictional regression tests preserve prior negative cases. Separate draft PR and named owner merge required before retrying backup and resuming #692.

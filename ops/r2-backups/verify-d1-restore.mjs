@@ -1,7 +1,8 @@
 // Offline validation of a D1 SQL export. No row contents or SQL errors reach logs.
 import { DatabaseSync } from 'node:sqlite';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const HELD_TABLES = [
@@ -27,14 +28,23 @@ const normalize = sql => sql.replace(/\s+/g, ' ').trim().replace(/;$/, '');
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const quoted = name => '"' + name.replaceAll('"', '""') + '"';
 
-export function verifyRestore(sql, migrationSql, gitSha) {
+export function verifyRestore(sql, migrationSql, gitSha, laterMigrations = []) {
   if (!/^[0-9a-f]{40}$/.test(gitSha)) throw Error('invalid_source_commit');
   const expected = new DatabaseSync(':memory:');
   let restored;
   try {
     // Reconstruct the exact expected objects from the checked-in migration (no real content).
     expected.exec('CREATE TABLE content_recalled_question_drafts(question_id TEXT PRIMARY KEY, subject TEXT); CREATE TABLE recalled_reviewers(user_id TEXT PRIMARY KEY);');
+    expected.exec('CREATE TABLE content_library_imports(import_id TEXT PRIMARY KEY,status TEXT); CREATE TABLE catalog_questions(question_id TEXT PRIMARY KEY);');
     expected.exec(migrationSql);
+    const allowed = ['0026_original_draft_reviews.sql','0027_private_question_revisions.sql','0028_private_media_revisions.sql'];
+    if (!Array.isArray(laterMigrations) || ![0,2,3].includes(laterMigrations.length) || laterMigrations.some((x,i)=>x.name!==allowed[i] || typeof x.sql!=='string' || !x.sql.trim())) throw Error('invalid_migration_contract');
+    for (const m of laterMigrations) expected.exec(m.sql);
+    // Every explicit schema object produced by the pinned migrations must match.
+    // Baseline parent stubs are not themselves part of this review-ledger contract.
+    const parentNames = new Set(['content_recalled_question_drafts','recalled_reviewers','content_library_imports','catalog_questions']);
+    const requiredObjects = laterMigrations.length ? expected.prepare("SELECT type,name,tbl_name FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY name").all().filter(x=>!parentNames.has(x.name)) : required;
+
     restored = new DatabaseSync(':memory:');
     // SQL export ordering may not be dependency-ordered. Validate all FKs explicitly
     // after importing, before reporting success. No application or production mutation.
@@ -47,7 +57,7 @@ export function verifyRestore(sql, migrationSql, gitSha) {
     if (restored.prepare('PRAGMA foreign_key_check').get()) throw Error('foreign_key_check_failed');
     const lookup = db => db.prepare('SELECT type,name,tbl_name,sql FROM sqlite_master WHERE name=?');
     const check = lookup(restored), template = lookup(expected);
-    for (const item of required) {
+    for (const item of requiredObjects) {
       const actual = check.get(item.name), canonical = template.get(item.name);
       if (!actual || !canonical || actual.type !== item.type || actual.tbl_name !== item.tbl_name) throw Error('required_schema_object_missing_or_wrong_type:' + item.name);
       if (normalize(actual.sql) !== normalize(canonical.sql)) throw Error('required_schema_definition_mismatch:' + item.name);
@@ -57,18 +67,25 @@ export function verifyRestore(sql, migrationSql, gitSha) {
     const rows = names.reduce((sum, name) => sum + Number(restored.prepare('SELECT count(*) AS n FROM ' + quoted(name)).get().n), 0);
     return { contract: 'd1-restore-check-v2', sourceCommit: gitSha, migration: '0025_held_draft_reviews.sql',
       migrationSha256: sha256(migrationSql), tables: names.length, rows,
-      requiredSchemaObjects: required.map(x => x.name), integrity: 'ok', foreignKeyViolations: 0 };
+      schemaMigrations: [{name:'0025_held_draft_reviews.sql',sha256:sha256(migrationSql)},...laterMigrations.map(x=>({name:x.name,sha256:sha256(x.sql)}))],
+      requiredSchemaObjects: requiredObjects.map(x => x.name), integrity: 'ok', foreignKeyViolations: 0 };
   } finally { expected.close(); restored?.close(); }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     const [sqlPath, migrationPath, gitSha] = process.argv.slice(2);
-    console.log(JSON.stringify(verifyRestore(readFileSync(sqlPath, 'utf8'), readFileSync(migrationPath, 'utf8'), gitSha)));
+    const root = dirname(migrationPath);
+    const names = ['0026_original_draft_reviews.sql','0027_private_question_revisions.sql'];
+    // The deployed main must contain the exact 0026/0027 files. Once 0028
+    // reaches main it too is required, rather than silently accepting an older dump.
+    if (existsSync(join(root,'0028_private_media_revisions.sql'))) names.push('0028_private_media_revisions.sql');
+    const later = names.map(name=>({name,sql:readFileSync(join(root,name),'utf8')}));
+    console.log(JSON.stringify(verifyRestore(readFileSync(sqlPath, 'utf8'), readFileSync(migrationPath, 'utf8'), gitSha,later)));
   } catch (error) {
     // Only our fixed codes and static schema-object names are safe to print.
     const code = String(error?.message || '');
-    const safe = /^(invalid_source_commit|sql_restore_failed|foreign_keys_not_enabled|integrity_check_failed|foreign_key_check_failed|too_few_tables|(?:required_schema_object_missing_or_wrong_type|required_schema_definition_mismatch):(?:recalled_held_review_[a-z_]+|content_recalled_question_drafts_subject_id))$/.test(code);
+    const safe = /^(invalid_source_commit|invalid_migration_contract|sql_restore_failed|foreign_keys_not_enabled|integrity_check_failed|foreign_key_check_failed|too_few_tables|(?:required_schema_object_missing_or_wrong_type|required_schema_definition_mismatch):(?:recalled_held_review_[a-z_]+|content_recalled_question_drafts_subject_id|original_draft_review_[a-z_]+|content_private_[a-z_]+|content_credit_[a-z_]+|content_question_credit_[a-z_]+|private_revision_[a-z_]+|private_media_[a-z_]+))$/.test(code);
     console.error('D1 restore verification failed: ' + (safe ? code : 'unexpected_error'));
     process.exitCode = 1;
   }
