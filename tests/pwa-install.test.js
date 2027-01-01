@@ -71,12 +71,17 @@ test('install screenshots: one narrow (phone) and one wide (desktop), sized as d
   }
 });
 
-test('manifest colours follow the light header and page; icons unchanged', async () => {
+test('manifest colours follow the light header and page; icons include 1024px and monochrome', async () => {
   const m = await manifest();
   assert.equal(m.theme_color, '#FFFFFF');
   assert.equal(m.background_color, '#FAFAF7');
   assert.match(await text('web/navigation.css'), /--bg:#FAFAF7;--sidebar:#F5F7F3;--surface:#FFFFFF/);
-  assert.deepEqual(m.icons.map(i => i.purpose), ['any', 'any', 'maskable']);
+  assert.deepEqual(m.icons.map(i => i.purpose), ['any', 'any', 'maskable', 'any', 'maskable', 'monochrome']);
+  for (const icon of m.icons) {
+    assert.ok(publicFiles.includes(icon.src.slice(1)), `manifest icon missing from publicFiles: ${icon.src}`);
+    const bytes = await readFile(new URL('..' + icon.src, import.meta.url));
+    assert.equal(bytes.readUInt32BE(16) + 'x' + bytes.readUInt32BE(20), icon.sizes, `PNG size mismatch for ${icon.src}`);
+  }
 });
 
 test('every app page that links the manifest sets the iOS status bar style, except the frozen sign-in landing', async () => {
