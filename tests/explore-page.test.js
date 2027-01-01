@@ -8,7 +8,7 @@ import { publicFileSet } from '../scripts/public-surface.js';
 
 const read = (p) => readFile(new URL(`../${p}`, import.meta.url), 'utf8');
 const files = ['web/explore.html','web/explore.css','web/explore.js','web/explore-noscript.css','web/explore-grain.svg',
-  'web/fonts/sora-latin-600.woff2','web/fonts/manrope-latin.woff2','web/fonts/jetbrains-mono-latin-500.woff2','web/fonts/OFL-explore.txt'];
+  'web/fonts/sora-latin-600.woff2.b64','web/fonts/manrope-latin.woff2.b64','web/fonts/jetbrains-mono-latin-500.woff2.b64','web/fonts/OFL-explore.txt'];
 
 test('explore exact v2.1: public bundle, indexable, CSP-clean, disclosures and footer', async () => {
   for (const file of files) assert.ok(publicFileSet.has(file), `${file} must be in publicFiles`);

@@ -1,3 +1,6 @@
+/* Self-hosted exact fonts: base64 text assets (binary snapshot limit), FontFace load. */
+(function(){var F=[["Sora","600","sora-latin-600"],["Sora","600","sora-latin-ext-600"],["Sora","700","sora-latin-700"],["Sora","700","sora-latin-ext-700"],["Manrope","400 700","manrope-latin"],["Manrope","400 700","manrope-latin-ext"],["JetBrains Mono","500","jetbrains-mono-latin-500"],["JetBrains Mono","500","jetbrains-mono-latin-ext-500"]];
+F.forEach(function(f){fetch("/web/fonts/"+f[2]+".woff2.b64").then(function(r){return r.text()}).then(function(t){var bin=atob(t.trim());var buf=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);var face=new FontFace(f[0],buf.buffer,{weight:f[1],display:"swap"});return face.load()}).then(function(face){document.fonts.add(face)}).catch(function(){})});})();
 (function(){
   "use strict";
   var canvas = document.getElementById('stage');
