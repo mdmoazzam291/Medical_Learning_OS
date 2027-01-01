@@ -1,3 +1,4 @@
+import {mountPrivateQuestionEditor} from '/web/private-question-editor.js';
 import { createSupabaseAuth } from '/src/adapters/supabase-auth.js';
 import { createCloudReview } from '/src/adapters/cloud-review.js';
 import { cloudConfig } from '/web/cloud-config.js';
@@ -6,7 +7,7 @@ const auth=createSupabaseAuth({...cloudConfig});
 const base=(cloudConfig.apiUrl||cloudConfig.projectUrl).replace(/\/$/,'')+'/functions/v1/';
 const root=document.querySelector('#review-root'), status=document.querySelector('#status');
 const query=new URLSearchParams(location.search);
-const reviewer=query.get('reviewer')==='1', original=query.get('original')==='1';
+const reviewer=query.get('reviewer')==='1', original=query.get('original')==='1', preview=query.get('preview')==='1'&&!reviewer;
 const prefix=reviewer?(original?'study-api/reviewer/original/':'study-api/reviewer/held/'):(original?'owner-api/nmc-preview/original-review/':'owner-api/nmc-preview/held-review/');
 if(!reviewer&&!original){document.querySelector('#back').href='/web/admin.html#admin-questions';document.querySelector('#back').textContent='← Question Bank';}
 if(original){if(!reviewer)document.querySelector('#back').href='/web/admin.html?questionCategory=original#admin-questions';document.querySelector('h1').textContent='Original Question Bank · private review';document.querySelector('#back').textContent=reviewer?'Review Desk':'← Question Bank';const intro=document.querySelector('main > p');if(intro)intro.textContent='First-party draft questions. Proposed keys and explanations remain unverified. Review evidence never publishes or enables practice.';}
@@ -18,6 +19,29 @@ async function request(path,{body=null,binary=false}={}){
   const response=await fetch(base+prefix+path,{method:body===null?'GET':'POST',cache:'no-store',redirect:'error',headers:{apikey:cloudConfig.publishableKey,Authorization:'Bearer '+session.accessToken,...(body===null?{}:{'Content-Type':'application/json'})},body:body===null?undefined:JSON.stringify(body)});
   if(!response.ok){let error;try{error=(await response.json()).error;}catch{}throw Error('HTTP '+response.status+' '+(error||'Request failed'));}
   return binary?response.blob():response.json();
+}
+async function editorRequest(path,{body=null}={}){
+  if(reviewer)throw Error('Admin access required');
+  const session=await auth.getSession();if(!session?.accessToken)throw Error('Sign in required');
+  const res=await fetch(base+'owner-api/nmc-preview/question-editor'+path,{method:body===null?'GET':'POST',cache:'no-store',redirect:'error',headers:{apikey:cloudConfig.publishableKey,Authorization:'Bearer '+session.accessToken,...(body===null?{}:{'Content-Type':'application/json'})},body:body===null?undefined:JSON.stringify(body)});
+  const payload=await res.json();if(!res.ok)throw Error('HTTP '+res.status+' '+(payload.error||'Editor unavailable'));return payload;
+}
+function editControl(detail,identity,onSaved){
+ const editor=el('section');
+ const b=button('Edit new version',async()=>{
+  const isPreview=identity.lane==='preview';
+  await mountPrivateQuestionEditor(editor,{load:()=>editorRequest(isPreview?'/preview'+params({questionVersionId:identity.questionVersionId}):params({lane:identity.lane,questionId:identity.questionId,importId:identity.importId})),save:body=>editorRequest(isPreview?'/preview':'',{body}),loadVersion:isPreview?null:v=>editorRequest(params({lane:identity.lane,questionId:identity.questionId,importId:identity.importId,version:v.version})),saveVisibility:body=>editorRequest(isPreview?'/preview/visibility':'/visibility',{body}),afterSave:async r=>{await onSaved(r);},close:()=>{b.hidden=false;}});
+  b.hidden=true;editor.scrollIntoView({block:'nearest'});
+ });
+ detail.append(b,editor);
+}
+async function previewOwner(){
+ const me=await createCloudReview({...cloudConfig,auth}).me();if(!me.isAdmin)throw Error('Admin access required');
+ document.querySelector('h1').textContent='Question Bank · edit private preview';
+ const wrap=el('section');root.replaceChildren(wrap);
+ let selected=query.get('questionVersionId');
+ const show=async()=>{const d=await editorRequest('/preview'+params({questionVersionId:selected}));wrap.replaceChildren(el('h2',d.questionId+' · V'+d.version),details(d.document.stem));optionsView({options:d.document.options.map(o=>({id:o.optionId,text:o.text}))},wrap);editControl(wrap,{lane:'preview',questionVersionId:selected},async r=>{selected=r.digest;await show();status.textContent='Saved exact private preview version '+r.version+'. Re-review required.';});};
+ await show();
 }
 function button(label,fn){const b=el('button',label);b.type='button';b.addEventListener('click',async()=>{if(b.disabled)return;b.disabled=true;try{await fn();}catch(e){report(e);}finally{b.disabled=false;}});return b;}
 function label(name,input){const l=el('label',name+' ');l.append(input);return l;}
@@ -92,9 +116,10 @@ async function owner(){
     const d=await request('detail'+params({id:idValue,after:afterAssignment}));const doc=d.document;
     detail.append(el('h2',d.id+' · '+d.subject),details(doc.stem||'Stored draft requires repair.'));
     optionsView(doc,detail);detail.append(details('Recalled answer: '+(doc.answerKey||'unknown')),details(doc.explanation||'No recalled explanation.'),details('Prompt images: '+(doc.questionImages?.length||0)+' · Explanation images: '+(doc.explanationImages?.length||0)),el('h3','Assignment evidence'));
-    for(const a of d.assignments){const row=el('div');row.append(details(a.reviewer+' · assignment '+a.id+' · '+(a.withdrawn?'Withdrawn':a.verdict|| (a.answered_at?'Answered':'Pending'))),details([a.option_id,a.answer_note,a.verdict_note,a.evidence].filter(Boolean).join('\n')));
+    for(const a of d.assignments){const row=el('div');row.append(details(a.reviewer+' · assignment '+a.id+(a.historical?' · Historical version':'')+' · '+(a.withdrawn?'Withdrawn':a.verdict|| (a.answered_at?'Answered':'Pending'))),details([a.option_id,a.answer_note,a.verdict_note,a.evidence].filter(Boolean).join('\n')));
       if(!a.withdrawn){const reason=field('text');row.append(label('Withdrawal reason',reason),button('Withdraw access',async()=>{if(!reason.value.trim())throw Error('Enter a reason');const r=await request('withdraw',{body:{assignmentId:a.id,reason:reason.value}});if(r.assignmentId!==a.id||r.status!=='withdrawn')throw Error('Receipt mismatch');await show(idValue,afterAssignment);}));}detail.append(row);}
     if(d.next)detail.append(button('More assignment evidence',()=>show(idValue,d.next)));
+    if(!d.practiceEligible)editControl(detail,{lane:'held',questionId:idValue,importId:null},async()=>{await show(idValue);});
   };
   async function page(){
     const r=await request('list'+params({subject:subject.value.trim(),after}));if(r.contractId!=='held-owner-list-v1')throw Error('Wrong list contract');
@@ -144,7 +169,7 @@ async function originalOwner(){
     for(const s of d.sources)detail.append(details(s.title+' · '+s.version+' · '+s.evidence));
     for(const a of d.assignments){
       const row=el('div');
-      row.append(details(a.reviewer+' · '+(a.withdrawn?'Withdrawn':a.verdict|| (a.answer?'Answered':'Pending'))));
+      row.append(details(a.reviewer+(a.historical?' · Historical version':'')+' · '+(a.withdrawn?'Withdrawn':a.verdict|| (a.answer?'Answered':'Pending'))));
       if(a.answer)row.append(details(JSON.stringify(a.answer)));
       if(a.reviewEvidence)row.append(details(JSON.stringify(a.reviewEvidence)));
       if(!a.withdrawn){const reason=field('text');row.append(label('Withdrawal reason',reason),button('Withdraw access',async()=>{
@@ -155,6 +180,7 @@ async function originalOwner(){
       detail.append(row);
     }
     if(d.next)detail.append(button('More assignment evidence',()=>show(id,d.next)));
+    editControl(detail,{lane:'original',questionId:id,importId:scope.importId},async()=>{await show(id);});
   }
   async function page(){
     if(busy)return;
@@ -186,6 +212,8 @@ async function originalOwner(){
   });
   root.append(label('Original draft batch',batches),label('Subject',subject),label('Exact question ID (optional)',exactId),filter,label('Reviewer',who),label('Due days',due),label('I authorize private review of these selected original drafts only',confirm),assign,receipt,list,detail);
   await loadBatches();if(query.get('importId')&&[...batches.options].some(x=>x.value===query.get('importId')))batches.value=query.get('importId');await page();
+  // A reviewer-history link pins an exact original batch and question. Match the held-review deep-link behavior.
+  if(pin&&pin.importId===query.get('importId')&&exactId.value.trim())await show(exactId.value.trim());
 }
 async function review(){
   document.querySelector('#back').href='/web/reviewer.html';
@@ -202,7 +230,7 @@ async function review(){
   async function show(assignmentId){const token=++generation;clearImages();detail.replaceChildren();const d=await request('detail'+params({assignmentId}));if(token!==generation)return;if(d.assignmentId!==assignmentId)throw Error('Receipt mismatch');await render(d,token);}
   async function render(d,token){
     if(token!==generation)return;
-    clearImages();detail.replaceChildren(el('h2',d.subject+' · '+d.questionId),details(d.stem));optionsView(d,detail);
+    clearImages();detail.replaceChildren(el('h2',d.subject+' · '+d.questionId),details(d.stem));if(d.recheck)detail.append(el('p','Revision recheck: you were previously assigned this question. Not a fresh independent review.'));optionsView(d,detail);
     if(!await showMedia(d,detail,()=>token===generation))return;
     if(!d.answer){
       const choice=select([['','Cannot judge'],...d.options.map(o=>[o.id,o.id.toUpperCase()+'. '+o.text])]),confidence=select([['1','Low'],['2','Medium'],['3','High']]),note=el('textarea');note.maxLength=2000;
@@ -224,4 +252,4 @@ async function review(){
   }
   await page();
 }
-(reviewer?review():original?originalOwner():owner()).catch(report);
+(reviewer?review():preview?previewOwner():original?originalOwner():owner()).catch(report);

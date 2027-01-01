@@ -183,7 +183,8 @@ export async function readRecalledImages(db, questionVersionId) {
 // PR B step 1 (ADR-202): save the owner's edit of an Admin-preview recalled question as the next version.
 // The previous version is retired (attempts stay tied to it); teaching and images are copied forward; the whole
 // resulting catalogue is validated before one atomic batch. `baseVersion` must be the current version.
-export async function editRecalledQuestion(db, { questionId, baseVersion, changes, reason, actor, now }) {
+export async function editRecalledQuestion(db, { questionId, baseVersion, changes, reason, actor, now, creditVisibility=null }) {
+  if(creditVisibility!==null && (!creditVisibility || typeof creditVisibility.showReviewerName!=='boolean'||typeof creditVisibility.requestId!=='string'||! /^[0-9a-zA-Z:_@.\-]{1,160}$/.test(creditVisibility.requestId)||! /^[0-9a-f]{64}$/.test(creditVisibility.requestDigest)))fail('recalled_edit_invalid');
   if (typeof questionId !== 'string' || !ID.test(questionId) || !Number.isInteger(baseVersion) || baseVersion < 1) fail('recalled_edit_invalid');
   const current = await readCatalogFresh(db);
   const versions = current.body.questions.filter((q) => q.questionId === questionId);
@@ -222,6 +223,7 @@ export async function editRecalledQuestion(db, { questionId, baseVersion, change
     db.prepare('INSERT INTO catalog_question_teaching (question_version_id, label, recalled_in, key_status, key_point, why_correct, distractors, task_type, method, explanation_source, created_by, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
       .bind(q.questionVersionId, t.label, JSON.stringify(t.recalledIn), t.keyStatus, t.keyPoint, t.whyCorrect, JSON.stringify(t.distractors), t.taskType, t.method, JSON.stringify(t.explanationSource), actor, at),
     ...['prompt', 'explanation'].flatMap((role) => images[role].map((p, k) => db.prepare('INSERT INTO catalog_question_recalled_images (question_version_id, role, position, asset_path) VALUES (?,?,?,?)').bind(q.questionVersionId, role, k, p))),
+    ...(creditVisibility?[db.prepare("INSERT INTO content_question_credit_visibility_events(lane,question_id,version_ref,show_name,actor,request_id,request_digest,recorded_at) VALUES('preview',?,?,?,?,?,?,?)").bind(q.questionId,q.questionVersionId,creditVisibility.showReviewerName?1:0,actor,creditVisibility.requestId,creditVisibility.requestDigest,at)]:[]),
     db.prepare('UPDATE catalog_meta SET version = version + 1, updated_at = ? WHERE id = 1').bind(at),
   ]);
   return { status: 'recalled_edited', questionId, questionVersionId: q.questionVersionId, version: q.version, supersedes: q.supersedes, changed };

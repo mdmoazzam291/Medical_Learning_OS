@@ -4,6 +4,7 @@ import { validateImport } from '../domain/content-library.js';
 import { sha256Hex } from '../domain/pg-jsonb.js';
 import { reviewerRow } from './d1-recalled-review.js';
 import { heldOwnerReviewers, HeldReviewError } from './d1-held-review.js';
+import {activePrivateSnapshot,hasPrivateRevisions} from './d1-private-question-editor.js';
 const fail=(status,code)=>{throw new HeldReviewError(status,'original_review_'+code);};
 const bad=()=>fail(400,'invalid'), stale=()=>fail(409,'stale_or_unavailable'), missing=()=>fail(404,'not_found');
 const validId=v=>typeof v==='string'&&/^[a-zA-Z0-9:_@.\-]{1,160}$/.test(v);
@@ -34,7 +35,7 @@ const collisionFree=`NOT EXISTS(SELECT 1 FROM catalog_questions q WHERE q.questi
  AND NOT EXISTS(SELECT 1 FROM content_library_imports i,json_each(i.manifest,'$.questions') j
  WHERE i.import_id<>? AND i.status='draft' AND json_extract(j.value,'$.questionId')=?)`;
 const collisionParams=(id,qid)=>[qid,qid,id,qid];
-async function target(db,b,qid){
+async function target(db,b,qid,knownRevision=undefined){
  if(!validQuestion(qid))bad();
  const qs=b.manifest.questions.filter(q=>q.questionId===qid);
  if(qs.length!==1||!original(qs[0]))stale();
@@ -43,7 +44,9 @@ async function target(db,b,qid){
  if(sources.some(s=>!s)||!q.classification.subjects.length)stale();
  const snapshot=JSON.stringify({question:q,sources});
  if(snapshot.length>200000)stale();
- return {q,sources,snapshot,digest:await sha256Hex(snapshot)};
+ const revision=await activePrivateSnapshot(db,{lane:'original',questionId:qid,sourceRef:b.row.import_id,sourceDigest:b.row.digest,baseline:snapshot,knownRevision}).catch(()=>stale());
+ const current=JSON.parse(revision.snapshot);
+ return {q:current.question,sources:current.sources,snapshot:revision.snapshot,digest:revision.digest,version:revision.version};
 }
 async function reviewer(db,id,now=null){
  const r=await reviewerRow(db,id);
@@ -59,19 +62,24 @@ export async function originalOwnerBatches(db,url){
  return ownerReceipt('original-owner-batches-v1',{items:rows.slice(0,100).filter(r=>r.total>0),next:rows.length>100?rows[99].importId:null});
 }
 export const originalOwnerReviewers=heldOwnerReviewers;
+async function batchRevisions(db,importId){
+ if(!await hasPrivateRevisions(db))return new Map();
+ const rows=await all(db,`SELECT p.* FROM content_private_question_revisions p WHERE p.lane='original' AND p.source_ref=? AND p.version=(SELECT max(version) FROM content_private_question_revisions WHERE lane=p.lane AND question_id=p.question_id)`,importId);
+ return new Map(rows.map(x=>[x.question_id,x]));
+}
 export async function originalOwnerList(db,url){
  section(url,['importId']);const b=await batch(db,url.searchParams.get('importId'));
- const counts=await all(db,`SELECT a.question_id,count(*) assigned,
+ const counts=await all(db,`SELECT a.question_id,a.digest,count(*) assigned,
  SUM(EXISTS(SELECT 1 FROM original_draft_review_events e WHERE e.assignment_id=a.id AND e.kind='answer')) answered,
  SUM(EXISTS(SELECT 1 FROM original_draft_review_events e WHERE e.assignment_id=a.id AND e.kind='verdict')) reviewed,
- SUM(EXISTS(SELECT 1 FROM original_draft_review_events e WHERE e.assignment_id=a.id AND e.kind='verdict' AND json_extract(e.payload,'$.decision')='concern')) concerns
+ SUM(EXISTS(SELECT 1 FROM original_draft_review_events e WHERE e.assignment_id=a.id AND e.kind='verdict' AND json_extract(e.payload,'$.decision') IN ('concern','cannot_verify'))) concerns
  FROM original_draft_review_assignments a
- WHERE a.import_id=? AND a.import_digest=? AND NOT EXISTS(SELECT 1 FROM original_draft_review_events e WHERE e.assignment_id=a.id AND e.kind='withdraw') GROUP BY a.question_id`,b.row.import_id,b.row.digest);
- const map=new Map(counts.map(({question_id,...r})=>[question_id,r]));
- const items=[];
+ WHERE a.import_id=? AND a.import_digest=? AND NOT EXISTS(SELECT 1 FROM original_draft_review_events e WHERE e.assignment_id=a.id AND e.kind='withdraw') GROUP BY a.question_id,a.digest`,b.row.import_id,b.row.digest);
+ const map=new Map(counts.map(({question_id,digest,...r})=>[question_id+':'+digest,r]));
+ const items=[],revisions=await batchRevisions(db,b.row.import_id);
  for(const q of b.manifest.questions.filter(original)){
-  let assignable=true;try{await target(db,b,q.questionId);}catch(e){if(!(e instanceof HeldReviewError))throw e;assignable=false;}
-  items.push({id:q.questionId,subject:q.classification.subjects.join(', '),stem:q.stem.slice(0,240),...(map.get(q.questionId)||{assigned:0,answered:0,reviewed:0,concerns:0}),assignable});
+  let assignable=true,t=null;try{t=await target(db,b,q.questionId,revisions.get(q.questionId)??null);}catch(e){if(!(e instanceof HeldReviewError))throw e;assignable=false;}
+  items.push({id:q.questionId,subject:(t?.q??q).classification.subjects.join(', '),stem:(t?.q??q).stem.slice(0,240),...(map.get(q.questionId+':'+t?.digest)||{assigned:0,answered:0,reviewed:0,concerns:0}),assignable});
  }
  return ownerReceipt('original-owner-list-v1',{importId:b.row.import_id,digest:b.row.digest,items});
 }
@@ -84,8 +92,8 @@ export async function originalOwnerDetail(db,url){
  (SELECT payload FROM original_draft_review_events WHERE assignment_id=a.id AND kind='verdict') verdict,
  (SELECT payload FROM original_draft_review_events WHERE assignment_id=a.id AND kind='withdraw') withdrawn
  FROM original_draft_review_assignments a JOIN recalled_reviewers r ON r.user_id=a.reviewer_id WHERE a.import_id=? AND a.question_id=? AND a.id>? ORDER BY a.id LIMIT 41`,b.row.import_id,qid,after);
- const assignments=rows.slice(0,40).map(x=>({...x,answer:x.ans?JSON.parse(x.ans):null,verdict:x.verdict?JSON.parse(x.verdict).decision:null,reviewEvidence:x.verdict?JSON.parse(x.verdict):null,withdrawn:Boolean(x.withdrawn)}));
- return ownerReceipt('original-owner-detail-v1',{id:qid,subject:t.q.classification.subjects.join(', '),document:t.q,sources:t.sources,assignments,next:rows.length>40?String(rows[39].id):null});
+ const assignments=rows.slice(0,40).map(x=>({...x,answer:x.ans?JSON.parse(x.ans):null,verdict:x.verdict?JSON.parse(x.verdict).decision:null,reviewEvidence:x.verdict?JSON.parse(x.verdict):null,withdrawn:Boolean(x.withdrawn),historical:x.digest!==t.digest}));
+ return ownerReceipt('original-owner-detail-v1',{id:qid,subject:t.q.classification.subjects.join(', '),document:t.q,sources:t.sources,revision:t.version,currentDigest:t.digest,assignments,next:rows.length>40?String(rows[39].id):null});
 }
 const currentGuard=`EXISTS(SELECT 1 FROM content_library_imports i WHERE i.import_id=? AND i.digest=? AND i.status='draft' AND i.manifest=?)
  AND ${collisionFree}`;
@@ -94,9 +102,9 @@ export async function originalAssign(db,body,actor,now){
  if(!keys(body,'confirm,digest,dueDays,ids,importId,reviewerId')||body.confirm!==true||!sha(body.digest)||!validId(body.importId)||!uuid(body.reviewerId)||!Array.isArray(body.ids)||body.ids.length<1||body.ids.length>25||!body.ids.every(validQuestion)||new Set(body.ids).size!==body.ids.length||!Number.isInteger(body.dueDays)||body.dueDays<1||body.dueDays>30)bad();
  const r=await reviewer(db,body.reviewerId,now), b=await batch(db,body.importId,body.digest);
  const at=now.toISOString(),day=at.slice(0,10),due=new Date(now.getTime()+body.dueDays*86400000).toISOString();
- const plans=[];
+ const plans=[],revisions=await batchRevisions(db,b.row.import_id);
  for(const id of body.ids){
-  const t=await target(db,b,id);
+  const t=await target(db,b,id,revisions.get(id)??null);
   const x=await one(db,`SELECT a.id,EXISTS(SELECT 1 FROM original_draft_review_events e WHERE e.assignment_id=a.id AND e.kind='withdraw') withdrawn
    FROM original_draft_review_assignments a WHERE import_id=? AND question_id=? AND reviewer_id=? AND import_digest=? AND digest=?`,b.row.import_id,id,r.user_id,b.row.digest,t.digest);
   if(x?.withdrawn)fail(409,'withdrawn_assignment');
@@ -140,11 +148,12 @@ async function owned(db,user,id){
 }
 export async function originalReviewerList(db,user,url){
  section(url,['after']);const after=cursor(url.searchParams.get('after')),r=await reviewer(db,user);
+ const current=await hasPrivateRevisions(db)?"AND (NOT EXISTS(SELECT 1 FROM content_private_question_revisions p WHERE p.lane='original' AND p.question_id=a.question_id) OR a.digest=(SELECT p.digest FROM content_private_question_revisions p WHERE p.lane='original' AND p.question_id=a.question_id ORDER BY p.version DESC LIMIT 1))":"";
  const rows=await all(db,`SELECT a.id assignmentId,a.question_id questionId,a.due_at dueAt,
  (SELECT recorded_at FROM original_draft_review_events WHERE assignment_id=a.id AND kind='answer') answeredAt,
  (SELECT json_extract(payload,'$.decision') FROM original_draft_review_events WHERE assignment_id=a.id AND kind='verdict') verdict,
  a.snapshot FROM original_draft_review_assignments a JOIN content_library_imports i ON i.import_id=a.import_id
- WHERE a.reviewer_id=? AND a.id>? AND i.status='draft' AND i.digest=a.import_digest
+ WHERE a.reviewer_id=? AND a.id>? AND i.status='draft' AND i.digest=a.import_digest ${current}
  AND NOT EXISTS(SELECT 1 FROM original_draft_review_events e WHERE e.assignment_id=a.id AND e.kind='withdraw')
  ORDER BY a.id LIMIT 41`,r.user_id,after);
  // Only metadata; no stem, answer, explanation, sources or other reviewers' content in list.
@@ -152,7 +161,8 @@ export async function originalReviewerList(db,user,url){
 }
 export async function originalReviewerDetail(db,user,id){
  const {a,t,e}=await owned(db,user,id);
- return {contractId:'original-reviewer-detail-v1',assignmentId:id,digest:a.digest,questionId:t.q.questionId,subject:t.q.classification.subjects.join(', '),
+ const recheck=!!await one(db,'SELECT 1 ok FROM original_draft_review_assignments WHERE import_id=? AND question_id=? AND reviewer_id=? AND id<>? AND digest<>? LIMIT 1',a.import_id,a.question_id,a.reviewer_id,a.id,a.digest);
+ return {contractId:'original-reviewer-detail-v1',assignmentId:id,digest:a.digest,recheck,questionId:t.q.questionId,subject:t.q.classification.subjects.join(', '),
  stem:t.q.stem,options:t.q.options.map(o=>({id:o.optionId,text:o.text})),images:[],
  ...(e.answer?{answer:e.answer,proposedKey:t.q.answerOptionId,explanation:t.q.explanation,sources:t.sources,verdict:e.verdict??null}:{})};
 }

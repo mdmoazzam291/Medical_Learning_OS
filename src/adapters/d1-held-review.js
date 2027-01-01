@@ -3,6 +3,8 @@ import { validateRecalledQuestion } from '../domain/recalled-question.js';
 import { objectKey, checkImageUpload, MAX_IMAGE_BYTES } from '../domain/recalled-images.js';
 import { imageFlagged } from './d1-recalled-image-flags.js';
 import { reviewerRow } from './d1-recalled-review.js';
+import {activePrivateSnapshot,hasPrivateRevisions} from './d1-private-question-editor.js';
+import {sha256Hex} from '../domain/pg-jsonb.js';
 const ID = /^UPYQ-[0-9a-f]{6,34}$/;
 const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const SHA = /^[0-9a-f]{64}$/;
@@ -22,6 +24,10 @@ const absent=()=>fail(404,'held_review_not_found');
 const parse=(row)=>{try{return validateRecalledQuestion(JSON.parse(row));}catch{stale();}};
 const heldPredicate = "d.practice_eligible=0 AND NOT EXISTS (SELECT 1 FROM catalog_questions q WHERE q.question_id=d.question_id)";
 const pageSize=40;
+const revisionExpr="(SELECT p.digest FROM content_private_question_revisions p WHERE p.lane='held' AND p.question_id=d.question_id ORDER BY p.version DESC LIMIT 1)";
+const currentEvidence=async db=>await hasPrivateRevisions(db)?' AND a.revision_digest IS '+revisionExpr:'';
+const documentExpr=async db=>await hasPrivateRevisions(db)?"coalesce((SELECT p.snapshot FROM content_private_question_revisions p WHERE p.lane='held' AND p.question_id=d.question_id ORDER BY p.version DESC LIMIT 1),d.document)":"d.document";
+
 function cursor(x){if(x===null||x==='')return '';if(!validId(x))bad();return x;}
 function numCursor(x){if(x===null||x==='')return 0;const v=Number(x);if(!safeId(v)||String(v)!==x)bad();return v;}
 const section=(url,allowed)=>{if([...url.searchParams.keys()].some(k=>!allowed.includes(k))||new Set(url.searchParams.keys()).size!==[...url.searchParams.keys()].length)bad();};
@@ -35,11 +41,11 @@ export async function heldOwnerList(db,url) {
   }
   if(view==='bank')return heldBankList(db,url);
   section(url,['after','subject']);
-  const after=cursor(url.searchParams.get('after')), subj=url.searchParams.get('subject');
+  const after=cursor(url.searchParams.get('after')), subj=url.searchParams.get('subject'),docExpr=await documentExpr(db),rv=await currentEvidence(db);
   if(subj!==null&&txt(subj,60)!==subj)bad();
-  const rows=await all(db,`SELECT d.question_id id,d.subject,substr(json_extract(d.document,'$.stem'),1,240) stem,
+  const rows=await all(db,`SELECT d.question_id id,d.subject,substr(json_extract(${docExpr},'$.stem'),1,240) stem,
     d.practice_eligible,EXISTS(SELECT 1 FROM catalog_questions q WHERE q.question_id=d.question_id) catalogued,
-    (SELECT count(*) FROM recalled_held_review_assignments a WHERE a.question_id=d.question_id AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id)) assigned
+    (SELECT count(*) FROM recalled_held_review_assignments a WHERE a.question_id=d.question_id AND a.snapshot=${docExpr} ${rv} AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id)) assigned
     FROM content_recalled_question_drafts d WHERE d.question_id>? ${subj!==null?'AND d.subject=?':''} ORDER BY d.question_id LIMIT ${pageSize+1}`,after,...(subj!==null?[subj]:[]));
   return {contractId:'held-owner-list-v1',items:rows.slice(0,pageSize),next:rows.length>pageSize?rows[pageSize-1].id:null};
 }
@@ -49,17 +55,18 @@ async function heldBankList(db,url){
   section(url,['view','after','subject','search','state']);
   const after=cursor(url.searchParams.get('after')),subj=url.searchParams.get('subject'),search=url.searchParams.get('search')||'',state=url.searchParams.get('state')||'all';
   if((subj!==null&&txt(subj,60)!==subj)||search.length>120||!['all','unassigned','assigned','reviewed','concern','preview','held'].includes(state))bad();
+  const docExpr=await documentExpr(db),rv=await currentEvidence(db);
   const counts=(predicate='')=>`(SELECT count(*) FROM recalled_held_review_assignments a WHERE a.question_id=d.question_id
-    AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id) ${predicate})`;
+    AND a.snapshot=${docExpr} ${rv} AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id) ${predicate})`;
   const filters=['d.question_id>?'],params=[after];
   if(subj!==null){filters.push('d.subject=?');params.push(subj);}
   if(search){
     if(validId(search)){filters.push('d.question_id=?');params.push(search);}
-    else{filters.push("(instr(lower(d.question_id),lower(?))>0 OR instr(lower(coalesce(substr(json_extract(d.document,'$.stem'),1,240),'')),lower(?))>0)");params.push(search,search);}
+    else{filters.push(`(instr(lower(d.question_id),lower(?))>0 OR instr(lower(coalesce(substr(json_extract(${docExpr},'$.stem'),1,240),'')),lower(?))>0)`);params.push(search,search);}
   }
   const held='catalogued=0 AND practice_eligible=0';
   const predicates={all:'1',preview:'(catalogued=1 OR practice_eligible=1)',held,unassigned:held+' AND assigned=0',assigned:held+' AND assigned>reviewed AND concerns=0',reviewed:held+' AND assigned>0 AND assigned=reviewed AND concerns=0',concern:held+' AND concerns>0'};
-  const rows=await all(db,`SELECT * FROM (SELECT d.question_id id,d.subject,coalesce(substr(json_extract(d.document,'$.stem'),1,240),'') stem,
+  const rows=await all(db,`SELECT * FROM (SELECT d.question_id id,d.subject,coalesce(substr(json_extract(${docExpr},'$.stem'),1,240),'') stem,
     d.practice_eligible,EXISTS(SELECT 1 FROM catalog_questions q WHERE q.question_id=d.question_id) catalogued,
     ${counts()} assigned,${counts("AND EXISTS(SELECT 1 FROM recalled_held_review_verdicts v WHERE v.assignment_id=a.id)")} reviewed,
     ${counts("AND EXISTS(SELECT 1 FROM recalled_held_review_verdicts v WHERE v.assignment_id=a.id AND v.verdict IN ('concern','cannot_verify'))")} concerns
@@ -84,7 +91,9 @@ async function snapshotMedia(db,doc) {
 }
 async function currentDraft(db,id){
   const d=await one(db,`SELECT d.document,d.subject FROM content_recalled_question_drafts d WHERE d.question_id=? AND ${heldPredicate}`,id);
-  if(!d)stale(); const doc=parse(d.document);if(doc.id!==id||doc.subject!==d.subject)stale();return {d,doc};
+  if(!d)stale(); const source=d.document;
+  const revision=await activePrivateSnapshot(db,{lane:'held',questionId:id,sourceRef:id,sourceDigest:await sha256Hex(source),baseline:source}).catch(()=>stale());
+  const doc=parse(revision.snapshot);if(doc.id!==id||doc.subject!==d.subject)stale();return {d:{...d,document:revision.snapshot,baseDocument:source},doc,revision};
 }
 async function availableReviewer(db,reviewerId,now){
   if(typeof reviewerId!=='string'||!UUID.test(reviewerId))bad();
@@ -93,27 +102,27 @@ async function availableReviewer(db,reviewerId,now){
   return {r,day};
 }
 async function planAssignment(db,id,r){
-  const {d,doc}=await currentDraft(db,id), media=JSON.stringify(await snapshotMedia(db,doc)), h=await digest(d.document,media);
+  const {d,doc,revision}=await currentDraft(db,id), media=JSON.stringify(await snapshotMedia(db,doc)), revisionDigest=revision.version>1?revision.digest:null, h=await (revisionDigest?sha256Hex(JSON.stringify([d.document,media,revisionDigest])):digest(d.document,media));
   const existing=await one(db,'SELECT a.id,EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id) withdrawn FROM recalled_held_review_assignments a WHERE a.question_id=? AND a.reviewer_id=? AND a.digest=?',id,r.user_id,h);
   if(existing?.withdrawn)fail(409,'held_review_withdrawn_assignment');
-  return {id,document:d.document,media,h,existing};
+  return {id,document:d.document,baseDocument:d.baseDocument,revisionDigest,media,h,existing};
 }
 async function insertPlans(db,plans,r,actor,now,dueDays){
-  const at=now.toISOString(),day=at.slice(0,10),due=new Date(now.getTime()+dueDays*86400000).toISOString(),st=[];
+  const at=now.toISOString(),day=at.slice(0,10),due=new Date(now.getTime()+dueDays*86400000).toISOString(),st=[],hasLedger=await hasPrivateRevisions(db);
   for(const p of plans)if(!p.existing) {
     st.push(db.prepare(`INSERT INTO mlos_batch_assertions(code,ok) SELECT 'held_review_snapshot_current',
       EXISTS(SELECT 1 FROM content_recalled_question_drafts d WHERE d.question_id=? AND d.document=? AND ${heldPredicate})
-      AND EXISTS(SELECT 1 FROM recalled_reviewers r WHERE r.user_id=? AND r.active=1 AND r.agreed_at IS NOT NULL AND (r.away_until IS NULL OR r.away_until<?))`).bind(p.id,p.document,r.user_id,day));
-    st.push(db.prepare('INSERT INTO recalled_held_review_assignments(question_id,reviewer_id,snapshot,media,digest,assigned_by,assigned_at,due_at) VALUES (?,?,?,?,?,?,?,?)').bind(p.id,r.user_id,p.document,p.media,p.h,actor,at,due));
+      AND EXISTS(SELECT 1 FROM recalled_reviewers r WHERE r.user_id=? AND r.active=1 AND r.agreed_at IS NOT NULL AND (r.away_until IS NULL OR r.away_until<?))`).bind(p.id,p.baseDocument,r.user_id,day));
+    st.push(db.prepare('INSERT INTO recalled_held_review_assignments(question_id,reviewer_id,snapshot,media,digest,assigned_by,assigned_at,due_at'+(hasLedger?',revision_digest':'')+') VALUES (?,?,?,?,?,?,?,?'+(hasLedger?',?':'')+')').bind(p.id,r.user_id,p.document,p.media,p.h,actor,at,due,...(hasLedger?[p.revisionDigest]:[])));
   }
   if(st.length)try{await db.batch(st);}catch{fail(409,'held_review_assign_conflict_reconcile');}
 }
 const validSubject=x=>x===null||txt(x,60)===x;
 export async function heldAssignPreview(db,body,now){
   if(!keys(body,'reviewerId,subject')||!validSubject(body.subject))bad();
-  const {r}=await availableReviewer(db,body.reviewerId,now);
+  const {r}=await availableReviewer(db,body.reviewerId,now);const docExpr=await documentExpr(db),rv=await currentEvidence(db);
   const rows=await all(db,`SELECT d.subject,count(*) total,
-    sum(CASE WHEN EXISTS(SELECT 1 FROM recalled_held_review_assignments a WHERE a.question_id=d.question_id AND a.reviewer_id=? AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id)) THEN 1 ELSE 0 END) already_assigned
+    sum(CASE WHEN EXISTS(SELECT 1 FROM recalled_held_review_assignments a WHERE a.question_id=d.question_id AND a.reviewer_id=? AND a.snapshot=${docExpr} ${rv} AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id)) THEN 1 ELSE 0 END) already_assigned
     FROM content_recalled_question_drafts d WHERE ${heldPredicate} ${body.subject!==null?'AND d.subject=?':''}
     GROUP BY d.subject ORDER BY d.subject`,r.user_id,...(body.subject!==null?[body.subject]:[]));
   const subjects=rows.map(x=>({subject:x.subject,total:x.total,alreadyAssigned:x.already_assigned??0}));
@@ -146,9 +155,10 @@ export async function heldAssign(db,body,actor,now){
 export async function heldOwnerDetail(db,url){
   section(url,['id','after']);const id=url.searchParams.get('id');if(!validId(id))bad();const after=numCursor(url.searchParams.get('after'));
   const d=await one(db,'SELECT question_id id,subject,document,practice_eligible FROM content_recalled_question_drafts WHERE question_id=?',id);if(!d)absent();
-  const rows=await all(db,`SELECT a.id,a.reviewer_id,r.display_name reviewer,a.digest,a.assigned_at,a.due_at,n.option_id,n.confidence,n.note answer_note,n.answered_at,v.verdict,v.note verdict_note,v.evidence,v.recorded_at,w.reason withdrawn
+  const rows=await all(db,`SELECT a.id,a.reviewer_id,r.display_name reviewer,a.digest,a.snapshot,${await hasPrivateRevisions(db)?'a.revision_digest':'NULL revision_digest'},a.assigned_at,a.due_at,n.option_id,n.confidence,n.note answer_note,n.answered_at,v.verdict,v.note verdict_note,v.evidence,v.recorded_at,w.reason withdrawn
   FROM recalled_held_review_assignments a JOIN recalled_reviewers r ON r.user_id=a.reviewer_id LEFT JOIN recalled_held_review_answers n ON n.assignment_id=a.id LEFT JOIN recalled_held_review_verdicts v ON v.assignment_id=a.id LEFT JOIN recalled_held_review_withdrawals w ON w.assignment_id=a.id WHERE a.question_id=? AND a.id>? ORDER BY a.id LIMIT ${pageSize+1}`,id,after);
-  return {contractId:'held-owner-detail-v1',id,subject:d.subject,document:JSON.parse(d.document),practiceEligible:d.practice_eligible===1,assignments:rows.slice(0,pageSize),next:rows.length>pageSize?String(rows[pageSize-1].id):null};
+  const revision=await activePrivateSnapshot(db,{lane:'held',questionId:id,sourceRef:id,sourceDigest:await sha256Hex(d.document),baseline:d.document}).catch(()=>stale());
+  return {contractId:'held-owner-detail-v1',id,subject:d.subject,document:JSON.parse(revision.snapshot),revision:revision.version,currentDigest:revision.digest,practiceEligible:d.practice_eligible===1,assignments:rows.slice(0,pageSize).map(({snapshot,revision_digest,...a})=>({...a,historical:snapshot!==revision.snapshot||revision_digest!==(revision.version>1?revision.digest:null)})),next:rows.length>pageSize?String(rows[pageSize-1].id):null};
 }
 export async function heldWithdraw(db,body,actor,now){
   if(!keys(body,'assignmentId,reason')||!safeId(body.assignmentId)||!txt(body.reason,400))bad();
@@ -165,36 +175,38 @@ async function owned(db,userId,id){
     FROM recalled_held_review_assignments a LEFT JOIN recalled_held_review_answers n ON n.assignment_id=a.id LEFT JOIN recalled_held_review_verdicts v ON v.assignment_id=a.id
     WHERE a.id=? AND a.reviewer_id=? AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id)`,id,r.user_id);
   if(!a)absent();
-  const {d,doc}=await currentDraft(db,a.question_id);
-  if(d.document!==a.snapshot||JSON.stringify(await snapshotMedia(db,doc))!==a.media||await digest(a.snapshot,a.media)!==a.digest)stale();
+  const {d,doc,revision}=await currentDraft(db,a.question_id);
+  const binding=revision.version>1?revision.digest:null;
+  if((a.revision_digest??null)!==binding||d.document!==a.snapshot||JSON.stringify(await snapshotMedia(db,doc))!==a.media||await (binding?sha256Hex(JSON.stringify([a.snapshot,a.media,binding])):digest(a.snapshot,a.media))!==a.digest)stale();
   return {a,doc,media:JSON.parse(a.media)};
 }
 export async function heldReviewerList(db,userId,url){
-  section(url,['after']);const after=numCursor(url.searchParams.get('after')),r=await agreed(db,userId);
+  section(url,['after']);const after=numCursor(url.searchParams.get('after')),r=await agreed(db,userId),docExpr=await documentExpr(db),rv=await currentEvidence(db);
   // Only assigned IDs and minimal metadata. Stale question text is never returned.
   const rows=await all(db,`SELECT a.id assignmentId,a.question_id questionId,d.subject,a.due_at dueAt,n.answered_at answeredAt,v.verdict
     FROM recalled_held_review_assignments a JOIN content_recalled_question_drafts d ON d.question_id=a.question_id
     LEFT JOIN recalled_held_review_answers n ON n.assignment_id=a.id LEFT JOIN recalled_held_review_verdicts v ON v.assignment_id=a.id
-    WHERE a.reviewer_id=? AND a.id>? AND ${heldPredicate} AND d.document=a.snapshot AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id)
+    WHERE a.reviewer_id=? AND a.id>? AND ${heldPredicate} AND ${docExpr}=a.snapshot ${rv} AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id)
     ORDER BY a.id LIMIT ${pageSize+1}`,r.user_id,after);
   return {contractId:'held-reviewer-list-v1',items:rows.slice(0,pageSize),next:rows.length>pageSize?String(rows[pageSize-1].assignmentId):null};
 }
 export async function heldReviewerDetail(db,userId,id){
   const {a,doc,media}=await owned(db,userId,id);
-  return {contractId:'held-reviewer-detail-v1',assignmentId:id,digest:a.digest,questionId:doc.id,subject:doc.subject,stem:doc.stem,options:doc.options,recalledIn:doc.recalledIn,
+  const recheck=!!await one(db,'SELECT 1 ok FROM recalled_held_review_assignments WHERE question_id=? AND reviewer_id=? AND id<>? AND digest<>? LIMIT 1',a.question_id,a.reviewer_id,a.id,a.digest);
+  return {contractId:'held-reviewer-detail-v1',assignmentId:id,digest:a.digest,recheck,questionId:doc.id,subject:doc.subject,stem:doc.stem,options:doc.options,recalledIn:doc.recalledIn,
     images:media.filter(x=>x.role==='prompt'||a.answered_at).map(x=>({role:x.role,position:x.position})),
     ...(a.answered_at?{answer:{optionId:a.option_id,confidence:a.confidence,note:a.answer_note},recalledKey:doc.answerKey,explanation:doc.explanation,verdict:a.verdict?{decision:a.verdict,note:a.verdict_note,evidence:a.evidence}:null}:{})};
 }
 // Final ownership and snapshot guards are repeated inside the write's SELECT.
-const writeGuard=`EXISTS(SELECT 1 FROM recalled_held_review_assignments a JOIN recalled_reviewers r ON r.user_id=a.reviewer_id JOIN content_recalled_question_drafts d ON d.question_id=a.question_id
- WHERE a.id=? AND r.user_id=? AND r.active=1 AND r.agreed_at IS NOT NULL AND d.document=a.snapshot AND ${heldPredicate}
+const writeGuard=async db=>`EXISTS(SELECT 1 FROM recalled_held_review_assignments a JOIN recalled_reviewers r ON r.user_id=a.reviewer_id JOIN content_recalled_question_drafts d ON d.question_id=a.question_id
+ WHERE a.id=? AND r.user_id=? AND r.active=1 AND r.agreed_at IS NOT NULL AND ${await documentExpr(db)}=a.snapshot ${await currentEvidence(db)} AND ${heldPredicate}
  AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id))`;
 export async function heldAnswer(db,userId,body,now){
   if(!keys(body,'assignmentId,confidence,note,optionId')||!safeId(body.assignmentId))bad();
   const {a,doc}=await owned(db,userId,body.assignmentId);const note=body.note===null?null:txt(body.note,2000);
   if((body.note!==null&&!note)||(body.optionId===null?body.confidence!==null||!note:!doc.options.some(o=>o.id===body.optionId)||!Number.isInteger(body.confidence)||body.confidence<1||body.confidence>3))bad();
   if(a.answered_at){if(a.option_id!==body.optionId||a.confidence!==body.confidence||a.answer_note!==note)fail(409,'held_review_answer_immutable');}
-  else {const w=await db.prepare(`INSERT INTO recalled_held_review_answers(assignment_id,option_id,confidence,note,answered_at) SELECT ?,?,?,?,? WHERE ${writeGuard} ON CONFLICT(assignment_id) DO NOTHING`).bind(a.id,body.optionId,body.confidence,note,now.toISOString(),a.id,a.reviewer_id).run();if(w.meta?.changes!==1)fail(409,'held_review_answer_reconcile');}
+  else {const w=await db.prepare(`INSERT INTO recalled_held_review_answers(assignment_id,option_id,confidence,note,answered_at) SELECT ?,?,?,?,? WHERE ${await writeGuard(db)} ON CONFLICT(assignment_id) DO NOTHING`).bind(a.id,body.optionId,body.confidence,note,now.toISOString(),a.id,a.reviewer_id).run();if(w.meta?.changes!==1)fail(409,'held_review_answer_reconcile');}
   return heldReviewerDetail(db,userId,a.id);
 }
 export async function heldVerdict(db,userId,body,now){
@@ -202,7 +214,7 @@ export async function heldVerdict(db,userId,body,now){
   const {a}=await owned(db,userId,body.assignmentId);if(!a.answered_at)fail(409,'held_review_answer_first');
   const note=body.note.trim(),evidence=body.evidence===null?null:body.evidence.trim();
   if(a.verdict){if(a.verdict!==body.verdict||a.verdict_note!==note||a.evidence!==evidence)fail(409,'held_review_verdict_immutable');}
-  else {const w=await db.prepare(`INSERT INTO recalled_held_review_verdicts(assignment_id,verdict,note,evidence,recorded_at) SELECT ?,?,?,?,? WHERE ${writeGuard} ON CONFLICT(assignment_id) DO NOTHING`).bind(a.id,body.verdict,note,evidence,now.toISOString(),a.id,a.reviewer_id).run();if(w.meta?.changes!==1)fail(409,'held_review_verdict_reconcile');}
+  else {const w=await db.prepare(`INSERT INTO recalled_held_review_verdicts(assignment_id,verdict,note,evidence,recorded_at) SELECT ?,?,?,?,? WHERE ${await writeGuard(db)} ON CONFLICT(assignment_id) DO NOTHING`).bind(a.id,body.verdict,note,evidence,now.toISOString(),a.id,a.reviewer_id).run();if(w.meta?.changes!==1)fail(409,'held_review_verdict_reconcile');}
   return heldReviewerDetail(db,userId,a.id);
 }
 export async function heldMedia(db,userId,id,role,pos,bucket){

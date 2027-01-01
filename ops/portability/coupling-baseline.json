@@ -159,6 +159,9 @@
   "cloudflare/d1-content/0026_original_draft_reviews.sql": [
     "cloudflare"
   ],
+  "cloudflare/d1-content/0027_private_question_revisions.sql": [
+    "cloudflare"
+  ],
   "cloudflare/d1-content/worker-checks.json": [
     "cloudflare",
     "supabase"

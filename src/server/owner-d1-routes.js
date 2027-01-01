@@ -12,6 +12,8 @@ import { reportRoutes, ReportError } from './owner-d1-reports.js';
 import { learnerRoutes, LearnerRouteError } from './owner-d1-learners.js';
 import { recalledQuestionRoutes } from './recalled-question-routes.js';
 import { originalOwnerBatches, originalOwnerList, originalOwnerDetail, originalAssign, originalWithdraw } from '../adapters/d1-original-review.js';
+import {getPreviewEditor,savePreviewEditor,setPreviewCreditVisibility} from '../adapters/d1-preview-question-editor.js';
+import {PrivateEditorError,getPrivateEditor,savePrivateRevision,setPrivateCreditVisibility} from '../adapters/d1-private-question-editor.js';
 import { HeldReviewError, heldOwnerList, heldOwnerReviewers, heldOwnerDetail, heldAssign, heldAssignPreview, heldAssignAllChunk, heldWithdraw } from '../adapters/d1-held-review.js';
 import { ConceptError, editConceptIdentity, reviseObjectiveWording, acceptConceptDraft, saveConceptDraft, inspectConceptDrafts, acceptConceptBatch, reviseConceptSubjects } from '../adapters/d1-concepts.js';
 
@@ -123,6 +125,23 @@ export async function ownerRoutes(request, path, deps, auth, now, respond) {
 async function nmcPreviewRoutes(request, path, url, deps, actor, now, respond) {
   const db = deps.db;
   const sub = path.slice('/nmc-preview'.length) || '/';
+  // Unified editor is a private owner route. No publication or learner write.
+  if(sub==='/question-editor'||sub==='/question-editor/visibility'||sub==='/question-editor/preview'||sub==='/question-editor/preview/visibility'){
+    try{
+      if(sub==='/question-editor/preview/visibility'&&request.method==='POST'&&!url.search)return respond(200,await setPreviewCreditVisibility(db,await jsonBody(request,8192),actor,now));
+      if(sub==='/question-editor/preview'){
+        if(request.method==='GET'&&[...url.searchParams.keys()].join() === 'questionVersionId')return respond(200,await getPreviewEditor(db,url.searchParams.get('questionVersionId')));
+        if(request.method==='POST'&&!url.search)return respond(200,await savePreviewEditor(db,await jsonBody(request,262144),actor,now));
+        fail(400,'private_editor_invalid_identity');
+      }
+      if(request.method==='GET'&&sub==='/question-editor'){
+        const got=[...url.searchParams.keys()];if(got.some(k=>!['lane','questionId','importId','version'].includes(k))||new Set(got).size!==got.length)fail(400,'private_editor_invalid_identity');
+        return respond(200,await getPrivateEditor(db,{lane:url.searchParams.get('lane'),questionId:url.searchParams.get('questionId'),importId:url.searchParams.get('importId'),version:url.searchParams.get('version')}));
+      }
+      if(request.method==='POST'&&!url.search)return respond(200,await (sub.endsWith('/visibility')?setPrivateCreditVisibility(db,await jsonBody(request,8192),actor,now):savePrivateRevision(db,await jsonBody(request,262144),actor,now)));
+      fail(404,'route_not_found');
+    }catch(e){if(e instanceof PrivateEditorError)fail(e.status,e.code);if(e instanceof OwnerError)throw e;fail(503,'private_editor_unavailable');}
+  }
   // Original draft review is the same Admin/MFA-gated desk, but never promotes an import.
   if (sub.startsWith('/original-review/')) {
     try {

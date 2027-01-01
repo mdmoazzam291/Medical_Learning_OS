@@ -1,3 +1,4 @@
+import {hasPrivateRevisions} from './d1-private-question-editor.js';
 // ADR-249: Founding Reviewers check recalled PYQs inside Medretica before the owner releases them.
 // A reviewer answers blind (the key is never sent before their answer is saved); on a mismatch they record
 // "I was wrong", "key is wrong" or "unsure" with a source. The owner sees each reviewer's result in the release
@@ -45,6 +46,7 @@ async function heldStats(db, at) {
   const tables = await all(db, "SELECT name FROM sqlite_master WHERE type = 'table' AND name IN ('recalled_held_review_assignments','recalled_held_review_answers','recalled_held_review_verdicts','recalled_held_review_withdrawals')");
   const out = new Map();
   if (tables.length < 4) return out;
+  const current=await hasPrivateRevisions(db)?"a.revision_digest IS (SELECT p.digest FROM content_private_question_revisions p WHERE p.lane='held' AND p.question_id=a.question_id ORDER BY p.version DESC LIMIT 1)":'1=1';
   for (const x of await all(db, `SELECT a.reviewer_id rid,
       sum(CASE WHEN w.assignment_id IS NULL THEN 1 ELSE 0 END) assigned,
       sum(CASE WHEN w.assignment_id IS NOT NULL THEN 1 ELSE 0 END) withdrawn,
@@ -63,6 +65,7 @@ async function heldStats(db, at) {
     LEFT JOIN recalled_held_review_answers n ON n.assignment_id = a.id
     LEFT JOIN recalled_held_review_verdicts v ON v.assignment_id = a.id
     LEFT JOIN recalled_held_review_withdrawals w ON w.assignment_id = a.id
+    WHERE ${current}
     GROUP BY a.reviewer_id`, at)) {
     out.set(x.rid, { ...emptyHeld(), available: true, assigned: x.assigned ?? 0, withdrawn: x.withdrawn ?? 0,
       answered: x.answered ?? 0, noteOnly: x.note_only ?? 0, assessed: x.assessed ?? 0, pending: x.pending ?? 0,
@@ -72,7 +75,7 @@ async function heldStats(db, at) {
   }
   for (const x of await all(db, `SELECT a.reviewer_id rid, count(*) matched
     FROM recalled_held_review_assignments a JOIN recalled_held_review_answers n ON n.assignment_id = a.id
-    WHERE n.option_id IS NOT NULL AND n.option_id = json_extract(a.snapshot, '$.answerKey')
+    WHERE ${current} AND n.option_id IS NOT NULL AND n.option_id = json_extract(a.snapshot, '$.answerKey')
       AND NOT EXISTS (SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id = a.id)
     GROUP BY a.reviewer_id`)) { const h = out.get(x.rid); if (h) h.matched = x.matched ?? 0; }
   for (const x of await all(db, `SELECT a.reviewer_id rid, d.subject,
@@ -85,6 +88,7 @@ async function heldStats(db, at) {
     LEFT JOIN recalled_held_review_answers n ON n.assignment_id = a.id
     LEFT JOIN recalled_held_review_verdicts v ON v.assignment_id = a.id
     LEFT JOIN recalled_held_review_withdrawals w ON w.assignment_id = a.id
+    WHERE ${current}
     GROUP BY a.reviewer_id, d.subject ORDER BY d.subject`, at)) {
     const h = out.get(x.rid); if (h && x.assigned) h.subjects.push({ subject: x.subject, assigned: x.assigned ?? 0,
       answered: x.answered ?? 0, assessed: x.assessed ?? 0, pending: x.pending ?? 0, overdue: x.overdue ?? 0 });
@@ -96,6 +100,7 @@ async function heldStats(db, at) {
 async function originalStats(db,at){
   const tables=await all(db,"SELECT name FROM sqlite_master WHERE type='table' AND name IN ('original_draft_review_assignments','original_draft_review_events')");
   if(tables.length!==2)return null;
+  const current=await hasPrivateRevisions(db)?"AND (NOT EXISTS(SELECT 1 FROM content_private_question_revisions p WHERE p.lane='original' AND p.question_id=a.question_id) OR a.digest=(SELECT p.digest FROM content_private_question_revisions p WHERE p.lane='original' AND p.question_id=a.question_id ORDER BY p.version DESC LIMIT 1))":'';
   const rows=await all(db,`SELECT a.reviewer_id rid,count(*) assigned,
     sum(CASE WHEN n.assignment_id IS NOT NULL THEN 1 ELSE 0 END) answered,
     sum(CASE WHEN v.assignment_id IS NOT NULL THEN 1 ELSE 0 END) assessed,
@@ -105,7 +110,7 @@ async function originalStats(db,at){
     FROM original_draft_review_assignments a JOIN content_library_imports i ON i.import_id=a.import_id AND i.digest=a.import_digest AND i.status='draft'
     LEFT JOIN original_draft_review_events n ON n.assignment_id=a.id AND n.kind='answer'
     LEFT JOIN original_draft_review_events v ON v.assignment_id=a.id AND v.kind='verdict'
-    WHERE NOT EXISTS(SELECT 1 FROM original_draft_review_events w WHERE w.assignment_id=a.id AND w.kind='withdraw')
+    WHERE NOT EXISTS(SELECT 1 FROM original_draft_review_events w WHERE w.assignment_id=a.id AND w.kind='withdraw') ${current}
     GROUP BY a.reviewer_id`,at);
   return new Map(rows.map(({rid,...stats})=>[rid,stats]));
 }
