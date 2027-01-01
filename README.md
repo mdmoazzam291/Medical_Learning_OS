@@ -21,6 +21,7 @@ A concept-centered medical learning system: study → answer → understand mist
 - [Architecture](docs/ARCHITECTURE.md)
 - [Data contracts](docs/DATA.md)
 - [Decision log](docs/DECISIONS.md)
+- [Android app (APK) guide](docs/ANDROID_APK.md)
 - [AI contributor instructions](AGENTS.md)
 
 ## Current implementation

@@ -5,22 +5,42 @@
   "launcherName": "Medretica",
   "display": "standalone",
   "orientation": "default",
-  "themeColor": "#183E34",
-  "themeColorDark": "#121C19",
-  "navigationColor": "#183E34",
-  "navigationColorDark": "#121C19",
-  "navigationDividerColor": "#183E34",
-  "navigationDividerColorDark": "#121C19",
-  "backgroundColor": "#F7F8F4",
+  "themeColor": "#FFFFFF",
+  "themeColorDark": "#213128",
+  "navigationColor": "#FFFFFF",
+  "navigationColorDark": "#213128",
+  "navigationDividerColor": "#E5E7EB",
+  "navigationDividerColorDark": "#213128",
+  "backgroundColor": "#FAFAF7",
   "enableNotifications": false,
   "startUrl": "/?source=android",
   "iconUrl": "https://medretica.com/web/icon-512.png",
   "maskableIconUrl": "https://medretica.com/web/icon-512.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": { "path": "./medretica-release.jks", "alias": "medretica" },
+  "appVersion": "1.0.0",
   "appVersionName": "1.0.0",
   "appVersionCode": 1,
-  "shortcuts": [],
+  "shortcuts": [
+    {
+      "name": "Study Now",
+      "shortName": "Study Now",
+      "url": "https://medretica.com/web/medical.html?source=android",
+      "chosenIconUrl": "https://medretica.com/web/shortcut-study-192.png"
+    },
+    {
+      "name": "Library",
+      "shortName": "Library",
+      "url": "https://medretica.com/web/library.html?view=overview&source=android",
+      "chosenIconUrl": "https://medretica.com/web/shortcut-library-192.png"
+    },
+    {
+      "name": "NeuralVault",
+      "shortName": "NeuralVault",
+      "url": "https://medretica.com/web/vault.html?source=android",
+      "chosenIconUrl": "https://medretica.com/web/shortcut-vault-192.png"
+    }
+  ],
   "generatorApp": "bubblewrap-cli",
   "webManifestUrl": "https://medretica.com/web/manifest.webmanifest",
   "fallbackType": "customtabs",
@@ -30,6 +50,5 @@
   "isChromeOSOnly": false,
   "isMetaQuest": false,
   "fullScopeUrl": "https://medretica.com/",
-  "minSdkVersion": 24,
-  "orientationLock": false
+  "minSdkVersion": 24
 }

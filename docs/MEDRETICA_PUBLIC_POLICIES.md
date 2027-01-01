@@ -10,7 +10,7 @@ Prepared 19 October 2026, Asia/Kolkata. Release copy implemented on the policy t
 - No public phone currently: state email-only honestly. No number invented or copied from personal screenshots. This does not establish Cashfree acceptance of email-only support.
 - Paid plans remain unavailable; current free access INR0; no mandate/checkout/payment collection. Current refunds/cancellation notice says not applicable to unpaid service, with unexpected-charge investigation. No seven-day/processing promises are published. Future proposals remain excluded in docs/merchant-policy-drafts/future-refund-proposal.md.
 - Future terms changes must be possible, with revision/effective dating, notice of material changes, prospective effect, existing-purchase rights protection and separate required payment/mandate consent.
-- Mobile app planned, no store listing or delivery date promised. Public availability currently website.
+- Signed Android APK (TWA) is available directly via GitHub Releases (`docs/ANDROID_APK.md`); Google Play Store listing is planned, with no store launch date promised. Primary public availability remains the website and installable web app.
 
 ## Implemented routes (verify after deployment before sharing with Cashfree)
 - /web/services.html — platform description, actual availability boundaries, INR0/unavailable paid offers.

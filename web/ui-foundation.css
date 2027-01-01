@@ -117,7 +117,7 @@ a.text-button,.study-entry-topbar a,.vault-topbar a,.library-page-heading+p a,.w
 .library-actions{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
 .library-actions>label{display:flex;align-items:center;gap:8px;margin:0;white-space:nowrap}
 .library-actions>label select{margin:0;width:auto;min-width:84px}
-.library-actions>button{min-height:44px;height:44px;padding:0 16px}
+.library-actions>button{min-height:44px;height:auto;padding:0 16px}
 .workspace-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .workspace-chips>label{display:flex;align-items:center;gap:8px;margin:0}
 .workspace-chips>label select{margin:0;width:auto}
@@ -146,7 +146,7 @@ a.text-button,.study-entry-topbar a,.vault-topbar a,.library-page-heading+p a,.w
 /* ADR-154 — Phone: "Search & filters" opens as a bottom sheet over the page,
    so concept notes are not pushed down. Tap the sheet's header to close. */
 @media (max-width:599.98px){
-  details.cw-filter-disclosure[open]{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-dialog);max-height:80dvh;overflow:auto;margin:0;background:var(--surface);border-radius:18px 18px 0 0;border:1px solid var(--line);padding:0 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -12px 32px rgba(0,0,0,.18)}
+  details.cw-filter-disclosure[open]{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-dialog);max-height:80dvh;overflow:auto;margin:0;background:var(--surface);border-radius:18px 18px 0 0;border:1px solid var(--line);padding:0 max(16px,var(--safe-right,env(safe-area-inset-right,0px))) calc(16px + env(safe-area-inset-bottom)) max(16px,var(--safe-left,env(safe-area-inset-left,0px)));box-shadow:0 -12px 32px rgba(0,0,0,.18)}
   details.cw-filter-disclosure[open]>summary{position:sticky;top:0;z-index:var(--z-table-head,1);background:var(--surface);font-weight:700;justify-content:space-between}
   details.cw-filter-disclosure[open]>summary::after{content:"Done";margin-left:auto;padding:6px 14px;border-radius:999px;background:var(--forest);color:var(--surface);font-size:.875rem}
   details.cw-filter-disclosure[open]>summary{display:flex;align-items:center}
@@ -275,7 +275,7 @@ body.mlos-app .account-page .page-heading [data-action="signout"]{background:tra
 .question-media img{max-width:100%;height:auto}
 .study .question-media img{cursor:zoom-in}
 .question-media .media-zoom{display:flex;width:100%;justify-content:center;min-height:44px;margin:0;border-radius:0;border-top:1px solid var(--line);background:var(--surface);font-size:var(--text-small)}
-.media-viewer{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:max(8px,var(--safe-top)) max(8px,var(--safe-right)) max(8px,var(--safe-bottom)) max(8px,var(--safe-left));border:0;background:#0d1210;color:#fff}
+.media-viewer{inset:0;width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;padding:max(8px,var(--safe-top)) max(8px,var(--safe-right)) max(8px,var(--safe-bottom)) max(8px,var(--safe-left));border:0;background:#0d1210;color:#fff}
 .media-viewer[open]{display:flex;flex-direction:column;gap:8px}
 .media-viewer::backdrop{background:rgba(0,0,0,.85)}
 .media-viewer-bar{display:flex;justify-content:flex-end;margin:0}
@@ -753,7 +753,7 @@ body.mlos-app{--admin-text:14px;--admin-space:8px;--admin-row:40px;--admin-menu-
 
 /* One table style for Admin: sticky header, numbers right-aligned in fixed-width digits,
    sortable headers, and sideways scroll inside the table's own box on phone. */
-#admin-app .owner-table-wrap,#admin-app .admin-table-wrap{overflow:auto;max-height:70vh;margin-top:var(--admin-space);border:1px solid var(--line);border-radius:var(--radius-md);overscroll-behavior-x:contain}
+#admin-app .owner-table-wrap,#admin-app .admin-table-wrap{overflow:auto;max-height:70dvh;margin-top:var(--admin-space);border:1px solid var(--line);border-radius:var(--radius-md);overscroll-behavior-x:contain}
 #admin-app .owner-table,#admin-app .admin-table{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--admin-text)}
 #admin-app .owner-table th,#admin-app .owner-table td,#admin-app .admin-table th,#admin-app .admin-table td{padding:var(--admin-space) calc(var(--admin-space) * 1.5);text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 #admin-app .owner-table th,#admin-app .admin-table th{position:sticky;top:0;z-index:var(--z-table-head,1);background:var(--surface);color:var(--muted);font-size:12px;font-weight:700;text-transform:none;letter-spacing:0;white-space:nowrap}
@@ -787,7 +787,7 @@ th[aria-sort="descending"] .admin-sort::after{opacity:1}
 .admin-menu-count{margin-left:auto;min-width:1.5em;padding:0 6px;border-radius:999px;background:var(--soft);color:var(--ink);font-size:12px;font-weight:700;line-height:20px;text-align:center;font-variant-numeric:tabular-nums}
 .admin-header-jump{display:none}
 @media (max-width:899.98px){.admin-header-jump{display:inline-flex}}
-.admin-jump{width:min(560px,calc(100vw - 32px));max-height:min(560px,calc(100dvh - 32px));margin:min(12vh,96px) auto auto;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);box-shadow:0 24px 48px rgba(0,0,0,.24)}
+.admin-jump{width:min(560px,calc(100vw - 32px));max-height:min(560px,calc(100dvh - 32px));margin:min(12dvh,96px) auto auto;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);box-shadow:0 24px 48px rgba(0,0,0,.24)}
 .admin-jump::backdrop{background:rgba(0,0,0,.4)}
 .admin-jump-form{display:flex;flex-direction:column;gap:var(--admin-space,8px);max-height:inherit;padding:16px}
 .admin-jump-form h2{margin:0;font-size:16px}
@@ -927,7 +927,7 @@ p,li,.explanation{text-wrap:pretty}
   .rv-verdicts{grid-template-columns:1fr}
   .rv-verdict{min-height:52px;text-align:left}
   /* bottom is ignored on a tall question (the used value stays 0). top is not. */
-  .rv-bar{position:fixed;z-index:var(--z-sticky);left:0;right:0;width:min(760px,100%);box-sizing:border-box;margin-inline:auto;top:calc(100dvh - 4.75rem - var(--safe-bottom));bottom:auto;padding:10px var(--space-card,16px);background:var(--surface);border-top:1px solid var(--line)}
+  .rv-bar{position:fixed;z-index:var(--z-sticky);left:0;right:0;width:min(760px,100%);box-sizing:border-box;margin-inline:auto;top:calc(100dvh - 4.75rem - var(--safe-bottom));bottom:auto;padding:10px max(var(--space-card,16px),var(--safe-right,0px)) max(10px,var(--safe-bottom,0px)) max(var(--space-card,16px),var(--safe-left,0px));background:var(--surface);border-top:1px solid var(--line)}
   .rv-bar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .rv-bar button{flex:0 0 auto;white-space:nowrap;min-height:2.75rem}
 }
@@ -959,8 +959,8 @@ p,li,.explanation{text-wrap:pretty}
 .rv-list li{padding:10px 12px;border-left:3px solid var(--line)}
 .rv-spot,.rv-ai-block{margin:0 0 14px}
 .rv-spot summary,.rv-ai-block summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
-.rv-dialog[open]{position:fixed;inset:auto 0 0 0;z-index:var(--z-dialog);width:min(520px,100%);margin:0 auto;padding:20px;border:1px solid var(--line);border-radius:var(--radius-lg) var(--radius-lg) 0 0;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
-@media (min-width:600px){.rv-dialog[open]{inset:15vh 0 auto 0;border-radius:var(--radius-lg)}}
+.rv-dialog[open]{position:fixed;inset:auto 0 0 0;z-index:var(--z-dialog);width:min(520px,100%);margin:0 auto;padding:20px max(20px,var(--safe-right,0px)) max(20px,var(--safe-bottom,0px)) max(20px,var(--safe-left,0px));border:1px solid var(--line);border-radius:var(--radius-lg) var(--radius-lg) 0 0;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+@media (min-width:600px){.rv-dialog[open]{inset:15dvh 0 auto 0;border-radius:var(--radius-lg)}}
 .rv-dialog form{display:grid;gap:12px}
 .rv-dialog h3{margin:0}
 .rv-dialog label{display:grid;gap:6px;font-weight:600}
@@ -1012,7 +1012,7 @@ p,li,.explanation{text-wrap:pretty}
   #rv-roster>.rv-manage{grid-column:2;grid-row:2;position:sticky;top:12px;z-index:var(--z-sticky);margin:0}
 }
 .rv-manage h3,.rv-manage p{margin:0}
-.rv-manage-list{display:grid;gap:4px;margin:0;padding:0;list-style:none;max-height:60vh;overflow:auto}
+.rv-manage-list{display:grid;gap:4px;margin:0;padding:0;list-style:none;max-height:60dvh;overflow:auto}
 .rv-manage-list li{padding:8px 10px;border-bottom:1px solid var(--line)}
 .rv-manage-list label{display:flex;gap:10px;align-items:flex-start;font-weight:400}
 .rv-manage [aria-disabled=true]{opacity:.55}
@@ -1088,8 +1088,17 @@ p,li,.explanation{text-wrap:pretty}
 }
 .rv-desk .rv-desk-drawer:not([open]){display:none}
 .rv-desk .rv-desk-drawer[open]{align-content:start;gap:12px}
-
 /* Exact-version owner-only reviewer history: fit registered media on narrow screens. */
 .rv-history-media{margin:.75rem 0;min-width:0}
 .rv-history-media figcaption{font-weight:650;margin-bottom:.35rem}
 .rv-history-media img:not([hidden]){display:block;max-width:100%;max-height:65vh;object-fit:contain;border:1px solid var(--line);border-radius:var(--radius-sm)}
+
+/* Android 15/16+ edge-to-edge: fold --safe-top into --page-top so all sticky bars clear cutout headers.
+   Kept after the base declarations so existing ADR-217/219 rules remain intact. */
+:root{--page-top:calc(56px + var(--safe-top,0px))}
+body.mlos-app[data-admin-workspace="true"]{--page-top:calc(108px + var(--safe-top,0px))}
+@media (max-height:500px) and (orientation:landscape){
+  :root{--page-top:calc(48px + var(--safe-top,0px))}
+  body.mlos-app[data-admin-workspace="true"]{--page-top:calc(100px + var(--safe-top,0px))}
+}
+@media (hover:none){.mlos-master-item>button{opacity:.85}}

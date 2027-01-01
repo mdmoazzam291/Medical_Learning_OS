@@ -22,7 +22,7 @@ export const SECRET_PATTERNS = Object.freeze([
   { id: 'service-role-jwt', re: /eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]*(?:c2VydmljZV9yb2xl|NlcnZpY2Vfcm9sZ|zZXJ2aWNlX3JvbG)[A-Za-z0-9_-]*\.[A-Za-z0-9_-]{20,}/ },
 ]);
 
-const BINARY = /\.(png|jpe?g|gif|webp|ico|woff2?|ttf|otf|pdf|zip|gz|apk|aab|jar|keystore|mp4|webm|mp3|wav)$/i;
+const BINARY = /\.(png|jpe?g|gif|webp|ico|woff2?|ttf|otf|pdf|zip|gz|apk|aab|jar|keystore|jks|mp4|webm|mp3|wav)$/i;
 const MAX_BYTES = 8 * 1024 * 1024;
 
 export function scanText(text, path) {
