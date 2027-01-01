@@ -280,3 +280,24 @@ test('?source=android sets sessionStorage flag and suppresses install sheet even
   const second = createHarness({ search: '', standalone: false, sessionInit: { 'mlos-android-twa': '1' } });
   assert.equal(second.timers.length, 0, 'remains suppressed during same session');
 });
+
+test('install sheet constrains height, scrolls internally, pads safe areas, and compacts on short viewports', () => {
+  const tall = createHarness();
+  tall.win.innerHeight = 844;
+  const tallOverlay = tall.openSheet();
+  const tallSheet = tallOverlay.children[0];
+  assert.equal(tallSheet.style.boxSizing, 'border-box');
+  assert.equal(tallSheet.style.maxHeight, 'calc(100dvh - env(safe-area-inset-top, 0px))');
+  assert.equal(tallSheet.style.overflowY, 'auto');
+  assert.equal(tallSheet.style.overscrollBehavior, 'contain');
+  assert.equal(tallSheet.style.paddingLeft, 'max(22px, env(safe-area-inset-left, 0px))');
+  assert.equal(tallSheet.style.paddingRight, 'max(22px, env(safe-area-inset-right, 0px))');
+  assert.equal(tallOverlay.style.paddingTop, 'env(safe-area-inset-top, 0px)');
+  assert.equal(tallSheet.style.paddingTop, '22px');
+
+  const short = createHarness();
+  short.win.innerHeight = 390;
+  const shortSheet = short.openSheet().children[0];
+  assert.equal(shortSheet.style.paddingTop, '14px');
+  assert.equal(shortSheet.style.paddingBottom, 'calc(12px + env(safe-area-inset-bottom, 0px))');
+});

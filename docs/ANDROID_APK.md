@@ -59,6 +59,27 @@ Because this APK is sideloaded from GitHub Releases rather than installed via Go
 4. Verify the workflow checks pass (`zipalign -c -P 16 4`, `apksigner verify`, `aapt2 dump badging` asserting non-empty `versionName`, `targetSdkVersion >= 35`, and non-debuggable).
 5. Update the **Current Release** table above and the `APK_VERSION` / `APK_SIZE` / `APK_RELEASE_URL` constants in `web/pwa-register.js`.
 
+## Device & Screen Size Compatibility
+
+| Form factor / environment | Status | Notes |
+| --- | --- | --- |
+| Small, standard & large Android phones | Supported | `minSdk 24` (Android 7.0) – `targetSdk 36` (Android 16); `supports-screens` enables `small`, `normal`, `large`, `xlarge`; `supports-any-density: true`; pure Java/TWA wrapper with no native `.so` ABI restrictions (runs on ARM, ARM64, x86, x86_64). |
+| Foldables & split-screen / multi-window | Supported | No fixed `screenOrientation` lock (`orientation: "default"` → `UNSPECIFIED`) and `resizeableActivity` defaults to `true`, compliant with Android 16 (`targetSdk 36`) large-screen rules. |
+| Tablets (7"–13", portrait & landscape) | Supported | Free rotation, `tablet-landscape` (`1180×820`) verified with touch emulation in `scripts/layout-browser-check.js`. |
+| ChromeOS / Samsung DeX / non-touch devices | Improved for `v1.0.1` | Workflow patch adds `<uses-feature android:name="android.hardware.touchscreen" android:required="false" />` so non-touch Chromebooks and desktop-mode devices are not filtered out by Google Play. |
+
+### Multi-device improvements queued for `android-v1.0.1` (`versionCode 2`)
+
+- Adds `android.hardware.touchscreen` (`required="false"`) and `aapt2` post-build assertions for `supports-screens`, non-required touchscreen, no `resizeableActivity="false"`, and no `LauncherActivity` `screenOrientation` lock.
+- Replaces `@android:color/white` behind `ic_maskable` in `ic_launcher.xml` with `@color/backgroundColor` (`#183E34`) so parallax icon animations on tablets and foldables do not leak white borders.
+- Expands `WebViewFallbackActivity` `configChanges` (`orientation|screenSize|smallestScreenSize|screenLayout|uiMode|density|keyboard|keyboardHidden`) and sets `windowSoftInputMode="adjustResize"` so fallback sessions survive folding, split-screen resizing, theme switches, and keyboard attachment.
+
+### Follow-up visual polish roadmap
+
+- Supply a high-resolution (`>= 1024×1024`) source icon to eliminate up to 2.34× bitmap upscaling on `xhdpi`–`xxxhdpi` splash screens (currently generated from `512×512` `web/icon-512.png`).
+- Add a dedicated `<monochrome>` adaptive icon layer (`monochromeIconUrl`) for Android 13–16 themed launcher icons.
+- Add an Android 12+ `res/values-v31/styles.xml` splash theme matching `#183E34` to remove the brief system splash transition flash.
+
 ## Google Play Store Readiness Checklist
 
 Before submitting `com.medretica.app` to Google Play:

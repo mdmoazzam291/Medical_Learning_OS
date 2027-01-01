@@ -7,7 +7,7 @@
 
 /* Help page (ADR-191) */
 .help-assistant form { display: grid; gap: .5rem; margin: .75rem 0; }
-.help-assistant textarea { font: inherit; font-size: 16px; padding: .6rem; border-radius: 8px; }
+.help-assistant textarea { font: inherit; font-size: max(16px, 1rem); padding: .6rem; border-radius: 8px; }
 .help-assistant button[type="submit"] { justify-self: start; min-height: 44px; padding: 0 1.1rem; }
 .help-answer { margin-top: .5rem; padding: .75rem 1rem; border-radius: 10px; border: 1px solid var(--line, #d8d2c4); }
 .help-common { margin-top: 1rem; }
@@ -17,3 +17,5 @@
 .help-chip:active { transform: scale(.97); }
 /* 404 page: the header uses the text column width so the logo lines up with the heading. */
 .not-found-page .policy-header{max-width:var(--container-reading,860px)}
+/* Keep footer email link at a comfortable 44px touch target on mobile. */
+.public-policy-footer a[href^="mailto:"]{display:inline-flex;align-items:center;min-height:44px}

@@ -47,12 +47,36 @@
 
   function show() {
     if (recentlyDismissed() || document.getElementById('mlos-install')) return;
+    const shortH = (window.innerHeight || 800) <= 500;
     const previousFocus = document.activeElement;
-    const overlay = el('div', '', { position: 'fixed', inset: '0', zIndex: 'var(--z-modal, 70)', background: '#0007', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' });
+    const overlay = el('div', '', {
+      boxSizing: 'border-box',
+      position: 'fixed',
+      inset: '0',
+      zIndex: 'var(--z-modal, 70)',
+      background: '#0007',
+      display: 'flex',
+      alignItems: 'flex-end',
+      justifyContent: 'center',
+      paddingTop: 'env(safe-area-inset-top, 0px)',
+    });
     overlay.id = 'mlos-install';
     const sheet = el('div', '', {
-      background: '#183e34', color: '#fff', width: '100%', maxWidth: '520px', borderRadius: '20px 20px 0 0',
-      padding: '22px 22px calc(18px + env(safe-area-inset-bottom))', boxShadow: '0 -8px 30px #0005', position: 'relative',
+      boxSizing: 'border-box',
+      background: '#183e34',
+      color: '#fff',
+      width: '100%',
+      maxWidth: '520px',
+      maxHeight: 'calc(100dvh - env(safe-area-inset-top, 0px))',
+      overflowY: 'auto',
+      overscrollBehavior: 'contain',
+      borderRadius: '20px 20px 0 0',
+      paddingTop: shortH ? '14px' : '22px',
+      paddingRight: 'max(22px, env(safe-area-inset-right, 0px))',
+      paddingBottom: shortH ? 'calc(12px + env(safe-area-inset-bottom, 0px))' : 'calc(18px + env(safe-area-inset-bottom, 0px))',
+      paddingLeft: 'max(22px, env(safe-area-inset-left, 0px))',
+      boxShadow: '0 -8px 30px #0005',
+      position: 'relative',
     });
     sheet.setAttribute('role', 'dialog');
     sheet.setAttribute('aria-modal', 'true');
@@ -88,19 +112,19 @@
     };
     // ADR-233: the close control draws Lucide's x (the same paths as ICONS.close in web/icons.js) at 24px,
     // not a text glyph, so it matches the app's other close buttons. This classic script cannot import icons.js.
-    const x = el('button', '', { position: 'absolute', top: '10px', right: '10px', background: 'transparent', color: '#fff', border: '0', minHeight: '44px', minWidth: '44px', display: 'grid', placeItems: 'center' });
+    const x = el('button', '', { position: 'absolute', top: shortH ? '6px' : '10px', right: 'max(10px, env(safe-area-inset-right, 0px))', background: 'transparent', color: '#fff', border: '0', minHeight: '44px', minWidth: '44px', display: 'grid', placeItems: 'center' });
     x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.addEventListener('click', close);
     const SVG = 'http://www.w3.org/2000/svg';
     const glyph = document.createElementNS(SVG, 'svg');
     for (const [name, value] of [['width', '24'], ['height', '24'], ['viewBox', '0 0 24 24'], ['fill', 'none'], ['stroke', 'currentColor'], ['stroke-width', '2'], ['stroke-linecap', 'round'], ['stroke-linejoin', 'round'], ['aria-hidden', 'true'], ['focusable', 'false']]) glyph.setAttribute(name, value);
     for (const d of ['M18 6 6 18', 'm6 6 12 12']) { const path = document.createElementNS(SVG, 'path'); path.setAttribute('d', d); glyph.append(path); }
     x.append(glyph);
-    const icon = el('img', '', { width: '56px', height: '56px', borderRadius: '14px', display: 'block', margin: '0 auto 10px' });
+    const icon = el('img', '', { width: shortH ? '40px' : '56px', height: shortH ? '40px' : '56px', borderRadius: shortH ? '10px' : '14px', display: 'block', margin: shortH ? '0 auto 6px' : '0 auto 10px' });
     icon.src = '/web/icon-192.png'; icon.alt = '';
-    const title = el('h2', 'Get the Medretica app', { textAlign: 'center', margin: '0 0 6px', fontSize: '1.35rem', color: '#fff' });
+    const title = el('h2', 'Get the Medretica app', { textAlign: 'center', margin: shortH ? '0 0 4px' : '0 0 6px', fontSize: shortH ? '1.15rem' : '1.35rem', color: '#fff' });
     title.id = 'mlos-install-title';
-    const sub = el('p', 'Free. Install from your browser or GitHub Releases.', { textAlign: 'center', margin: '0 0 14px', color: '#d6ebaa' });
-    const list = el('ul', '', { listStyle: 'none', padding: '0', margin: '0 0 16px', display: 'grid', gap: '8px' });
+    const sub = el('p', 'Free. Install from your browser or GitHub Releases.', { textAlign: 'center', margin: shortH ? '0 0 8px' : '0 0 14px', color: '#d6ebaa' });
+    const list = el('ul', '', { listStyle: 'none', padding: '0', margin: shortH ? '0 0 10px' : '0 0 16px', display: 'grid', gap: shortH ? '4px' : '8px' });
     for (const line of ['One tap from your home screen, straight back to studying', 'Full screen: no browser tabs, just you and the question', 'Stay signed in, with the same progress on every device']) {
       list.append(el('li', '✓  ' + line, { color: '#fff', lineHeight: '1.45' }));
     }
@@ -150,7 +174,8 @@
     document.addEventListener('keydown', onKey);
     overlay.append(sheet);
     document.body.append(overlay);
-    (installBtn || later)?.focus();
+    sheet.scrollTop = 0;
+    try { (installBtn || later)?.focus({ preventScroll: true }); } catch { (installBtn || later)?.focus(); }
   }
 
   window.addEventListener('load', () => setTimeout(show, 4000));

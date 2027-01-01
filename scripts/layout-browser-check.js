@@ -480,7 +480,7 @@ try {
     for (const [name, width, height] of [...SIZES, ...ZOOM_SIZES]) {
       const zoom = name.includes('zoom');
       const where = def.id + ' @ ' + name + ' (' + width + '×' + height + ')';
-      const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: zoom ? 2 : 1, hasTouch: width < 900 });
+      const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: zoom ? 2 : 1, hasTouch: width <= 1280 });
       if (def.signedIn !== false) await context.addInitScript(signedIn);
       const page = await context.newPage();
       const cspBlocked = [];

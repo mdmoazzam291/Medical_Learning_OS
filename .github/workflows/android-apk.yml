@@ -205,7 +205,35 @@ jobs:
             let manifest = fs.readFileSync(manifestPath, 'utf8');
             if (manifest.includes('android:allowBackup=\"true\"')) {
               manifest = manifest.replace('android:allowBackup=\"true\"', 'android:allowBackup=\"false\"');
-              fs.writeFileSync(manifestPath, manifest, 'utf8');
+            }
+            // Allow installs on non-touch Chromebooks and desktop-mode devices (Google Play
+            // defaults android.hardware.touchscreen to required=true when omitted).
+            if (!manifest.includes('android.hardware.touchscreen')) {
+              const updated = manifest.replace(
+                /(\s*<application\b)/,
+                \"\\n    <uses-feature android:name=\\\"android.hardware.touchscreen\\\" android:required=\\\"false\\\" />\\n\$1\"
+              );
+              if (updated === manifest) throw new Error('Could not insert touchscreen uses-feature in AndroidManifest.xml');
+              manifest = updated;
+            }
+            // Preserve WebViewFallbackActivity state across foldable/split-screen/theme/keyboard changes.
+            const fallbackRe = /(<activity\s+android:name=\"com\.google\.androidbrowserhelper\.trusted\.WebViewFallbackActivity\")([\s\S]*?\/>)/;
+            if (fallbackRe.test(manifest)) {
+              manifest = manifest.replace(fallbackRe, (_, head) => {
+                return head + '\n            android:configChanges=\"orientation|screenSize|smallestScreenSize|screenLayout|uiMode|density|keyboard|keyboardHidden\"\n            android:windowSoftInputMode=\"adjustResize\" />';
+              });
+            }
+            fs.writeFileSync(manifestPath, manifest, 'utf8');
+
+            // Replace @android:color/white behind ic_maskable with #183E34 (@color/backgroundColor)
+            // so tablet/foldable parallax icon animations never leak white edges.
+            const iconPath = 'app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml';
+            if (fs.existsSync(iconPath)) {
+              let iconXml = fs.readFileSync(iconPath, 'utf8');
+              if (iconXml.includes('@android:color/white')) {
+                iconXml = iconXml.replaceAll('@android:color/white', '@color/backgroundColor');
+                fs.writeFileSync(iconPath, iconXml, 'utf8');
+              }
             }
           "
 
@@ -259,7 +287,40 @@ jobs:
             echo "::error::targetSdkVersion ($TARGET_SDK) must be >= 35."
             exit 1
           fi
-          echo "Verified targetSdkVersion=$TARGET_SDK, versionCode=$VERSION_CODE, versionName=$VERSION_NAME"
+          SCREENS_LINE="$(grep -m1 '^supports-screens:' badging.txt || true)"
+          for sz in "'small'" "'normal'" "'large'" "'xlarge'"; do
+            if [[ "$SCREENS_LINE" != *"$sz"* ]]; then
+              echo "::error::supports-screens missing $sz: $SCREENS_LINE"
+              exit 1
+            fi
+          done
+          if ! grep -q "uses-feature-not-required: name='android.hardware.touchscreen'" badging.txt; then
+            echo "::error::Expected android.hardware.touchscreen to be marked required=false."
+            exit 1
+          fi
+          "$AAPT2" dump xmltree "$APK" --file AndroidManifest.xml > manifest-tree.txt
+          if grep -qiE 'resizeableActivity(\([^)]*\))?=false' manifest-tree.txt; then
+            echo "::error::APK must remain resizeable for split-screen, tablets, and foldables."
+            exit 1
+          fi
+          if node -e "
+            const fs = require('node:fs');
+            const tree = fs.readFileSync('manifest-tree.txt', 'utf8');
+            const lines = tree.split('\n');
+            let inLauncher = false, launcherIndent = 0;
+            for (const line of lines) {
+              const indent = line.search(/\S/);
+              if (/E: activity\b/.test(line)) { inLauncher = false; launcherIndent = indent; }
+              if (indent >= launcherIndent && line.includes('com.medretica.app.LauncherActivity')) inLauncher = true;
+              if (inLauncher && /android:screenOrientation/.test(line)) process.exit(1);
+            }
+          "; then
+            echo "Verified LauncherActivity has no fixed screenOrientation lock."
+          else
+            echo "::error::LauncherActivity must not lock screenOrientation."
+            exit 1
+          fi
+          echo "Verified targetSdkVersion=$TARGET_SDK, versionCode=$VERSION_CODE, versionName=$VERSION_NAME, multi-device flags"
 
           if [[ -f app-release-bundle.aab ]]; then
             jarsigner -verify -strict app-release-bundle.aab
