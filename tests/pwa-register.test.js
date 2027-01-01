@@ -208,8 +208,8 @@ test('Android install sheet renders APK download, SHA-256 checksum, release note
   const sha = links.find((a) => a.href?.endsWith('/releases/latest/download/medretica.apk.sha256'));
   const notes = links.find((a) => a.href?.includes('/releases/tag/android-v'));
   assert.ok(apk, 'APK link present');
-  assert.match(apk.textContent, /v1\.0\.0/);
-  assert.match(apk.textContent, /~950 KB/);
+  assert.match(apk.textContent, /v1\.0\.1/);
+  assert.match(apk.textContent, /~743 KB/);
   assert.ok(sha, 'SHA-256 checksum link present');
   assert.ok(notes, 'Release notes link present');
   const metaText = h.findAll(overlay, (n) => n.tagName === 'P').map((p) => p.textContent).join(' ');

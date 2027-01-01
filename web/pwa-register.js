@@ -11,11 +11,11 @@
   const KEY = 'mlos-install-dismissed-at';
   const ANDROID_APP_KEY = 'mlos-android-twa';
   const WAIT_DAYS = 14;
-  const APK_VERSION = 'v1.0.0';
-  const APK_SIZE = '~950 KB';
+  const APK_VERSION = 'v1.0.1';
+  const APK_SIZE = '~743 KB';
   const APK_URL = 'https://github.com/mdmoazzam291/Medical_Learning_OS/releases/latest/download/medretica.apk';
   const APK_SHA256_URL = 'https://github.com/mdmoazzam291/Medical_Learning_OS/releases/latest/download/medretica.apk.sha256';
-  const APK_RELEASE_URL = 'https://github.com/mdmoazzam291/Medical_Learning_OS/releases/tag/android-v1.0.0';
+  const APK_RELEASE_URL = 'https://github.com/mdmoazzam291/Medical_Learning_OS/releases/tag/android-v1.0.1';
   const ua = navigator.userAgent;
   const isIos = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const isAndroid = /Android/.test(ua);
