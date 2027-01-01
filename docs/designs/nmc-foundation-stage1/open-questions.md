@@ -1,0 +1,15 @@
+# Open questions for the owner (with recommended answers)
+
+1. **Final version: v4 or v1?** v4 ties v1 on score (17.5 of 27); the strict rule keeps v1. *Recommended: v4*, because more cases pass and it has no dependence on the unapproved draft store.
+2. **Context tag list.** 13 proposed tags (pregnancy, lactation, neonatal, paediatric, adult, elderly, renal-impairment, hepatic-impairment, immunocompromised, emergency, primary-care, community-setting, hospital-setting). *Recommended:* drop `adult` (no rule reads it); split hospital-setting into "hospital-acquired" (a cause) and "inpatient care" (a setting), or keep only the setting and handle hospital-acquired as a concept.
+3. **Row status rule.** *Recommended:* a link has evidence when an attempt exists on its concept·aspect (or an accepted child's, for a group link) whose item context includes the link's context; a row is covered when every mcq-yes link has evidence. Subject progress counts a concept only through its mcq-yes links.
+4. **Re-tags and history.** *Recommended:* tag revisions get an effective-from time and attempts are read with the revision in force when answered, so a re-tag after a split never shows inherited mastery (contract §5).
+5. **Umbrella concepts.** No concept carries the umbrella concept type today. *Recommended:* the owner marks umbrellas during migration (a short list); an umbrella may hold a primary tag only for group-level content no child fits; group links roll up child evidence for status and progress, not for the learner estimate.
+6. **Tier B checker for links.** The contract needs an expert as the Tier B checker. *Recommended:* yes, a PG resident or faculty samples link batches (about 12 expert hours, re-planned after the first 3 batches).
+7. **Review hours.** Estimates range from about 29–44 to 70–110 owner hours. *Recommended:* time the first 3 link batches and the first 20 Tier A misconceptions, then re-plan; add a batches record so samples cannot be hand-picked.
+8. **New concepts.** Rule 4 creates a gap for every named topic without a concept, and some rows alone exceed the 10% stop. *Recommended:* keep rule 4 but apply the contract §7 granularity test first; detail that fails it stays inside the parent as a note and a `nuance_lost` flag.
+9. **Prerequisite aspects before the value test.** *Recommended:* set aspect scope only on named cases now; bulk only after the value test with about 30 tagged items. Run transitive reduction only along concept-wide chains.
+10. **Card template.** *Recommended:* the 11 aspects become the card's step keys (contract §20 decision 10), with context sub-headings such as "In pregnancy".
+11. **Draft store (contract Appendix C, §20 decision 15).** *Recommended:* approve only the versions and events part now, scoped to relation and learning layers, as in this design; leave the rest for later.
+12. **Morphology and differential diagnosis.** *Recommended:* both sit under `features`; no new aspect.
+13. **Relations without a D1 home** (part-of, presentation links, guideline flags). *Recommended:* add them as further layer values in the same review tables; no new table.
