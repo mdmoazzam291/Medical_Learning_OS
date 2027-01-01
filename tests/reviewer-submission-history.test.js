@@ -44,6 +44,16 @@ test('Admin history is reviewer-specific, preserves exact lane and withdrawn evi
   if(lane==='held')assert.deepEqual([result.body.items[0].decision,result.body.items[0].withdrawn],['concern',true]);
   if(lane==='original')assert.equal(result.body.items[0].questionId,q.questionId);
  }
+ // Drill-down is exact, completed, owned and read-only. A later source change cannot replace the receipt.
+ const hp=path(R1,'held')+'&assignment='+h,op=path(R1,'original')+'&assignment='+o;
+ const hExact=await owner('GET',hp),oExact=await owner('GET',op);
+ assert.equal(hExact.status,200,JSON.stringify(hExact.body));assert.equal(hExact.body.contractId,'owner-reviewer-receipt-v1');
+ assert.equal(hExact.body.stem,doc.stem);assert.equal(hExact.body.answerOptionId,'a');assert.equal(hExact.body.explanation,doc.explanation);
+ assert.equal(oExact.status,200,JSON.stringify(oExact.body));assert.equal(oExact.body.stem,q.stem);assert.equal(oExact.body.explanation,q.explanation);
+ assert.equal((await owner('GET',path(R2,'held')+'&assignment='+h)).status,400);
+ assert.equal((await owner('GET',hp+'&after=1')).status,400);
+ assert.equal((await owner('GET',path(R1,'study')+'&assignment='+a1.assignmentId)).status,400);
+ assert.notEqual((await as(L)('GET',hp)).status,200);
  assert.equal((await owner('GET',path(R2,'held'))).body.items.length,0);
  assert.equal((await owner('GET',path(R1,'held',String(h)))).body.items.length,0);
  assert.equal((await as(L)('GET',path(R1,'held'))).status!==200,true);
@@ -106,4 +116,11 @@ test('valid larger historical slot sets keep text and explicitly hold unsupporte
  const qv='UPYQ-000001@1',who='u1';
  const markup=reviewHistoryMarkup({userId:who,lane:'study',items:[{assignmentId:1,versionRef:qv,questionId:'UPYQ-000001',stem:'Fictional stem'}],inspected:{questionVersionId:qv,stem:'Preserved text',options:[],media:[{role:'prompt',position:6,url:null}],mediaWarning:true}},[]);
  assert.match(markup,/Preserved text/);assert.match(markup,/Question image 7/);assert.match(markup,/Image unavailable/);assert.match(markup,/Media metadata cannot be verified/);
+});
+
+test('all declared historical preview positions remain visible, only protected positions fetchable',()=>{
+ const slots=historyMediaSlots([{role:'prompt',position:0},{role:'explanation',position:19}]);
+ assert.deepEqual(slots.map(x=>x.fetchable),[true,false]);
+ assert.equal(historyMediaSlots([{role:'prompt',position:20}]),null);
+ assert.equal(historyMediaSlots([{role:'prompt',position:1},{role:'prompt',position:1}]),null);
 });

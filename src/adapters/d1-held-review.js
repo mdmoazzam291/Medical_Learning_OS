@@ -55,7 +55,7 @@ export async function heldOwnerList(db,url) {
 async function heldBankList(db,url){
   section(url,['view','after','subject','search','state']);
   const after=cursor(url.searchParams.get('after')),subj=url.searchParams.get('subject'),search=url.searchParams.get('search')||'',state=url.searchParams.get('state')||'all';
-  if((subj!==null&&txt(subj,60)!==subj)||search.length>120||!['all','unassigned','assigned','reviewed','concern','preview','held'].includes(state))bad();
+  if((subj!==null&&txt(subj,60)!==subj)||search.length>120||!['all','unassigned','assigned','reviewed','concern','preview','held','decisions','missing-media'].includes(state))bad();
   const docExpr=await documentExpr(db),rv=await currentEvidence(db);
   const counts=(predicate='')=>`(SELECT count(*) FROM recalled_held_review_assignments a WHERE a.question_id=d.question_id
     AND a.snapshot=${docExpr} ${rv} AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id) ${predicate})`;
@@ -66,9 +66,12 @@ async function heldBankList(db,url){
     else{filters.push(`(instr(lower(d.question_id),lower(?))>0 OR instr(lower(coalesce(substr(json_extract(${docExpr},'$.stem'),1,240),'')),lower(?))>0)`);params.push(search,search);}
   }
   const held='catalogued=0 AND practice_eligible=0';
-  const predicates={all:'1',preview:'(catalogued=1 OR practice_eligible=1)',held,unassigned:held+' AND assigned=0',assigned:held+' AND assigned>reviewed AND concerns=0',reviewed:held+' AND assigned>0 AND assigned=reviewed AND concerns=0',concern:held+' AND concerns>0'};
+  const missingMedia=(field,role)=>`EXISTS(SELECT 1 FROM json_each(${docExpr},'$.${field}') j WHERE NOT EXISTS(SELECT 1 FROM content_recalled_question_draft_images x JOIN content_recalled_question_images r ON r.asset_path=x.asset_path WHERE x.question_id=d.question_id AND x.role='${role}' AND x.position=CAST(j.key AS INTEGER) AND x.asset_path=j.value))`;
+  const predicates={all:'1',decisions:held+' AND reviewed>0 AND (concerns>0 OR reviewed=assigned)','missing-media':held+' AND media_missing=1',preview:'(catalogued=1 OR practice_eligible=1)',held,unassigned:held+' AND assigned=0',assigned:held+' AND assigned>reviewed AND concerns=0',reviewed:held+' AND assigned>0 AND assigned=reviewed AND concerns=0',concern:held+' AND concerns>0'};
   const rows=await all(db,`SELECT * FROM (SELECT d.question_id id,d.subject,coalesce(substr(json_extract(${docExpr},'$.stem'),1,240),'') stem,
     d.practice_eligible,EXISTS(SELECT 1 FROM catalog_questions q WHERE q.question_id=d.question_id) catalogued,
+    (SELECT q.question_version_id FROM catalog_questions q WHERE q.question_id=d.question_id AND q.version=(SELECT max(v.version) FROM catalog_questions v WHERE v.question_id=q.question_id) AND q.status='admin_preview' AND json_extract(q.provenance,'$.kind')='recalled_pyq') preview_version,
+    ${state==='missing-media'?`CASE WHEN d.practice_eligible=0 AND NOT EXISTS(SELECT 1 FROM catalog_questions q WHERE q.question_id=d.question_id) THEN (${missingMedia('questionImages','prompt')} OR ${missingMedia('explanationImages','explanation')}) ELSE 0 END`:'NULL'} media_missing,
     ${counts()} assigned,${counts("AND EXISTS(SELECT 1 FROM recalled_held_review_verdicts v WHERE v.assignment_id=a.id)")} reviewed,
     ${counts("AND EXISTS(SELECT 1 FROM recalled_held_review_verdicts v WHERE v.assignment_id=a.id AND v.verdict IN ('concern','cannot_verify'))")} concerns
     FROM content_recalled_question_drafts d WHERE ${filters.join(' AND ')}) WHERE ${predicates[state]} ORDER BY id LIMIT ${pageSize+1}`,...params);
@@ -155,11 +158,11 @@ export async function heldAssign(db,body,actor,now){
 }
 export async function heldOwnerDetail(db,url){
   section(url,['id','after']);const id=url.searchParams.get('id');if(!validId(id))bad();const after=numCursor(url.searchParams.get('after'));
-  const d=await one(db,'SELECT question_id id,subject,document,practice_eligible FROM content_recalled_question_drafts WHERE question_id=?',id);if(!d)absent();
+  const d=await one(db,'SELECT question_id id,subject,document,practice_eligible,EXISTS(SELECT 1 FROM catalog_questions q WHERE q.question_id=content_recalled_question_drafts.question_id) catalogued FROM content_recalled_question_drafts WHERE question_id=?',id);if(!d)absent();
   const rows=await all(db,`SELECT a.id,a.reviewer_id,r.display_name reviewer,a.digest,a.snapshot,${await hasPrivateRevisions(db)?'a.revision_digest':'NULL revision_digest'},a.assigned_at,a.due_at,n.option_id,n.confidence,n.note answer_note,n.answered_at,v.verdict,v.note verdict_note,v.evidence,v.recorded_at,w.reason withdrawn
   FROM recalled_held_review_assignments a JOIN recalled_reviewers r ON r.user_id=a.reviewer_id LEFT JOIN recalled_held_review_answers n ON n.assignment_id=a.id LEFT JOIN recalled_held_review_verdicts v ON v.assignment_id=a.id LEFT JOIN recalled_held_review_withdrawals w ON w.assignment_id=a.id WHERE a.question_id=? AND a.id>? ORDER BY a.id LIMIT ${pageSize+1}`,id,after);
   const revision=await activePrivateSnapshot(db,{lane:'held',questionId:id,sourceRef:id,sourceDigest:await sha256Hex(d.document),baseline:d.document}).catch(()=>stale());
-  return {contractId:'held-owner-detail-v1',id,subject:d.subject,document:JSON.parse(revision.snapshot),revision:revision.version,currentDigest:revision.digest,practiceEligible:d.practice_eligible===1,assignments:rows.slice(0,pageSize).map(({snapshot,revision_digest,...a})=>({...a,historical:snapshot!==revision.snapshot||revision_digest!==(revision.version>1?revision.digest:null)})),next:rows.length>pageSize?String(rows[pageSize-1].id):null};
+  return {contractId:'held-owner-detail-v1',id,subject:d.subject,document:JSON.parse(revision.snapshot),revision:revision.version,currentDigest:revision.digest,practiceEligible:d.practice_eligible===1,catalogued:d.catalogued===1,assignments:rows.slice(0,pageSize).map(({snapshot,revision_digest,...a})=>({...a,historical:snapshot!==revision.snapshot||revision_digest!==(revision.version>1?revision.digest:null)})),next:rows.length>pageSize?String(rows[pageSize-1].id):null};
 }
 export async function heldWithdraw(db,body,actor,now){
   if(!keys(body,'assignmentId,reason')||!safeId(body.assignmentId)||!txt(body.reason,400))bad();

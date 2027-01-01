@@ -179,6 +179,7 @@ test('held owner routes require real Admin authentication, including enrolled MF
   const answered=await review('answer',OTHER,{assignmentId:a,optionId:'a',confidence:3,note:null});
   assert.equal(answered.status,200);
   assert.equal((await answered.json()).recalledKey,'a');
+  assert.equal((await review('verdict',OTHER,{assignmentId:a,verdict:'no_concern',note:'Fictional check',evidence:null})).status,200);
   assert.equal((await owner('withdraw',{assignmentId:a,reason:'Synthetic'},ADMIN)).status,200);
   assert.equal((await review('detail?assignmentId='+a,OTHER)).status,404);
   // Per-reviewer stats ride the same Admin+MFA owner gate; denials leak no stats.
@@ -198,6 +199,11 @@ test('held owner routes require real Admin authentication, including enrolled MF
     const denied = await statsReq(actor,aal,historyRoute);
     assert.equal(denied.status,status);assert.doesNotMatch(await denied.text(), /items|Fictional stem/);
   }
+  const receiptRoute=historyRoute+'&assignment='+a;
+  for(const [actor,aal,status] of [[null,'aal2',401],[OTHER,'aal2',403],[ADMIN,'aal1',403]]){
+   const denied=await statsReq(actor,aal,receiptRoute);assert.equal(denied.status,status);assert.doesNotMatch(await denied.text(),/Fictional stem|Fictional explanation/);
+  }
+  const exact=await statsReq(ADMIN,'aal2',receiptRoute);assert.equal(exact.status,200);assert.equal(exact.headers.get('cache-control'),'no-store');assert.equal((await exact.json()).contractId,'owner-reviewer-receipt-v1');
   const history=await statsReq(ADMIN,'aal2',historyRoute);
   assert.equal(history.status,200);assert.equal(history.headers.get('cache-control'),'no-store');
   assert.equal((await history.json()).contractId,'owner-reviewer-submissions-v1');

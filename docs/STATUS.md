@@ -1,3 +1,9 @@
+## 2027-01-01 — Admin Question Bank V2 simplification (offline only)
+
+- Read-only Browse + targeted missing-registration, unassigned and decision shortcuts; Review owns private assignment and reviewer team; Imports owns primary validated intake and narrowly separated repair/preview tools. Release decisions are deduped by exact version and current private reviews only. Existing legacy non-persistent Admin text practice remains behind advanced disclosure.
+- Current exact preview detail resolves only an actual current Admin-preview version; held/original direct detail uses existing owner reads and full editor. Historical private receipt drill-down uses immutable assignments and exact digest; no historical media bytes exposed. Existing release, source/rights, medical review, version, media and learner gates unchanged. External QBank stays validation-only pending its own supported review workflow.
+- Local branch only. Exact code full suite: 2419 passed, 49 existing skips, 0 failures. Final static/credential/private-data/portability check and 239-file bundle build passed; no remote change. Synthetic browser fixture prepared, local Chromium binary missing.
+
 ## 2027-01-01 — Reviewer history media display (offline correction)
 
 - Reproduced missing question/explanation media: the Admin history inspector discarded the image references, proposed key and explanation returned by the exact-version read. It now displays the full private inspection in the selected receipt, with authenticated, current-version/slot-scoped images and explicit missing/stale image notices. The existing media verification and release holds remain unchanged. No schema or hosted data change.

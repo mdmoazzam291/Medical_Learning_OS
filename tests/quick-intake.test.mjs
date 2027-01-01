@@ -186,3 +186,10 @@ test('Question Bank import must match explicitly selected origin; no notes or mi
  assert.doesNotThrow(()=>assertQuestionIntakeScope(external,'external',true));
  assert.throws(()=>assertQuestionIntakeScope(external,'original',true));
 });
+
+test('External category stays distinct and held from integrated question review staging',async()=>{
+ const {assertQuestionIntakeRelease}=await import('../web/quick-intake.js');
+ assert.throws(()=>assertQuestionIntakeRelease('external'),/on hold/);
+ assert.doesNotThrow(()=>assertQuestionIntakeRelease('original'));
+ assert.doesNotThrow(()=>assertQuestionIntakeRelease('recalled'));
+});

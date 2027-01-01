@@ -13,6 +13,7 @@ const reviewer=query.get('reviewer')==='1', original=query.get('original')==='1'
 const prefix=reviewer?(original?'study-api/reviewer/original/':'study-api/reviewer/held/'):(original?'owner-api/nmc-preview/original-review/':'owner-api/nmc-preview/held-review/');
 if(!reviewer&&!original){document.querySelector('#back').href='/web/admin.html#admin-questions';document.querySelector('#back').textContent='← Question Bank';}
 if(original){if(!reviewer)document.querySelector('#back').href='/web/admin.html?questionCategory=original#admin-questions';document.querySelector('h1').textContent='Original Question Bank · private review';document.querySelector('#back').textContent=reviewer?'Review Desk':'← Question Bank';const intro=document.querySelector('main > p');if(intro)intro.textContent='First-party draft questions. Proposed keys and explanations remain unverified. Review evidence never publishes or enables practice.';}
+if(!reviewer&&query.get('from')==='review'){document.querySelector('#back').href='/web/admin.html#admin-reviewers';document.querySelector('#back').textContent='← Review';}
 if(!reviewer&&query.get('from')==='release'){document.querySelector('#back').href='/web/admin.html#admin-question-release';document.querySelector('#back').textContent='← Release Desk';}
 const el=(tag,text=null)=>{const e=document.createElement(tag);if(text!==null)e.textContent=text;return e;};
 const report=(e)=>{status.textContent='Stopped. '+String(e?.message||'Request failed')+'. Reconcile before repeating a write.';};
@@ -42,6 +43,7 @@ async function ownerMediaJson(path,body=undefined){
 }
 function ownerMediaSlots(root,slots,makePath,context){
  for(const i of slots){
+  if(!Number.isInteger(i.position)||i.position<0||i.position>5||!['prompt','explanation'].includes(i.role)){root.append(el('p','Registered '+(i.role==='explanation'?'explanation':'question')+' image '+(Number.isInteger(i.position)?i.position+1:'')+' unavailable in the protected current-version route. Keep on hold.'));continue;}
   const identity={lane:context.lane,questionId:context.questionId,versionRef:context.versionRef,role:i.role,position:i.position};
   const api={list:x=>ownerMediaJson('list'+params(x)),stage:x=>ownerMediaJson('stage',x),decision:x=>ownerMediaJson('decision',x),bytes:(candidateId,side)=>ownerImage('question-media/bytes'+params({candidateId,side}))};
   void mountOwnerImageComparison(root,{title:(i.role==='prompt'?'Question':'Explanation')+' image '+(i.position+1),load:()=>ownerImage(makePath(i)),privateProposal:{api,identity,assignments:context.assignments||[]}});
@@ -61,7 +63,7 @@ async function previewOwner(){
  document.querySelector('h1').textContent='Question Bank · edit private preview';
  const wrap=el('section');root.replaceChildren(wrap);
  let selected=query.get('questionVersionId');
- const show=async()=>{const d=await editorRequest('/preview'+params({questionVersionId:selected}));wrap.replaceChildren(el('h2',d.questionId+' · V'+d.version),details(d.document.stem));
+ const show=async()=>{const d=await editorRequest('/preview'+params({questionVersionId:selected}));if(d.contractId!=='private-question-editor-v1'||d.lane!=='preview'||d.digest!==selected||d.document?.questionVersionId!==selected||d.document?.status!=='admin_preview'||d.privateOnly!==true||d.publishesToLearners!==false)throw Error('Exact current preview receipt mismatch');wrap.replaceChildren(el('h2',d.questionId+' · V'+d.version),details(d.document.stem));
  const q=d.document,slots=[...(q.images||[])].sort((a,b)=>a.position-b.position);
  const mediaPath=i=>'question-editor/preview-media'+params({questionVersionId:d.digest,role:i.role,position:i.position});
  const mediaContext={lane:'preview',questionId:d.questionId,versionRef:d.digest};
@@ -114,7 +116,8 @@ async function owner(){
   const subject=field('text'), id=field('text',query.get('questionId')||'');subject.placeholder='Exact subject (optional)';id.placeholder='UPYQ ID';
   const list=el('section'), detail=el('section'), nav=el('div'), receipt=el('pre');receipt.style.whiteSpace='pre-wrap';
   const selected=new Set();let after='',next=null;let busy=false;
-  const reviewers=await request('reviewers');const who=select([['','Choose reviewer'],...reviewers.items.map(x=>[x.id,x.name])]);
+  const direct=query.get('detail')==='1'&&!!id.value;
+  const reviewers=direct?{items:[]}:await request('reviewers');const who=select([['','Choose reviewer'],...reviewers.items.map(x=>[x.id,x.name])]);
   who.addEventListener('change',()=>{previewKey='';resumeAfter='';});
   const due=field('number','7');due.min='1';due.max='30';due.addEventListener('change',()=>{previewKey='';resumeAfter='';});
   const confirm=field('checkbox');
@@ -164,8 +167,8 @@ async function owner(){
   let ownerDetailSequence=0;
   const show=async(idValue,afterAssignment='')=>{
     const token=++ownerDetailSequence;detail.replaceChildren();
-    const d=await request('detail'+params({id:idValue,after:afterAssignment}));if(token!==ownerDetailSequence)return;const doc=d.document;
-    detail.append(el('h2',d.id+' · '+d.subject),details(doc.stem||'Stored draft requires repair.'));
+    const d=await request('detail'+params({id:idValue,after:afterAssignment}));if(token!==ownerDetailSequence)return;if(d.contractId!=='held-owner-detail-v1'||d.id!==idValue)throw Error('Exact detail receipt mismatch');if(direct&&(d.practiceEligible||d.catalogued))throw Error('Private draft lane changed; return to Question Bank for the current preview');const doc=d.document;
+    detail.append(el('h2',d.id+' · '+d.subject+(d.revision?' · V'+d.revision:'')),el('p','Current private draft · not a historical receipt'),details(doc.stem||'Stored draft requires repair.'));
     const mediaPath=i=>'held-review/owner-media'+params({id:d.id,digest:d.currentDigest,role:i.role,position:i.position});
     const mediaContext={lane:'held',questionId:d.id,versionRef:d.currentDigest,assignments:d.assignments};
     ownerMediaSlots(detail,(doc.questionImages||[]).map((_,position)=>({role:'prompt',position})),mediaPath,mediaContext);
@@ -191,6 +194,7 @@ async function owner(){
   }
   const filterButton=button('Filter',async()=>{if(busy)throw Error('Assignment in progress');after='';previewKey='';resumeAfter='';await page();});
   const inspectButton=button('Inspect exact ID',()=>show(id.value.trim()));
+  if(direct){root.append(detail);await show(id.value);return;}
   root.append(label('Subject',subject),filterButton,label('Question ID',id),inspectButton,el('hr'),label('Reviewer',who),label('Due days',due),label('I authorize these selected drafts for private review only',confirm),assign,el('hr'),label('Select all held drafts in current subject filter (or all subjects if blank)',selectAll),preview,assignAll,summary,receipt,list,nav,detail);
   await page();if(id.value)await show(id.value);
 }
@@ -201,7 +205,8 @@ async function originalOwner(){
   if(!me.isAdmin)throw Error('Admin access required');
   const batches=select([['','Choose original draft batch']]), who=select([['','Choose reviewer']]), subject=field('text'), exactId=field('text',query.get('questionId')||''), due=field('number','7'), confirm=field('checkbox');
   due.min='1';due.max='30';
-  const reviewerRows=await request('reviewers');
+  const direct=query.get('detail')==='1'&&!!query.get('importId')&&!!exactId.value;
+  const reviewerRows=direct?{items:[]}:await request('reviewers');
   for(const r of reviewerRows.items){const o=el('option',r.name);o.value=r.id;who.append(o);}
   const list=el('section'),detail=el('section'),receipt=el('pre');receipt.style.whiteSpace='pre-wrap';
   let generation=0,detailGeneration=0,busy=false,pin=null;const selected=new Set();
@@ -220,7 +225,8 @@ async function originalOwner(){
     if(!scope)throw Error('Select a draft batch');
     const d=await request('detail'+params({importId:scope.importId,id,after}));
     if(token!==generation||dt!==detailGeneration)return;
-    detail.replaceChildren(el('h2',d.id+' · '+d.subject),details(d.document.stem));
+    if(d.contractId!=='original-owner-detail-v1'||d.id!==id||d.privateOnly!==true||d.publishesToLearners!==false)throw Error('Exact detail receipt mismatch');
+    detail.replaceChildren(el('h2',d.id+' · '+d.subject+(d.revision?' · V'+d.revision:'')),el('p','Current private draft · not a historical receipt'),details(d.document.stem));
     optionsView({options:d.document.options.map(o=>({id:o.optionId,text:o.text}))},detail);
     detail.append(details('Unverified proposed key: '+d.document.answerOptionId),details(d.document.explanation));
     detail.append(el('p','Original question media is not yet supported in this private lane. Any image-dependent requirement remains held.'));
@@ -269,6 +275,7 @@ async function originalOwner(){
     }finally{busy=false;for(const c of [batches,who,subject,exactId,due,confirm,filter])c.disabled=false;}
     await page();
   });
+  if(direct){pin={importId:query.get('importId')};root.append(detail);await show(exactId.value);return;}
   root.append(label('Original draft batch',batches),label('Subject',subject),label('Exact question ID (optional)',exactId),filter,label('Reviewer',who),label('Due days',due),label('I authorize private review of these selected original drafts only',confirm),assign,receipt,list,detail);
   await loadBatches();if(query.get('importId')&&[...batches.options].some(x=>x.value===query.get('importId')))batches.value=query.get('importId');await page();
   // A reviewer-history link pins an exact original batch and question. Match the held-review deep-link behavior.
