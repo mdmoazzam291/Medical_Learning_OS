@@ -452,3 +452,13 @@ export async function readReviewerQuestion(db, { questionVersionId, now = new Da
       version: r.version, status: r.status, stem: r.stem,
       matchType: r.question_id === q.question_id ? 'same_identity' : 'exact_stem' })) };
 }
+
+
+// Read-only event history. Current catalogue status is independent of historical action.
+export async function recalledReleaseHistory(db,after=null){
+ if(after!==null&&(!Number.isSafeInteger(after)||after<1))fail('recalled_release_invalid');
+ const rows=await all(db,`SELECT e.id,e.question_version_id questionVersionId,e.action,e.recorded_at at,q.status currentStatus
+ FROM content_recalled_question_release_events e JOIN catalog_questions q ON q.question_version_id=e.question_version_id
+ WHERE (? IS NULL OR e.id<?) ORDER BY e.id DESC LIMIT 41`,after,after);
+ return {contractId:'recalled-release-history-v1',items:rows.slice(0,40),next:rows.length>40?rows[39].id:null};
+}

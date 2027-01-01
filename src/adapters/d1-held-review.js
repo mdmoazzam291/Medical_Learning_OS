@@ -1,4 +1,5 @@
 // Private draft-review ledger. Does not write to catalogue, drafts, learner records or existing review tables.
+import {verifiedOwnerMedia} from './d1-owner-question-media.js';
 import { validateRecalledQuestion } from '../domain/recalled-question.js';
 import { objectKey, checkImageUpload, MAX_IMAGE_BYTES } from '../domain/recalled-images.js';
 import { imageFlagged } from './d1-recalled-image-flags.js';
@@ -228,4 +229,17 @@ export async function heldMedia(db,userId,id,role,pos,bucket){
   if(b.byteLength!==m.size||checked.mimeType!==m.mime||await hash(b)!==m.sha256)stale();
   // Recheck the caller and snapshot after object fetch; never cache private review media.
   await owned(db,userId,id);return {bytes:b,mime:m.mime};
+}
+
+
+// Inspect current stored media, even if flagged for replacement, without granting authority.
+export async function ownerHeldMedia(db,url,bucket){
+ section(url,['id','digest','role','position']);
+ const id=url.searchParams.get('id'),hashPin=url.searchParams.get('digest'),role=url.searchParams.get('role'),pos=url.searchParams.get('position');
+ if(!validId(id)||!SHA.test(hashPin??'')||!['prompt','explanation'].includes(role)||!/^[0-5]$/.test(pos??''))bad();
+ return verifiedOwnerMedia({bucket,stale,unavailable:()=>fail(503,'held_review_media_unavailable'),resolve:async()=>{
+  const {doc,revision}=await currentDraft(db,id);if(revision.digest!==hashPin)stale();
+  const path=(role==='prompt'?doc.questionImages:doc.explanationImages)[Number(pos)];if(!path)absent();
+  return one(db,`SELECT x.asset_path path,r.object_key key,r.content_sha256 sha,r.byte_size size,r.mime_type mime FROM content_recalled_question_draft_images x JOIN content_recalled_question_images r ON r.asset_path=x.asset_path WHERE x.question_id=? AND x.role=? AND x.position=? AND x.asset_path=?`,id,role,Number(pos),path);
+ }});
 }

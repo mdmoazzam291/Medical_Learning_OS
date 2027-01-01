@@ -54,17 +54,18 @@ const keepKeyMarkup = (x) => '<label>Keep the key: why? <input data-rq-keep-note
 // ADR-204: move eligible questions into the Admin's Study screens, then release checked versions to all learners.
 const RELEASE_ALL = 'RELEASE TO ALL LEARNERS';
 export function releaseTrayMarkup(state) {
-  const q = state.queue, item = (x, btn) => '<li><span class="muted">' + e(x.label || '') + '</span> ' + e(x.stem) + ' <button type="button" class="rq-inspect" data-rq-inspect="' + e(x.questionVersionId) + '">Inspect</button>' + (btn || '') + '</li>';
+  const q = state.queue, item = (x, btn) => '<li><span class="muted">' + e(x.label || '') + '</span> ' + e(x.stem) + ' <button type="button" class="rq-inspect" data-rq-inspect="' + e(x.questionVersionId) + '">Inspect</button>' + (state.releaseOnly && /^UPYQ-[0-9a-f]{6,34}@[1-9][0-9]{0,5}$/.test(x.questionVersionId) ? ' <a href="/web/held-review.html?preview=1&amp;questionVersionId='+encodeURIComponent(x.questionVersionId)+'&amp;from=release">Open version &amp; images</a>' : '') + (btn || '') + '</li>';
   return '<section class="rq-tray"><h4>Learner release</h4>' +
     '<p>' + e(q.releasedTotal) + ' released to learners · ' + e(q.ready.length) + ' checked and ready · ' + e(q.notChecked.length) + ' not checked yet' + (Array.isArray(q.imageNeedsReplacing) && q.imageNeedsReplacing.length ? ' · ' + e(q.imageNeedsReplacing.length) + ' blocked: image needs replacing' : '') +'.</p>' +
-      '<p><button type="button" data-rq-promote>Move new questions into my Study screens</button> <span class="muted">(Admin preview only; learners see nothing)</span></p>' +
+      (state.releaseOnly ? '' : '<p><button type="button" data-rq-promote>Move new questions into my Study screens</button> <span class="muted">(Admin preview only; learners see nothing)</span></p>') +
     (Array.isArray(q.sourceOrDraftHeld) && q.sourceOrDraftHeld.length ? '<details><summary>Held: explanation source or draft relationship (' + e(q.sourceOrDraftHeld.length) + ')</summary><ul>' + q.sourceOrDraftHeld.map(x => item(x)).join('') + '</ul></details>' : '') +
+    (Array.isArray(q.imageNeedsReplacing) && q.imageNeedsReplacing.length ? '<details><summary>Image issues (' + e(q.imageNeedsReplacing.length) + ')</summary><p>Inspect and compare the current registered image. No release or replacement approval is implied.</p><ul>' + q.imageNeedsReplacing.map(x=>item(x)).join('') + '</ul></details>' : '') +
     (Array.isArray(q.imageVersionHeld) && q.imageVersionHeld.length ? '<details><summary>Held: image-version authority (' + e(q.imageVersionHeld.length) + ')</summary><p>Private preview only until immutable image-version authority is available.</p><ul>' + q.imageVersionHeld.map(x => item(x)).join('') + '</ul></details>' : '') +
     (Array.isArray(q.needsYou) && q.needsYou.length ? '<h5>Needs you: reviewer flags and disagreements</h5><ul>' + q.needsYou.map((x) => item(x, reviewMarkup(x.review) +
-      (x.review?.blocked || !x.review?.reviewed ? keepKeyMarkup(x) + ' <span class="muted">or edit the question in Study</span>' : ''))).join('') + '</ul>' : '') +
+      ((!state.releaseOnly || state.showLegacyOverride) && (x.review?.blocked || !x.review?.reviewed) ? keepKeyMarkup(x) + ' <span class="muted">or edit the question in Study</span>' : ''))).join('') + '</ul>' : '') +
     // ADR-251: release needs a finished review; the owner may keep the key with a note instead (a signed override).
-    (Array.isArray(q.notReviewed) && q.notReviewed.length ? '<details><summary>Not reviewed yet (' + e(q.notReviewed.length) + ')</summary><p class="muted">Assign them in <a href="/web/admin.html#admin-reviewers">Admin › Reviewers</a>. To release one without a review, keep its key with a note.</p><ul>' +
-      q.notReviewed.map((x) => item(x, reviewMarkup(x.review) + keepKeyMarkup(x))).join('') + '</ul></details>' : '') +
+    (Array.isArray(q.notReviewed) && q.notReviewed.length ? '<details><summary>Not reviewed yet (' + e(q.notReviewed.length) + ')</summary><p class="muted">Assign them in <a href="/web/admin.html#admin-reviewers">Admin › Reviewers</a>. Complete reviewer review before a release decision.</p><ul>' +
+      q.notReviewed.map((x) => item(x, reviewMarkup(x.review) + (state.releaseOnly && !state.showLegacyOverride ? '' : keepKeyMarkup(x)))).join('') + '</ul></details>' : '') +
     (Array.isArray(q.notChecked) && q.notChecked.length ? '<details><summary>Not checked yet (' + e(q.notChecked.length) + ')</summary><p class="muted">Inspect a record here, or answer it in Study and tap “I’ve checked this version”.</p><ul>' +
       q.notChecked.map((x) => item(x, reviewMarkup(x.review))).join('') + '</ul></details>' : '') +
     (q.undoable.length ? '<h5>Released in the last 10 minutes</h5><ul>' + q.undoable.map((x) => item(x, ' <button type="button" data-rq-undo="' + e(x.questionVersionId) + '">Undo</button>')).join('') + '</ul>' : '') +
@@ -75,6 +76,7 @@ export function releaseTrayMarkup(state) {
 }
 
 export function pilotMarkup(state) {
+  if (state.releaseOnly) return '<h3>Existing Admin-preview release gate</h3><p class="muted">Only the server-confirmed ready versions below have an existing release path. Image-backed versions remain held.</p><p role="status">'+e(state.message||'')+'</p>'+(state.allowLegacyOverride?'<p><button class="secondary" type="button" data-rq-legacy aria-expanded="'+String(state.showLegacyOverride)+'">'+(state.showLegacyOverride?'Hide':'Show')+' existing exceptional key decision tools</button></p>':'')+(state.showLegacyOverride?'<p role="note">Existing owner key decision records are not independent medical review. All other release gates remain required.</p>':'')+(state.queue?releaseTrayMarkup(state):'<p>Release readiness unavailable. No release action is available.</p>')+(state.inspected?reviewerPanelMarkup(state.inspected,state.inspectState||{}):'');
   const subjects = state.subjects || [];
   return '<h3>Recalled questions (pilot)</h3><p>Admin only; not published. Teaching notes are internal drafts.</p>' +
     '<label>Upload question file (.json) <input type="file" accept=".json,application/json" data-rq-file multiple></label>' +
@@ -95,12 +97,12 @@ export function pilotMarkup(state) {
 }
 
 // ADR-201: uploadImage(assetPath, file) and imageStatus() are optional; without them the image controls are hidden.
-export function mountRecalledPilot({ root, load, stage, uploadImage = null, imageStatus = null, queue = null, promote = null, release = null, undo = null, keepKey = null, inspect = null, random = Math.random }) {
+export function mountRecalledPilot({ root, releaseOnly = false, load, stage, uploadImage = null, imageStatus = null, queue = null, promote = null, release = null, undo = null, keepKey = null, inspect = null, random = Math.random }) {
   let inspectSeq = 0, practiceSeq = 0;
-  let state = { images: null, queue: null, pendingRelease: null, busy: false, subjects: [], subject: null, list: [], question: null, confidence: null, choice: null, showAll: false, message: '', inspected: null, inspectState: { choice: null, revealed: false, postRevealChoice: null } }, disposed = false;
+  let state = { releaseOnly, allowLegacyOverride:releaseOnly&&!!keepKey, showLegacyOverride:false, images: null, queue: null, pendingRelease: null, busy: false, subjects: [], subject: null, list: [], question: null, confidence: null, choice: null, showAll: false, message: '', inspected: null, inspectState: { choice: null, revealed: false, postRevealChoice: null } }, disposed = false;
   const render = () => { if (!disposed) root.innerHTML = pilotMarkup(state); };
   async function refresh() {
-    try { state.subjects = (await load({})).subjects; } catch (err) { state.message = 'Could not load (' + (err?.code || err?.message || 'error') + ').'; }
+    try { if (!releaseOnly) state.subjects = (await load({})).subjects; } catch (err) { state.message = 'Could not load (' + (err?.code || err?.message || 'error') + ').'; }
     if (imageStatus) { try { const im = await imageStatus(); state.images = im && Number.isInteger(im.referenced) && Array.isArray(im.missing) ? im : null; } catch { state.images = null; } }
     // Show the tray only for a well-formed reply; an outage or an older server leaves it hidden instead of breaking the page.
     if (queue) { try { const q = await queue(); state.queue = q && ['ready', 'notChecked', 'undoable'].every((k) => Array.isArray(q[k])) ? q : null; } catch { state.queue = null; } }
@@ -122,7 +124,7 @@ export function mountRecalledPilot({ root, load, stage, uploadImage = null, imag
     let stored = 0; const failed = [];
     for (const f of files) {
       state.message = 'Uploading ' + f.name + '…'; render();
-      try { await uploadImage('assets/' + f.name, f); stored++; } catch (err) { failed.push(f.name + ' (' + (err?.code || err?.message || 'error') + ')'); }
+      try { await uploadImage('assets/' + f.name, f); stored++; } catch (err) { failed.push(f.name + ' (' + (['recalled_reviewed_image_version_required','recalled_image_version_required'].includes(err?.code)?'Existing image is protected. Compare and save a private version in Release Desk.':(err?.code || err?.message || 'error')) + ')'); }
     }
     state.message = 'Stored ' + stored + ' image' + (stored === 1 ? '' : 's') + '.' + (skipped ? ' Skipped ' + skipped + ' not needed.' : '') + (failed.length ? ' Not stored: ' + failed.slice(0, 5).join(', ') + (failed.length > 5 ? '…' : '') : '');
     await refresh();
@@ -199,6 +201,7 @@ export function mountRecalledPilot({ root, load, stage, uploadImage = null, imag
     const s = ev.target.closest('[data-rq-subject]'); if (s) return pickSubject(s.getAttribute('data-rq-subject'));
     const c = ev.target.closest('[data-rq-choose]'); if (c && canPracticeInPilot(state.question) && state.confidence && !state.choice) { state.choice = c.getAttribute('data-rq-choose'); return render(); }
     if (ev.target.closest('[data-rq-next]')) return next();
+    if (ev.target.closest('[data-rq-legacy]') && state.allowLegacyOverride) {state.showLegacyOverride=!state.showLegacyOverride;return render();}
     if (ev.target.closest('[data-rq-promote]') && promote) return act(promote, (r) => 'Moved ' + r.promoted.length + ' into your Study screens' + (r.skipped.length ? '; ' + r.skipped.length + ' waiting (' + [...new Set(r.skipped.map((x) => x.reason))].join(', ') + ')' : '') + '.');
     const rel = ev.target.closest('[data-rq-release]');
     if (rel && release) { const id = rel.getAttribute('data-rq-release'); state.pendingRelease = { id, stem: state.queue.ready.find((x) => x.questionVersionId === id)?.stem || id }; return render(); }

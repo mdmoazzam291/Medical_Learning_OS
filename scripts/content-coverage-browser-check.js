@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
+import {createHash} from 'node:crypto';
 import {mkdtemp,readFile,rm,mkdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -23,6 +24,10 @@ try{
   const reviewerId='11111111-1111-4111-8111-111111111111';
   const digest='a'.repeat(64),originalBatch={importId:'fictional-original-batch',digest,total:3};
   const originalRows=[{id:'fixture-q1',subject:'Anatomy, Physiology',stem:'Synthetic first draft',assigned:0,answered:0,reviewed:0,concerns:0,assignable:true},{id:'fixture-q2',subject:'Pathology',stem:'Synthetic assigned draft',assigned:2,answered:1,reviewed:1,concerns:1,assignable:true},{id:'fixture-q3',subject:'Physiology',stem:'Synthetic held draft',assigned:0,answered:0,reviewed:0,concerns:0,assignable:false}];
+  const oldPNG=Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAADklEQVR4nGPYBwYMEAoAPmYI6X8UA0IAAAAASUVORK5CYII=","base64"),newPNG=Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAADklEQVR4nGOQAwMGCAUACeYBadT3gZgAAAAASUVORK5CYII=","base64"),mediaHash=b=>createHash('sha256').update(b).digest('hex');
+  let mediaCandidate=null,mediaEvents=[];
+  const previewId='UPYQ-000002',previewVersion=previewId+'@1';
+  const previewDocument={questionId:previewId,questionVersionId:previewVersion,version:1,status:'admin_preview',stem:'Fictional comparison diagram',options:[{optionId:'A',text:'One'},{optionId:'B',text:'Two'}],answerOptionId:'A',explanation:'Fictional explanation',images:[{role:'prompt',position:0,assetPath:'assets/IMG-000000000002.png'}],review:{reviewed:true,blocked:false,needsYou:false,reviews:[{reviewer:'Synthetic reviewer',state:'agrees'}]},ownerCheck:{checked:false}};
   let editorVersion=1,editorName=true;
   let editorQuestion={questionId:'fixture-q1',stem:'Synthetic first draft',options:[{optionId:'A',text:'One'},{optionId:'B',text:'Two'}],answerOptionId:'A',explanation:'Synthetic explanation',conceptLinks:[{conceptId:'fixture-concept',role:'primary'}],classification:{subjects:['physiology']}};
   const editorRecord=()=>({contractId:'private-question-editor-v1',lane:'original',questionId:'fixture-q1',importId:originalBatch.importId,subject:'Physiology',version:editorVersion,digest:String(editorVersion).repeat(64),document:{question:editorQuestion,sources:[]},showReviewerName:editorName,privateOnly:true,publishesToLearners:false,history:[{version:1,digest:'1'.repeat(64),reason:'Frozen source'}]});
@@ -50,12 +55,32 @@ try{
     return reply(isOriginal?envelope('original-owner-assign-v1',{receipts}):{contractId:'held-owner-assign-v1',receipts});
    }
    if(path.endsWith('/original-review/batches')){originalReads++;return reply(envelope('original-owner-batches-v1',{items:[originalBatch],next:null}));}
+   if(path.endsWith('/question-editor/preview')&&req.method()==='GET')return reply(envelope('private-question-editor-v1',{lane:'preview',questionId:previewId,digest:previewVersion,version:1,document:previewDocument,showReviewerName:true,history:[]}));
+   if(path.endsWith('/question-editor/preview-media'))return route.fulfill({status:200,contentType:'image/png',body:oldPNG});
+   if(path.endsWith('/question-media/list')){
+    assert.equal(url.searchParams.get('lane'),'preview');assert.equal(url.searchParams.get('versionRef'),previewVersion);
+    return reply(envelope('private-media-list-v1',{current:mediaCandidate,history:mediaCandidate?[mediaCandidate]:[],events:mediaEvents}));
+   }
+   if(path.endsWith('/question-media/stage')){
+    const b=req.postDataJSON(),i=b.input;assert.equal(i.versionRef,previewVersion);assert.equal(i.oldSha256,mediaHash(oldPNG));assert.equal(i.confirmPrivateStorage,true);assert.equal(i.oldAuthorityRef,'fictional-old-rights');assert.equal(i.newAuthorityRef,'fictional-new-rights');assert.deepEqual(Buffer.from(b.bytesBase64,'base64'),newPNG);
+    mediaCandidate=envelope('private-media-candidate-v1',{status:'private_candidate',candidateId:'c'.repeat(64),requestId:i.requestId,lane:i.lane,questionId:i.questionId,versionRef:i.versionRef,role:i.role,position:i.position,oldSha256:mediaHash(oldPNG),newSha256:mediaHash(newPNG),oldAuthorityRef:i.oldAuthorityRef,newAuthorityRef:i.newAuthorityRef,previousCandidateId:null,current:true,archiveVerified:true,eventId:0,reviewApplicability:'not_verified',ownerChecked:false,clinicalApproval:false});
+    return reply(mediaCandidate);
+   }
+   if(path.endsWith('/question-media/bytes'))return route.fulfill({status:200,contentType:'image/png',body:url.searchParams.get('side')==='old'?oldPNG:newPNG});
+   if(path.endsWith('/question-media/decision')){
+    const b=req.postDataJSON();assert.equal(b.kind,'uncertain');assert.equal(b.candidateId,mediaCandidate.candidateId);assert.equal(b.expectedEvent,0);
+    mediaCandidate={...mediaCandidate,eventId:1,reviewApplicability:'recheck_required'};
+    mediaEvents=[{id:1,kind:'uncertain',recordedAt:'2027-01-01T00:00:00Z',details:b}];
+    return reply({...mediaCandidate,eventReceipt:{id:1,kind:b.kind,requestId:b.requestId}});
+   }
    if(path.endsWith('/question-editor')&&req.method()==='GET'){assert.equal(url.searchParams.get('lane'),'original');assert.equal(url.searchParams.get('questionId'),'fixture-q1');return reply(editorRecord());}
    if(path.endsWith('/question-editor')&&req.method()==='POST'){const b=req.postDataJSON();assert.equal(b.baseDigest,String(editorVersion).repeat(64));assert.equal(b.confirmPrivateUse,true);assert.equal(b.showReviewerName,false);assert.deepEqual(b.changes,{stem:'Corrected synthetic stem'});editorQuestion={...editorQuestion,...b.changes};editorVersion++;editorName=false;return reply(editorRecord());}
    if(path.endsWith('/original-review/detail')){assert.equal(req.method(),'GET');assert.equal(url.searchParams.get('importId'),originalBatch.importId);assert.equal(url.searchParams.get('id'),'fixture-q1');return reply(envelope('original-owner-detail-v1',{id:'fixture-q1',subject:'Physiology',document:editorQuestion,sources:[],assignments:[{id:19,reviewer:'Synthetic reviewer',verdict:'concern',reviewEvidence:{note:'Fictional concern'},historical:editorVersion>1}],next:null}));}
    if(path.endsWith('/original-review/list')){originalReads++;assert.equal(url.searchParams.get('importId'),originalBatch.importId);return reply(envelope('original-owner-list-v1',{importId:originalBatch.importId,digest,items:originalRows}));}
    if(path.endsWith('/recalled-reviewers/history')){assert.equal(req.method(),'GET');assert.equal(url.searchParams.get('reviewer'),reviewerId);const lane=url.searchParams.get('lane');return reply({contractId:'owner-reviewer-submissions-v1',reviewerId,lane,items:lane==='original'?[{assignmentId:19,questionId:'fixture-q1',versionRef:digest,importId:originalBatch.importId,subject:'Physiology',stem:'Synthetic reviewed draft',decision:'concern',recordedAt:'2027-01-01T00:00:00Z',note:'Synthetic reviewer concern',evidence:'Synthetic reference',withdrawn:false}]:[],next:null});}
    if(path.endsWith('/recalled-reviewers'))return reply({contractId:'recalled-reviewers-v3',reviewers:[{userId:reviewerId,displayName:'Synthetic reviewer',active:true,agreed:true,level:'L1',stats:{original:{assigned:1,answered:0,assessed:0,pending:1,overdue:0,concerns:0}}}],overview:{pipeline:{unassigned:0,waiting:0,reviewed:0,needsYou:0},overdue:[]},invites:[]});
+   if(path.endsWith('/recalled-questions/release-history'))return reply({contractId:'recalled-release-history-v1',items:[],next:null});
+   if(path.endsWith('/recalled-questions/release-queue'))return reply({ready:[],notChecked:[],undoable:[],releasedTotal:0,imageVersionHeld:[{questionVersionId:'UPYQ-000002@1',label:'Synthetic',stem:'Synthetic image hold'}]});
    if(path.endsWith('/recalled-questions/categories'))return reply({subjects:[]});
    if(path.endsWith('/recalled-questions'))return reply({items:[],subjects:[]});
    if(path.includes('/owner-api/'))return reply({flags:[],alerts:[]});
@@ -132,6 +157,20 @@ try{
   await intake.getByLabel(/I confirm authorized private processing/).check();await intake.getByRole('button',{name:'Validate files'}).click();await intake.getByText(/Local validation passed/).waitFor();
   assert.equal(await intake.getByRole('button',{name:'Stage private drafts'}).isEnabled(),true);
   assert.equal(writes.length,2);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+  await page.locator('#admin-questions .qb-tabs').getByRole('link',{name:'Release',exact:true}).click();
+  const release=page.locator('#admin-question-release');
+  await release.getByRole('heading',{name:'Release Desk',exact:true}).waitFor();
+  await release.getByText('Held: image-version authority (1)',{exact:true}).waitFor();
+  await release.getByText('No recalled release events on this page.',{exact:true}).waitFor();
+  assert.equal(await release.locator('[data-rq-promote]').count(),0);
+  assert.equal(await release.locator('[data-rq-release]').count(),0);
+  await release.getByLabel('Review status').selectOption('concern');
+  await release.getByRole('button',{name:'Apply',exact:true}).click();
+  await release.getByText('Synthetic assigned draft',{exact:true}).waitFor();
+  assert.equal(await release.getByText('Private release held',{exact:true}).count(),1);
+  assert.equal(await release.locator('[data-qb-assign]').count(),0);
+  assert.equal(writes.length,2);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
   console.log('Unified private questions browser passed:',name);
   // Synthetic endpoint only; exercise the actual unified version editor at each viewport.
   await page.goto(origin+'/web/held-review.html?original=1&importId='+encodeURIComponent(originalBatch.importId)+'&questionId=fixture-q1');
@@ -149,6 +188,31 @@ try{
   assert.equal(editorVersion,2);assert.equal(editorName,false);assert.equal(writes.length,3);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
   console.log('Unified question version editor browser passed:',name);
+  // Actual private comparison UI, with isolated synthetic HTTP responses and no real media.
+  await page.goto(origin+'/web/held-review.html?preview=1&questionVersionId='+encodeURIComponent(previewVersion)+'&from=release');
+  await page.getByRole('heading',{name:'Question image 1',exact:true}).waitFor();
+  const imageSection=page.locator('.owner-media-comparison');
+  await imageSection.getByRole('heading',{name:'Private image revision',exact:true}).waitFor();
+  await imageSection.getByLabel('Compare a clearer copy (local only)',{exact:true}).setInputFiles({name:'fixture-clearer.png',mimeType:'image/png',buffer:newPNG});
+  await imageSection.getByRole('button',{name:'Save private image candidate',exact:true}).waitFor();
+  await imageSection.getByLabel('Old image private-storage authority reference',{exact:true}).fill('fictional-old-rights');
+  await imageSection.getByLabel('Replacement private-storage authority reference',{exact:true}).fill('fictional-new-rights');
+  await imageSection.getByLabel('I confirm authorized private processing and storage for both exact images',{exact:true}).check();
+  await imageSection.getByRole('button',{name:'Save private image candidate',exact:true}).click();
+  await imageSection.getByText('Saved private image candidate. Active question and past review unchanged.',{exact:true}).waitFor();
+  await imageSection.getByRole('button',{name:'Compare saved pair',exact:true}).click();
+  await imageSection.getByAltText('Preserved old image',{exact:true}).waitFor();
+  await imageSection.getByAltText('Saved candidate',{exact:true}).waitFor();
+  await imageSection.getByText('Record media-only decision',{exact:true}).click();
+  await imageSection.getByText(/Legacy preview review did not pin exact image bytes/).waitFor();
+  await imageSection.getByLabel('Reason for material or uncertain change',{exact:true}).fill('Fictional uncertain comparison');
+  await imageSection.getByRole('button',{name:'Hold for targeted re-review',exact:true}).click();
+  await imageSection.getByText('Private decision recorded; no active image changed.',{exact:true}).waitFor();
+  assert.equal(writes.length,5);assert.ok(writes.every(x=>!x.endsWith('/release')&&!x.endsWith('/promote')));
+  assert.equal(mediaCandidate.reviewApplicability,'recheck_required');
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+  console.log('Immutable private image candidate browser passed:',name);
+
 
   await context.close();
  }

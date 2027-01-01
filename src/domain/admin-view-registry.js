@@ -24,7 +24,7 @@ function view(id, area, title, purpose, options = {}) {
 // menu (D9). An old link still opens a hidden view.
 export const ADMIN_VIEW_REGISTRY = Object.freeze([
   view('overview', 'overview', 'Overview', 'What needs you now, and the platform at a glance.', { oldHashes: ['#owner-home', '#admin-actions', '#owner-overview'], panels: ['overview'], modules: ['operations'], icon: 'home' }),
-  view('questions', 'content', 'Question Bank', 'Browse questions, manage reviewer assignments and imports. Release remains separate.', { hash: '#admin-questions', oldHashes: ['#admin-question-imports'], panels: ['questions'], modules: ['editors'], icon: 'questions' }),
+  view('questions', 'content', 'Question Bank', 'Browse questions, manage reviewer assignments and imports, inspect release readiness.', { hash: '#admin-questions', oldHashes: ['#admin-question-imports', '#admin-question-release'], panels: ['questions'], modules: ['editors'], icon: 'questions' }),
   view('reviewers', 'content', 'Question Bank · Review', 'Assign exact private drafts, manage the reviewer team and track review progress.', { hash: '#admin-reviewers', panels: ['reviewers'], modules: ['editors'], listed: false, menuAs: 'questions', icon: 'user' }),
   view('import', 'content', 'Other content imports', 'Stage notes, NMC and other content for review using the established intake tools.', { page: '/web/content-import.html', listed: false, menuAs: 'questions', icon: 'book' }),
   view('pipeline', 'content', 'Content pipeline', 'Where content is waiting, stream by stream.', { hash: '#admin-content-pipeline', panels: ['pipeline'], icon: 'graph' }),

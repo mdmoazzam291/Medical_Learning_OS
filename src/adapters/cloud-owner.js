@@ -66,6 +66,7 @@ export function createCloudOwner({ projectUrl, apiUrl = projectUrl, publishableK
     recalledQuestions(query = {}) { const q = new URLSearchParams(Object.entries(query).filter(([, v]) => v)).toString(); return request('/nmc-preview/recalled-questions' + (q ? '?' + q : '')); },
     recalledEdit(input) { return request('/nmc-preview/recalled-questions/edit', { method: 'POST', body: input }); },
     promoteRecalled() { return request('/nmc-preview/recalled-questions/promote', { method: 'POST', body: {} }); },
+    recalledReleaseHistory(after=null) { return request('/nmc-preview/recalled-questions/release-history'+(after===null?'':'?after='+encodeURIComponent(after))); },
     recalledReleaseQueue() { return request('/nmc-preview/recalled-questions/release-queue'); },
     recalledReviewer(questionVersionId) { return request('/nmc-preview/recalled-questions/reviewer?questionVersionId=' + encodeURIComponent(questionVersionId)); },
     // ADR-249: Founding Reviewers.

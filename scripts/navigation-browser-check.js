@@ -843,6 +843,10 @@ try {
     await activate(page.locator('#admin-reviewers .qb-tabs').getByRole('link', { name: 'Imports', exact: true }));
     await page.getByRole('heading', { name: 'Question Bank', exact: true, level: 1 }).waitFor();
     await checkQuestionBankMenu();
+    await activate(page.locator('#admin-questions .qb-tabs').getByRole('link', { name: 'Release', exact: true }));
+    await page.getByRole('heading', { name: 'Release Desk', exact: true }).waitFor();
+    await checkQuestionBankMenu();
+    await activate(page.locator('#admin-questions .qb-tabs').getByRole('link', { name: 'Imports', exact: true }));
     await activate(page.getByRole('link', { name: 'Other content, NMC & relationship imports', exact: true }));
     await page.getByRole('heading', { name: 'Import & review', exact: true }).waitFor();
     await page.getByLabel('Import manifest JSON', { exact: true }).fill('Unsent synthetic intake draft');

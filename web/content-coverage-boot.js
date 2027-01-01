@@ -4,7 +4,7 @@ import {mountBatchReview} from '/web/nmc-concept-batch-review.js';
 import {mountPrerequisiteDrafts} from '/web/nmc-prerequisite-drafts.js';
 import {mountRecalledPilot} from '/web/recalled-question-pilot.js';
 import {mountReviewersAdmin} from '/web/reviewers-admin.js';
-import {mountQuestionBank,mountQuestionImportHistory} from '/web/question-bank-admin.js';
+import {mountQuestionBank,mountQuestionImportHistory,mountReleaseHistory} from '/web/question-bank-admin.js';
 import {mountQuickIntake} from '/web/quick-intake.js';
 import {mountRecalledCategories} from '/web/recalled-categories-view.js';
 import {mountConceptDraftEditor} from '/web/concept-draft-editor.js';
@@ -27,6 +27,9 @@ function reconcile(selector,mount){
 function enhance(){
  reconcile('#owner-question-bank',root=>mountQuestionBank({root,owner,mode:'browse'}));
  reconcile('#owner-question-work-queue',root=>mountQuestionBank({root,owner,mode:'review'}));
+ reconcile('#owner-question-release',root=>mountQuestionBank({root,owner,mode:'release'}));
+ reconcile('#owner-preview-release',root=>mountRecalledPilot({root,releaseOnly:true,queue:()=>owner.recalledReleaseQueue(),keepKey:(id,note)=>owner.keepRecalledKey(id,note),release:(ids,confirm)=>owner.releaseRecalled(ids,confirm),undo:id=>owner.undoRecalledRelease(id),inspect:id=>owner.recalledReviewer(id)}));
+ reconcile('#owner-release-history',root=>mountReleaseHistory({root,owner}));
  reconcile('#owner-question-import-history',root=>mountQuestionImportHistory({root,owner}));
  // Intake keeps its in-flight receipt and file selection if the owner switches subviews.
  const intake=app?.dataset.ownerState==='loaded'&&globalThis.mlosNavigationAdmin===true?app.querySelector('#owner-question-intake'):null;
@@ -38,7 +41,7 @@ function enhance(){
  reconcile('#owner-syllabus-baselines',root=>mountSyllabusBaselineEditor({root,inspect:input=>owner.syllabusBaselineDrafts(input),save:input=>owner.saveSyllabusBaselineDraft(input),preflight:input=>owner.syllabusReviewPreflight(input)}));
  reconcile('#owner-concept-batch',root=>mountBatchReview({root,load:id=>owner.conceptBatch(id),list:()=>owner.stagedConceptBatches(),accept:input=>owner.acceptConceptBatch(input),identity:async()=>globalThis.mlosNavigationAdmin===true?(await auth.getSession())?.user?.id||null:null}));
  reconcile('#owner-prerequisite-drafts',root=>mountPrerequisiteDrafts({root,load:q=>owner.prerequisiteDrafts(q)}));
- reconcile('#owner-recalled-pilot',root=>mountRecalledPilot({root,load:query=>owner.recalledQuestions(query),stage:(questions,source)=>owner.stageRecalledQuestions(questions,source),uploadImage:(path,file)=>owner.uploadRecalledImage(path,file),imageStatus:()=>owner.recalledImageStatus(),queue:()=>owner.recalledReleaseQueue(),promote:()=>owner.promoteRecalled(),release:(ids,confirm)=>owner.releaseRecalled(ids,confirm),undo:id=>owner.undoRecalledRelease(id),keepKey:(id,note)=>owner.keepRecalledKey(id,note),inspect:id=>owner.recalledReviewer(id)}));
+ reconcile('#owner-recalled-pilot',root=>mountRecalledPilot({root,load:query=>owner.recalledQuestions(query),stage:(questions,source)=>owner.stageRecalledQuestions(questions,source),uploadImage:(path,file)=>owner.uploadRecalledImage(path,file),imageStatus:()=>owner.recalledImageStatus(),promote:()=>owner.promoteRecalled()}));
  reconcile('#owner-recalled-categories',root=>mountRecalledCategories({root,load:()=>owner.recalledCategories()}));
  reconcile('#owner-reviewers',root=>mountReviewersAdmin({root,compact:true,reviewers:()=>owner.recalledReviewers(),setReviewer:input=>owner.setRecalledReviewer(input),assignReview:(days,preview,filter,pick)=>owner.assignRecalledReview(days,preview,filter,pick),changeAssignment:input=>owner.changeRecalledAssignment(input),categories:()=>owner.recalledCategories(),openAssignments:id=>owner.openRecalledAssignments(id),reviewHistory:(id,lane,after)=>owner.reviewerSubmissions(id,lane,after),inspectReviewVersion:id=>owner.recalledReviewer(id),changeAssignments:input=>owner.changeRecalledAssignments(input),cancelInvite:id=>owner.cancelRecalledInvite(id),heldReviewers:()=>owner.heldReviewers(),heldAssignPreview:body=>owner.heldAssignPreview(body),heldAssignAllChunk:body=>owner.heldAssignAllChunk(body)}));
  reconcile('#owner-learner-preview',root=>mountLearnerPreview({root,load:filters=>owner.adminLearnerPreview(filters),identity:async()=>globalThis.mlosNavigationAdmin===true?(await auth.getSession())?.user?.id||null:null}));

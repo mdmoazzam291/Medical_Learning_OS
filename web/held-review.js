@@ -1,5 +1,7 @@
+import {mountOwnerImageComparison,canOwnerCheckPreview} from '/web/owner-image-comparison.js';
 import {mountPrivateQuestionEditor} from '/web/private-question-editor.js';
 import { createSupabaseAuth } from '/src/adapters/supabase-auth.js';
+import {createCloudOwner} from '/src/adapters/cloud-owner.js';
 import { createCloudReview } from '/src/adapters/cloud-review.js';
 import { cloudConfig } from '/web/cloud-config.js';
 import { snapshotAssignAllRun, assignAllChunkBody, assertAssignAllReceipt } from '/web/held-assign-all-run.js';
@@ -11,6 +13,7 @@ const reviewer=query.get('reviewer')==='1', original=query.get('original')==='1'
 const prefix=reviewer?(original?'study-api/reviewer/original/':'study-api/reviewer/held/'):(original?'owner-api/nmc-preview/original-review/':'owner-api/nmc-preview/held-review/');
 if(!reviewer&&!original){document.querySelector('#back').href='/web/admin.html#admin-questions';document.querySelector('#back').textContent='← Question Bank';}
 if(original){if(!reviewer)document.querySelector('#back').href='/web/admin.html?questionCategory=original#admin-questions';document.querySelector('h1').textContent='Original Question Bank · private review';document.querySelector('#back').textContent=reviewer?'Review Desk':'← Question Bank';const intro=document.querySelector('main > p');if(intro)intro.textContent='First-party draft questions. Proposed keys and explanations remain unverified. Review evidence never publishes or enables practice.';}
+if(!reviewer&&query.get('from')==='release'){document.querySelector('#back').href='/web/admin.html#admin-question-release';document.querySelector('#back').textContent='← Release Desk';}
 const el=(tag,text=null)=>{const e=document.createElement(tag);if(text!==null)e.textContent=text;return e;};
 const report=(e)=>{status.textContent='Stopped. '+String(e?.message||'Request failed')+'. Reconcile before repeating a write.';};
 const params=(values)=>{const p=new URLSearchParams(Object.entries(values).filter(([,v])=>v!==null&&v!==''&&v!==undefined));return p.size?'?'+p:'';};
@@ -26,6 +29,24 @@ async function editorRequest(path,{body=null}={}){
   const res=await fetch(base+'owner-api/nmc-preview/question-editor'+path,{method:body===null?'GET':'POST',cache:'no-store',redirect:'error',headers:{apikey:cloudConfig.publishableKey,Authorization:'Bearer '+session.accessToken,...(body===null?{}:{'Content-Type':'application/json'})},body:body===null?undefined:JSON.stringify(body)});
   const payload=await res.json();if(!res.ok)throw Error('HTTP '+res.status+' '+(payload.error||'Editor unavailable'));return payload;
 }
+async function ownerImage(path){
+ const session=await auth.getSession();if(!session?.accessToken)throw Error('Sign in required');
+ const res=await fetch(base+'owner-api/nmc-preview/'+path,{cache:'no-store',redirect:'error',headers:{apikey:cloudConfig.publishableKey,Authorization:'Bearer '+session.accessToken}});
+ if(!res.ok||!/^image\/(jpeg|png|webp|gif)$/.test(res.headers.get('content-type')||''))throw Error('Image unavailable');
+ return res.blob();
+}
+async function ownerMediaJson(path,body=undefined){
+ const session=await auth.getSession();if(!session?.accessToken)throw Error('Sign in required');
+ const r=await fetch(base+'owner-api/nmc-preview/question-media/'+path,{method:body===undefined?'GET':'POST',cache:'no-store',redirect:'error',headers:{apikey:cloudConfig.publishableKey,Authorization:'Bearer '+session.accessToken,...(body===undefined?{}:{'Content-Type':'application/json'})},body:body===undefined?undefined:JSON.stringify(body)});
+ if(!r.ok)throw Error('Private image proposal unavailable');return r.json();
+}
+function ownerMediaSlots(root,slots,makePath,context){
+ for(const i of slots){
+  const identity={lane:context.lane,questionId:context.questionId,versionRef:context.versionRef,role:i.role,position:i.position};
+  const api={list:x=>ownerMediaJson('list'+params(x)),stage:x=>ownerMediaJson('stage',x),decision:x=>ownerMediaJson('decision',x),bytes:(candidateId,side)=>ownerImage('question-media/bytes'+params({candidateId,side}))};
+  void mountOwnerImageComparison(root,{title:(i.role==='prompt'?'Question':'Explanation')+' image '+(i.position+1),load:()=>ownerImage(makePath(i)),privateProposal:{api,identity,assignments:context.assignments||[]}});
+ }
+}
 function editControl(detail,identity,onSaved){
  const editor=el('section');
  const b=button('Edit new version',async()=>{
@@ -40,7 +61,36 @@ async function previewOwner(){
  document.querySelector('h1').textContent='Question Bank · edit private preview';
  const wrap=el('section');root.replaceChildren(wrap);
  let selected=query.get('questionVersionId');
- const show=async()=>{const d=await editorRequest('/preview'+params({questionVersionId:selected}));wrap.replaceChildren(el('h2',d.questionId+' · V'+d.version),details(d.document.stem));optionsView({options:d.document.options.map(o=>({id:o.optionId,text:o.text}))},wrap);editControl(wrap,{lane:'preview',questionVersionId:selected},async r=>{selected=r.digest;await show();status.textContent='Saved exact private preview version '+r.version+'. Re-review required.';});};
+ const show=async()=>{const d=await editorRequest('/preview'+params({questionVersionId:selected}));wrap.replaceChildren(el('h2',d.questionId+' · V'+d.version),details(d.document.stem));
+ const q=d.document,slots=[...(q.images||[])].sort((a,b)=>a.position-b.position);
+ const mediaPath=i=>'question-editor/preview-media'+params({questionVersionId:d.digest,role:i.role,position:i.position});
+ const mediaContext={lane:'preview',questionId:d.questionId,versionRef:d.digest};
+ ownerMediaSlots(wrap,slots.filter(i=>i.role==='prompt'),mediaPath,mediaContext);
+ optionsView({options:q.options.map(o=>({id:o.optionId,text:o.text}))},wrap);
+ wrap.append(details('Proposed answer: '+(q.answerOptionId||'unknown')),details(q.explanation||'No explanation'));
+ ownerMediaSlots(wrap,slots.filter(i=>i.role==='explanation'),mediaPath,mediaContext);
+ wrap.append(el('h3','Recorded reviewer evidence'));
+ if(q.review?.reviews?.length)for(const r of q.review.reviews){
+  const card=el('article');card.append(details((r.reviewer||'Reviewer')+' · '+(r.state||'Unknown')));
+  if(r.chosen)card.append(details('Selected option: '+r.chosen));
+  if(r.comment)card.append(details(r.comment));if(r.source)card.append(details('Reference: '+r.source));
+  if(r.explanationNote)card.append(details('Explanation: '+r.explanationNote));wrap.append(card);
+ }else wrap.append(el('p','No reviewer receipt available for this version.'));
+ if(q.review?.kept)wrap.append(details('Existing owner key decision: '+(q.review.kept.note||'Recorded')));
+ const check=el('section');check.append(el('h3','Owner decision'),el('p','This records a private exact-version owner check only. It does not publish, grant medical approval or remove rights holds.'));
+ if(q.ownerCheck?.checked===true)check.append(el('p','Owner check recorded for this version.'),button('Remove owner check',async()=>{
+  const r=await createCloudOwner({...cloudConfig,auth}).recalledCheck({questionVersionId:d.digest,checked:false});
+  if(r.contractId!=='recalled-question-check-v1'||r.questionVersionId!==d.digest||r.checked!==false)throw Error('Owner decision receipt mismatch');await show();
+ }));
+ else if(canOwnerCheckPreview(q)){
+  const confirm=field('checkbox');check.append(label('I inspected this exact question, answer, explanation and review findings',confirm),button('Record owner check',async()=>{
+   if(!confirm.checked)throw Error('Explicit confirmation required');const r=await createCloudOwner({...cloudConfig,auth}).recalledCheck({questionVersionId:d.digest,checked:true});
+   if(r.contractId!=='recalled-question-check-v1'||r.questionVersionId!==d.digest||r.checked!==true)throw Error('Owner decision receipt mismatch');await show();
+  }));
+ }else check.append(el('p','Held for image authority, review or missing evidence. No owner check offered here.'));
+ const back=el('a','Back to Release Desk');back.href='/web/admin.html#admin-question-release';check.append(back);wrap.append(check);
+
+ editControl(wrap,{lane:'preview',questionVersionId:selected},async r=>{selected=r.digest;await show();status.textContent='Saved exact private preview version '+r.version+'. Re-review required.';});};
  await show();
 }
 function button(label,fn){const b=el('button',label);b.type='button';b.addEventListener('click',async()=>{if(b.disabled)return;b.disabled=true;try{await fn();}catch(e){report(e);}finally{b.disabled=false;}});return b;}
@@ -111,11 +161,18 @@ async function owner(){
       receipt.textContent=JSON.stringify(r.receipts,null,2);status.textContent='Private review assignments recorded.';selected.clear();confirm.checked=false;await page();
     }finally{busy=false;}
   });
+  let ownerDetailSequence=0;
   const show=async(idValue,afterAssignment='')=>{
-    detail.replaceChildren();
-    const d=await request('detail'+params({id:idValue,after:afterAssignment}));const doc=d.document;
+    const token=++ownerDetailSequence;detail.replaceChildren();
+    const d=await request('detail'+params({id:idValue,after:afterAssignment}));if(token!==ownerDetailSequence)return;const doc=d.document;
     detail.append(el('h2',d.id+' · '+d.subject),details(doc.stem||'Stored draft requires repair.'));
-    optionsView(doc,detail);detail.append(details('Recalled answer: '+(doc.answerKey||'unknown')),details(doc.explanation||'No recalled explanation.'),details('Prompt images: '+(doc.questionImages?.length||0)+' · Explanation images: '+(doc.explanationImages?.length||0)),el('h3','Assignment evidence'));
+    const mediaPath=i=>'held-review/owner-media'+params({id:d.id,digest:d.currentDigest,role:i.role,position:i.position});
+    const mediaContext={lane:'held',questionId:d.id,versionRef:d.currentDigest,assignments:d.assignments};
+    ownerMediaSlots(detail,(doc.questionImages||[]).map((_,position)=>({role:'prompt',position})),mediaPath,mediaContext);
+    optionsView(doc,detail);detail.append(details('Recalled answer: '+(doc.answerKey||'unknown')),details(doc.explanation||'No recalled explanation.'));
+    ownerMediaSlots(detail,(doc.explanationImages||[]).map((_,position)=>({role:'explanation',position})),mediaPath,mediaContext);
+    detail.append(el('h3','Release readiness'),el('p','Private recalled draft — no version-aware publication route. '+(doc.answerKey?'Proposed recalled key present; verification independent.':'Answer key missing or unverified.')+' Source and assessment authority remain separate holds.'));
+    detail.append(el('h3','Assignment evidence'));
     for(const a of d.assignments){const row=el('div');row.append(details(a.reviewer+' · assignment '+a.id+(a.historical?' · Historical version':'')+' · '+(a.withdrawn?'Withdrawn':a.verdict|| (a.answered_at?'Answered':'Pending'))),details([a.option_id,a.answer_note,a.verdict_note,a.evidence].filter(Boolean).join('\n')));
       if(!a.withdrawn){const reason=field('text');row.append(label('Withdrawal reason',reason),button('Withdraw access',async()=>{if(!reason.value.trim())throw Error('Enter a reason');const r=await request('withdraw',{body:{assignmentId:a.id,reason:reason.value}});if(r.assignmentId!==a.id||r.status!=='withdrawn')throw Error('Receipt mismatch');await show(idValue,afterAssignment);}));}detail.append(row);}
     if(d.next)detail.append(button('More assignment evidence',()=>show(idValue,d.next)));
@@ -166,6 +223,8 @@ async function originalOwner(){
     detail.replaceChildren(el('h2',d.id+' · '+d.subject),details(d.document.stem));
     optionsView({options:d.document.options.map(o=>({id:o.optionId,text:o.text}))},detail);
     detail.append(details('Unverified proposed key: '+d.document.answerOptionId),details(d.document.explanation));
+    detail.append(el('p','Original question media is not yet supported in this private lane. Any image-dependent requirement remains held.'));
+    detail.append(el('h3','Release readiness'),el('p','Private original draft — no individually reviewed-version release route yet. Review evidence and owner check are not clinical approval or automatic publication.'));
     for(const s of d.sources)detail.append(details(s.title+' · '+s.version+' · '+s.evidence));
     for(const a of d.assignments){
       const row=el('div');

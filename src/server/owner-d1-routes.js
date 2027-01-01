@@ -10,11 +10,13 @@ import { parseAcceptRequest, batchAcceptInput, batchSummary, revisionAcceptInput
 import { parsePreviewFilters, previewPage } from '../domain/nmc-admin-learner-preview.js';
 import { reportRoutes, ReportError } from './owner-d1-reports.js';
 import { learnerRoutes, LearnerRouteError } from './owner-d1-learners.js';
+import {PrivateMediaError,stagePrivateMedia,recordPrivateMediaDecision,listPrivateMediaCandidates,readPrivateMediaBytes} from '../adapters/d1-private-media-revisions.js';
+import {MAX_IMAGE_BYTES} from '../domain/recalled-images.js';
 import { recalledQuestionRoutes } from './recalled-question-routes.js';
 import { originalOwnerBatches, originalOwnerList, originalOwnerDetail, originalAssign, originalWithdraw } from '../adapters/d1-original-review.js';
-import {getPreviewEditor,savePreviewEditor,setPreviewCreditVisibility} from '../adapters/d1-preview-question-editor.js';
+import {getPreviewEditor,savePreviewEditor,setPreviewCreditVisibility,ownerPreviewMedia} from '../adapters/d1-preview-question-editor.js';
 import {PrivateEditorError,getPrivateEditor,savePrivateRevision,setPrivateCreditVisibility} from '../adapters/d1-private-question-editor.js';
-import { HeldReviewError, heldOwnerList, heldOwnerReviewers, heldOwnerDetail, heldAssign, heldAssignPreview, heldAssignAllChunk, heldWithdraw } from '../adapters/d1-held-review.js';
+import { HeldReviewError, heldOwnerList, heldOwnerReviewers, heldOwnerDetail, ownerHeldMedia, heldAssign, heldAssignPreview, heldAssignAllChunk, heldWithdraw } from '../adapters/d1-held-review.js';
 import { ConceptError, editConceptIdentity, reviseObjectiveWording, acceptConceptDraft, saveConceptDraft, inspectConceptDrafts, acceptConceptBatch, reviseConceptSubjects } from '../adapters/d1-concepts.js';
 
 export class OwnerError extends Error { constructor(status, code) { super(code); this.status = status; this.code = code; } }
@@ -37,6 +39,17 @@ async function jsonBody(request, maxBytes = 16384) {
   let value; try { value = JSON.parse(text || '{}'); } catch { fail(400, 'invalid_json'); }
   if (!value || typeof value !== 'object' || Array.isArray(value)) fail(400, 'invalid_json');
   return value;
+}
+
+// Large media POSTs are bounded even when the client omits Content-Length.
+async function boundedMediaJson(request,maxBytes){
+ if(Number(request.headers.get('content-length')||0)>maxBytes)fail(413,'body_too_large');
+ if(!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))fail(415,'json_required');
+ if(!request.body)fail(400,'invalid_json');
+ const reader=request.body.getReader(),chunks=[];let n=0;
+ while(true){const {done,value}=await reader.read();if(done)break;n+=value.byteLength;if(n>maxBytes){await reader.cancel().catch(()=>{});fail(413,'body_too_large');}chunks.push(value);}
+ const bytes=new Uint8Array(n);let at=0;for(const chunk of chunks){bytes.set(chunk,at);at+=chunk.byteLength;}
+ try{const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));if(!data||typeof data!=='object'||Array.isArray(data))fail(400,'invalid_json');return data;}catch(e){if(e instanceof OwnerError)throw e;fail(400,'invalid_json');}
 }
 
 // foundation-edits.js mapError.
@@ -125,6 +138,41 @@ export async function ownerRoutes(request, path, deps, auth, now, respond) {
 async function nmcPreviewRoutes(request, path, url, deps, actor, now, respond) {
   const db = deps.db;
   const sub = path.slice('/nmc-preview'.length) || '/';
+  // Private media candidates, never active replacements or publication. Existing Admin/MFA gate.
+  if(sub.startsWith('/question-media/')){
+    const bucket=deps.recalledMedia??null,keys=[...url.searchParams.keys()].sort().join(',');
+    try{
+      if(request.method==='GET'&&sub==='/question-media/list'){
+        if(keys!=='lane,position,questionId,role,versionRef'||!/^[0-5]$/.test(url.searchParams.get('position')??''))fail(400,'private_media_invalid');
+        const x=Object.fromEntries(url.searchParams);x.position=Number(x.position);
+        return respond(200,await listPrivateMediaCandidates(db,bucket,x));
+      }
+      if(request.method==='GET'&&sub==='/question-media/bytes'){
+        if(keys!=='candidateId,side')fail(400,'private_media_invalid');
+        const data=await readPrivateMediaBytes(db,bucket,url.searchParams.get('candidateId'),url.searchParams.get('side'));
+        const h=new Headers(respond(200,{}).headers);h.set('Content-Type',data.mime);h.set('Cache-Control','private, no-store');h.set('X-Content-Type-Options','nosniff');
+        return new Response(data.bytes,{status:200,headers:h});
+      }
+      if(request.method==='POST'&&!url.search&&sub==='/question-media/stage'){
+        const body=await boundedMediaJson(request,4*Math.ceil(MAX_IMAGE_BYTES/3)+8192);
+        if(Object.keys(body).sort().join(',')!=='bytesBase64,input'||typeof body.bytesBase64!=='string'||body.bytesBase64.length>4*Math.ceil(MAX_IMAGE_BYTES/3)||body.bytesBase64.length<4||body.bytesBase64.length%4!==0||!/^[A-Za-z0-9+/]*={0,2}$/.test(body.bytesBase64))fail(400,'private_media_invalid');
+        let bytes;try{const binary=atob(body.bytesBase64);if(btoa(binary)!==body.bytesBase64)fail(400,'private_media_invalid');bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));}catch{fail(400,'private_media_invalid');}
+        return respond(200,await stagePrivateMedia(db,bucket,body.input,bytes,actor,now));
+      }
+      if(request.method==='POST'&&!url.search&&sub==='/question-media/decision')return respond(200,await recordPrivateMediaDecision(db,bucket,await jsonBody(request,8192),actor,now));
+      fail(404,'route_not_found');
+    }catch(e){if(e instanceof PrivateMediaError||e instanceof PrivateEditorError)fail(e.status,e.code);if(e instanceof OwnerError)throw e;fail(503,'private_media_unavailable');}
+  }
+  // Binary owner-only media uses the same Admin/MFA gate and CORS as the JSON routes.
+  if(sub==='/held-review/owner-media'||sub==='/question-editor/preview-media'){
+    if(request.method!=='GET')fail(405,'method_not_allowed');
+    try{
+      const data=await (sub==='/held-review/owner-media'?ownerHeldMedia:ownerPreviewMedia)(db,url,deps.recalledMedia);
+      const headers=new Headers(respond(200,{}).headers);
+      headers.set('Content-Type',data.mime);headers.set('Cache-Control','private, no-store');headers.set('X-Content-Type-Options','nosniff');
+      return new Response(data.bytes,{status:200,headers});
+    }catch(e){if(e instanceof HeldReviewError||e instanceof PrivateEditorError)fail(e.status,e.code);if(e instanceof OwnerError)throw e;fail(503,'owner_media_unavailable');}
+  }
   // Unified editor is a private owner route. No publication or learner write.
   if(sub==='/question-editor'||sub==='/question-editor/visibility'||sub==='/question-editor/preview'||sub==='/question-editor/preview/visibility'){
     try{
