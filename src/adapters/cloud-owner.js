@@ -1,3 +1,4 @@
+import {MAX_IMAGE_BYTES} from '../domain/recalled-images.js';
 export class CloudOwnerError extends Error {
   constructor(status, code, body = null) {
     super(code);
@@ -23,12 +24,13 @@ export function createCloudOwner({ projectUrl, apiUrl = projectUrl, publishableK
   if (typeof publishableKey !== 'string' || !publishableKey.startsWith('sb_publishable_')) throw new Error('invalid_publishable_key');
   if (!auth || typeof auth.getSession !== 'function') throw new Error('invalid_auth');
 
-  async function request(path, { method = 'GET', body, retry = true, fn = 'owner-api' } = {}) {
+  async function request(path, { method = 'GET', body, retry = true, fn = 'owner-api', binary = false } = {}) {
     const session = await auth.getSession();
     if (!session?.accessToken) throw new CloudOwnerError(401, 'not_authenticated');
 
     const response = await fetchFn(`${base}/functions/v1/${fn}${path}`, {
       method,
+      ...(binary?{cache:'no-store',redirect:'error'}:{}),
       headers: {
         apikey: publishableKey,
         Authorization: `Bearer ${session.accessToken}`,
@@ -40,10 +42,15 @@ export function createCloudOwner({ projectUrl, apiUrl = projectUrl, publishableK
     if (response.status === 401 && retry) {
       const refreshed = await auth.getSession({ forceRefresh: true });
       if (refreshed?.accessToken && refreshed.accessToken !== session.accessToken) {
-        return request(path, { method, body, retry: false, fn });
+        return request(path, { method, body, retry: false, fn, binary });
       }
     }
 
+    if(binary&&response.ok){
+      if(!/^image\/(png|jpeg|webp|gif)$/.test(response.headers.get('content-type')??''))throw new CloudOwnerError(409,'owner_media_unavailable');
+      const blob=await response.blob();if(!blob.size||blob.size>MAX_IMAGE_BYTES)throw new CloudOwnerError(409,'owner_media_unavailable');
+      return blob;
+    }
     let payload = null;
     try { payload = await response.json(); } catch {}
     if (!response.ok) throw new CloudOwnerError(response.status, payload?.error || 'owner_request_failed', payload);
@@ -68,6 +75,7 @@ export function createCloudOwner({ projectUrl, apiUrl = projectUrl, publishableK
     promoteRecalled() { return request('/nmc-preview/recalled-questions/promote', { method: 'POST', body: {} }); },
     recalledReleaseHistory(after=null) { return request('/nmc-preview/recalled-questions/release-history'+(after===null?'':'?after='+encodeURIComponent(after))); },
     recalledReleaseQueue() { return request('/nmc-preview/recalled-questions/release-queue'); },
+    recalledReviewerImage(questionVersionId,role,position) { return request('/nmc-preview/question-editor/preview-media?'+new URLSearchParams({questionVersionId,role,position}),{binary:true}); },
     recalledReviewer(questionVersionId) { return request('/nmc-preview/recalled-questions/reviewer?questionVersionId=' + encodeURIComponent(questionVersionId)); },
     // ADR-249: Founding Reviewers.
     recalledReviewers() { return request('/nmc-preview/recalled-reviewers'); },

@@ -263,17 +263,27 @@ export function heldAssignDialog(state) {
 
 const historyLanes={study:'Admin preview',held:'Recalled private drafts',original:'Medretica originals'};
 const reviewWords={agrees:'Matched proposed key',guessed:'Matched while guessing',reviewer_wrong:'Reviewer corrected own answer',key_wrong:'Key concern',unsure:'Uncertain',cannot_verify:'Cannot verify',no_concern:'No concern recorded',concern:'Concern recorded'};
+function inspectedHistoryMarkup(q){
+ const images=role=>(q.media??[]).filter(x=>x.role===role).map(x=>{
+   const label=(role==='prompt'?'Question':'Explanation')+' image '+(x.position+1);
+   return '<figure class="rv-history-media"><figcaption>'+e(label)+'</figcaption>'+
+     (typeof x.url==='string'&&x.url.startsWith('blob:')?'<img src="'+e(x.url)+'" alt="'+e(label)+'"><p class="muted" hidden data-rv-image-error>Image unavailable or undecodable. Keep on hold.</p>':'<p class="muted">Image unavailable or version cannot be verified. Keep on hold.</p>')+'</figure>';
+ }).join('');
+ return '<div class="state-block" tabindex="-1" data-rv-inspected><h4>Exact reviewed version</h4><p class="muted">'+e(q.questionVersionId)+'</p><p>'+e(q.stem)+'</p>'+images('prompt')+
+   '<ol>'+q.options.map(x=>'<li>'+e(x.text)+'</li>').join('')+'</ol><h4>Proposed answer: '+e(q.answerOptionId??'Unknown')+'</h4><h4>Explanation</h4><p>'+e(q.explanation||'No explanation recorded.')+'</p>'+images('explanation')+
+   '<p class="muted">Private inspection only. Current registered bytes are not proof of historical image authority or medical approval.</p></div>';
+}
 export function reviewHistoryMarkup(h,reviewers){
  if(!h)return '';
  const who=reviewers.find(r=>r.userId===h.userId);
  const laneButtons=Object.entries(historyLanes).map(([id,label])=>'<button type="button" class="secondary" data-rv-history-lane="'+id+'" aria-pressed="'+(h.lane===id)+'">'+e(label)+'</button>').join(' ');
  const entries=(h.items??[]).map(x=>{
    const href=h.lane==='original'?'/web/held-review.html?'+new URLSearchParams({original:'1',importId:x.importId,questionId:x.questionId}):h.lane==='held'?'/web/held-review.html?'+new URLSearchParams({questionId:x.questionId}):null;
-   return '<li><details><summary><strong>'+e(reviewWords[x.decision]??'Review recorded')+'</strong> · '+e(x.subject||'Unclassified')+(x.withdrawn?' · Withdrawn (historical)':'')+'<br>'+e(x.stem||x.questionId)+'</summary><p class="muted">'+e(x.questionId)+' · receipt '+e(x.assignmentId)+' · '+e(x.recordedAt)+'</p><p class="muted">Reviewed version: '+e(x.versionRef)+'</p>'+(x.note?'<p>'+e(x.note)+'</p>':'')+(x.evidence?'<p>Reference: '+e(x.evidence)+'</p>':'')+(href?'<a class="secondary" href="'+e(href)+'">Open current question review desk →</a>':'<button type="button" class="secondary" data-rv-history-inspect="'+e(x.versionRef)+'">Inspect reviewed question version →</button> <a class="secondary" href="'+e('/web/held-review.html?'+new URLSearchParams({preview:'1',questionVersionId:x.versionRef}))+'">Edit new version →</a>')+'</details></li>';
+   return '<li><details'+(h.inspectVersion===x.versionRef||h.inspected?.questionVersionId===x.versionRef?' open':'')+'><summary><strong>'+e(reviewWords[x.decision]??'Review recorded')+'</strong> · '+e(x.subject||'Unclassified')+(x.withdrawn?' · Withdrawn (historical)':'')+'<br>'+e(x.stem||x.questionId)+'</summary><p class="muted">'+e(x.questionId)+' · receipt '+e(x.assignmentId)+' · '+e(x.recordedAt)+'</p><p class="muted">Reviewed version: '+e(x.versionRef)+'</p>'+(x.note?'<p>'+e(x.note)+'</p>':'')+(x.evidence?'<p>Reference: '+e(x.evidence)+'</p>':'')+(href?'<a class="secondary" href="'+e(href)+'">Open current question review desk →</a>':'<button type="button" class="secondary" data-rv-history-inspect="'+e(x.versionRef)+'">Inspect reviewed question version →</button> <a class="secondary" href="'+e('/web/held-review.html?'+new URLSearchParams({preview:'1',questionVersionId:x.versionRef}))+'">Edit new version →</a>')+(h.inspected?.questionVersionId===x.versionRef?inspectedHistoryMarkup(h.inspected):'')+'</details></li>';
  }).join('');
  return '<section class="rv-manage" aria-labelledby="rv-history-title"><div class="section-heading"><h3 id="rv-history-title" tabindex="-1">Reviewed questions: '+e(who?.displayName??'Reviewer')+'</h3><button type="button" class="secondary" data-rv-history-close>Close</button></div><p class="muted">Saved review receipts, including withdrawn historical evidence; the roster count uses reported completion statistics. Not medical approval or learner release.</p><div class="rv-actions" role="group" aria-label="Question collection">'+laneButtons+'</div>'+
  (h.loading?'<p role="status">Loading reviewed questions…</p>':h.error?'<p role="alert">Could not verify review history. <button type="button" class="secondary" data-rv-history-retry>Retry</button></p>':entries?'<ul class="rv-list">'+entries+'</ul>':'<p>No completed review receipts in this collection.</p>')+
- (h.inspectLoading?'<p role="status">Loading exact reviewed version…</p>':h.inspectError?'<p role="alert">Exact version could not be verified.</p>':h.inspected?'<div class="state-block"><h4>Exact reviewed version</h4><p class="muted">'+e(h.inspected.questionVersionId)+'</p><p>'+e(h.inspected.stem)+'</p><ol>'+h.inspected.options.map(x=>'<li>'+e(x.text)+'</li>').join('')+'</ol><p class="muted">Historical question content. Not approval.</p></div>':'')+
+ (h.inspectLoading?'<p role="status">Loading exact reviewed version…</p>':h.inspectError?'<p role="alert">Exact version could not be verified.</p>':'')+
  (h.next&&!h.loading&&!h.error?'<button type="button" class="secondary" data-rv-history-more>More reviewed questions →</button>':'')+'</section>';
 }
 
@@ -329,9 +339,11 @@ async function copy(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
 }
 
-export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview, changeAssignment = null, categories = null, openAssignments = null, reviewHistory = null, inspectReviewVersion = null, changeAssignments = null, cancelInvite = null, heldReviewers = null, heldAssignPreview = null, heldAssignAllChunk = null, compact=false }) {
+export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview, changeAssignment = null, categories = null, openAssignments = null, reviewHistory = null, inspectReviewVersion = null, inspectReviewImage = null, changeAssignments = null, cancelInvite = null, heldReviewers = null, heldAssignPreview = null, heldAssignAllChunk = null, compact=false }) {
   let state = { reviewers: null, overview: null, invites: [], message: '', busy: false, preview: null, dueDays: 7, addOpen: false, addError: '', addNotFound: false, draft: {}, copyFallback: '', filter: {}, categories: null, manage: null, history:null, compact, view: compact?'reviewers':'queue', queue: 'needs', overdueItem: null, assignOpen: false, spotOpen: null,
     held: { open: false, reviewers: [], reviewerId: '', subject: '', dueDays: 7, authorise: false, preview: null, previewKey: '', busy: false, message: '', totals: null, skipped: [], resumeAfter: '' } };
+  const historyMediaUrls=new Set();
+  const clearHistoryMedia=()=>{for(const url of historyMediaUrls)URL.revokeObjectURL(url);historyMediaUrls.clear();};
   let assignmentRevision = 0, assignmentOpener = null, disposed = false, rosterEpoch = 0, manageEpoch = 0, historyEpoch=0;
   const invalidate = () => { assignmentRevision += 1; state.preview = null; };
   const clearPreviewControls = () => {
@@ -344,7 +356,7 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
   if (categories) categories().then((c) => { if (!disposed) { state.categories = c; render(); } }, () => {});
   async function openManage(userId) {
     if (state.busy || !openAssignments) return;
-    historyEpoch++;state.history=null;
+    historyEpoch++;clearHistoryMedia();state.history=null;
     const gen = ++manageEpoch;
     state.manage = { userId, items: null, selected: [], subject: '', image: '' };
     render(() => root.querySelector('.rv-manage [role="status"]'));
@@ -363,6 +375,7 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
   async function openHistory(userId,lane='original',after=''){
     if(!reviewHistory||disposed)return;
     manageEpoch++;state.manage=null;
+    clearHistoryMedia();
     const gen=++historyEpoch,prior=after?state.history?.items??[]:[];
     state.history={userId,lane,items:prior,loading:true,next:null,error:false};
     render(()=>root.querySelector('#rv-history-title'));
@@ -388,6 +401,10 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     const scroll = root.querySelector('[data-rv-assign-dialog]')?.scrollTop || 0;
     const openDetails = Array.from(root.querySelectorAll?.('.rv-card-details[open]') ?? []).map((node) => node.closest('[data-reviewer]')?.getAttribute('data-reviewer'));
     root.innerHTML = reviewersAdminMarkup(state);
+    for(const img of root.querySelectorAll?.('.rv-history-media img')??[]){
+      const bad=()=>{img.hidden=true;const notice=img.nextElementSibling;if(notice)notice.hidden=false;};
+      img.addEventListener('error',bad,{once:true});if(img.complete&&img.naturalWidth===0)bad();
+    }
     for (const id of openDetails) {
       const details = findControl('data-reviewer', id)?.querySelector('.rv-card-details');
       if (details) details.open = true;
@@ -624,19 +641,27 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
       const lane=r?.stats?.original?.assessed?'original':r?.stats?.held?.assessed?'held':(r?.stats?.study?.matched||r?.stats?.study?.assessed)?'study':'original';
       return openHistory(id,lane);
     }
-    if(ev.target.closest('[data-rv-history-close]')){const id=state.history?.userId;historyEpoch++;state.history=null;return render(()=>findControl('data-rv-history',id));}
+    if(ev.target.closest('[data-rv-history-close]')){const id=state.history?.userId;historyEpoch++;clearHistoryMedia();state.history=null;return render(()=>findControl('data-rv-history',id));}
     const hl=ev.target.closest('[data-rv-history-lane]');if(hl&&state.history)return openHistory(state.history.userId,hl.getAttribute('data-rv-history-lane'));
     if(ev.target.closest('[data-rv-history-more]')&&state.history?.next&&!state.history.loading)return openHistory(state.history.userId,state.history.lane,state.history.next);
     if(ev.target.closest('[data-rv-history-retry]')&&state.history)return openHistory(state.history.userId,state.history.lane);
     const hi=ev.target.closest('[data-rv-history-inspect]');
     if(hi&&inspectReviewVersion&&state.history?.lane==='study'){
       const qv=hi.getAttribute('data-rv-history-inspect');if(!state.history.items.some(x=>x.versionRef===qv))return;
-      const gen=++historyEpoch;state.history={...state.history,inspectLoading:true,inspected:null,inspectError:false};render();
+      clearHistoryMedia();const gen=++historyEpoch;state.history={...state.history,inspectVersion:qv,inspectLoading:true,inspected:null,inspectError:false};render();
       try{const v=await inspectReviewVersion(qv);if(disposed||gen!==historyEpoch)return;
         if(v?.contractId!=='admin-reviewer-question-v1'||v.questionVersionId!==qv||typeof v.stem!=='string'||!Array.isArray(v.options))throw Error('Version mismatch');
-        state.history={...state.history,inspected:{questionVersionId:v.questionVersionId,stem:v.stem,options:v.options.map(x=>({text:x.text}))},inspectLoading:false};
+        const slots=Array.isArray(v.images)?v.images:[];
+        if(slots.length>12||slots.some(i=>!['prompt','explanation'].includes(i.role)||!Number.isInteger(i.position)||i.position<0||i.position>5)||new Set(slots.map(i=>i.role+':'+i.position)).size!==slots.length)throw Error('Invalid image slots');
+        const media=await Promise.all(slots.map(async i=>{
+          let url=null;
+          try{if(inspectReviewImage){const blob=await inspectReviewImage(qv,i.role,i.position);if(!disposed&&gen===historyEpoch){url=URL.createObjectURL(blob);historyMediaUrls.add(url);}}}catch{}
+          return {role:i.role,position:i.position,url};
+        }));
+        if(disposed||gen!==historyEpoch)return;
+        state.history={...state.history,inspected:{questionVersionId:v.questionVersionId,stem:v.stem,options:v.options.map(x=>({text:x.text})),answerOptionId:v.answerOptionId,explanation:v.explanation,media:media.sort((a,b)=>a.position-b.position)},inspectLoading:false};
       }catch{if(disposed||gen!==historyEpoch)return;state.history={...state.history,inspectLoading:false,inspectError:true};}
-      render();return;
+      render(()=>root.querySelector('[data-rv-inspected]'));root.querySelector('[data-rv-inspected]')?.scrollIntoView?.({block:'nearest'});return;
     }
     const mg = ev.target.closest('[data-rv-manage]');
     if (mg && openAssignments) return openManage(mg.getAttribute('data-rv-manage'));
@@ -775,5 +800,5 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
       openHeld();
     }
   } catch {}
-  return () => { disposed = true; rosterEpoch += 1; manageEpoch += 1; root.removeEventListener('cancel', cancel, true); root.removeEventListener('click', click); root.removeEventListener('submit', submit); root.removeEventListener('keydown', keydown); root.removeEventListener('change', change); root.removeEventListener('input', input); root.removeEventListener('toggle', toggle, true); };
+  return () => { disposed = true; clearHistoryMedia(); rosterEpoch += 1; manageEpoch += 1; root.removeEventListener('cancel', cancel, true); root.removeEventListener('click', click); root.removeEventListener('submit', submit); root.removeEventListener('keydown', keydown); root.removeEventListener('change', change); root.removeEventListener('input', input); root.removeEventListener('toggle', toggle, true); };
 }
