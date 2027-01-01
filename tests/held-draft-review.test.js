@@ -151,3 +151,22 @@ test('unified bank read projection preserves legacy and supports exact ID, summa
  assert.equal((await heldOwnerList(db,url('?view=bank&state=concern'))).items.length,0);
  assert.equal((await heldOwnerList(db,url())).contractId,'held-owner-list-v1');
 });
+
+test('owner inspection pins current draft revision and role/position, verifies bytes, never mutates authority',async()=>{
+ const {ownerHeldMedia}=await import('../src/adapters/d1-held-review.js');
+ const db=fixture(true);const d=await heldOwnerDetail(db,url('?id='+id));const original=db.raw.prepare('SELECT * FROM content_recalled_question_images').all();
+ const fake={get:async()=>({size:bytes.length,arrayBuffer:async()=>bytes.buffer})};
+ const m=await ownerHeldMedia(db,url('?id='+id+'&digest='+d.currentDigest+'&role=prompt&position=0'),fake);
+ assert.deepEqual(m.bytes,bytes);
+ await assert.rejects(ownerHeldMedia(db,url('?id='+id+'&digest='+d.currentDigest+'&role=prompt&position=1'),fake));
+ await assert.rejects(ownerHeldMedia(db,url('?id='+id+'&digest='+'0'.repeat(64)+'&role=prompt&position=0'),fake));
+ await assert.rejects(ownerHeldMedia(db,url('?id='+id+'&digest='+d.currentDigest+'&role=prompt&position=0&path='+encodeURIComponent(exp)),fake));
+ await assert.rejects(ownerHeldMedia(db,url('?id='+id+'&digest='+d.currentDigest+'&role=prompt&position=0'),{get:async()=>({size:bytes.length,arrayBuffer:async()=>Uint8Array.from([...bytes.slice(0,8),2]).buffer})}));
+ assert.deepEqual(db.raw.prepare('SELECT * FROM content_recalled_question_images').all(),original);
+ // Simulate a concurrent metadata change after the byte fetch; the old response cannot be served.
+ const racing={get:async()=>({size:bytes.length,arrayBuffer:async()=>{
+  db.raw.prepare('UPDATE content_recalled_question_images SET content_sha256=? WHERE asset_path=?').run('b'.repeat(64),path);
+  return bytes.buffer;
+ }})};
+ await assert.rejects(ownerHeldMedia(db,url('?id='+id+'&digest='+d.currentDigest+'&role=prompt&position=0'),racing));
+});

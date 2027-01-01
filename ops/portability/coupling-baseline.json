@@ -162,6 +162,9 @@
   "cloudflare/d1-content/0027_private_question_revisions.sql": [
     "cloudflare"
   ],
+  "cloudflare/d1-content/0028_private_media_revisions.sql": [
+    "cloudflare"
+  ],
   "cloudflare/d1-content/worker-checks.json": [
     "cloudflare",
     "supabase"

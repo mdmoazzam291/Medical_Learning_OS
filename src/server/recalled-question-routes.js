@@ -1,7 +1,7 @@
 // ADR-199: Admin-only recalled PYQ pilot. Upload checked question documents; list by subject; read one.
 // Nothing here reaches learners or the published catalogue.
 import { validateRecalledQuestion, RecalledQuestionError } from '../domain/recalled-question.js';
-import { readRecalledDraftPractice, promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck, releaseRecalledQuestions, undoRecalledRelease, recalledReleaseQueue, setExplanationClearance, readReviewerQuestion } from '../adapters/d1-recalled-release.js';
+import { readRecalledDraftPractice, promoteRecalledQuestions, RecalledReleaseError, editRecalledQuestion, recalledHistory, setRecalledCheck, releaseRecalledQuestions, undoRecalledRelease, recalledReleaseQueue, recalledReleaseHistory, setExplanationClearance, readReviewerQuestion } from '../adapters/d1-recalled-release.js';
 import { setImageFlag, imageFlagged, flaggedImagePaths, RecalledImageFlagError } from '../adapters/d1-recalled-image-flags.js';
 import { listReviewers, reviewOverview, setReviewer, assignForReview, changeAssignment, changeAssignments, openAssignments, recalledCategories, keepKey, RecalledReviewError, DEFAULT_DUE_DAYS, listInvites, inviteReviewer, cancelInvite, closeInviteAsLinked, resolveInvites } from '../adapters/d1-recalled-review.js';
 import { reviewerSubmissions } from '../adapters/d1-reviewer-submissions.js';
@@ -87,6 +87,21 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
     // ADR-206: it may be replaced once the owner has flagged it "needs replacing" and no released version shows it.
     let inUse, replacing = null;
     try {
+      // Preserve bytes referenced by any historic assigned review. A reviewed
+      // image correction must use a new immutable private candidate, not this legacy writer.
+      const registered=await db.prepare('SELECT content_sha256 sha FROM content_recalled_question_images WHERE asset_path=?').bind(assetPath).first();
+      if(registered&&registered.sha!==sha){
+        const immutableMedia=await db.prepare("SELECT 1 ok FROM sqlite_master WHERE type='table' AND name='content_private_media_candidates'").first();
+        if(immutableMedia)fail(409,'recalled_image_version_required');
+        const previewReview=await db.prepare(`SELECT 1 ok FROM catalog_question_recalled_images c
+          JOIN recalled_review_assignments a ON a.question_version_id=c.question_version_id
+          WHERE c.asset_path=? LIMIT 1`).bind(assetPath).first();
+        const hasHeld=await db.prepare("SELECT 1 ok FROM sqlite_master WHERE type='table' AND name='recalled_held_review_assignments'").first();
+        const heldReview=hasHeld&&await db.prepare(`SELECT 1 ok FROM recalled_held_review_assignments a,json_each(a.media) m
+          WHERE json_extract(m.value,'$.path')=? LIMIT 1`).bind(assetPath).first();
+        if(previewReview||heldReview)fail(409,'recalled_reviewed_image_version_required');
+      }
+
       inUse = await db.prepare(`SELECT i.content_sha256 sha FROM content_recalled_question_images i WHERE i.asset_path = ?
         AND EXISTS (SELECT 1 FROM catalog_question_recalled_images c WHERE c.asset_path = i.asset_path)`).bind(assetPath).first();
       if (inUse && inUse.sha !== sha) {
@@ -159,6 +174,11 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
     }
   }
   // ADR-204: release tray. Release needs the owner's check on that exact version; undo within 10 minutes.
+  if(sub==='/recalled-questions/release-history'&&request.method==='GET'){
+    const keys=[...url.searchParams.keys()],after=url.searchParams.get('after');
+    if(keys.length>1||(keys.length===1&&(keys[0]!=='after'||!/^[1-9][0-9]*$/.test(after)||!Number.isSafeInteger(Number(after)))))fail(400,'recalled_release_invalid');
+    try{return respond(200,await recalledReleaseHistory(db,after===null?null:Number(after)));}catch(e){if(e?.status)throw e;fail(503,'recalled_release_unavailable');}
+  }
   if (sub === '/recalled-questions/release-queue' && request.method === 'GET') {
     if (url.search) fail(400, 'query_not_supported');
     try { return respond(200, await recalledReleaseQueue(db, { now })); } catch (e) { if (e?.status) throw e; fail(503, 'recalled_release_unavailable'); }

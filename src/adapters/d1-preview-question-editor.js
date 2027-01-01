@@ -1,4 +1,5 @@
 // Reuse the approved Admin-preview edit path; no promotion or learner publication.
+import {verifiedOwnerMedia} from './d1-owner-question-media.js';
 import {editRecalledQuestion,readReviewerQuestion,recalledHistory} from './d1-recalled-release.js';
 import {PrivateEditorError,hasPrivateRevisions} from './d1-private-question-editor.js';
 import {sha256Hex} from '../domain/pg-jsonb.js';
@@ -35,4 +36,17 @@ export async function setPreviewCreditVisibility(db,x,actor,now){
  SELECT 'preview',?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM catalog_questions q WHERE q.question_version_id=? AND q.status='admin_preview' AND q.version=(SELECT max(version) FROM catalog_questions WHERE question_id=q.question_id))`).bind(x.questionId,x.baseDigest,x.showReviewerName?1:0,actor,x.requestId,requestDigest,now.toISOString(),x.baseDigest).run();
  if(r.meta?.changes!==1)fail(409,'stale_version');
  return preview(db,x.baseDigest);
+}
+
+
+// Only the current Admin-preview version. No historic or arbitrary asset path access.
+export async function ownerPreviewMedia(db,url,bucket){
+ const key=[...url.searchParams.keys()].sort().join(',');
+ const id=url.searchParams.get('questionVersionId'),role=url.searchParams.get('role'),pos=url.searchParams.get('position');
+ if(key!=='position,questionVersionId,role'||!VERSION.test(id??'')||!['prompt','explanation'].includes(role)||!/^[0-5]$/.test(pos??''))fail(400,'invalid_version');
+ return verifiedOwnerMedia({bucket,stale:()=>fail(409,'image_changed_or_missing'),unavailable:()=>fail(503,'media_unavailable'),resolve:async()=>{
+  const q=await one(db,`SELECT question_version_id,question_id,version,status FROM catalog_questions WHERE question_version_id=? AND status='admin_preview' AND version=(SELECT max(v.version) FROM catalog_questions v WHERE v.question_id=catalog_questions.question_id)`,id);
+  if(!q)fail(409,'stale_or_ineligible');
+  return one(db,`SELECT c.asset_path path,r.object_key key,r.content_sha256 sha,r.byte_size size,r.mime_type mime FROM catalog_question_recalled_images c JOIN content_recalled_question_images r ON r.asset_path=c.asset_path WHERE c.question_version_id=? AND c.role=? AND c.position=?`,id,role,Number(pos));
+ }});
 }

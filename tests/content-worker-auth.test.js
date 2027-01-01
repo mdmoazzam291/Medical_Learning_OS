@@ -142,6 +142,12 @@ test('held owner routes require real Admin authentication, including enrolled MF
   assert.equal((await owner('list',null,null)).status,401);
   assert.equal((await owner('list',null,OTHER)).status,403);
   assert.equal((await owner('list',null,ADMIN,'aal1')).status,403);
+  const mediaPath='owner-media?id='+id+'&digest='+'a'.repeat(64)+'&role=prompt&position=0';
+  assert.equal((await owner(mediaPath,null,null)).status,401);
+  assert.equal((await owner(mediaPath,null,OTHER)).status,403);
+  assert.equal((await owner(mediaPath,null,ADMIN,'aal1')).status,403);
+  assert.equal((await owner(mediaPath,null,ADMIN)).status,409);
+
   const list = await owner('list',null,ADMIN);
   assert.equal(list.status,200);
   assert.equal(list.headers.get('cache-control'),'no-store');
@@ -258,4 +264,22 @@ test('unified private editor is behind real signed Admin/MFA authority and never
  const req={lane:'held',questionId:id,importId:null,baseDigest:v.digest,changes:{stem:'New synthetic wording'},reason:'Change synthetic wording',requestId:'fixture-request',confirmPrivateUse:true,showReviewerName:false};
  assert.equal((await call(OTHER,'aal2',req)).status,403);
  const saved=await call(ADMIN,'aal2',req);assert.equal(saved.status,200);assert.equal((await saved.json()).publishesToLearners,false);
+});
+
+test('private media candidate routes enforce actual owner MFA and no schema bypass',async()=>{
+ const db=adminDb(),keyFor=jwksCache({supabaseUrl:SUPABASE,fetchImpl:fakeJwksFetch().fetchImpl}),origin='https://medretica.com';
+ const query='lane=held&questionId=UPYQ-000001&versionRef='+'a'.repeat(64)+'&role=prompt&position=0';
+ const call=async(actor,aal='aal2',suffix='/list?'+query,body=undefined)=>{
+  const headers={'content-type':'application/json',origin};
+  if(actor)headers.authorization='Bearer '+await sign(claims({sub:actor,aal}));
+  return handleContentRequest(new Request('https://content.example/functions/v1/owner-api/nmc-preview/question-media'+suffix,{method:body===undefined?'GET':'POST',headers,body:body===undefined?undefined:JSON.stringify(body)}),
+    {db,keyFor,supabaseUrl:SUPABASE,strict:'true',allowedOrigins:allowedOriginSet(origin),now:()=>new Date(NOW*1000),identity:fakeIdentity({user:{id:actor,factors:[{id:'f1',status:'verified',factor_type:'totp'}]}})});
+ };
+ assert.equal((await call(null)).status,401);
+ assert.equal((await call(OTHER)).status,403);
+ assert.equal((await call(ADMIN,'aal1')).status,403);
+ const held=await call(ADMIN);assert.equal(held.status,503);
+ assert.equal((await held.json()).error,'private_media_migration_required');
+ assert.equal((await call(ADMIN,'aal2','/list?'+query+'&assetPath=arbitrary')).status,400);
+ assert.equal((await call(ADMIN,'aal2','/stage',{input:{},bytesBase64:'!'})).status,400);
 });

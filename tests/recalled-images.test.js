@@ -15,7 +15,7 @@ const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4]);
 const JPEG2 = new Uint8Array([0xff, 0xd8, 0xff, 0xe1, 9, 9, 9, 9]);
 const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0]);
 const PATH = 'assets/IMG-826b23d39e5683e8eac5.jpeg';
-const bucket = () => { const m = new Map(); return { m, async put(k, v, o) { m.set(k, { bytes: new Uint8Array(v), o }); }, async get(k) { const x = m.get(k); return x ? { body: x.bytes } : null; } }; };
+const bucket = () => { const m = new Map(); return { m, async put(k, v, o) { m.set(k, { bytes: new Uint8Array(v), o }); }, async get(k) { const x = m.get(k); return x ? { body: x.bytes, size:x.bytes.length, arrayBuffer:async()=>x.bytes.buffer } : null; } }; };
 
 test('ADR-201 rules: real image type must match the extension; paths are recalled assets', () => {
   assert.equal(sniffImageType(JPEG), 'image/jpeg'); assert.equal(sniffImageType(PNG), 'image/png'); assert.equal(sniffImageType(new Uint8Array([1, 2, 3])), null);
@@ -52,6 +52,14 @@ test('ADR-201 routes: upload, status, promote with images, guarded re-upload, si
   assert.deepEqual((await (await owner('POST', '/nmc-preview/recalled-questions/promote', {})).json()).promoted, [q.id]);
   assert.equal((await put(PATH, JPEG2)).status, 409, 'an image shown by a promoted question is not silently replaced');
   assert.equal((await put(PATH, JPEG)).status, 200, 'identical bytes may be uploaded again');
+  const ownerMedia=role=>owner('GET','/nmc-preview/question-editor/preview-media?'+new URLSearchParams({questionVersionId:q.id+'@1',role,position:'0'}));
+  const checkedMedia=await ownerMedia('prompt');
+  assert.equal(checkedMedia.status,200);
+  assert.equal(checkedMedia.headers.get('cache-control'),'private, no-store');
+  assert.deepEqual(new Uint8Array(await checkedMedia.arrayBuffer()),JPEG);
+  assert.equal((await ownerMedia('explanation')).status,409);
+  assert.equal((await owner('GET','/nmc-preview/question-editor/preview-media?questionVersionId='+q.id+'@1&role=prompt&position=0&path='+PATH)).status,400);
+
 
   // ADR-206: flag → release blocked → replacement allowed (records 'replaced', lifts the flag).
   const flag = (body) => owner('POST', '/nmc-preview/recalled-images/flag', body);
@@ -75,6 +83,10 @@ test('ADR-201 routes: upload, status, promote with images, guarded re-upload, si
   assert.equal(imageHeld.refused[0].reason,'image_version_authority_held');
   const imageQueue=await (await owner('GET','/nmc-preview/recalled-questions/release-queue')).json();
   assert.equal(imageQueue.ready.length,0);assert.equal(imageQueue.imageVersionHeld.length,1);
+  const replacedMedia=await ownerMedia('prompt');
+  assert.deepEqual(new Uint8Array(await replacedMedia.arrayBuffer()),JPEG2);
+  assert.equal(d1.raw.prepare("SELECT count(*) n FROM catalog_questions WHERE status='published'").get().n,0);
+
 
 
   const study = (user, query) => handleStudyRequest(new Request(`https://w.example/functions/v1/study-api/recalled-images?${query}`, { headers: { authorization: 'Bearer t' } }),

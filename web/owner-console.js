@@ -164,14 +164,20 @@ function dashboardMarkup(data) {
     </section>
 
     <section id="admin-questions" class="panel qb-shell" data-admin-panel="questions" hidden aria-label="Question Bank">
-      <nav class="qb-tabs" aria-label="Question Bank views"><a href="#admin-questions" data-qb-nav="browse">Browse</a><a href="#admin-reviewers" data-qb-nav="review">Review</a><a href="#admin-question-imports" data-qb-nav="imports">Imports</a></nav>
+      <nav class="qb-tabs" aria-label="Question Bank views"><a href="#admin-questions" data-qb-nav="browse">Browse</a><a href="#admin-reviewers" data-qb-nav="review">Review</a><a href="#admin-question-imports" data-qb-nav="imports">Imports</a><a href="#admin-question-release" data-qb-nav="release">Release</a></nav>
       <div id="qb-browse-panel">
         <div id="owner-question-bank" aria-label="Question inventory"></div>
-        <button type="button" class="secondary qb-advanced" data-qb-advanced aria-expanded="false">Admin preview, release &amp; advanced recalled tools</button>
+        <button type="button" class="secondary qb-advanced" data-qb-advanced aria-expanded="false">Admin preview &amp; advanced legacy recalled tools</button>
         <div id="qb-advanced-panel" hidden>
           <section id="owner-recalled-categories" class="concept-editor" aria-label="Recalled questions by subject"></section>
           <section id="owner-recalled-pilot" class="concept-editor" aria-label="Recalled questions pilot"></section>
         </div>
+      </div>
+      <div id="admin-question-release" hidden>
+        <div class="section-heading"><div><h2>Release Desk</h2><p>Inspect completed reviews and resolve blockers. Review evidence never publishes a question.</p></div></div>
+        <div id="owner-question-release" aria-label="Private review decision queue"></div>
+        <section id="owner-preview-release" class="concept-editor" aria-label="Existing preview release gate"></section>
+        <section id="owner-release-history" class="concept-editor" aria-label="Release event history"></section>
       </div>
       <div id="admin-question-imports" hidden>
         <section id="owner-question-intake" class="qb-intake" aria-label="Private question intake">
@@ -192,7 +198,7 @@ function dashboardMarkup(data) {
     </section>
 
     <section id="admin-reviewers" class="panel qb-shell" data-admin-panel="reviewers" hidden aria-label="Question Bank review">
-      <nav class="qb-tabs" aria-label="Question Bank views"><a href="#admin-questions" data-qb-nav="browse">Browse</a><a href="#admin-reviewers" data-qb-nav="review" aria-current="page">Review</a><a href="#admin-question-imports" data-qb-nav="imports">Imports</a></nav>
+      <nav class="qb-tabs" aria-label="Question Bank views"><a href="#admin-questions" data-qb-nav="browse">Browse</a><a href="#admin-reviewers" data-qb-nav="review" aria-current="page">Review</a><a href="#admin-question-imports" data-qb-nav="imports">Imports</a><a href="#admin-question-release" data-qb-nav="release">Release</a></nav>
       <div class="qb-review-tabs" role="group" aria-label="Review views"><button type="button" data-qb-review="queue" aria-pressed="true">Work queue</button><button type="button" data-qb-review="team" aria-pressed="false">Reviewer team &amp; tools</button></div>
       <div id="qb-review-queue"><div id="owner-question-work-queue" aria-label="Private review queue"></div></div>
       <div id="qb-review-team" hidden><section id="owner-reviewers" class="concept-editor" aria-label="Founding Reviewers"></section></div>
@@ -251,10 +257,10 @@ function mountQuestionNavigation(main) {
   const questions=main.querySelector('#admin-questions'),reviewers=main.querySelector('#admin-reviewers');
   if(!questions||!reviewers)return;
   const route=()=>{
-    const imports=location.hash==='#admin-question-imports';
-    questions.querySelector('#qb-browse-panel').hidden=imports;questions.querySelector('#admin-question-imports').hidden=!imports;
+    const imports=location.hash==='#admin-question-imports',release=location.hash==='#admin-question-release';
+    questions.querySelector('#qb-browse-panel').hidden=imports||release;questions.querySelector('#admin-question-imports').hidden=!imports;questions.querySelector('#admin-question-release').hidden=!release;
     for(const link of questions.querySelectorAll('[data-qb-nav]')){
-      if(link.dataset.qbNav===(imports?'imports':'browse'))link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+      if(link.dataset.qbNav===(release?'release':imports?'imports':'browse'))link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
     }
     if(location.hash==='#admin-reviewers'){try{if(sessionStorage.getItem('mlos-open-held-assign')==='1')reviewView('team');}catch{}}
   };

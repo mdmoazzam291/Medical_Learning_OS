@@ -59,5 +59,12 @@ test('ADR-204: release needs the owner check and confirmation; undo works for 10
   clock.at = new Date('2026-12-11T12:16:00.000Z');
   assert.equal((await call('POST', '/nmc-preview/recalled-questions/undo-release', { questionVersionId: v1 })).body.error, 'recalled_undo_expired');
   assert.equal((await call('GET', '/nmc-preview/recalled-questions/release-queue')).body.undoable.length, 0);
+  const history=(await call('GET','/nmc-preview/recalled-questions/release-history')).body;
+  assert.equal(history.contractId,'recalled-release-history-v1');
+  assert.deepEqual(history.items.map(x=>x.action),['released','released','undone','released']);
+  assert.equal(history.items.filter(x=>x.action==='undone').length,1);
+  assert.equal(history.next,null);
+  assert.equal((await call('GET','/nmc-preview/recalled-questions/release-history?after=wrong')).status,400);
+
   assert.throws(() => d1.raw.prepare('DELETE FROM content_recalled_question_release_events').run(), /append_only/);
 });
