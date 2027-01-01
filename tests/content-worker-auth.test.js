@@ -239,3 +239,23 @@ test('original draft review routes require Admin MFA and allow only assigned rev
  assert.equal(db.raw.prepare('SELECT status FROM content_library_imports').get().status,'draft');
  assert.equal(db.raw.prepare('SELECT count(*) n FROM catalog_questions').get().n,0);
 });
+
+test('unified private editor is behind real signed Admin/MFA authority and never returns public data',async()=>{
+ const {readFileSync}=await import('node:fs'),db=adminDb();
+ for(const file of ['0025_held_draft_reviews.sql','0026_original_draft_reviews.sql','0027_private_question_revisions.sql'])db.raw.exec(readFileSync('cloudflare/d1-content/'+file,'utf8'));
+ const id='UPYQ-000001',doc={format:'mlos-recalled-question-v1',id,subject:'Fictional',label:'Recalled',recalledIn:[{exam:'Synthetic',years:[2020]}],stem:'Fictional stem',options:[{id:'a',text:'A'},{id:'b',text:'B'}],answerKey:'a',explanation:'Synthetic',questionImages:[],explanationImages:[],completeness:'recovered_held',holdReason:'Fixture',concepts:[]};
+ db.raw.prepare('INSERT INTO content_recalled_question_drafts(question_id,subject,practice_eligible,document,source,staged_by) VALUES(?,?,0,?,?,?)').run(id,doc.subject,JSON.stringify(doc),'fixture',ADMIN);
+ const keyFor=jwksCache({supabaseUrl:SUPABASE,fetchImpl:fakeJwksFetch().fetchImpl}),deps={db,keyFor,supabaseUrl:SUPABASE,strict:'true',allowedOrigins:allowedOriginSet(''),now:()=>new Date(NOW*1000)};
+ const route='/functions/v1/owner-api/nmc-preview/question-editor';
+ const call=async(actor,aal='aal2',body=null)=>{
+  const headers={'content-type':'application/json'};if(actor)headers.authorization='Bearer '+await sign(claims({sub:actor,aal}));
+  return handleContentRequest(new Request('https://example.invalid'+route+(body?'':'?lane=held&questionId='+id),{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined}),{...deps,identity:fakeIdentity({user:{id:actor,factors:[{id:'f1',status:'verified',factor_type:'totp'}]}})});
+ };
+ for(const [actor,aal,expected] of [[null,'aal2',401],[OTHER,'aal2',403],[ADMIN,'aal1',403]]){
+  const x=await call(actor,aal);assert.equal(x.status,expected);assert.doesNotMatch(await x.text(),/Fictional stem|answerKey/);
+ }
+ const res=await call(ADMIN),v=await res.json();assert.equal(res.status,200);assert.equal(res.headers.get('cache-control'),'no-store');
+ const req={lane:'held',questionId:id,importId:null,baseDigest:v.digest,changes:{stem:'New synthetic wording'},reason:'Change synthetic wording',requestId:'fixture-request',confirmPrivateUse:true,showReviewerName:false};
+ assert.equal((await call(OTHER,'aal2',req)).status,403);
+ const saved=await call(ADMIN,'aal2',req);assert.equal(saved.status,200);assert.equal((await saved.json()).publishesToLearners,false);
+});

@@ -23,6 +23,9 @@ try{
   const reviewerId='11111111-1111-4111-8111-111111111111';
   const digest='a'.repeat(64),originalBatch={importId:'fictional-original-batch',digest,total:3};
   const originalRows=[{id:'fixture-q1',subject:'Anatomy, Physiology',stem:'Synthetic first draft',assigned:0,answered:0,reviewed:0,concerns:0,assignable:true},{id:'fixture-q2',subject:'Pathology',stem:'Synthetic assigned draft',assigned:2,answered:1,reviewed:1,concerns:1,assignable:true},{id:'fixture-q3',subject:'Physiology',stem:'Synthetic held draft',assigned:0,answered:0,reviewed:0,concerns:0,assignable:false}];
+  let editorVersion=1,editorName=true;
+  let editorQuestion={questionId:'fixture-q1',stem:'Synthetic first draft',options:[{optionId:'A',text:'One'},{optionId:'B',text:'Two'}],answerOptionId:'A',explanation:'Synthetic explanation',conceptLinks:[{conceptId:'fixture-concept',role:'primary'}],classification:{subjects:['physiology']}};
+  const editorRecord=()=>({contractId:'private-question-editor-v1',lane:'original',questionId:'fixture-q1',importId:originalBatch.importId,subject:'Physiology',version:editorVersion,digest:String(editorVersion).repeat(64),document:{question:editorQuestion,sources:[]},showReviewerName:editorName,privateOnly:true,publishesToLearners:false,history:[{version:1,digest:'1'.repeat(64),reason:'Frozen source'}]});
   const envelope=(contractId,extra)=>({contractId,privateOnly:true,publishesToLearners:false,...extra});
   await context.route(/^https:\/\/(iyapppmeieqhflnzslao\.supabase\.co|api\.medretica\.com)\//,async route=>{
    const req=route.request(),url=new URL(req.url()),path=url.pathname;const reply=(data,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(data)});
@@ -38,7 +41,7 @@ try{
     const subj=url.searchParams.get('subject'),state=url.searchParams.get('state'),search=url.searchParams.get('search');
     return reply({contractId:'held-owner-bank-list-v1',items:recalledRows.filter(x=>(!subj||x.subject===subj)&&(!search||x.id.includes(search)||x.stem.includes(search))&&(!state||state==='all'||state==='unassigned'&&!x.catalogued&&!x.assigned||state==='preview'&&x.catalogued)),next:null});
    }
-   if(path.endsWith('/held-review/reviewers'))return reply({contractId:'held-owner-reviewers-v1',items:[{id:reviewerId,name:'Synthetic reviewer'}]});
+   if(path.endsWith('/held-review/reviewers')||path.endsWith('/original-review/reviewers'))return reply({contractId:'held-owner-reviewers-v1',items:[{id:reviewerId,name:'Synthetic reviewer'}]});
    if(path.endsWith('/held-review/assign')||path.endsWith('/original-review/assign')){
     const b=req.postDataJSON(),isOriginal=path.endsWith('/original-review/assign');assert.equal(b.reviewerId,reviewerId);assert.equal(b.confirm,true);assert.equal(b.dueDays,7);
     assert.deepEqual(b.ids,[isOriginal?'fixture-q1':'UPYQ-000001']);
@@ -47,6 +50,9 @@ try{
     return reply(isOriginal?envelope('original-owner-assign-v1',{receipts}):{contractId:'held-owner-assign-v1',receipts});
    }
    if(path.endsWith('/original-review/batches')){originalReads++;return reply(envelope('original-owner-batches-v1',{items:[originalBatch],next:null}));}
+   if(path.endsWith('/question-editor')&&req.method()==='GET'){assert.equal(url.searchParams.get('lane'),'original');assert.equal(url.searchParams.get('questionId'),'fixture-q1');return reply(editorRecord());}
+   if(path.endsWith('/question-editor')&&req.method()==='POST'){const b=req.postDataJSON();assert.equal(b.baseDigest,String(editorVersion).repeat(64));assert.equal(b.confirmPrivateUse,true);assert.equal(b.showReviewerName,false);assert.deepEqual(b.changes,{stem:'Corrected synthetic stem'});editorQuestion={...editorQuestion,...b.changes};editorVersion++;editorName=false;return reply(editorRecord());}
+   if(path.endsWith('/original-review/detail'))return reply(envelope('original-owner-detail-v1',{id:'fixture-q1',subject:'Physiology',document:editorQuestion,sources:[],assignments:[{id:19,reviewer:'Synthetic reviewer',verdict:'concern',reviewEvidence:{note:'Fictional concern'},historical:editorVersion>1}],next:null}));
    if(path.endsWith('/original-review/list')){originalReads++;assert.equal(url.searchParams.get('importId'),originalBatch.importId);return reply(envelope('original-owner-list-v1',{importId:originalBatch.importId,digest,items:originalRows}));}
    if(path.endsWith('/recalled-reviewers/history')){assert.equal(req.method(),'GET');assert.equal(url.searchParams.get('reviewer'),reviewerId);const lane=url.searchParams.get('lane');return reply({contractId:'owner-reviewer-submissions-v1',reviewerId,lane,items:lane==='original'?[{assignmentId:19,questionId:'fixture-q1',versionRef:digest,importId:originalBatch.importId,subject:'Physiology',stem:'Synthetic reviewed draft',decision:'concern',recordedAt:'2027-01-01T00:00:00Z',note:'Synthetic reviewer concern',evidence:'Synthetic reference',withdrawn:false}]:[],next:null});}
    if(path.endsWith('/recalled-reviewers'))return reply({contractId:'recalled-reviewers-v3',reviewers:[{userId:reviewerId,displayName:'Synthetic reviewer',active:true,agreed:true,level:'L1',stats:{original:{assigned:1,answered:0,assessed:0,pending:1,overdue:0,concerns:0}}}],overview:{pipeline:{unassigned:0,waiting:0,reviewed:0,needsYou:0},overdue:[]},invites:[]});
@@ -127,6 +133,23 @@ try{
   assert.equal(await intake.getByRole('button',{name:'Stage private drafts'}).isEnabled(),true);
   assert.equal(writes.length,2);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
   console.log('Unified private questions browser passed:',name);
+  // Synthetic endpoint only; exercise the actual unified version editor at each viewport.
+  await page.goto(origin+'/web/held-review.html?original=1&importId='+encodeURIComponent(originalBatch.importId)+'&questionId=fixture-q1');
+  await page.getByRole('button',{name:'Edit new version',exact:true}).waitFor();
+  await page.getByRole('button',{name:'Edit new version',exact:true}).click();
+  const editor=page.locator('#review-root').getByRole('heading',{name:/Edit new version · fixture-q1 · V1/});await editor.waitFor();
+  const show=page.getByLabel('Show reviewer name on the new version, if eligible',{exact:true});assert.equal(await show.isChecked(),true);
+  await page.getByLabel('Question stem',{exact:true}).fill('Corrected synthetic stem');
+  await page.getByLabel('Reason for new version',{exact:true}).fill('Correct synthetic wording');
+  await show.uncheck();
+  await page.getByLabel('I authorise this private revision and confirm the material may be edited for private review',{exact:true}).check();
+  await page.getByRole('button',{name:'Save private new version',exact:true}).click();
+  await page.getByText('Corrected synthetic stem',{exact:true}).waitFor();
+  await page.getByText(/Historical version/).waitFor();
+  assert.equal(editorVersion,2);assert.equal(editorName,false);assert.equal(writes.length,3);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+  console.log('Unified question version editor browser passed:',name);
+
   await context.close();
  }
  assert.deepEqual(errors,[]);
