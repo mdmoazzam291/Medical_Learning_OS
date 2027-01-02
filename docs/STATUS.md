@@ -1,3 +1,6 @@
+# V4.2 local candidate — 2027-01-02
+Preview assignment pagination (503 fictional assignments traversed), transaction-time exact reviewer/current unanswered guard, closed/unagreed reviewer prompt-image check, safe private media/detail retry. Final tests 2,482 passing, 49 existing skips, zero failing; static/build/private-data checks passed. Browser executable unavailable; physical iOS pending. Post-V4 backup remains owner-held, no new backup or schema activity. Local only; see QBANK_V4_2_COMPLETION.md.
+
 # Question Bank V4.1 offline candidate — 2027-01-02 14:50 UTC
 Global original preview discovery in bounded pages, chronological owner reviewer receipts over all three lanes, private practice label clarification, and V4 restore schema guard. See QBANK_V4_1_COMPLETION.md. No live changes. Final local tests: 2471 passed, 49 existing skipped, zero failed; check and 257-file build passed. Fictional Chromium phone/tablet/desktop checks passed. Physical iOS and hosted CI pending.
 

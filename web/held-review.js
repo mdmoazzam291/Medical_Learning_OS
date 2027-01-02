@@ -436,11 +436,39 @@ async function review(){
     if(after)queue.append(button('First page',()=>page()));
     status.textContent='Private assignments only.';
   }
-  async function show(assignmentId){const token=++generation;clearImages();detail.replaceChildren();const d=await request('detail'+params({assignmentId}));if(token!==generation)return;if(d.assignmentId!==assignmentId||d.contractId!==(original?'original-reviewer-detail-v1':'held-reviewer-detail-v1'))throw Error('Receipt mismatch');await render(d,token);}
+  function holdAssignment(assignmentId,token,message) {
+    if(token!==generation)return;
+    clearImages();
+    const backToInbox=el('a','Return to my assignments');backToInbox.href=back.href;
+    const notice=details(message+' This assignment remains on hold. Existing review evidence is preserved.');
+    notice.setAttribute('role','alert');
+    detail.replaceChildren(el('h2','Private assignment on hold'),notice,button('Retry this assignment',async()=>{
+      if(token!==generation)return;
+      const retryToken=generation+1;
+      status.textContent='Retrying assignment…';
+      await show(assignmentId);
+      if(generation===retryToken&&status.textContent==='Retrying assignment…')status.textContent='Private assignment ready.';
+    }),backToInbox);
+    status.textContent=message+' Review is on hold; retry this assignment or return to your inbox.';
+  }
+  async function show(assignmentId){
+    const token=++generation;clearImages();detail.replaceChildren();
+    let d;
+    try{d=await request('detail'+params({assignmentId}));if(token!==generation)return;
+      if(d.assignmentId!==assignmentId||d.contractId!==(original?'original-reviewer-detail-v1':'held-reviewer-detail-v1'))throw Error('Receipt mismatch');}
+    catch{holdAssignment(assignmentId,token,'Assignment unavailable.');return;}
+    await render(d,token);
+  }
   async function render(d,token){
     if(token!==generation)return;
     clearImages();detail.replaceChildren(el('h2',d.subject+' · '+d.questionId),details(d.stem));if(d.recheck)detail.append(el('p','Previously assigned question. This is a recheck.'));optionsView(d,detail);if(work){detail.firstElementChild.tabIndex=-1;detail.firstElementChild.focus();}
-    if(!await showMedia(d,detail,()=>token===generation))return;
+    try{
+      if(!await showMedia(d,detail,()=>token===generation))return;
+    }catch{
+      // No judgement on an incomplete stimulus; no automatic return or write.
+      holdAssignment(d.assignmentId,token,'Media unavailable.');
+      return;
+    }
     if(!d.answer){
       const choice=select([['','Cannot judge'],...d.options.map(o=>[o.id,o.id.toUpperCase()+'. '+o.text])]),confidence=select([['1','Low'],['2','Medium'],['3','High']]),note=el('textarea');note.maxLength=2000;
       detail.append(label('Your answer',choice),label('Confidence',confidence),label('Note (required if cannot judge)',note),button('Save blind answer',async()=>{
