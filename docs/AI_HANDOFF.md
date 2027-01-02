@@ -1,3 +1,6 @@
+## Admin watermark appearance only • 2027-01-02
+Branch ux/admin-sage-themes from 463bb054 (#701). The Question Bank intake panel has a collapsed pair of static light/dark illustration samples. The current label tracks the existing root appearance. No upload or permission reads, branding application, new preference, API, data writes or learner changes. Remaining watermark work deferred. Two targeted Node tests and JS syntax passed locally. Check appearance changes and wrapping on iPhone and iPad before release. No merge authorized.
+
 # Question Bank V3.5 independent candidate
 Based on local main snapshot 64e3b53 (#699). Use only independent.patch on this baseline. Recheck current main and CI before integration. No database migration, assignment changes, new owner receipts or publication changes. Includes a server read query for current preview submissions and the in-context editor, preview and practice UI. Roll back by reverting the isolated commit.
 Offline npm test 2446 passed, 49 skipped, 0 failed. npm run check and build:pages passed. Run mobile.py from dist-pages with Python Playwright and CHROME pointing at a Chromium binary. Mocked Chromium checks passed at 375, 820 and 1366 px. Physical devices and production untested. Original search remains limited to loaded batches.
