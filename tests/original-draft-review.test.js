@@ -121,3 +121,14 @@ test('reviewer team shows original private work separately from recalled totals'
  await review.originalWithdraw(db,{assignmentId:a,reason:'Fictional'},'test',now);
  stats=(await listReviewers(db,now)).reviewers.find(x=>x.userId===r).stats;assert.equal(stats.original.assigned,0);
 });
+
+test('original work returns only my current pending metadata',async()=>{
+ const {db,receipt}=await fixture();
+ const a=(await assign(db,receipt.digest)).receipts[0].assignmentId;
+ assert.deepEqual(await review.originalReviewerWork(db,r2),{pending:0});
+ assert.deepEqual(await review.originalReviewerWork(db,r),{pending:1,assignmentId:a,subject:'physiology',resume:false});
+ await review.originalAnswer(db,r,{assignmentId:a,optionId:'B',confidence:2,note:null},now);
+ assert.equal((await review.originalReviewerWork(db,r)).resume,true);
+ await review.originalVerdict(db,r,{assignmentId:a,verdict:'concern',note:'Fictional',evidence:'Fixture'},now);
+ assert.deepEqual(await review.originalReviewerWork(db,r),{pending:0});
+});

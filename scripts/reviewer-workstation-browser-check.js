@@ -93,7 +93,7 @@ try {
   assert.ok(placed.inPort && placed.overlap < 8, 'restored focus stays clear of the save bar ' + JSON.stringify(placed));
   await page.locator('text=Certain').click();
   await page.locator('[data-answer]').click();
-  await page.locator('text=Not saved: offline').waitFor();
+  await page.locator('text=Save unconfirmed. Check saved progress').waitFor();
   assert.equal(await page.locator('input[name="rv-option"][value="a"]').isChecked(), true, 'a failed save keeps the choice');
   assert.equal(await page.locator('[data-answer]').isDisabled(), false);
   await page.locator('[data-answer]').click();
@@ -112,7 +112,7 @@ try {
   await page.locator('[data-verdict]').click({ force: true });
   assert.equal(await page.evaluate(() => window.verdictCalls), 1, 'a second click during the save must not send again');
   await page.evaluate(() => window.releaseVerdict());
-  await page.locator('text=All done for now').waitFor();
+  await page.locator('text=No pending previews').waitFor();
   await page.getByRole('button', { name: 'History', exact: true }).click();
   await page.locator('text=Waiting fictional stem').waitFor();
   await page.locator('[data-history-outcome]').selectOption('waiting');

@@ -19,8 +19,8 @@ import { pgJsonbText, parsePgJson } from '../domain/pg-jsonb.js';
 import { quotaBucketForRoute } from '../domain/access-protection.js';
 import { reviewerMe, agree as reviewerAgree, reviewerQueue, reviewerHistory, reviewerReportTarget, cantJudge as reviewerCantJudge, rateExplanation as reviewerRate, setAway as reviewerAway, submitAnswer as reviewerAnswer, submitVerdict as reviewerVerdict, reviewerMayViewImage, claimInvite as reviewerClaimInvite, RecalledReviewError } from '../adapters/d1-recalled-review.js';
 import { embedWatermark, watermarkCode } from '../domain/content-watermark.js';
-import { originalReviewerList, originalReviewerDetail, originalAnswer, originalVerdict } from '../adapters/d1-original-review.js';
-import { HeldReviewError, heldReviewerList, heldReviewerDetail, heldAnswer, heldVerdict, heldMedia } from '../adapters/d1-held-review.js';
+import { originalReviewerWork, originalReviewerList, originalReviewerDetail, originalAnswer, originalVerdict } from '../adapters/d1-original-review.js';
+import { HeldReviewError, heldReviewerWork, heldReviewerList, heldReviewerDetail, heldAnswer, heldVerdict, heldMedia } from '../adapters/d1-held-review.js';
 import { buildSessionSummary } from '../../supabase/functions/study-api/_shared/session-summary.js';
 import { buildCanonicalPostAnswerTeaching } from '../../supabase/functions/study-api/_shared/post-answer-teaching.js';
 import { startSession, recordAttempt, advanceSession, cancelSession, requestQuota, featureEntitlements, featureAllowed, rebuildRevisionState,
@@ -1103,6 +1103,10 @@ export async function handleStudyRequest(request, deps) {
       };
       const marked = async data => ({ ...data, stem: embedWatermark(data.stem, await watermarkCode(learner, deps.watermarkSalt || 'medretica-watermark-v1')) });
       try {
+        if (request.method === 'GET' && path === reviewPrefix+'next' && !url.search) {
+          const work = await (originalReview ? originalReviewerWork : heldReviewerWork)(db, learner);
+          return respond(200, { contractId: 'reviewer-work-v1', lane: originalReview ? 'original' : 'held', ...work });
+        }
         if (request.method === 'GET' && path === reviewPrefix+'list') return respond(200, await (originalReview?originalReviewerList:heldReviewerList)(db, learner, url));
         if (request.method === 'GET' && path === reviewPrefix+'detail' && exact('assignmentId')) return respond(200, await marked(await (originalReview?originalReviewerDetail:heldReviewerDetail)(db, learner, id())));
         if (request.method === 'POST' && !url.search && path === reviewPrefix+'answer') return respond(200, await marked(await (originalReview?originalAnswer:heldAnswer)(db, learner, await jsonBody(request, 8192), now())));
@@ -1147,7 +1151,13 @@ export async function handleStudyRequest(request, deps) {
       const mark = async (items) => { const code = await watermarkCode(learner, deps.watermarkSalt || 'medretica-watermark-v1'); return items.map((x) => ({ ...x, stem: embedWatermark(x.stem, code) })); };
       if (request.method === 'GET' && path === '/reviewer/queue') {
         if (url.search) fail(400, 'query_not_supported');
-        return await reviewerCall(async () => { const q = await reviewerQueue(db, { userId: learner, now: now() }); return { ...q, items: await mark(q.items) }; });
+        return await reviewerCall(async () => {
+          const q = await reviewerQueue(db, { userId: learner, now: now() });
+          // Missing evidence is unknown, never an empty inbox. Keep other collections usable.
+          const held = await heldReviewerWork(db, learner).catch(() => null);
+          const original = await originalReviewerWork(db, learner).catch(() => null);
+          return { ...q, items: await mark(q.items), work: { held, original } };
+        });
       }
       if (request.method === 'GET' && path === '/reviewer/history') {
         if (url.search) fail(400, 'query_not_supported');

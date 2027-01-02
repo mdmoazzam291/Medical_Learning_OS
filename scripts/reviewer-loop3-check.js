@@ -207,7 +207,7 @@ try {
   await lost.keyboard.press('2');
   await lost.getByRole('radio', { name: 'Guessing' }).check();
   await lost.locator('[data-answer]').click();
-  await lost.locator('text=Not saved: network').waitFor();
+  await lost.locator('text=Save unconfirmed. Check saved progress').waitFor();
   assert.equal(await lost.locator('input[name="rv-option"][value="b"]').isChecked(), true, 'a lost response keeps the choice');
   hiddenKey(await lost.locator('body').innerText());
   await lost.keyboard.press('1');
@@ -237,7 +237,7 @@ try {
   await closed.locator('text=Certain').click();
   await closed.locator('[data-answer]').click();
   await closed.locator('text=recalled_review_closed').waitFor();
-  await closed.locator('text=All done for now').waitFor();
+  await closed.locator('text=No pending previews').waitFor();
   await axe(closed, 'reviewer-empty', '393x852');
   await closed.close();
 

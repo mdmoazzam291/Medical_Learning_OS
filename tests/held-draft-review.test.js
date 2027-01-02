@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createD1 } from './helpers/d1-sqlite.js';
-import { heldOwnerList, heldOwnerDetail, heldAssign, heldAssignPreview, heldAssignAllChunk, heldReviewerList, heldReviewerDetail, heldAnswer, heldVerdict, heldWithdraw, heldMedia } from '../src/adapters/d1-held-review.js';
+import { heldReviewerWork, heldOwnerList, heldOwnerDetail, heldAssign, heldAssignPreview, heldAssignAllChunk, heldReviewerList, heldReviewerDetail, heldAnswer, heldVerdict, heldWithdraw, heldMedia } from '../src/adapters/d1-held-review.js';
 import { listReviewers } from '../src/adapters/d1-recalled-review.js';
 const now=new Date('2026-12-31T00:00:00Z'), r='11111111-1111-4111-8111-111111111111', r2='22222222-2222-4222-8222-222222222222', id='UPYQ-000001', other='UPYQ-000002';
 const path='assets/IMG-000000000001.png', exp='assets/IMG-000000000002.png';
@@ -187,4 +187,44 @@ test('missing-registration filter checks exact declared slot and registry, only 
  assert.equal((await query('preview')).items.find(x=>x.id===other).preview_version,other+'@1');
  insert.run(other+'@2',2,other,2,other+'@1','fixture','fixture','Fictional revision','[{"optionId":"a","text":"A"},{"optionId":"b","text":"B"}]','a','Fictional',provenance,'draft',null);
  assert.equal((await query('preview')).items.find(x=>x.id===other).preview_version,null);
+});
+
+test('subject handoff: all 457 synthetic Medicine drafts reach only the assigned reviewer across 12 pages',async()=>{
+ const db=fixture(), ids=[];
+ for(let i=0;i<457;i++){
+  const key='UPYQ-'+(0x800000+i).toString(16);
+  ids.push(key);
+  db.raw.prepare('INSERT INTO content_recalled_question_drafts(question_id,subject,practice_eligible,document,source,staged_by) VALUES(?,?,0,?,?,?)')
+   .run(key,'Medicine',JSON.stringify({...doc(key),subject:'Medicine'}),'fictional','test');
+ }
+ let after='',assigned=0;
+ for(let n=0;n<10;n++){
+  const x=await heldAssignAllChunk(db,{subject:'Medicine',reviewerId:r,dueDays:7,confirm:true,after},'test',now,100);
+  assigned+=x.assigned;
+  if(x.done)break;
+  after=x.next;
+ }
+ assert.equal(assigned,457);
+ const work=await heldReviewerWork(db,r);assert.equal(work.pending,457);assert.equal(work.subject,'Medicine');assert.equal(work.resume,false);assert.deepEqual(await heldReviewerWork(db,r2),{pending:0});
+ const seen=[];after='';
+ for(let page=0;page<12;page++){
+  const x=await heldReviewerList(db,r,url(after?'?after='+after:''));
+  assert.equal(x.items.length,page===11?17:40);
+  assert.ok(x.items.every(i=>i.subject==='Medicine'&&!('stem' in i)));
+  seen.push(...x.items.map(i=>i.questionId));after=x.next;
+ }
+ assert.equal(after,null);assert.deepEqual(seen,ids);
+ assert.equal((await heldReviewerList(db,r2,url())).items.length,0);
+ assert.equal(db.raw.prepare('SELECT count(*) n FROM catalog_questions').get().n,0);
+});
+
+test('unified inbox resumes an answered assignment, excluding verdicts and withdrawals',async()=>{
+ const db=fixture();
+ const [a,b]=(await assign(db,[id,other])).receipts;
+ await answer(db,b.assignmentId);
+ assert.deepEqual(await heldReviewerWork(db,r),{pending:2,assignmentId:b.assignmentId,subject:'Fictional',resume:true});
+ await heldVerdict(db,r,{assignmentId:b.assignmentId,verdict:'no_concern',note:'Synthetic',evidence:null},now);
+ assert.equal((await heldReviewerWork(db,r)).assignmentId,a.assignmentId);
+ await heldWithdraw(db,{assignmentId:a.assignmentId,reason:'Fixture'},'test',now);
+ assert.deepEqual(await heldReviewerWork(db,r),{pending:0});
 });

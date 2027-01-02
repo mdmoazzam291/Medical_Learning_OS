@@ -184,16 +184,27 @@ async function owned(db,userId,id){
   if((a.revision_digest??null)!==binding||d.document!==a.snapshot||JSON.stringify(await snapshotMedia(db,doc))!==a.media||await (binding?sha256Hex(JSON.stringify([a.snapshot,a.media,binding])):digest(a.snapshot,a.media))!==a.digest)stale();
   return {a,doc,media:JSON.parse(a.media)};
 }
-export async function heldReviewerList(db,userId,url){
-  section(url,['after']);const after=numCursor(url.searchParams.get('after')),r=await agreed(db,userId),docExpr=await documentExpr(db),rv=await currentEvidence(db);
+async function reviewerRows(db,userId,url){
+  if(url)section(url,['after']);
+ const after=url?numCursor(url.searchParams.get('after')):0,r=await agreed(db,userId),docExpr=await documentExpr(db),rv=await currentEvidence(db);
   // Only assigned IDs and minimal metadata. Stale question text is never returned.
-  const rows=await all(db,`SELECT a.id assignmentId,a.question_id questionId,d.subject,a.due_at dueAt,n.answered_at answeredAt,v.verdict
-    FROM recalled_held_review_assignments a JOIN content_recalled_question_drafts d ON d.question_id=a.question_id
+  const visible=`FROM recalled_held_review_assignments a JOIN content_recalled_question_drafts d ON d.question_id=a.question_id
     LEFT JOIN recalled_held_review_answers n ON n.assignment_id=a.id LEFT JOIN recalled_held_review_verdicts v ON v.assignment_id=a.id
-    WHERE a.reviewer_id=? AND a.id>? AND ${heldPredicate} AND ${docExpr}=a.snapshot ${rv} AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id)
-    ORDER BY a.id LIMIT ${pageSize+1}`,r.user_id,after);
+    WHERE a.reviewer_id=? AND a.id>? AND ${heldPredicate} AND ${docExpr}=a.snapshot ${rv} AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id)`;
+ if(!url){
+   const row=await one(db,`SELECT a.id assignmentId, d.subject subject,
+     n.assignment_id IS NOT NULL AS resume, count(*) OVER () AS pending
+     ${visible} AND v.assignment_id IS NULL
+     ORDER BY resume DESC, a.due_at, a.id LIMIT 1`,r.user_id,0);
+   return row ? {pending:row.pending,assignmentId:row.assignmentId,subject:row.subject,resume:!!row.resume} : {pending:0};
+ }
+ const rows=await all(db,`SELECT a.id assignmentId,a.question_id questionId,d.subject,a.due_at dueAt,n.answered_at answeredAt,v.verdict
+    ${visible}
+ ORDER BY a.id LIMIT ${pageSize+1}`,r.user_id,after);
   return {contractId:'held-reviewer-list-v1',items:rows.slice(0,pageSize),next:rows.length>pageSize?String(rows[pageSize-1].assignmentId):null};
 }
+export function heldReviewerList(db,user,url){return reviewerRows(db,user,url);}
+export function heldReviewerWork(db,user){return reviewerRows(db,user,null);}
 export async function heldReviewerDetail(db,userId,id){
   const {a,doc,media}=await owned(db,userId,id);
   const recheck=!!await one(db,'SELECT 1 ok FROM recalled_held_review_assignments WHERE question_id=? AND reviewer_id=? AND id<>? AND digest<>? LIMIT 1',a.question_id,a.reviewer_id,a.id,a.digest);
