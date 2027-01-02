@@ -145,3 +145,26 @@ test('original desk binds exact import and refuses stale or duplicate return',as
  await assert.rejects(send(),{status:409});
  assert.equal((await assignmentDesk(db,query,now)).total,0);
 });
+
+test('global original inventory uses bounded exact batch/question cursor and discovers later batches',async()=>{
+ const {db}=await fixture();
+ for(let i=0;i<5;i++)await stageImport(db,parsePgJson(JSON.stringify(input('later-'+i,[q('later-q-'+i)]))),null);
+ const big=Array.from({length:30},(_,i)=>q('zz-q-'+String(i).padStart(2,'0')));
+ await stageImport(db,parsePgJson(JSON.stringify(input('zz-batch',big))),null);
+ let cursor=null,seen=[],pages=0;
+ do {
+  const p=await review.originalOwnerBank(db,url(cursor?'?'+new URLSearchParams({afterBatch:cursor.batch,afterId:cursor.id}):''));
+  assert.ok(p.scanned<=25);assert.equal(p.privateOnly,true);assert.equal(p.publishesToLearners,false);
+  for(const x of p.items)seen.push(x.batchId+'/'+x.id);
+  cursor=p.next;assert.ok(++pages<10);
+ }while(cursor);
+ assert.equal(seen.length,37);assert.equal(new Set(seen).size,37);
+ const exact=await review.originalOwnerBank(db,url('?search=zz-q-29'));
+ assert.equal(exact.items.length,1);assert.equal(exact.items[0].batchId,'zz-batch');
+ assert.equal(exact.next,null);
+ const empty=await review.originalOwnerBank(db,url('?subject=nonexistent'));
+ assert.equal(empty.items.length,0);assert.ok(empty.next);
+ await assert.rejects(review.originalOwnerBank(db,url('?afterBatch=zz-batch')));
+ await assert.rejects(review.originalOwnerBank(db,url('?afterBatch=zz-batch&afterId=zz-q-00&importId=fixture-import')));
+ assert.equal(db.raw.prepare('SELECT count(*) n FROM catalog_questions').get().n,0);
+});

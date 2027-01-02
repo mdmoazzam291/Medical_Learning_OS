@@ -207,9 +207,9 @@ function select(items){const s=el('select');for(const [val,name] of items){const
 function details(text){const p=el('p',text);p.style.whiteSpace='pre-wrap';return p;}
 function textPreview(container,q,key,options){
  if(!q.stem||!key||!options?.some(o=>o.id===key))return;
- const tryIt=el('details'),feedback=el('p','Choose one option. This preview does not save an attempt.');
+ const tryIt=el('details'),feedback=el('p','Choose one option. This private simulation does not save a learner attempt or establish clinical approval.');
  feedback.setAttribute('role','status');
- tryIt.append(el('summary','Preview as learner · text only'));
+ tryIt.append(el('summary','Practice privately · text only'));
  for(const option of options)tryIt.append(button(option.text,async()=>{
    feedback.textContent=(option.id===key?'Matches the proposed key. ':'Different from the proposed key. ')+(q.explanation||'');
  }));

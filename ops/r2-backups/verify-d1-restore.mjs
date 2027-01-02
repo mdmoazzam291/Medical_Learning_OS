@@ -37,8 +37,9 @@ export function verifyRestore(sql, migrationSql, gitSha, laterMigrations = []) {
     expected.exec('CREATE TABLE content_recalled_question_drafts(question_id TEXT PRIMARY KEY, subject TEXT); CREATE TABLE recalled_reviewers(user_id TEXT PRIMARY KEY);');
     expected.exec('CREATE TABLE content_library_imports(import_id TEXT PRIMARY KEY,status TEXT); CREATE TABLE catalog_questions(question_id TEXT PRIMARY KEY);');
     expected.exec(migrationSql);
-    const allowed = ['0026_original_draft_reviews.sql','0027_private_question_revisions.sql','0028_private_media_revisions.sql'];
-    if (!Array.isArray(laterMigrations) || ![0,2,3].includes(laterMigrations.length) || laterMigrations.some((x,i)=>x.name!==allowed[i] || typeof x.sql!=='string' || !x.sql.trim())) throw Error('invalid_migration_contract');
+    const allowed = ['0026_original_draft_reviews.sql','0027_private_question_revisions.sql','0028_private_media_revisions.sql','docs/proposals/v3-4/private-owner-decisions.sql','docs/proposals/restore/access.sql'];
+    const v4Hashes=['1b627a84253c854eee613538b97153107ea299dc4c7c9d2926ff0ef3811414e3','9611947bea509fe37d04c41125c693f2072c8958c198dabe0dc154287d1e8225'];
+    if (!Array.isArray(laterMigrations) || ![0,2,3,5].includes(laterMigrations.length) || laterMigrations.some((x,i)=>x.name!==allowed[i] || typeof x.sql!=='string' || !x.sql.trim() || (i>=3&&sha256(x.sql)!==v4Hashes[i-3]))) throw Error('invalid_migration_contract');
     for (const m of laterMigrations) expected.exec(m.sql);
     // Every explicit schema object produced by the pinned migrations must match.
     // Baseline parent stubs are not themselves part of this review-ledger contract.
@@ -81,11 +82,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     // reaches main it too is required, rather than silently accepting an older dump.
     if (existsSync(join(root,'0028_private_media_revisions.sql'))) names.push('0028_private_media_revisions.sql');
     const later = names.map(name=>({name,sql:readFileSync(join(root,name),'utf8')}));
+    // V4 ledgers were applied as separately authorized SQL, not numbered migrations.
+    // Main now requires both exact installed definitions; do not execute them against production.
+    for(const name of ['docs/proposals/v3-4/private-owner-decisions.sql','docs/proposals/restore/access.sql'])later.push({name,sql:readFileSync(join(root,'../..',name),'utf8')});
     console.log(JSON.stringify(verifyRestore(readFileSync(sqlPath, 'utf8'), readFileSync(migrationPath, 'utf8'), gitSha,later)));
   } catch (error) {
     // Only our fixed codes and static schema-object names are safe to print.
     const code = String(error?.message || '');
-    const safe = /^(invalid_source_commit|invalid_migration_contract|sql_restore_failed|foreign_keys_not_enabled|integrity_check_failed|foreign_key_check_failed|too_few_tables|(?:required_schema_object_missing_or_wrong_type|required_schema_definition_mismatch):(?:recalled_held_review_[a-z_]+|content_recalled_question_drafts_subject_id|original_draft_review_[a-z_]+|content_private_[a-z_]+|content_credit_[a-z_]+|content_question_credit_[a-z_]+|private_revision_[a-z_]+|private_media_[a-z_]+))$/.test(code);
+    const safe = /^(invalid_source_commit|invalid_migration_contract|sql_restore_failed|foreign_keys_not_enabled|integrity_check_failed|foreign_key_check_failed|too_few_tables|(?:required_schema_object_missing_or_wrong_type|required_schema_definition_mismatch):(?:recalled_held_review_[a-z_]+|content_recalled_question_drafts_subject_id|original_draft_review_[a-z_]+|content_private_[a-z_]+|content_credit_[a-z_]+|content_question_credit_[a-z_]+|private_revision_[a-z_]+|private_media_[a-z_]+|private_owner_decisions|decision_[a-z_]+|private_review_access(?:_head)?|access_[a-z_]+|effective_(?:held_withdrawals|original_events)))$/.test(code);
     console.error('D1 restore verification failed: ' + (safe ? code : 'unexpected_error'));
     process.exitCode = 1;
   }

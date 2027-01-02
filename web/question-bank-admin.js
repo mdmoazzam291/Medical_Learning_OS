@@ -33,14 +33,29 @@ export function verifyAssignmentReceipt(plan,r){
  !Array.isArray(r.receipts)||r.receipts.length!==plan.body.ids.length||!r.receipts.every((x,i)=>x.id===plan.body.ids[i]&&Number.isSafeInteger(x.assignmentId)&&x.assignmentId>0&&sha(x.digest)&&['assigned','unchanged'].includes(x.status)))throw Error('Receipt mismatch. Reconcile in the review desk before retrying.');
  return r.receipts.length;
 }
-export function recallBankPage(r){
+export function recallBankPage(r,after=''){
  if(r?.contractId!=='held-owner-bank-list-v1'||!Array.isArray(r.items)||r.items.length>40||!(r.next===null||recallId(r.next))||new Set(r.items.map(q=>q.id)).size!==r.items.length||r.items.some(q=>!recallId(q.id)||typeof q.subject!=='string'||typeof q.stem!=='string'||!bit(q.practice_eligible)||!bit(q.catalogued)||!flags(q)||('preview_version' in q&&q.preview_version!==null&&(!q.catalogued||!previewVersion(q)))||('media_missing' in q&&q.media_missing!==null&&!bit(q.media_missing))))throw Error('Recalled inventory could not be verified.');
- if(r.next!==null&&r.next!==r.items.at(-1)?.id)throw Error('Invalid recalled cursor.');
+ if(r.items.some((q,i)=>q.id<=(i?r.items[i-1].id:after))||r.next!==null&&r.next!==r.items.at(-1)?.id)throw Error('Invalid recalled cursor.');
  return {items:r.items.map(q=>({...q,lane:q.catalogued||q.practice_eligible?'preview':'held',origin:'recalled'})),next:r.next};
 }
 export function originalBankRows(r,b,{subject='',search='',state='all'}={}){
  const rows=originalList(r,b).map(q=>({...q,batchId:b.importId,batchDigest:b.digest,lane:'original',origin:'original'}));
  return rows.filter(q=>(!subject||q.subject.split(',').map(x=>x.trim()).includes(subject))&&(!search||[q.id,q.stem].some(x=>x.toLowerCase().includes(search.toLowerCase())))&&(state==='all'||(state==='held'?(!q.assignable||qualityHold(q)):state==='decisions'?isDecisionRow(q):bankState(q)===state)));
+}
+// Cursor is the last scanned candidate, not necessarily the last matching row.
+const compareCursor=(a,b)=>a.batch<b.batch?-1:a.batch>b.batch?1:a.id<b.id?-1:a.id>b.id?1:0;
+const originalCursor=c=>c&&validId(c.batch)&&validId(c.id)&&!/^UPYQ-/i.test(c.id);
+export function originalBankPage(r,after=null,filters={}){
+ if(r?.contractId!=='original-owner-bank-v1'||r.privateOnly!==true||r.publishesToLearners!==false||!Array.isArray(r.items)||!count(r.scanned)||r.scanned>25||r.items.length>r.scanned||!(r.next===null||(r.scanned>0&&originalCursor(r.next)&&(!after||compareCursor(r.next,after)>0)))||(r.next&&filters.batch&&r.next.batch!==filters.batch))throw Error('Original inventory could not be verified.');
+ let previous=after;
+ const rows=r.items.map(q=>{
+   const c={batch:q.batchId,id:q.id};
+   if(!originalCursor(c)||(previous&&compareCursor(c,previous)<=0)||(r.next&&compareCursor(c,r.next)>0)||(filters.batch&&q.batchId!==filters.batch)||!sha(q.batchDigest))throw Error('Invalid original cursor or scope.');
+   previous=c;
+   return {...originalList({contractId:'original-owner-list-v1',privateOnly:true,publishesToLearners:false,importId:q.batchId,digest:q.batchDigest,items:[q]},{importId:q.batchId,digest:q.batchDigest,total:1})[0],lane:'original',origin:'original'};
+ });
+ const filtered=rows.filter(q=>(!filters.state||filters.state==='all')||(filters.state==='held'?(!q.assignable||qualityHold(q)):filters.state==='decisions'?isDecisionRow(q):bankState(q)===filters.state));
+ return {items:filtered,next:r.next,scanned:r.scanned};
 }
 export const isDecisionRow=q=>['held','original'].includes(q.lane)&&flags(q)&&q.reviewed>0&&(q.concerns>0||q.reviewed===q.assigned);
 const words={all:'All states',decisions:'Completed reviews and concerns','missing-media':'Missing media registration (recalled drafts)',unassigned:'Unassigned',assigned:'With reviewers',concern:'Flagged reviews',reviewed:'All reviews submitted',held:'Held drafts',preview:'Preview / catalogue',unavailable:'Unavailable',unknown:'Not reported'};
@@ -75,37 +90,37 @@ function markup(s){
  else html+='<div class="qb-queue"><p class="muted">Review states are non-withdrawn recorded evidence, not medical approval. Preview assignments have their own reviewed-version rules.</p></div>';
  const subjects=[...new Set([...(s.summary||[]).map(x=>x.subject),...s.original.flatMap(q=>q.subject.split(',').map(v=>v.trim())),...(f.subject?[f.subject]:[])])].sort((a,b)=>a.localeCompare(b));
  html+='<form class="qb-controls" data-qb-filter><label class="qb-search"><span class="sr-only">Search ID or preview</span><input type="search" name="search" placeholder="Search ID or preview text" maxlength="120" value="'+e(f.search)+'"></label><div class="qb-filterrow"><select name="origin" aria-label="Collection">'+opt('all','All collections',f.origin)+opt('recalled','Recalled PYQs',f.origin)+opt('original','Medretica originals',f.origin)+'</select><select name="subject" aria-label="Subject">'+opt('','All subjects',f.subject)+subjects.map(v=>opt(v,v,f.subject)).join('')+'</select><select name="state" aria-label="Review status">'+Object.entries(words).filter(([k])=>mode==='release'?['decisions','reviewed','concern'].includes(k):!['unavailable','unknown','decisions'].includes(k)).map(([k,v])=>opt(k,v,f.state)).join('')+'</select><button type="submit" class="secondary">Apply</button></div>';
- if(f.origin!=='recalled'&&s.batches?.length)html+='<label class="qb-batch">Original batch<select name="batch" aria-label="Original batch">'+opt('','All loaded original batches',f.batch)+s.batches.map(b=>opt(b.importId,batchLabel(b),f.batch)).join('')+'</select></label>';
+ if(f.origin!=='recalled'&&s.batches?.length)html+='<label class="qb-batch">Original batch<select name="batch" aria-label="Original batch">'+opt('','All original batches',f.batch)+s.batches.map(b=>opt(b.importId,batchLabel(b),f.batch)).join('')+'</select></label>';
  html+='</form>';
  if(s.batchNext&&f.origin!=='recalled')html+='<p><button type="button" class="secondary" data-qb-more-batches>Load more original batches</button></p>';
  if(s.notice)html+='<p class="qb-notice" role="status">'+e(s.notice)+'</p>';
  if(s.errors.length)html+='<p class="qb-notice" role="alert">'+s.errors.map(e).join('<br>')+'</p>';
  if(s.loading)return html+'<p role="status">Loading the selected question scope…</p>';
- html+='<div class="qb-list-head"><div><strong>Questions</strong><small>'+e(rows.length)+' matching loaded entries · '+e(s.recalled.length)+' recalled on this page</small></div><div class="qb-list-actions">'+(mode==='browse'?'<button type="button" class="secondary" data-qb-practice>Practice by subject</button>':'')+(mode==='review'?'<button class="secondary" type="button" data-qb-select-visible>Select visible</button>':'')+'<button class="secondary" type="button" data-qb-refresh>Refresh</button></div></div>';
- html+='<div class="qb-list">'+(visible.length?visible.map(q=>card(q,s)).join(''):'<p class="muted qb-empty">No matches here. Change a filter or check the next page.</p>')+'</div>';
+ html+='<div class="qb-list-head"><div><strong>Questions</strong><small>'+e(rows.length)+' matching entries in this page set · '+e(s.recalled.length)+' recalled · '+e(s.original.length)+' original</small></div><div class="qb-list-actions">'+(mode==='browse'?'<button type="button" class="secondary" data-qb-practice>Admin preview practice by subject</button>':'')+(mode==='review'?'<button class="secondary" type="button" data-qb-select-visible>Select visible</button>':'')+'<button class="secondary" type="button" data-qb-refresh>Refresh</button></div></div>';
+ html+='<div class="qb-list">'+(visible.length?visible.map(q=>card(q,s)).join(''):'<p class="muted qb-empty">No matches in this page set. Check more pages if available, or change a filter.</p>')+'</div>';
  html+='<div class="qb-pages"><span>'+e(visible.length?'Showing '+(s.page*25+1)+'–'+(s.page*25+visible.length):'No rows')+'</span><div>'+(s.page?'<button class="secondary" data-qb-prev>Previous</button>':'')+(rows.length>(s.page+1)*25?'<button class="secondary" data-qb-next>Next</button>':'')+'</div></div>';
- if(s.recallAfter||s.recallNext)html+='<div class="qb-pages"><span>Recalled pages · originals appear on the first page</span><div>'+(s.recallAfter?'<button class="secondary" data-qb-recall-first>First recalled page</button>':'')+(s.recallNext?'<button class="secondary" data-qb-recall-next>More recalled →</button>':'')+'</div></div>';
- html+='<p class="muted qb-small">Search covers recalled IDs, preview text and loaded original batches.</p>';
+ if(s.previous.length||s.recallNext||s.originalNext)html+='<div class="qb-pages"><span>Inventory pages · not a total count</span><div>'+(s.previous.length?'<button class="secondary" data-qb-page-back>Previous inventory page</button>':'')+(!s.pageFailed&&(s.recallNext||s.originalNext)&&rows.length<=(s.page+1)*25?'<button class="secondary" data-qb-page-more>More questions →</button>':'')+'</div></div>';
+ html+='<p class="muted qb-small">Search covers IDs and current preview text across both collections. Original review status is filtered within each scanned page; continue until no further page is offered. Counts above are not global search totals.</p>';
  if(s.selected.size)html+='<div class="qb-selectbar"><strong>'+s.selected.size+' selected</strong><button type="button" class="secondary" data-qb-clear>Clear</button><button type="button" data-qb-assign class="primary">Assign reviewer</button></div>';
  return html;
 }
 export function mountQuestionBank({root,owner,mode='browse'}){
- const s={mode,filters:{origin: new URLSearchParams(location.search).get('questionCategory')==='original'?'original':'all',subject:'',search:'',state:mode==='release'?'decisions':mode==='review'?'unassigned':'all',batch:''},summary:null,batches:null,batchNext:null,recalled:[],original:[],selected:new Map(),page:0,recallAfter:'',recallNext:null,loading:true,locked:false,errors:[],notice:''};
+ const s={mode,filters:{origin: new URLSearchParams(location.search).get('questionCategory')==='original'?'original':'all',subject:'',search:'',state:mode==='release'?'decisions':mode==='review'?'unassigned':'all',batch:''},summary:null,batches:null,batchNext:null,recalled:[],original:[],selected:new Map(),page:0,recallAfter:'',recallNext:null,originalAfter:null,originalNext:null,previous:[],loading:true,locked:false,errors:[],notice:''};
  let live=true,generation=0;const render=()=>{if(live){root.innerHTML=markup(s);if(s.loading||s.locked)for(const control of root.querySelectorAll('[data-qb-filter] input,[data-qb-filter] select,[data-qb-filter] button'))control.disabled=true;}};
  async function metadata(force=false,token=generation){
   if(force||s.summary===null)try{const r=await owner.questionBankSummary();if(r.contractId!=='held-owner-bank-summary-v1'||!Array.isArray(r.subjects)||r.subjects.some(q=>typeof q.subject!=='string'||!count(q.total)))throw Error();if(!live||generation!==token)return;s.summary=r.subjects;}catch{if(live&&generation===token)s.errors.push('Recalled summary not available.');}
   if(force||s.batches===null)try{const r=originalBatchPage(await owner.originalReviewBatches());if(!live||generation!==token)return;s.batches=r.items;s.batchNext=r.next;}catch{if(live&&generation===token)s.errors.push('Original batch inventory not available.');}
  }
- async function load({force=false,after='',page=0}={}){
+ async function load({force=false,after='',originalAfter=null,page=0,preserve=false}={}){
   if(s.locked)return;
-  const token=++generation;if(force){s.summary=null;s.batches=null;s.batchNext=null;}s.selected.clear();s.page=0;s.loading=true;s.errors=[];s.notice='';s.recallAfter=after;s.recallNext=null;s.original=[];s.recalled=[];render();
+  const token=++generation;if(force){s.summary=null;s.batches=null;s.batchNext=null;}s.selected.clear();s.page=0;s.loading=true;s.errors=[];s.notice='';if(!preserve)s.previous=[];s.recallAfter=after;s.recallNext=null;s.pageFailed=false;s.originalAfter=originalAfter;s.originalNext=null;s.original=[];s.recalled=[];render();
   await metadata(force,token);if(!live||generation!==token)return;
   const f={...s.filters};
-  if(f.origin!=='original')try{const r=recallBankPage(await owner.questionBankRecalled({after,subject:f.subject,search:f.search,state:f.state}));if(!live||generation!==token)return;s.recalled=r.items;s.recallNext=r.next;}catch{s.errors.push('Recalled questions could not be verified. Refresh before selecting.');}
-  if(!after&&f.state!=='missing-media'&&f.origin!=='recalled'&&s.batches){const choices=f.batch?s.batches.filter(b=>b.importId===f.batch):s.batches;
-   if(!f.batch&&(s.batchNext||choices.length>4||choices.reduce((n,b)=>n+b.total,0)>200))s.errors.push('Choose one original batch to browse a larger inventory.');
-   else for(const b of choices){try{const r=await owner.originalReviewList(b.importId);if(!live||generation!==token)return;s.original.push(...originalBankRows(r,b,f));}catch{s.errors.push('Original batch could not be verified: '+b.importId);}}
-  }
+  if(f.origin!=='original'&&after!==null)try{const r=recallBankPage(await owner.questionBankRecalled({after,subject:f.subject,search:f.search,state:f.state}),after);if(!live||generation!==token)return;s.recalled=r.items;s.recallNext=r.next;}catch{if(live&&generation===token){s.pageFailed=true;s.errors.push('Recalled questions could not be verified. Refresh before continuing.');}}
+  if(originalAfter!==false&&f.state!=='missing-media'&&f.origin!=='recalled')try{
+   const r=originalBankPage(await owner.originalReviewBank({afterBatch:originalAfter?.batch,afterId:originalAfter?.id,importId:f.batch,subject:f.subject,search:f.search}),originalAfter,f);
+   if(!live||generation!==token)return;s.original=r.items;s.originalNext=r.next;
+  }catch{if(live&&generation===token){s.pageFailed=true;s.errors.push('Original question page could not be verified. Refresh before continuing.');}}
   if(!live||generation!==token)return;
   const available=[...s.recalled,...s.original].filter(q=>mode!=='release'||isDecisionRow(q)).length;
   s.page=Math.max(0,Math.min(page,Math.ceil(available/25)-1));
@@ -128,7 +143,7 @@ export function mountQuestionBank({root,owner,mode='browse'}){
   root.append(d);let busy=false,ambiguous=false,done=false;
   d.addEventListener('cancel',ev=>{if(busy)ev.preventDefault()});
   d.querySelector('[data-qb-close]').onclick=()=>{if(!busy)d.close()};
-  d.addEventListener('close',()=>{d.remove();if(!live)return;s.locked=false;if(ambiguous){s.selected.clear();s.notice='Assignment outcome requires reconciliation. Open the exact private review record before any retry.';}render();if(done)void load({after:s.recallAfter});});
+  d.addEventListener('close',()=>{d.remove();if(!live)return;s.locked=false;if(ambiguous){s.selected.clear();s.notice='Assignment outcome requires reconciliation. Open the exact private review record before any retry.';}render();if(done)void load({after:s.recallAfter,originalAfter:s.originalAfter,preserve:true});});
   d.querySelector('form').onsubmit=async ev=>{ev.preventDefault();if(busy||done||ambiguous||!live||generation!==token)return;const fields=ev.target.elements, result=d.querySelector('[data-qb-result]');let plan;
    try{plan=assignmentPlan(selected,fields.who.value,Number(fields.days.value),fields.confirm.checked);}catch(err){result.textContent=err.message;return;}
    busy=true;for(const c of ev.target.querySelectorAll('button,input,select'))c.disabled=true;
@@ -144,10 +159,10 @@ export function mountQuestionBank({root,owner,mode='browse'}){
   const chosen=scope||scopes.values().next().value;
   for(const q of visible)if(selectionScope(q)===chosen&&s.selected.size<25)s.selected.set(rowKey(q),q);
   s.notice='Selected compatible entries on this visible page only.';render();
- }else if(b.hasAttribute('data-qb-clear')){s.selected.clear();render()}else if(b.hasAttribute('data-qb-assign'))void dialog();else if(b.hasAttribute('data-qb-prev')){s.page=Math.max(0,s.page-1);s.selected.clear();render()}else if(b.hasAttribute('data-qb-next')){s.page++;s.selected.clear();render()}else if(b.hasAttribute('data-qb-recall-next')&&s.recallNext)void load({after:s.recallNext});else if(b.hasAttribute('data-qb-recall-first'))void load();else if(b.hasAttribute('data-qb-more-batches')&&s.batchNext&&!s.loading){const after=s.batchNext,token=++generation; s.loading=true;s.selected.clear();render();owner.originalReviewBatches(after).then(r=>{if(!live||generation!==token)return;const p=originalBatchPage(r);if(p.next===after||p.items.some(b=>s.batches.some(x=>x.importId===b.importId)))throw Error();s.batches.push(...p.items);s.batchNext=p.next;s.loading=false;void load();}).catch(()=>{if(live&&generation===token){s.loading=false;s.errors.push('Batch pagination not verified. Refresh.');render();}})}};
+ }else if(b.hasAttribute('data-qb-clear')){s.selected.clear();render()}else if(b.hasAttribute('data-qb-assign'))void dialog();else if(b.hasAttribute('data-qb-prev')){s.page=Math.max(0,s.page-1);s.selected.clear();render()}else if(b.hasAttribute('data-qb-next')){s.page++;s.selected.clear();render()}else if(b.hasAttribute('data-qb-page-more')&&!s.loading&&!s.pageFailed&&(s.recallNext||s.originalNext)){s.previous.push({after:s.recallAfter,originalAfter:s.originalAfter});void load({after:s.recallNext,originalAfter:s.originalNext||false,preserve:true})}else if(b.hasAttribute('data-qb-page-back')&&!s.loading&&s.previous.length){void load({...s.previous.pop(),preserve:true})}else if(b.hasAttribute('data-qb-more-batches')&&s.batchNext&&!s.loading){const after=s.batchNext,token=++generation; s.loading=true;s.selected.clear();render();owner.originalReviewBatches(after).then(r=>{if(!live||generation!==token)return;const p=originalBatchPage(r);if(p.next===after||p.items.some(b=>s.batches.some(x=>x.importId===b.importId)))throw Error();s.batches.push(...p.items);s.batchNext=p.next;s.loading=false;void load();}).catch(()=>{if(live&&generation===token){s.loading=false;s.errors.push('Batch pagination not verified. Refresh.');render();}})}};
  const change=ev=>{if(ev.target.matches('[data-qb-pick]'))picked(ev.target)};
  const submit=ev=>{if(!ev.target.matches('[data-qb-filter]'))return;ev.preventDefault();if(s.locked)return;const f=new FormData(ev.target);if(mode==='release'&&!['decisions','reviewed','concern'].includes(String(f.get('state'))))return;s.filters={origin:String(f.get('state'))==='missing-media'?'recalled':String(f.get('origin')||'all'),subject:String(f.get('subject')||''),search:String(f.get('search')||'').trim(),state:String(f.get('state')||'all'),batch:String(f.get('batch')||'')};void load()};
- const refreshDetail=()=>void load({after:s.recallAfter,page:s.page});
+ const refreshDetail=()=>void load({after:s.recallAfter,originalAfter:s.originalAfter,page:s.page,preserve:true});
  root.addEventListener('qb-updated',refreshDetail);
  root.addEventListener('click',click);root.addEventListener('change',change);root.addEventListener('submit',submit);void load();
  return()=>{live=false;generation++;root.removeEventListener('qb-updated',refreshDetail);root.removeEventListener('click',click);root.removeEventListener('change',change);root.removeEventListener('submit',submit);root.replaceChildren()};

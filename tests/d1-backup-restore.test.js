@@ -63,3 +63,16 @@ test('rejects stale pre-0027 and weakened revision guards even with the new sche
   assert.throws(()=>verifyRestore(revised+'\nDROP TRIGGER private_revision_catalog_hold;',migration,commit,later),/required_schema_object_missing_or_wrong_type/);
   assert.throws(()=>verifyRestore(revised+'\nDROP TRIGGER private_revision_catalog_hold; CREATE TRIGGER private_revision_catalog_hold BEFORE INSERT ON catalog_questions BEGIN SELECT 1; END;',migration,commit,later),/required_schema_definition_mismatch/);
 });
+
+const v4Files=['0028_private_media_revisions.sql','docs/proposals/v3-4/private-owner-decisions.sql','docs/proposals/restore/access.sql'];
+const v4=[...later,...v4Files.map(name=>({name,sql:readFileSync(new URL('../'+(name.startsWith('docs/')?name:'cloudflare/d1-content/'+name),import.meta.url),'utf8')}))];
+const complete=clean+'\n'+extraParents+'\n'+v4.map(x=>x.sql).join('\n');
+test('V4 backup validates both separately installed ledgers and effective access views',()=>{
+ const r=verifyRestore(complete,migration,commit,v4);
+ assert.equal(r.schemaMigrations.length,6);
+ for(const name of ['private_owner_decisions','decision_append','decision_retain','private_review_access','access_append','effective_held_withdrawals','effective_original_events']) assert.ok(r.requiredSchemaObjects.includes(name));
+ assert.throws(()=>verifyRestore(complete+'\nDROP TRIGGER decision_retain;',migration,commit,v4),/required_schema_object_missing_or_wrong_type:decision_retain/);
+ assert.throws(()=>verifyRestore(complete+'\nDROP VIEW effective_original_events; CREATE VIEW effective_original_events AS SELECT * FROM original_draft_review_events;',migration,commit,v4),/required_schema_definition_mismatch:effective_original_events/);
+ assert.throws(()=>verifyRestore(complete,migration,commit,v4.map((x,i)=>i===4?{...x,sql:x.sql+'\n-- modified'}:x)),/invalid_migration_contract/);
+ assert.throws(()=>verifyRestore(revised,migration,commit,v4),/required_schema_object_missing_or_wrong_type/);
+});

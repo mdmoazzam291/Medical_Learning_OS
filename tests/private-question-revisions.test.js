@@ -41,6 +41,11 @@ test('save private original revision preserves immutable import and review histo
  await original.originalVerdict(db,R2,{assignmentId:next,verdict:'no_concern',note:'Synthetic review',evidence:null},now);
  const list=(await original.originalOwnerList(db,url('importId=fixture-revision'))).items[0];
  assert.deepEqual([list.stem,list.assigned,list.reviewed],['Revised fictional original',1,1]);
+ const global=await original.originalOwnerBank(db,url('search=Revised'));
+ assert.deepEqual(global.items.map(q=>[q.id,q.stem,q.assigned,q.reviewed]),[[oId,'Revised fictional original',1,1]]);
+ assert.equal((await original.originalOwnerBank(db,url('search=Fictional+original'))).items[0].stem,'Revised fictional original');
+ assert.equal((await original.originalOwnerBank(db,url('search=Fictional+original&subject=anatomy'))).items.length,0);
+
  assert.deepEqual(db.raw.prepare('SELECT * FROM content_library_imports').get(),before);
  assert.equal(db.raw.prepare('SELECT count(*) n FROM catalog_questions').get().n,0);
  assert.throws(()=>db.raw.prepare("UPDATE content_library_imports SET status='published',receipt='{}' WHERE import_id='fixture-revision'").run());

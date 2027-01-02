@@ -9,11 +9,16 @@ const PAGE=40;
 const invalid=()=>{throw new RecalledReviewError('recalled_reviewer_invalid');};
 export async function reviewerSubmissions(db,url){
  const p=url.searchParams, keys=[...p.keys()], rid=p.get('reviewer'), lane=p.get('lane'), cursor=p.get('after'), exact=p.get('assignment');
- if(keys.some(k=>!['reviewer','lane','after','assignment'].includes(k))||new Set(keys).size!==keys.length||!UUID.test(rid??'')||!['study','held','original'].includes(lane))invalid();
+ if(keys.some(k=>!['reviewer','lane','after','assignment'].includes(k))||new Set(keys).size!==keys.length||!UUID.test(rid??'')||!['study','held','original','all'].includes(lane))invalid();
  const assignment=exact===null?null:Number(exact);
- if(assignment!==null&&(lane==='study'||cursor!==null||!Number.isSafeInteger(assignment)||assignment<=0||String(assignment)!==exact))invalid();
- const after=cursor===null?Number.MAX_SAFE_INTEGER:Number(cursor);
- if(!Number.isSafeInteger(after)||after<=0||(cursor!==null&&String(after)!==cursor))invalid();
+ if(assignment!==null&&(['study','all'].includes(lane)||cursor!==null||!Number.isSafeInteger(assignment)||assignment<=0||String(assignment)!==exact))invalid();
+ const after=cursor===null||lane==='all'?Number.MAX_SAFE_INTEGER:Number(cursor);
+ if(!Number.isSafeInteger(after)||after<=0||(lane!=='all'&&cursor!==null&&String(after)!==cursor))invalid();
+ let timelineAfter=null;
+ if(lane==='all'&&cursor!==null){
+  try{timelineAfter=JSON.parse(cursor);}catch{invalid();}
+  if(!Array.isArray(timelineAfter)||timelineAfter.length!==3||typeof timelineAfter[0]!=='string'||timelineAfter[0].length>64||!['held','original','study'].includes(timelineAfter[1])||!Number.isSafeInteger(timelineAfter[2])||timelineAfter[2]<=0||JSON.stringify(timelineAfter)!==cursor)invalid();
+ }
  // Versioned source snapshots, not the mutable latest question, supply the preview.
  const revisions=assignment!==null&&await hasPrivateRevisions(db);
  const queries={
@@ -41,6 +46,17 @@ export async function reviewerSubmissions(db,url){
  const reviewerId=rid.toLowerCase();
  const seen=await db.prepare('SELECT 1 ok FROM recalled_reviewers WHERE user_id=?').bind(reviewerId).first();
  if(!seen)invalid();
+ // All lanes retain their existing predicates, exact version and independent IDs.
+ if(lane==='all'){
+  const union=['study','held','original'].map(l=>`SELECT '${l}' lane,q.assignmentId,q.questionId,q.versionRef,q.subject,q.stem,q.decision,q.recordedAt,q.note,q.evidence,q.withdrawn,${l==='original'?'importId batchRef':'NULL batchRef'} FROM (${queries[l]}) q`).join(' UNION ALL ');
+  const where=timelineAfter?'WHERE (coalesce(recordedAt,\'\')<? OR (coalesce(recordedAt,\'\')=? AND (lane>? OR (lane=? AND assignmentId<?))))':'';
+  const args=['study','held','original'].flatMap(()=>[reviewerId,after]);
+  if(timelineAfter)args.push(timelineAfter[0],timelineAfter[0],timelineAfter[1],timelineAfter[1],timelineAfter[2]);
+  const rs=(await db.prepare(`SELECT * FROM (${union}) ${where} ORDER BY coalesce(recordedAt,'') DESC,lane,assignmentId DESC LIMIT ${PAGE+1}`).bind(...args).all()).results??[];
+  const items=rs.slice(0,PAGE).map(({batchRef,...x})=>({...x,...(x.lane==='original'?{importId:batchRef}:{}),subject:x.lane==='original'?JSON.parse(x.subject).join(', '):x.subject,withdrawn:x.withdrawn===1}));
+  const last=items.at(-1);
+  return {contractId:'owner-reviewer-timeline-v1',reviewerId,lane,items,next:rs.length>PAGE?JSON.stringify([last.recordedAt??'',last.lane,last.assignmentId]):null};
+ }
  // Exact receipt inspection: reuse the completed-review and reviewer predicates, never read a current draft.
  const rows=(await db.prepare(queries[lane]+(assignment===null?' ORDER BY a.id DESC LIMIT '+(PAGE+1):' AND a.id=? LIMIT 1')).bind(reviewerId,after,...(assignment===null?[]:[assignment])).all()).results??[];
  if(assignment!==null){

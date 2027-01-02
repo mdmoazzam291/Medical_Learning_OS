@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {bankState,selectionScope,assignmentPlan,verifyAssignmentReceipt,recallBankPage,originalBankRows,detailHref,isDecisionRow} from '../web/question-bank-admin.js';
+import {bankState,selectionScope,assignmentPlan,verifyAssignmentReceipt,recallBankPage,originalBankPage,originalBankRows,detailHref,isDecisionRow} from '../web/question-bank-admin.js';
 const sha='a'.repeat(64),who='11111111-1111-4111-8111-111111111111';
 const held={id:'UPYQ-000001',lane:'held',subject:'Physiology',stem:'Fiction one',assigned:0,reviewed:0,concerns:0}, original={id:'mock-original',lane:'original',batchId:'batch-1',batchDigest:sha,subject:'Anatomy',stem:'Fiction two',assigned:1,reviewed:1,concerns:0,assignable:true};
 test('private evidence state is separate from preview route and unavailable identity',()=>{
@@ -35,4 +35,15 @@ test('current preview routing fails closed, avoids held fallback and never borro
  assert.equal(isDecisionRow({...held,assigned:2,reviewed:1,concerns:1}),true);
  assert.equal(isDecisionRow({...held,assigned:1,reviewed:1}),true);
  assert.equal(isDecisionRow({...q,assigned:1,reviewed:1}),false);
+});
+
+test('original cursor accepts sparse pages, rejects replay, wrong scope and out-of-order identities',()=>{
+ const item={...original,answered:1};
+ const base={contractId:'original-owner-bank-v1',privateOnly:true,publishesToLearners:false,scanned:25,items:[item],next:{batch:'batch-1',id:'z'}};
+ assert.equal(originalBankPage(base,null,{state:'reviewed'}).items.length,1);
+ assert.equal(originalBankPage({...base,items:[]},null,{state:'all'}).next.id,'z');
+ assert.throws(()=>originalBankPage(base,base.next));
+ assert.throws(()=>originalBankPage(base,null,{batch:'other'}));
+ assert.throws(()=>originalBankPage({...base,items:[item,item]}));
+ assert.throws(()=>originalBankPage({...base,publishesToLearners:true}));
 });

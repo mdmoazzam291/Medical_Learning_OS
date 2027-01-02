@@ -167,7 +167,7 @@ function dashboardMarkup(data) {
       <nav class="qb-tabs" aria-label="Question Bank views"><a href="#admin-questions" data-qb-nav="browse">Browse</a><a href="#admin-reviewers" data-qb-nav="review">Review</a><a href="#admin-question-imports" data-qb-nav="imports">Imports</a><a href="#admin-question-release" data-qb-nav="release">Release</a></nav>
       <div id="qb-browse-panel">
         <div id="owner-question-bank" aria-label="Question inventory"></div>
-        <dialog class="qb-focus" id="qb-practice-panel" aria-label="Practice by subject"><form method="dialog"><button class="secondary">Close</button></form><section id="owner-recalled-practice" class="concept-editor"></section></dialog>
+        <dialog class="qb-focus" id="qb-practice-panel" aria-label="Admin preview practice by subject"><form method="dialog"><button class="secondary">Close</button></form><section id="owner-recalled-practice" class="concept-editor"></section></dialog>
       </div>
       <div id="admin-question-release" hidden>
         <div class="section-heading"><div><h2>Release Desk</h2><p>Inspect completed reviews and resolve blockers. Review evidence never publishes a question.</p></div></div>

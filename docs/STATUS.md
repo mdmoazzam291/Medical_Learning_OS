@@ -1,3 +1,6 @@
+# Question Bank V4.1 offline candidate — 2027-01-02 14:50 UTC
+Global original preview discovery in bounded pages, chronological owner reviewer receipts over all three lanes, private practice label clarification, and V4 restore schema guard. See QBANK_V4_1_COMPLETION.md. No live changes. Final local tests: 2471 passed, 49 existing skipped, zero failed; check and 257-file build passed. Fictional Chromium phone/tablet/desktop checks passed. Physical iOS and hosted CI pending.
+
 ## Admin watermark appearance only • 2027-01-02
 Branch ux/admin-sage-themes from 463bb054 (#701). The Question Bank intake panel has a collapsed pair of static light/dark illustration samples. The current label tracks the existing root appearance. No upload or permission reads, branding application, new preference, API, data writes or learner changes. Remaining watermark work deferred. Two targeted Node tests and JS syntax passed locally. Check appearance changes and wrapping on iPhone and iPad before release. No merge authorized.
 
