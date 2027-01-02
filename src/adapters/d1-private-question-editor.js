@@ -107,3 +107,99 @@ export async function setPrivateCreditVisibility(db,x,actor,now){
  if(r.meta?.changes!==1)fail(409,'stale_version');
  return {...current,showReviewerName:x.showReviewerName};
 }
+
+const decisionInsert = `INSERT INTO private_owner_decisions(id,lane,question_id,source_ref,source_digest,revision,digest,actor,authority,scope,
+ operation_id,fingerprint,previous,event,category,reason)
+SELECT (SELECT coalesce(max(id),0)+1 FROM private_owner_decisions),?,?,?,?,?,?,?,'owner','private_text_only',?,?,?,?,?,?
+WHERE NOT EXISTS(SELECT 1 FROM catalog_questions WHERE question_id=?)
+ AND NOT EXISTS(SELECT 1 FROM content_library_imports i,json_each(i.manifest,'$.questions') j
+ WHERE i.status='draft' AND (?='held' OR i.import_id<>?) AND json_extract(j.value,'$.questionId')=?)
+ AND ((?='held' AND EXISTS(SELECT 1 FROM content_recalled_question_drafts
+    WHERE question_id=? AND document=? AND practice_eligible=0))
+ OR (?='original' AND NOT EXISTS(SELECT 1 FROM content_recalled_question_drafts WHERE question_id=?)
+ AND EXISTS(SELECT 1 FROM content_library_imports i,json_each(i.manifest,'$.questions') j
+    WHERE i.import_id=? AND i.status='draft' AND i.digest=? AND i.manifest=?
+    AND json_extract(j.value,'$.questionId')=? AND json_array_length(j.value,'$.origins')=0)))
+RETURNING id,recorded_at;
+`;
+export async function ownerDecision(db,x,actor,write=false){
+ const fields='importId,lane,questionId';
+ if(!valid(actor)||!keys(x,write?'category,digest,event,importId,lane,operationId,previous,questionId,reason,sourceDigest,version':fields))fail(400,'invalid_decision');
+ identity(x);
+ if(!await one(db,"SELECT 1 FROM sqlite_master WHERE type='table' AND name='private_owner_decisions'"))fail(503,'migration_required');
+ const scope={lane:x.lane,questionId:x.questionId,importId:x.importId};
+ const b=await base(db,scope);
+ const t=await activePrivateSnapshot(db,{...scope,...b});
+ const doc=JSON.parse(t.snapshot);
+ const media=x.lane==='held' && (doc.questionImages?.length||doc.explanationImages?.length);
+ const pins={...scope,sourceDigest:b.sourceDigest,version:t.version,digest:t.digest};
+ const receipt={contractId:'private-owner-decision-v1',privateOnly:true,publishesToLearners:false,...pins};
+ if(!write){
+  const rows=await all(db,'SELECT id,event,category,reason,actor,recorded_at FROM private_owner_decisions WHERE lane=? AND question_id=? AND source_ref=? AND source_digest=? AND revision=? AND digest=? ORDER BY id DESC LIMIT 11',x.lane,x.questionId,b.sourceRef,b.sourceDigest,t.version,t.digest);
+  return {...receipt,previous:rows[0]?.id??0,canInspect:!media,history:rows.slice(0,10),more:rows.length>10};
+ }
+ const {operationId:op,previous:prev,event,category,reason}=x;
+ if(!valid(op)||!Number.isSafeInteger(prev)||prev<0||typeof reason!=='string'||reason.length>1200||reason!==reason.trim()||
+    !['inspect','correct','withdraw'].includes(event)||(event==='inspect'?reason!==''||media:!reason)||
+    (event==='correct'?!['key','stimulus','explanation','evidence','wording'].includes(category):category!=='')||
+    (event==='withdraw'&&!prev))fail(400,'invalid_action');
+ const fp=await sha256Hex(JSON.stringify([actor,x.lane,x.questionId,x.importId,x.version,x.digest,x.sourceDigest,prev,event,category,reason]));
+ const replay=async()=>{
+  const old=await one(db,'SELECT id,actor,fingerprint,recorded_at FROM private_owner_decisions WHERE operation_id=?',op);
+  if(!old)return null;
+  if(old.actor!==actor||old.fingerprint!==fp)fail(409,'operation_conflict');
+  return {...receipt,id:old.id,recorded_at:old.recorded_at,replay:true};
+ };
+ if(t.version!==x.version||t.digest!==x.digest||b.sourceDigest!==x.sourceDigest)fail(409,'stale_decision');
+ const seen=await replay();if(seen)return seen;
+ const args={lane:x.lane,qid:x.questionId,src:b.sourceRef,base:b.sourceDigest,rev:t.version,digest:t.digest,actor,op,fp,prev,event,category,reason,raw:b.raw};
+ let saved;
+ try{saved=await one(db,decisionInsert,...['lane', 'qid', 'src', 'base', 'rev', 'digest', 'actor', 'op', 'fp', 'prev', 'event', 'category', 'reason', 'qid', 'lane', 'src', 'qid', 'lane', 'qid', 'raw', 'lane', 'qid', 'src', 'base', 'raw', 'qid'].map(k=>args[k]));}
+ catch(err){
+  const old=await replay();if(old)return old;
+  if(!String(err).includes('decision_conflict'))throw err;
+ }
+ if(!saved)fail(409,'stale_decision');
+ return {...receipt,...saved,replay:false};
+}
+
+// Restore visibility only. Reuse the assignment, its due date and all prior exposure.
+export async function changeReviewAccess(db,x,actor,now){
+ if(!valid(actor)||!keys(x,'action,assignmentId,confirm,digest,importId,lane,previous,questionId,reason,reviewerId')||
+    x.confirm!==true||!['restore','close'].includes(x.action)||!Number.isSafeInteger(x.previous)||x.previous<0||
+    !valid(x.digest,S)||!valid(x.reviewerId)||!Number.isSafeInteger(x.assignmentId)||x.assignmentId<1||
+    typeof x.reason!=='string'||!x.reason.trim()||x.reason.length>400)fail(400,'invalid_access');
+ identity(x);
+ const held=x.lane==='held',table=held?'recalled_held_review_assignments':'original_draft_review_assignments';
+ const a=await one(db,`SELECT * FROM ${table} WHERE id=? AND reviewer_id=? AND digest=? AND question_id=?`,x.assignmentId,x.reviewerId,x.digest,x.questionId);
+ if(!a||(!held&&x.importId!==a.import_id))fail(409,'assignment_changed');
+ let guard='1',args=[];
+ if(x.action==='restore'){
+  const b=await base(db,x);
+  const t=await activePrivateSnapshot(db,{...x,...b});
+  if(a.snapshot!==t.snapshot)fail(409,'snapshot_changed');
+  if(held){
+   const doc=JSON.parse(t.snapshot);
+   if(doc.questionImages?.length||doc.explanationImages?.length||a.media!=='[]'||a.revision_digest!==(t.version>1?t.digest:null))fail(409,'media_or_revision');
+   guard='EXISTS(SELECT 1 FROM content_recalled_question_drafts WHERE question_id=? AND document=? AND practice_eligible=0)';
+   args=[x.questionId,b.raw];
+  }else{
+   if(a.import_digest!==b.sourceDigest||a.digest!==t.digest)fail(409,'import_changed');
+   guard="EXISTS(SELECT 1 FROM content_library_imports WHERE import_id=? AND digest=? AND status='draft' AND manifest=?) AND NOT EXISTS(SELECT 1 FROM content_recalled_question_drafts WHERE question_id=?)";
+   args=[x.importId,b.sourceDigest,b.raw,x.questionId];
+  }
+  guard+=` AND NOT EXISTS(SELECT 1 FROM catalog_questions WHERE question_id=?)
+   AND NOT EXISTS(SELECT 1 FROM content_library_imports i,json_each(i.manifest,'$.questions') j
+    WHERE i.status='draft' AND i.import_id IS NOT ? AND json_extract(j.value,'$.questionId')=?)
+   AND coalesce((SELECT max(version) FROM content_private_question_revisions WHERE lane=? AND question_id=?),1)=?
+   AND EXISTS(SELECT 1 FROM recalled_reviewers WHERE user_id=? AND active=1 AND agreed_at IS NOT NULL AND (away_until IS NULL OR away_until<?))`;
+  args.push(x.questionId,x.importId,x.questionId,x.lane,x.questionId,t.version,x.reviewerId,now.toISOString().slice(0,10));
+ }
+ let row;
+ try{
+  row=await one(db,`INSERT INTO private_review_access(lane,assignment_id,digest,action,previous,actor,reason,recorded_at)
+   SELECT ?,?,?,?,?,?,?,? WHERE ${guard} RETURNING id`,x.lane,x.assignmentId,x.digest,x.action,x.previous,actor,x.reason.trim(),now.toISOString(),...args);
+ }catch(e){if(!String(e).includes('access_conflict'))throw e;}
+ if(!row)fail(409,'access_conflict');
+ return {contractId:'private-review-access-v1',lane:x.lane,assignmentId:x.assignmentId,action:x.action,accessHead:row.id,privateOnly:true,publishesToLearners:false};
+}

@@ -104,7 +104,7 @@ function cardMarkup(r, overdueByName) {
     '<p class="rv-actions">' +
       (r.active && !r.awayUntil ? '<button type="button" class="secondary" data-rv-assign-to="' + e(r.userId) + '">Assign questions</button> ' : '') +
       '<button type="button" class="secondary" data-rv-history="' + e(r.userId) + '">Reviewed questions' + (r.stats ? ' ('+e(n(s.matched)+n(s.assessed)+n(h.assessed)+n(original?.assessed))+ ' recorded)' : '') + '</button> ' +
-      (n(r.open) ? '<button type="button" class="secondary" data-rv-manage="' + e(r.userId) + '">Manage Study open questions (' + e(r.open) + ')</button> ' : '') + '</p>' +
+      '<button type="button" class="secondary" data-rv-manage="'+e(r.userId)+'">Manage assignments</button></p>' +
     '<details class="rv-card-details"><summary>Reviewer details</summary>' +
     '<p class="rv-card-status">' + statusToken(r.agreed ? 'ok' : 'warning', r.agreed ? 'Agreement accepted' : 'Agreement not yet') + ' ' +
       statusToken(r.verified ? 'ok' : 'warning', r.verified ? 'Registration verified' : 'Not verified') + '</p>' +
@@ -149,15 +149,34 @@ export function assignToMarkup(state) {
       ' <span class="muted">' + e(n(reviewerStats(r).totals.pending)) + ' waiting</span></label>').join('') +
     '<label class="rv-limit">At most <input type="number" min="1" max="500" inputmode="numeric" placeholder="no limit" value="' + e(state.limit ?? '') + '" data-rv-limit> questions (optional)</label></fieldset>';
 }
+function deskMarkup(m,who){
+ const p=m.desk;
+ const tabs='<div class="rv-actions">'+[['held','Recalled drafts'],['original','Originals'],['study','Admin previews']].map(([k,label])=>'<button type="button" data-rv-lane="'+k+'" aria-pressed="'+(m.lane===k)+'">'+label+'</button>').join('')+(m.desk?'<button type="button" data-rv-manage-close>Close</button>':'')+'</div>';
+ if(!p)return tabs;
+ const rows=p.items.map((x,i)=>{
+  const href='/web/held-review.html?'+new URLSearchParams({questionId:x.questionId,detail:'1',from:'review',...(p.lane==='original'?{original:'1',importId:x.importId}:{})});
+  return '<li><label class="rv-check"><input type="checkbox" data-desk-item="'+i+'" '+(x.started||x.accessHead?'disabled':'')+'>'+e(x.subject||'Unclassified')+' · '+e(x.questionId)+'</label><small>'+e(x.started?'In progress':x.accessHead?'Restored access':'Unanswered')+' · Due '+e(x.dueAt.slice(0,10))+'</small> <a href="'+e(href)+'">View or transfer</a></li>';
+ }).join('');
+ return '<section class="rv-manage qb-desk"><h3 id="rv-manage-title" tabindex="-1">Assignments · '+e(who?.displayName||'Reviewer')+'</h3>'+tabs+
+ '<p role="status">'+e(m.notice||'')+'</p><label>Exact subject <input data-desk-subject value="'+e(m.subject)+'" placeholder="All subjects"></label> <button type="button" data-desk-page="">Apply / refresh</button>'+
+ (p.error?'<p role="alert">Queue unavailable. Check owner access and refresh.</p>':
+ '<p>'+e(p.total)+' pending · '+e(p.started)+' in progress · '+e(p.overdue)+' overdue</p><p>'+ (p.eligible?'Account active with agreement. Inbox eligibility does not confirm opening or image availability.':'Account inactive or agreement missing. Delivery blocked.')+'</p>'+
+ (rows?'<label class="rv-check"><input type="checkbox" data-desk-all> Select unanswered on this page</label><ul class="rv-manage-list">'+rows+'</ul>'+
+ '<p>Return removes this reviewer’s access only. The same reviewer may need a separate restore. Other assignments stay active.</p><label>Reason <input maxlength="400" data-desk-reason></label> <button type="button" data-desk-return>Return selected to Admin</button>':'<p>No pending assignments on this page.</p>')+
+ (m.trail.length?'<button type="button" data-desk-page="back">Previous</button>':'')+
+ (p.next?'<button type="button" data-desk-page="next">Next 25</button>':''))+'</section>';
+}
 export function manageMarkup(m, reviewers) {
   if (!m) return '';
   const who = reviewers.find((r) => r.userId === m.userId);
   if (!m.items) return '<section class="rv-manage" aria-label="Open questions"><p class="muted" tabindex="-1" role="status">Loading open questions…</p></section>';
+  if(m.desk)return deskMarkup(m,who);
   const shown = m.items.filter((x) => (!m.subject || x.subject === m.subject) && (!m.image || (m.image === 'with') === x.image));
   const subjects = [...new Set(m.items.map((x) => x.subject).filter(Boolean))];
   const others = reviewers.filter((r) => r.active && r.userId !== m.userId);
   const chosen = shown.filter((x) => m.selected.includes(x.assignmentId)).length;
   return '<section class="rv-manage" aria-labelledby="rv-manage-title"><h3 id="rv-manage-title" tabindex="-1">Open questions: ' + e(who?.displayName || '') + '</h3>' +
+    (m.lane?deskMarkup(m,who):'') + (m.items.length===500?'<p>First 500 open previews only. Counts and filters cover this page.</p>':'') +
     '<p class="muted">Not answered yet. Withdrawn questions leave the reviewer’s list and can be assigned to someone else. Answered questions cannot be withdrawn.</p>' +
     '<div class="rv-filters"><label>Subject <select data-rv-mfilter="subject">' + opt('', 'All', m.subject ?? '') + subjects.map((x) => opt(x, x, m.subject)).join('') + '</select></label>' +
     '<label>Image <select data-rv-mfilter="image">' + opt('', 'With or without', m.image ?? '') + opt('with', 'With image', m.image) + opt('without', 'Without image', m.image) + '</select></label>' +
@@ -346,7 +365,7 @@ async function copy(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
 }
 
-export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview, changeAssignment = null, categories = null, openAssignments = null, reviewHistory = null, inspectPrivateReceipt = null, inspectReviewVersion = null, inspectReviewImage = null, changeAssignments = null, cancelInvite = null, heldReviewers = null, heldAssignPreview = null, heldAssignAllChunk = null, compact=false }) {
+export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview, changeAssignment = null, categories = null, assignmentDesk = null, returnUnanswered = null, openAssignments = null, reviewHistory = null, inspectPrivateReceipt = null, inspectReviewVersion = null, inspectReviewImage = null, changeAssignments = null, cancelInvite = null, heldReviewers = null, heldAssignPreview = null, heldAssignAllChunk = null, compact=false }) {
   let state = { reviewers: null, overview: null, invites: [], message: '', busy: false, preview: null, dueDays: 7, addOpen: false, addError: '', addNotFound: false, draft: {}, copyFallback: '', filter: {}, categories: null, manage: null, history:null, compact, view: compact?'reviewers':'queue', queue: 'needs', overdueItem: null, assignOpen: false, spotOpen: null,
     held: { open: false, reviewers: [], reviewerId: '', subject: '', dueDays: 7, authorise: false, preview: null, previewKey: '', busy: false, message: '', totals: null, skipped: [], resumeAfter: '' } };
   const historyMediaUrls=new Set();
@@ -361,11 +380,27 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
   const closeAdd = () => ({ addOpen: false, addError: '', addNotFound: false, draft: {} });
   const activeFilter = () => { const f = {}; for (const [k, v] of Object.entries(state.filter)) if (v !== '' && v !== false && v != null) f[k] = v; return Object.keys(f).length ? f : null; };
   if (categories) categories().then((c) => { if (!disposed) { state.categories = c; render(); } }, () => {});
+  async function openDesk(userId,lane='held',subject='',trail=[],notice=''){
+    if(disposed||state.busy||!assignmentDesk)return;
+    if(lane==='study')return openManage(userId);
+    const gen=++manageEpoch;
+    historyEpoch++;clearHistoryMedia();state.history=null;
+    const m={userId,lane,subject,trail,notice,items:null};
+    state.manage=m;render();
+    try{
+      const p=await assignmentDesk({reviewerId:userId,lane,subject,after:trail.at(-1)||''});
+      if(p.contractId!=='assignment-desk-v1'||p.lane!==lane||p.reviewerId!==userId||!Array.isArray(p.items)||p.items.length>25)throw Error();
+      m.desk=p;
+    }catch{m.desk={error:true};}
+    if(disposed||gen!==manageEpoch||state.manage!==m)return;
+    m.items=[];render(()=>root.querySelector('#rv-manage-title'));
+    root.querySelector('#rv-manage-title')?.scrollIntoView?.({block:'nearest'});
+  }
   async function openManage(userId) {
     if (state.busy || !openAssignments) return;
     historyEpoch++;clearHistoryMedia();state.history=null;
     const gen = ++manageEpoch;
-    state.manage = { userId, items: null, selected: [], subject: '', image: '' };
+    state.manage = { userId, lane:assignmentDesk?'study':null, items: null, selected: [], subject: '', image: '' };
     render(() => root.querySelector('.rv-manage [role="status"]'));
     try {
       const r = await openAssignments(userId);
@@ -593,6 +628,48 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     render(() => root.querySelector('[data-rv-held-preview]'));
   }
   const click = async (ev) => {
+
+    const m=state.manage;
+    const laneButton=ev.target.closest('[data-rv-lane]');
+    if(laneButton&&m)return openDesk(m.userId,laneButton.dataset.rvLane);
+    if(m?.desk){
+      const nav=ev.target.closest('[data-desk-page]');
+      if(nav){
+        const dir=nav.dataset.deskPage;
+        return openDesk(m.userId,m.lane,dir?m.subject:root.querySelector('[data-desk-subject]').value.trim(),
+          dir==='next'?[...m.trail,m.desk.next]:dir==='back'?m.trail.slice(0,-1):[]);
+      }
+      if(ev.target.closest('[data-desk-all]')){
+        for(const box of root.querySelectorAll('[data-desk-item]:enabled'))box.checked=ev.target.checked;
+        return;
+      }
+      if(ev.target.closest('[data-desk-return]')&&!state.busy&&returnUnanswered){
+        const items=Array.from(root.querySelectorAll('[data-desk-item]:enabled:checked'),box=>{
+          const {assignmentId,digest}=m.desk.items[Number(box.dataset.deskItem)];
+          return {assignmentId,digest};
+        });
+        const reason=root.querySelector('[data-desk-reason]').value.trim();
+        const msg=root.querySelector('.qb-desk [role=status]');
+        if(!items.length||!reason){msg.textContent='Select unanswered work and enter a reason.';return;}
+        const name=state.reviewers.find(x=>x.userId===m.userId)?.displayName;
+        if(!name||!window.confirm('Withdraw '+items.length+' unanswered assignments from '+name+'? Other reviewers keep their access.'))return;
+        state.busy=true;
+        const gen=++manageEpoch;
+        msg.textContent='Waiting for withdrawal receipts…';
+        for(const c of root.querySelectorAll('.qb-desk button,.qb-desk input'))c.disabled=true;
+        let notice;
+        try{
+          const p=await returnUnanswered({reviewerId:m.userId,lane:m.lane,items,reason,confirm:true});
+          if(p.contractId!=='assignment-return-v1'||p.reviewerId!==m.userId||p.lane!==m.lane||p.returned.length!==items.length||!items.every(x=>p.returned.includes(x.assignmentId)))throw Error();
+          notice='Returned '+items.length+' to Admin. Assignment receipts '+p.returned.join(', ')+'.';
+        }catch{notice='Return unconfirmed. Reconcile the current list and history before retrying.';}
+        state.busy=false;
+        if(disposed||gen!==manageEpoch)return;
+        await openDesk(m.userId,m.lane,m.subject,[],notice);
+        return load(notice);
+      }
+    }
+
     const v = ev.target.closest('[data-rv-view]');
     if (v) { state.view = v.getAttribute('data-rv-view'); return render(); }
     const q = ev.target.closest('[data-rv-queue]');
@@ -682,6 +759,10 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
       render(()=>root.querySelector('[data-rv-inspected]'));root.querySelector('[data-rv-inspected]')?.scrollIntoView?.({block:'nearest'});return;
     }
     const mg = ev.target.closest('[data-rv-manage]');
+    if(mg&&assignmentDesk){
+      const id=mg.getAttribute('data-rv-manage');
+      return openDesk(id,state.reviewers.find(x=>x.userId===id)?.open?'study':'held');
+    }
     if (mg && openAssignments) return openManage(mg.getAttribute('data-rv-manage'));
     if (ev.target.closest('[data-rv-manage-close]')) { manageEpoch += 1; state.manage = null; return render(); }
     const bulk = ev.target.closest('[data-rv-bulk]');

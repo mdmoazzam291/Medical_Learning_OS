@@ -52,6 +52,98 @@ function ownerMediaSlots(root,slots,makePath,context){
   void mountOwnerImageComparison(root,{title:(i.role==='prompt'?'Question':'Explanation')+' image '+(i.position+1),load:()=>ownerImage(makePath(i)),privateProposal:{api,identity,assignments:context.assignments||[]}});
  }
 }
+function decisions(container,d,scope){
+ const panel=el('details'),box=el('div');
+ panel.append(el('summary','Owner decision · private text only'),box);container.append(panel);
+ const matches=r=>r.contractId==='private-owner-decision-v1'&&r.privateOnly===true&&r.publishesToLearners===false&&
+   r.questionId===scope.questionId&&r.lane===scope.lane&&r.importId===scope.importId&&r.digest===d.currentDigest&&r.version===d.revision;
+ async function load(){
+  box.replaceChildren(el('p','Checking this version…'));
+  try{
+   const r=await editorRequest('/decision'+params(scope));
+   if(!matches(r))throw Error();
+   box.replaceChildren(details('Version '+r.version+' · '+r.digest),details('Inspection does not resolve corrections or grant clinical, rights or release approval.'));
+   const history=el('details');
+   history.append(el('summary',r.more?'Latest 10 receipts':'Receipts ('+r.history.length+')'));
+   for(const a of r.history)history.append(details('#'+a.id+' · '+a.recorded_at+' · '+a.actor+' · '+a.event+' '+a.category+' '+a.reason));
+   const last=r.history[0];
+   box.append(details(last?'Last action · '+last.event+' '+last.category+' '+last.reason:'No recorded action'),history);
+   const action=select([['','Choose action'],...(r.canInspect?[['inspect','Record private inspection']]:[]),['correct','Request correction'],...(last&&last.event!=='withdraw'?[['withdraw','Withdraw latest action']]:[])]);
+   const category=select(['key','explanation','stimulus','evidence','wording'].map(v=>[v,v]));
+   const reason=el('textarea');reason.maxLength=1200;
+   const group=label('Correction type',category),note=label('Reason',reason);
+   const sync=()=>{group.hidden=action.value!=='correct';note.hidden=!['correct','withdraw'].includes(action.value);};
+   action.addEventListener('change',sync);sync();
+   if(!r.canInspect)box.append(details('Image inspection remains on hold.'));
+   box.append(label('Decision',action),group,note,button('Record decision',async()=>{
+    const event=action.value;
+    if(!event||(event!=='inspect'&&!reason.value.trim()))throw Error('Choose an action and enter the required reason');
+    const body={...scope,digest:r.digest,version:r.version,sourceDigest:r.sourceDigest,previous:r.previous,operationId:crypto.randomUUID(),
+      event,category:event==='correct'?category.value:'',reason:event==='inspect'?'':reason.value.trim()};
+    try{
+     const saved=await editorRequest('/decision',{body});
+     if(!matches(saved)||!saved.id)throw Error();
+     status.textContent='Private receipt #'+saved.id;await load();
+    }catch{box.replaceChildren(details('Save unconfirmed. Check receipts before trying again.'),button('Check receipts',load));}
+   }));
+  }catch{box.replaceChildren(details('Decision unavailable. Check owner access, version and storage.'),button('Check again',load));}
+ }
+ panel.addEventListener('toggle',()=>{if(panel.open&&!box.childElementCount)void load();});
+}
+function accessControl(row,a,d,importId,refresh){
+ const close=!a.withdrawn;
+ if(close&&!a.accessHead)return;
+ if(!close&&(a.historical||a.answer||a.answered_at||a.verdict||d.practiceEligible||d.catalogued||
+    d.document.questionImages?.length||d.document.explanationImages?.length))return;
+ const action=close?'close':'restore',panel=el('details'),reason=field('text'),confirm=field('checkbox');
+ reason.maxLength=400;
+ panel.append(el('summary',close?'Withdraw restored access':'Restore same reviewer'),
+   details(close?'This removes access and preserves all receipts.':'Previously seen. Keeps the original due date and assignment. Other reviewers keep access.'),
+   label('Reason',reason),label('Confirm for '+a.reviewer,confirm),
+   button(close?'Withdraw restored access':'Restore assignment',async()=>{
+    if(!confirm.checked||!reason.value.trim())throw Error('Enter a reason and confirm this reviewer');
+    const body={lane:original?'original':'held',questionId:d.id,importId,assignmentId:a.id,reviewerId:a.reviewer_id,
+     previous:a.accessHead,digest:a.digest,action,reason:reason.value.trim(),confirm:true};
+    try{
+     const r=await editorRequest('/access',{body});
+     if(r.contractId!=='private-review-access-v1'||r.assignmentId!==a.id||r.lane!==body.lane||r.action!==action||!(r.accessHead>a.accessHead))throw Error();
+     status.textContent='Access receipt #'+r.accessHead;
+     await refresh();
+    }catch{panel.replaceChildren(el('summary','Access change unconfirmed'),button('Check current access',refresh));}
+   }));
+ row.append(panel);
+}
+function transfer(row,a,d,importId,refresh){
+ accessControl(row,a,d,importId,refresh);
+ if(a.accessHead)return;
+ if(a.historical||a.withdrawn||a.answer||a.answered_at||a.verdict)return;
+ const panel=el('details'),body=el('div');row.append(panel);
+ panel.append(el('summary','Transfer unanswered assignment'),body);
+ panel.addEventListener('toggle',async()=>{
+  if(!panel.open||body.childElementCount)return;
+  body.append(details('Checking reviewers…'));
+  try{
+   const list=await request('reviewers');
+   if(list.contractId!=='held-owner-reviewers-v1')throw Error();
+   const who=select([['','Select another reviewer'],...list.items.filter(x=>x.id!==a.reviewer_id).map(x=>[x.id,x.name+' · '+x.id.slice(-6)])]);
+   const reason=field('text'),confirm=field('checkbox');reason.maxLength=400;
+   body.replaceChildren(label('Replacement',who),label('Reason',reason),
+    label('Remove current access and assign this version for 7 days. Returning access requires separate owner action.',confirm),
+    button('Confirm transfer',async()=>{
+     if(!confirm.checked||!who.value||!reason.value.trim())throw Error('Choose reviewer, reason and confirmation');
+     const plan={ids:[d.id],reviewerId:who.value,confirm:true,dueDays:7,...(original?{importId,digest:d.importDigest}:{})};
+     const payload={lane:original?'original':'held',assignmentId:a.id,digest:a.digest,confirm:true,reason:reason.value.trim(),plan};
+     body.replaceChildren(details('Transferring…'));
+     try{
+      const r=await editorRequest('/transfer',{body:payload});
+      if(r.contractId!=='private-transfer-v1'||r.withdrawn!==a.id||r.replacement?.digest!==a.digest||r.replacement.id!==d.id||!r.replacement.assignmentId)throw Error();
+      body.replaceChildren(details('Replacement #'+r.replacement.assignmentId));
+      await refresh();
+     }catch{body.replaceChildren(details('Transfer unconfirmed. Check assignments before retrying.'),button('Refresh assignments',refresh));}
+    }));
+  }catch{body.replaceChildren(details('Reviewer list unavailable. Reopen question.'));}
+ });
+}
 function editControl(detail,identity,onSaved){
  const editor=el('section');
  const b=button('Edit',async()=>{
@@ -73,15 +165,7 @@ async function previewOwner(){
  const mediaPath=i=>'question-editor/preview-media'+params({questionVersionId:d.digest,role:i.role,position:i.position});
  const mediaContext={lane:'preview',questionId:d.questionId,versionRef:d.digest};
  ownerMediaSlots(wrap,slots.filter(i=>i.role==='prompt'),mediaPath,mediaContext);
- if(!slots.length && q.answerOptionId && q.options.some(o=>o.optionId===q.answerOptionId)){
-  const tryIt=el('details'),feedback=el('p','Choose one option. This preview does not save an attempt.');
-  feedback.setAttribute('role','status');
-  tryIt.append(el('summary','Preview as learner · text only'),details(q.stem));
-  for(const option of q.options)tryIt.append(button(option.text,async()=>{
-   feedback.textContent=(option.optionId===q.answerOptionId?'Matches the proposed key. ':'Different from the proposed key. ')+(q.explanation||'');
-  }));
-  tryIt.append(feedback);wrap.append(tryIt);
- }
+ if(!slots.length)textPreview(wrap,q,q.answerOptionId,q.options.map(o=>({id:o.optionId,text:o.text})));
  optionsView({options:q.options.map(o=>({id:o.optionId,text:o.text}))},wrap);
  wrap.append(details('Proposed answer: '+(q.answerOptionId||'unknown')),details(q.explanation||'No explanation'));
  ownerMediaSlots(wrap,slots.filter(i=>i.role==='explanation'),mediaPath,mediaContext);
@@ -104,7 +188,14 @@ async function previewOwner(){
    if(r.contractId!=='recalled-question-check-v1'||r.questionVersionId!==d.digest||r.checked!==true)throw Error('Owner decision receipt mismatch');await show();
   }));
  }else check.append(el('p','Held for image authority, review or missing evidence. No owner check offered here.'));
- wrap.append(check);
+ const gates=el('details');
+ gates.append(el('summary','Release checks · '+selected),
+   details(q.review?.blocked||q.review?.needsYou?'Reviewer concerns require attention.':q.review?.reviewed?'Review evidence recorded.':'Review incomplete or unavailable.'),
+   details(q.ownerCheck?.checked?'Private check recorded.':'Private check outstanding.'),
+   details(q.options.some(o=>o.optionId===q.answerOptionId)?'Proposed key matches an option.':'Missing or invalid proposed key.'),
+   details(slots.length?'Image-backed release held.':'No registered images on this version.'),
+   details('Use Release for server checks on source, explanation, clinical evidence, relationships, practice holds and eligibility. This view cannot authorize publication.'));
+ wrap.append(check,gates);
 
  editControl(wrap,{lane:'preview',questionVersionId:selected},async r=>{selected=r.digest;await show();status.textContent='Saved exact private preview version '+r.version+'. Re-review required.';});};
  await show();
@@ -114,6 +205,16 @@ function label(name,input){const l=el('label',name+' ');l.append(input);return l
 function field(type,value=''){const i=el('input');i.type=type;i.value=value;return i;}
 function select(items){const s=el('select');for(const [val,name] of items){const o=el('option',name);o.value=val;s.append(o);}return s;}
 function details(text){const p=el('p',text);p.style.whiteSpace='pre-wrap';return p;}
+function textPreview(container,q,key,options){
+ if(!q.stem||!key||!options?.some(o=>o.id===key))return;
+ const tryIt=el('details'),feedback=el('p','Choose one option. This preview does not save an attempt.');
+ feedback.setAttribute('role','status');
+ tryIt.append(el('summary','Preview as learner · text only'));
+ for(const option of options)tryIt.append(button(option.text,async()=>{
+   feedback.textContent=(option.id===key?'Matches the proposed key. ':'Different from the proposed key. ')+(q.explanation||'');
+ }));
+ tryIt.append(feedback);container.append(tryIt);
+}
 function optionsView(d,section){for(const o of d.options||[])section.append(details(o.id.toUpperCase()+'. '+o.text));}
 let imageUrls=[];
 function clearImages(){for(const u of imageUrls)URL.revokeObjectURL(u);imageUrls=[];}
@@ -186,13 +287,17 @@ async function owner(){
     const mediaPath=i=>'held-review/owner-media'+params({id:d.id,digest:d.currentDigest,role:i.role,position:i.position});
     const mediaContext={lane:'held',questionId:d.id,versionRef:d.currentDigest,assignments:d.assignments};
     ownerMediaSlots(detail,(doc.questionImages||[]).map((_,position)=>({role:'prompt',position})),mediaPath,mediaContext);
+    if(!doc.questionImages?.length&&!doc.explanationImages?.length)textPreview(detail,doc,doc.answerKey,doc.options);
+    else detail.append(el('p','Text simulation unavailable. Inspect the registered images and version before deciding.'));
     optionsView(doc,detail);detail.append(details('Recalled answer: '+(doc.answerKey||'unknown')),details(doc.explanation||'No recalled explanation.'));
     ownerMediaSlots(detail,(doc.explanationImages||[]).map((_,position)=>({role:'explanation',position})),mediaPath,mediaContext);
     detail.append(el('h3','Release readiness'),el('p','Private recalled draft — no version-aware publication route. '+(doc.answerKey?'Proposed recalled key present; verification independent.':'Answer key missing or unverified.')+' Source and assessment authority remain separate holds.'));
     detail.append(el('h3','Assignment evidence'));
     for(const a of d.assignments){const row=el('div');row.append(details(a.reviewer+' · assignment '+a.id+(a.historical?' · Historical version':'')+' · '+(a.withdrawn?'Withdrawn':a.verdict|| (a.answered_at?'Answered':'Pending'))),details([a.option_id,a.answer_note,a.verdict_note,a.evidence].filter(Boolean).join('\n')));
-      if(!a.withdrawn){const reason=field('text');row.append(label('Withdrawal reason',reason),button('Withdraw access',async()=>{if(!reason.value.trim())throw Error('Enter a reason');const r=await request('withdraw',{body:{assignmentId:a.id,reason:reason.value}});if(r.assignmentId!==a.id||r.status!=='withdrawn')throw Error('Receipt mismatch');await show(idValue,afterAssignment);}));}detail.append(row);}
+      transfer(row,a,d,null,()=>show(idValue,afterAssignment));
+      if(!a.withdrawn&&!a.accessHead){const reason=field('text');row.append(label('Withdraw access · reason',reason),button('Withdraw access',async()=>{if(!reason.value.trim())throw Error('Enter a reason');const r=await request('withdraw',{body:{assignmentId:a.id,reason:reason.value}});if(r.assignmentId!==a.id||r.status!=='withdrawn')throw Error('Receipt mismatch');await show(idValue,afterAssignment);}));}detail.append(row);}
     if(d.next)detail.append(button('More assignment evidence',()=>show(idValue,d.next)));
+    if(!d.practiceEligible&&!d.catalogued)decisions(detail,d,{lane:'held',questionId:idValue,importId:null});
     if(!d.practiceEligible)editControl(detail,{lane:'held',questionId:idValue,importId:null},async()=>{await show(idValue);});
   };
   async function page(){
@@ -241,6 +346,7 @@ async function originalOwner(){
     if(token!==generation||dt!==detailGeneration)return;
     if(d.contractId!=='original-owner-detail-v1'||d.id!==id||d.privateOnly!==true||d.publishesToLearners!==false)throw Error('Exact detail receipt mismatch');
     detail.replaceChildren(el('h2',d.id+' · '+d.subject+(d.revision?' · V'+d.revision:'')),el('p','Current private draft · not a historical receipt'),details(d.document.stem));
+    if(!d.document.images?.length&&!d.document.questionImages?.length&&!d.document.explanationImages?.length)textPreview(detail,d.document,d.document.answerOptionId,d.document.options.map(o=>({id:o.optionId,text:o.text})));
     optionsView({options:d.document.options.map(o=>({id:o.optionId,text:o.text}))},detail);
     detail.append(details('Unverified proposed key: '+d.document.answerOptionId),details(d.document.explanation));
     detail.append(el('p','Original question media is not yet supported in this private lane. Any image-dependent requirement remains held.'));
@@ -251,7 +357,8 @@ async function originalOwner(){
       row.append(details(a.reviewer+(a.historical?' · Historical version':'')+' · '+(a.withdrawn?'Withdrawn':a.verdict|| (a.answer?'Answered':'Pending'))));
       if(a.answer)row.append(details(JSON.stringify(a.answer)));
       if(a.reviewEvidence)row.append(details(JSON.stringify(a.reviewEvidence)));
-      if(!a.withdrawn){const reason=field('text');row.append(label('Withdrawal reason',reason),button('Withdraw access',async()=>{
+      transfer(row,a,d,scope.importId,()=>show(id,after));
+      if(!a.withdrawn&&!a.accessHead){const reason=field('text');row.append(label('Withdraw access · reason',reason),button('Withdraw access',async()=>{
         if(token!==generation||dt!==detailGeneration||busy||!reason.value.trim())throw Error('Select current batch and enter reason');
         const v=await request('withdraw',{body:{assignmentId:a.id,reason:reason.value}});
         if(v.status!=='withdrawn'||v.assignmentId!==a.id)throw Error('Receipt mismatch');await show(id,after);
@@ -259,6 +366,7 @@ async function originalOwner(){
       detail.append(row);
     }
     if(d.next)detail.append(button('More assignment evidence',()=>show(id,d.next)));
+    decisions(detail,d,{lane:'original',questionId:id,importId:scope.importId});
     editControl(detail,{lane:'original',questionId:id,importId:scope.importId},async()=>{await show(id);});
   }
   async function page(){
@@ -331,13 +439,13 @@ async function review(){
   async function show(assignmentId){const token=++generation;clearImages();detail.replaceChildren();const d=await request('detail'+params({assignmentId}));if(token!==generation)return;if(d.assignmentId!==assignmentId||d.contractId!==(original?'original-reviewer-detail-v1':'held-reviewer-detail-v1'))throw Error('Receipt mismatch');await render(d,token);}
   async function render(d,token){
     if(token!==generation)return;
-    clearImages();detail.replaceChildren(el('h2',d.subject+' · '+d.questionId),details(d.stem));if(d.recheck)detail.append(el('p','Revision recheck: you were previously assigned this question. Not a fresh independent review.'));optionsView(d,detail);if(work){detail.firstElementChild.tabIndex=-1;detail.firstElementChild.focus();}
+    clearImages();detail.replaceChildren(el('h2',d.subject+' · '+d.questionId),details(d.stem));if(d.recheck)detail.append(el('p','Previously assigned question. This is a recheck.'));optionsView(d,detail);if(work){detail.firstElementChild.tabIndex=-1;detail.firstElementChild.focus();}
     if(!await showMedia(d,detail,()=>token===generation))return;
     if(!d.answer){
       const choice=select([['','Cannot judge'],...d.options.map(o=>[o.id,o.id.toUpperCase()+'. '+o.text])]),confidence=select([['1','Low'],['2','Medium'],['3','High']]),note=el('textarea');note.maxLength=2000;
       detail.append(label('Your answer',choice),label('Confidence',confidence),label('Note (required if cannot judge)',note),button('Save blind answer',async()=>{
-        const r=await request('answer',{body:{assignmentId:d.assignmentId,optionId:choice.value||null,confidence:choice.value?Number(confidence.value):null,note:note.value.trim()||null}});
-        if(r.assignmentId!==d.assignmentId||!r.answer)throw Error('Receipt mismatch');await render(r,token);
+        const r=await request('answer',{body:{assignmentId:d.assignmentId,...(d.accessHead?{accessHead:d.accessHead}:{}),optionId:choice.value||null,confidence:choice.value?Number(confidence.value):null,note:note.value.trim()||null}});
+        if(r.assignmentId!==d.assignmentId||!r.answer)throw Error('Receipt mismatch');host.dispatchEvent(new Event('rv-saved'));status.textContent='Answer saved. You can resume before submitting a verdict.';await render(r,token);
       }));
     }else{
       detail.append(details('Your answer: '+(d.answer.optionId||'Cannot judge')),details((original?'Unverified proposed key: ':'Unverified recalled key: ')+((original?d.proposedKey:d.recalledKey)||'Unknown')),details(d.explanation||(original?'No proposed explanation.':'No recalled explanation.')));
@@ -350,11 +458,12 @@ async function review(){
         }
         return;
       }
-      const decision=select([['no_concern','No concern identified'],['concern','Concern / correction suggested'],['cannot_verify','Cannot verify']]);
+      const decision=select([['','Choose a verdict'],['no_concern','No concern identified'],['concern','Concern / correction suggested'],['cannot_verify','Cannot verify']]);
       const note=el('textarea'),evidence=el('textarea');note.maxLength=2000;evidence.maxLength=500;
       detail.append(label('Review decision',decision),label('Reason or correction proposal',note),label('Evidence (required for a concern)',evidence),button('Save review evidence',async()=>{
+        if(!decision.value)throw Error('Choose a verdict or return to resume later');
         const r=await request('verdict',{body:{assignmentId:d.assignmentId,verdict:decision.value,note:note.value,evidence:evidence.value.trim()||null}});
-        if(r.assignmentId!==d.assignmentId||!r.verdict)throw Error('Receipt mismatch');await render(r,token);if(!work)await page();
+        if(r.assignmentId!==d.assignmentId||!r.verdict)throw Error('Receipt mismatch');host.dispatchEvent(new Event('rv-saved'));await render(r,token);if(!work)await page();
       }));
     }
   }

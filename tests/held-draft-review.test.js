@@ -228,3 +228,45 @@ test('unified inbox resumes an answered assignment, excluding verdicts and withd
  await heldWithdraw(db,{assignmentId:a.assignmentId,reason:'Fixture'},'test',now);
  assert.deepEqual(await heldReviewerWork(db,r),{pending:0});
 });
+
+import {assignmentDesk,returnUnanswered} from '../src/adapters/d1-assignment-desk.js';
+test('assignment desk guards whole selection against stale work and preserves independent access',async()=>{
+ const db=fixture();await assign(db,[id,other]);await assign(db,[id],r2);
+ const query={reviewerId:r,lane:'held',after:'',subject:'Fictional'};
+ const page=await assignmentDesk(db,query,now);
+ assert.equal(page.total,2);assert.equal(page.started,0);assert.equal(page.eligible,true);
+ const items=page.items.map(({assignmentId,digest})=>({assignmentId,digest}));
+ const input={lane:'held',reviewerId:r,items,reason:'Fixture recall',confirm:true};
+ const send=(changes={})=>returnUnanswered(db,{...input,...changes},'test',now);
+ await assert.rejects(send({reviewerId:r2}));
+ await assert.rejects(send({items:[items[0],items[0]]}));
+ await assert.rejects(send({confirm:false}));
+ await assert.rejects(send({items:[{...items[0],digest:'0'.repeat(64)}]}));
+ await answer(db,items[1].assignmentId);
+ await assert.rejects(send(),{status:409});
+ assert.equal((await assignmentDesk(db,query,now)).started,1);
+ assert.equal((await assignmentDesk(db,query,now)).total,2);
+ const first={items:items.slice(0,1)};
+ assert.deepEqual((await send(first)).returned,[items[0].assignmentId]);
+ await assert.rejects(send(first),{status:409});
+ assert.equal((await heldReviewerWork(db,r)).pending,1);
+ assert.equal((await heldReviewerWork(db,r2)).pending,1);
+ assert.equal((await assignmentDesk(db,{...query,subject:'Other'},now)).total,0);
+});
+
+test('held management counts the complete queue and pages by immutable assignment ID',async()=>{
+ const db=fixture(),ids=[id,other];
+ for(let i=3;i<=27;i++){
+  const key='UPYQ-'+String(i).padStart(6,'0');ids.push(key);
+  db.raw.prepare('INSERT INTO content_recalled_question_drafts(question_id,subject,practice_eligible,document,source,staged_by) VALUES(?,?,0,?,?,?)').run(key,'Fictional',JSON.stringify(doc(key)),'synthetic','fixture');
+ }
+ await assign(db,ids.slice(0,25));await assign(db,ids.slice(25));
+ const page=after=>assignmentDesk(db,{lane:'held',reviewerId:r,subject:'',after},new Date('2027-01-10T00:00:00Z'));
+ const a=await page(''),b=await page(a.next);
+ assert.deepEqual([a.total,a.overdue,a.items.length,b.total,b.items.length,b.next],[27,27,25,27,2,null]);
+ assert.equal(new Set([...a.items,...b.items].map(x=>x.questionId)).size,27);
+ await assert.rejects(page('-1'));
+ const items=a.items.map(({assignmentId,digest})=>({assignmentId,digest}));
+ const receipt=await returnUnanswered(db,{reviewerId:r,lane:'held',items,confirm:true,reason:'Fictional bulk return'},'fixture',now);
+ assert.equal(receipt.returned.length,25);assert.equal((await page('')).total,2);
+});

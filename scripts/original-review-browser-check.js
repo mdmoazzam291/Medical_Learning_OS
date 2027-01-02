@@ -21,11 +21,19 @@ try{
   await context.route('**/*',async route=>{
    const u=new URL(route.request().url());
    if(u.origin!==origin)return route.abort();
+   if(u.pathname==='/fixture-portal')return route.fulfill({contentType:'text/html',body:`<meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/web/reviewer.css"><main id="root"></main><script type="module">
+    import {mountReviewer} from '/web/reviewer-view.js';
+    mountReviewer({root:document.querySelector('#root'),getSession:async()=>({id:'synthetic'}),cloud:{
+      reviewerMe:async()=>({reviewer:true,agreed:true}),
+      reviewerQueue:async()=>({done:0,open:0,items:[],work:{held:{pending:0},original:{pending:1,assignmentId:7,subject:'physiology'}}})
+    }});
+   </script>`});
    if(u.pathname==='/src/adapters/supabase-auth.js')return route.fulfill({contentType:'text/javascript',body:"export const createSupabaseAuth=()=>({getSession:async()=>({accessToken:'fictional'})});"});
    if(u.pathname==='/src/adapters/cloud-review.js')return route.fulfill({contentType:'text/javascript',body:"export const createCloudReview=()=>({me:async()=>({isAdmin:true})});"});
    if(u.pathname==='/web/cloud-config.js')return route.fulfill({contentType:'text/javascript',body:"export const cloudConfig={apiUrl:'"+origin+"',publishableKey:'fictional'};"});
    if(u.pathname.includes('/functions/v1/')){
     const p=u.pathname.split('/').pop();
+    if(p==='next')return json(route,{contractId:'reviewer-work-v1',lane:'original',pending:1,assignmentId:7});
     if(p==='reviewers')return json(route,{items:[{id:'fictional-reviewer',name:'Fictional reviewer'}]});
     if(p==='batches')return json(route,{contractId:'original-owner-batches-v1',publishesToLearners:false,items:[{importId,digest,total:1}],next:null});
     if(p==='list'&&u.pathname.includes('owner-api'))return json(route,{contractId:'original-owner-list-v1',importId,digest,publishesToLearners:false,items:[{id,subject:'physiology',stem:q.stem,assigned:assignment?1:0,assignable:true}]});
@@ -51,6 +59,15 @@ try{
   await page.getByRole('button',{name:'Assign selected original drafts'}).click();
   await page.getByText(id+' · physiology',{exact:true}).waitFor();
   assert.equal(assignCount,1);
+  await page.goto(origin+'/fixture-portal');
+  await page.locator('.rv-inbox a').first().click();
+  const modal=page.locator('dialog.rv-assignment[open]');
+  await modal.getByText(q.stem,{exact:true}).waitFor();
+  assert.equal(page.url(),origin+'/fixture-portal');
+  assert.equal(await modal.getByText(q.explanation,{exact:true}).count(),0);
+  assert.equal(await modal.evaluate(el=>el.scrollWidth>el.clientWidth+1),false);
+  await modal.locator('#back').click();await modal.waitFor({state:'detached'});
+  assert.equal(answerCount,0);
   await page.goto(origin+'/web/held-review.html?original=1&reviewer=1');
   await page.getByRole('button',{name:id+' · physiology · Pending'}).click();
   await page.getByText(q.stem,{exact:true}).waitFor();
