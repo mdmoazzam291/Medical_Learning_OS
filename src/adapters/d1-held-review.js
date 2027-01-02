@@ -67,14 +67,27 @@ async function heldBankList(db,url){
   }
   const held='catalogued=0 AND practice_eligible=0';
   const missingMedia=(field,role)=>`EXISTS(SELECT 1 FROM json_each(${docExpr},'$.${field}') j WHERE NOT EXISTS(SELECT 1 FROM content_recalled_question_draft_images x JOIN content_recalled_question_images r ON r.asset_path=x.asset_path WHERE x.question_id=d.question_id AND x.role='${role}' AND x.position=CAST(j.key AS INTEGER) AND x.asset_path=j.value))`;
-  const predicates={all:'1',decisions:held+' AND reviewed>0 AND (concerns>0 OR reviewed=assigned)','missing-media':held+' AND media_missing=1',preview:'(catalogued=1 OR practice_eligible=1)',held,unassigned:held+' AND assigned=0',assigned:held+' AND assigned>reviewed AND concerns=0',reviewed:held+' AND assigned>0 AND assigned=reviewed AND concerns=0',concern:held+' AND concerns>0'};
+  // Inventory tracks completed submissions. Release authority remains in reviewSummaries.
+  const previewCount=condition=>`(SELECT count(*) FROM recalled_review_assignments a
+    LEFT JOIN recalled_review_answers n ON n.assignment_id=a.id
+    LEFT JOIN recalled_review_verdicts v ON v.assignment_id=a.id
+    WHERE a.question_version_id=q.question_version_id
+    AND NOT EXISTS(SELECT 1 FROM recalled_review_assignment_events e WHERE e.assignment_id=a.id AND e.action='withdrawn')
+    AND (${condition}))`;
+  const completed="n.matched=1 OR v.verdict IS NOT NULL OR EXISTS(SELECT 1 FROM recalled_review_assignment_events e WHERE e.assignment_id=a.id AND e.action='cant_judge')";
+  const measure=(draft,preview)=>`CASE WHEN q.question_version_id IS NULL THEN ${counts(draft)} ELSE ${previewCount(preview)} END`;
+  const current='('+held+' OR preview_version IS NOT NULL)';
+  const predicates={all:'1',decisions:held+' AND reviewed>0 AND (concerns>0 OR reviewed=assigned)','missing-media':held+' AND media_missing=1',preview:'(catalogued=1 OR practice_eligible=1)',held,unassigned:held+' AND assigned=0',assigned:current+' AND assigned>reviewed AND concerns=0',reviewed:current+' AND assigned>0 AND assigned=reviewed AND concerns=0',concern:current+' AND concerns>0'};
   const rows=await all(db,`SELECT * FROM (SELECT d.question_id id,d.subject,coalesce(substr(json_extract(${docExpr},'$.stem'),1,240),'') stem,
     d.practice_eligible,EXISTS(SELECT 1 FROM catalog_questions q WHERE q.question_id=d.question_id) catalogued,
-    (SELECT q.question_version_id FROM catalog_questions q WHERE q.question_id=d.question_id AND q.version=(SELECT max(v.version) FROM catalog_questions v WHERE v.question_id=q.question_id) AND q.status='admin_preview' AND json_extract(q.provenance,'$.kind')='recalled_pyq') preview_version,
+    q.question_version_id preview_version,
     ${state==='missing-media'?`CASE WHEN d.practice_eligible=0 AND NOT EXISTS(SELECT 1 FROM catalog_questions q WHERE q.question_id=d.question_id) THEN (${missingMedia('questionImages','prompt')} OR ${missingMedia('explanationImages','explanation')}) ELSE 0 END`:'NULL'} media_missing,
-    ${counts()} assigned,${counts("AND EXISTS(SELECT 1 FROM recalled_held_review_verdicts v WHERE v.assignment_id=a.id)")} reviewed,
-    ${counts("AND EXISTS(SELECT 1 FROM recalled_held_review_verdicts v WHERE v.assignment_id=a.id AND v.verdict IN ('concern','cannot_verify'))")} concerns
-    FROM content_recalled_question_drafts d WHERE ${filters.join(' AND ')}) WHERE ${predicates[state]} ORDER BY id LIMIT ${pageSize+1}`,...params);
+    ${measure('','1')} assigned,${measure("AND EXISTS(SELECT 1 FROM recalled_held_review_verdicts v WHERE v.assignment_id=a.id)",completed)} reviewed,
+    ${measure("AND EXISTS(SELECT 1 FROM recalled_held_review_verdicts v WHERE v.assignment_id=a.id AND v.verdict IN ('concern','cannot_verify'))",
+      "v.verdict IN ('key_wrong','unsure') OR EXISTS(SELECT 1 FROM recalled_review_assignment_events e WHERE e.assignment_id=a.id AND e.action='cant_judge')")} concerns
+    FROM content_recalled_question_drafts d LEFT JOIN catalog_questions q ON q.question_id=d.question_id
+    AND q.version=(SELECT max(v.version) FROM catalog_questions v WHERE v.question_id=d.question_id)
+    AND q.status='admin_preview' AND json_extract(q.provenance,'$.kind')='recalled_pyq' WHERE ${filters.join(' AND ')}) WHERE ${predicates[state]} ORDER BY id LIMIT ${pageSize+1}`,...params);
   return {contractId:'held-owner-bank-list-v1',items:rows.slice(0,pageSize),next:rows.length>pageSize?rows[pageSize-1].id:null};
 }
 

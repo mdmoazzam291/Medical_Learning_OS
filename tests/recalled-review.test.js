@@ -107,3 +107,29 @@ test('draft work is gated by reviewer agreement and never trusts client reviewer
   assert.notEqual((await call('GET','/reviewer/'+lane+'/next?userId='+R2)).status,200);
  }
 });
+
+test('Browse counts current preview submissions, not merely assignments or superseded evidence',async()=>{
+ const {d1,owner,as,v:[v1,,v3]}=await setup();
+ const {readFileSync}=await import('node:fs');
+ d1.raw.exec(readFileSync('cloudflare/d1-content/0025_held_draft_reviews.sql','utf8'));
+ const {heldOwnerList}=await import('../src/adapters/d1-held-review.js');
+ const bank=async state=>(await heldOwnerList(d1,new URL('https://example.invalid/?view=bank&state='+state))).items;
+ for(const [i,userId] of [R1,R2].entries()){
+  await owner('POST','/nmc-preview/recalled-reviewers',{userId,displayName:'Dr '+i});
+  await as(userId)('POST','/reviewer/agree',{consentName:false,consentCertificate:true});
+ }
+ await owner('POST','/nmc-preview/recalled-questions/assign-review',{dueDays:7});
+ assert.equal((await bank('reviewed')).length,0);
+ const q=(await as(R1)('GET','/reviewer/queue')).body.items;
+ for(const item of q)await as(R1)('POST','/reviewer/answer',{assignmentId:item.assignmentId,optionId:'a',confidence:3});
+ const single=(await bank('all')).find(x=>x.assigned===1&&x.reviewed===1);
+ assert.ok(single);
+ assert.deepEqual((await bank('reviewed')).map(x=>x.id),[single.id]);
+ const pending=(await bank('assigned')).find(x=>x.assigned===2);
+ assert.equal(pending.reviewed,1);
+ assert.ok([v1,v3].includes(pending.preview_version));
+ const result=await owner('POST','/nmc-preview/recalled-questions/edit',{questionId:single.id,baseVersion:1,reason:'Synthetic correction',changes:{stem:'Synthetic revision?'}});
+ assert.equal(result.status,200);
+ assert.equal((await bank('reviewed')).length,0);
+ assert.equal((await bank('decisions')).length,0);
+});

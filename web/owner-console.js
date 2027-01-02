@@ -167,8 +167,7 @@ function dashboardMarkup(data) {
       <nav class="qb-tabs" aria-label="Question Bank views"><a href="#admin-questions" data-qb-nav="browse">Browse</a><a href="#admin-reviewers" data-qb-nav="review">Review</a><a href="#admin-question-imports" data-qb-nav="imports">Imports</a><a href="#admin-question-release" data-qb-nav="release">Release</a></nav>
       <div id="qb-browse-panel">
         <div id="owner-question-bank" aria-label="Question inventory"></div>
-        <p class="qb-small">Assign questions in Review. Repair missing images in Imports; current preview versions open in the same question detail.</p>
-        <button type="button" class="secondary qb-advanced" data-qb-practice aria-expanded="false">Existing Admin-only practice (advanced)</button><div id="qb-practice-panel" hidden><section id="owner-recalled-practice" class="concept-editor" aria-label="Existing non-persistent recalled practice"></section></div>
+        <dialog class="qb-focus" id="qb-practice-panel" aria-label="Practice by subject"><form method="dialog"><button class="secondary">Close</button></form><section id="owner-recalled-practice" class="concept-editor"></section></dialog>
       </div>
       <div id="admin-question-release" hidden>
         <div class="section-heading"><div><h2>Release Desk</h2><p>Inspect completed reviews and resolve blockers. Review evidence never publishes a question.</p></div></div>
@@ -267,7 +266,48 @@ function mountQuestionNavigation(main) {
     for(const button of reviewers.querySelectorAll('[data-qb-review]'))button.setAttribute('aria-pressed',String(button.dataset.qbReview===which));
     reviewers.querySelector('#qb-review-queue').hidden=which!=='queue';reviewers.querySelector('#qb-review-team').hidden=which!=='team';
   };
-  questions.addEventListener('click',event=>{const b=event.target.closest('[data-qb-advanced],[data-qb-practice]');if(!b)return;const p=questions.querySelector(b.hasAttribute('data-qb-practice')?'#qb-practice-panel':'#qb-advanced-panel');p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));});
+  questions.addEventListener('click',event=>{
+    const b=event.target.closest('[data-qb-advanced],[data-qb-practice]');if(!b)return;
+    if(b.hasAttribute('data-qb-practice')){questions.querySelector('#qb-practice-panel').showModal();return;}
+    const panel=questions.querySelector('#qb-advanced-panel');panel.hidden=!panel.hidden;b.setAttribute('aria-expanded',String(!panel.hidden));
+  });
+  main.addEventListener('click',async event=>{
+    const link=event.target.closest('a[href*="held-review.html?"]');
+    if(!link||event.defaultPrevented||event.button||event.ctrlKey||event.shiftKey||event.metaKey||event.altKey)return;
+    const url=new URL(link.href),q=url.searchParams;
+    if(url.origin!==location.origin||url.pathname!=='/web/held-review.html'||q.has('reviewer')||
+      !(q.get('detail')==='1'||q.get('preview')==='1'))return;
+    event.preventDefault();
+    const dialog=document.createElement('dialog');
+    dialog.className='qb-focus';dialog.setAttribute('aria-label','Question detail');
+    dialog.innerHTML='<header><button type="button" class="secondary" data-close>← Back</button><a hidden id="back"></a><h1>Question detail</h1></header><p data-intro>Private · No change to learner access</p><p id="status" role="status">Loading question…</p><section id="review-root"></section>';
+    document.body.append(dialog);
+    let cleanup,dirty=false,saved=false;
+    const bank=link.closest('.qb-list')?.parentElement;
+    const next=link.closest('.qb-row')?.nextElementSibling?.querySelector('a.qb-row-link');
+    if(next){
+      const move=document.createElement('button');move.type='button';move.className='secondary';move.textContent='Next →';
+      dialog.querySelector('header').append(move);
+      move.onclick=()=>{
+        if(dirty&&!window.confirm('Discard changes and open the next question?'))return;
+        dialog.addEventListener('close',()=>{if(next.isConnected)next.click();},{once:true});
+        dialog.close();
+      };
+      dialog.addEventListener('qb-saved',()=>{move.hidden=true;});
+    }
+    dialog.addEventListener('qb-saved',()=>{saved=true;dirty=false;});
+    const dismiss=()=>{if(!dirty||window.confirm('Discard unsaved changes and return?'))dialog.close();};
+    dialog.querySelector('[data-close]').onclick=dismiss;
+    dialog.addEventListener('input',()=>{dirty=true;});
+    dialog.addEventListener('qb-clean',()=>{dirty=false;});
+    dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
+    dialog.addEventListener('close',()=>{cleanup?.();dialog.remove();if(saved)bank?.dispatchEvent(new Event('qb-updated'));if(link.isConnected)link.focus({preventScroll:true});},{once:true});
+    dialog.showModal();
+    try{
+      const {mountQuestionDetail}=await import('./held-review.js');
+      if(dialog.open)cleanup=mountQuestionDetail(dialog,q);
+    }catch{dialog.querySelector('#status').textContent='Question unavailable. Close and try again.';}
+  });
   reviewers.addEventListener('click',event=>{const b=event.target.closest('[data-qb-review]');if(b)reviewView(b.dataset.qbReview);});
   const events=['mlos:route','popstate','hashchange'];
   const sync=()=>{if(questions.isConnected)route();else for(const event of events)window.removeEventListener(event,sync);};
@@ -429,4 +469,4 @@ if (app) {
   enhance();
 }
 
-export { sourceWatchMarkup, integrityMarkup, dashboardMarkup, recentUsers, reviewGrantRows, infrastructureRows, learnerDetailMarkup, learnerSearchResults };
+export { mountQuestionNavigation, sourceWatchMarkup, integrityMarkup, dashboardMarkup, recentUsers, reviewGrantRows, infrastructureRows, learnerDetailMarkup, learnerSearchResults };

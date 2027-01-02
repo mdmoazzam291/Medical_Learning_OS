@@ -43,7 +43,7 @@ export function originalBankRows(r,b,{subject='',search='',state='all'}={}){
  return rows.filter(q=>(!subject||q.subject.split(',').map(x=>x.trim()).includes(subject))&&(!search||[q.id,q.stem].some(x=>x.toLowerCase().includes(search.toLowerCase())))&&(state==='all'||(state==='held'?(!q.assignable||qualityHold(q)):state==='decisions'?isDecisionRow(q):bankState(q)===state)));
 }
 export const isDecisionRow=q=>['held','original'].includes(q.lane)&&flags(q)&&q.reviewed>0&&(q.concerns>0||q.reviewed===q.assigned);
-const words={all:'All states',decisions:'Completed reviews and concerns','missing-media':'Missing media registration (recalled drafts)',unassigned:'Unassigned',assigned:'With reviewers',concern:'Needs decision',reviewed:'Review recorded',held:'Held drafts',preview:'Preview / catalogue',unavailable:'Unavailable',unknown:'Not reported'};
+const words={all:'All states',decisions:'Completed reviews and concerns','missing-media':'Missing media registration (recalled drafts)',unassigned:'Unassigned',assigned:'With reviewers',concern:'Flagged reviews',reviewed:'All reviews submitted',held:'Held drafts',preview:'Preview / catalogue',unavailable:'Unavailable',unknown:'Not reported'};
 const opt=(value,label,selected)=>'<option value="'+e(value)+'"'+(value===selected?' selected':'')+'>'+e(label)+'</option>';
 const batchLabel=b=>/QUALIFIED.REVIEW/i.test(b.importId)?'Original review candidates · '+b.total:/QUALITY.HOLD/i.test(b.importId)?'Original quality hold · '+b.total:b.importId+' · '+b.total;
 const rowKey=q=>q.lane+':'+(q.batchId||'')+':'+q.id;
@@ -61,15 +61,15 @@ function card(q,s){
  const media=q.lane==='held'&&q.media_missing===1?'<span class="qb-tag qb-hold">Media registration missing</span>':'';
  const next=q.lane==='held'&&q.media_missing===1?'Repair media in Imports':status==='concern'?'Resolve recorded concern':status==='reviewed'?'Inspect current review evidence':status==='assigned'?'Await reviewer evidence':status==='unavailable'?'Resolve identity or source':status==='preview'?(href?'Inspect current preview version':'No current Admin-preview version available'):status==='held'?'Resolve quality hold':'Assign reviewer in Review';
  const pick=s.mode==='review'?'<label class="qb-pick"><input type="checkbox" aria-label="Select '+e(q.id)+'" data-qb-pick="'+e(key)+'"'+(!can?' disabled':'')+(s.selected.has(key)?' checked':'')+'></label>':'';
- return '<article class="qb-row'+(s.mode==='review'?'':' qb-release-row')+'">'+pick+(href?'<a class="qb-rowmain qb-row-link" href="'+e(href)+'" aria-label="Open question '+e(q.id)+'"><strong class="qb-prompt">'+title+'</strong>':'<div class="qb-rowmain"><strong>'+title+'</strong>')+'<small>'+e(q.id)+' · '+e(q.subject)+' · '+name+'</small><div class="qb-tags"><span class="qb-tag qb-'+e(status)+'">'+e(tag(q))+'</span>'+batch+media+'<span class="qb-tag">'+(q.lane==='preview'?'Stored draft preview · separate release gate':s.mode==='release'?'Private release held':'Private review')+'</span></div><small>'+e(next)+'</small>'+(href?'</a><span class="qb-inspect" aria-hidden="true">›</span>':'</div>')+'</article>';
+ return '<article class="qb-row'+(s.mode==='review'?'':' qb-release-row')+'">'+pick+(href?'<a class="qb-rowmain qb-row-link" href="'+e(href)+'" aria-label="Open question '+e(q.id)+'"><strong class="qb-prompt">'+title+'</strong>':'<div class="qb-rowmain"><strong>'+title+'</strong>')+'<small>'+e(q.id)+' · '+e(q.subject)+' · '+name+'</small><div class="qb-tags"><span class="qb-tag qb-'+e(status)+'">'+e(tag(q))+'</span>'+batch+media+'<span class="qb-tag">'+(q.lane==='preview'?(q.preview_version?'Admin preview · '+q.reviewed+'/'+q.assigned+' completed'+(q.concerns?' · '+q.concerns+' flagged':''):'Current version unavailable'):s.mode==='release'?'Private release held':'Private review')+'</span></div><small>'+e(next)+'</small>'+(href?'</a><a class="qb-inspect" href="'+e(href)+'&amp;edit=1" aria-label="Edit '+e(q.id)+'">Edit</a>':'</div>')+'</article>';
 }
 function alternate(a,b){const rows=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i])rows.push(a[i]);if(b[i])rows.push(b[i]);}return rows}
 function markup(s){
  const mode=s.mode, f=s.filters, rows=alternate(s.recalled,s.original).filter(q=>mode!=='release'||isDecisionRow(q)),visible=rows.slice(s.page*25,(s.page+1)*25),total=s.summary?.reduce((n,x)=>n+x.total,0),orig=s.batches?.reduce((n,b)=>n+b.total,0);
  const readyCount=s.batches?.filter(b=>/-QUALIFIED-REVIEW-\d+$/i.test(b.importId)).reduce((n,b)=>n+b.total,0),heldCount=s.batches?.filter(b=>/-QUALITY-HOLD-\d+$/i.test(b.importId)).reduce((n,b)=>n+b.total,0);
  let html='';
- if(mode==='browse')html+='<div class="qb-snapshot"><div><small>Recalled PYQs</small><strong>'+e(total??'—')+'</strong><small>Stored draft identities</small></div><div><small>Medretica originals</small><strong>'+e(orig??'—')+(s.batchNext?'+':'')+'</strong><small>Private draft entries'+(s.batchNext?' · partial batches':'')+'</small>'+((readyCount||heldCount)?'<small>'+e(readyCount??0)+' candidate-batch entries · '+e(heldCount??0)+' quality-held</small>':'')+'</div></div>';
- if(mode==='browse')html+='<div class="qb-queue"><h3>Needs your attention</h3><div class="qb-shortcuts"><button type="button" class="secondary" data-qb-shortcut="missing-media">Missing media registration</button><a class="secondary action-link" href="#admin-reviewers">Unassigned questions</a><a class="secondary action-link" href="#admin-question-release">Reviewer decisions</a></div><p class="qb-small">Filters apply to the indicated review lane. Media availability still requires the exact-version byte check.</p></div>';
+ if(mode==='browse')html+='<div class="qb-snapshot"><div><small>Recalled PYQs</small><strong>'+e(total??'—')+'</strong><small>Questions</small></div><div><small>Medretica originals</small><strong>'+e(orig??'—')+(s.batchNext?'+':'')+'</strong><small>Private draft entries'+(s.batchNext?' · partial batches':'')+'</small>'+((readyCount||heldCount)?'<small>'+e(readyCount??0)+' candidate-batch entries · '+e(heldCount??0)+' quality-held</small>':'')+'</div></div>';
+ if(mode==='browse')html+='<div class="qb-queue"><h3>Quick filters</h3><div class="qb-shortcuts"><button type="button" class="secondary" data-qb-shortcut="missing-media">Missing media registration</button><a class="secondary action-link" href="#admin-reviewers">Unassigned questions</a><a class="secondary action-link" href="#admin-question-release">Reviewer decisions</a></div></div>';
  else if(mode==='release')html+='<div class="qb-queue"><h3>Private review decisions</h3><p class="muted">Inspect reviewer evidence and edit a new version. Original and recalled private drafts cannot publish through this queue. Only completed reviews and recorded concerns. Waiting or unassigned drafts belong in Review.</p></div>';
  else html+='<div class="qb-queue"><p class="muted">Review states are non-withdrawn recorded evidence, not medical approval. Preview assignments have their own reviewed-version rules.</p></div>';
  const subjects=[...new Set([...(s.summary||[]).map(x=>x.subject),...s.original.flatMap(q=>q.subject.split(',').map(v=>v.trim())),...(f.subject?[f.subject]:[])])].sort((a,b)=>a.localeCompare(b));
@@ -80,11 +80,11 @@ function markup(s){
  if(s.notice)html+='<p class="qb-notice" role="status">'+e(s.notice)+'</p>';
  if(s.errors.length)html+='<p class="qb-notice" role="alert">'+s.errors.map(e).join('<br>')+'</p>';
  if(s.loading)return html+'<p role="status">Loading the selected question scope…</p>';
- html+='<div class="qb-list-head"><div><strong>Questions</strong><small>'+e(rows.length)+' matching loaded entries · '+e(s.recalled.length)+' recalled on this keyset page</small></div><div class="qb-list-actions">'+(mode==='review'?'<button class="secondary" type="button" data-qb-select-visible>Select visible</button>':'')+'<button class="secondary" type="button" data-qb-refresh>Refresh</button></div></div>';
- html+='<div class="qb-list">'+(visible.length?visible.map(q=>card(q,s)).join(''):'<p class="muted qb-empty">No matching entries in this loaded scope.</p>')+'</div>';
+ html+='<div class="qb-list-head"><div><strong>Questions</strong><small>'+e(rows.length)+' matching loaded entries · '+e(s.recalled.length)+' recalled on this page</small></div><div class="qb-list-actions">'+(mode==='browse'?'<button type="button" class="secondary" data-qb-practice>Practice by subject</button>':'')+(mode==='review'?'<button class="secondary" type="button" data-qb-select-visible>Select visible</button>':'')+'<button class="secondary" type="button" data-qb-refresh>Refresh</button></div></div>';
+ html+='<div class="qb-list">'+(visible.length?visible.map(q=>card(q,s)).join(''):'<p class="muted qb-empty">No matches here. Change a filter or check the next page.</p>')+'</div>';
  html+='<div class="qb-pages"><span>'+e(visible.length?'Showing '+(s.page*25+1)+'–'+(s.page*25+visible.length):'No rows')+'</span><div>'+(s.page?'<button class="secondary" data-qb-prev>Previous</button>':'')+(rows.length>(s.page+1)*25?'<button class="secondary" data-qb-next>Next</button>':'')+'</div></div>';
- if(s.recallAfter||s.recallNext)html+='<div class="qb-pages"><span>Recalled inventory cursor</span><div>'+(s.recallAfter?'<button class="secondary" data-qb-recall-first>First recalled page</button>':'')+(s.recallNext?'<button class="secondary" data-qb-recall-next>More recalled →</button>':'')+'</div></div>';
- html+='<p class="muted qb-small">Search covers recalled IDs / preview text and loaded original batches only. Assign exact IDs from one private review lane/batch in Review. Admin-preview or catalogue records use the existing preview workflow; no automatic promotion.</p>';
+ if(s.recallAfter||s.recallNext)html+='<div class="qb-pages"><span>Recalled pages · originals appear on the first page</span><div>'+(s.recallAfter?'<button class="secondary" data-qb-recall-first>First recalled page</button>':'')+(s.recallNext?'<button class="secondary" data-qb-recall-next>More recalled →</button>':'')+'</div></div>';
+ html+='<p class="muted qb-small">Search covers recalled IDs, preview text and loaded original batches.</p>';
  if(s.selected.size)html+='<div class="qb-selectbar"><strong>'+s.selected.size+' selected</strong><button type="button" class="secondary" data-qb-clear>Clear</button><button type="button" data-qb-assign class="primary">Assign reviewer</button></div>';
  return html;
 }
@@ -95,17 +95,20 @@ export function mountQuestionBank({root,owner,mode='browse'}){
   if(force||s.summary===null)try{const r=await owner.questionBankSummary();if(r.contractId!=='held-owner-bank-summary-v1'||!Array.isArray(r.subjects)||r.subjects.some(q=>typeof q.subject!=='string'||!count(q.total)))throw Error();if(!live||generation!==token)return;s.summary=r.subjects;}catch{if(live&&generation===token)s.errors.push('Recalled summary not available.');}
   if(force||s.batches===null)try{const r=originalBatchPage(await owner.originalReviewBatches());if(!live||generation!==token)return;s.batches=r.items;s.batchNext=r.next;}catch{if(live&&generation===token)s.errors.push('Original batch inventory not available.');}
  }
- async function load({force=false,after=''}={}){
+ async function load({force=false,after='',page=0}={}){
   if(s.locked)return;
   const token=++generation;if(force){s.summary=null;s.batches=null;s.batchNext=null;}s.selected.clear();s.page=0;s.loading=true;s.errors=[];s.notice='';s.recallAfter=after;s.recallNext=null;s.original=[];s.recalled=[];render();
   await metadata(force,token);if(!live||generation!==token)return;
   const f={...s.filters};
   if(f.origin!=='original')try{const r=recallBankPage(await owner.questionBankRecalled({after,subject:f.subject,search:f.search,state:f.state}));if(!live||generation!==token)return;s.recalled=r.items;s.recallNext=r.next;}catch{s.errors.push('Recalled questions could not be verified. Refresh before selecting.');}
-  if(f.state!=='missing-media'&&f.origin!=='recalled'&&s.batches){const choices=f.batch?s.batches.filter(b=>b.importId===f.batch):s.batches;
+  if(!after&&f.state!=='missing-media'&&f.origin!=='recalled'&&s.batches){const choices=f.batch?s.batches.filter(b=>b.importId===f.batch):s.batches;
    if(!f.batch&&(s.batchNext||choices.length>4||choices.reduce((n,b)=>n+b.total,0)>200))s.errors.push('Choose one original batch to browse a larger inventory.');
    else for(const b of choices){try{const r=await owner.originalReviewList(b.importId);if(!live||generation!==token)return;s.original.push(...originalBankRows(r,b,f));}catch{s.errors.push('Original batch could not be verified: '+b.importId);}}
   }
-  if(!live||generation!==token)return;s.loading=false;render();
+  if(!live||generation!==token)return;
+  const available=[...s.recalled,...s.original].filter(q=>mode!=='release'||isDecisionRow(q)).length;
+  s.page=Math.max(0,Math.min(page,Math.ceil(available/25)-1));
+  s.loading=false;render();
  }
  function picked(input){
   if(mode!=='review'||s.loading||s.locked)return;
@@ -143,8 +146,10 @@ export function mountQuestionBank({root,owner,mode='browse'}){
  }else if(b.hasAttribute('data-qb-clear')){s.selected.clear();render()}else if(b.hasAttribute('data-qb-assign'))void dialog();else if(b.hasAttribute('data-qb-prev')){s.page=Math.max(0,s.page-1);s.selected.clear();render()}else if(b.hasAttribute('data-qb-next')){s.page++;s.selected.clear();render()}else if(b.hasAttribute('data-qb-recall-next')&&s.recallNext)void load({after:s.recallNext});else if(b.hasAttribute('data-qb-recall-first'))void load();else if(b.hasAttribute('data-qb-more-batches')&&s.batchNext&&!s.loading){const after=s.batchNext,token=++generation; s.loading=true;s.selected.clear();render();owner.originalReviewBatches(after).then(r=>{if(!live||generation!==token)return;const p=originalBatchPage(r);if(p.next===after||p.items.some(b=>s.batches.some(x=>x.importId===b.importId)))throw Error();s.batches.push(...p.items);s.batchNext=p.next;s.loading=false;void load();}).catch(()=>{if(live&&generation===token){s.loading=false;s.errors.push('Batch pagination not verified. Refresh.');render();}})}};
  const change=ev=>{if(ev.target.matches('[data-qb-pick]'))picked(ev.target)};
  const submit=ev=>{if(!ev.target.matches('[data-qb-filter]'))return;ev.preventDefault();if(s.locked)return;const f=new FormData(ev.target);if(mode==='release'&&!['decisions','reviewed','concern'].includes(String(f.get('state'))))return;s.filters={origin:String(f.get('state'))==='missing-media'?'recalled':String(f.get('origin')||'all'),subject:String(f.get('subject')||''),search:String(f.get('search')||'').trim(),state:String(f.get('state')||'all'),batch:String(f.get('batch')||'')};void load()};
+ const refreshDetail=()=>void load({after:s.recallAfter,page:s.page});
+ root.addEventListener('qb-updated',refreshDetail);
  root.addEventListener('click',click);root.addEventListener('change',change);root.addEventListener('submit',submit);void load();
- return()=>{live=false;generation++;root.removeEventListener('click',click);root.removeEventListener('change',change);root.removeEventListener('submit',submit);root.replaceChildren()};
+ return()=>{live=false;generation++;root.removeEventListener('qb-updated',refreshDetail);root.removeEventListener('click',click);root.removeEventListener('change',change);root.removeEventListener('submit',submit);root.replaceChildren()};
 }
 
 export function mountQuestionImportHistory({root,owner}) {
