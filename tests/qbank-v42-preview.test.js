@@ -108,3 +108,21 @@ test('paged management shows count/next, clears selections and pins scope across
  assert.match(root.innerHTML,/Second page/);assert.match(root.innerHTML,/0 selected/);assert.match(root.innerHTML,/Previous/);
  assert.deepEqual(calls.map(x=>x[1].after),['','1']);
 });
+
+test('held assignment manager renders reference filters and preserves cursor scope',async()=>{
+ const {mountReviewersAdmin}=await import('../web/reviewers-admin.js');
+ const handlers={},calls=[],root={innerHTML:'',addEventListener(k,f){handlers[k]=f},removeEventListener(){},querySelector(q){if(q==='[data-desk-subject]')return {value:'Fictional'};if(q==='[data-desk-media]')return {value:'prompt'};return null;},querySelectorAll(){return []}};
+ const who={userId:R1,displayName:'Fictional A',active:true,open:30};
+ let mismatch=false;const page=q=>({contractId:'assignment-desk-v1',reviewerId:R1,lane:'held',media:mismatch?'none':q.media,total:26,started:0,overdue:0,eligible:true,items:[{assignmentId:q.after?26:1,subject:'Fictional',questionId:'UPYQ-000001',dueAt:'2026-12-20',promptReferences:1,explanationReferences:0,started:0,accessHead:0}],next:q.after?null:'1'});
+ mountReviewersAdmin({root,reviewers:async()=>({reviewers:[who],overview:{pipeline:{},overdue:[],spotCheck:[]},invites:[]}),setReviewer:async()=>({}),assignReview:async()=>({}),assignmentDesk:async q=>{calls.push(q);return page(q);},openAssignments:async()=>({contractId:'recalled-open-assignments-page-v1',reviewerId:R1,subject:'',image:'',after:'',total:0,items:[],next:null})});
+ await new Promise(r=>setImmediate(r));
+ await handlers.click({target:{closest:s=>s==='[data-rv-manage]'?{getAttribute:()=>R1}:null}});
+ await handlers.click({target:{closest:s=>s==='[data-rv-lane]'?{dataset:{rvLane:'held'}}:null}});
+ assert.match(root.innerHTML,/Question image referenced/);assert.match(root.innerHTML,/References only; availability/);
+ await handlers.click({target:{closest:s=>s==='[data-desk-page]'?{dataset:{deskPage:''}}:null}});
+ await handlers.click({target:{closest:s=>s==='[data-desk-page]'?{dataset:{deskPage:'next'}}:null}});
+ assert.deepEqual(calls.map(x=>[x.media,x.after]),[['',''],['prompt',''],['prompt','1']]);
+ assert.match(root.innerHTML,/1 question \/ 0 explanation image references/);
+ mismatch=true;await handlers.click({target:{closest:s=>s==='[data-desk-page]'?{dataset:{deskPage:''}}:null}});
+ assert.match(root.innerHTML,/Queue unavailable/);assert.doesNotMatch(root.innerHTML,/data-desk-return/);
+});

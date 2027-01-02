@@ -27,23 +27,28 @@ async function scope(db,lane,reviewerId){
  return {held,head,answered,from:from+' AND '+current+' AND NOT '+verdict};
 }
 export async function assignmentDesk(db,input,now){
- if(!exact(input,'after,lane,reviewerId,subject'))refuse();
- const {lane,reviewerId,subject,after}=input;
+ if(!exact(input,'after,lane,reviewerId,subject')&&!exact(input,'after,lane,media,reviewerId,subject'))refuse();
+ const {lane,reviewerId,subject,after,media=''}=input;
+ if(!['','prompt','explanation','none','unknown'].includes(media)||(lane!=='held'&&'media' in input))refuse();
  if(typeof subject!=='string'||subject.length>150||typeof after!=='string'||(after!==''&&(!validId(+after)||String(+after)!==after)))refuse();
  const {held,head,answered,from}=await scope(db,lane,reviewerId);
  const person=await db.prepare('SELECT active,agreed_at FROM recalled_reviewers WHERE user_id=?').bind(reviewerId).first();
  if(!person)refuse(404);
  const label=held?'d.subject':"json_extract(a.snapshot,'$.question.classification.subjects[0]')";
+ // Count references in the exact assignment snapshot, not registered objects or delivered media.
+ const refs=field=>`CASE WHEN json_type(a.snapshot,'$.${field}')='array' THEN json_array_length(a.snapshot,'$.${field}') ELSE NULL END`;
+ const prompt=refs('questionImages'),explanation=refs('explanationImages');
+ const mediaFilter={prompt:` AND (${prompt})>0`,explanation:` AND (${explanation})>0`,none:` AND (${prompt})=0 AND (${explanation})=0`,unknown:` AND ((${prompt}) IS NULL OR (${explanation}) IS NULL)`}[media]||'';
  const fields=`a.id assignmentId,a.question_id questionId,a.digest,a.due_at dueAt,${held?'NULL':'a.import_id'} importId,
- ${label} subject,${answered} started,${head} accessHead`;
+ ${label} subject,${answered} started,${head} accessHead${held?', '+prompt+' promptReferences, '+explanation+' explanationReferences':''}`;
  const filter=subject?' AND '+label+'=?':'',args=subject?[reviewerId,subject]:[reviewerId];
- const rows=(await db.prepare(`WITH scoped AS (SELECT ${fields} ${from}${filter}),
+ const rows=(await db.prepare(`WITH scoped AS (SELECT ${fields} ${from}${filter}${mediaFilter}),
  totals AS (SELECT count(*) total,count(CASE WHEN started THEN 1 END) inProgress,count(CASE WHEN dueAt<? THEN 1 END) overdue FROM scoped),
  page AS (SELECT * FROM scoped WHERE assignmentId>? ORDER BY assignmentId LIMIT 26)
  SELECT * FROM totals LEFT JOIN page ON 1 ORDER BY assignmentId`).bind(...args,now.toISOString(),+after).all()).results;
  const {total,inProgress,overdue}=rows[0];
  const items=rows.filter(x=>x.assignmentId!=null).slice(0,25).map(({total,inProgress,overdue,...item})=>item);
- return {contractId:'assignment-desk-v1',lane,reviewerId,eligible:person.active===1&&!!person.agreed_at,total,started:inProgress,overdue,items,next:rows.length>25?String(items.at(-1).assignmentId):null};
+ return {contractId:'assignment-desk-v1',lane,reviewerId,...('media' in input?{media}:{}),eligible:person.active===1&&!!person.agreed_at,total,started:inProgress,overdue,items,next:rows.length>25?String(items.at(-1).assignmentId):null};
 }
 export async function returnUnanswered(db,input,actor,now){
  if(!exact(input,'confirm,items,lane,reason,reviewerId')||input.confirm!==true)refuse();
