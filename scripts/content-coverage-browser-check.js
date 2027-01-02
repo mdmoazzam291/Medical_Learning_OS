@@ -48,10 +48,11 @@ try{
    }
    if(path.endsWith('/question-editor/assignments')){
     assert.equal(url.searchParams.get('reviewerId'),reviewerId);
-    const lane=url.searchParams.get('lane');
-    const items=[{assignmentId:1,questionId:'UPYQ-000001',digest:'a'.repeat(64),subject:'Synthetic',started:0,dueAt:'2027-01-10',accessHead:0},
-      {assignmentId:2,questionId:'UPYQ-000002',digest:'b'.repeat(64),subject:'Synthetic',started:1,dueAt:'2027-01-10',accessHead:0}].slice(returned?1:0);
-    return reply({contractId:'assignment-desk-v1',reviewerId,lane,items,eligible:true,next:null,started:1,total:items.length,overdue:0});
+    const lane=url.searchParams.get('lane'),media=url.searchParams.get('media');
+    assert.equal(lane,'held');assert.ok(['','prompt','explanation','none','unknown'].includes(media));assert.equal(req.method(),'GET');
+    const items=[{assignmentId:1,questionId:'UPYQ-000001',digest:'a'.repeat(64),subject:'Synthetic',started:0,dueAt:'2027-01-10',accessHead:0,promptReferences:1,explanationReferences:1},
+      {assignmentId:2,questionId:'UPYQ-000002',digest:'b'.repeat(64),subject:'Synthetic',started:1,dueAt:'2027-01-10',accessHead:0,promptReferences:0,explanationReferences:0}].slice(returned?1:0).filter(x=>!media||media==='prompt'&&x.promptReferences>0||media==='explanation'&&x.explanationReferences>0||media==='none'&&x.promptReferences===0&&x.explanationReferences===0||media==='unknown'&&(x.promptReferences===null||x.explanationReferences===null));
+    return reply({contractId:'assignment-desk-v1',reviewerId,lane,media,items,eligible:true,next:null,started:items.filter(x=>x.started).length,total:items.length,overdue:0});
    }
    if(path.endsWith('/question-editor/return')){
     const b=req.postDataJSON();assert.deepEqual(b.items,[{assignmentId:1,digest:'a'.repeat(64)}]);assert.equal(b.confirm,true);
@@ -177,6 +178,23 @@ try{
   await page.getByRole('button',{name:'Manage assignments',exact:true}).click();
   const manage=page.locator('.qb-desk');
   await manage.getByText(/2 pending/).waitFor();
+  assert.equal(await manage.locator('[data-desk-item]:disabled').count(),1);
+  const writesBeforeFilter=writes.length;
+  for(const [media,label] of [['prompt','UPYQ-000001'],['explanation','UPYQ-000001'],['none','UPYQ-000002']]){
+    await manage.getByLabel('Media references',{exact:true}).selectOption(media);
+    await manage.getByRole('button',{name:'Apply / refresh',exact:true}).click();
+    await manage.getByText(/1 pending/).waitFor();
+    await manage.getByText(label,{exact:false}).waitFor();
+    assert.equal(await manage.locator('[data-desk-item]').count(),1);
+  }
+  await manage.getByLabel('Media references',{exact:true}).selectOption('unknown');
+  await manage.getByRole('button',{name:'Apply / refresh',exact:true}).click();
+  await manage.getByText(/0 pending/).waitFor();
+  assert.equal(await manage.locator('[data-desk-item]').count(),0);
+  await manage.getByLabel('Media references',{exact:true}).selectOption('');
+  await manage.getByRole('button',{name:'Apply / refresh',exact:true}).click();
+  await manage.getByText(/2 pending/).waitFor();
+  assert.equal(writes.length,writesBeforeFilter);
   assert.equal(await manage.locator('[data-desk-item]:disabled').count(),1);
   await manage.locator('[data-desk-all]').check();
   await manage.locator('[data-desk-reason]').fill('Fictional workload adjustment');
