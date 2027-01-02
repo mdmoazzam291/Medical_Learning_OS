@@ -3,13 +3,14 @@ import { SUBJECT_INDEX, REFERENCES, MEDIA_TYPES } from '../src/domain/app-naviga
 import { prerequisiteLinks, savedViewUrl } from '../src/domain/library-workspaces.js';
 import { escapeText as e } from './navigation-view.js';
 import { renderCanonicalNote, renderNoteOutline, noteSummaryCard } from './canonical-note-reader.js';
+import { renderSageForHost } from './sage-branding.js';
 import { stateBlock } from './learner-states.js';
-const noteBody = n => {const r=renderCanonicalNote(n.bodyMarkdown,{idPrefix:'workspace-note-'+n.noteVersionId});return '<div class="canonical-note-reader">'+renderNoteOutline(r.sections)+r.html+'</div>';};
+const noteBody = (n,options={}) => {const r=renderCanonicalNote(n.bodyMarkdown,{idPrefix:'workspace-note-'+n.noteVersionId});const html='<div class="canonical-note-reader">'+renderNoteOutline(r.sections)+r.html+'</div>';return renderSageForHost(html,{versionRef:n.noteVersionId,role:'note',kind:'notes',brandAuthority:options.brandAuthority,showBrand:options.showBrand});};
 const link = (view, extra = '') => '/web/library.html?view=' + view + extra;
 const noteLink = id => '/web/vault.html?concept=' + encodeURIComponent(id);
 // ADR-232: Library empty states use the shared block; the first sentence is its title.
 const empty = message => { const [title, ...rest] = String(message).split(/(?<=\.)\s+/); return stateBlock({ kind: 'empty', compact: true, className: 'workspace-empty', title, detail: rest.join(' ') }); };
-const noteFull = n => '<article class="panel"><h3>' + e(n.title) + '</h3><small>Published source note · ' + e(n.noteVersionId) + '</small><div class="library-note-body">' + noteBody(n) + '</div><a href="' + noteLink(n.conceptId) + '">Open concept and private notes</a></article>';
+const fullNote = options => n => '<article class="panel"><h3>' + e(n.title) + '</h3><small>Published source note · ' + e(n.noteVersionId) + '</small><div class="library-note-body">' + noteBody(n,options) + '</div><a href="' + noteLink(n.conceptId) + '">Open concept and private notes</a></article>';
 // Reading views link to NeuralVault, the single full-note reader; compare and skills keep the body because the activity needs it.
 const note = n => noteSummaryCard(n, { href: noteLink(n.conceptId) });
 function subjects(data, options) {
@@ -20,6 +21,7 @@ function subjects(data, options) {
   }).join('') + '</div><p>Formats: ' + e(selected.formats.join(' · ')) + '</p></section>' : '<p>Select a subject to explore its four modules and related references.</p>');
 }
 function compare(data, options) {
+  const noteFull = fullNote(options);
   const selected = (options.compare || []).slice(0, 3);
   const choices = index => '<label>Concept ' + (index + 1) + '<select data-compare="' + index + '"><option value="">Choose a concept</option>' + data.concepts.map(c => '<option value="' + e(c.conceptId) + '"' + (selected[index] === c.conceptId ? ' selected' : '') + '>' + e(c.label) + '</option>').join('') + '</select></label>';
   return '<p>Compare exact published notes and shared classification. Missing information stays missing.</p><div class="workspace-comparison-select">' + [0, 1, 2].map(choices).join('') + '</div><div class="workspace-comparison">' + selected.filter(Boolean).map(id => {
@@ -41,7 +43,7 @@ function media(view, data, options) {
 function recall(data, options) {
   const index = Math.min(options.recallIndex || 0, Math.max(0, data.notes.length - 1)), n = data.notes[index];
   if (!n) return empty('No published notes are available for source-bound recall.');
-  return '<section class="panel" aria-label="Source-bound recall"><p>Card ' + (index + 1) + ' of ' + data.notes.length + '</p><h2>' + e(n.title) + '</h2><label>Your recall<textarea id="self-recall" aria-label="Your recall" rows="5" placeholder="Recall the concept before revealing its source note">' + e(options.recallDraft || '') + '</textarea></label><p class="muted">This self-review stays in page memory. It does not create scored attempts or change revision scheduling.</p><button data-reveal-recall aria-expanded="' + Boolean(options.recallReveal) + '">' + (options.recallReveal ? 'Hide source note' : 'Reveal source note') + '</button>' + (options.recallReveal ? '<div class="library-note-body">' + noteBody(n) + '</div><p>Source: ' + e(n.noteVersionId) + '</p><a href="' + noteLink(n.conceptId) + '">Keep a private note</a>' : '') + '<div class="workspace-chips"><button data-recall-step="-1" ' + (index ? '' : 'disabled') + '>Previous card</button><button data-recall-step="1" ' + (index + 1 < data.notes.length ? '' : 'disabled') + '>Next card</button></div></section>';
+  return '<section class="panel" aria-label="Source-bound recall"><p>Card ' + (index + 1) + ' of ' + data.notes.length + '</p><h2>' + e(n.title) + '</h2><label>Your recall<textarea id="self-recall" aria-label="Your recall" rows="5" placeholder="Recall the concept before revealing its source note">' + e(options.recallDraft || '') + '</textarea></label><p class="muted">This self-review stays in page memory. It does not create scored attempts or change revision scheduling.</p><button data-reveal-recall aria-expanded="' + Boolean(options.recallReveal) + '">' + (options.recallReveal ? 'Hide source note' : 'Reveal source note') + '</button>' + (options.recallReveal ? '<div class="library-note-body">' + noteBody(n,options) + '</div><p>Source: ' + e(n.noteVersionId) + '</p><a href="' + noteLink(n.conceptId) + '">Keep a private note</a>' : '') + '<div class="workspace-chips"><button data-recall-step="-1" ' + (index ? '' : 'disabled') + '>Previous card</button><button data-recall-step="1" ' + (index + 1 < data.notes.length ? '' : 'disabled') + '>Next card</button></div></section>';
 }
 function saved(data, options) {
   const device = options.device || { views: [], bookmarks: [] };
@@ -49,6 +51,7 @@ function saved(data, options) {
   return '<p>' + (options.persistence === 'device' ? 'Saved views and bookmarks are stored on this device.' : 'Storage is unavailable; saved views and bookmarks stay in page memory.') + '</p><h2>Saved filter views</h2>' + (device.views.map(v => '<div class="panel workspace-saved-row"><a href="' + e(savedViewUrl(v)) + '">' + e(v.name) + '</a><button data-delete-view="' + e(v.id) + '" aria-label="Delete saved view ' + e(v.name) + '">Delete</button></div>').join('') || '<p>No filter views saved yet. Use Save current view from any Library selection.</p>') + '<h2>Bookmarked notes</h2>' + (notes.map(note).join('') || '<p>No bookmarked published notes.</p>') + '<h2>Bookmarked questions</h2>' + (questions.map(q => '<article class="panel"><h3>' + e(q.stem) + '</h3><button data-one-study="' + e(q.questionVersionId) + '">Practice original question</button><button data-bookmark="question:' + e(q.questionId) + '" aria-pressed="true">Remove bookmark</button></article>').join('') || '<p>No bookmarked published questions. Unavailable catalog records are not reconstructed.</p>');
 }
 export function workspaceMarkup(view, data, options = {}) {
+  const noteFull = fullNote(options);
   if (options.library) options = {...options,library:preparationLibrary(options.library,options.scope)};
   if (view === 'subjects') return subjects(options.library || data, options);
   if (view === 'compare') return compare(data, options);

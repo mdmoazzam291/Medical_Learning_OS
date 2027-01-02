@@ -1,3 +1,8 @@
+## Light Sage presentation pilot (2027-01-02)
+
+Branch ux/light-sage-presentation, based on main at 64e3b539 (#699). Opt-in Library note decoration only. No live authority provider, real branding, deployment or publication. Preserve source credits and the existing trace layer. A trusted host must independently verify exact-version, role and source permission. Other placements are synthetic fixtures only.
+Nine focused tests passed in a partial checkout, including malformed permissions and duplicate prevention. Full CI and physical Safari checks remain pending. Next owner check is iPhone/iPad preview, then review the permission source before any live wiring. Keep the PR draft. No merge authorized.
+
 ## 2027-01-01 — Admin Question Bank V2 simplification (offline only)
 
 - Read-only Browse + targeted missing-registration, unassigned and decision shortcuts; Review owns private assignment and reviewer team; Imports owns primary validated intake and narrowly separated repair/preview tools. Release decisions are deduped by exact version and current private reviews only. Existing legacy non-persistent Admin text practice remains behind advanced disclosure.
