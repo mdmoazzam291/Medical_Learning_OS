@@ -1,6 +1,6 @@
 # Medretica for Android (APK)
 
-Medretica ships a signed Trusted Web Activity (TWA) wrapper for Android that launches `https://medretica.com/?source=android` full-screen with verified Digital Asset Links. Distribution is currently direct via GitHub Releases; a Google Play Store listing is planned (no store release date is promised).
+Medretica ships a signed Trusted Web Activity (TWA) wrapper for Android that launches `https://medretica.com/?source=android` full-screen with verified Digital Asset Links. Distribution is currently direct via GitHub Releases, with a free [Samsung Galaxy Store submission kit](SAMSUNG_GALAXY_STORE.md) prepared; a Google Play Store listing is planned later (no store release date is promised).
 
 ## Current Release
 
