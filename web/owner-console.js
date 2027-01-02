@@ -186,6 +186,14 @@ function dashboardMarkup(data) {
             <p class="muted qb-small">This is not copyright clearance, clinical approval or learner release. Use the source-specific format and exact image checksums.</p>
             <div class="qb-import-actions"><button class="secondary" id="check" type="button">Validate files</button><button id="send" class="primary" type="button" disabled>Stage private drafts</button></div>
           </fieldset>
+          <details class="qb-sage-themes">
+            <summary>Watermark appearance</summary>
+            <p class="muted qb-small">Illustration samples only. Uploaded images stay unchanged.</p>
+            <div class="qb-sage-pair">
+              <div class="qb-sage-light">Light · Sage 12% <small>Current theme</small></div>
+              <div class="qb-sage-dark">Dark · Mist 6% <small>Current theme</small></div>
+            </div>
+          </details>
           <p id="status" role="status">Checking Admin access…</p><details><summary>Import receipts</summary><pre id="receipts"></pre></details><a hidden id="save" download="intake-receipts.json">Save receipts</a>
           <div class="qb-import-actions"><a class="secondary action-link" href="#admin-questions">Browse questions →</a><a class="secondary action-link" href="/web/content-import.html">Other content, NMC &amp; relationship imports</a></div>
         </section>

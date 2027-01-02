@@ -1,3 +1,6 @@
+## Admin watermark appearance only • 2027-01-02
+Branch ux/admin-sage-themes from 463bb054 (#701). The Question Bank intake panel has a collapsed pair of static light/dark illustration samples. The current label tracks the existing root appearance. No upload or permission reads, branding application, new preference, API, data writes or learner changes. Remaining watermark work deferred. Two targeted Node tests and JS syntax passed locally. Check appearance changes and wrapping on iPhone and iPad before release. No merge authorized.
+
 ## Light Sage presentation pilot (2027-01-02)
 
 Branch ux/light-sage-presentation, based on main at 64e3b539 (#699). Opt-in Library note decoration only. No live authority provider, real branding, deployment or publication. Preserve source credits and the existing trace layer. A trusted host must independently verify exact-version, role and source permission. Other placements are synthetic fixtures only.

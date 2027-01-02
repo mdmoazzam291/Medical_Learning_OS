@@ -68,3 +68,15 @@
 .qb-focus section { scroll-margin-block-start:86px }
 .qb-focus > header button { flex:none }
 @media(max-width:640px){.qb-focus > header h1 {font-size:.94rem; margin-right:auto} }
+
+/* Appearance samples are isolated from uploads. PNGs already include transparency. */
+.qb-sage-themes summary{cursor:pointer;min-height:44px;display:list-item;padding-block:12px}
+.qb-sage-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:12px}
+.qb-sage-pair>div{border-radius:14px;padding:14px 14px max(5rem,19%);background-position:center bottom 20%;background-size:50% auto;background-repeat:no-repeat;overflow-wrap:anywhere;border:1px solid var(--line)}
+.qb-sage-light{background-color:#fff;color:#202f27;background-image:url('/web/brand/Sage-Illustration-12pct.png')}
+.qb-sage-dark{background-color:#18231d;color:#f4f7f2;background-image:url('/web/brand/Mist-Illustration-6pct.png')}
+.qb-sage-pair small{display:none}
+html[data-appearance="light"] .qb-sage-light small,
+html[data-appearance="dark"] .qb-sage-dark small{display:block;color:inherit;font-weight:650}
+@media (forced-colors:active){.qb-sage-themes{display:none}}
+@media print{.qb-sage-themes{display:none}}
