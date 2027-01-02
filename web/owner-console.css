@@ -53,3 +53,18 @@
 .qb-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.qb-shortcuts a,.qb-shortcuts button{flex:1;min-height:44px;text-align:center;align-content:center}.qb-rowmain small:last-child{margin-bottom:0}
 
 .qb-row-link{display:block;color:inherit;text-decoration:none;min-height:44px}.qb-row-link .qb-prompt{font-weight:700;display:block;line-height:1.4}
+
+.qb-focus { box-sizing:border-box; width:min(840px,96vw); max-width:100vw; max-height:92dvh; overflow:auto; overscroll-behavior:contain; border:1px solid var(--line); border-radius:20px; background:var(--surface,Canvas); color:var(--ink,CanvasText); padding:0 20px 24px; overflow-wrap:anywhere }
+.qb-focus::backdrop { background:rgb(14 32 26 / .42) }
+.qb-focus > header { display:flex; align-items:center; gap:14px; padding-block:10px; position:sticky; top:0; z-index:2; background:var(--surface,Canvas) }
+.qb-focus h1 { font-size:1.1rem; margin:0 }
+.qb-focus :is(button,summary,select,input:not([type=checkbox])) { min-height:44px; max-width:100% }
+.qb-focus :is(input,textarea,select) { font-size:16px; box-sizing:border-box; max-width:100%; scroll-margin-block:84px }
+.qb-focus textarea { width:100% }
+.qb-focus img { max-width:100% }
+.qb-focus summary { padding-block:10px; cursor:pointer }
+@media(max-width:640px){.qb-focus { width:100vw; height:100dvh; max-height:100dvh; border-radius:0; padding:env(safe-area-inset-top) 14px calc(24px + env(safe-area-inset-bottom)); }}
+.qb-row a.qb-inspect { font-size:.875rem; font-weight:600; min-width:44px }
+.qb-focus section { scroll-margin-block-start:86px }
+.qb-focus > header button { flex:none }
+@media(max-width:640px){.qb-focus > header h1 {font-size:.94rem; margin-right:auto} }

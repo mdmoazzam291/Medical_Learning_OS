@@ -5,16 +5,19 @@ import {createCloudOwner} from '/src/adapters/cloud-owner.js';
 import { createCloudReview } from '/src/adapters/cloud-review.js';
 import { cloudConfig } from '/web/cloud-config.js';
 import { snapshotAssignAllRun, assignAllChunkBody, assertAssignAllReceipt } from '/web/held-assign-all-run.js';
+// The standalone page remains available for assigned reviewers and legacy deep links.
+export function mountQuestionDetail(host,query){
 const auth=createSupabaseAuth({...cloudConfig});
 const base=(cloudConfig.apiUrl||cloudConfig.projectUrl).replace(/\/$/,'')+'/functions/v1/';
-const root=document.querySelector('#review-root'), status=document.querySelector('#status');
-const query=new URLSearchParams(location.search);
+const root=host.querySelector('#review-root'), status=host.querySelector('#status');
+
 const reviewer=query.get('reviewer')==='1', original=query.get('original')==='1', preview=query.get('preview')==='1'&&!reviewer;
 const prefix=reviewer?(original?'study-api/reviewer/original/':'study-api/reviewer/held/'):(original?'owner-api/nmc-preview/original-review/':'owner-api/nmc-preview/held-review/');
-if(!reviewer&&!original){document.querySelector('#back').href='/web/admin.html#admin-questions';document.querySelector('#back').textContent='← Question Bank';}
-if(original){if(!reviewer)document.querySelector('#back').href='/web/admin.html?questionCategory=original#admin-questions';document.querySelector('h1').textContent='Original Question Bank · private review';document.querySelector('#back').textContent=reviewer?'Review Desk':'← Question Bank';const intro=document.querySelector('main > p');if(intro)intro.textContent='First-party draft questions. Proposed keys and explanations remain unverified. Review evidence never publishes or enables practice.';}
-if(!reviewer&&query.get('from')==='review'){document.querySelector('#back').href='/web/admin.html#admin-reviewers';document.querySelector('#back').textContent='← Review';}
-if(!reviewer&&query.get('from')==='release'){document.querySelector('#back').href='/web/admin.html#admin-question-release';document.querySelector('#back').textContent='← Release Desk';}
+if(host!==document)host.querySelector('h1').textContent=original?'Medretica Original':'Recalled PYQ';
+if(!reviewer&&!original){host.querySelector('#back').href='/web/admin.html#admin-questions';host.querySelector('#back').textContent='← Question Bank';}
+if(original){if(!reviewer)host.querySelector('#back').href='/web/admin.html?questionCategory=original#admin-questions';if(host===document)host.querySelector('h1').textContent='Original Question Bank · private review';host.querySelector('#back').textContent=reviewer?'Review Desk':'← Question Bank';const intro=host.querySelector('[data-intro],main > p');if(intro)intro.textContent='First-party draft questions. Proposed keys and explanations remain unverified. Review evidence never publishes or enables practice.';}
+if(!reviewer&&query.get('from')==='review'){host.querySelector('#back').href='/web/admin.html#admin-reviewers';host.querySelector('#back').textContent='← Review';}
+if(!reviewer&&query.get('from')==='release'){host.querySelector('#back').href='/web/admin.html#admin-question-release';host.querySelector('#back').textContent='← Release Desk';}
 const el=(tag,text=null)=>{const e=document.createElement(tag);if(text!==null)e.textContent=text;return e;};
 const report=(e)=>{status.textContent='Stopped. '+String(e?.message||'Request failed')+'. Reconcile before repeating a write.';};
 const params=(values)=>{const p=new URLSearchParams(Object.entries(values).filter(([,v])=>v!==null&&v!==''&&v!==undefined));return p.size?'?'+p:'';};
@@ -51,16 +54,18 @@ function ownerMediaSlots(root,slots,makePath,context){
 }
 function editControl(detail,identity,onSaved){
  const editor=el('section');
- const b=button('Edit new version',async()=>{
+ const b=button('Edit',async()=>{
   const isPreview=identity.lane==='preview';
-  await mountPrivateQuestionEditor(editor,{load:()=>editorRequest(isPreview?'/preview'+params({questionVersionId:identity.questionVersionId}):params({lane:identity.lane,questionId:identity.questionId,importId:identity.importId})),save:body=>editorRequest(isPreview?'/preview':'',{body}),loadVersion:isPreview?null:v=>editorRequest(params({lane:identity.lane,questionId:identity.questionId,importId:identity.importId,version:v.version})),saveVisibility:body=>editorRequest(isPreview?'/preview/visibility':'/visibility',{body}),afterSave:async r=>{await onSaved(r);},close:()=>{b.hidden=false;}});
-  b.hidden=true;editor.scrollIntoView({block:'nearest'});
+  await mountPrivateQuestionEditor(editor,{load:()=>editorRequest(isPreview?'/preview'+params({questionVersionId:identity.questionVersionId}):params({lane:identity.lane,questionId:identity.questionId,importId:identity.importId})),save:body=>editorRequest(isPreview?'/preview':'',{body}),loadVersion:isPreview?null:v=>editorRequest(params({lane:identity.lane,questionId:identity.questionId,importId:identity.importId,version:v.version})),saveVisibility:body=>editorRequest(isPreview?'/preview/visibility':'/visibility',{body}),afterSave:async r=>{host.dispatchEvent(new Event('qb-saved'));await onSaved(r);},close:()=>{b.hidden=false;host.dispatchEvent(new Event('qb-clean'));}});
+  b.hidden=true;editor.scrollIntoView({block:'start'});editor.querySelector('textarea')?.focus({preventScroll:true});
  });
  detail.append(b,editor);
+ if(query.get('edit')==='1'){query.delete('edit');b.click();}
+
 }
 async function previewOwner(){
  const me=await createCloudReview({...cloudConfig,auth}).me();if(!me.isAdmin)throw Error('Admin access required');
- document.querySelector('h1').textContent='Question Bank · edit private preview';
+ host.querySelector('h1').textContent='Question detail · Admin preview';
  const wrap=el('section');root.replaceChildren(wrap);
  let selected=query.get('questionVersionId');
  const show=async()=>{const d=await editorRequest('/preview'+params({questionVersionId:selected}));if(d.contractId!=='private-question-editor-v1'||d.lane!=='preview'||d.digest!==selected||d.document?.questionVersionId!==selected||d.document?.status!=='admin_preview'||d.privateOnly!==true||d.publishesToLearners!==false)throw Error('Exact current preview receipt mismatch');wrap.replaceChildren(el('h2',d.questionId+' · V'+d.version),details(d.document.stem));
@@ -68,6 +73,15 @@ async function previewOwner(){
  const mediaPath=i=>'question-editor/preview-media'+params({questionVersionId:d.digest,role:i.role,position:i.position});
  const mediaContext={lane:'preview',questionId:d.questionId,versionRef:d.digest};
  ownerMediaSlots(wrap,slots.filter(i=>i.role==='prompt'),mediaPath,mediaContext);
+ if(!slots.length && q.answerOptionId && q.options.some(o=>o.optionId===q.answerOptionId)){
+  const tryIt=el('details'),feedback=el('p','Choose one option. This preview does not save an attempt.');
+  feedback.setAttribute('role','status');
+  tryIt.append(el('summary','Preview as learner · text only'),details(q.stem));
+  for(const option of q.options)tryIt.append(button(option.text,async()=>{
+   feedback.textContent=(option.optionId===q.answerOptionId?'Matches the proposed key. ':'Different from the proposed key. ')+(q.explanation||'');
+  }));
+  tryIt.append(feedback);wrap.append(tryIt);
+ }
  optionsView({options:q.options.map(o=>({id:o.optionId,text:o.text}))},wrap);
  wrap.append(details('Proposed answer: '+(q.answerOptionId||'unknown')),details(q.explanation||'No explanation'));
  ownerMediaSlots(wrap,slots.filter(i=>i.role==='explanation'),mediaPath,mediaContext);
@@ -90,7 +104,7 @@ async function previewOwner(){
    if(r.contractId!=='recalled-question-check-v1'||r.questionVersionId!==d.digest||r.checked!==true)throw Error('Owner decision receipt mismatch');await show();
   }));
  }else check.append(el('p','Held for image authority, review or missing evidence. No owner check offered here.'));
- const back=el('a','Back to Release Desk');back.href='/web/admin.html#admin-question-release';check.append(back);wrap.append(check);
+ wrap.append(check);
 
  editControl(wrap,{lane:'preview',questionVersionId:selected},async r=>{selected=r.digest;await show();status.textContent='Saved exact private preview version '+r.version+'. Re-review required.';});};
  await show();
@@ -282,7 +296,7 @@ async function originalOwner(){
   if(pin&&pin.importId===query.get('importId')&&exactId.value.trim())await show(exactId.value.trim());
 }
 async function review(){
-  const back=document.querySelector('#back');
+  const back=host.querySelector('#back');
   back.href='/web/reviewer.html';back.textContent='← My assignments';
   const work=query.get('work')==='1';
   async function nextQuestion(){
@@ -301,8 +315,8 @@ async function review(){
     await show(data.assignmentId);
   }
   if(work){
-    document.querySelector('h1').textContent='Review questions';
-    document.querySelector('main > p').textContent=(original?'Medretica Originals':'Recalled PYQs')+' · Private review';
+    host.querySelector('h1').textContent='Review questions';
+    host.querySelector('[data-intro],main > p').textContent=(original?'Medretica Originals':'Recalled PYQs')+' · Private review';
   }
   const queue=el('section'), detail=el('section');root.append(queue,detail);let generation=0;
   async function page(after=''){
@@ -347,3 +361,6 @@ async function review(){
   if(work)await nextQuestion();else await page();
 }
 (reviewer?review():preview?previewOwner():original?originalOwner():owner()).catch(report);
+return clearImages;
+}
+if(!document.querySelector('#admin-app')&&document.querySelector('main > #review-root'))mountQuestionDetail(document,new URLSearchParams(location.search));

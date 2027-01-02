@@ -1,3 +1,6 @@
+# Question Bank V3.5 independent candidate
+Based on local main snapshot 64e3b53 (#699). Use only independent.patch on this baseline. Recheck current main and CI before integration. No database migration, assignment changes, new owner receipts or publication changes. Includes a server read query for current preview submissions and the in-context editor, preview and practice UI. Roll back by reverting the isolated commit.
+Offline npm test 2446 passed, 49 skipped, 0 failed. npm run check and build:pages passed. Run mobile.py from dist-pages with Python Playwright and CHROME pointing at a Chromium binary. Mocked Chromium checks passed at 375, 820 and 1366 px. Physical devices and production untested. Original search remains limited to loaded batches.
 ## Light Sage presentation pilot (2027-01-02)
 
 Branch ux/light-sage-presentation, based on main at 64e3b539 (#699). Opt-in Library note decoration only. No live authority provider, real branding, deployment or publication. Preserve source credits and the existing trace layer. A trusted host must independently verify exact-version, role and source permission. Other placements are synthetic fixtures only.
