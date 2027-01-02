@@ -68,8 +68,7 @@ async function batchRevisions(db,importId){
  const rows=await all(db,`SELECT p.* FROM content_private_question_revisions p WHERE p.lane='original' AND p.source_ref=? AND p.version=(SELECT max(version) FROM content_private_question_revisions WHERE lane=p.lane AND question_id=p.question_id)`,importId);
  return new Map(rows.map(x=>[x.question_id,x]));
 }
-export async function originalOwnerList(db,url){
- section(url,['importId']);const b=await batch(db,url.searchParams.get('importId'));
+async function projectOriginalRows(db,b,ids=null){
  const counts=await all(db,`SELECT a.question_id,a.digest,count(*) assigned,
  SUM(EXISTS(SELECT 1 FROM original_draft_review_events e WHERE e.assignment_id=a.id AND e.kind='answer')) answered,
  SUM(EXISTS(SELECT 1 FROM original_draft_review_events e WHERE e.assignment_id=a.id AND e.kind='verdict')) reviewed,
@@ -78,11 +77,48 @@ export async function originalOwnerList(db,url){
  WHERE a.import_id=? AND a.import_digest=? AND NOT EXISTS(SELECT 1 FROM ${await originalEvents(db)} e WHERE e.assignment_id=a.id AND e.kind='withdraw') GROUP BY a.question_id,a.digest`,b.row.import_id,b.row.digest);
  const map=new Map(counts.map(({question_id,digest,...r})=>[question_id+':'+digest,r]));
  const items=[],revisions=await batchRevisions(db,b.row.import_id);
- for(const q of b.manifest.questions.filter(original)){
+ for(const q of b.manifest.questions.filter(q=>original(q)&&(!ids||ids.has(q.questionId)))){
   let assignable=true,t=null;try{t=await target(db,b,q.questionId,revisions.get(q.questionId)??null);}catch(e){if(!(e instanceof HeldReviewError))throw e;assignable=false;}
   items.push({id:q.questionId,subject:(t?.q??q).classification.subjects.join(', '),stem:(t?.q??q).stem.slice(0,240),...(map.get(q.questionId+':'+t?.digest)||{assigned:0,answered:0,reviewed:0,concerns:0}),assignable});
  }
- return ownerReceipt('original-owner-list-v1',{importId:b.row.import_id,digest:b.row.digest,items});
+ return items;
+}
+
+export async function originalOwnerList(db,url){
+ section(url,['importId']);const b=await batch(db,url.searchParams.get('importId'));
+ return ownerReceipt('original-owner-list-v1',{importId:b.row.import_id,digest:b.row.digest,items:await projectOriginalRows(db,b)});
+}
+// Scan a bounded ordered slice across all private first-party manifests. Search
+// narrows candidates on baseline OR latest revision; exact projection then
+// filters the verified current text. No authority or count inferred from SQL preview.
+export async function originalOwnerBank(db,url){
+ section(url,['afterBatch','afterId','importId','search','subject']);
+ const afterBatch=url.searchParams.get('afterBatch')||'',afterId=url.searchParams.get('afterId')||'',importId=url.searchParams.get('importId')||'',search=url.searchParams.get('search')||'',subject=url.searchParams.get('subject')||'';
+ if(Boolean(afterBatch)!==Boolean(afterId)||(afterBatch&&!validId(afterBatch))||(afterId&&!validQuestion(afterId))||(importId&&!validId(importId))||search.length>120||subject.length>60||(importId&&afterBatch&&importId!==afterBatch))bad();
+ const revisions=await hasPrivateRevisions(db);
+ const rev=revisions?` OR EXISTS(SELECT 1 FROM content_private_question_revisions p WHERE p.lane='original' AND p.source_ref=i.import_id AND p.question_id=json_extract(j.value,'$.questionId')
+  AND p.version=(SELECT max(version) FROM content_private_question_revisions WHERE lane=p.lane AND question_id=p.question_id)
+  AND instr(lower(substr(json_extract(p.snapshot,'$.question.stem'),1,240)),lower(?))>0)`:'';
+ const rows=await all(db,`SELECT DISTINCT i.import_id importId,json_extract(j.value,'$.questionId') id
+ FROM content_library_imports i,json_each(i.manifest,'$.questions') j
+ WHERE i.status='draft' AND json_type(j.value,'$.origins')='array' AND json_array_length(j.value,'$.origins')=0
+ AND lower(json_extract(j.value,'$.questionId')) NOT LIKE 'upyq-%'
+ AND (i.import_id>? OR (i.import_id=? AND json_extract(j.value,'$.questionId')>?))
+ ${importId?'AND i.import_id=?':''}
+ ${search?`AND (instr(lower(json_extract(j.value,'$.questionId')),lower(?))>0 OR instr(lower(substr(json_extract(j.value,'$.stem'),1,240)),lower(?))>0${rev})`:''}
+ ORDER BY i.import_id,id LIMIT 26`,afterBatch,afterBatch,afterId,...(importId?[importId]:[]),...(search?[search,search,...(revisions?[search]:[])]:[]));
+ const slice=[],groups=new Map(),items=[];
+ for(const row of rows.slice(0,25)){if(!validId(row.importId)||!validQuestion(row.id))stale();if(!groups.has(row.importId)){if(groups.size===4)break;groups.set(row.importId,new Set());}slice.push(row);groups.get(row.importId).add(row.id);}
+ for(const [id,ids] of groups){
+  const b=await batch(db,id), projected=await projectOriginalRows(db,b,ids);
+  if(projected.length!==ids.size)stale();
+  for(const q of projected){
+   if((subject&&!q.subject.split(',').map(x=>x.trim()).includes(subject))||(search&&![q.id,q.stem].some(x=>x.toLowerCase().includes(search.toLowerCase()))))continue;
+   items.push({...q,batchId:id,batchDigest:b.row.digest});
+  }
+ }
+ items.sort((a,b)=>a.batchId<b.batchId?-1:a.batchId>b.batchId?1:a.id<b.id?-1:a.id>b.id?1:0);
+ return ownerReceipt('original-owner-bank-v1',{items,scanned:slice.length,next:rows.length>slice.length?{batch:slice.at(-1).importId,id:slice.at(-1).id}:null});
 }
 function reviewEvents(rows){const m=Object.fromEntries(rows.map(r=>[r.kind,JSON.parse(r.payload)]));return m;}
 async function events(db,id){return reviewEvents(await all(db,`SELECT kind,payload FROM ${await originalEvents(db)} WHERE assignment_id=?`,id));}

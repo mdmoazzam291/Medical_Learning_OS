@@ -14,7 +14,7 @@ import { learnerRoutes, LearnerRouteError } from './owner-d1-learners.js';
 import {PrivateMediaError,stagePrivateMedia,recordPrivateMediaDecision,listPrivateMediaCandidates,readPrivateMediaBytes} from '../adapters/d1-private-media-revisions.js';
 import {MAX_IMAGE_BYTES} from '../domain/recalled-images.js';
 import { recalledQuestionRoutes } from './recalled-question-routes.js';
-import { originalOwnerBatches, originalOwnerList, originalOwnerDetail, originalAssign, originalWithdraw } from '../adapters/d1-original-review.js';
+import { originalOwnerBatches, originalOwnerBank, originalOwnerList, originalOwnerDetail, originalAssign, originalWithdraw } from '../adapters/d1-original-review.js';
 import {getPreviewEditor,savePreviewEditor,setPreviewCreditVisibility,ownerPreviewMedia} from '../adapters/d1-preview-question-editor.js';
 import {changeReviewAccess,ownerDecision,PrivateEditorError,getPrivateEditor,savePrivateRevision,setPrivateCreditVisibility} from '../adapters/d1-private-question-editor.js';
 import { HeldReviewError, heldOwnerList, heldOwnerReviewers, heldOwnerDetail, ownerHeldMedia, heldAssign, heldAssignPreview, heldAssignAllChunk, heldWithdraw } from '../adapters/d1-held-review.js';
@@ -224,6 +224,7 @@ async function nmcPreviewRoutes(request, path, url, deps, actor, now, respond, a
   if (sub.startsWith('/original-review/')) {
     try {
       if (request.method === 'GET' && sub === '/original-review/batches') return respond(200, await originalOwnerBatches(db,url));
+      if (request.method === 'GET' && sub === '/original-review/bank') return respond(200, await originalOwnerBank(db,url));
       if (request.method === 'GET' && sub === '/original-review/list') return respond(200, await originalOwnerList(db,url));
       if (request.method === 'GET' && sub === '/original-review/detail') return respond(200, await originalOwnerDetail(db,url));
       if (request.method === 'GET' && sub === '/original-review/reviewers' && !url.search) return respond(200, await heldOwnerReviewers(db,now));

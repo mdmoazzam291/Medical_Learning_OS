@@ -280,7 +280,7 @@ export function heldAssignDialog(state) {
     '</dialog>';
 }
 
-const historyLanes={study:'Admin preview',held:'Recalled private drafts',original:'Medretica originals'};
+const historyLanes={all:'All reviewed questions',study:'Admin preview',held:'Recalled private drafts',original:'Medretica originals'};
 const reviewWords={agrees:'Matched proposed key',guessed:'Matched while guessing',reviewer_wrong:'Reviewer corrected own answer',key_wrong:'Key concern',unsure:'Uncertain',cannot_verify:'Cannot verify',no_concern:'No concern recorded',concern:'Concern recorded'};
 // The stored catalogue permits up to 20 slots per role. The existing protected
 // preview-media route only serves 0..5. Preserve the text and explicit holds for
@@ -304,10 +304,12 @@ export function reviewHistoryMarkup(h,reviewers){
  const who=reviewers.find(r=>r.userId===h.userId);
  const laneButtons=Object.entries(historyLanes).map(([id,label])=>'<button type="button" class="secondary" data-rv-history-lane="'+id+'" aria-pressed="'+(h.lane===id)+'">'+e(label)+'</button>').join(' ');
  const entries=(h.items??[]).map(x=>{
-   const href=h.lane==='original'?'/web/held-review.html?'+new URLSearchParams({original:'1',importId:x.importId,questionId:x.questionId,detail:'1',from:'review'}):h.lane==='held'?'/web/held-review.html?'+new URLSearchParams({questionId:x.questionId,detail:'1',from:'review'}):null;
-   return '<li><details'+(h.inspectAssignment===x.assignmentId||h.lane==='study'&&(h.inspectVersion===x.versionRef||h.inspected?.questionVersionId===x.versionRef)?' open':'')+'><summary><strong>'+e(reviewWords[x.decision]??'Review recorded')+'</strong> · '+e(x.subject||'Unclassified')+(x.withdrawn?' · Withdrawn (historical)':'')+'<br>'+e(x.stem||x.questionId)+'</summary><p class="muted">'+e(x.questionId)+' · receipt '+e(x.assignmentId)+' · '+e(x.recordedAt)+'</p><p class="muted">Reviewed version: '+e(x.versionRef)+'</p>'+(x.note?'<p>'+e(x.note)+'</p>':'')+(x.evidence?'<p>Reference: '+e(x.evidence)+'</p>':'')+(href?'<button type="button" class="secondary" data-rv-history-private-inspect="'+e(x.assignmentId)+'">Inspect exact historical receipt →</button> <a class="secondary" href="'+e(href)+'">Open current question</a>':'<button type="button" class="secondary" data-rv-history-inspect="'+e(x.versionRef)+'">Inspect reviewed question version →</button> <a class="secondary" href="'+e('/web/held-review.html?'+new URLSearchParams({preview:'1',questionVersionId:x.versionRef,edit:'1',from:'review'}))+'">Edit</a>')+((h.lane==='study'&&h.inspected?.questionVersionId===x.versionRef||h.inspected?.assignmentId===x.assignmentId)?inspectedHistoryMarkup(h.inspected):'')+'</details></li>';
+   const lane=h.lane==='all'?x.lane:h.lane,key=lane+':'+x.assignmentId;
+   const href=lane==='original'?'/web/held-review.html?'+new URLSearchParams({original:'1',importId:x.importId,questionId:x.questionId,detail:'1',from:'review'}):lane==='held'?'/web/held-review.html?'+new URLSearchParams({questionId:x.questionId,detail:'1',from:'review'}):null;
+   const inspected=h.inspected&&(lane==='study'?(!h.inspected.lane||h.inspected.lane==='study')&&h.inspected.questionVersionId===x.versionRef: h.inspected.assignmentId===x.assignmentId&&(!h.inspected.lane||h.inspected.lane===lane));
+   return '<li><details'+(h.inspectKey===key||inspected?' open':'')+'><summary><strong>'+e(reviewWords[x.decision]??'Review recorded')+'</strong> · '+e(historyLanes[lane])+' · '+e(x.subject||'Unclassified')+(x.withdrawn?' · Withdrawn (historical)':'')+'<br>'+e(x.stem||x.questionId)+'</summary><p class="muted">'+e(x.questionId)+' · receipt '+e(x.assignmentId)+' · '+e(x.recordedAt)+'</p><p class="muted">Reviewed version: '+e(x.versionRef)+'</p>'+(x.note?'<p>'+e(x.note)+'</p>':'')+(x.evidence?'<p>Reference: '+e(x.evidence)+'</p>':'')+(href?'<button type="button" class="secondary" data-rv-history-private-inspect="'+e(x.assignmentId)+'" data-receipt-lane="'+e(lane)+'">Inspect exact historical receipt →</button> <a class="secondary" href="'+e(href)+'">Open current question</a>':'<button type="button" class="secondary" data-rv-history-inspect="'+e(x.versionRef)+'" data-receipt-id="'+e(x.assignmentId)+'">Inspect reviewed question version →</button>')+(inspected?inspectedHistoryMarkup(h.inspected):'')+'</details></li>';
  }).join('');
- return '<section class="rv-manage" aria-labelledby="rv-history-title"><div class="section-heading"><h3 id="rv-history-title" tabindex="-1">Reviewed questions: '+e(who?.displayName??'Reviewer')+'</h3><button type="button" class="secondary" data-rv-history-close>Close</button></div><p class="muted">Saved review receipts, including withdrawn historical evidence; the roster count uses reported completion statistics. Not medical approval or learner release.</p><div class="rv-actions" role="group" aria-label="Question collection">'+laneButtons+'</div>'+
+ return '<section class="rv-manage" aria-labelledby="rv-history-title"><div class="section-heading"><h3 id="rv-history-title" tabindex="-1">Reviewed questions: '+e(who?.displayName??'Reviewer')+'</h3><button type="button" class="secondary" data-rv-history-close>Close</button></div><p class="muted">Saved review receipts, including withdrawn historical evidence. All reviewed questions are ordered by recorded time; the roster count uses reported completion statistics. Not medical approval or learner release.</p><div class="rv-actions" role="group" aria-label="Question collection">'+laneButtons+'</div>'+
  (h.loading?'<p role="status">Loading reviewed questions…</p>':h.error?'<p role="alert">Could not verify review history. <button type="button" class="secondary" data-rv-history-retry>Retry</button></p>':entries?'<ul class="rv-list">'+entries+'</ul>':'<p>No completed review receipts in this collection.</p>')+
  (h.inspectLoading?'<p role="status">Loading exact reviewed version…</p>':h.inspectError?'<p role="alert">Exact version could not be verified.</p>':'')+
  (h.next&&!h.loading&&!h.error?'<button type="button" class="secondary" data-rv-history-more>More reviewed questions →</button>':'')+'</section>';
@@ -414,7 +416,7 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     if (disposed || gen !== manageEpoch) return;
     render(() => root.querySelector('#rv-manage-title'));
   }
-  async function openHistory(userId,lane='original',after=''){
+  async function openHistory(userId,lane='all',after=''){
     if(!reviewHistory||disposed)return;
     manageEpoch++;state.manage=null;
     clearHistoryMedia();
@@ -425,7 +427,10 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     try{
       const r=await reviewHistory(userId,lane,after);
       if(disposed||gen!==historyEpoch)return;
-      if(r?.contractId!=='owner-reviewer-submissions-v1'||r.reviewerId!==userId||r.lane!==lane||!Array.isArray(r.items)||r.items.length>40||r.items.some(x=>!Number.isSafeInteger(x.assignmentId)||x.assignmentId<=0)||new Set([...prior,...r.items].map(x=>x.assignmentId)).size!==prior.length+r.items.length||(r.next!==null&&(r.next===after||String(r.items.at(-1)?.assignmentId)!==r.next)))throw Error('Invalid review history');
+      const itemLane=x=>lane==='all'?x.lane:lane, key=x=>itemLane(x)+':'+x.assignmentId;
+      const last=r?.items?.at(-1);
+      const expectedNext=last&&(lane==='all'?JSON.stringify([last.recordedAt??'',last.lane,last.assignmentId]):String(last.assignmentId));
+      if(r?.contractId!==(lane==='all'?'owner-reviewer-timeline-v1':'owner-reviewer-submissions-v1')||r.reviewerId!==userId||r.lane!==lane||!Array.isArray(r.items)||r.items.length>40||r.items.some(x=>!Number.isSafeInteger(x.assignmentId)||x.assignmentId<=0||!['study','held','original'].includes(itemLane(x)))||new Set([...prior,...r.items].map(key)).size!==prior.length+r.items.length||(r.next!==null&&(r.next===after||expectedNext!==r.next)))throw Error('Invalid review history');
       state.history={...state.history,items:[...prior,...r.items],loading:false,next:r.next};
     }catch{if(disposed||gen!==historyEpoch)return;state.history={...state.history,loading:false,error:true};}
     render(()=>root.querySelector('#rv-history-title'));
@@ -721,30 +726,28 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     if (tog) return act(() => setReviewer({ userId: tog.getAttribute('data-rv-toggle'), active: tog.getAttribute('data-active') !== '1' }), (r) => r.displayName + (r.active ? ' turned on.' : ' turned off.'));
     const history=ev.target.closest('[data-rv-history]');
     if(history&&reviewHistory){
-      const id=history.getAttribute('data-rv-history'),r=state.reviewers?.find(x=>x.userId===id);
-      const lane=r?.stats?.original?.assessed?'original':r?.stats?.held?.assessed?'held':(r?.stats?.study?.matched||r?.stats?.study?.assessed)?'study':'original';
-      return openHistory(id,lane);
+      return openHistory(history.getAttribute('data-rv-history'),'all');
     }
     if(ev.target.closest('[data-rv-history-close]')){const id=state.history?.userId;historyEpoch++;clearHistoryMedia();state.history=null;return render(()=>findControl('data-rv-history',id));}
     const hl=ev.target.closest('[data-rv-history-lane]');if(hl&&state.history)return openHistory(state.history.userId,hl.getAttribute('data-rv-history-lane'));
     if(ev.target.closest('[data-rv-history-more]')&&state.history?.next&&!state.history.loading)return openHistory(state.history.userId,state.history.lane,state.history.next);
     if(ev.target.closest('[data-rv-history-retry]')&&state.history)return openHistory(state.history.userId,state.history.lane);
     const privateInspect=ev.target.closest('[data-rv-history-private-inspect]');
-    if(privateInspect&&inspectPrivateReceipt&&state.history&&['held','original'].includes(state.history.lane)){
-      const assignmentId=Number(privateInspect.getAttribute('data-rv-history-private-inspect')),h=state.history,entry=h.items.find(x=>x.assignmentId===assignmentId);
-      if(!entry)return;
-      clearHistoryMedia();const gen=++historyEpoch;state.history={...h,inspectAssignment:assignmentId,inspectLoading:true,inspected:null,inspectError:false};render();
+    if(privateInspect&&inspectPrivateReceipt&&state.history){
+      const assignmentId=Number(privateInspect.getAttribute('data-rv-history-private-inspect')),h=state.history,lane=privateInspect.getAttribute('data-receipt-lane'),entry=h.items.find(x=>x.assignmentId===assignmentId&&(h.lane==='all'?x.lane:h.lane)===lane);
+      if(!entry||!['held','original'].includes(lane))return;
+      clearHistoryMedia();const gen=++historyEpoch;state.history={...h,inspectKey:lane+':'+assignmentId,inspectLoading:true,inspected:null,inspectError:false};render();
       try{
-        const v=await inspectPrivateReceipt(h.userId,h.lane,assignmentId);if(disposed||gen!==historyEpoch)return;
-        if(v?.contractId!=='owner-reviewer-receipt-v1'||v.privateOnly!==true||v.publishesToLearners!==false||v.reviewerId!==h.userId||v.lane!==h.lane||v.assignmentId!==assignmentId||v.questionId!==entry.questionId||v.versionRef!==entry.versionRef||typeof v.stem!=='string'||!Array.isArray(v.options)||v.options.some(o=>typeof o.text!=='string')||!Array.isArray(v.media)||v.media.length>40||v.media.some(i=>!['prompt','explanation'].includes(i.role)||!Number.isInteger(i.position)||i.position<0||i.position>19)||new Set(v.media.map(i=>i.role+':'+i.position)).size!==v.media.length)throw Error('Exact receipt mismatch');
-        state.history={...state.history,inspectLoading:false,inspected:{assignmentId,questionVersionId:v.versionRef,stem:v.stem,options:v.options,answerOptionId:v.answerOptionId,explanation:v.explanation,media:v.media.map(i=>({role:i.role,position:i.position,url:null}))}};
+        const v=await inspectPrivateReceipt(h.userId,lane,assignmentId);if(disposed||gen!==historyEpoch)return;
+        if(v?.contractId!=='owner-reviewer-receipt-v1'||v.privateOnly!==true||v.publishesToLearners!==false||v.reviewerId!==h.userId||v.lane!==lane||v.assignmentId!==assignmentId||v.questionId!==entry.questionId||v.versionRef!==entry.versionRef||typeof v.stem!=='string'||!Array.isArray(v.options)||v.options.some(o=>typeof o.text!=='string')||!Array.isArray(v.media)||v.media.length>40||v.media.some(i=>!['prompt','explanation'].includes(i.role)||!Number.isInteger(i.position)||i.position<0||i.position>19)||new Set(v.media.map(i=>i.role+':'+i.position)).size!==v.media.length)throw Error('Exact receipt mismatch');
+        state.history={...state.history,inspectLoading:false,inspected:{lane,assignmentId,questionVersionId:v.versionRef,stem:v.stem,options:v.options,answerOptionId:v.answerOptionId,explanation:v.explanation,media:v.media.map(i=>({role:i.role,position:i.position,url:null}))}};
       }catch{if(disposed||gen!==historyEpoch)return;state.history={...state.history,inspectLoading:false,inspectError:true};}
       render(()=>root.querySelector('[data-rv-inspected]'));root.querySelector('[data-rv-inspected]')?.scrollIntoView?.({block:'nearest'});return;
     }
     const hi=ev.target.closest('[data-rv-history-inspect]');
-    if(hi&&inspectReviewVersion&&state.history?.lane==='study'){
-      const qv=hi.getAttribute('data-rv-history-inspect');if(!state.history.items.some(x=>x.versionRef===qv))return;
-      clearHistoryMedia();const gen=++historyEpoch;state.history={...state.history,inspectVersion:qv,inspectLoading:true,inspected:null,inspectError:false};render();
+    if(hi&&inspectReviewVersion&&['study','all'].includes(state.history?.lane)){
+      const qv=hi.getAttribute('data-rv-history-inspect'),id=Number(hi.getAttribute('data-receipt-id'));if(!state.history.items.some(x=>x.versionRef===qv&&x.assignmentId===id&&(state.history.lane==='study'||x.lane==='study')))return;
+      clearHistoryMedia();const gen=++historyEpoch;state.history={...state.history,inspectKey:'study:'+id,inspectLoading:true,inspected:null,inspectError:false};render();
       try{const v=await inspectReviewVersion(qv);if(disposed||gen!==historyEpoch)return;
         if(v?.contractId!=='admin-reviewer-question-v1'||v.questionVersionId!==qv||typeof v.stem!=='string'||!Array.isArray(v.options))throw Error('Version mismatch');
         const slots=historyMediaSlots(v.images);
@@ -754,7 +757,7 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
           return {role:i.role,position:i.position,url};
         }));
         if(disposed||gen!==historyEpoch)return;
-        state.history={...state.history,inspected:{questionVersionId:v.questionVersionId,stem:v.stem,options:v.options.map(x=>({text:x.text})),answerOptionId:v.answerOptionId,explanation:v.explanation,mediaWarning:slots===null,media:media.sort((a,b)=>a.position-b.position)},inspectLoading:false};
+        state.history={...state.history,inspected:{lane:'study',questionVersionId:v.questionVersionId,stem:v.stem,options:v.options.map(x=>({text:x.text})),answerOptionId:v.answerOptionId,explanation:v.explanation,mediaWarning:slots===null,media:media.sort((a,b)=>a.position-b.position)},inspectLoading:false};
       }catch{if(disposed||gen!==historyEpoch)return;state.history={...state.history,inspectLoading:false,inspectError:true};}
       render(()=>root.querySelector('[data-rv-inspected]'));root.querySelector('[data-rv-inspected]')?.scrollIntoView?.({block:'nearest'});return;
     }

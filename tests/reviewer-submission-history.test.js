@@ -74,6 +74,22 @@ test('Admin history is reviewer-specific, preserves exact lane and withdrawn evi
  const second=(await owner('GET',path(R1,'held',first.next))).body;
  assert.equal(second.items.length,2);assert.equal(second.next,null);
  assert.equal(new Set([...first.items,...second.items].map(x=>x.assignmentId)).size,42);
+ const timelineFirst=(await owner('GET',path(R1,'all'))).body;
+ assert.equal(timelineFirst.contractId,'owner-reviewer-timeline-v1');assert.equal(timelineFirst.items.length,40);
+ const timelineSecond=(await owner('GET',path(R1,'all',timelineFirst.next))).body;
+ const timeline=[...timelineFirst.items,...timelineSecond.items];
+ assert.equal(timeline.length,44);assert.equal(timelineSecond.next,null);
+ assert.equal(new Set(timeline.map(x=>x.lane+':'+x.assignmentId)).size,44);
+ assert.deepEqual(new Set(timeline.map(x=>x.lane)),new Set(['study','held','original']));
+ assert.ok(timeline.every((x,i)=>!i||timeline[i-1].recordedAt>=x.recordedAt));
+ assert.equal((await owner('GET',path(R1,'all','not-a-cursor'))).status,400);
+ assert.equal((await owner('GET',path(R1,'all')+'&assignment='+h)).status,400);
+ assert.notEqual((await as(L)('GET',path(R1,'all'))).status,200);
+ assert.equal((await owner('GET',path(R2,'all'))).body.items.some(x=>x.lane!=='study'),false);
+ const markup=reviewHistoryMarkup({userId:R1,lane:'all',items:timeline.filter(x=>x.assignmentId===o)},[]);
+ assert.match(markup,/data-receipt-lane="original"/);
+ assert.match(markup,/data-receipt-lane="held"/);
+
 
 });
 

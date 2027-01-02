@@ -1,3 +1,9 @@
+# Active task — Question Bank V4.1 follow-up (2027-01-02 14:50 UTC)
+- Owner: Dr Moazzam. Local branch feature/question-bank-v4-completion based on deployed #703, 6b0abdd3fe512ca1ab859920039f7871345eabe8. One active writer. Older V4 approval text below is historical; V4 SQL was separately applied and #703 deployed in the prior run. Reconcile against production receipts before future authority changes.
+- Candidate: global bounded original preview discovery, page cursors, all-lanes reviewer history with exact receipts, clearer private practice labels, exact backup validation for both installed V4 ledgers. See docs/QBANK_V4_1_COMPLETION.md for route contracts, outstanding gaps and rollback.
+- No schema or production writes, real content inspection, remote PR, learner publication, or assignment changes. Saif's 457 prior audited pending Medicine assignments remain untouched in this run. Do not infer live delivery from the offline checks.
+- Next: 2471 passing tests, 49 skips, static checks, build and fictional Chromium responsive scenarios recorded in STATUS. Request owner approval to open a draft PR with synthetic CI. Named PR merge/deploy approval required. Separately request a fresh verified encrypted backup after verifier deployment. Keep V39A, V47, Corrected H, H50, C6.7 and Stage A/B frozen per existing decisions.
+
 # Question Bank V4 | Review candidate on #702
 
 The application changes from 19970ad are reconciled with the Light Sage Admin additions on 013e3d5. No production authorization is implied. Earlier patch instructions are historical.
