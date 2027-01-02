@@ -1,3 +1,4 @@
+import {heldWithdrawals,originalEvents} from './d1-review-access.js';
 // Read-only owner projection of completed review receipts, never approval or publication.
 // Select only the requested reviewer's exact immutable assignment; no learner evidence.
 import {sha256Hex} from '../domain/pg-jsonb.js';
@@ -27,13 +28,13 @@ export async function reviewerSubmissions(db,url){
  WHERE a.reviewer_id=? AND a.id<? AND (n.matched=1 OR v.assignment_id IS NOT NULL OR c.id IS NOT NULL)`,
  held:`SELECT ${assignment===null?'':`a.snapshot snapshot,a.media media,${revisions?'a.revision_digest':'NULL'} revision_digest,`}a.id assignmentId,a.question_id questionId,a.digest versionRef,json_extract(a.snapshot,'$.subject') subject,substr(json_extract(a.snapshot,'$.stem'),1,240) stem,
  v.verdict decision,v.recorded_at recordedAt,v.note note,v.evidence evidence,
- EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id) withdrawn
+ EXISTS(SELECT 1 FROM ${await heldWithdrawals(db)} w WHERE w.assignment_id=a.id) withdrawn
  FROM recalled_held_review_assignments a JOIN recalled_held_review_verdicts v ON v.assignment_id=a.id
  WHERE a.reviewer_id=? AND a.id<?`,
  original:`SELECT ${assignment===null?'':'a.snapshot snapshot,'}a.id assignmentId,a.question_id questionId,a.digest versionRef,a.import_id importId,a.import_digest importDigest,
  json_extract(a.snapshot,'$.question.classification.subjects') subject,substr(json_extract(a.snapshot,'$.question.stem'),1,240) stem,
  json_extract(v.payload,'$.decision') decision,v.recorded_at recordedAt,json_extract(v.payload,'$.note') note,json_extract(v.payload,'$.evidence') evidence,
- EXISTS(SELECT 1 FROM original_draft_review_events w WHERE w.assignment_id=a.id AND w.kind='withdraw') withdrawn
+ EXISTS(SELECT 1 FROM ${await originalEvents(db)} w WHERE w.assignment_id=a.id AND w.kind='withdraw') withdrawn
  FROM original_draft_review_assignments a JOIN original_draft_review_events v ON v.assignment_id=a.id AND v.kind='verdict'
  WHERE a.reviewer_id=? AND a.id<?`
  };

@@ -1,3 +1,4 @@
+import {heldWithdrawals,originalEvents} from './d1-review-access.js';
 import {hasPrivateRevisions} from './d1-private-question-editor.js';
 // ADR-249: Founding Reviewers check recalled PYQs inside Medretica before the owner releases them.
 // A reviewer answers blind (the key is never sent before their answer is saved); on a mismatch they record
@@ -64,7 +65,7 @@ async function heldStats(db, at) {
     FROM recalled_held_review_assignments a
     LEFT JOIN recalled_held_review_answers n ON n.assignment_id = a.id
     LEFT JOIN recalled_held_review_verdicts v ON v.assignment_id = a.id
-    LEFT JOIN recalled_held_review_withdrawals w ON w.assignment_id = a.id
+    LEFT JOIN ${await heldWithdrawals(db)} w ON w.assignment_id = a.id
     WHERE ${current}
     GROUP BY a.reviewer_id`, at)) {
     out.set(x.rid, { ...emptyHeld(), available: true, assigned: x.assigned ?? 0, withdrawn: x.withdrawn ?? 0,
@@ -76,7 +77,7 @@ async function heldStats(db, at) {
   for (const x of await all(db, `SELECT a.reviewer_id rid, count(*) matched
     FROM recalled_held_review_assignments a JOIN recalled_held_review_answers n ON n.assignment_id = a.id
     WHERE ${current} AND n.option_id IS NOT NULL AND n.option_id = json_extract(a.snapshot, '$.answerKey')
-      AND NOT EXISTS (SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id = a.id)
+      AND NOT EXISTS (SELECT 1 FROM ${await heldWithdrawals(db)} w WHERE w.assignment_id = a.id)
     GROUP BY a.reviewer_id`)) { const h = out.get(x.rid); if (h) h.matched = x.matched ?? 0; }
   for (const x of await all(db, `SELECT a.reviewer_id rid, d.subject,
       sum(CASE WHEN w.assignment_id IS NULL THEN 1 ELSE 0 END) assigned,
@@ -87,7 +88,7 @@ async function heldStats(db, at) {
     FROM recalled_held_review_assignments a JOIN content_recalled_question_drafts d ON d.question_id = a.question_id
     LEFT JOIN recalled_held_review_answers n ON n.assignment_id = a.id
     LEFT JOIN recalled_held_review_verdicts v ON v.assignment_id = a.id
-    LEFT JOIN recalled_held_review_withdrawals w ON w.assignment_id = a.id
+    LEFT JOIN ${await heldWithdrawals(db)} w ON w.assignment_id = a.id
     WHERE ${current}
     GROUP BY a.reviewer_id, d.subject ORDER BY d.subject`, at)) {
     const h = out.get(x.rid); if (h && x.assigned) h.subjects.push({ subject: x.subject, assigned: x.assigned ?? 0,
@@ -110,7 +111,7 @@ async function originalStats(db,at){
     FROM original_draft_review_assignments a JOIN content_library_imports i ON i.import_id=a.import_id AND i.digest=a.import_digest AND i.status='draft'
     LEFT JOIN original_draft_review_events n ON n.assignment_id=a.id AND n.kind='answer'
     LEFT JOIN original_draft_review_events v ON v.assignment_id=a.id AND v.kind='verdict'
-    WHERE NOT EXISTS(SELECT 1 FROM original_draft_review_events w WHERE w.assignment_id=a.id AND w.kind='withdraw') ${current}
+    WHERE NOT EXISTS(SELECT 1 FROM ${await originalEvents(db)} w WHERE w.assignment_id=a.id AND w.kind='withdraw') ${current}
     GROUP BY a.reviewer_id`,at);
   return new Map(rows.map(({rid,...stats})=>[rid,stats]));
 }

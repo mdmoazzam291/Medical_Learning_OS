@@ -1,3 +1,31 @@
+# Question Bank V4 | Review candidate on #702
+
+The application changes from 19970ad are reconciled with the Light Sage Admin additions on 013e3d5. No production authorization is implied. Earlier patch instructions are historical.
+
+## Staging and deployment boundary
+Both additive proposals passed fictional D1 rehearsals. The isolated Worker ran the real handlers using internal requests, signed fictional identities and a simulated identity provider. Access and owner checks passed in held and original flows, and both test grants closed. Schedule removed and inactive Worker restored. No real sign-in, physical iOS or full production-scale test. Hosted quick and foreign key checks passed. Full integrity_check was unavailable.
+
+## Operating map
+- Browse → subject counts → exact question → preview text, compare registered images, edit a private revision, inspect evidence. Simulations write no attempts. Original search still covers loaded batches. Only eligible previews have Admin practice.
+- Review → reviewer → Manage assignments → Recalled drafts, Originals or Admin previews. Private queues use 25-row ID cursors, current version, first subject for originals and exact subject filtering. Totals include unanswered and answered awaiting verdict. Agreement and assignment eligibility cannot prove device delivery or media access. Study management retains the legacy 500-row cap and labels that limit.
+- Reviewer portal → assigned collection → independent response → explanation → explicit decision or resume later. Existing direct links remain usable. No cross-reviewer disclosure or research validation.
+- Release → inspect evidence and holds. Private corrections, inspection and withdrawal use exact private owner events. Current text-only preview checks retain their existing contract. Neither grants clinical approval, copyright clearance or release. Media inspection stays private. Changed bytes remain candidates. No new image applicability authority, no Original image delivery, no private publication.
+
+## Owner controls
+Under /functions/v1/owner-api/nmc-preview/question-editor, all new operations require existing Admin authorization, AAL2 and the configured owner ID.
+- GET /assignments with lane, reviewerId, subject and after gives a scoped summary and one page. POST /return requires reviewerId, lane, reason, confirm and 1–25 unique assignmentId/digest pairs. A single guarded insert records withdrawal receipts using existing ledgers. A stale selection or racing answer prevents the whole batch. After an uncertain result refresh and reconcile. Replays conflict without a second withdrawal.
+- POST /transfer moves one eligible unanswered private assignment to a different reviewer. POST /access separately restores eligible text-only access or closes that grant. A return cannot guarantee later restoration, particularly for image questions. Restored assignments require their separate access controls.
+- GET and POST /decision use the proposed append-only private decision ledger. Earlier receipt semantics remain in docs/proposals/v3-4. Inspecting a revision does not resolve a correction or carry earlier authority forward.
+
+## Approval and rollback
+SQL remains under docs/proposals only. Before live rollout verify the full migration chain, current schema, production-scale limits, prior receipts, rollback and fresh verified encrypted backup. Review the two SQL files and the owner binding separately. Before live work obtain separate approval covering backup, storage, binding, PR and rollout. No migration number reserved. Do not use real assignments to test. Preserve V39A HOLD, paused V47, Corrected H, H50, disabled C6.7 and Stage A/B.
+Offline reverse the patch. After any real restore grant, freeze writes and retain grant-aware readers until reconciliation. Preserve all receipts. See docs/proposals/restore/README.md.
+
+# Offline owner and assignment candidate after #701
+This branch integrates 35c52fd and 90402b4 with 463bb054. Older patch instructions in proposal folders apply only to #699. No migration installed. Both SQL proposals and the owner binding remain held. Never deploy this branch without separate review. Roll back offline by reverting this candidate.
+Study open assignments are limited to 500 current unanswered previews per reviewer. Held and original withdrawals are separate and can include answered work. Do not bulk withdraw by subject or assume withdrawal allows same-reviewer reissue. First obtain approval for a read-only reviewer-specific aggregate reconciliation across lanes and versions, excluding question content and answer values. Preserve work in progress. Transfer and restoration are separate from return to Admin.
+Fictional owner receipt checks, compatibility, restoration rehearsal, build, private-data guard and npm test passed (2462 passed, 49 skipped). Browser integration and physical device checks pending for this branch.
+
 ## Admin watermark appearance only • 2027-01-02
 Branch ux/admin-sage-themes from 463bb054 (#701). The Question Bank intake panel has a collapsed pair of static light/dark illustration samples. The current label tracks the existing root appearance. No upload or permission reads, branding application, new preference, API, data writes or learner changes. Remaining watermark work deferred. Two targeted Node tests and JS syntax passed locally. Check appearance changes and wrapping on iPhone and iPad before release. No merge authorized.
 

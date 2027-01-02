@@ -1,3 +1,4 @@
+import {assignmentDesk,returnUnanswered} from '../adapters/d1-assignment-desk.js';
 // owner-api concept routes on D1 (ADR-165). Same paths, body limits, checks and error codes as
 // the owner-api edge function (index.ts, _shared/concept-*.js, foundation-edits.js, nmc-preview.ts).
 // The caller has already run the sign-in, runtime-access, Admin and two-factor gate.
@@ -15,7 +16,7 @@ import {MAX_IMAGE_BYTES} from '../domain/recalled-images.js';
 import { recalledQuestionRoutes } from './recalled-question-routes.js';
 import { originalOwnerBatches, originalOwnerList, originalOwnerDetail, originalAssign, originalWithdraw } from '../adapters/d1-original-review.js';
 import {getPreviewEditor,savePreviewEditor,setPreviewCreditVisibility,ownerPreviewMedia} from '../adapters/d1-preview-question-editor.js';
-import {PrivateEditorError,getPrivateEditor,savePrivateRevision,setPrivateCreditVisibility} from '../adapters/d1-private-question-editor.js';
+import {changeReviewAccess,ownerDecision,PrivateEditorError,getPrivateEditor,savePrivateRevision,setPrivateCreditVisibility} from '../adapters/d1-private-question-editor.js';
 import { HeldReviewError, heldOwnerList, heldOwnerReviewers, heldOwnerDetail, ownerHeldMedia, heldAssign, heldAssignPreview, heldAssignAllChunk, heldWithdraw } from '../adapters/d1-held-review.js';
 import { ConceptError, editConceptIdentity, reviseObjectiveWording, acceptConceptDraft, saveConceptDraft, inspectConceptDrafts, acceptConceptBatch, reviseConceptSubjects } from '../adapters/d1-concepts.js';
 
@@ -128,14 +129,14 @@ export async function ownerRoutes(request, path, deps, auth, now, respond) {
     }
   }
 
-  if (path === '/nmc-preview' || path.startsWith('/nmc-preview/')) return nmcPreviewRoutes(request, path, url, deps, actor, now, respond);
+  if (path === '/nmc-preview' || path.startsWith('/nmc-preview/')) return nmcPreviewRoutes(request, path, url, deps, actor, now, respond, auth);
   try {
     return (await reportRoutes(request, path, deps, auth, now, respond, jsonBody)) ?? (await learnerRoutes(request, path, deps, auth, now, respond, jsonBody));
   } catch (e) { if (e instanceof ReportError || e instanceof LearnerRouteError) fail(e.status, e.code); throw e; }
 }
 
 // nmc-preview.ts: Admin learner preview page, pinned concept batch status and acceptance.
-async function nmcPreviewRoutes(request, path, url, deps, actor, now, respond) {
+async function nmcPreviewRoutes(request, path, url, deps, actor, now, respond, auth) {
   const db = deps.db;
   const sub = path.slice('/nmc-preview'.length) || '/';
   // Private media candidates, never active replacements or publication. Existing Admin/MFA gate.
@@ -174,6 +175,35 @@ async function nmcPreviewRoutes(request, path, url, deps, actor, now, respond) {
     }catch(e){if(e instanceof HeldReviewError||e instanceof PrivateEditorError)fail(e.status,e.code);if(e instanceof OwnerError)throw e;fail(503,'owner_media_unavailable');}
   }
   // Unified editor is a private owner route. No publication or learner write.
+  if(sub==='/question-editor/assignments'||sub==='/question-editor/return'||sub==='/question-editor/access'||sub==='/question-editor/decision'||sub==='/question-editor/transfer'){
+    const params=url.searchParams;
+    if(auth.aal!=='aal2'||!uuid(actor)||actor!==deps.decisionOwner)fail(403,'decision_owner_required');
+    try{
+      if(sub.endsWith('/assignments')){
+        if(request.method!=='GET'||[...params.keys()].length!==new Set(params.keys()).size)fail(400,'invalid_scope');
+        return respond(200,await assignmentDesk(db,Object.fromEntries(params),now));
+      }
+      if(request.method==='GET'&&sub.endsWith('/decision')){
+        if([...params.keys()].length!==new Set(params.keys()).size)fail(400,'invalid_identity');
+        return respond(200,await ownerDecision(db,{importId:null,...Object.fromEntries(params)},actor));
+      }
+      if(request.method!=='POST'||url.search)fail(400,'invalid_action');
+      const x=await jsonBody(request,8192);
+      if(sub.endsWith('/return'))return respond(200,await returnUnanswered(db,x,actor,now));
+      if(sub.endsWith('/access'))return respond(200,await changeReviewAccess(db,x,actor,now));
+      if(sub.endsWith('/decision'))return respond(200,await ownerDecision(db,x,actor,true));
+      if(!x||Object.keys(x).sort().join(',')!=='assignmentId,confirm,digest,lane,plan,reason'||x.confirm!==true||
+          !Number.isSafeInteger(x.assignmentId)||x.assignmentId<1||typeof x.reason!=='string'||!x.reason.trim()||x.reason.length>400||
+          !['held','original'].includes(x.lane)||typeof x.digest!=='string'||!/^[a-f0-9]{64}$/.test(x.digest))fail(400,'invalid_transfer');
+      const result=await (x.lane==='held'?heldAssign:originalAssign)(db,x.plan,actor,now,x);
+      return respond(200,{contractId:'private-transfer-v1',withdrawn:x.assignmentId,replacement:result.receipts[0],privateOnly:true});
+    }catch(e){
+      if(e instanceof OwnerError)throw e;
+      if(e instanceof PrivateEditorError||e instanceof HeldReviewError)fail(e.status,e.code);
+      if([400,403,404,409].includes(e.status))fail(e.status,'transfer_refused');
+      fail(503,'private_action_unavailable');
+    }
+  }
   if(sub==='/question-editor'||sub==='/question-editor/visibility'||sub==='/question-editor/preview'||sub==='/question-editor/preview/visibility'){
     try{
       if(sub==='/question-editor/preview/visibility'&&request.method==='POST'&&!url.search)return respond(200,await setPreviewCreditVisibility(db,await jsonBody(request,8192),actor,now));

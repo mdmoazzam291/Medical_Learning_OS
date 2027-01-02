@@ -540,7 +540,37 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
     viewer.innerHTML = '<form method="dialog" class="media-viewer-bar"><button type="submit" class="secondary">Close</button></form><img class="media-viewer-image" alt="' + e(img.alt) + '" src="' + e(img.src) + '">';
     viewer.showModal?.();
   }
+  let assignmentDialog=null;
+  async function showAssignment(link){
+    if(st.busy||disposed||assignmentDialog)return;
+    keepFields();
+    const query=new URL(link.href).searchParams;
+    const dialog=doc.createElement('dialog');
+    assignmentDialog=dialog;
+    dialog.className='rv-assignment';
+    dialog.setAttribute('aria-label','Assigned question');
+    dialog.innerHTML='<a id="back" href="/web/reviewer.html">← My assignments</a><h1>Review questions</h1><p data-intro></p><p id="status" role="status">Checking access…</p><section id="review-root"></section>';
+    let dirty=false,cleanup;
+    const close=()=>{if(!dirty||window.confirm('Leave this question and discard unsaved changes?'))dialog.close();};
+    dialog.addEventListener('cancel',ev=>{ev.preventDefault();close();});
+    dialog.addEventListener('click',ev=>{if(ev.target.closest('a[href="/web/reviewer.html"]')){ev.preventDefault();close();}});
+    dialog.addEventListener('input',()=>{dirty=true;});
+    dialog.addEventListener('rv-saved',()=>{dirty=false;});
+    dialog.addEventListener('close',()=>{
+      cleanup?.();dialog.remove();assignmentDialog=null;
+      if(!disposed)void load();
+    },{once:true});
+    doc.body.append(dialog);dialog.showModal();
+    try{
+      const {mountQuestionDetail}=await import('./held-review.js');
+      if(!disposed&&dialog.open)cleanup=mountQuestionDetail(dialog,query);
+    }catch{dialog.querySelector('#status').textContent='Could not load this assignment. Return and try again.';}
+  }
   const click = async (ev) => {
+    const link=ev.target.closest('.rv-inbox a[href^="/web/held-review.html?reviewer=1"]');
+    if(link?.href&&ev.button===0&&!ev.metaKey&&!ev.ctrlKey&&!ev.altKey&&!ev.shiftKey&&doc?.createElement){
+      ev.preventDefault();return showAssignment(link);
+    }
     if (ev.target.closest('[data-retry]')) { if (st.busy || disposed) return; keepFields(); st.phase = 'loading'; render(); return load(); }
     const tab = ev.target.closest('[data-tab]');
     if (tab) {
@@ -657,5 +687,5 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
   root.addEventListener('submit', (ev) => { if (ev.target?.classList?.contains('rv-history-filter')) ev.preventDefault(); });
   keys.addEventListener('keydown', keydown);
   render(); load();
-  return () => { disposed = true; epoch += 1; historyEpoch += 1; writeEpoch += 1; images.clear(); root.removeEventListener('click', click); root.removeEventListener('change', change); root.removeEventListener('toggle', toggle, true); keys.removeEventListener('keydown', keydown); };
+  return () => { disposed = true; assignmentDialog?.close(); epoch += 1; historyEpoch += 1; writeEpoch += 1; images.clear(); root.removeEventListener('click', click); root.removeEventListener('change', change); root.removeEventListener('toggle', toggle, true); keys.removeEventListener('keydown', keydown); };
 }

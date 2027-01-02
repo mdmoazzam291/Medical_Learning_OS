@@ -132,3 +132,16 @@ test('original work returns only my current pending metadata',async()=>{
  await review.originalVerdict(db,r,{assignmentId:a,verdict:'concern',note:'Fictional',evidence:'Fixture'},now);
  assert.deepEqual(await review.originalReviewerWork(db,r),{pending:0});
 });
+
+import {assignmentDesk,returnUnanswered} from '../src/adapters/d1-assignment-desk.js';
+test('original desk binds exact import and refuses stale or duplicate return',async()=>{
+ const {db,receipt}=await fixture();await assign(db,receipt.digest);
+ const query={reviewerId:r,lane:'original',subject:'',after:''};
+ const page=await assignmentDesk(db,query,now);
+ assert.equal(page.total,1);assert.equal(page.items[0].importId,'fixture-import');
+ const {assignmentId,digest}=page.items[0];
+ const send=()=>returnUnanswered(db,{lane:'original',reviewerId:r,items:[{assignmentId,digest}],reason:'Fixture',confirm:true},'test',now);
+ assert.deepEqual((await send()).returned,[assignmentId]);
+ await assert.rejects(send(),{status:409});
+ assert.equal((await assignmentDesk(db,query,now)).total,0);
+});

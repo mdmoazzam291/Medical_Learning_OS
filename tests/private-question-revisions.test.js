@@ -139,3 +139,121 @@ test('offline restore replays historical revisions, then reinstates exact stale 
  assert.equal((await held.heldReviewerDetail(restored,R2,current)).verdict.decision,'no_concern');
  assert.throws(()=>restored.raw.prepare("INSERT INTO recalled_held_review_verdicts(assignment_id,verdict,note,recorded_at) VALUES(?,?,?,?)").run(old,'no_concern','Synthetic',now.toISOString()),/private_revision_stale/);
 });
+
+import {ownerDecision} from '../src/adapters/d1-private-question-editor.js';
+import {ownerRoutes} from '../src/server/owner-d1-routes.js';
+for(const lane of ['held','original']){
+ const h=lane==='held', questionId=h?hId:oId,importId=h?null:'fixture-revision';
+ const identity={lane,questionId,importId};
+ test(lane+' decisions are private, scoped, revocable and replay safe',async()=>{
+  const {db}=await dbFixture();
+  await assert.rejects(ownerDecision(db,identity,R));
+  db.raw.exec(readFileSync('docs/proposals/v3-4/private-owner-decisions.sql','utf8'));
+  const read=()=>ownerDecision(db,identity,R);
+  const {digest,version,sourceDigest}=await read();
+  const op={...identity,digest,version,sourceDigest,previous:0,event:'inspect',category:'',reason:'',operationId:'fixture'};
+  const write=x=>ownerDecision(db,{...op,...x},R,true);
+  const first=await write({});
+  assert.equal(first.publishesToLearners,false);
+  assert.equal((await write({})).id,first.id);
+  await assert.rejects(write({operationId:'stale'}));
+  await assert.rejects(write({event:'publish'}));
+  await assert.rejects(write({operationId:'wrong',digest:'a'.repeat(64)}));
+  const second=await write({previous:first.id,event:'correct',category:'key',reason:'Verify',operationId:'correction'});
+  await write({previous:second.id,event:'withdraw',reason:'Retract',operationId:'revoke'});
+  assert.equal((await read()).history.length,3);
+  assert.equal(db.raw.prepare('SELECT count(*) n FROM catalog_questions').get().n,0);
+  const get=auth=>ownerRoutes(new Request('https://example.invalid/?lane='+lane+'&questionId='+questionId+(h?'':'&importId='+importId)),'/nmc-preview/question-editor/decision',{db,decisionOwner:R},auth,now,(_,v)=>v);
+  await assert.rejects(get({userId:R,aal:'aal1'}));
+  await assert.rejects(get({userId:R2,aal:'aal2'}));
+  assert.equal((await get({userId:R,aal:'aal2'})).previous,3);
+ });
+ test(lane+' unanswered work transfers atomically, rejecting retries and answered work',async()=>{
+  const {db,imp}=await dbFixture();
+  const assign=h?held.heldAssign:original.originalAssign;
+  const plan={ids:[questionId],reviewerId:R,dueDays:7,confirm:true,...(h?{}:{importId,digest:imp.digest})};
+  const a=(await assign(db,plan,'test',now)).receipts[0];
+  const move=(assignmentId,reviewerId=R2)=>assign(db,{...plan,reviewerId},'test',now,{assignmentId,digest:a.digest,reason:'Fixture transfer'});
+  await assert.rejects(move(a.assignmentId,R));
+  await assert.rejects(move(999));
+  const work=h?held.heldReviewerWork:original.originalReviewerWork;
+  assert.equal((await work(db,R2)).pending,0);
+  const b=(await move(a.assignmentId)).receipts[0];
+  assert.equal((await work(db,R)).pending,0);
+  assert.equal((await work(db,R2)).pending,1);
+  await assert.rejects(move(a.assignmentId));
+  const answer=h?held.heldAnswer:original.originalAnswer;
+  await answer(db,R2,{assignmentId:b.assignmentId,optionId:h?'a':'A',confidence:2,note:null},now);
+  const third='33333333-3333-4333-8333-333333333333';
+  db.raw.prepare('INSERT INTO recalled_reviewers(user_id,display_name,agreed_at,added_by) VALUES(?,?,?,?)').run(third,'Fixture',now.toISOString(),'test');
+  await assert.rejects(move(b.assignmentId,third));
+  assert.equal((await work(db,third)).pending,0);
+  assert.equal((await work(db,R2)).resume,true);
+ });
+}
+
+test('owner action routes block unset owner, tampered and stale transfers, and return exact receipts',async()=>{
+ const {db}=await dbFixture();
+ const send=(path,body,decisionOwner)=>ownerRoutes(new Request('https://example.invalid/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),'/nmc-preview/question-editor/'+path,{db,decisionOwner},{userId:R,aal:'aal2'},now,(_,v)=>v);
+ const plan={ids:[hId],reviewerId:R,dueDays:7,confirm:true};
+ const a=(await held.heldAssign(db,plan,'fixture',now)).receipts[0];
+ const transfer={plan:{...plan,reviewerId:R2},assignmentId:a.assignmentId,digest:a.digest,lane:'held',confirm:true,reason:'Workload'};
+ await assert.rejects(send('transfer',transfer));
+ await assert.rejects(send('transfer',{...transfer,digest:'a'.repeat(64)},R));
+ assert.equal((await held.heldReviewerWork(db,R)).pending,1);
+ const result=await send('transfer',transfer,R);
+ assert.equal(result.withdrawn,a.assignmentId);
+ assert.equal(result.replacement.digest,a.digest);
+ await assert.rejects(send('transfer',transfer,R));
+ db.raw.exec(readFileSync('docs/proposals/v3-4/private-owner-decisions.sql','utf8'));
+ const scope={lane:'held',questionId:hId,importId:null};
+ const {digest,version,sourceDigest}=await ownerDecision(db,scope,R);
+ const op={...scope,digest,version,sourceDigest,previous:0,event:'inspect',category:'',reason:'',operationId:'route-test'};
+ await assert.rejects(send('decision',op));
+ assert.equal((await send('decision',op,R)).id,1);
+ assert.equal((await send('decision',op,R)).replay,true);
+});
+
+import {changeReviewAccess} from '../src/adapters/d1-private-question-editor.js';
+for(const lane of ['held','original'])test(lane+' same reviewer restore preserves previous exposure and invalidates stale forms',async()=>{
+ const {db,imp}=await dbFixture(),h=lane==='held',questionId=h?hId:oId,importId=h?null:'fixture-revision';
+ db.raw.exec(readFileSync('docs/proposals/restore/access.sql','utf8'));
+ const assign=h?held.heldAssign:original.originalAssign,withdraw=h?held.heldWithdraw:original.originalWithdraw;
+ const work=h?held.heldReviewerWork:original.originalReviewerWork,detail=h?held.heldReviewerDetail:original.originalReviewerDetail;
+ const answer=h?held.heldAnswer:original.originalAnswer;
+ const plan={ids:[questionId],reviewerId:R,dueDays:7,confirm:true,...(h?{}:{importId,digest:imp.digest})};
+ const {assignmentId,digest}=(await assign(db,plan,'fixture',now)).receipts[0];
+ const change=(action,previous,extra={})=>changeReviewAccess(db,{action,previous,lane,assignmentId,reviewerId:R,digest,questionId,importId,reason:'Fixture',confirm:true,...extra},R2,now);
+ await assert.rejects(change('restore',0));
+ await withdraw(db,{assignmentId,reason:'Fixture'},'fixture',now);
+ assert.equal((await work(db,R)).pending,0);
+ await assert.rejects(change('restore',0,{reviewerId:R2}));
+ const a=await change('restore',0);
+ await assert.rejects(change('restore',0));
+ assert.equal((await work(db,R)).pending,1);
+ assert.equal((await detail(db,R,assignmentId)).recheck,true);
+ await assert.rejects(detail(db,R2,assignmentId));
+ const b=await change('close',a.accessHead);
+ await assert.rejects(detail(db,R,assignmentId));
+ const c=await change('restore',b.accessHead);
+ const submit=accessHead=>answer(db,R,{assignmentId,accessHead,optionId:h?'a':'A',confidence:2,note:null},now);
+ await assert.rejects(submit(a.accessHead));
+ await submit(c.accessHead);
+ const d=await change('close',c.accessHead);
+ await assert.rejects(change('restore',d.accessHead));
+ assert.equal(db.raw.prepare('SELECT count(*) n FROM private_review_access').get().n,4);
+});
+
+test('owner-only recovery checks the signed-in actor, MFA, exact version and no learner promotion',async()=>{
+ const {db}=await dbFixture();
+ const a=(await held.heldAssign(db,{ids:[hId],reviewerId:R2,dueDays:7,confirm:true},'fixture',now)).receipts[0];
+ const read=(aal,decisionOwner)=>ownerRoutes(new Request('https://example.invalid/?lane=held&subject=&after=&reviewerId='+R2),'/nmc-preview/question-editor/assignments',{db,decisionOwner},{userId:R,aal},now,(_,v)=>v);
+ await assert.rejects(read('aal1',R));await assert.rejects(read('aal2',R2));
+ const page=await read('aal2',R);assert.equal(page.total,1);
+ assert.equal(page.items[0].digest,a.digest);assert.equal('snapshot' in page.items[0],false);
+ const input={items:[{assignmentId:a.assignmentId,digest:a.digest}],reviewerId:R2,lane:'held',confirm:true,reason:'Fictional'};
+ const send=actor=>ownerRoutes(new Request('https://example.invalid/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)}),'/nmc-preview/question-editor/return',{db,decisionOwner:R},{userId:actor,aal:'aal2'},now,(_,v)=>v);
+ await assert.rejects(send(R2));assert.deepEqual((await send(R)).returned,[a.assignmentId]);
+ assert.equal((await read('aal2',R)).total,0);
+ assert.equal(db.raw.prepare('SELECT count(*) n FROM catalog_questions WHERE question_id=?').get(hId).n,0);
+});

@@ -80,3 +80,9 @@ html[data-appearance="light"] .qb-sage-light small,
 html[data-appearance="dark"] .qb-sage-dark small{display:block;color:inherit;font-weight:650}
 @media (forced-colors:active){.qb-sage-themes{display:none}}
 @media print{.qb-sage-themes{display:none}}
+.qb-subjects{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+.qb-desk,.qb-subjects button{overflow-wrap:anywhere;white-space:normal}
+.qb-desk :is(button,input:not([type=checkbox]),a,.rv-check),.qb-subjects button{min-height:44px;max-width:100%;box-sizing:border-box}
+.qb-desk a{display:inline-flex;align-items:center}
+.qb-desk .rv-actions{display:flex;flex-wrap:wrap;gap:.4rem}
+.qb-desk [aria-pressed=true]{outline:2px solid currentColor;outline-offset:2px}

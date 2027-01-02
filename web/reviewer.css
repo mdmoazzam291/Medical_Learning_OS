@@ -24,3 +24,9 @@
 @media (prefers-reduced-motion: reduce) {
   #reviewer-app .reviewer-page { scroll-behavior: auto; }
 }
+.rv-assignment{box-sizing:border-box;width:min(100%,48rem);max-width:100%;max-height:94dvh;overflow:auto;overscroll-behavior:contain;background:var(--surface,Canvas);color:inherit;border:1px solid var(--line,currentColor);border-radius:16px;padding:1rem;overflow-wrap:anywhere}
+.rv-assignment::backdrop{background:rgb(25 38 32/.4)}
+.rv-assignment :is(a,button,select,textarea){display:block;box-sizing:border-box;min-height:44px;max-width:100%;white-space:normal;margin-block:.5rem}
+.rv-assignment :is(img,select,textarea){width:100%;height:auto}
+.rv-assignment label{display:block;margin-block:.75rem}
+.rv-assignment textarea{min-height:6rem}

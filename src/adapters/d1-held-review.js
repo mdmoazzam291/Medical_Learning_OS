@@ -1,3 +1,4 @@
+import {heldWithdrawals,headExpr,accessEnabled} from './d1-review-access.js';
 // Private draft-review ledger. Does not write to catalogue, drafts, learner records or existing review tables.
 import {verifiedOwnerMedia} from './d1-owner-question-media.js';
 import { validateRecalledQuestion } from '../domain/recalled-question.js';
@@ -46,7 +47,7 @@ export async function heldOwnerList(db,url) {
   if(subj!==null&&txt(subj,60)!==subj)bad();
   const rows=await all(db,`SELECT d.question_id id,d.subject,substr(json_extract(${docExpr},'$.stem'),1,240) stem,
     d.practice_eligible,EXISTS(SELECT 1 FROM catalog_questions q WHERE q.question_id=d.question_id) catalogued,
-    (SELECT count(*) FROM recalled_held_review_assignments a WHERE a.question_id=d.question_id AND a.snapshot=${docExpr} ${rv} AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id)) assigned
+    (SELECT count(*) FROM recalled_held_review_assignments a WHERE a.question_id=d.question_id AND a.snapshot=${docExpr} ${rv} AND NOT EXISTS(SELECT 1 FROM ${await heldWithdrawals(db)} w WHERE w.assignment_id=a.id)) assigned
     FROM content_recalled_question_drafts d WHERE d.question_id>? ${subj!==null?'AND d.subject=?':''} ORDER BY d.question_id LIMIT ${pageSize+1}`,after,...(subj!==null?[subj]:[]));
   return {contractId:'held-owner-list-v1',items:rows.slice(0,pageSize),next:rows.length>pageSize?rows[pageSize-1].id:null};
 }
@@ -57,8 +58,9 @@ async function heldBankList(db,url){
   const after=cursor(url.searchParams.get('after')),subj=url.searchParams.get('subject'),search=url.searchParams.get('search')||'',state=url.searchParams.get('state')||'all';
   if((subj!==null&&txt(subj,60)!==subj)||search.length>120||!['all','unassigned','assigned','reviewed','concern','preview','held','decisions','missing-media'].includes(state))bad();
   const docExpr=await documentExpr(db),rv=await currentEvidence(db);
+  const withdrawals=await heldWithdrawals(db);
   const counts=(predicate='')=>`(SELECT count(*) FROM recalled_held_review_assignments a WHERE a.question_id=d.question_id
-    AND a.snapshot=${docExpr} ${rv} AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id) ${predicate})`;
+    AND a.snapshot=${docExpr} ${rv} AND NOT EXISTS(SELECT 1 FROM ${withdrawals} w WHERE w.assignment_id=a.id) ${predicate})`;
   const filters=['d.question_id>?'],params=[after];
   if(subj!==null){filters.push('d.subject=?');params.push(subj);}
   if(search){
@@ -120,17 +122,26 @@ async function availableReviewer(db,reviewerId,now){
 }
 async function planAssignment(db,id,r){
   const {d,doc,revision}=await currentDraft(db,id), media=JSON.stringify(await snapshotMedia(db,doc)), revisionDigest=revision.version>1?revision.digest:null, h=await (revisionDigest?sha256Hex(JSON.stringify([d.document,media,revisionDigest])):digest(d.document,media));
-  const existing=await one(db,'SELECT a.id,EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id) withdrawn FROM recalled_held_review_assignments a WHERE a.question_id=? AND a.reviewer_id=? AND a.digest=?',id,r.user_id,h);
+  const existing=await one(db,`SELECT a.id,EXISTS(SELECT 1 FROM ${await heldWithdrawals(db)} w WHERE w.assignment_id=a.id) withdrawn FROM recalled_held_review_assignments a WHERE a.question_id=? AND a.reviewer_id=? AND a.digest=?`,id,r.user_id,h);
   if(existing?.withdrawn)fail(409,'held_review_withdrawn_assignment');
   return {id,document:d.document,baseDocument:d.baseDocument,revisionDigest,media,h,existing};
 }
-async function insertPlans(db,plans,r,actor,now,dueDays){
+async function insertPlans(db,plans,r,actor,now,dueDays,transfer){
   const at=now.toISOString(),day=at.slice(0,10),due=new Date(now.getTime()+dueDays*86400000).toISOString(),st=[],hasLedger=await hasPrivateRevisions(db);
   for(const p of plans)if(!p.existing) {
     st.push(db.prepare(`INSERT INTO mlos_batch_assertions(code,ok) SELECT 'held_review_snapshot_current',
       EXISTS(SELECT 1 FROM content_recalled_question_drafts d WHERE d.question_id=? AND d.document=? AND ${heldPredicate})
       AND EXISTS(SELECT 1 FROM recalled_reviewers r WHERE r.user_id=? AND r.active=1 AND r.agreed_at IS NOT NULL AND (r.away_until IS NULL OR r.away_until<?))`).bind(p.id,p.baseDocument,r.user_id,day));
     st.push(db.prepare('INSERT INTO recalled_held_review_assignments(question_id,reviewer_id,snapshot,media,digest,assigned_by,assigned_at,due_at'+(hasLedger?',revision_digest':'')+') VALUES (?,?,?,?,?,?,?,?'+(hasLedger?',?':'')+')').bind(p.id,r.user_id,p.document,p.media,p.h,actor,at,due,...(hasLedger?[p.revisionDigest]:[])));
+  }
+  if(transfer){
+    const p=plans[0];
+    if(!p||plans.length!==1||p.existing||p.h!==transfer.digest)stale();
+    st.push(db.prepare(`INSERT INTO mlos_batch_assertions(code,ok) SELECT 'held_review_snapshot_current',
+      EXISTS(SELECT 1 FROM recalled_held_review_assignments a WHERE id=? AND question_id=? AND digest=? AND reviewer_id<>?
+      AND NOT EXISTS(SELECT 1 FROM recalled_held_review_answers WHERE assignment_id=a.id)
+      AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals WHERE assignment_id=a.id))`).bind(transfer.assignmentId,p.id,p.h,r.user_id));
+    st.push(db.prepare('INSERT INTO recalled_held_review_withdrawals(assignment_id,actor,reason,recorded_at) VALUES(?,?,?,?)').bind(transfer.assignmentId,actor,transfer.reason,at));
   }
   if(st.length)try{await db.batch(st);}catch{fail(409,'held_review_assign_conflict_reconcile');}
 }
@@ -139,7 +150,7 @@ export async function heldAssignPreview(db,body,now){
   if(!keys(body,'reviewerId,subject')||!validSubject(body.subject))bad();
   const {r}=await availableReviewer(db,body.reviewerId,now);const docExpr=await documentExpr(db),rv=await currentEvidence(db);
   const rows=await all(db,`SELECT d.subject,count(*) total,
-    sum(CASE WHEN EXISTS(SELECT 1 FROM recalled_held_review_assignments a WHERE a.question_id=d.question_id AND a.reviewer_id=? AND a.snapshot=${docExpr} ${rv} AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id)) THEN 1 ELSE 0 END) already_assigned
+    sum(CASE WHEN EXISTS(SELECT 1 FROM recalled_held_review_assignments a WHERE a.question_id=d.question_id AND a.reviewer_id=? AND a.snapshot=${docExpr} ${rv} AND NOT EXISTS(SELECT 1 FROM ${await heldWithdrawals(db)} w WHERE w.assignment_id=a.id)) THEN 1 ELSE 0 END) already_assigned
     FROM content_recalled_question_drafts d WHERE ${heldPredicate} ${body.subject!==null?'AND d.subject=?':''}
     GROUP BY d.subject ORDER BY d.subject`,r.user_id,...(body.subject!==null?[body.subject]:[]));
   const subjects=rows.map(x=>({subject:x.subject,total:x.total,alreadyAssigned:x.already_assigned??0}));
@@ -159,12 +170,12 @@ export async function heldAssignAllChunk(db,body,actor,now,chunkSize=100){
   const assigned=plans.filter(p=>!p.existing).length, unchanged=plans.length-assigned;
   return {contractId:'held-owner-assign-all-v1',subject:body.subject,reviewerId:r.user_id,processed:page.length,assigned,unchanged,skipped:skipped.length,skippedItems:skipped.slice(0,25),next:rows.length>chunkSize?page[page.length-1].id:null,done:rows.length<=chunkSize,privateOnly:true,publishesToLearners:false};
 }
-export async function heldAssign(db,body,actor,now){
+export async function heldAssign(db,body,actor,now,transfer=null){
   if(!keys(body,'confirm,dueDays,ids,reviewerId')||body.confirm!==true||!Array.isArray(body.ids)||body.ids.length<1||body.ids.length>25||!body.ids.every(validId)||new Set(body.ids).size!==body.ids.length||!Number.isInteger(body.dueDays)||body.dueDays<1||body.dueDays>30)bad();
   const {r}=await availableReviewer(db,body.reviewerId,now);
   const plans=[];
   for(const id of body.ids)plans.push(await planAssignment(db,id,r));
-  await insertPlans(db,plans,r,actor,now,body.dueDays);
+  await insertPlans(db,plans,r,actor,now,body.dueDays,transfer);
   const receipts=[];
   for(const p of plans){const row=await one(db,'SELECT id FROM recalled_held_review_assignments WHERE question_id=? AND reviewer_id=? AND digest=?',p.id,r.user_id,p.h);if(!row)fail(503,'held_review_receipt_unavailable');receipts.push({id:p.id,assignmentId:row.id,digest:p.h,status:p.existing?'unchanged':'assigned'});}
   return {contractId:'held-owner-assign-v1',receipts};
@@ -172,13 +183,14 @@ export async function heldAssign(db,body,actor,now){
 export async function heldOwnerDetail(db,url){
   section(url,['id','after']);const id=url.searchParams.get('id');if(!validId(id))bad();const after=numCursor(url.searchParams.get('after'));
   const d=await one(db,'SELECT question_id id,subject,document,practice_eligible,EXISTS(SELECT 1 FROM catalog_questions q WHERE q.question_id=content_recalled_question_drafts.question_id) catalogued FROM content_recalled_question_drafts WHERE question_id=?',id);if(!d)absent();
-  const rows=await all(db,`SELECT a.id,a.reviewer_id,r.display_name reviewer,a.digest,a.snapshot,${await hasPrivateRevisions(db)?'a.revision_digest':'NULL revision_digest'},a.assigned_at,a.due_at,n.option_id,n.confidence,n.note answer_note,n.answered_at,v.verdict,v.note verdict_note,v.evidence,v.recorded_at,w.reason withdrawn
-  FROM recalled_held_review_assignments a JOIN recalled_reviewers r ON r.user_id=a.reviewer_id LEFT JOIN recalled_held_review_answers n ON n.assignment_id=a.id LEFT JOIN recalled_held_review_verdicts v ON v.assignment_id=a.id LEFT JOIN recalled_held_review_withdrawals w ON w.assignment_id=a.id WHERE a.question_id=? AND a.id>? ORDER BY a.id LIMIT ${pageSize+1}`,id,after);
+  const rows=await all(db,`SELECT ${await headExpr(db,'held')} accessHead,a.id,a.reviewer_id,r.display_name reviewer,a.digest,a.snapshot,${await hasPrivateRevisions(db)?'a.revision_digest':'NULL revision_digest'},a.assigned_at,a.due_at,n.option_id,n.confidence,n.note answer_note,n.answered_at,v.verdict,v.note verdict_note,v.evidence,v.recorded_at,w.reason withdrawn
+  FROM recalled_held_review_assignments a JOIN recalled_reviewers r ON r.user_id=a.reviewer_id LEFT JOIN recalled_held_review_answers n ON n.assignment_id=a.id LEFT JOIN recalled_held_review_verdicts v ON v.assignment_id=a.id LEFT JOIN ${await heldWithdrawals(db)} w ON w.assignment_id=a.id WHERE a.question_id=? AND a.id>? ORDER BY a.id LIMIT ${pageSize+1}`,id,after);
   const revision=await activePrivateSnapshot(db,{lane:'held',questionId:id,sourceRef:id,sourceDigest:await sha256Hex(d.document),baseline:d.document}).catch(()=>stale());
   return {contractId:'held-owner-detail-v1',id,subject:d.subject,document:JSON.parse(revision.snapshot),revision:revision.version,currentDigest:revision.digest,practiceEligible:d.practice_eligible===1,catalogued:d.catalogued===1,assignments:rows.slice(0,pageSize).map(({snapshot,revision_digest,...a})=>({...a,historical:snapshot!==revision.snapshot||revision_digest!==(revision.version>1?revision.digest:null)})),next:rows.length>pageSize?String(rows[pageSize-1].id):null};
 }
 export async function heldWithdraw(db,body,actor,now){
   if(!keys(body,'assignmentId,reason')||!safeId(body.assignmentId)||!txt(body.reason,400))bad();
+  if(await accessEnabled(db)&&await one(db,"SELECT 1 FROM private_review_access WHERE lane='held' AND assignment_id=?",body.assignmentId))stale();
   if(!await one(db,'SELECT 1 ok FROM recalled_held_review_assignments WHERE id=?',body.assignmentId))absent();
   await db.prepare('INSERT INTO recalled_held_review_withdrawals(assignment_id,actor,reason,recorded_at) VALUES(?,?,?,?) ON CONFLICT(assignment_id) DO NOTHING').bind(body.assignmentId,actor,body.reason.trim(),now.toISOString()).run();
   return {contractId:'held-owner-withdraw-v1',assignmentId:body.assignmentId,status:'withdrawn'};
@@ -188,9 +200,9 @@ async function agreed(db,userId){
 }
 async function owned(db,userId,id){
   if(!safeId(id))bad();const r=await agreed(db,userId);
-  const a=await one(db,`SELECT a.*,n.option_id,n.confidence,n.note answer_note,n.answered_at,v.verdict,v.note verdict_note,v.evidence
+  const a=await one(db,`SELECT ${await headExpr(db,'held')} accessHead,a.*,n.option_id,n.confidence,n.note answer_note,n.answered_at,v.verdict,v.note verdict_note,v.evidence
     FROM recalled_held_review_assignments a LEFT JOIN recalled_held_review_answers n ON n.assignment_id=a.id LEFT JOIN recalled_held_review_verdicts v ON v.assignment_id=a.id
-    WHERE a.id=? AND a.reviewer_id=? AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id)`,id,r.user_id);
+    WHERE a.id=? AND a.reviewer_id=? AND NOT EXISTS(SELECT 1 FROM ${await heldWithdrawals(db)} w WHERE w.assignment_id=a.id)`,id,r.user_id);
   if(!a)absent();
   const {d,doc,revision}=await currentDraft(db,a.question_id);
   const binding=revision.version>1?revision.digest:null;
@@ -203,7 +215,7 @@ async function reviewerRows(db,userId,url){
   // Only assigned IDs and minimal metadata. Stale question text is never returned.
   const visible=`FROM recalled_held_review_assignments a JOIN content_recalled_question_drafts d ON d.question_id=a.question_id
     LEFT JOIN recalled_held_review_answers n ON n.assignment_id=a.id LEFT JOIN recalled_held_review_verdicts v ON v.assignment_id=a.id
-    WHERE a.reviewer_id=? AND a.id>? AND ${heldPredicate} AND ${docExpr}=a.snapshot ${rv} AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id)`;
+    WHERE a.reviewer_id=? AND a.id>? AND ${heldPredicate} AND ${docExpr}=a.snapshot ${rv} AND NOT EXISTS(SELECT 1 FROM ${await heldWithdrawals(db)} w WHERE w.assignment_id=a.id)`;
  if(!url){
    const row=await one(db,`SELECT a.id assignmentId, d.subject subject,
      n.assignment_id IS NOT NULL AS resume, count(*) OVER () AS pending
@@ -221,20 +233,21 @@ export function heldReviewerWork(db,user){return reviewerRows(db,user,null);}
 export async function heldReviewerDetail(db,userId,id){
   const {a,doc,media}=await owned(db,userId,id);
   const recheck=!!await one(db,'SELECT 1 ok FROM recalled_held_review_assignments WHERE question_id=? AND reviewer_id=? AND id<>? AND digest<>? LIMIT 1',a.question_id,a.reviewer_id,a.id,a.digest);
-  return {contractId:'held-reviewer-detail-v1',assignmentId:id,digest:a.digest,recheck,questionId:doc.id,subject:doc.subject,stem:doc.stem,options:doc.options,recalledIn:doc.recalledIn,
+  return {contractId:'held-reviewer-detail-v1',assignmentId:id,digest:a.digest,accessHead:a.accessHead,recheck:!!a.accessHead||recheck,questionId:doc.id,subject:doc.subject,stem:doc.stem,options:doc.options,recalledIn:doc.recalledIn,
     images:media.filter(x=>x.role==='prompt'||a.answered_at).map(x=>({role:x.role,position:x.position})),
     ...(a.answered_at?{answer:{optionId:a.option_id,confidence:a.confidence,note:a.answer_note},recalledKey:doc.answerKey,explanation:doc.explanation,verdict:a.verdict?{decision:a.verdict,note:a.verdict_note,evidence:a.evidence}:null}:{})};
 }
 // Final ownership and snapshot guards are repeated inside the write's SELECT.
 const writeGuard=async db=>`EXISTS(SELECT 1 FROM recalled_held_review_assignments a JOIN recalled_reviewers r ON r.user_id=a.reviewer_id JOIN content_recalled_question_drafts d ON d.question_id=a.question_id
  WHERE a.id=? AND r.user_id=? AND r.active=1 AND r.agreed_at IS NOT NULL AND ${await documentExpr(db)}=a.snapshot ${await currentEvidence(db)} AND ${heldPredicate}
- AND NOT EXISTS(SELECT 1 FROM recalled_held_review_withdrawals w WHERE w.assignment_id=a.id))`;
+ AND ${await headExpr(db,'held')}=? AND NOT EXISTS(SELECT 1 FROM ${await heldWithdrawals(db)} w WHERE w.assignment_id=a.id))`;
 export async function heldAnswer(db,userId,body,now){
-  if(!keys(body,'assignmentId,confidence,note,optionId')||!safeId(body.assignmentId))bad();
+  if(!keys(body,body?.accessHead===undefined?'assignmentId,confidence,note,optionId':'accessHead,assignmentId,confidence,note,optionId')||!safeId(body.assignmentId))bad();
   const {a,doc}=await owned(db,userId,body.assignmentId);const note=body.note===null?null:txt(body.note,2000);
+  if((body.accessHead??0)!==a.accessHead)stale();
   if((body.note!==null&&!note)||(body.optionId===null?body.confidence!==null||!note:!doc.options.some(o=>o.id===body.optionId)||!Number.isInteger(body.confidence)||body.confidence<1||body.confidence>3))bad();
   if(a.answered_at){if(a.option_id!==body.optionId||a.confidence!==body.confidence||a.answer_note!==note)fail(409,'held_review_answer_immutable');}
-  else {const w=await db.prepare(`INSERT INTO recalled_held_review_answers(assignment_id,option_id,confidence,note,answered_at) SELECT ?,?,?,?,? WHERE ${await writeGuard(db)} ON CONFLICT(assignment_id) DO NOTHING`).bind(a.id,body.optionId,body.confidence,note,now.toISOString(),a.id,a.reviewer_id).run();if(w.meta?.changes!==1)fail(409,'held_review_answer_reconcile');}
+  else {const w=await db.prepare(`INSERT INTO recalled_held_review_answers(assignment_id,option_id,confidence,note,answered_at) SELECT ?,?,?,?,? WHERE ${await writeGuard(db)} ON CONFLICT(assignment_id) DO NOTHING`).bind(a.id,body.optionId,body.confidence,note,now.toISOString(),a.id,a.reviewer_id,a.accessHead).run();if(w.meta?.changes!==1)fail(409,'held_review_answer_reconcile');}
   return heldReviewerDetail(db,userId,a.id);
 }
 export async function heldVerdict(db,userId,body,now){
@@ -242,7 +255,7 @@ export async function heldVerdict(db,userId,body,now){
   const {a}=await owned(db,userId,body.assignmentId);if(!a.answered_at)fail(409,'held_review_answer_first');
   const note=body.note.trim(),evidence=body.evidence===null?null:body.evidence.trim();
   if(a.verdict){if(a.verdict!==body.verdict||a.verdict_note!==note||a.evidence!==evidence)fail(409,'held_review_verdict_immutable');}
-  else {const w=await db.prepare(`INSERT INTO recalled_held_review_verdicts(assignment_id,verdict,note,evidence,recorded_at) SELECT ?,?,?,?,? WHERE ${await writeGuard(db)} ON CONFLICT(assignment_id) DO NOTHING`).bind(a.id,body.verdict,note,evidence,now.toISOString(),a.id,a.reviewer_id).run();if(w.meta?.changes!==1)fail(409,'held_review_verdict_reconcile');}
+  else {const w=await db.prepare(`INSERT INTO recalled_held_review_verdicts(assignment_id,verdict,note,evidence,recorded_at) SELECT ?,?,?,?,? WHERE ${await writeGuard(db)} ON CONFLICT(assignment_id) DO NOTHING`).bind(a.id,body.verdict,note,evidence,now.toISOString(),a.id,a.reviewer_id,a.accessHead).run();if(w.meta?.changes!==1)fail(409,'held_review_verdict_reconcile');}
   return heldReviewerDetail(db,userId,a.id);
 }
 export async function heldMedia(db,userId,id,role,pos,bucket){

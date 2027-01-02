@@ -58,6 +58,7 @@ export default {
     owner ??= ownerData(env);
     return handleContentRequest(request, {
       ...owner,
+      decisionOwner: env.MLOS_DECISION_OWNER_ID,
       db: env.CONTENT_DB,
       recalledMedia: env.RECALLED_MEDIA ?? null, // ADR-201 private image bucket
       identity,
