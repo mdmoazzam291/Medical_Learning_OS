@@ -270,3 +270,31 @@ test('held management counts the complete queue and pages by immutable assignmen
  const receipt=await returnUnanswered(db,{reviewerId:r,lane:'held',items,confirm:true,reason:'Fictional bulk return'},'fixture',now);
  assert.equal(receipt.returned.length,25);assert.equal((await page('')).total,2);
 });
+
+test('assignment desk filters exact reviewer and snapshot media references without changing receipts',async()=>{
+ const db=fixture(true);await assign(db,[id,other]);await assign(db,[id],r2);
+ const query={reviewerId:r,lane:'held',after:'',subject:'Fictional'};
+ const all=await assignmentDesk(db,query,now);assert.equal(all.total,2);
+ const media=await assignmentDesk(db,{...query,media:'prompt'},now);
+ assert.equal(media.total,1);assert.equal(media.items[0].questionId,id);assert.equal(media.items[0].promptReferences,1);assert.equal(media.items[0].explanationReferences,1);
+ const explanation=await assignmentDesk(db,{...query,media:'explanation'},now);assert.equal(explanation.total,1);
+ const text=await assignmentDesk(db,{...query,media:'none'},now);assert.equal(text.total,1);assert.equal(text.items[0].questionId,other);
+ await assert.rejects(assignmentDesk(db,{...query,media:'invalid'},now));
+ assert.equal((await assignmentDesk(db,{...query,reviewerId:r2,media:'none'},now)).total,0);
+ assert.equal(db.raw.prepare('SELECT count(*) n FROM recalled_held_review_assignments').get().n,3);
+});
+
+test('filtered held desk keeps bounded pages and preserves reviewer scope',async()=>{
+ const db=fixture(true),ids=[id];
+ for(let i=3;i<=29;i++){
+  const key='UPYQ-'+String(i).padStart(6,'0');ids.push(key);
+  db.raw.prepare('INSERT INTO content_recalled_question_drafts(question_id,subject,practice_eligible,document,source,staged_by) VALUES(?,?,0,?,?,?)').run(key,'Fictional',JSON.stringify(doc(key,[path])),'synthetic','fixture');
+ }
+ await assign(db,ids.slice(0,25));await assign(db,ids.slice(25));await assign(db,[other]);await assign(db,[id],r2);
+ const page=after=>assignmentDesk(db,{reviewerId:r,lane:'held',subject:'Fictional',media:'prompt',after},now);
+ const a=await page(''),b=await page(a.next);
+ assert.equal(a.total,28);assert.equal(a.items.length,25);assert.equal(b.items.length,3);assert.equal(b.next,null);
+ assert.equal(new Set([...a.items,...b.items].map(x=>x.assignmentId)).size,28);
+ assert.ok([...a.items,...b.items].every(x=>x.promptReferences===1));
+ assert.equal((await assignmentDesk(db,{reviewerId:r,lane:'held',subject:'Fictional',media:'none',after:''},now)).total,1);
+});

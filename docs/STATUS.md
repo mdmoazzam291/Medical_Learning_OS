@@ -1,3 +1,6 @@
+# V4.3 local candidate — 2027-01-02
+Held reviewer assignments have exact snapshot media-reference filtering with bounded pages, per-reviewer/subject selection and honest labels. Full fictional suite 2485 pass, 49 skips, zero failures; Pages build, static check and private-data guard pass. Physical/browser verification pending; no remote or production changes.
+
 # V4.2 local candidate — 2027-01-02
 Preview assignment pagination (503 fictional assignments traversed), transaction-time exact reviewer/current unanswered guard, closed/unagreed reviewer prompt-image check, safe private media/detail retry. Final tests 2,482 passing, 49 existing skips, zero failing; static/build/private-data checks passed. Browser executable unavailable; physical iOS pending. Post-V4 backup remains owner-held, no new backup or schema activity. Local only; see QBANK_V4_2_COMPLETION.md.
 

@@ -153,12 +153,12 @@ function deskMarkup(m,who){
  const p=m.desk;
  const tabs='<div class="rv-actions">'+[['held','Recalled drafts'],['original','Originals'],['study','Admin previews']].map(([k,label])=>'<button type="button" data-rv-lane="'+k+'" aria-pressed="'+(m.lane===k)+'">'+label+'</button>').join('')+(m.desk?'<button type="button" data-rv-manage-close>Close</button>':'')+'</div>';
  if(!p)return tabs;
- const rows=p.items.map((x,i)=>{
+ const rows=(p.items||[]).map((x,i)=>{
   const href='/web/held-review.html?'+new URLSearchParams({questionId:x.questionId,detail:'1',from:'review',...(p.lane==='original'?{original:'1',importId:x.importId}:{})});
-  return '<li><label class="rv-check"><input type="checkbox" data-desk-item="'+i+'" '+(x.started||x.accessHead?'disabled':'')+'>'+e(x.subject||'Unclassified')+' · '+e(x.questionId)+'</label><small>'+e(x.started?'In progress':x.accessHead?'Restored access':'Unanswered')+' · Due '+e(x.dueAt.slice(0,10))+'</small> <a href="'+e(href)+'">View or transfer</a></li>';
+  return '<li><label class="rv-check"><input type="checkbox" data-desk-item="'+i+'" '+(x.started||x.accessHead?'disabled':'')+'>'+e(x.subject||'Unclassified')+' · '+e(x.questionId)+'</label><small>'+e(x.started?'In progress':x.accessHead?'Restored access':'Unanswered')+' · Due '+e(x.dueAt.slice(0,10))+(p.lane==='held'?' · '+e(x.promptReferences===null||x.explanationReferences===null?'Media references unknown':x.promptReferences+' question / '+x.explanationReferences+' explanation image references'):'')+'</small> <a href="'+e(href)+'">View or transfer</a></li>';
  }).join('');
  return '<section class="rv-manage qb-desk"><h3 id="rv-manage-title" tabindex="-1">Assignments · '+e(who?.displayName||'Reviewer')+'</h3>'+tabs+
- '<p role="status">'+e(m.notice||'')+'</p><label>Exact subject <input data-desk-subject value="'+e(m.subject)+'" placeholder="All subjects"></label> <button type="button" data-desk-page="">Apply / refresh</button>'+
+ '<p role="status">'+e(m.notice||'')+'</p><label>Exact subject <input data-desk-subject value="'+e(m.subject)+'" placeholder="All subjects"></label> '+(m.lane==='held'?'<label>Media references <select data-desk-media>'+[['','All'],['prompt','Question image referenced'],['explanation','Explanation image referenced'],['none','No image references'],['unknown','Unknown references']].map(([v,l])=>opt(v,l,m.media)).join('')+'</select></label><p class="muted">References only; availability, rights and exact-version delivery are not verified.</p>':'')+' <button type="button" data-desk-page="">Apply / refresh</button>'+
  (p.error?'<p role="alert">Queue unavailable. Check owner access and refresh.</p>':
  '<p>'+e(p.total)+' pending · '+e(p.started)+' in progress · '+e(p.overdue)+' overdue</p><p>'+ (p.eligible?'Account active with agreement. Inbox eligibility does not confirm opening or image availability.':'Account inactive or agreement missing. Delivery blocked.')+'</p>'+
  (rows?'<label class="rv-check"><input type="checkbox" data-desk-all> Select unanswered on this page</label><ul class="rv-manage-list">'+rows+'</ul>'+
@@ -383,16 +383,16 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
   const closeAdd = () => ({ addOpen: false, addError: '', addNotFound: false, draft: {} });
   const activeFilter = () => { const f = {}; for (const [k, v] of Object.entries(state.filter)) if (v !== '' && v !== false && v != null) f[k] = v; return Object.keys(f).length ? f : null; };
   if (categories) categories().then((c) => { if (!disposed) { state.categories = c; render(); } }, () => {});
-  async function openDesk(userId,lane='held',subject='',trail=[],notice=''){
+  async function openDesk(userId,lane='held',subject='',trail=[],notice='',media=''){
     if(disposed||state.busy||!assignmentDesk)return;
     if(lane==='study')return openManage(userId);
     const gen=++manageEpoch;
     historyEpoch++;clearHistoryMedia();state.history=null;
-    const m={userId,lane,subject,trail,notice,items:null};
+    const m={userId,lane,subject,trail,notice,media,items:null};
     state.manage=m;render();
     try{
-      const p=await assignmentDesk({reviewerId:userId,lane,subject,after:trail.at(-1)||''});
-      if(p.contractId!=='assignment-desk-v1'||p.lane!==lane||p.reviewerId!==userId||!Array.isArray(p.items)||p.items.length>25)throw Error();
+      const p=await assignmentDesk({reviewerId:userId,lane,subject,after:trail.at(-1)||'',...(lane==='held'?{media}:{})});
+      if(p.contractId!=='assignment-desk-v1'||p.lane!==lane||p.reviewerId!==userId||!Array.isArray(p.items)||p.items.length>25||(lane==='held'&&(p.media!==media||p.items.some(x=>[x.promptReferences,x.explanationReferences].some(n=>n!==null&&(!Number.isSafeInteger(n)||n<0))||(media==='prompt'&&!(x.promptReferences>0))||(media==='explanation'&&!(x.explanationReferences>0))||(media==='none'&&(x.promptReferences!==0||x.explanationReferences!==0))||(media==='unknown'&&x.promptReferences!==null&&x.explanationReferences!==null)))))throw Error();
       m.desk=p;
     }catch{m.desk={error:true};}
     if(disposed||gen!==manageEpoch||state.manage!==m)return;
@@ -649,7 +649,7 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
       if(nav){
         const dir=nav.dataset.deskPage;
         return openDesk(m.userId,m.lane,dir?m.subject:root.querySelector('[data-desk-subject]').value.trim(),
-          dir==='next'?[...m.trail,m.desk.next]:dir==='back'?m.trail.slice(0,-1):[]);
+          dir==='next'?[...m.trail,m.desk.next]:dir==='back'?m.trail.slice(0,-1):[],'',dir?m.media:root.querySelector('[data-desk-media]')?.value||'');
       }
       if(ev.target.closest('[data-desk-all]')){
         for(const box of root.querySelectorAll('[data-desk-item]:enabled'))box.checked=ev.target.checked;
@@ -677,7 +677,7 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
         }catch{notice='Return unconfirmed. Reconcile the current list and history before retrying.';}
         state.busy=false;
         if(disposed||gen!==manageEpoch)return;
-        await openDesk(m.userId,m.lane,m.subject,[],notice);
+        await openDesk(m.userId,m.lane,m.subject,[],notice,m.media);
         return load(notice);
       }
     }

@@ -1,3 +1,9 @@
+# V4.3 local continuation — 2027-01-02
+- Owner: Dr Moazzam. Base main #706 1da0adabe2e906c8172a2b7e573425a842c987a1; #705 V4.2 deployed and encrypted backup #41 verified. Main rechecked unchanged. Isolated ux/qbank-v43-offline code 0676cd61b3f01fad307ed48cb78a11e8c561df1e.
+- Existing recalled-private assignment manager filters question / explanation media references, none, unknown from exact assignment snapshot; reference counts do not establish verified image availability, rights, or educational dependency. Current version, reviewer scope, existing guarded writes and other lanes remain unchanged.
+- Fictional full Node suite 2485 passed, 49 existing skipped, zero failures. Build 257 files, full static check and private-data guard passed. Mobile fixture blocked by missing Chromium executable; physical Safari and authenticated reviewer delivery remain unverified. No real assignment or content accessed or modified, no migration, push, PR, deployment, approval, release or learner change.
+- Next: owner approval for draft PR and scoped synthetic CI. Keep V39A, V47, H50, C6.7 and all holds preserved. Revert code commit offline for rollback.
+
 # Local V4.2 / verified candidate — 2027-01-02
 - Base main #704 d7ede8c0a5376550989e81b775f872aa495627ee, rechecked unchanged at checkpoint. Isolated branch ux/qbank-v42-offline; exact code commit 58ba2b91b942698d6498a77ac11bd6d74fb19e30. No remote branch or PR. This follow-up is documentation only.
 - See docs/QBANK_V4_2_COMPLETION.md. Implemented 25-row reviewer-scoped preview assignment pagination, exact filter and advisory count, selection resets; current exact version/unanswered and selected-reviewer scope checked inside existing guarded D1 batches; closed/unagreed reviewer prompt-media access blocked; private detail/media failure retry and return-to-inbox with no writes. Legacy V1 compatibility retained. No new durable authority.
