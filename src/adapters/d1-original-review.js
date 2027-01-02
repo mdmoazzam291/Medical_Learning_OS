@@ -146,19 +146,30 @@ async function owned(db,user,id){
  if(t.snapshot!==a.snapshot||t.digest!==a.digest)stale();
  return {a,b,t,r,e:await events(db,id)};
 }
-export async function originalReviewerList(db,user,url){
- section(url,['after']);const after=cursor(url.searchParams.get('after')),r=await reviewer(db,user);
+async function reviewerRows(db,user,url){
+ if(url)section(url,['after']);
+ const after=url?cursor(url.searchParams.get('after')):0,r=await reviewer(db,user);
  const current=await hasPrivateRevisions(db)?"AND (NOT EXISTS(SELECT 1 FROM content_private_question_revisions p WHERE p.lane='original' AND p.question_id=a.question_id) OR a.digest=(SELECT p.digest FROM content_private_question_revisions p WHERE p.lane='original' AND p.question_id=a.question_id ORDER BY p.version DESC LIMIT 1))":"";
+ const visible=`FROM original_draft_review_assignments a JOIN content_library_imports i ON i.import_id=a.import_id
+ WHERE a.reviewer_id=? AND a.id>? AND i.status='draft' AND i.digest=a.import_digest ${current}
+ AND NOT EXISTS(SELECT 1 FROM original_draft_review_events e WHERE e.assignment_id=a.id AND e.kind='withdraw')`;
+ if(!url){
+   const row=await one(db,`SELECT a.id assignmentId, json_extract(a.snapshot,'$.question.classification.subjects[0]') subject,
+     EXISTS(SELECT 1 FROM original_draft_review_events e WHERE e.assignment_id=a.id AND e.kind='answer') AS resume, count(*) OVER () AS pending
+     ${visible} AND NOT EXISTS(SELECT 1 FROM original_draft_review_events e WHERE e.assignment_id=a.id AND e.kind='verdict')
+     ORDER BY resume DESC, a.due_at, a.id LIMIT 1`,r.user_id,0);
+   return row ? {pending:row.pending,assignmentId:row.assignmentId,subject:row.subject,resume:!!row.resume} : {pending:0};
+ }
  const rows=await all(db,`SELECT a.id assignmentId,a.question_id questionId,a.due_at dueAt,
  (SELECT recorded_at FROM original_draft_review_events WHERE assignment_id=a.id AND kind='answer') answeredAt,
  (SELECT json_extract(payload,'$.decision') FROM original_draft_review_events WHERE assignment_id=a.id AND kind='verdict') verdict,
- a.snapshot FROM original_draft_review_assignments a JOIN content_library_imports i ON i.import_id=a.import_id
- WHERE a.reviewer_id=? AND a.id>? AND i.status='draft' AND i.digest=a.import_digest ${current}
- AND NOT EXISTS(SELECT 1 FROM original_draft_review_events e WHERE e.assignment_id=a.id AND e.kind='withdraw')
+ a.snapshot ${visible}
  ORDER BY a.id LIMIT 41`,r.user_id,after);
  // Only metadata; no stem, answer, explanation, sources or other reviewers' content in list.
  return {contractId:'original-reviewer-list-v1',items:rows.slice(0,40).map(({snapshot,...x})=>({...x,subject:JSON.parse(snapshot).question.classification.subjects.join(', ')})),next:rows.length>40?String(rows[39].assignmentId):null};
 }
+export function originalReviewerList(db,user,url){return reviewerRows(db,user,url);}
+export function originalReviewerWork(db,user){return reviewerRows(db,user,null);}
 export async function originalReviewerDetail(db,user,id){
  const {a,t,e}=await owned(db,user,id);
  const recheck=!!await one(db,'SELECT 1 ok FROM original_draft_review_assignments WHERE import_id=? AND question_id=? AND reviewer_id=? AND id<>? AND digest<>? LIMIT 1',a.import_id,a.question_id,a.reviewer_id,a.id,a.digest);

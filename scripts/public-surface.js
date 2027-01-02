@@ -165,6 +165,7 @@ export const publicFiles = Object.freeze([
   'web/vault.js',
   'web/held-review.html', 'web/held-review.js', 'web/owner-image-comparison.js', 'web/private-media-proposal.js', 'web/held-assign-all-run.js',
   'web/reviewer.html',
+  'web/reviewer.css',
   'web/reviewer.js',
   'web/reviewer-view.js',
   'web/reviewers-admin.js',

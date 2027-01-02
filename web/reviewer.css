@@ -1,0 +1,26 @@
+.rv-inbox { margin: 8px 0; overflow-wrap: anywhere; }
+.rv-inbox a { display:flex; align-items:center; justify-content:space-between; gap:12px;
+  box-sizing:border-box; min-height:44px; margin-block:6px; padding:12px; border:1px solid var(--line);
+  color:var(--ink); border-radius:14px; text-decoration:none; background:var(--surface); }
+.rv-inbox a b { flex:none; }
+.rv-inbox summary { padding-block:12px; cursor:pointer; }
+#reviewer-app :is(button, summary, .rv-check, .rv-option, .rv-verdict, .confidence-choice, select) {
+  box-sizing: border-box;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+#reviewer-app summary { padding-block: 10px; cursor: pointer; }
+
+#reviewer-app :is(.rv-card, .rv-history, .rv-item > *, .rv-option > span) { min-width: 0; overflow-wrap: anywhere; }
+#reviewer-app :is(input, textarea, select) { max-width: 100%; font-size: max(16px, 1rem); }
+#reviewer-app .rv-bar button { white-space: normal; max-width: 100%; }
+@media (max-height: 520px), (max-width: 700px) {
+  #reviewer-app .reviewer-page:has(:is(textarea, input:not([type=radio], [type=checkbox])):focus) .rv-bar {
+    position: static;
+    height: auto;
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #reviewer-app .reviewer-page { scroll-behavior: auto; }
+}

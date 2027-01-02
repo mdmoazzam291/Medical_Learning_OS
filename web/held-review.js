@@ -107,7 +107,7 @@ async function showMedia(d,section,isCurrent){
   for(const i of d.images||[]){const img=el('img');img.alt=(i.role==='prompt'?'Question':'Explanation')+' image '+(i.position+1);img.style.maxWidth='100%';section.append(img);
     const url=URL.createObjectURL(await request('media'+params({assignmentId:d.assignmentId,role:i.role,position:i.position}),{binary:true}));
     if(!isCurrent()){URL.revokeObjectURL(url);return false;}
-    imageUrls.push(url);img.src=url;}
+    imageUrls.push(url);img.src=url;await img.decode();if(!isCurrent())return false;}
   return isCurrent();
 }
 async function owner(){
@@ -282,7 +282,28 @@ async function originalOwner(){
   if(pin&&pin.importId===query.get('importId')&&exactId.value.trim())await show(exactId.value.trim());
 }
 async function review(){
-  document.querySelector('#back').href='/web/reviewer.html';
+  const back=document.querySelector('#back');
+  back.href='/web/reviewer.html';back.textContent='← My assignments';
+  const work=query.get('work')==='1';
+  async function nextQuestion(){
+    const token=++generation;
+    status.textContent='Checking your assignments…';
+    const data=await request('next');
+    if(token!==generation)return;
+    if(data.contractId!=='reviewer-work-v1'||data.lane!==(original?'original':'held')||!Number.isSafeInteger(data.pending)||data.pending<0)throw Error('Unverified assignment count');
+    if(!data.pending){
+      clearImages();detail.replaceChildren();
+      status.textContent='No more pending questions in this collection.';
+      const done=el('a','Return to my assignments');done.href=back.href;queue.replaceChildren(done);return;
+    }
+    if(!Number.isSafeInteger(data.assignmentId)||data.assignmentId<1)throw Error('Invalid assignment');
+    status.textContent=data.pending+' pending in this collection';
+    await show(data.assignmentId);
+  }
+  if(work){
+    document.querySelector('h1').textContent='Review questions';
+    document.querySelector('main > p').textContent=(original?'Medretica Originals':'Recalled PYQs')+' · Private review';
+  }
   const queue=el('section'), detail=el('section');root.append(queue,detail);let generation=0;
   async function page(after=''){
     const r=await request('list'+params({after}));if(r.contractId!==(original?'original-reviewer-list-v1':'held-reviewer-list-v1'))throw Error('Wrong review list contract');
@@ -293,10 +314,10 @@ async function review(){
     if(after)queue.append(button('First page',()=>page()));
     status.textContent='Private assignments only.';
   }
-  async function show(assignmentId){const token=++generation;clearImages();detail.replaceChildren();const d=await request('detail'+params({assignmentId}));if(token!==generation)return;if(d.assignmentId!==assignmentId)throw Error('Receipt mismatch');await render(d,token);}
+  async function show(assignmentId){const token=++generation;clearImages();detail.replaceChildren();const d=await request('detail'+params({assignmentId}));if(token!==generation)return;if(d.assignmentId!==assignmentId||d.contractId!==(original?'original-reviewer-detail-v1':'held-reviewer-detail-v1'))throw Error('Receipt mismatch');await render(d,token);}
   async function render(d,token){
     if(token!==generation)return;
-    clearImages();detail.replaceChildren(el('h2',d.subject+' · '+d.questionId),details(d.stem));if(d.recheck)detail.append(el('p','Revision recheck: you were previously assigned this question. Not a fresh independent review.'));optionsView(d,detail);
+    clearImages();detail.replaceChildren(el('h2',d.subject+' · '+d.questionId),details(d.stem));if(d.recheck)detail.append(el('p','Revision recheck: you were previously assigned this question. Not a fresh independent review.'));optionsView(d,detail);if(work){detail.firstElementChild.tabIndex=-1;detail.firstElementChild.focus();}
     if(!await showMedia(d,detail,()=>token===generation))return;
     if(!d.answer){
       const choice=select([['','Cannot judge'],...d.options.map(o=>[o.id,o.id.toUpperCase()+'. '+o.text])]),confidence=select([['1','Low'],['2','Medium'],['3','High']]),note=el('textarea');note.maxLength=2000;
@@ -307,15 +328,22 @@ async function review(){
     }else{
       detail.append(details('Your answer: '+(d.answer.optionId||'Cannot judge')),details((original?'Unverified proposed key: ':'Unverified recalled key: ')+((original?d.proposedKey:d.recalledKey)||'Unknown')),details(d.explanation||(original?'No proposed explanation.':'No recalled explanation.')));
       if(original)for(const s of d.sources||[])detail.append(details(s.title+' · '+s.version+' · '+s.evidence));
-      if(d.verdict){detail.append(details('Review evidence saved: '+d.verdict.decision+' · '+d.verdict.note));return;}
+      if(d.verdict){
+        detail.append(details('Review evidence saved: '+d.verdict.decision+' · '+d.verdict.note));
+        if(work){
+          status.textContent='Review saved';
+          const next=button('Next question',nextQuestion);detail.append(next);next.focus();
+        }
+        return;
+      }
       const decision=select([['no_concern','No concern identified'],['concern','Concern / correction suggested'],['cannot_verify','Cannot verify']]);
       const note=el('textarea'),evidence=el('textarea');note.maxLength=2000;evidence.maxLength=500;
       detail.append(label('Review decision',decision),label('Reason or correction proposal',note),label('Evidence (required for a concern)',evidence),button('Save review evidence',async()=>{
         const r=await request('verdict',{body:{assignmentId:d.assignmentId,verdict:decision.value,note:note.value,evidence:evidence.value.trim()||null}});
-        if(r.assignmentId!==d.assignmentId||!r.verdict)throw Error('Receipt mismatch');await render(r,token);await page();
+        if(r.assignmentId!==d.assignmentId||!r.verdict)throw Error('Receipt mismatch');await render(r,token);if(!work)await page();
       }));
     }
   }
-  await page();
+  if(work)await nextQuestion();else await page();
 }
 (reviewer?review():preview?previewOwner():original?originalOwner():owner()).catch(report);

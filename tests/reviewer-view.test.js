@@ -41,7 +41,7 @@ test('ADR-251: page tabs, empty state, history outcomes and the account menu lin
   assert.match(work, /^<div class="reviewer-page"><h1>Review questions<\/h1><nav class="rv-tabs"/);
   assert.doesNotMatch(pageMarkup({ phase: 'agree' }), /rv-tabs/, 'the first agreement step has no section tabs');
   assert.match(work, /<b>3<\/b> of 3 done · 2 this week/);
-  assert.match(work, /All done for now/);
+  assert.match(work, /No pending previews/);
   assert.match(pageMarkup({ phase: 'loading' }), /data-skeleton/);
   assert.match(pageMarkup({ phase: 'agree' }), /data-agree/);
   const agreement = pageMarkup({ phase: 'work', tab: 'agreement', queue, me: { consentName: true, consentCertificate: false } });

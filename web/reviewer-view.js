@@ -155,7 +155,8 @@ function awayMarkup(me, s) {
 
 export function itemMarkup(item, s) {
   const chips = (item.overdue ? '<span class="rv-chip rv-chip-warn">Overdue</span>' : '') + (item.recheck ? '<span class="rv-chip rv-chip-recheck">Re-check: you saw an earlier version</span>' : '');
-  const head = '<p class="rv-eyebrow"><span>' + e(item.label) + '</span>' + chips + '</p><h2 id="rv-stem" tabindex="-1" class="rq-stem rv-stem">' + para(item.stem) + '</h2>' + imagesMarkup(item);
+  const head = '<p class="rv-eyebrow"><span>' + e(item.label) + '</span>' + chips + '</p><h2 id="rv-stem" tabindex="-1" class="rq-stem rv-stem">' + para(item.stem) + '</h2>' + imagesMarkup(item) +
+    (item.images ? '<p role="status" data-stimulus></p>' : '');
   if (item.stage === 'answer') {
     const ready = Boolean(s.choice && s.sure);
     return '<div class="rv-card"><article class="rv-item" aria-labelledby="rv-stem">' + head +
@@ -194,20 +195,44 @@ export function historyMarkup(h) {
   if (!h.items.length) return '<div class="state-block state-block-empty"><h2>No answers yet</h2><p>Questions you answer appear here with what the owner decided.</p></div>';
   const filter = h.filter || {};
   const opt = (value, label, current) => '<option value="' + e(value) + '"' + (current === value ? ' selected' : '') + '>' + e(label) + '</option>';
-  const controls = '<form class="rv-history-filter"><label>Owner decision <select data-history-outcome>' + opt('', 'All', filter.outcome || '') +
+  const controls = '<h2>My reviewed questions</h2><p class="muted">Answer history includes pending verdicts. Stems are excerpts.' +
+    (h.items.length >= 100 ? ' Filters cover the latest 100 answers only.' : '') + '</p><form class="rv-history-filter"><label>Owner decision <select data-history-outcome>' + opt('', 'All', filter.outcome || '') +
     Object.entries(OUTCOME).map(([k, label]) => opt(k, label, filter.outcome || '')).join('') + '</select></label><label>Your answer <select data-history-match>' +
     opt('', 'All', filter.matched || '') + opt('matched', 'Matched the key', filter.matched || '') + opt('differed', 'Differed from the key', filter.matched || '') + '</select></label></form>';
   const items = filterHistoryItems(h.items, filter);
   if (!items.length) return controls + '<div class="state-block state-block-empty"><h2>Nothing matches</h2><p>Change the filter to see other answers.</p></div>';
   return controls + '<ul class="rv-history">' + items.map((x) => '<li><p class="rv-eyebrow"><span>' + e(x.label) + ' · ' + e(day(x.answeredAt)) + '</span><span class="rv-chip' + (x.outcome === 'waiting' ? '' : ' rv-chip-done') + '">' + e(OUTCOME[x.outcome] || x.outcome) + '</span></p>' +
     '<p>' + e(x.stem) + '</p>' +
+    (x.questionVersionId ? '<p class="muted">Answered version · ' + e(x.questionVersionId) + '</p>' : '') +
     '<p class="rv-result ' + (x.matched ? 'rv-result-right' : 'rv-result-wrong') + '"><span aria-hidden="true">' + (x.matched ? '✓' : '✗') + '</span> You chose ' + e(x.chosenOptionId) + ') ' + e(x.chosenText) +
       (x.matched ? '' : ' · key ' + e(x.answerOptionId) + ') ' + e(x.answerText)) + '</p>' +
     (x.verdict ? '<p class="muted">You said: ' + e({ reviewer_wrong: 'I was wrong', key_wrong: 'the key is wrong', unsure: 'unsure' }[x.verdict]) + (x.source ? ' · ' + e(x.source) : '') + '</p>' : '') +
     (x.ownerNote ? '<p class="muted">Owner’s note: ' + e(x.ownerNote) + '</p>' : '') + '</li>').join('') + '</ul>';
 }
 
+const draftLink = lane => '/web/held-review.html?reviewer=1' + (lane === 'original' ? '&amp;original=1' : '');
+function inboxMarkup(work) {
+  const cards = ['held', 'original'].map(lane => {
+    const entry = work?.[lane];
+    const name = lane === 'held' ? 'Recalled PYQs' : 'Medretica Originals';
+    if (entry?.pending === 0) return '';
+    const valid = Number.isSafeInteger(entry?.pending) && entry.pending > 0 &&
+      Number.isSafeInteger(entry.assignmentId) && entry.assignmentId > 0 && typeof entry.subject === 'string';
+    if (!valid) return '<a href="' + draftLink(lane) + '">' + name + ' · Count unavailable · Check assignments</a>';
+    return '<a href="' + draftLink(lane) + '&amp;work=1"><span><strong>' + e(entry.subject) +
+      '</strong> · ' + name + '<br>' + entry.pending + ' pending in this collection</span><b>' +
+      (entry.resume ? 'Resume' : 'Start') + ' →</b></a>';
+  }).join('');
+  return cards ? '<section class="rv-inbox" aria-label="Assigned questions">' + cards + '</section>' : '';
+}
+function draftLists() {
+  return '<details class="rv-inbox"><summary>All draft assignments and saved reviews</summary>' +
+    '<a href="' + draftLink('held') + '">Recalled PYQs</a><a href="' + draftLink('original') + '">Medretica Originals</a></details>';
+}
+
 function summaryMarkup(q) {
+  // recalled-reviewer-queue-v2 returns at most 200, with no total or next cursor.
+  if (q.open >= 200) return '<p><b>' + e(q.done) + '</b> done · At least ' + e(q.open) + ' open. Earliest due first.</p>';
   const total = q.done + q.open;
   return '<div class="rv-summary"><p><b>' + e(q.done) + '</b> of ' + e(total) + ' done' + (q.doneThisWeek ? ' · ' + e(q.doneThisWeek) + ' this week' : '') + '</p>' +
     (q.nextDueAt ? '<p class="muted">Next due ' + e(day(q.nextDueAt)) + '</p>' : '') + '</div>' +
@@ -235,14 +260,16 @@ export function pageMarkup(st, signInHref = '/web/account.html') {
   if (st.phase === 'error') return scroll('<div class="state-block state-block-error" role="alert"><h2>Could not load</h2><p>' + e(st.error) + '. Check your connection.</p><p><button type="button" class="secondary" data-retry>Try again</button></p></div>');
   const tabs = tabsMarkup(st);
   const frame = (inner) => scroll(tabs + agreementLink(st) + inner);
-  const message = st.message ? '<p role="status" class="rv-message">' + e(st.message) + '</p>' : '';
-  if (st.tab === 'history') return frame(message + historyMarkup(st.history ? { ...st.history, filter: st.historyFilter || st.history.filter } : st.history));
+  const message = st.message ? '<p role="status" class="rv-message">' + e(st.message) + (st.retryQueue ? ' <button type="button" class="secondary" data-retry>Check saved progress</button>' : '') + '</p>' : '';
+  if (st.tab === 'history') return frame(message + draftLists() + historyMarkup(st.history ? { ...st.history, filter: st.historyFilter || st.history.filter } : st.history));
   if (st.tab === 'agreement') return frame(agreementMarkup({ readOnly: true, consentName: st.me?.consentName, consentCertificate: st.me?.consentCertificate }));
   const q = st.queue, item = q.items[0];
   const paused = st.me?.awayUntil ? '<p class="rv-paused" role="status">Paused until ' + e(day(st.me.awayUntil + 'T00:00:00Z')) + '. New questions wait. Questions already here stay.</p>' : '';
-  return frame(summaryMarkup(q) + paused + message +
+  const inbox = inboxMarkup(q.work);
+  const progress = item || q.done || !inbox ? '<p class="muted">Recalled previews</p>' + summaryMarkup(q) : '';
+  return frame(inbox + progress + paused + message +
     (item ? itemMarkup(item, { ...st, sources: q.sources })
-      : '<div class="state-block state-block-empty"><h2 id="rv-done" tabindex="-1">All done for now</h2><p>Thank you. New questions appear here when the owner assigns them.</p><p><button type="button" class="secondary" data-tab="history">See your history</button></p></div>') +
+      : inbox ? (q.work?.held?.pending || q.work?.original?.pending ? '' : '<p class="muted">No pending previews</p>') : '<div class="state-block state-block-empty"><h2 id="rv-done" tabindex="-1">No pending previews</h2><p><button type="button" class="secondary" data-tab="history">See your history</button></p></div>') +
     lastMarkup(st.last, st.rated, st.unclear, st.lastOpen) +
     awayMarkup(st.me, st));
 }
@@ -292,6 +319,27 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
       images.set(key, src);
     }
   };
+  // The production loader resolves after decoding. Keep reporting and returning available.
+  const stimulusState = () => {
+    const current = item();
+    if (!current?.images) return 'ready';
+    const slots = Array.from({ length: current.images }, (_, i) => images.get(reviewerImageKey(current.questionVersionId, 'prompt', i)));
+    if (!loadImage || slots.includes('failed')) return 'failed';
+    return slots.every(Boolean) ? 'ready' : 'loading';
+  };
+  const syncStimulus = () => {
+    const status = root.querySelector('[data-stimulus]');
+    if (!status) return;
+    const state = stimulusState();
+    status.textContent = state === 'ready' ? '' : state === 'failed' ? 'Image unavailable. Tap the image to retry or report missing information below.' : 'Loading question images. Saving will be available once they load.';
+    status.hidden = state === 'ready';
+    const answer = root.querySelector('[data-answer]');
+    const submit = answer || root.querySelector('[data-verdict]');
+    if (submit) {
+      submit.disabled = state !== 'ready' || st.busy || !(answer ? st.choice && st.sure : st.verdict);
+      submit.setAttribute('aria-disabled', String(submit.disabled));
+    }
+  };
   const paintImages = () => {
     if (!loadImage) return;
     for (const img of root.querySelectorAll('img[data-qv]')) {
@@ -308,11 +356,17 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
       };
       Promise.resolve(loadImage(img)).then(() => {
         if (!images.current(key, token) || img.isConnected === false) { releaseDiscarded(); return; }
-        const src = img.getAttribute('src'); if (src) images.set(key, src);
+        const src = img.getAttribute('src');
+        if (!src) throw new Error('missing_prompt');
+        images.set(key, src);
+        img.alt = 'Question image ' + (Number(img.getAttribute('data-pos')) + 1);
+        img.closest?.('button')?.setAttribute('aria-label', 'Open image ' + (Number(img.getAttribute('data-pos')) + 1) + ' larger');
+        syncStimulus();
       }).catch(() => {
         if (!images.current(key, token) || img.isConnected === false) { releaseDiscarded(); return; }
         images.set(key, 'failed');
         if (img.isConnected !== false) { img.alt = 'Image could not load'; img.closest?.('button')?.setAttribute('aria-label', 'Try loading this image again'); }
+        syncStimulus();
       });
     }
   };
@@ -340,6 +394,7 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
     rememberImages();
     root.innerHTML = '<main id="main" class="account-page reviewer-shell">' + pageMarkup(st, signInHref) + '</main>';
     paintImages();
+    syncStimulus();
     if (!hint.notice && plan.scroll === 'restore') setScroll(y);
     else if (!hint.notice && plan.scroll === 'stem') root.querySelector('#rv-stem')?.scrollIntoView?.({ block: 'start' });
     else if (!hint.notice && plan.scroll === 'top') setScroll(0);
@@ -350,7 +405,7 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
         const node = placeFocus(selector);
         if (node && caret && node.setSelectionRange && caret.start != null) { try { node.setSelectionRange(caret.start, caret.end); } catch { /* type=date and some inputs reject a range */ } }
       } else if (plan.focus === 'stem') placeFocus('#rv-stem');
-      else if (plan.focus === 'done') placeFocus('#rv-done');
+      else if (plan.focus === 'done') placeFocus(root.querySelector('.rv-inbox a') ? '.rv-inbox a' : '#rv-done');
       else if (plan.focus === 'tab') placeFocus('[data-tab="' + cssValue(st.tab) + '"]');
     }
     if (hint.notice) root.querySelector('.rv-message, .field-error')?.scrollIntoView?.({ block: 'nearest' });
@@ -386,7 +441,7 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
       // page busy, and an older history response could paint over the new queue.
       const history = st.tab === 'history' ? st.history : null;
       if (disposed || gen !== epoch) return;
-      st = { ...st, ...kept, userId: actor, me, phase: 'work', queue, history, message, busy: false };
+      st = { ...st, ...kept, userId: actor, me, phase: 'work', queue, history, message, busy: false, retryQueue: false };
       render();
       if (!disposed && gen === epoch && st.tab === 'history') startHistory(actor, gen);
       return;
@@ -425,7 +480,8 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
       // The assignment is gone. Stay busy until that reload paints, so Enter cannot send again.
       if (code === 'recalled_review_stale' || code === 'recalled_review_closed') return load('That question is no longer open (' + code + ').');
       st.busy = false;
-      st.message = 'Not saved: ' + code + '. Try again.';
+      st.retryQueue = true;
+      st.message = 'Save unconfirmed. Check saved progress before retrying (' + code + ').';
       render({ notice: true });
     }
   }
@@ -442,7 +498,7 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
     const last = root.querySelector('.rv-last-details'); if (last) st.lastOpen = last.open;
   };
   function saveAnswer() {
-    const it = item(); if (!it || st.busy) return;
+    const it = item(); if (!it || st.busy || stimulusState() !== 'ready') return;
     keepFields();
     if (!st.choice || !st.sure) { st.message = st.choice ? 'Choose how sure you are.' : 'Choose an answer first.'; return render({ notice: true }); }
     const optionId = st.choice, confidence = st.sure, assignmentId = it.assignmentId;
@@ -451,7 +507,7 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
   }
   function saveVerdict() {
     const it = item(); keepFields();
-    if (!it || st.busy) return;
+    if (!it || st.busy || stimulusState() !== 'ready') return;
     if (!st.verdict) { st.message = 'Choose one of the three.'; return render({ notice: true }); }
     const work = st.source.trim(), edition = st.edition.trim(), locator = st.locator.trim(), comment = st.comment.trim();
     const verdict = st.verdict, assignmentId = it.assignmentId;
@@ -485,7 +541,7 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
     viewer.showModal?.();
   }
   const click = async (ev) => {
-    if (ev.target.closest('[data-retry]')) { st.phase = 'loading'; render(); return load(); }
+    if (ev.target.closest('[data-retry]')) { if (st.busy || disposed) return; keepFields(); st.phase = 'loading'; render(); return load(); }
     const tab = ev.target.closest('[data-tab]');
     if (tab) {
       if (st.busy || disposed) return;
@@ -501,7 +557,7 @@ export function mountReviewer({ root, cloud, getSession, loadImage = null, signI
     if (z) {
       const img = z.querySelector?.('img');
       const key = img ? reviewerImageKey(img.getAttribute('data-qv'), img.getAttribute('data-role'), img.getAttribute('data-pos')) : '';
-      if (key && images.get(key) === 'failed') { images.delete(key); paintImages(); return; }
+      if (key && images.get(key) === 'failed') { images.delete(key); img.alt = 'Loading question image'; paintImages(); syncStimulus(); return; }
       return zoom(z);
     }
     if (ev.target.closest('[data-unclear-cancel]')) { keepFields(); st.unclear = null; return render(); }

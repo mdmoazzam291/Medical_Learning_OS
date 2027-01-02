@@ -10,5 +10,10 @@ if (root) {
   const auth = createSupabaseAuth({ ...cloudConfig });
   const cloud = createCloudStudy({ ...cloudConfig, auth });
   mountReviewer({ root, cloud, getSession: () => auth.getSession(), signInHref: accountEntryHref('/web/reviewer.html'),
-    loadImage: async (img) => { img.src = URL.createObjectURL(await cloud.recalledImage(img.dataset.qv, img.dataset.role, Number(img.dataset.pos))); } });
+    loadImage: async (img) => {
+      const src = URL.createObjectURL(await cloud.recalledImage(img.dataset.qv, img.dataset.role, Number(img.dataset.pos)));
+      img.src = src;
+      try { await img.decode(); }
+      catch (error) { URL.revokeObjectURL(src); img.removeAttribute('src'); throw error; }
+    } });
 }

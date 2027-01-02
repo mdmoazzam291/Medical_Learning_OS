@@ -92,3 +92,18 @@ test('ADR-249: an owner edit makes a new version; the old assignment disappears 
   const again = (await owner('POST', '/nmc-preview/recalled-questions/assign-review', {})).body;
   assert.equal(again.questions, 1, 'the new version can be assigned');
 });
+
+test('draft work is gated by reviewer agreement and never trusts client reviewer IDs', async()=>{
+ const {owner,as,d1}=await setup();
+ const {readFileSync}=await import('node:fs');
+ for(const f of ['0025_held_draft_reviews','0026_original_draft_reviews'])d1.raw.exec(readFileSync('cloudflare/d1-content/'+f+'.sql','utf8'));
+ const call=as(R1);
+ await owner('POST','/nmc-preview/recalled-reviewers',{userId:R1,displayName:'Dr A',registrationNo:'TEST-1',verified:true});
+ assert.equal((await call('GET','/reviewer/held/next')).status,403);
+ await call('POST','/reviewer/agree',{consentName:false,consentCertificate:true});
+ assert.deepEqual((await call('GET','/reviewer/queue')).body.work,{held:{pending:0},original:{pending:0}});
+ for(const lane of ['held','original']){
+  assert.deepEqual((await call('GET','/reviewer/'+lane+'/next')).body,{lane,contractId:'reviewer-work-v1',pending:0});
+  assert.notEqual((await call('GET','/reviewer/'+lane+'/next?userId='+R2)).status,200);
+ }
+});
