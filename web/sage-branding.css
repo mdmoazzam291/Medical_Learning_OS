@@ -1,0 +1,23 @@
+/* Dedicated decorative placement, no inline styles/CSP exceptions; never modify source media. */
+.sage-brand-frame{position:relative;isolation:isolate;min-width:0}
+.sage-brand-frame::before,.sage-brand-reserved{background-repeat:no-repeat;background-position:center;background-size:50% auto;pointer-events:none}
+.sage-brand-frame::before{content:"";position:absolute;inset:0;z-index:0}
+.sage-brand-content{position:relative;z-index:1;min-width:0}
+.sage-brand-frame[data-sage-brand="question"]::before{background-image:url('/web/brand/Sage-Question-8pct.png');background-size:45% auto}
+.sage-brand-frame[data-sage-brand="notes"]::before{background-image:url('/web/brand/Sage-Notes-10pct.png');background-size:55% auto}
+[data-appearance="dark"] .sage-brand-frame[data-sage-brand="question"]::before{background-image:url('/web/brand/Mist-Question-4pct.png')}
+[data-appearance="dark"] .sage-brand-frame[data-sage-brand="notes"]::before{background-image:url('/web/brand/Mist-Notes-4pct.png')}
+.sage-brand-reserved{min-height:56px;max-height:112px;aspect-ratio:5/1}
+.sage-brand-reserved[data-sage-brand="illustration"]{background-image:url('/web/brand/Sage-Illustration-12pct.png')}
+[data-appearance="dark"] .sage-brand-reserved[data-sage-brand="illustration"]{background-image:url('/web/brand/Mist-Illustration-6pct.png')}
+.sage-brand-reserved[data-sage-brand="pdf"]{background-image:url('/web/brand/Sage-PDF-10pct.png');background-size:60% auto}
+[data-appearance="dark"] .sage-brand-reserved[data-sage-brand="pdf"]{background-image:url('/web/brand/Mist-PDF-5pct.png')}
+.sage-brand-reserved[data-sage-brand="video"]{background-image:url('/web/brand/Black-Video-38pct.png');background-position:96% center;background-size:12% auto}
+[data-appearance="dark"] .sage-brand-reserved[data-sage-brand="video"]{background-image:url('/web/brand/White-Video-38pct.png')}
+.sage-brand-external{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-block:8px;color:var(--muted,#526f5d)}
+.sage-brand-logo{width:min(140px,60%);height:34px;background:url('/web/brand/domain-sage.svg') center/contain no-repeat;pointer-events:none}
+[data-appearance="dark"] .sage-brand-logo{background-image:url('/web/brand/domain-dark.svg')}
+@media(forced-colors:active){.sage-brand-frame::before,.sage-brand-reserved,.sage-brand-logo{display:none}}
+
+/* No decoration on an unknown appearance/surface. Source content remains visible. */
+html:not([data-appearance="light"]):not([data-appearance="dark"]) .sage-brand-frame::before,html:not([data-appearance="light"]):not([data-appearance="dark"]) .sage-brand-reserved,html:not([data-appearance="light"]):not([data-appearance="dark"]) .sage-brand-external{display:none}

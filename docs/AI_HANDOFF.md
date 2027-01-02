@@ -1,3 +1,8 @@
+## Light Sage presentation pilot (2027-01-02)
+
+Branch ux/light-sage-presentation, based on main at 64e3b539 (#699). Opt-in Library note decoration only. No live authority provider, real branding, deployment or publication. Preserve source credits and the existing trace layer. A trusted host must independently verify exact-version, role and source permission. Other placements are synthetic fixtures only.
+Nine focused tests passed in a partial checkout, including malformed permissions and duplicate prevention. Full CI and physical Safari checks remain pending. Next owner check is iPhone/iPad preview, then review the permission source before any live wiring. Keep the PR draft. No merge authorized.
+
 # Active task — Admin Question Bank V2 simplification (offline; 2027-01-01 12:34 UTC)
 
 - Owner approved this V2 offline implementation separately from the image-fix draft PR. Isolated local branch `ux/qbank-v2-offline`, code `5355d1f23e8e219f0a69dce0f9c1aac33c6e08d6`, based on reviewed local image fix `1f2afb1c341f2ed6e78d6f63847757d1f232d45d`, whose base main was `d08d85042c7794a9f55f02fa4760ba91aba41a16`. No V2 push, PR, merge or deployment.

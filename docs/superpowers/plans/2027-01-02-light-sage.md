@@ -1,0 +1,8 @@
+# Light Sage repository integration — local stage
+
+Base: 64e3b5392e4e5150dff35c3b5a22dec595d2730d (#699). Existing pilot ZIP SHA256 229799f0dafe57445576b5e5c04923170d4803ecb5e549acd23da8939776e520.
+Implement only a presentation component, allowlisted static assets, and an optional exact-version host integration with existing note reader. No authority inferred from content origin, publication, source rights, or learner preferences. Current learner projections don't include exact branding permission/blank-space/duplicate-status receipts. They remain unbranded. Do not change existing navigation logo or invisible content trace marks.
+1. Add failing tests: absent and incorrect version/slot/permission, unclear/unknown, duplicate, diagnostic, stale and visibility, theme assets and note host, source credit preservation.
+2. Add a CSP-safe class-based rendering component using the frozen first-party Sage assets; distinguish internal text/cleared illustration placement from external application branding. Keep underlying HTML exact and independently preserve source labels. No overlays on diagnostic or unknown media.
+3. Integrate optional host receipt in existing note workspace; no query-string input or API changes. A private fictional preview exercises MCQ, explanation, note and visual slots. No current real receipt source.
+4. Run focused and full suite, check, build and browser where available. Preserve errors without weakening tests. Deliver local patch + checksummed proof and private iOS preview. Physical confirmation and authority projection are separate gates; do not push/merge/deploy.
