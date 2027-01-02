@@ -141,6 +141,7 @@ try{
   await drawer.getByRole('button',{name:'Assign selected drafts'}).click();
   await drawer.getByText(/1 private review receipt/).waitFor();
   await drawer.getByRole('button',{name:'Close'}).click();
+  await drawer.waitFor({state:'detached'});
   await queue.getByText('Synthetic first draft',{exact:true}).waitFor();
   await queue.getByLabel('Collection',{exact:true}).selectOption('original');
   await queue.getByLabel('Review status',{exact:true}).selectOption('all');
@@ -162,7 +163,7 @@ try{
   await history.getByRole('heading',{name:'Reviewed questions: Synthetic reviewer'}).waitFor();
   await history.getByText('Synthetic reviewed draft',{exact:false}).waitFor();
   await history.locator('summary').click();await history.getByText('Synthetic reviewer concern',{exact:true}).waitFor();
-  assert.match(await history.getByRole('link',{name:'Open current question review desk →'}).getAttribute('href'),/original=1.*questionId=fixture-q1.*detail=1/);
+  assert.match(await history.getByRole('link',{name:'Open current question',exact:true}).getAttribute('href'),/original=1.*questionId=fixture-q1.*detail=1/);
   await history.getByRole('button',{name:'Inspect exact historical receipt →'}).click();
   await history.getByText('Frozen synthetic historic rationale',{exact:true}).waitFor();
   assert.equal(writes.length,2);
@@ -200,7 +201,7 @@ try{
   await release.getByRole('heading',{name:'Release Desk',exact:true}).waitFor();
   await release.getByText(/Release blockers and owner decisions/).click();await release.getByText('Held: image-version authority (1)',{exact:true}).waitFor();
   await release.getByText('No recalled release events on this page.',{exact:true}).waitFor();
-  assert.equal(await release.locator('[data-rq-promote]').count(),0);assert.equal(await release.locator('[data-rq-inspect]').count(),0);assert.deepEqual(await release.getByLabel('Review status').locator('option').allTextContents(),['Completed reviews and concerns','Needs decision','Review recorded']);
+  assert.equal(await release.locator('[data-rq-promote]').count(),0);assert.equal(await release.locator('[data-rq-inspect]').count(),0);assert.deepEqual(await release.getByLabel('Review status').locator('option').allTextContents(),['Completed reviews and concerns','Flagged reviews','All reviews submitted']);
   assert.equal(await release.locator('[data-rq-release]').count(),0);
   await release.getByLabel('Review status').selectOption('concern');
   await release.getByRole('button',{name:'Apply',exact:true}).click();
@@ -212,8 +213,8 @@ try{
   console.log('Unified private questions browser passed:',name);
   // Synthetic endpoint only; exercise the actual unified version editor at each viewport.
   await page.goto(origin+'/web/held-review.html?original=1&importId='+encodeURIComponent(originalBatch.importId)+'&questionId=fixture-q1&detail=1');
-  await page.getByRole('button',{name:'Edit new version',exact:true}).waitFor();
-  await page.getByRole('button',{name:'Edit new version',exact:true}).click();
+  await page.getByRole('button',{name:'Edit',exact:true}).waitFor();
+  await page.getByRole('button',{name:'Edit',exact:true}).click();
   const editor=page.locator('#review-root').getByRole('heading',{name:/Edit new version · fixture-q1 · V1/});await editor.waitFor();
   const show=page.getByLabel('Show reviewer name on the new version, if eligible',{exact:true});assert.equal(await show.isChecked(),true);
   await page.getByLabel('Question stem',{exact:true}).fill('Corrected synthetic stem');
