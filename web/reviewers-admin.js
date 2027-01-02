@@ -173,18 +173,19 @@ export function manageMarkup(m, reviewers) {
   if(m.desk)return deskMarkup(m,who);
   const shown = m.items.filter((x) => (!m.subject || x.subject === m.subject) && (!m.image || (m.image === 'with') === x.image));
   const subjects = [...new Set(m.items.map((x) => x.subject).filter(Boolean))];
+  const paged=m.paged===true;
   const others = reviewers.filter((r) => r.active && r.userId !== m.userId);
   const chosen = shown.filter((x) => m.selected.includes(x.assignmentId)).length;
   return '<section class="rv-manage" aria-labelledby="rv-manage-title"><h3 id="rv-manage-title" tabindex="-1">Open questions: ' + e(who?.displayName || '') + '</h3>' +
-    (m.lane?deskMarkup(m,who):'') + (m.items.length===500?'<p>First 500 open previews only. Counts and filters cover this page.</p>':'') +
+    (m.lane?deskMarkup(m,who):'') + (paged?'<p>'+e(m.total)+' matching unanswered previews (current count; may change). '+e(m.items.length)+' shown on this page, ordered by assignment ID.</p>':m.items.length===500?'<p>First 500 open previews only. Counts and filters cover this page.</p>':'') +
     '<p class="muted">Not answered yet. Withdrawn questions leave the reviewer’s list and can be assigned to someone else. Answered questions cannot be withdrawn.</p>' +
-    '<div class="rv-filters"><label>Subject <select data-rv-mfilter="subject">' + opt('', 'All', m.subject ?? '') + subjects.map((x) => opt(x, x, m.subject)).join('') + '</select></label>' +
-    '<label>Image <select data-rv-mfilter="image">' + opt('', 'With or without', m.image ?? '') + opt('with', 'With image', m.image) + opt('without', 'Without image', m.image) + '</select></label>' +
-    '<label class="rv-check"><input type="checkbox" data-rv-mall' + (shown.length && chosen === shown.length ? ' checked' : '') + '> Select all shown (' + e(shown.length) + ')</label></div>' +
+    '<div class="rv-filters">'+(paged?'<label>Exact subject <input data-rv-page-subject value="'+e(m.subject)+'" placeholder="All subjects"></label>':'<label>Subject <select data-rv-mfilter="subject">' + opt('', 'All', m.subject ?? '') + subjects.map((x) => opt(x, x, m.subject)).join('') + '</select></label>') +
+    '<label>Image <select '+(paged?'data-rv-page-image':'data-rv-mfilter="image"')+'>' + opt('', 'With or without', m.image ?? '') + opt('with', 'With image', m.image) + opt('without', 'Without image', m.image) + '</select></label>' +
+    (paged?'<button type="button" data-rv-page="filter">Apply / refresh</button>':'')+'<label class="rv-check"><input type="checkbox" data-rv-mall' + (shown.length && chosen === shown.length ? ' checked' : '') + '> Select all shown (' + e(shown.length) + ')</label></div>' +
     (shown.length ? '<ul class="rv-manage-list">' + shown.map((x) => '<li><label class="rv-check"><input type="checkbox" data-rv-mpick="' + e(x.assignmentId) + '"' + (m.selected.includes(x.assignmentId) ? ' checked' : '') + '> <span><span class="muted">' +
       e([x.subject, x.label, x.image ? 'image' : '', x.doubleCheck ? 'to every reviewer' : '', 'due ' + day(x.dueAt)].filter(Boolean).join(' · ')) + '</span><br>' + e(x.stem) + '</span></label></li>').join('') + '</ul>'
       : '<p>No open questions match.</p>') +
-    '<p class="rv-actions"><span>' + e(chosen) + ' selected</span> <button type="button" data-rv-bulk="withdraw"' + (chosen ? '' : ' aria-disabled="true"') + '>Withdraw</button> ' +
+    (paged?'<p class="rv-actions">'+(m.trail.length?'<button type="button" data-rv-page="back">Previous</button> ':'')+(m.next?'<button type="button" data-rv-page="next">Next 25</button>':'')+'</p>':'')+'<p class="rv-actions"><span>' + e(chosen) + ' selected</span> <button type="button" data-rv-bulk="withdraw"' + (chosen ? '' : ' aria-disabled="true"') + '>Withdraw</button> ' +
       '<button type="button" class="secondary" data-rv-bulk="extend"' + (chosen ? '' : ' aria-disabled="true"') + '>Give 3 more days</button>' +
       (others.length ? ' <label>Reassign to <select data-rv-bulk-to>' + others.map((r) => opt(r.userId, r.displayName, '')).join('') + '</select></label> <button type="button" class="secondary" data-rv-bulk="reassign"' + (chosen ? '' : ' aria-disabled="true"') + '>Reassign</button>' : '') +
       ' <button type="button" class="text-button" data-rv-manage-close>Close</button></p></section>';
@@ -398,15 +399,21 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
     m.items=[];render(()=>root.querySelector('#rv-manage-title'));
     root.querySelector('#rv-manage-title')?.scrollIntoView?.({block:'nearest'});
   }
-  async function openManage(userId) {
+  async function openManage(userId, subject='', image='', trail=[]) {
     if (state.busy || !openAssignments) return;
     historyEpoch++;clearHistoryMedia();state.history=null;
     const gen = ++manageEpoch;
-    state.manage = { userId, lane:assignmentDesk?'study':null, items: null, selected: [], subject: '', image: '' };
+    const paged=Boolean(assignmentDesk);
+    state.manage = { userId, lane:paged?'study':null, items: null, selected: [], subject, image, trail, paged };
     render(() => root.querySelector('.rv-manage [role="status"]'));
     try {
-      const r = await openAssignments(userId);
+      const after=trail.at(-1)||'';
+      const r = await openAssignments(userId,paged?{subject,image,after}:undefined);
       if (disposed || gen !== manageEpoch || state.manage?.userId !== userId) return;
+      if(paged){
+        if(r.contractId!=='recalled-open-assignments-page-v1'||r.reviewerId!==userId||r.subject!==subject||r.image!==image||r.after!==after||!Array.isArray(r.items)||r.items.length>25||!Number.isSafeInteger(r.total)||r.total<0||r.items.some((x,i)=>!Number.isSafeInteger(x.assignmentId)||x.assignmentId<=Number(after||0)||(i&&x.assignmentId<=r.items[i-1].assignmentId)||(subject&&x.subject!==subject)||(image&&(image==='with')!==x.image))||(r.next!==null&&r.next!==String(r.items.at(-1)?.assignmentId)))throw Error('Preview page mismatch');
+        state.manage.total=r.total;state.manage.next=r.next;
+      }
       state.manage.items = r.items || [];
     } catch (err) {
       if (disposed || gen !== manageEpoch || state.manage?.userId !== userId) return;
@@ -761,6 +768,14 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
       }catch{if(disposed||gen!==historyEpoch)return;state.history={...state.history,inspectLoading:false,inspectError:true};}
       render(()=>root.querySelector('[data-rv-inspected]'));root.querySelector('[data-rv-inspected]')?.scrollIntoView?.({block:'nearest'});return;
     }
+    const previewNav=ev.target.closest('[data-rv-page]');
+    if(previewNav&&m?.paged&&!state.busy){
+      const dir=previewNav.getAttribute('data-rv-page');
+      if(dir==='next'&&m.next)return openManage(m.userId,m.subject,m.image,[...m.trail,m.next]);
+      if(dir==='back'&&m.trail.length)return openManage(m.userId,m.subject,m.image,m.trail.slice(0,-1));
+      if(dir==='filter')return openManage(m.userId,root.querySelector('[data-rv-page-subject]').value.trim(),root.querySelector('[data-rv-page-image]').value,[]);
+      return;
+    }
     const mg = ev.target.closest('[data-rv-manage]');
     if(mg&&assignmentDesk){
       const id=mg.getAttribute('data-rv-manage');
@@ -777,17 +792,19 @@ export function mountReviewersAdmin({ root, reviewers, setReviewer, assignReview
       const toUserId = action === 'reassign' ? root.querySelector('[data-rv-bulk-to]')?.value : null;
       if (state.busy) return;
       const userId = m.userId;
+      const name=state.reviewers.find(x=>x.userId===userId)?.displayName;
+      if(m.paged&&(!name||!window.confirm(action+' '+ids.length+' unanswered preview assignment(s) for '+name+'? Other reviewers are unaffected.')))return;
       const gen = ++manageEpoch;
       state.busy = true;
       render();
       try {
-        const r = await changeAssignments({ assignmentIds: ids, action, ...(action === 'withdraw' ? {} : { dueDays: 3 }), ...(toUserId ? { toUserId } : {}) });
+        const r = await changeAssignments({ assignmentIds: ids, ...(m.paged?{reviewerId:userId}:{}), action, ...(action === 'withdraw' ? {} : { dueDays: 3 }), ...(toUserId ? { toUserId } : {}) });
         if (disposed || gen !== manageEpoch) return;
         const word = action === 'withdraw' ? 'Withdrew' : action === 'extend' ? 'Gave 3 more days on' : 'Reassigned';
         const msg = word + ' ' + r.changed.length + ' question' + (r.changed.length === 1 ? '' : 's') + (r.refused.length ? '; ' + r.refused.length + ' could not be changed (already answered, or the new reviewer had it).' : '.');
         await load(msg);
         if (disposed || gen !== manageEpoch) return;
-        return openManage(userId);
+        return openManage(userId,m.subject,m.image,[]);
       } catch (err) {
         if (disposed || gen !== manageEpoch) return;
         state.busy = false;

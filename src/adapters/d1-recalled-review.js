@@ -25,6 +25,13 @@ const CURRENT = `q.status = 'admin_preview' AND json_extract(q.provenance, '$.ki
 // date is the latest extension, if any.
 const CLOSED = (a) => `EXISTS (SELECT 1 FROM recalled_review_assignment_events ce WHERE ce.assignment_id = ${a}.id AND ce.action IN ('withdrawn','cant_judge'))`;
 const DUE = (a) => `coalesce((SELECT de.due_at FROM recalled_review_assignment_events de WHERE de.assignment_id = ${a}.id AND de.action = 'extended' ORDER BY de.id DESC LIMIT 1), ${a}.due_at)`;
+const previewUnanswered = (db, code, assignmentId, reviewerId, agreed=false) => db.prepare(`INSERT INTO mlos_batch_assertions(code,ok) SELECT ?, EXISTS(
+  SELECT 1 FROM recalled_review_assignments a JOIN catalog_questions q ON q.question_version_id=a.question_version_id
+  WHERE a.id=? AND a.reviewer_id=? AND ${CURRENT} AND NOT ${CLOSED('a')}
+    AND NOT EXISTS(SELECT 1 FROM recalled_review_answers r WHERE r.assignment_id=a.id)
+    ${agreed?"AND EXISTS(SELECT 1 FROM recalled_reviewers r WHERE r.user_id=a.reviewer_id AND r.active=1 AND r.agreed_at IS NOT NULL)":""})`)
+  .bind(code,assignmentId,reviewerId);
+const assertionFailed = e => String(e?.message).includes('batch_assertion_failed');
 export const LEVELS = Object.freeze(['L1', 'L2', 'L3', 'L4']);
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -621,8 +628,16 @@ export async function submitAnswer(db, { userId, assignmentId, optionId, confide
   if (saved) return { contractId: 'recalled-review-answer-v1', assignmentId, matched: saved.matched === 1, chosenOptionId: saved.chosen_option_id, answerOptionId: row.answer_option_id,
     explanation: row.explanation, needsVerdict: saved.matched !== 1 && !(await one(db, 'SELECT 1 ok FROM recalled_review_verdicts WHERE assignment_id = ?', assignmentId)), alreadySaved: true };
   const matched = optionId === row.answer_option_id;
-  await db.prepare('INSERT INTO recalled_review_answers (assignment_id, chosen_option_id, confidence, matched, answered_at) VALUES (?,?,?,?,?)')
-    .bind(assignmentId, optionId, confidence, matched ? 1 : 0, now.toISOString()).run();
+  try{await db.batch([previewUnanswered(db,'recalled_preview_answer_current',assignmentId,String(userId).toLowerCase(),true),
+    db.prepare('INSERT INTO recalled_review_answers (assignment_id, chosen_option_id, confidence, matched, answered_at) VALUES (?,?,?,?,?)')
+      .bind(assignmentId, optionId, confidence, matched ? 1 : 0, now.toISOString())]);}
+  catch(e){if(!assertionFailed(e))throw e;
+    // Retry only the read of an existing answer, never a new write after a lost race.
+    await ownAssignment(db,userId,assignmentId);
+    const prior=await one(db,'SELECT chosen_option_id, matched FROM recalled_review_answers WHERE assignment_id=?',assignmentId);
+    if(prior)return {contractId:'recalled-review-answer-v1',assignmentId,matched:prior.matched===1,chosenOptionId:prior.chosen_option_id,answerOptionId:row.answer_option_id,explanation:row.explanation,needsVerdict:prior.matched!==1&&!(await one(db,'SELECT 1 ok FROM recalled_review_verdicts WHERE assignment_id=?',assignmentId)),alreadySaved:true};
+    fail('recalled_review_stale');
+  }
   return { contractId: 'recalled-review-answer-v1', assignmentId, matched, chosenOptionId: optionId, answerOptionId: row.answer_option_id, explanation: row.explanation, needsVerdict: !matched };
 }
 
@@ -666,8 +681,10 @@ export async function cantJudge(db, { userId, assignmentId, note = null, now }) 
   if (prior?.action === 'cant_judge') return { contractId: 'recalled-review-cant-judge-v1', assignmentId, alreadySaved: true };
   if (prior) fail('recalled_review_closed');
   if (await one(db, 'SELECT 1 ok FROM recalled_review_answers WHERE assignment_id = ?', assignmentId)) fail('recalled_review_already_answered');
-  await db.prepare("INSERT INTO recalled_review_assignment_events (assignment_id, action, note, actor_id, recorded_at) VALUES (?, 'cant_judge', ?, ?, ?)")
-    .bind(assignmentId, n, String(userId).toLowerCase(), now.toISOString()).run();
+  try{await db.batch([previewUnanswered(db,'recalled_preview_cant_judge_current',assignmentId,String(userId).toLowerCase(),true),
+    db.prepare("INSERT INTO recalled_review_assignment_events (assignment_id, action, note, actor_id, recorded_at) VALUES (?, 'cant_judge', ?, ?, ?)")
+      .bind(assignmentId,n,String(userId).toLowerCase(),now.toISOString())]);}
+  catch(e){if(!assertionFailed(e))throw e;fail('recalled_review_stale');}
   return { contractId: 'recalled-review-cant-judge-v1', assignmentId };
 }
 
@@ -704,8 +721,8 @@ export async function setAway(db, { userId, awayUntil, now }) {
 
 // ADR-252: the owner withdraws an open assignment, extends its due date, or reassigns it to another active reviewer
 // (withdraw + a new assignment). Answered assignments are not changed.
-export async function changeAssignment(db, { assignmentId, action, dueDays = null, toUserId = null, note = null, actor, now }) {
-  if (!Number.isSafeInteger(assignmentId) || assignmentId < 1 || !['withdraw', 'extend', 'reassign'].includes(action)) fail('recalled_assignment_change_invalid');
+export async function changeAssignment(db, { assignmentId, action, dueDays = null, toUserId = null, note = null, reviewerId = null, actor, now }) {
+  if (!Number.isSafeInteger(assignmentId) || assignmentId < 1 || (reviewerId!==null&&(typeof reviewerId!=='string'||!UUID.test(reviewerId))) || !['withdraw', 'extend', 'reassign'].includes(action)) fail('recalled_assignment_change_invalid');
   if ((action === 'extend' || action === 'reassign') && (!Number.isInteger(dueDays) || dueDays < 1 || dueDays > 30)) fail('recalled_assignment_change_invalid');
   if (action === 'reassign' && (typeof toUserId !== 'string' || !UUID.test(toUserId))) fail('recalled_assignment_change_invalid');
   const n = note === null || note === '' ? null : text(note, 300);
@@ -715,16 +732,17 @@ export async function changeAssignment(db, { assignmentId, action, dueDays = nul
       EXISTS (SELECT 1 FROM catalog_questions q WHERE q.question_version_id = a.question_version_id AND ${CURRENT}) current
     FROM recalled_review_assignments a WHERE a.id = ?`, assignmentId);
   if (!a) fail('recalled_assignment_not_found');
-  if (a.closed === 1 || a.answered === 1 || a.current !== 1) fail('recalled_assignment_not_open');
+  if (a.closed === 1 || a.answered === 1 || a.current !== 1 || (reviewerId!==null&&a.rid!==reviewerId.toLowerCase())) fail('recalled_assignment_not_open');
   const at = now.toISOString(), due = dueDays ? new Date(now.getTime() + dueDays * DAY_MS).toISOString() : null;
   const ev = (action2, dueAt) => db.prepare('INSERT INTO recalled_review_assignment_events (assignment_id, action, due_at, note, actor_id, recorded_at) VALUES (?,?,?,?,?,?)').bind(assignmentId, action2, dueAt, n, actor, at);
-  if (action === 'extend') { await ev('extended', due).run(); return { contractId: 'recalled-assignment-change-v1', assignmentId, action, dueAt: due }; }
-  if (action === 'withdraw') { await ev('withdrawn', null).run(); return { contractId: 'recalled-assignment-change-v1', assignmentId, action }; }
+  const guarded=async statements=>{try{await db.batch([previewUnanswered(db,'recalled_preview_change_current',assignmentId,a.rid),...statements]);}catch(e){if(assertionFailed(e))fail('recalled_assignment_not_open');throw e;}};
+  if (action === 'extend') { await guarded([ev('extended', due)]); return { contractId: 'recalled-assignment-change-v1', assignmentId, action, dueAt: due }; }
+  if (action === 'withdraw') { await guarded([ev('withdrawn', null)]); return { contractId: 'recalled-assignment-change-v1', assignmentId, action }; }
   const to = toUserId.toLowerCase();
   if (to === a.rid) fail('recalled_assignment_same_reviewer');
   if (!(await one(db, 'SELECT 1 ok FROM recalled_reviewers WHERE user_id = ? AND active = 1', to))) fail('recalled_assignment_reviewer_unavailable');
   if (await one(db, 'SELECT 1 ok FROM recalled_review_assignments WHERE question_version_id = ? AND reviewer_id = ?', a.qv, to)) fail('recalled_assignment_reviewer_had_it');
-  await db.batch([ev('withdrawn', null),
+  await guarded([db.prepare("INSERT INTO mlos_batch_assertions(code,ok) SELECT 'recalled_preview_target_current', EXISTS(SELECT 1 FROM recalled_reviewers WHERE user_id=? AND active=1) AND NOT EXISTS(SELECT 1 FROM recalled_review_assignments WHERE question_version_id=? AND reviewer_id=?)").bind(to,a.qv,to),ev('withdrawn', null),
     db.prepare('INSERT INTO recalled_review_assignments (question_version_id, reviewer_id, double_check, assigned_by, assigned_at, due_at) VALUES (?,?,?,?,?,?)').bind(a.qv, to, a.double_check, actor, at, due)]);
   return { contractId: 'recalled-assignment-change-v1', assignmentId, action, toUserId: to, dueAt: due };
 }
@@ -760,26 +778,38 @@ export async function recalledCategories(db, now = new Date()) {
 }
 
 // ADR-254: one reviewer's open (unanswered, not withdrawn) work on current versions, for withdrawing in bulk.
-export async function openAssignments(db, { reviewerId }) {
+export async function openAssignments(db, { reviewerId, page = false, after = '', subject = '', image = '' }) {
   if (typeof reviewerId !== 'string' || !UUID.test(reviewerId)) fail('recalled_reviewer_invalid');
-  const rows = await all(db, `SELECT a.id, a.question_version_id qv, ${DUE('a')} due_at, a.double_check, substr(q.stem, 1, 160) stem, t.label, d.subject,
-      EXISTS (SELECT 1 FROM catalog_question_recalled_images i WHERE i.question_version_id = q.question_version_id AND i.role = 'prompt') img
-    FROM recalled_review_assignments a JOIN catalog_questions q ON q.question_version_id = a.question_version_id
+  const reviewer = reviewerId.toLowerCase();
+  if (page && (typeof after !== 'string' || (after !== '' && (!/^[1-9][0-9]*$/.test(after) || !Number.isSafeInteger(Number(after)))) ||
+      typeof subject !== 'string' || subject.length > 120 || subject !== subject.trim() || !['','with','without'].includes(image))) fail('recalled_reviewer_invalid');
+  const hasImage = "EXISTS (SELECT 1 FROM catalog_question_recalled_images i WHERE i.question_version_id = q.question_version_id AND i.role = 'prompt')";
+  const from = `FROM recalled_review_assignments a JOIN catalog_questions q ON q.question_version_id = a.question_version_id
     JOIN catalog_question_teaching t ON t.question_version_id = q.question_version_id LEFT JOIN content_recalled_question_drafts d ON d.question_id = q.question_id
-    WHERE a.reviewer_id = ? AND ${CURRENT} AND NOT ${CLOSED('a')} AND NOT EXISTS (SELECT 1 FROM recalled_review_answers s WHERE s.assignment_id = a.id)
-    ORDER BY due_at, a.id LIMIT 500`, reviewerId.toLowerCase());
-  return { contractId: 'recalled-open-assignments-v1', reviewerId: reviewerId.toLowerCase(), items: rows.map((r) => ({ assignmentId: r.id, questionVersionId: r.qv, label: r.label,
-    stem: r.stem, subject: r.subject ?? null, image: r.img === 1, doubleCheck: r.double_check === 1, dueAt: r.due_at })) };
+    WHERE a.reviewer_id = ? AND ${CURRENT} AND NOT ${CLOSED('a')} AND NOT EXISTS (SELECT 1 FROM recalled_review_answers s WHERE s.assignment_id = a.id)`;
+  const projection = `SELECT a.id, a.question_version_id qv, ${DUE('a')} due_at, a.double_check, substr(q.stem, 1, 160) stem, t.label, d.subject, ${hasImage} img`;
+  const pack = r => ({ assignmentId: r.id, questionVersionId: r.qv, label: r.label, stem: r.stem, subject: r.subject ?? null, image: r.img === 1, doubleCheck: r.double_check === 1, dueAt: r.due_at });
+  if (!page) {
+    const rows = await all(db, `${projection} ${from} ORDER BY due_at, a.id LIMIT 500`, reviewer);
+    return { contractId: 'recalled-open-assignments-v1', reviewerId: reviewer, items: rows.map(pack) };
+  }
+  const conditions = [subject ? ' AND d.subject = ?' : '', image ? ' AND '+(image==='without'?'NOT ':'')+hasImage : ''].join('');
+  const args = [reviewer,...(subject?[subject]:[])];
+  // Count is advisory and may change as a reviewer completes work. Cursor uses immutable assignment ID.
+  const total = (await one(db, `SELECT count(*) n ${from}${conditions}`, ...args)).n;
+  const rows = await all(db, `${projection} ${from}${conditions} AND a.id > ? ORDER BY a.id LIMIT 26`, ...args, Number(after||0));
+  const items = rows.slice(0,25).map(pack);
+  return { contractId:'recalled-open-assignments-page-v1', reviewerId:reviewer, subject, image, after, total, items, next:rows.length>25?String(items.at(-1).assignmentId):null };
 }
 
 // ADR-254: the same change for many open assignments. Each is checked on its own: the ones that can change do,
 // the rest are listed with the reason (already answered, already withdrawn, the new reviewer had it…).
-export async function changeAssignments(db, { assignmentIds, action, dueDays = null, toUserId = null, note = null, actor, now }) {
+export async function changeAssignments(db, { assignmentIds, action, dueDays = null, toUserId = null, note = null, reviewerId = null, actor, now }) {
   if (!Array.isArray(assignmentIds) || !assignmentIds.length || assignmentIds.length > 200 || new Set(assignmentIds).size !== assignmentIds.length
     || assignmentIds.some((x) => !Number.isSafeInteger(x) || x < 1)) fail('recalled_assignment_change_invalid');
   const changed = [], refused = [];
   for (const assignmentId of assignmentIds) {
-    try { await changeAssignment(db, { assignmentId, action, dueDays, toUserId, note, actor, now }); changed.push(assignmentId); }
+    try { await changeAssignment(db, { assignmentId, action, dueDays, toUserId, note, reviewerId, actor, now }); changed.push(assignmentId); }
     catch (e) { if (e instanceof RecalledReviewError && e.code !== 'recalled_assignment_change_invalid') refused.push({ assignmentId, reason: e.code }); else throw e; }
   }
   return { contractId: 'recalled-assignments-change-v1', action, changed, refused };
@@ -788,7 +818,7 @@ export async function changeAssignments(db, { assignmentIds, action, dueDays = n
 // Prompt images for a question the reviewer is assigned (current version only).
 export async function reviewerMayViewImage(db, userId, questionVersionId) {
   const r = await reviewerRow(db, userId);
-  if (!r) return false;
+  if (!r?.agreed_at) return false;
   return Boolean(await one(db, `SELECT 1 ok FROM recalled_review_assignments a JOIN catalog_questions q ON q.question_version_id = a.question_version_id
-    WHERE a.reviewer_id = ? AND a.question_version_id = ? AND ${CURRENT}`, r.user_id, questionVersionId));
+    WHERE a.reviewer_id = ? AND a.question_version_id = ? AND ${CURRENT} AND NOT ${CLOSED('a')}`, r.user_id, questionVersionId));
 }

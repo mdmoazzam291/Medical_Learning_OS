@@ -276,12 +276,13 @@ export async function recalledQuestionRoutes(request, sub, url, db, actor, respo
   }
   if (sub === '/recalled-reviewers/open' && request.method === 'GET') {
     const keys = [...url.searchParams.keys()];
-    if (keys.length !== 1 || keys[0] !== 'reviewer') fail(400, 'recalled_reviewer_invalid');
-    try { return respond(200, await openAssignments(db, { reviewerId: url.searchParams.get('reviewer') })); } catch (e) { reviewFail(e, 'recalled_reviewers_unavailable'); }
+    const paged = url.searchParams.get('page') === '1';
+    if (!keys.includes('reviewer') || new Set(keys).size !== keys.length || keys.some(k=>!(paged?['reviewer','page','after','subject','image']:['reviewer']).includes(k))) fail(400, 'recalled_reviewer_invalid');
+    try { return respond(200, await openAssignments(db, { reviewerId: url.searchParams.get('reviewer'), page:paged, after:url.searchParams.get('after')??'', subject:url.searchParams.get('subject')??'', image:url.searchParams.get('image')??'' })); } catch (e) { reviewFail(e, 'recalled_reviewers_unavailable'); }
   }
   if (sub === '/recalled-questions/assignments' && request.method === 'POST') {
     const body = await jsonBody(request, 16384);
-    if (!body || !('assignmentIds' in body) || !('action' in body) || Object.keys(body).some((k) => !['action', 'assignmentIds', 'dueDays', 'note', 'toUserId'].includes(k))) fail(400, 'recalled_assignment_change_invalid');
+    if (!body || !('assignmentIds' in body) || !('action' in body) || Object.keys(body).some((k) => !['action', 'assignmentIds', 'dueDays', 'note', 'toUserId', 'reviewerId'].includes(k))) fail(400, 'recalled_assignment_change_invalid');
     try { return respond(200, await changeAssignments(db, { dueDays: null, toUserId: null, note: null, ...body, actor, now })); } catch (e) { reviewFail(e, 'recalled_assign_unavailable'); }
   }
   // ADR-252: withdraw, extend or reassign one open assignment.
